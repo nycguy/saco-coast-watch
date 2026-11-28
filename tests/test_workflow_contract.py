@@ -76,6 +76,14 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertIn('dataset hashes are unchanged',pages)
         self.assertLess(pages.index('Build independently delivered data manifest'),pages.index('Verify EastCast'))
 
+    def test_data_verification_uses_published_revision_and_checks_mutable_delivery(self):
+        pages=(ROOT/'.github/workflows/update-wind-and-publish.yml').read_text(encoding='utf-8')
+        self.assertIn('id: publish_data',pages)
+        self.assertEqual(pages.count('echo "revision=$(git -C "$publish_dir" rev-parse HEAD)" >> "$GITHUB_OUTPUT"'),2)
+        self.assertIn('DATA_DELIVERY_REVISION: ${{ steps.publish_data.outputs.revision }}',pages)
+        self.assertIn('${GITHUB_REPOSITORY}/${DATA_DELIVERY_REVISION}/current',pages)
+        self.assertIn('--mutable-base "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/data-delivery/current"',pages)
+
     def test_notification_worker_release_workflow_remains_separate(self):
         worker=(ROOT/'.github/workflows/release-worker.yml').read_text(encoding='utf-8')
         self.assertIn('wrangler',worker)

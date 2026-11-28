@@ -2,6 +2,8 @@
 
 `nycguy/saco-coast-watch` is the single source of truth for SacoCast application, Worker, migration, test, and deployment code. Do not develop in or mirror from `nycguy-apps/SacoCast-source`.
 
+At session start, read `PROJECT_STATE.json` and compare its `code_sha` with Git HEAD and pending changes. The pinned repository-local recovery instructions are in `.agents/skills/engineering-recovery/SKILL.md`; `.engineering/PIN.json` records their reviewed framework revision. A stale checkpoint is a prompt to inspect intervening commits, not permission to reset them.
+
 ## Cost and CI guardrail
 
 SacoCast should remain operable with $0 recurring development, CI, deployment, and API cost unless the user explicitly approves otherwise. This public repository may use standard GitHub-hosted runners. Do not use paid or larger runners, unnecessary fan-out, duplicate test runs, paid services, or paid APIs. Do not recreate a private-source mirror for deployment or testing. Any production Worker/D1 release must be manually dispatched after local validation and pass its read-only live preflight. Keep public data refresh schedules that the product relies on. No production release may print or commit secret values.

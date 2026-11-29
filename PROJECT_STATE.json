@@ -2,9 +2,9 @@
   "schema_version": 1,
   "framework_version": "0.1.0",
   "repository": "nycguy/saco-coast-watch",
-  "branch": "main",
-  "code_sha": "f9f69a522128ef602e3cf435de496b2fb5d4827b",
-  "status": "p1_review_ready",
+  "branch": "uiux-pro-max-saco-prototype",
+  "code_sha": "687d4973267223d3858ff9e976672825abe9bb44",
+  "status": "uiux_prototype_review_ready",
   "acceptance": [
     "P0 independent delivery verified on exact published revision and browser-facing URL",
     "Keep scheduled health checks without a pre-publish code-push race",
@@ -12,7 +12,8 @@
   ],
   "tests": [
     "2026-11-28: P0 production run 46179772955 passed browser smoke, Pages and live verification, and seven-dataset data checks",
-    "2026-11-28: P1 local Python 163, Node 220, syntax and artifact checks passed; local Chromium stage unavailable in Work runtime"
+    "2026-11-28: P1 local Python 163, Node 220, syntax and artifact checks passed; local Chromium stage unavailable in Work runtime",
+    "2026-11-29: UI/UX Pro Max prototype passed Node syntax, Playwright desktop 1363px and mobile 390px layout checks, generated-feed fallback checks, and screenshots; full local validation Python 163, Node 28, artifact checks passed"
   ],
   "deployment": {
     "status": "verified_p0",
@@ -21,7 +22,8 @@
   },
   "blockers": [
     "Actual automatic skill activation in a fresh Codex Cloud session remains unverified",
-    "Physical iPhone PWA safe-area behavior remains unverified"
+    "Physical iPhone PWA safe-area behavior remains unverified",
+    "SacoCast browser smoke stage remains unavailable because 127.0.0.1:8765 has no listener in this environment"
   ],
-  "next_action": "Review docs/UI_AUDIT_2026-11-28.md before changing UI; compare this state to Git HEAD and verify the health workflow change on the exact release run."
+  "next_action": "Review the isolated ui-prototype route and, if accepted, port approved components into the production dashboard in a separate change; do not deploy until the managed browser smoke stage is available."
 }

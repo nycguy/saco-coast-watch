@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="SacoCast coastal conditions prototype">
+  <title>SacoCast · Coastal conditions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to conditions</a>
+  <div class="atmosphere" aria-hidden="true"><span class="glow glow-one"></span><span class="glow glow-two"></span><span class="wave wave-one"></span><span class="wave wave-two"></span></div>
+  <header class="topbar">
+    <a class="brand" href="#main" aria-label="SacoCast home"><span class="brand-mark" aria-hidden="true">≈</span><span><b>SacoCast</b><small>coastal conditions · clearer decisions</small></span></a>
+    <div class="top-actions"><span class="live"><i></i> Live NOAA sources</span><button class="icon-button" id="motionToggle" type="button" aria-pressed="true">Motion: on</button></div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div><p class="eyebrow">Saco Bay · Portland reference gauge</p><h1 id="title">Know the coast<br><em>before it changes.</em></h1><p class="lede">A calm, evidence-first view of water levels, marine weather, and official coastal alerts for southern Maine.</p></div>
+      <div class="hero-weather glass" aria-label="Current weather"><div class="weather-icon" aria-hidden="true">☁</div><div><strong>42°</strong><span>Partly cloudy</span><small>Wind WSW 12 mph</small></div></div>
+    </section>
+    <div class="notice notice-watch" role="status"><span class="notice-icon" aria-hidden="true">!</span><div><b id="alertHeading">Coastal watch · monitoring</b><p id="alertSummary">Checking the current official coastal-alert feed. Missing data is not an all-clear.</p></div><button class="text-button" type="button" id="details">Why this rating?</button></div>
+    <section class="metrics" aria-label="Current coastal metrics">
+      <article class="metric glass"><span class="label">Observed water <b>NOAA gauge</b></span><strong>8.42 <small>ft MLLW</small></strong><span class="trend positive">↑ 0.18 ft · rising</span><small>Portland station 8418150 · 2 min ago</small></article>
+      <article class="metric metric-accent glass"><span class="label">72h forecast peak <b>NOAA guidance</b></span><strong>11.8 <small>ft MLLW</small></strong><span class="trend">Sunday · 7:42 PM</span><small>Below minor flood threshold · 12.0 ft</small></article>
+      <article class="metric glass"><span class="label">Offshore wind <b>NDBC 44007</b></span><strong id="windValue">-- <small>mph</small></strong><span class="trend" id="windTrend">Unavailable</span><small id="windDetail">Waiting for the generated marine feed.</small></article>
+    </section>
+    <section class="grid-two">
+      <article class="panel glass chart-panel" aria-labelledby="marine-title"><div class="panel-head"><div><p class="eyebrow">Marine outlook</p><h2 id="marine-title">Wind & wave conditions</h2></div><span class="status-chip good"><i></i> Good visibility</span></div><div class="viz" role="img" aria-label="Wind and wave forecast graph. Wind rises from 12 to 22 miles per hour and wave height from 1.8 to 3.1 feet over 24 hours."><svg viewBox="0 0 680 210" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#77e8da" stop-opacity=".3"/><stop offset="1" stop-color="#77e8da" stop-opacity="0"/></linearGradient></defs><path class="gridline" d="M0 40H680M0 95H680M0 150H680"/><path class="area" d="M0 150 C70 142 92 125 145 133 S220 110 270 120 S355 92 410 105 S490 78 535 88 S620 65 680 70 V210H0Z"/><path class="line" d="M0 150 C70 142 92 125 145 133 S220 110 270 120 S355 92 410 105 S490 78 535 88 S620 65 680 70"/><path class="wave-line" d="M0 174 C70 166 112 183 170 170 S260 168 320 176 S405 160 470 171 S570 154 680 165"/></svg><div class="axis"><span>Now</span><span>+6h</span><span>+12h</span><span>+18h</span><span>+24h</span></div></div><div class="legend"><span><i class="wind-dot"></i> Wind speed <b>18–24 mph</b></span><span><i class="wave-dot"></i> Significant wave height <b>1.8–3.1 ft</b></span></div><details class="data-note"><summary>How to read this</summary><p>Forecast values are guidance, not a local breaking-wave or property-flooding measurement. Actual and forecast lines are distinguished by line style, not color alone.</p></details></article>
+      <article class="panel glass brief" aria-labelledby="brief-title"><div class="panel-head"><div><p class="eyebrow">Coastal briefing</p><h2 id="brief-title">What matters today</h2></div><span class="timestamp">Updated 2 min ago</span></div><ol class="brief-list"><li><span class="brief-num">01</span><div><b>Water levels remain below flood stage</b><p>Observed water is 3.58 ft below the minor flood threshold.</p></div></li><li><span class="brief-num">02</span><div><b>Winds build late Sunday</b><p>Offshore winds increase through the afternoon. Small craft should review the latest NWS marine forecast.</p></div></li><li><span class="brief-num">03</span><div><b>No official coastal alerts</b><p>Sources checked: NOAA, NWS Gray, and NDBC buoy 44007.</p></div></li></ol><button class="primary-button" type="button" id="refresh">Refresh sources <span aria-hidden="true">↗</span></button></article>
+    </section>
+    <section class="sources panel glass" aria-label="Data sources"><div><p class="eyebrow">Evidence trail</p><h2>Every number has a source.</h2><p class="source-state" id="sourceState">Loading local generated feeds…</p></div><div class="source-list"><a href="https://tidesandcurrents.noaa.gov/" target="_blank" rel="noreferrer">NOAA tides <span>↗</span></a><a href="https://www.weather.gov/gyx/" target="_blank" rel="noreferrer">NWS Gray <span>↗</span></a><a href="https://www.ndbc.noaa.gov/" target="_blank" rel="noreferrer">NDBC buoy 44007 <span>↗</span></a></div></section>
+    <footer><span>SacoCast prototype · local-only evaluation</span><span>Data shown is illustrative for UI review.</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

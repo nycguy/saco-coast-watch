@@ -1,6 +1,10 @@
 # UI/UX Pro Max validation — 2026-11-29
 
-This review remains isolated on branch `uiux-pro-max-saco-prototype`. No production route was modified and no deployment was performed.
+This review remains isolated on branch `uiux-pro-max-saco-prototype`. The approved UI layer is now integrated into the main dashboard on this branch only. No production deployment was performed.
+
+## Approved integration
+
+The main dashboard now includes the approved UI/UX Pro Max layer through `css/uiux-pro-max.css` and `js/uiux-pro-max.js`: atmospheric glow and wave graphics, glass treatment, cyan/amber accents, and a user-controlled motion toggle with reduced-motion fallback. Existing SacoCast loaders, warning semantics, map, charts, and source disclosures remain the source of truth.
 
 ## Repository identity
 
@@ -45,8 +49,8 @@ No animated asset was restored from SacoCast Git history because the history ins
 
 Side-by-side captures place current production on the left and proposed prototype on the right:
 
-- `comparison/mobile-side-by-side.png` — 390×844 each
-- `comparison/desktop-side-by-side.png` — 1363×900 each
+- `comparison/mobile-side-by-side.png` — current integrated dashboard vs prototype, 390×844 each
+- `comparison/desktop-side-by-side.png` — current integrated dashboard vs prototype, 1363×900 each
 
 ## Browser validation
 
@@ -61,6 +65,8 @@ Passed with Playwright Chromium v1234 / Chrome for Testing 151.0.7922.34:
 - Syntax, artifact, and contract checks passed
 
 The complete `scripts/validate-local.sh` run stops at map smoke because OpenStreetMap tile requests return `x-blocked: Access denied`; measured result was `0/18` tiles and `blankFraction 0.9876`. EastCast consequently times out waiting for Leaflet map initialization. This is an environment egress restriction, not an application assertion failure.
+
+The unmodified integrated run output is preserved in `full-validation-integrated-2026-11-29.txt`.
 
 ## iPhone preview
 

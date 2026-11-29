@@ -3,8 +3,8 @@
   "framework_version": "0.1.0",
   "repository": "nycguy/saco-coast-watch",
   "branch": "uiux-pro-max-saco-prototype",
-  "code_sha": "e695482010d734654dffc6ccf9b1e86a6af73a05",
-  "status": "uiux_prototype_review_ready",
+  "code_sha": "9f247b55a17a417cefb14b27e36d586d0e4158d0",
+  "status": "uiux_integrated_review_ready",
   "acceptance": [
     "P0 independent delivery verified on exact published revision and browser-facing URL",
     "Keep scheduled health checks without a pre-publish code-push race",
@@ -15,6 +15,7 @@
     "2026-11-28: P1 local Python 163, Node 220, syntax and artifact checks passed; local Chromium stage unavailable in Work runtime",
     "2026-11-29: UI/UX Pro Max prototype passed Node syntax, Playwright desktop 1363px and mobile 390px layout checks, generated-feed fallback checks, and screenshots; full local validation Python 163, Node 28, artifact checks passed",
     "2026-11-29: Playwright Chromium v1234 installed in workspace; tide/OFS, responsive/accessibility (320-1440px), weather-alert responsive, and push UI smoke passed; map smoke fetched 0/18 tiles and EastCast Leaflet initialization timed out"
+    ,"2026-11-29: Approved UI/UX layer integrated on isolated branch; main dashboard motion toggle and 390/1363 layouts passed; full prescribed validation reaches map smoke and stops only on blocked external OSM tiles"
   ],
   "deployment": {
     "status": "verified_p0",
@@ -26,5 +27,5 @@
     "Physical iPhone PWA safe-area behavior remains unverified",
     "External map-tile egress remains unavailable in this environment: map smoke reports loadedCount 0/18 and blankFraction 0.9876; EastCast map initialization consequently times out"
   ],
-  "next_action": "Review the isolated ui-prototype route and, if accepted, port approved components into the production dashboard in a separate change; do not deploy until the managed browser smoke stage is available."
+  "next_action": "Review the integrated main dashboard on uiux-pro-max-saco-prototype; do not merge or deploy until the visual review is complete and map-tile validation is run in an environment with permitted OSM access."
 }

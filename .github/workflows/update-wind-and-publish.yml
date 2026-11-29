@@ -70,6 +70,7 @@ jobs:
           cp push-sw.js dist/push-sw.js
           cp -R css dist/css
           cp -R js dist/js
+          cp -R ui-prototype dist/ui-prototype
           cp data/wind.json dist/data/wind.json
           cp data/coastal-alerts.json dist/data/coastal-alerts.json
           cp data/hazards.json dist/data/hazards.json
@@ -108,6 +109,9 @@ jobs:
           test -s dist/data/coastal-history.json
           test -s dist/data/manifest.json
           test -s dist/css/app.css
+          test -s dist/ui-prototype/index.html
+          test -s dist/ui-prototype/styles.css
+          test -s dist/ui-prototype/app.js
           for f in config marine data weather water-levels intelligence alerts chart hazards briefing app map webcams; do test -s "dist/js/$f.js"; done
           test -s dist/js/abellona-player.mjs
           test -s dist/data/webcams/webcams.json

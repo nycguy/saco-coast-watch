@@ -13,7 +13,8 @@
   "tests": [
     "2026-11-28: P0 production run 46179772955 passed browser smoke, Pages and live verification, and seven-dataset data checks",
     "2026-11-28: P1 local Python 163, Node 220, syntax and artifact checks passed; local Chromium stage unavailable in Work runtime",
-    "2026-11-29: UI/UX Pro Max prototype passed Node syntax, Playwright desktop 1363px and mobile 390px layout checks, generated-feed fallback checks, and screenshots; full local validation Python 163, Node 28, artifact checks passed"
+    "2026-11-29: UI/UX Pro Max prototype passed Node syntax, Playwright desktop 1363px and mobile 390px layout checks, generated-feed fallback checks, and screenshots; full local validation Python 163, Node 28, artifact checks passed",
+    "2026-11-29: Playwright Chromium v1234 installed in workspace; tide/OFS, responsive/accessibility (320-1440px), weather-alert responsive, and push UI smoke passed; map smoke fetched 0/18 tiles and EastCast Leaflet initialization timed out"
   ],
   "deployment": {
     "status": "verified_p0",
@@ -23,7 +24,7 @@
   "blockers": [
     "Actual automatic skill activation in a fresh Codex Cloud session remains unverified",
     "Physical iPhone PWA safe-area behavior remains unverified",
-    "SacoCast browser smoke stage remains unavailable because 127.0.0.1:8765 has no listener in this environment"
+    "External map-tile egress remains unavailable in this environment: map smoke reports loadedCount 0/18 and blankFraction 0.9876; EastCast map initialization consequently times out"
   ],
   "next_action": "Review the isolated ui-prototype route and, if accepted, port approved components into the production dashboard in a separate change; do not deploy until the managed browser smoke stage is available."
 }

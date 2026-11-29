@@ -1,0 +1,129 @@
+COMMAND: python3 --version
+Python 3.12.14
+COMMAND: git -C /workspace/recovery/ui-ux-pro-max-skill rev-parse HEAD
+968fb3156775cd86f2b2be8652fa25971b9ecacd
+COMMAND: python3 search.py "coastal weather marine forecasting environmental monitoring dashboard" --design-system --project-name "SacoCast" --format markdown --variance 6 --motion 8 --density 7 --json
+{
+  "design_system": {
+    "project_name": "SacoCast",
+    "lang": "en",
+    "direction": "ltr",
+    "category": "Agriculture/Farm Tech",
+    "pattern": {
+      "name": "Feature-Rich Showcase",
+      "sections": "Hero (value prop) > Feature grid/cards (4-6) > Use cases or benefits > Social proof or logos > CTA",
+      "cta_placement": "Hero (sticky) + After features + Bottom",
+      "color_strategy": "Brand primary + card bg #FAFAFA. Feature icons accent. CTA contrasting.",
+      "conversion": "Clear feature hierarchy. One key message per card. Strong CTA repetition."
+    },
+    "style": {
+      "id": "organic-biophilic",
+      "name": "Organic Biophilic",
+      "type": "General",
+      "effects": "Rounded corners (16-24px), organic curves (border-radius variations), natural shadows, flowing SVG shapes",
+      "keywords": "Nature, organic shapes, green, sustainable, rounded, flowing, wellness, earthy, natural textures",
+      "best_for": "Wellness apps, sustainability brands, eco products, health apps, meditation, organic food brands",
+      "performance": "cost:low|drivers:none",
+      "accessibility": "risk:low|requires:contrast-text-4.5,keyboard,visible-focus,reduced-motion",
+      "light_mode": "supported",
+      "dark_mode": "supported"
+    },
+    "colors": {
+      "primary": "#15803D",
+      "on_primary": "#FFFFFF",
+      "secondary": "#22C55E",
+      "on_secondary": "#0F172A",
+      "accent": "#A16207",
+      "on_accent": "#FFFFFF",
+      "background": "#F0FDF4",
+      "foreground": "#14532D",
+      "card": "#FFFFFF",
+      "card_foreground": "#14532D",
+      "muted": "#E8F0F1",
+      "muted_foreground": "#475569",
+      "border": "#BBF7D0",
+      "destructive": "#DC2626",
+      "on_destructive": "#FFFFFF",
+      "ring": "#15803D",
+      "notes": "Earth green + harvest gold [Accent adjusted from #CA8A04]",
+      "cta": "#A16207",
+      "text": "#14532D",
+      "on_cta": "#FFFFFF"
+    },
+    "typography": {
+      "heading": "Fira Code",
+      "body": "Fira Sans",
+      "mood": "dashboard, data, analytics, code, technical, precise",
+      "best_for": "Dashboards, analytics, data visualization, admin panels",
+      "google_fonts_url": "https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap",
+      "css_import": "@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap');",
+      "tailwind_config": "fontFamily: { mono: ['Fira Code', 'monospace'], sans: ['Fira Sans', 'sans-serif'] }",
+      "category": "Mono + Sans"
+    },
+    "key_effects": "Rounded corners (16-24px), organic curves (border-radius variations), natural shadows, flowing SVG shapes",
+    "anti_patterns": "Generic design + Ignored accessibility + AI purple/pink gradients",
+    "decision_rules": {
+      "must_have": [
+        "constraint:sensor-dashboard"
+      ],
+      "if_crop_focused": [
+        "constraint:add-health-indicators"
+      ]
+    },
+    "activated_rules": [
+      {
+        "condition": "must_have",
+        "actions": [
+          "constraint:sensor-dashboard"
+        ]
+      }
+    ],
+    "constraints": [
+      "sensor-dashboard"
+    ],
+    "reasoning_default": false,
+    "source_identities": {
+      "product": "Agriculture/Farm Tech",
+      "reasoning": "Agriculture/Farm Tech",
+      "style": "organic-biophilic",
+      "color": "Agriculture/Farm Tech",
+      "typography": "Dashboard Data",
+      "landing": "Feature-Rich Showcase"
+    },
+    "color_mode": "light",
+    "source_derivations": {
+      "color_mode": null
+    },
+    "severity": "MEDIUM",
+    "dials": {
+      "variance": 6,
+      "variance_label": "Balanced / Modern",
+      "motion": 8,
+      "motion_label": "Complex",
+      "density": 7,
+      "density_label": "Standard"
+    },
+    "motion_snippet": {
+      "Category": "Page Transition",
+      "Intensity Tier": "Complex",
+      "Trigger": "route change",
+      "Duration": "500-800ms",
+      "Easing": "expo.inOut",
+      "GSAP Snippet": "const state = Flip.getState('.hero-image'); navigate(); Flip.from(state, { duration: 0.6, ease: 'expo.inOut', absolute: true, zIndex: 100 });",
+      "Framework Notes": "Requires the GSAP Flip plugin; the 'from' and 'to' route must render the same element with a shared data-flip-id; Use matchMedia('(prefers-reduced-motion: reduce)') to skip non-essential motion and render the final state immediately",
+      "Do": "Verify the shared element exists in both DOM states before calling Flip.from to avoid a silent no-op",
+      "Don't": "Don't use shared-element transitions across more than one element pair per navigation; compounding Flips are hard to time correctly",
+      "Performance Notes": "Flip recalculates layout (FLIP technique) so test on low-end devices for jank"
+    },
+    "spacing_scale": {
+      "xs": "4px",
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "32px",
+      "2xl": "48px",
+      "3xl": "64px"
+    }
+  },
+  "persistence": null
+}

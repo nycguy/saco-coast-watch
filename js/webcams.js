@@ -2,6 +2,7 @@
    and hls.js elsewhere, with the generated same-origin still retained only as a fallback. */
 (function(){
   'use strict';
+  const dataPath=path=>document.documentElement.dataset.prototype==='true'?'../'+path:path;
   const stream='https://stage-ams.srv.axds.co/stream/adaptive/neracoos/ferrybeach_north/hls.m3u8';
   const ferryPreview=document.getElementById('ferryPreview');
   const ferryPreviewImage=document.getElementById('ferryPreviewImage');
@@ -86,7 +87,7 @@
     for(const [label,value] of rows){const d=document.createElement('div'),span=document.createElement('span'),strong=document.createElement('strong');span.textContent=label;strong.textContent=value;d.append(span,strong);ferryArchiveContext.append(d);}
   }
   function archiveImageUrl(frame){
-    return 'data/webcams/ferry-history/'+encodeURIComponent(frame.file)+'?v='+encodeURIComponent(frame.captured_at||'');
+    return dataPath('data/webcams/ferry-history/')+encodeURIComponent(frame.file)+'?v='+encodeURIComponent(frame.captured_at||'');
   }
   function plainArchiveReason(value){
     return String(value||'')
@@ -156,7 +157,7 @@
   async function loadFerryArchive(){
     if(!ferryArchive)return;
     try{
-      const r=await fetch('data/webcams/ferry-history/index.json?t='+Date.now(),{cache:'no-store'});
+      const r=await fetch(dataPath('data/webcams/ferry-history/index.json')+'?t='+Date.now(),{cache:'no-store'});
       if(!r.ok){if(r.status===404){ferryArchive.hidden=true;if(ferryArchiveStatus){ferryArchiveStatus.hidden=false;ferryArchiveStatus.textContent='Saved event-image archive is not available. The live camera remains available.';}return;}throw Error('archive manifest HTTP '+r.status);}
       const doc=await r.json();
       const archive=SacoPresentation.recentArchiveFrames(doc,Date.now());archiveFrames=archive.frames;

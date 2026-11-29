@@ -1,27 +1,33 @@
 {
   "schema_version": 1,
-  "framework_version": "0.1.0",
+  "framework_version": "1.0.0",
   "repository": "nycguy/saco-coast-watch",
-  "branch": "main",
-  "code_sha": "f9f69a522128ef602e3cf435de496b2fb5d4827b",
-  "status": "p1_review_ready",
+  "branch": "phase4/sacocast-freshness-incident",
+  "code_sha": "b5daee54ffa2b4aa6cf36b358afc61afa801e1ad",
+  "status": "phase4_freshness_incident_diagnosed_review_ready",
   "acceptance": [
-    "P0 independent delivery verified on exact published revision and browser-facing URL",
-    "Keep scheduled health checks without a pre-publish code-push race",
-    "Keep production behavior and Worker/D1 release unchanged"
+    "P0 independent delivery remains verified on exact published revisions and browser-facing URLs",
+    "P1 removed the pre-publish code-push health race",
+    "Phase 4 verified the 102.6-minute manifest failure was a real stale-data condition caused by multi-hour GitHub schedule omissions",
+    "All seven public delivery datasets, their hashes and their source-specific freshness metadata were present",
+    "Monitoring, thresholds, independent delivery, Pages fallback and Worker/D1 production behavior remain unchanged"
   ],
   "tests": [
-    "2026-11-28: P0 production run 46179772955 passed browser smoke, Pages and live verification, and seven-dataset data checks",
-    "2026-11-28: P1 local Python 163, Node 220, syntax and artifact checks passed; local Chromium stage unavailable in Work runtime"
+    "2026-11-28: release run 46202541597 passed Python, Node, browser, Pages, live and seven-dataset checks at b5daee54ffa2b4aa6cf36b358afc61afa801e1ad",
+    "2026-11-29: scheduled refresh 46230366332 succeeded and published data-delivery commit 9062e19eb527660673371d2772b5ff773719ff66",
+    "2026-11-29: health run 46238016582 correctly failed because manifest 261afce81128cf99 was 102.6 minutes old against a 30-minute limit",
+    "2026-11-29: incident review verified multi-hour gaps in refresh, history and health scheduled-run creation; no authentication, publication, hash, timestamp, concurrency or monitoring defect was found"
   ],
   "deployment": {
-    "status": "verified_p0",
-    "revision": "f9f69a522128ef602e3cf435de496b2fb5d4827b",
-    "live_verified_at": "2026-11-28T19:16:19Z"
+    "status": "unchanged_last_known_good_with_stale_data_incident",
+    "revision": "b5daee54ffa2b4aa6cf36b358afc61afa801e1ad",
+    "live_verified_at": "2026-11-28T23:42:36Z"
   },
   "blockers": [
-    "Actual automatic skill activation in a fresh Codex Cloud session remains unverified",
+    "GitHub scheduled Actions have not delivered the declared 10-minute refresh cadence; recent observed gaps were approximately 326 to 542 minutes",
+    "A reliable sub-hour freshness objective requires an owner-approved independent scheduling/publication architecture and the existing production release gates",
+    "Automatic repository-local skill activation remains unverified and is not a correctness dependency",
     "Physical iPhone PWA safe-area behavior remains unverified"
   ],
-  "next_action": "Review docs/UI_AUDIT_2026-11-28.md before changing UI; compare this state to Git HEAD and verify the health workflow change on the exact release run."
+  "next_action": "Owner decision: retain GitHub scheduling as best-effort with explicit degraded-service signaling, or authorize design of a zero-cost independent scheduler/publication path with a defined freshness objective. Do not raise freshness thresholds to hide the incident."
 }

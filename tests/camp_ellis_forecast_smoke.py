@@ -41,7 +41,7 @@ def main():
             assert page.locator("#campEllisPanel").is_visible()
             assert "Official NWS point forecast" in page.locator("#campEllisForecastState").inner_text()
             assert "not an observed beach condition" in page.locator("#campEllisPanel").inner_text()
-            assert "Official Forecast" in page.locator("#campEllisStatus").inner_text()
+            assert "Official Forecast" in " ".join(page.locator("#campEllisStatus").inner_text().split())
             page.locator(".camp-ellis-limitations > summary").click()
             assert "does not add offshore wave height" in page.locator(".camp-ellis-limitations").inner_text()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), ("horizontal overflow", width)

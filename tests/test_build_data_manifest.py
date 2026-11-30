@@ -22,6 +22,7 @@ class DataManifestTests(unittest.TestCase):
             "data/wind.json": {"generated_at": stamp, "stations": {}},
             "data/coastal-alerts.json": {"generatedAt": stamp, "features": []},
             "data/hazards.json": {"schema_version": 1, "active_modes": [], "alerts": [], "marine_alerts": [], "hourly": [], "hourly_full": [], "errors": {}},
+            "data/wave-runup.json": {"schema_version": 1, "generated_at": stamp, "source_status": {"status": "unavailable"}, "measurement": {"vertical_datum": "Mean Lower Low Water (MLLW)"}, "series": []},
             "data/coastal-briefing.json": {"schema_version": 2, "generated_at": stamp, "current_snapshot": {}},
             "data/coastal-history.json": {"schema_version": 2, "generated_at": stamp, "thresholds_ft_mllw": {"minor": 12.0, "moderate": 13.0, "major": 14.0}, "snapshots": [{"snapshot_at": stamp}]},
             "data/webcams/webcams.json": {"schema_version": 1, "generated_at": stamp, "cameras": {}},
@@ -39,7 +40,7 @@ class DataManifestTests(unittest.TestCase):
         out = self.root / "current/manifest.json"
         manifest = MOD.build(self.data, out, "2026-11-27T03:01:00Z")
         self.assertEqual(manifest["manifest_schema_version"], 1)
-        self.assertEqual(len(manifest["datasets"]), 7)
+        self.assertEqual(len(manifest["datasets"]), 8)
         self.assertEqual(manifest["datasets"]["data/hazards.json"]["path"], "current/data/hazards.json")
         self.assertEqual(len(manifest["datasets"]["data/wind.json"]["sha256"]), 64)
         self.assertEqual(json.loads(out.read_text())["publication_id"], manifest["publication_id"])

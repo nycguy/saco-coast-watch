@@ -61,7 +61,7 @@ def verify(root):
             missing.append('manifest.webmanifest -> display must be standalone for iPhone Web Push')
     if (root / 'index.html').is_file() and 'js/push-ui.mjs' not in (root / 'index.html').read_text(encoding='utf-8'):
         missing.append('index.html -> notification controls script js/push-ui.mjs')
-    data_assets = ('data/wind.json', 'data/coastal-alerts.json', 'data/hazards.json', 'data/coastal-briefing.json', 'data/coastal-history.json', 'data/webcams/webcams.json', 'eastcast/data/snapshot.json')
+    data_assets = ('data/wind.json', 'data/coastal-alerts.json', 'data/hazards.json', 'data/wave-runup.json', 'data/coastal-briefing.json', 'data/coastal-history.json', 'data/webcams/webcams.json', 'eastcast/data/snapshot.json')
     for asset in data_assets:
         if not (root / asset).is_file():
             missing.append(asset)
@@ -92,6 +92,11 @@ def verify(root):
     require(hazards.get('schema_version') == 1, 'data/hazards.json -> unsupported schema version')
     require(all(isinstance(hazards.get(key), list) for key in ('active_modes', 'alerts', 'marine_alerts', 'hourly', 'hourly_full')), 'data/hazards.json -> required hazard collections have invalid shapes')
     require(isinstance(hazards.get('errors'), dict), 'data/hazards.json -> errors must preserve source-health details')
+    camp_ellis = documents.get('data/wave-runup.json', {})
+    require(camp_ellis.get('schema_version') == 1, 'data/wave-runup.json -> unsupported schema version')
+    require(isinstance(camp_ellis.get('source_status'), dict), 'data/wave-runup.json -> source status is required')
+    require(isinstance(camp_ellis.get('series'), list), 'data/wave-runup.json -> series must be a list')
+    require((camp_ellis.get('measurement') or {}).get('vertical_datum') == 'Mean Lower Low Water (MLLW)', 'data/wave-runup.json -> MLLW datum is required')
     briefing = documents.get('data/coastal-briefing.json', {})
     require(briefing.get('schema_version') == 2, 'data/coastal-briefing.json -> unsupported schema version')
     require(isinstance(briefing.get('current_snapshot'), dict), 'data/coastal-briefing.json -> current_snapshot must be an object')

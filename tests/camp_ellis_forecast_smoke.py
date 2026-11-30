@@ -39,7 +39,7 @@ def main():
             page.goto(BASE, wait_until="domcontentloaded", timeout=30000)
             page.wait_for_function("document.querySelector('#campEllisPeak')?.textContent.includes('11.2')", timeout=20000)
             assert page.locator("#campEllisPanel").is_visible()
-            assert "Official NWS forecast" in page.locator("#campEllisForecastState").inner_text()
+            assert "Official NWS point forecast" in page.locator("#campEllisForecastState").inner_text()
             assert "not an observed beach condition" in page.locator("#campEllisPanel").inner_text()
             assert page.locator("#campEllisStatus").inner_text() == "Official Forecast"
             page.locator(".camp-ellis-limitations > summary").click()

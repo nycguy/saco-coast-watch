@@ -66,6 +66,7 @@ class FrontendArchitectureTests(unittest.TestCase):
   self.assertIn('loadCampEllisForecast()',app)
   self.assertIn('campEllisPanel',html)
   self.assertLess(html.index('aria-label="Portland Water-Level Status"'), html.index('id="campEllisPanel"'))
+  self.assertLess(app.index('status,metrics,campEllis,brief'), app.index('brief,chart,intel'))
   self.assertIn('async function loadHazards()',hazards)
   self.assertIn('eventPeakSummary',html)
   self.assertIn('eventWhyList',html)

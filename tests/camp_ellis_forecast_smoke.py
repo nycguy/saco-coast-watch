@@ -49,7 +49,7 @@ def main():
                 "badge_class": badge.get_attribute("class"),
             }
             page.locator(".camp-ellis-limitations > summary").click()
-            assert "does not add offshore wave height" in page.locator(".camp-ellis-limitations").inner_text()
+            assert "does not publish separate tide" in page.locator(".camp-ellis-limitations").inner_text()
             assert page.evaluate("document.querySelector('#conditions').compareDocumentPosition(document.querySelector('#officialAlerts')) & Node.DOCUMENT_POSITION_FOLLOWING")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), ("horizontal overflow", width)
             page.close()

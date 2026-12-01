@@ -88,7 +88,7 @@ function renderBriefing(){
  $('briefFull24').textContent=b.next_24h?.text||'Next-24-hour guidance unavailable.';
  $('briefFull72').textContent=b.next_72h?.text||'Next-72-hour guidance unavailable.';
  const camp24=campEllisBriefingText(24),camp72=campEllisBriefingText(72);
- if(camp24){$('briefNext').textContent+=camp24;$('briefFull24').textContent+=camp24;}
+ if(camp24)$('briefFull24').textContent+=camp24;
  if(camp72)$('briefFull72').textContent+=camp72;
  renderBriefingPriorities(b.priorities);
  $('briefCurrentStatus').textContent=briefingCurrentStatus(b);

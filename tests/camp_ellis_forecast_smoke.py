@@ -14,7 +14,7 @@ def fixture():
     issued = datetime.now(timezone.utc).replace(second=0, microsecond=0)
     points = [
         {"time": (issued + timedelta(hours=offset)).isoformat().replace("+00:00", "Z"), "total_water_ft_mllw": value}
-        for offset, value in ((0, 9.8), (1, 10.4), (2, 11.2), (3, 10.7))
+        for offset, value in ((-4, 13.0), (0, 9.8), (1, 10.4), (2, 11.2), (3, 10.7))
     ]
     return {
         "schema_version": 1,
@@ -24,7 +24,7 @@ def fixture():
         "site": {"id": "CAMP_ELLIS_SPLASHOVER"},
         "measurement": {"vertical_datum": "Mean Lower Low Water (MLLW)"},
         "series": points,
-        "summary": {"peak_ft_mllw": 11.2, "peak_at": points[2]["time"], "forecast_hours": 4},
+        "summary": {"peak_ft_mllw": 13.0, "peak_at": points[0]["time"], "forecast_hours": 5},
     }
 
 
@@ -39,15 +39,18 @@ def main():
             page.goto(BASE, wait_until="domcontentloaded", timeout=30000)
             page.wait_for_function("document.querySelector('#campEllisPeak')?.textContent.includes('11.2')", timeout=20000)
             assert page.locator("#campEllisPanel").is_visible()
-            assert "Official NWS point forecast" in page.locator("#campEllisForecastState").inner_text()
+            assert "NWS Gray forecast" in page.locator("#campEllisForecastState").inner_text()
+            assert "13.0" not in page.locator("#campEllisPeak").inner_text()
+            assert page.locator("#campEllisNext24").inner_text().strip().startswith("11.2")
             assert "not an observed beach condition" in page.locator("#campEllisPanel").inner_text()
             badge = page.locator("#campEllisStatus")
-            assert "ok" in (badge.get_attribute("class") or "").split(), {
+            assert "official" in (badge.get_attribute("class") or "").split(), {
                 "badge_text": badge.text_content(),
                 "badge_class": badge.get_attribute("class"),
             }
             page.locator(".camp-ellis-limitations > summary").click()
             assert "does not add offshore wave height" in page.locator(".camp-ellis-limitations").inner_text()
+            assert page.evaluate("document.querySelector('#conditions').compareDocumentPosition(document.querySelector('#officialAlerts')) & Node.DOCUMENT_POSITION_FOLLOWING")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), ("horizontal overflow", width)
             page.close()
         browser.close()

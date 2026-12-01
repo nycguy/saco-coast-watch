@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-release="20261130-coastal-impact-1">
+<html lang="en" data-release="20261201-coastal-intel-2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -9,13 +9,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="SacoCast">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest?v=20261130-coastal-impact-1">
+<link rel="manifest" href="manifest.webmanifest?v=20261201-coastal-intel-2">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <meta name="description" content="SacoCast provides live coastal water levels, NOAA model guidance, flood alerts, tides, weather and local coastal intelligence for Saco Bay and southern Maine.">
 <title>SacoCast | Saco Bay Coastal Conditions</title>
-<link rel="stylesheet" href="css/app.css?v=20261130-coastal-impact-1"><link rel="stylesheet" href="css/header-weather.css?v=20261130-coastal-impact-1"><link rel="stylesheet" href="css/product.css?v=20261130-coastal-impact-1"><link rel="stylesheet" href="css/uiux-pro-max.css?v=20261130-coastal-impact-1">
+<link rel="stylesheet" href="css/app.css?v=20261201-coastal-intel-2"><link rel="stylesheet" href="css/header-weather.css?v=20261201-coastal-intel-2"><link rel="stylesheet" href="css/product.css?v=20261201-coastal-intel-2"><link rel="stylesheet" href="css/uiux-pro-max.css?v=20261201-coastal-intel-2">
 </head>
 <body>
 <div class="uiux-ambient" aria-hidden="true"><span class="uiux-glow uiux-glow-one"></span><span class="uiux-glow uiux-glow-two"></span><span class="uiux-wave uiux-wave-one"></span><span class="uiux-wave uiux-wave-two"></span></div>
@@ -103,9 +103,10 @@
 </section>
 <section class="panel status" aria-live="polite" aria-label="Portland Water-Level Status"><div class="statuscopy"><div class="statusbadge" id="statusIcon">≈</div><div><div class="status-scope">Portland Water-Level Status</div><h3 id="statusHeading">Checking Coastal Water Levels</h3><p id="statusDescription">The status below uses Portland's published flood thresholds and live/model values only when available.</p></div></div><a class="btn" target="_blank" rel="noopener noreferrer" href="https://tidesandcurrents.noaa.gov/inundationdb/index.html?id=8418150">NOAA flood dashboard ↗</a></section>
 <section class="panel camp-ellis-panel" id="campEllisPanel" aria-labelledby="campEllisHeading">
-<div class="section-head"><div><div class="eyebrow">Camp Ellis forecast point</div><h3 id="campEllisHeading">NWS Total Water Level Forecast</h3><div class="sub">Official NWS forecast at the Camp Ellis wave-runup site. It is not an observed beach condition or a property flood-depth forecast.</div></div><a class="mini-link" href="https://forecast.weather.gov/product.php?issuedby=GYX&amp;product=RR9&amp;site=GYX" target="_blank" rel="noopener noreferrer">Open NWS RR9 ↗</a></div>
-<div class="camp-ellis-grid"><div><span>Highest Forecast Value</span><strong id="campEllisPeak">--<em> ft</em></strong><small id="campEllisPeakTime">Loading NWS forecast…</small></div><div><span>Data Status</span><strong class="camp-ellis-state" id="campEllisForecastState">Checking NWS Gray’s site-specific forecast…</strong><small><span class="badge" id="campEllisStatus">WAITING</span></small></div></div>
-<details class="camp-ellis-limitations"><summary>How to use this forecast</summary><p>RR9 is headed <strong>Total Water Level Forecast</strong> and uses feet above MLLW. It provides hourly values at a single NWS point. The published product does not break the value into tide, surge, wave setup, or runup components, so SacoCast does not add offshore wave height to it or call it a standalone run-up height.</p><p>NWS says these tables are not valid for long-period swell events, and that wave action can cause impacts before established flood-category water levels are reached. This point does not establish conditions at Ferry Beach, Old Orchard Beach, Pine Point, or an individual property.</p></details>
+<div class="section-head"><div><div class="eyebrow">Camp Ellis forecast point</div><h3 id="campEllisHeading">NWS Total Water Level Forecast</h3><div class="sub">Official NWS Gray guidance for the Camp Ellis wave-runup site. It is not an observed beach condition or a property flood-depth forecast.</div></div><a class="mini-link" href="https://forecast.weather.gov/product.php?issuedby=GYX&amp;product=RR9&amp;site=GYX" target="_blank" rel="noopener noreferrer">Open NWS Forecast ↗</a></div>
+<div class="camp-ellis-grid"><div><span>Next 72-Hour Maximum</span><strong id="campEllisPeak">--<em> ft MLLW</em></strong><small id="campEllisPeakTime">Loading NWS forecast…</small></div><div><span>Next 24-Hour Maximum</span><strong id="campEllisNext24">--<em> ft MLLW</em></strong><small id="campEllisNext24Time">Waiting for future forecast hours</small></div><div><span>Forecast Status</span><strong class="camp-ellis-state" id="campEllisForecastState">Checking NWS Gray’s site-specific forecast…</strong><small><span class="badge" id="campEllisStatus">WAITING</span><span id="campEllisFreshness" class="camp-ellis-freshness"></span></small></div></div>
+<div class="camp-ellis-chart-wrap"><svg id="campEllisChart" role="img" aria-label="Camp Ellis NWS total water level forecast, with elapsed and upcoming hours distinguished" viewBox="0 0 920 230" preserveAspectRatio="none"><text x="460" y="115" text-anchor="middle">Loading NWS forecast…</text></svg><p class="camp-ellis-chart-note" id="campEllisChartNote">Upcoming values are highlighted. The chart preserves elapsed forecast hours for context.</p></div>
+<details class="camp-ellis-limitations"><summary>How to use this forecast</summary><p>RR9 publishes one hourly <strong>total water level</strong> series in feet above MLLW at the Camp Ellis forecast point. It does not publish separate tide, storm surge, wave setup, or wave runup components, so SacoCast does not invent a decomposition or add offshore wave height to this value.</p><p>NWS says the tables are not valid for long-period swell events and that wave action can cause impacts before established flood-category water levels are reached. This point does not establish conditions at Ferry Beach, Old Orchard Beach, Pine Point, or an individual property.</p></details>
 </section>
 <section class="panel coastal-intelligence" aria-labelledby="coastalIntelligenceHeading">
 <div class="section-head"><div><h3 id="coastalIntelligenceHeading">Upcoming Coastal Conditions</h3></div></div>
@@ -313,26 +314,26 @@ allowfullscreen></iframe>
 </div>
 </dialog>
 <footer class="footer"><div class="shell footin"><span><a href="alerts-privacy.html">Privacy</a> · <a href="alerts-terms.html">Notification Terms</a><br>Independent dashboard using NOAA / NWS public data. Not affiliated with, endorsed by, or a substitute for NOAA or emergency management.</span><span>Station 8418150 · ft MLLW · America/New_York · Automatically checks for updates every 60 seconds while active</span></div></footer>
-<script src="js/vendor/leaflet-1.9.4.js?v=20261130-coastal-impact-1"></script>
-<script src="js/config.js?v=20261130-coastal-impact-1"></script>
-<script src="js/presentation.js?v=20261130-coastal-impact-1"></script>
-<script src="js/marine.js?v=20261130-coastal-impact-1"></script>
-<script src="js/data.js?v=20261130-coastal-impact-1"></script>
-<script src="js/weather.js?v=20261130-coastal-impact-1"></script>
-<script src="js/water-levels.js?v=20261130-coastal-impact-1"></script>
-<script src="js/intelligence.js?v=20261130-coastal-impact-1"></script>
-<script src="js/wave-runup.js?v=20261130-coastal-impact-1"></script>
-<script src="js/coastal-events.js?v=20261130-coastal-impact-1"></script>
-<script src="js/alerts.js?v=20261130-coastal-impact-1"></script>
-<script src="js/chart.js?v=20261130-coastal-impact-1"></script>
-<script src="js/hazards.js?v=20261130-coastal-impact-1"></script>
-<script src="js/briefing.js?v=20261130-coastal-impact-1"></script>
-<script src="js/app.js?v=20261130-coastal-impact-1"></script><script src="js/header-weather.js?v=20261130-coastal-impact-1"></script>
-<script src="js/map.js?v=20261130-coastal-impact-1"></script>
-<script src="js/webcams.js?v=20261130-coastal-impact-1"></script>
-<script type="module" src="js/abellona-player.mjs?v=20261130-coastal-impact-1"></script>
-<script src="js/disclosures.js?v=20261130-coastal-impact-1"></script>
-<script src="js/icons.js?v=20261130-coastal-impact-1"></script>
-<script src="js/uiux-pro-max.js?v=20261130-coastal-impact-1"></script>
-<script type="module" src="js/push-ui.mjs?v=20261130-coastal-impact-1"></script>
+<script src="js/vendor/leaflet-1.9.4.js?v=20261201-coastal-intel-2"></script>
+<script src="js/config.js?v=20261201-coastal-intel-2"></script>
+<script src="js/presentation.js?v=20261201-coastal-intel-2"></script>
+<script src="js/marine.js?v=20261201-coastal-intel-2"></script>
+<script src="js/data.js?v=20261201-coastal-intel-2"></script>
+<script src="js/weather.js?v=20261201-coastal-intel-2"></script>
+<script src="js/water-levels.js?v=20261201-coastal-intel-2"></script>
+<script src="js/intelligence.js?v=20261201-coastal-intel-2"></script>
+<script src="js/wave-runup.js?v=20261201-coastal-intel-2"></script>
+<script src="js/coastal-events.js?v=20261201-coastal-intel-2"></script>
+<script src="js/alerts.js?v=20261201-coastal-intel-2"></script>
+<script src="js/chart.js?v=20261201-coastal-intel-2"></script>
+<script src="js/hazards.js?v=20261201-coastal-intel-2"></script>
+<script src="js/briefing.js?v=20261201-coastal-intel-2"></script>
+<script src="js/app.js?v=20261201-coastal-intel-2"></script><script src="js/header-weather.js?v=20261201-coastal-intel-2"></script>
+<script src="js/map.js?v=20261201-coastal-intel-2"></script>
+<script src="js/webcams.js?v=20261201-coastal-intel-2"></script>
+<script type="module" src="js/abellona-player.mjs?v=20261201-coastal-intel-2"></script>
+<script src="js/disclosures.js?v=20261201-coastal-intel-2"></script>
+<script src="js/icons.js?v=20261201-coastal-intel-2"></script>
+<script src="js/uiux-pro-max.js?v=20261201-coastal-intel-2"></script>
+<script type="module" src="js/push-ui.mjs?v=20261201-coastal-intel-2"></script>
 </body></html>

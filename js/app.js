@@ -5,7 +5,9 @@ function arrangeDashboard(){
  if(!main)return;
  // Stable document order matches the visual and keyboard reading order.
  const intro=document.querySelector('.intro'),notice=$('notice'),focus=$('stormModePanel'),timeline=$('impactTimelinePanel'),winter=$('winterWeatherPanel'),tropical=$('tropicalPanel');
- for(const section of [alerts,notice,intro,focus,timeline,winter,tropical,status,metrics,campEllis,brief,chart,intel,hub,weather,history,tools])if(section)main.append(section);
+ // Current conditions are the first substantive dashboard content. Keep
+ // official alerts prominent, but after users can orient themselves.
+ for(const section of [intro,notice,focus,timeline,winter,tropical,status,metrics,campEllis,brief,chart,intel,alerts,hub,weather,history,tools])if(section)main.append(section);
  const toolGrid=tools?.querySelector('.coastal-tools-grid');
  const groups=[['tideTools','Tides & Calendar',['.tablepanel','.calendar-panel']],['mapTools','Coastal Alert Map',['.coastal-map-panel']],['comparisonTools','January 2024 Gauge Reference',['.comparison-panel']],['sourceTools','Data Sources',['.sources']]];
  for(const [id,label,selectors] of groups){

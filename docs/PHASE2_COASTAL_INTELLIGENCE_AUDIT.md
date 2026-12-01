@@ -47,31 +47,31 @@ Authoritative references:
 | Requirement area | Research complete | Source validated | Implemented | Tested | Deployed | Production verified | Status |
 |---|---:|---:|---:|---:|---:|---:|---|
 | Recover prior assignment and audit maintained baseline | Yes | Yes | Yes | Yes | N/A | Yes | Complete for checkpoint |
-| Current Conditions first at runtime | Yes | N/A | Yes | Yes | No | No | Awaiting release |
-| Camp Ellis past-versus-future peak correction | Yes | Yes | Yes | Yes | No | No | Awaiting release |
-| Camp Ellis issue, freshness and coverage disclosure | Yes | Yes | Yes | Yes | No | No | Awaiting release |
+| Current Conditions first at runtime | Yes | N/A | Yes | Yes | Yes | Yes | Complete on 67fa45c |
+| Camp Ellis past-versus-future peak correction | Yes | Yes | Yes | Yes | Yes | Yes | Complete on 67fa45c |
+| Camp Ellis issue, freshness and coverage disclosure | Yes | Yes | Yes | Yes | Yes | Yes | Complete on 67fa45c |
 | RR9 full supported time series | Yes | Yes | Existing parser retained and reviewed | Yes | Existing release | Existing feed verified | Complete for current RR9 scope |
-| Camp Ellis total-water visualization | Yes | Yes | Yes | Yes | No | No | Awaiting release |
+| Camp Ellis total-water visualization | Yes | Yes | Yes | Yes | Yes | Yes | Complete on 67fa45c |
 | Tide, gauge, OFS, NDBC, NWS alert and fixed-window history feeds | Existing research | Yes | Existing baseline | 166 Python + 221 Node tests | Existing release | Existing live evidence | Existing capability, regression checked |
 | Location-specific exposure comparison | Partial | Partial | No | No | No | No | Unsupported without validated location model; do not fabricate |
 | Independent RR9 tide/surge/setup/runup decomposition | No, unavailable in RR9 | No | No | N/A | N/A | N/A | Blocked by source capability |
 | Multi-beach property-level inundation/depth | No | No | No | N/A | N/A | N/A | Unsupported without validated elevation/model inputs |
 | Historical RR9 archive backfill | Partial | Latest product only validated | No new backfill | Existing history tests | Existing capture | Existing captured history | Remaining work |
-| Briefing integration of Camp Ellis series | Partial | Yes | Not yet | Existing briefing suite | No | No | Remaining work |
-| Production artifact and live verification for this increment | Yes | N/A | Built validation artifact | Non-browser checks pass | No | No | Pending commit/release |
+| Briefing integration of Camp Ellis series | Yes | Yes | Yes, expanded 24/72-hour briefing | Yes | Yes | Yes | Complete on 67fa45c |
+| Production artifact and live verification for this increment | Yes | N/A | Built validation artifact | Hosted browser and artifact checks pass | Yes | Yes | Complete on 67fa45c; workflow 46548253719 |
 
 ## Validation record
+
+The corrected release was published from `67fa45c94950a47e5fa12092e7c54a41b9038b42`. Hosted workflow `46548253719` passed browser smoke, Pages publication, live production verification, deployed UI audit screenshots and independent browser-facing data verification. A prior attempt exposed a genuine compactness regression in the dashboard briefing; the Camp Ellis narrative was moved to the expanded briefing view and the corrected release passed.
 
 - Python suite: 166 tests passed.
 - Node and alert suites: 221 tests passed.
 - JavaScript syntax checks passed for changed modules.
 - Assembled validation artifact passed `verify_site_artifact.py`.
-- Managed Playwright browser smoke is currently blocked because the pinned Chromium 1234 binary is absent and the permitted CDN returned HTTP 403. No assertion was weakened. Live visual verification remains a release gate.
+- Local managed Playwright browser smoke remains unavailable because the pinned Chromium 1234 binary is absent and the permitted CDN returned HTTP 403. Hosted browser smoke and live visual verification passed; no assertion was weakened.
 
 ## Remaining exact actions
 
-1. Complete the repository-local full validation in an environment with the managed Chromium binary or permitted browser download.
-2. Commit the tested implementation and this audit/checkpoint to `main`.
-3. Monitor the Pages workflow through completion and verify the published artifact and live desktop/iPhone layouts.
-4. Integrate Camp Ellis future-window summaries into the fixed-window Coastal Briefing, retaining source distinctions.
-5. Continue source research for USGS coastal-change guidance and location-specific exposure only where validated inputs and uncertainty support a production feature.
+1. Test physical iPhone safe-area/PWA behavior on an actual device.
+2. Continue source research for USGS coastal-change guidance and location-specific exposure only where validated inputs and uncertainty support a production feature.
+3. Develop historical RR9 edition capture and event comparison without confusing archived forecasts with observations.

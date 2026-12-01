@@ -2,30 +2,34 @@
   "schema_version": 1,
   "framework_version": "0.1.0",
   "repository": "nycguy/saco-coast-watch",
-  "branch": "uiux-pro-max-saco-prototype",
-  "code_sha": "9f247b55a17a417cefb14b27e36d586d0e4158d0",
-  "status": "uiux_integrated_review_ready",
+  "branch": "main",
+  "code_sha": "377d00e00b77f90a3664d5934ee8d255af88d9e4",
+  "status": "phase2-camp-ellis-release-pending",
   "acceptance": [
     "P0 independent delivery verified on exact published revision and browser-facing URL",
     "Keep scheduled health checks without a pre-publish code-push race",
-    "Keep production behavior and Worker/D1 release unchanged"
+    "Keep production behavior and Worker/D1 release unchanged",
+    "Current conditions are first at runtime",
+    "Camp Ellis next-24h and next-72h peaks exclude elapsed forecast hours",
+    "RR9 limitations are disclosed without invented component decomposition"
   ],
   "tests": [
     "2026-11-28: P0 production run 46179772955 passed browser smoke, Pages and live verification, and seven-dataset data checks",
     "2026-11-28: P1 local Python 163, Node 220, syntax and artifact checks passed; local Chromium stage unavailable in Work runtime",
     "2026-11-29: UI/UX Pro Max prototype passed Node syntax, Playwright desktop 1363px and mobile 390px layout checks, generated-feed fallback checks, and screenshots; full local validation Python 163, Node 28, artifact checks passed",
     "2026-11-29: Playwright Chromium v1234 installed in workspace; tide/OFS, responsive/accessibility (320-1440px), weather-alert responsive, and push UI smoke passed; map smoke fetched 0/18 tiles and EastCast Leaflet initialization timed out"
-    ,"2026-11-29: Approved UI/UX layer integrated on isolated branch; main dashboard motion toggle and 390/1363 layouts passed; full prescribed validation reaches map smoke and stops only on blocked external OSM tiles"
+    ,"2026-11-29: Approved UI/UX layer integrated on isolated branch; main dashboard motion toggle and 390/1363 layouts passed; full prescribed validation reaches map smoke and stops only on blocked external OSM tiles",
+    "2026-12-01: Phase 2 Camp Ellis future-window logic, compact elapsed/upcoming chart, issue/freshness disclosure, runtime ordering regression and RR9 audit committed at 377d00e; Python 166 and Node/alert 221 passed; artifact verification passed"
   ],
   "deployment": {
-    "status": "verified_p0",
-    "revision": "f9f69a522128ef602e3cf435de496b2fb5d4827b",
-    "live_verified_at": "2026-11-28T19:16:19Z"
+    "status": "pending_phase2_release",
+    "revision": "377d00e0c1f7d1c18bb9a04fc32d07dbb3ab7fb0",
+    "live_verified_at": null
   },
   "blockers": [
     "Actual automatic skill activation in a fresh Codex Cloud session remains unverified",
     "Physical iPhone PWA safe-area behavior remains unverified",
     "External map-tile egress remains unavailable in this environment: map smoke reports loadedCount 0/18 and blankFraction 0.9876; EastCast map initialization consequently times out"
   ],
-  "next_action": "Review the integrated main dashboard on uiux-pro-max-saco-prototype; do not merge or deploy until the visual review is complete and map-tile validation is run in an environment with permitted OSM access."
+  "next_action": "Push 377d00e and the checkpoint to main, monitor Pages, then complete live desktop/iPhone verification; continue Coastal Briefing integration and validated location-specific research."
 }

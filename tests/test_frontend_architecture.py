@@ -52,6 +52,8 @@ class FrontendArchitectureTests(unittest.TestCase):
   self.assertIn('renderCoastalIntelligence()',app)
   self.assertIn('function renderChart()',chart)
   self.assertIn('function renderBriefing()',briefing)
+  self.assertIn('function campEllisBriefingText(hours)',briefing)
+  self.assertIn('official forecast-point total-water value',briefing)
   self.assertIn("L.map('coastalMap'",mapjs)
   self.assertIn('connectFerryLive();',webcams)
   self.assertIn('loadFerryArchive();',webcams)

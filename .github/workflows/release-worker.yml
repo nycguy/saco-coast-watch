@@ -242,6 +242,22 @@ jobs:
           npx wrangler d1 execute saco-coastal-alerts --remote --yes --command="SELECT COUNT(*) AS subscriber_count FROM subscribers" --json > /tmp/subscribers-after.json
           cd ..
           python3 scripts/verify_d1_schema.py --push-schema /tmp/d1-after.json --before /tmp/subscribers-before.json --after /tmp/subscribers-after.json
+      - name: Require the independent GitHub scheduler secret for an applied release
+        if: inputs.apply_migrations_and_deploy
+        working-directory: alerts
+        env:
+          SACOCAST_GITHUB_SCHEDULER_TOKEN: \${{ secrets.SACOCAST_GITHUB_SCHEDULER_TOKEN }}
+          CLOUDFLARE_API_TOKEN: \${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: \${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "\${SACOCAST_GITHUB_SCHEDULER_TOKEN}" || {
+            echo "Owner action required: configure SACOCAST_GITHUB_SCHEDULER_TOKEN as a GitHub Actions secret before applying the Worker release." >&2
+            exit 1
+          }
+          printf %s "\${SACOCAST_GITHUB_SCHEDULER_TOKEN}" | npx wrangler secret put SACOCAST_GITHUB_TOKEN
+          echo "Independent scheduler credential configured without printing its value."
+
       - name: Preserve or create VAPID identity, enable push, and deploy Worker
         if: inputs.apply_migrations_and_deploy
         working-directory: alerts

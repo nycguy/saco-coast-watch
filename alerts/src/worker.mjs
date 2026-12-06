@@ -6,6 +6,7 @@ import { decideAlert } from './threshold-state.mjs';
 import { THRESHOLD_SPECS, normalizeThresholdPreferences } from './threshold-preferences.mjs';
 import { linkDeviceThresholdSubscriber } from './push-device-store.mjs';
 import { syncLinkedThresholdDevices } from './email-device-sync.mjs';
+import { dispatchForCron, REFRESH_CRON } from './schedule-dispatch.mjs';
 // SacoCast alert Worker. Existing email behavior remains independent of browser push.
 // Push stays inert until its explicit runtime flags, VAPID pair, and additive D1 schema are ready.
 const NEEDED=["DB","PUBLIC_SITE","ALLOWED_ORIGIN","WORKER_PUBLIC_URL","FROM_EMAIL","SUPPORT_EMAIL","RESEND_API_KEY","TURNSTILE_SITE_KEY","TURNSTILE_SECRET","TOKEN_SECRET"];
@@ -667,8 +668,21 @@ export default{
       return json({error:"Not found; public signup and notifications are disabled."},404);
     }catch(e){console.error("Pilot Worker error",String(e));return json({error:"Service temporarily unavailable"},503);}
   },
-  async scheduled(_event,env,ctx){
+  async scheduled(event,env,ctx){
+    const cron=event?.cron||REFRESH_CRON;
+    // Cloudflare's independent Cron dispatches the public refresh/history events.
+    // The repository's GitHub schedules remain a backup path.
+    if(cron===REFRESH_CRON||cron==='*/15 * * * *'){
+      ctx.waitUntil(dispatchForCron(env,cron).then(result=>{
+        if(result.status==='failed')console.error('SacoCast repository dispatch failed',result.eventType,result.reason);
+        else if(result.status==='disabled')console.warn('SacoCast repository dispatch is disabled: scheduler token is not configured');
+        else console.log('SacoCast repository dispatch',result.eventType,result.status);
+        return result;
+      }));
+    }
     // Push processing fails independently; it must never prevent the existing email checker.
+    // The second Cron trigger is history-only and must not duplicate notification delivery.
+    if(cron!==REFRESH_CRON)return;
     const loadMeasurements=createThresholdMeasurementLoader();
     // Telemetry is best-effort: an absent migration must never stop delivery.
     const observe=async(channel,job)=>{

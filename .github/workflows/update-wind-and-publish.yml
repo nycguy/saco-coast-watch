@@ -5,6 +5,8 @@ on:
   schedule:
     - cron: '*/10 * * * *'
   workflow_dispatch:
+  repository_dispatch:
+    types: [sacocast-refresh]
 permissions:
   contents: write
   actions: read
@@ -35,10 +37,10 @@ jobs:
       - name: Retrieve NWS Camp Ellis total-water forecast
         run: python3 scripts/fetch_wave_runup.py
       - name: Test coastal history and briefing logic
-        if: github.event_name != 'schedule'
+        if: github.event_name != 'schedule' && github.event_name != 'repository_dispatch'
         run: python3 -m unittest discover -s tests -v
       - name: Validate adaptive front-end syntax
-        if: github.event_name != 'schedule'
+        if: github.event_name != 'schedule' && github.event_name != 'repository_dispatch'
         run: |
           for file in js/*.js js/*.mjs eastcast/*.mjs alerts/src/*.mjs; do node --check "$file"; done
           node --check push-sw.js
@@ -46,7 +48,7 @@ jobs:
       - name: Build fixed-window coastal briefing
         run: python3 scripts/fetch_briefing.py --history-input .history-store/data/history/coastal-history.json --output data/coastal-briefing.json --history-output data/coastal-history.json
       - name: Validate alert thresholds and backend syntax
-        if: github.event_name != 'schedule'
+        if: github.event_name != 'schedule' && github.event_name != 'repository_dispatch'
         run: node --test alerts/test/*.test.mjs
       - name: Capture current coastal webcam previews
         shell: bash
@@ -148,7 +150,7 @@ jobs:
           PY
           python3 -c "import json; d=json.load(open('dist/eastcast/data/snapshot.json')); assert d['schema_version']==2; assert 'summary' in d and 'alerts' in d and 'outlooks' in d; assert len(d.get('coastal_pulse',[])) >= 4; assert d.get('sources',{}).get('coastal_pulse',{}).get('ok')"
       - name: Browser map smoke test before publishing
-        if: github.event_name != 'schedule'
+        if: github.event_name != 'schedule' && github.event_name != 'repository_dispatch'
         run: |
           python3 -m venv /tmp/saco-map-venv
           /tmp/saco-map-venv/bin/python -m pip install --disable-pip-version-check -r tests/requirements-browser.txt
@@ -164,7 +166,7 @@ jobs:
           /tmp/saco-map-venv/bin/python tests/responsive_accessibility_smoke.py
           SACOCAST_ALERT_SCREENSHOT_DIR=ui-audit /tmp/saco-map-venv/bin/python tests/weather_alerts_smoke.py
       - name: Save map test screenshot
-        if: failure() && github.event_name != 'schedule'
+        if: failure() && github.event_name != 'schedule' && github.event_name != 'repository_dispatch'
         uses: actions/upload-artifact@v7.0.2
         with:
           name: dashboard-browser-test-images
@@ -206,7 +208,7 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5.0.1
       - name: Verify live production after Pages deployment
-        if: github.event_name != 'schedule'
+        if: github.event_name != 'schedule' && github.event_name != 'repository_dispatch'
         env:
           SACOCAST_SMOKE_URL: ${{ steps.deployment.outputs.page_url }}
           SACOCAST_LIVE_SMOKE: '1'
@@ -231,12 +233,12 @@ jobs:
           /tmp/saco-map-venv/bin/python tests/responsive_accessibility_smoke.py
           echo "Live Pages production verification passed."
       - name: Capture deployed UI audit screenshots
-        if: github.event_name != 'schedule'
+        if: github.event_name != 'schedule' && github.event_name != 'repository_dispatch'
         env:
           SACOCAST_SMOKE_URL: ${{ steps.deployment.outputs.page_url }}
         run: /tmp/saco-map-venv/bin/python tests/capture_ui_audit.py --base-url "$SACOCAST_SMOKE_URL" --output-dir ui-audit --prefix after
       - name: Retain before and after UI audit screenshots
-        if: github.event_name != 'schedule'
+        if: github.event_name != 'schedule' && github.event_name != 'repository_dispatch'
         uses: actions/upload-artifact@v7.0.2
         with:
           name: sacocast-ui-audit-before-after

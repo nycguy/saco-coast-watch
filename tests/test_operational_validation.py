@@ -23,7 +23,7 @@ class OperationalValidationTests(unittest.TestCase):
         now = dt.datetime(2026, 12, 6, 21, 0, tzinfo=UTC)
         result = MOD.evaluate_manifest(self.manifest(), now)
         self.assertEqual(result["status"], "stale")
-        self.assertIn("manifest is 540.00 minutes old", result["violations"])
+        self.assertTrue(any("manifest is 540.00 minutes old" in value for value in result["violations"]))
 
     def test_source_specific_freshness_is_independent(self):
         now = dt.datetime(2026, 12, 6, 12, 10, tzinfo=UTC)

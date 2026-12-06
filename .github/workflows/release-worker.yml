@@ -246,16 +246,16 @@ jobs:
         if: inputs.apply_migrations_and_deploy
         working-directory: alerts
         env:
-          SACOCAST_GITHUB_SCHEDULER_TOKEN: \${{ secrets.SACOCAST_GITHUB_SCHEDULER_TOKEN }}
-          CLOUDFLARE_API_TOKEN: \${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: \${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SACOCAST_GITHUB_SCHEDULER_TOKEN: ${{ secrets.SACOCAST_GITHUB_SCHEDULER_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -euo pipefail
-          test -n "\${SACOCAST_GITHUB_SCHEDULER_TOKEN}" || {
+          test -n "${SACOCAST_GITHUB_SCHEDULER_TOKEN}" || {
             echo "Owner action required: configure SACOCAST_GITHUB_SCHEDULER_TOKEN as a GitHub Actions secret before applying the Worker release." >&2
             exit 1
           }
-          printf %s "\${SACOCAST_GITHUB_SCHEDULER_TOKEN}" | npx wrangler secret put SACOCAST_GITHUB_TOKEN
+          printf %s "${SACOCAST_GITHUB_SCHEDULER_TOKEN}" | npx wrangler secret put SACOCAST_GITHUB_TOKEN
           echo "Independent scheduler credential configured without printing its value."
 
       - name: Preserve or create VAPID identity, enable push, and deploy Worker

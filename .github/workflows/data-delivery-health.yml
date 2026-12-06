@@ -23,55 +23,56 @@ jobs:
       - name: Prepare persistent validation branch
         id: validation_store
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           validation_dir="\$(mktemp -d)"
-          if git clone --quiet --depth 1 --branch ops-validation "https://x-access-token:\${GH_TOKEN}@github.com/\${GITHUB_REPOSITORY}.git" "\${validation_dir}"; then
+          if git clone --quiet --depth 1 --branch ops-validation "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "${validation_dir}"; then
             echo "Existing ops-validation branch checked out."
           else
-            git clone --quiet --depth 1 "https://x-access-token:\${GH_TOKEN}@github.com/\${GITHUB_REPOSITORY}.git" "\${validation_dir}"
-            git -C "\${validation_dir}" checkout --quiet --orphan ops-validation
-            git -C "\${validation_dir}" rm -rf . >/dev/null 2>&1 || true
-            git -C "\${validation_dir}" config user.name "github-actions[bot]"
-            git -C "\${validation_dir}" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            rm -rf "${validation_dir}"
+            git clone --quiet --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "${validation_dir}"
+            git -C "${validation_dir}" checkout --quiet --orphan ops-validation
+            git -C "${validation_dir}" rm -rf . >/dev/null 2>&1 || true
+            git -C "${validation_dir}" config user.name "github-actions[bot]"
+            git -C "${validation_dir}" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           fi
-          if [ -f "\${validation_dir}/operational-validation.json" ]; then
-            cp "\${validation_dir}/operational-validation.json" /tmp/operational-validation-previous.json
+          if [ -f "${validation_dir}/operational-validation.json" ]; then
+            cp "${validation_dir}/operational-validation.json" /tmp/operational-validation-previous.json
           fi
-          echo "validation_dir=\${validation_dir}" >> "\${GITHUB_OUTPUT}"
+          echo "validation_dir=${validation_dir}" >> "${GITHUB_OUTPUT}"
       - name: Record persistent validation sample
         id: validation
         env:
-          GITHUB_EVENT_NAME: \${{ github.event_name }}
-          GITHUB_RUN_ID: \${{ github.run_id }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
         run: |
           set +e
           python3 scripts/record_operational_validation.py \
-            https://raw.githubusercontent.com/\${GITHUB_REPOSITORY}/data-delivery/current \
+            https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/data-delivery/current \
             --history /tmp/operational-validation-previous.json \
             --output /tmp/operational-validation.json \
             --max-manifest-age-minutes 30
           status=\$?
-          echo "health_status=\${status}" >> "\${GITHUB_OUTPUT}"
+          echo "health_status=${status}" >> "${GITHUB_OUTPUT}"
           exit 0
       - name: Persist validation sample
         if: always()
         env:
-          GH_TOKEN: \${{ github.token }}
-          VALIDATION_DIR: \${{ steps.validation_store.outputs.validation_dir }}
+          GH_TOKEN: ${{ github.token }}
+          VALIDATION_DIR: ${{ steps.validation_store.outputs.validation_dir }}
         run: |
           set -euo pipefail
-          cp /tmp/operational-validation.json "\${VALIDATION_DIR}/operational-validation.json"
-          git -C "\${VALIDATION_DIR}" add operational-validation.json
-          if git -C "\${VALIDATION_DIR}" diff --cached --quiet; then
+          cp /tmp/operational-validation.json "${VALIDATION_DIR}/operational-validation.json"
+          git -C "${VALIDATION_DIR}" add operational-validation.json
+          if git -C "${VALIDATION_DIR}" diff --cached --quiet; then
             echo "No validation change to persist."
             exit 0
           fi
-          git -C "\${VALIDATION_DIR}" config user.name "github-actions[bot]"
-          git -C "\${VALIDATION_DIR}" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C "\${VALIDATION_DIR}" commit --quiet -m "Record data-delivery validation \$(date -u +'%Y-%m-%dT%H:%MZ')"
-          git -C "\${VALIDATION_DIR}" push --quiet origin HEAD:ops-validation
+          git -C "${VALIDATION_DIR}" config user.name "github-actions[bot]"
+          git -C "${VALIDATION_DIR}" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "${VALIDATION_DIR}" commit --quiet -m "Record data-delivery validation \$(date -u +'%Y-%m-%dT%H:%MZ')"
+          git -C "${VALIDATION_DIR}" push --quiet origin HEAD:ops-validation
       - name: Enforce data-delivery health gate
         if: steps.validation.outputs.health_status != '0'
         run: |

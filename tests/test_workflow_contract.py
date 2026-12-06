@@ -93,7 +93,7 @@ class WorkflowContractTests(unittest.TestCase):
         monitor=(ROOT/'.github/workflows/data-delivery-health.yml').read_text(encoding='utf-8')
         self.assertIn("cron: '*/15 * * * *'",monitor)
         self.assertIn('workflow_dispatch:',monitor)
-        self.assertIn('contents: read',monitor)
+        self.assertIn('contents: write',monitor)
         self.assertIn('timeout-minutes: 5',monitor)
         self.assertIn('cancel-in-progress: true',monitor)
         self.assertIn('check_data_delivery_health.py',monitor)

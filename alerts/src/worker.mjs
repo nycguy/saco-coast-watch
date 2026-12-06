@@ -668,8 +668,8 @@ export default{
       return json({error:"Not found; public signup and notifications are disabled."},404);
     }catch(e){console.error("Pilot Worker error",String(e));return json({error:"Service temporarily unavailable"},503);}
   },
-  async scheduled(event,env,ctx){
-    const cron=event?.cron||REFRESH_CRON;
+  async scheduled(_event,env,ctx){
+    const cron=_event?.cron||REFRESH_CRON;
     // Cloudflare's independent Cron dispatches the public refresh/history events.
     // The repository's GitHub schedules remain a backup path.
     if(cron===REFRESH_CRON||cron==='*/15 * * * *'){

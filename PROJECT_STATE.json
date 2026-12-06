@@ -1,36 +1,46 @@
 {
   "schema_version": 1,
-  "framework_version": "0.1.0",
+  "framework_version": "1.0.0",
   "repository": "nycguy/saco-coast-watch",
   "branch": "main",
-  "code_sha": "67fa45c94950a47e5fa12092e7c54a41b9038b42",
-  "status": "phase2-release-verified",
+  "code_sha": "5e4d8ff7a037d433a8477bd52aa739a6c4956a36",
+  "status": "verified_pages_scheduler_pending",
   "acceptance": [
     "P0 independent delivery verified on exact published revision and browser-facing URL",
     "Keep scheduled health checks without a pre-publish code-push race",
     "Keep production behavior and Worker/D1 release unchanged",
     "Current conditions are first at runtime",
     "Camp Ellis next-24h and next-72h peaks exclude elapsed forecast hours",
-    "RR9 limitations are disclosed without invented component decomposition"
+    "RR9 limitations are disclosed without invented component decomposition",
+    "Root cause quantified: GitHub scheduled acquisition coverage was 1.5% over seven days and 2.2% over 30 days, with a 534.6-minute median refresh interval over seven days",
+    "Zero-cost hybrid remediation committed: independent Cloudflare Cron dispatcher, GitHub repository-dispatch backup path, atomic data-delivery publication, LKG fallback, freshness telemetry, and persistent 72-hour validation recorder",
+    "Hosted Pages release and live data-delivery verification passed on 5e4d8ff7a037d433a8477bd52aa739a6c4956a36 via workflow run 47692589531",
+    "72-hour operational validation is implemented but not yet passed; Cloudflare Worker activation remains owner-authorized work"
   ],
   "tests": [
     "2026-11-28: P0 production run 46179772955 passed browser smoke, Pages and live verification, and seven-dataset data checks",
     "2026-11-28: P1 local Python 163, Node 220, syntax and artifact checks passed; local Chromium stage unavailable in Work runtime",
     "2026-11-29: UI/UX Pro Max prototype passed Node syntax, Playwright desktop 1363px and mobile 390px layout checks, generated-feed fallback checks, and screenshots; full local validation Python 163, Node 28, artifact checks passed",
-    "2026-11-29: Playwright Chromium v1234 installed in workspace; tide/OFS, responsive/accessibility (320-1440px), weather-alert responsive, and push UI smoke passed; map smoke fetched 0/18 tiles and EastCast Leaflet initialization timed out"
-    ,"2026-11-29: Approved UI/UX layer integrated on isolated branch; main dashboard motion toggle and 390/1363 layouts passed; full prescribed validation reaches map smoke and stops only on blocked external OSM tiles",
+    "2026-11-29: Playwright Chromium v1234 installed in workspace; tide/OFS, responsive/accessibility (320-1440px), weather-alert responsive, and push UI smoke passed; map smoke fetched 0/18 tiles and EastCast Leaflet initialization timed out",
+    "2026-11-29: Approved UI/UX layer integrated on isolated branch; main dashboard motion toggle and 390/1363 layouts passed; full prescribed validation reaches map smoke and stops only on blocked external OSM tiles",
     "2026-12-01: Phase 2 Camp Ellis future-window logic, compact elapsed/upcoming chart, issue/freshness disclosure, runtime ordering regression and RR9 audit; Python 166 and Node/alert 221 passed; artifact verification passed",
-    "2026-12-01: Hosted workflow 46548253719 passed browser smoke, Pages deployment, live verification, deployed UI screenshots and independent data-delivery verification on 67fa45c"
+    "2026-12-01: Hosted workflow 46548253719 passed browser smoke, Pages deployment, live verification, deployed UI screenshots and independent data-delivery verification on 67fa45c",
+    "2026-12-06: 7-day and 30-day GitHub Actions history quantified schedule coverage, intervals, durations, failures, and monitor inconsistency; named incident runs 47679272700, 47676568642, 47628544108, and 47625593974 correlated to the nine-hour gap",
+    "2026-12-06: Deterministic Python, Node, workflow-contract, artifact, browser-map, Pages, UI audit, live endpoint, and data-delivery tests passed in hosted workflow 47692589531",
+    "2026-12-06: Live independent manifest publication 5d600d90e5d5e24f verified with approximately five-minute manifest and dataset ages at 19:43Z"
   ],
   "deployment": {
-    "status": "verified_phase2_release",
-    "revision": "67fa45c94950a47e5fa12092e7c54a41b9038b42",
-    "live_verified_at": "2026-12-01T00:53:51Z"
+    "status": "verified_pages_scheduler_pending",
+    "revision": "5e4d8ff7a037d433a8477bd52aa739a6c4956a36",
+    "live_verified_at": "2026-12-06T19:43:00Z",
+    "workflow_run": "47692589531"
   },
   "blockers": [
     "Actual automatic skill activation in a fresh Codex Cloud session remains unverified",
     "Physical iPhone PWA safe-area behavior remains unverified",
-    "External map-tile egress remains unavailable in this environment: map smoke reports loadedCount 0/18 and blankFraction 0.9876; EastCast map initialization consequently times out"
+    "External map-tile egress remains unavailable in this environment: map smoke reports loadedCount 0/18 and blankFraction 0.9876; EastCast map initialization consequently times out",
+    "Independent Cloudflare Cron dispatcher is code-complete but not active until the owner supplies SACOCAST_GITHUB_SCHEDULER_TOKEN and authorized Cloudflare deploy credentials through the existing release workflow",
+    "72-hour operational validation has not yet accumulated 72 hours of actual samples and must not be treated as passed"
   ],
-  "next_action": "Continue validated location-specific exposure research, wave-source integration and historical event capture; do not claim physical iPhone verification until tested on an actual iPhone."
+  "next_action": "Owner: add SACOCAST_GITHUB_SCHEDULER_TOKEN and the existing Cloudflare deploy credentials, manually run Release coastal alerts Worker with apply_migrations_and_deploy=true, then review the ops-validation branch after 72 actual hours; no routine manual refresh is required."
 }

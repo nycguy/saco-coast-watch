@@ -26,7 +26,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          validation_dir="\$(mktemp -d)"
+          validation_dir="$(mktemp -d)"
           if git clone --quiet --depth 1 --branch ops-validation "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "${validation_dir}"; then
             echo "Existing ops-validation branch checked out."
           else
@@ -53,9 +53,17 @@ jobs:
             --history /tmp/operational-validation-previous.json \
             --output /tmp/operational-validation.json \
             --max-manifest-age-minutes 30
-          status=\$?
+          status=$?
           echo "health_status=${status}" >> "${GITHUB_OUTPUT}"
           exit 0
+      - name: Check independent delivery freshness and integrity
+        id: integrity
+        continue-on-error: true
+        run: >-
+          python3 scripts/check_data_delivery_health.py
+          https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/data-delivery/current
+          --max-manifest-age-minutes 30
+
       - name: Persist validation sample
         if: always()
         env:
@@ -71,10 +79,10 @@ jobs:
           fi
           git -C "${VALIDATION_DIR}" config user.name "github-actions[bot]"
           git -C "${VALIDATION_DIR}" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C "${VALIDATION_DIR}" commit --quiet -m "Record data-delivery validation \$(date -u +'%Y-%m-%dT%H:%MZ')"
+          git -C "${VALIDATION_DIR}" commit --quiet -m "Record data-delivery validation $(date -u +'%Y-%m-%dT%H:%MZ')"
           git -C "${VALIDATION_DIR}" push --quiet origin HEAD:ops-validation
       - name: Enforce data-delivery health gate
-        if: steps.validation.outputs.health_status != '0'
+        if: steps.validation.outputs.health_status != '0' || steps.integrity.outcome == 'failure'
         run: |
           echo "Data delivery validation reported a freshness or integrity violation."
           exit 1

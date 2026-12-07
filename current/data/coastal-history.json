@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-07T08:40:55Z",
+  "generated_at": "2026-12-07T08:50:57Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "station": "8418150",
   "thresholds_ft_mllw": {
@@ -53669,7 +53669,7 @@
       }
     },
     {
-      "snapshot_at": "2026-12-07T08:40:55Z",
+      "snapshot_at": "2026-12-07T08:50:57Z",
       "snapshot_kind": "realtime",
       "provenance": {
         "forecast": "live_noaa_ofs_capture",
@@ -53687,14 +53687,14 @@
           "forecast": null,
           "predictions": null
         },
-        "latest_observed_ft": 2.33,
-        "latest_observed_at": "2026-12-07T08:30:00Z",
+        "latest_observed_ft": 2.42,
+        "latest_observed_at": "2026-12-07T08:42:00Z",
         "observed_24h_max_ft": 10.81,
         "observed_24h_max_time": "2026-12-06T13:54:00Z",
-        "residual_current_ft": 1.25,
-        "residual_current_at": "2026-12-07T08:30:00Z",
-        "residual_24h_max_ft": 1.25,
-        "residual_24h_max_time": "2026-12-07T08:30:00Z",
+        "residual_current_ft": 1.31,
+        "residual_current_at": "2026-12-07T08:42:00Z",
+        "residual_24h_max_ft": 1.31,
+        "residual_24h_max_time": "2026-12-07T08:42:00Z",
         "forecast_peak_24h_ft": 11.6,
         "forecast_peak_24h_time": "2026-12-07T14:30:00Z",
         "forecast_peak_72h_ft": 11.6,
@@ -53766,7 +53766,7 @@
       },
       "hazards": {
         "schema_version": 1,
-        "generated_at": "2026-12-07T08:40:55.993749Z",
+        "generated_at": "2026-12-07T08:50:57.336950Z",
         "location": {
           "name": "Saco Bay coastal reference",
           "lat": 43.472,
@@ -53882,8 +53882,8 @@
             {
               "code": "residual",
               "label": "Portland water-level residual",
-              "at": "2026-12-07T08:30:00Z",
-              "value": 1.25,
+              "at": "2026-12-07T08:42:00Z",
+              "value": 1.31,
               "unit": "ft",
               "impact_rank": 1
             }
@@ -53899,7 +53899,7 @@
             "peak_at": "2026-12-07T14:30:00Z",
             "window_start": null,
             "window_end": null,
-            "hours_until_peak": 5.8,
+            "hours_until_peak": 5.7,
             "basis": "NOAA OFS modeled total-water peak"
           },
           "coastal_impact": {
@@ -54159,19 +54159,19 @@
                 }
               ]
             },
-            "hours_until_peak": 6.0,
+            "hours_until_peak": 5.8,
             "data_coverage": {
-              "available": 4,
+              "available": 3,
               "assessed": 5,
               "total": 5,
               "available_sources": [
                 "NOAA forecast water level",
                 "NOAA tide predictions",
-                "NWS wind forecast",
-                "NDBC 44007 wave observation"
+                "NWS wind forecast"
               ],
               "missing": [
-                "NWS surf forecast"
+                "NWS surf forecast",
+                "NDBC 44007 wave observation"
               ],
               "unassessed": [],
               "sources": [
@@ -54197,8 +54197,8 @@
                 },
                 {
                   "name": "NDBC 44007 wave observation",
-                  "status": "available",
-                  "message": "Current source data is available."
+                  "status": "stale",
+                  "message": "The latest reading is older than the freshness window."
                 }
               ],
               "observations": [
@@ -54302,8 +54302,8 @@
           "precip_transition_24h": "Rain"
         },
         "rain": {
-          "qpf_24h_in": 0.7,
-          "qpf_72h_in": 0.7
+          "qpf_24h_in": 0.69,
+          "qpf_72h_in": 0.69
         },
         "wind": {
           "max_sustained_24h_mph": 30.0,
@@ -55403,8 +55403,8 @@
           {
             "code": "residual",
             "label": "Portland water-level residual",
-            "at": "2026-12-07T08:30:00Z",
-            "value": 1.25,
+            "at": "2026-12-07T08:42:00Z",
+            "value": 1.31,
             "unit": "ft",
             "impact_rank": 1
           }
@@ -55420,7 +55420,7 @@
           "peak_at": "2026-12-07T14:30:00Z",
           "window_start": null,
           "window_end": null,
-          "hours_until_peak": 5.8,
+          "hours_until_peak": 5.7,
           "basis": "NOAA OFS modeled total-water peak"
         },
         "coastal_impact": {
@@ -55680,19 +55680,19 @@
               }
             ]
           },
-          "hours_until_peak": 6.0,
+          "hours_until_peak": 5.8,
           "data_coverage": {
-            "available": 4,
+            "available": 3,
             "assessed": 5,
             "total": 5,
             "available_sources": [
               "NOAA forecast water level",
               "NOAA tide predictions",
-              "NWS wind forecast",
-              "NDBC 44007 wave observation"
+              "NWS wind forecast"
             ],
             "missing": [
-              "NWS surf forecast"
+              "NWS surf forecast",
+              "NDBC 44007 wave observation"
             ],
             "unassessed": [],
             "sources": [
@@ -55718,8 +55718,8 @@
               },
               {
                 "name": "NDBC 44007 wave observation",
-                "status": "available",
-                "message": "Current source data is available."
+                "status": "stale",
+                "message": "The latest reading is older than the freshness window."
               }
             ],
             "observations": [
@@ -56079,11 +56079,21 @@
       "to_impact": "Significant",
       "from_display": "Marine Hazard",
       "to_display": "Marine Hazard"
+    },
+    {
+      "at": "2026-12-07T08:45:20Z",
+      "type": "event_state_transition",
+      "from_phase": "Approaching",
+      "to_phase": "Ongoing",
+      "from_impact": "Significant",
+      "to_impact": "Significant",
+      "from_display": "Marine Hazard",
+      "to_display": "Marine Hazard"
     }
   ],
   "local_events": [],
   "source_health": {
-    "checked_at": "2026-12-07T08:30:27Z",
+    "checked_at": "2026-12-07T08:45:20Z",
     "feeds": [
       {
         "name": "Local news search",

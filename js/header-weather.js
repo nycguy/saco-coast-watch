@@ -45,8 +45,8 @@
  function precipitationMotion(summary,type){
   if(type==='blizzard')return 'strong';
   if(!['rain','snow','sleet','freezing'].includes(type))return 'normal';
-  if(/\\b(heavy|intense)\\b/i.test(summary||''))return 'strong';
-  if(/\\b(light|drizzle|flurries)\\b/i.test(summary||''))return 'light';
+  if(/\b(heavy|intense)\b/i.test(summary||''))return 'strong';
+  if(/\b(light|drizzle|flurries)\b/i.test(summary||''))return 'light';
   return 'normal';
  }
  function surfMotion(marine,snapshotAt,at){

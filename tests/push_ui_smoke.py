@@ -251,6 +251,7 @@ def run_mocked(browser):
     assert state['eventPreferences']['sound'] is False
     page.reload(wait_until='domcontentloaded', timeout=45000)
     open_alerts(page)
+    page.locator('#pushSettings').wait_for(state='visible', timeout=10000)
     assert not page.locator('#pushSounds').is_checked()
 
     page.locator('#pushTest').click()

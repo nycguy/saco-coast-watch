@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-08T07:40:56Z",
+  "generated_at": "2026-12-08T07:50:56Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "past_24h": {
-    "text": "Over the past 24 hours, the Portland gauge reached 11.67 ft MLLW around Mon, Dec 7 at 10:00 AM ET, 0.33 ft below the 12.0 ft Minor Flood threshold. Marine observations: 44007 gusted to 55.9 mph; WEXM1 reached 15.0 mph sustained. Portland water reached +1.91 ft above the predicted astronomical tide around Mon, Dec 7 at 8:48 AM ET. The latest dominant wave period at NOAA/NDBC offshore buoy 44007 was 10.0 seconds, rose from 5.0 seconds in the compatible snapshot nearest 24 hours earlier. The latest barometric pressure at NOAA/NDBC offshore buoy 44007 was 1010.7 mb, fell from 1015.0 mb in the compatible snapshot nearest 24 hours earlier. NWS alert changes: Gale Warning ended; Gale Warning ended; Small Craft Advisory issued; Gale Warning ended. Recent coastal event: Portland water above the predicted tide, offshore wind gust, offshore wave height. Current and forward-looking conditions have returned to Routine.",
+    "text": "Over the past 24 hours, the Portland gauge reached 11.67 ft MLLW around Mon, Dec 7 at 10:00 AM ET, 0.33 ft below the 12.0 ft Minor Flood threshold. Marine observations: 44007 gusted to 55.9 mph; WEXM1 reached 15.0 mph sustained. Portland water reached +1.91 ft above the predicted astronomical tide around Mon, Dec 7 at 8:48 AM ET. The latest barometric pressure at NOAA/NDBC offshore buoy 44007 was 1010.9 mb, fell from 1015.0 mb in the compatible snapshot nearest 24 hours earlier. NWS alert changes: Gale Warning ended; Small Craft Advisory issued; Gale Warning ended. Recent coastal event: Portland water above the predicted tide, offshore wind gust, offshore wave height. Current and forward-looking conditions have returned to Routine.",
     "dashboard_text": "Portland gauge peak: 11.67 ft MLLW (0.33 ft below Minor Flood). Water ran as much as +1.91 ft above predicted tide. Marine: 44007 gusted to 55.9 mph.",
     "observed_peak_ft": 11.67,
     "observed_peak_time": "2026-12-07T15:00:00Z",
@@ -14,32 +14,15 @@
     "marine_changes": [
       {
         "station": "44007",
-        "metric": "dominant_period_sec",
-        "current": 10.0,
-        "previous": 5.0,
-        "current_at": "2026-12-08T06:50:00Z",
-        "previous_at": "2026-12-07T06:50:00Z",
-        "text": "The latest dominant wave period at NOAA/NDBC offshore buoy 44007 was 10.0 seconds, rose from 5.0 seconds in the compatible snapshot nearest 24 hours earlier."
-      },
-      {
-        "station": "44007",
         "metric": "pressure_mb",
-        "current": 1010.7,
+        "current": 1010.9,
         "previous": 1015.0,
-        "current_at": "2026-12-08T07:00:00Z",
+        "current_at": "2026-12-08T07:10:00Z",
         "previous_at": "2026-12-07T07:10:00Z",
-        "text": "The latest barometric pressure at NOAA/NDBC offshore buoy 44007 was 1010.7 mb, fell from 1015.0 mb in the compatible snapshot nearest 24 hours earlier."
+        "text": "The latest barometric pressure at NOAA/NDBC offshore buoy 44007 was 1010.9 mb, fell from 1015.0 mb in the compatible snapshot nearest 24 hours earlier."
       }
     ],
     "alert_changes": [
-      {
-        "change_type": "ended",
-        "event": "Gale Warning",
-        "alert_id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.531f7d58040642f9eed793e8ac2c32353466f874.001.1",
-        "at": "2026-12-07T07:45:25Z",
-        "source": "NWS snapshot comparison",
-        "source_type": "official_alert"
-      },
       {
         "change_type": "ended",
         "event": "Gale Warning",
@@ -99,7 +82,7 @@
       "44007": {
         "speed_delta_mph": -2.2,
         "gust_delta_mph": -2.2,
-        "current_direction_deg": 270,
+        "current_direction_deg": 280,
         "previous_direction_deg": 140
       },
       "WEXM1": {
@@ -169,7 +152,7 @@
       {
         "label": "Now",
         "target_hours_ago": 0,
-        "snapshot_at": "2026-12-08T07:40:56Z",
+        "snapshot_at": "2026-12-08T07:50:56Z",
         "peak_ft": 10.05,
         "peak_time": "2026-12-10T16:36:00Z",
         "minor_margin_ft": 1.95,
@@ -257,7 +240,7 @@
       "peak_at": "2026-12-10T16:36:00Z",
       "window_start": null,
       "window_end": null,
-      "hours_until_peak": 56.9,
+      "hours_until_peak": 56.8,
       "basis": "NOAA OFS modeled total-water peak"
     },
     "coastal_impact": {
@@ -512,19 +495,19 @@
           }
         ]
       },
-      "hours_until_peak": 7.7,
+      "hours_until_peak": 7.5,
       "data_coverage": {
-        "available": 4,
+        "available": 3,
         "assessed": 5,
         "total": 5,
         "available_sources": [
           "NOAA forecast water level",
           "NOAA tide predictions",
-          "NWS wind forecast",
-          "NDBC 44007 wave observation"
+          "NWS wind forecast"
         ],
         "missing": [
-          "NWS surf forecast"
+          "NWS surf forecast",
+          "NDBC 44007 wave observation"
         ],
         "unassessed": [],
         "sources": [
@@ -550,8 +533,8 @@
           },
           {
             "name": "NDBC 44007 wave observation",
-            "status": "available",
-            "message": "Current source data is available."
+            "status": "stale",
+            "message": "The latest reading is older than the freshness window."
           }
         ],
         "observations": [
@@ -673,9 +656,9 @@
     "retrospective": {
       "title": "Marine Hazard",
       "started_at": "2026-12-05T09:27:23Z",
-      "ended_at": "2026-12-08T07:40:56Z",
-      "captured_coverage_hours": 70.2,
-      "duration_hours": 70.2,
+      "ended_at": "2026-12-08T07:50:56Z",
+      "captured_coverage_hours": 70.4,
+      "duration_hours": 70.4,
       "coverage_basis": "This is how much of the event SacoCast captured, not how long the storm itself lasted.",
       "phase": "Recent",
       "highest_impact": {
@@ -782,9 +765,9 @@
     {
       "title": "Marine Hazard",
       "started_at": "2026-12-05T09:27:23Z",
-      "ended_at": "2026-12-08T07:40:56Z",
-      "captured_coverage_hours": 70.2,
-      "duration_hours": 70.2,
+      "ended_at": "2026-12-08T07:50:56Z",
+      "captured_coverage_hours": 70.4,
+      "duration_hours": 70.4,
       "coverage_basis": "This is how much of the event SacoCast captured, not how long the storm itself lasted.",
       "phase": "Recent",
       "highest_impact": {
@@ -951,10 +934,10 @@
     },
     {
       "title": "Coastal Event",
-      "started_at": "2026-11-08T07:41:02Z",
+      "started_at": "2026-11-08T14:32:09Z",
       "ended_at": "2026-11-10T10:42:44Z",
-      "captured_coverage_hours": 51.0,
-      "duration_hours": 51.0,
+      "captured_coverage_hours": 44.2,
+      "duration_hours": 44.2,
       "coverage_basis": "This is how much of the event SacoCast captured, not how long the storm itself lasted.",
       "phase": "Recent",
       "highest_impact": {
@@ -964,13 +947,13 @@
       "max_observed_water_ft": 11.04,
       "max_residual_ft": 1.05,
       "max_modeled_water_ft": 10.95,
-      "max_wave_ft": 3.3,
+      "max_wave_ft": 3.0,
       "max_gust_mph": 33.6,
       "max_surf_ft": null,
       "official_products": [
         "Small Craft Advisory"
       ],
-      "snapshot_count": 9,
+      "snapshot_count": 8,
       "data_quality": []
     }
   ],
@@ -998,15 +981,6 @@
     ]
   },
   "impact_timeline": [
-    {
-      "at": "2026-12-07T07:45:25Z",
-      "type": "alert",
-      "title": "Gale Warning ended",
-      "source": "NWS snapshot comparison",
-      "source_type": "official_alert",
-      "url": null,
-      "anecdotal": false
-    },
     {
       "at": "2026-12-07T13:48:00Z",
       "type": "residual",
@@ -1228,7 +1202,7 @@
   "local_pulse": {
     "summary": "No weather-related local reports were retained in the recent coastal scan. Source check: Public community search temporarily unavailable. An empty scan is not proof that no local impacts occurred. Community reports are labeled anecdotal. Public Facebook coverage is not assumed comprehensive because indexing and access are inconsistent.",
     "dashboard_summary": "No weather-related local reports were retained in the recent scan. A source feed is temporarily unavailable.",
-    "updated_at": "2026-12-08T07:30:25Z",
+    "updated_at": "2026-12-08T07:45:22Z",
     "items": [],
     "sources": [
       {
@@ -1278,7 +1252,7 @@
     }
   ],
   "current_snapshot": {
-    "snapshot_at": "2026-12-08T07:40:56Z",
+    "snapshot_at": "2026-12-08T07:50:56Z",
     "snapshot_kind": "realtime",
     "provenance": {
       "forecast": "live_noaa_ofs_capture",
@@ -1296,12 +1270,12 @@
         "forecast": null,
         "predictions": null
       },
-      "latest_observed_ft": 2.38,
-      "latest_observed_at": "2026-12-08T07:36:00Z",
+      "latest_observed_ft": 2.26,
+      "latest_observed_at": "2026-12-08T07:42:00Z",
       "observed_24h_max_ft": 11.67,
       "observed_24h_max_time": "2026-12-07T15:00:00Z",
-      "residual_current_ft": 0.03,
-      "residual_current_at": "2026-12-08T07:36:00Z",
+      "residual_current_ft": 0.06,
+      "residual_current_at": "2026-12-08T07:42:00Z",
       "residual_24h_max_ft": 1.91,
       "residual_24h_max_time": "2026-12-07T13:48:00Z",
       "forecast_peak_24h_ft": 9.78,
@@ -1375,7 +1349,7 @@
     },
     "hazards": {
       "schema_version": 1,
-      "generated_at": "2026-12-08T07:40:56.380672Z",
+      "generated_at": "2026-12-08T07:50:56.833945Z",
       "location": {
         "name": "Saco Bay coastal reference",
         "lat": 43.472,
@@ -1466,7 +1440,7 @@
           "peak_at": "2026-12-10T16:36:00Z",
           "window_start": null,
           "window_end": null,
-          "hours_until_peak": 56.9,
+          "hours_until_peak": 56.8,
           "basis": "NOAA OFS modeled total-water peak"
         },
         "coastal_impact": {
@@ -1721,19 +1695,19 @@
               }
             ]
           },
-          "hours_until_peak": 7.7,
+          "hours_until_peak": 7.5,
           "data_coverage": {
-            "available": 4,
+            "available": 3,
             "assessed": 5,
             "total": 5,
             "available_sources": [
               "NOAA forecast water level",
               "NOAA tide predictions",
-              "NWS wind forecast",
-              "NDBC 44007 wave observation"
+              "NWS wind forecast"
             ],
             "missing": [
-              "NWS surf forecast"
+              "NWS surf forecast",
+              "NDBC 44007 wave observation"
             ],
             "unassessed": [],
             "sources": [
@@ -1759,8 +1733,8 @@
               },
               {
                 "name": "NDBC 44007 wave observation",
-                "status": "available",
-                "message": "Current source data is available."
+                "status": "stale",
+                "message": "The latest reading is older than the freshness window."
               }
             ],
             "observations": [
@@ -2794,17 +2768,17 @@
     "marine": {
       "stations": {
         "44007": {
-          "observed_at": "2026-12-08T07:00:00Z",
+          "observed_at": "2026-12-08T07:10:00Z",
           "speed_mph": 22.4,
           "gust_mph": 29.1,
-          "direction_deg": 270,
+          "direction_deg": 280,
           "wave_height_ft": 4.6,
           "wave_height_supported": true,
           "dominant_period_sec": 10.0,
           "average_period_sec": 5.8,
           "wave_direction_deg": 140,
-          "pressure_mb": 1010.7,
-          "pressure_tendency_mb": 2.8,
+          "pressure_mb": 1010.9,
+          "pressure_tendency_mb": null,
           "water_temp_f": 49.5,
           "air_temp_f": 41.5,
           "wave_observed_at": "2026-12-08T06:50:00Z",
@@ -2938,7 +2912,7 @@
         "peak_at": "2026-12-10T16:36:00Z",
         "window_start": null,
         "window_end": null,
-        "hours_until_peak": 56.9,
+        "hours_until_peak": 56.8,
         "basis": "NOAA OFS modeled total-water peak"
       },
       "coastal_impact": {
@@ -3193,19 +3167,19 @@
             }
           ]
         },
-        "hours_until_peak": 7.7,
+        "hours_until_peak": 7.5,
         "data_coverage": {
-          "available": 4,
+          "available": 3,
           "assessed": 5,
           "total": 5,
           "available_sources": [
             "NOAA forecast water level",
             "NOAA tide predictions",
-            "NWS wind forecast",
-            "NDBC 44007 wave observation"
+            "NWS wind forecast"
           ],
           "missing": [
-            "NWS surf forecast"
+            "NWS surf forecast",
+            "NDBC 44007 wave observation"
           ],
           "unassessed": [],
           "sources": [
@@ -3231,8 +3205,8 @@
             },
             {
               "name": "NDBC 44007 wave observation",
-              "status": "available",
-              "message": "Current source data is available."
+              "status": "stale",
+              "message": "The latest reading is older than the freshness window."
             }
           ],
           "observations": [

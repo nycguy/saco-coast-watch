@@ -3,8 +3,8 @@
   "framework_version": "1.0.0",
   "repository": "nycguy/saco-coast-watch",
   "branch": "main",
-  "code_sha": "5e4d8ff7a037d433a8477bd52aa739a6c4956a36",
-  "status": "verified_pages_scheduler_pending",
+  "code_sha": "720634af5294ba02f3617b87b7075f73ffc3390b",
+  "status": "verified_pages_and_worker_deployed_physical_iphone_pending",
   "acceptance": [
     "P0 independent delivery verified on exact published revision and browser-facing URL",
     "Keep scheduled health checks without a pre-publish code-push race",
@@ -15,7 +15,10 @@
     "Root cause quantified: GitHub scheduled acquisition coverage was 1.5% over seven days and 2.2% over 30 days, with a 534.6-minute median refresh interval over seven days",
     "Zero-cost hybrid remediation committed: independent Cloudflare Cron dispatcher, GitHub repository-dispatch backup path, atomic data-delivery publication, LKG fallback, freshness telemetry, and persistent 72-hour validation recorder",
     "Hosted Pages release and live data-delivery verification passed on 5e4d8ff7a037d433a8477bd52aa739a6c4956a36 via workflow run 47692589531",
-    "72-hour operational validation is implemented but not yet passed; Cloudflare Worker activation remains owner-authorized work"
+    "72-hour operational validation is implemented but not yet passed",
+    "Audible Web Push notification preference is enabled by default, persisted for existing subscribers, applied to event and threshold payloads, and kept compatible with older payloads",
+    "Service worker requests the platform notification sound with silent:false, suppresses replacement duplicates with renotify:false, and falls back when an implementation rejects those options",
+    "Hosted Pages deployment, live production verification, and guarded Worker deployment passed on 720634af5294ba02f3617b87b7075f73ffc3390b"
   ],
   "tests": [
     "2026-11-28: P0 production run 46179772955 passed browser smoke, Pages and live verification, and seven-dataset data checks",
@@ -27,20 +30,22 @@
     "2026-12-01: Hosted workflow 46548253719 passed browser smoke, Pages deployment, live verification, deployed UI screenshots and independent data-delivery verification on 67fa45c",
     "2026-12-06: 7-day and 30-day GitHub Actions history quantified schedule coverage, intervals, durations, failures, and monitor inconsistency; named incident runs 47679272700, 47676568642, 47628544108, and 47625593974 correlated to the nine-hour gap",
     "2026-12-06: Deterministic Python, Node, workflow-contract, artifact, browser-map, Pages, UI audit, live endpoint, and data-delivery tests passed in hosted workflow 47692589531",
-    "2026-12-06: Live independent manifest publication 5d600d90e5d5e24f verified with approximately five-minute manifest and dataset ages at 19:43Z"
+    "2026-12-06: Live independent manifest publication 5d600d90e5d5e24f verified with approximately five-minute manifest and dataset ages at 19:43Z",
+    "2026-12-08: Audible push implementation: Python 174, Node 30, syntax, artifact, and diff checks passed; hosted Pages workflow 48050046195 passed all browser smoke, Pages, live verification, screenshots, and independent delivery stages",
+    "2026-12-08: Guarded Worker release 48050256511 passed Worker tests, D1/VAPID preflight, additive migration checks, unchanged subscriber-count check, deploy, live health, push configuration, and cron-heartbeat verification; no test alert was sent"
   ],
   "deployment": {
-    "status": "verified_pages_scheduler_pending",
-    "revision": "5e4d8ff7a037d433a8477bd52aa739a6c4956a36",
-    "live_verified_at": "2026-12-06T19:43:00Z",
-    "workflow_run": "47692589531"
+    "status": "verified_pages_and_worker_deployed_physical_iphone_pending",
+    "revision": "720634af5294ba02f3617b87b7075f73ffc3390b",
+    "live_verified_at": "2026-12-08T11:34:12Z",
+    "workflow_run": "48050046195",
+    "worker_release_run": "48050256511"
   },
   "blockers": [
     "Actual automatic skill activation in a fresh Codex Cloud session remains unverified",
     "Physical iPhone PWA safe-area behavior remains unverified",
     "External map-tile egress remains unavailable in this environment: map smoke reports loadedCount 0/18 and blankFraction 0.9876; EastCast map initialization consequently times out",
-    "Independent Cloudflare Cron dispatcher is code-complete but not active until the owner supplies SACOCAST_GITHUB_SCHEDULER_TOKEN and authorized Cloudflare deploy credentials through the existing release workflow",
     "72-hour operational validation has not yet accumulated 72 hours of actual samples and must not be treated as passed"
   ],
-  "next_action": "Owner: add SACOCAST_GITHUB_SCHEDULER_TOKEN and the existing Cloudflare deploy credentials, manually run Release coastal alerts Worker with apply_migrations_and_deploy=true, then review the ops-validation branch after 72 actual hours; no routine manual refresh is required."
+  "next_action": "Owner: verify one installed iPhone PWA with Alert Sounds enabled and disabled, then review the ops-validation branch after 72 actual hours; no routine manual refresh is required."
 }

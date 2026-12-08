@@ -17,11 +17,15 @@ def main():
   for width in (320,375,390,430,768,1440):
    page=browser.new_page(viewport={'width':width,'height':900},has_touch=width<500,is_mobile=width<500)
    page.on('pageerror',lambda e:errors.append(str(e)))
+   page.emulate_media(reduced_motion='no-preference')
+   page.add_init_script("try { localStorage.setItem('sacocast-uiux-motion','off'); } catch (_) {}")
    install_noaa_fixture(page)
    at=datetime.now(timezone.utc)
    frames=[{'file':'current.jpg','captured_at':(at-timedelta(hours=2)).isoformat()},{'file':'old.jpg','captured_at':(at-timedelta(hours=25)).isoformat()},{'file':'future.jpg','captured_at':(at+timedelta(hours=2)).isoformat()},{'file':'bad.jpg','captured_at':'not-a-time'}]
    page.route('**/data/webcams/ferry-history/index.json*',lambda route:route.fulfill(status=200,content_type='application/json',body=json.dumps({'retention_hours':24,'frames':frames})))
    page.goto(BASE,wait_until='domcontentloaded')
+   assert page.locator('#uiuxMotionToggle').count()==0,'motion toggle must not appear'
+   assert page.locator('.uiux-glow-one').evaluate('e=>getComputedStyle(e).animationName')=='uiux-drift','legacy opt-out must not disable default motion'
    page.wait_for_function("state.lastFetched.model && state.lastFetched.weatherForecast && document.querySelector('#sourceTools')")
    page.wait_for_function("document.querySelector('#introQualifications summary')?.getAttribute('aria-expanded')==='false'")
    assert page.locator('#chart').bounding_box()['width']>page.locator('.main-grid').bounding_box()['width']*.85,'chart must occupy the intended column'
@@ -80,6 +84,7 @@ def main():
    page.evaluate('scrollTo(0,0)')
    if width in (375,390,1440):page.screenshot(path=str(OUT/f'product-{width}.png'),full_page=True,animations='disabled')
    page.emulate_media(reduced_motion='reduce')
+   assert page.locator('.uiux-glow-one').evaluate('e=>getComputedStyle(e).animationName')=='none','device reduced motion must remain respected'
    assert page.locator('.header-weather-item svg').count()>0
    assert page.locator('.header-weather-item svg *').evaluate_all("nodes=>nodes.every(e=>getComputedStyle(e).animationName==='none')")
    if width==390:

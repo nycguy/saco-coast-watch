@@ -29,6 +29,16 @@ class FrontendArchitectureTests(unittest.TestCase):
   self.assertGreater(len(assets),15)
   for asset in assets:self.assertTrue(asset.endswith('?v='+release),asset)
 
+ def test_motion_has_no_app_toggle_and_respects_device_preference(self):
+  html=INDEX.read_text(encoding="utf-8")
+  css=(ROOT/"css"/"uiux-pro-max.css").read_text(encoding="utf-8")
+  self.assertNotIn("uiuxMotionToggle",html)
+  self.assertNotIn("js/uiux-pro-max.js",html)
+  self.assertNotIn("uiux-motion-off",css)
+  self.assertNotIn("uiux-motion-toggle",css)
+  self.assertIn("animation:uiux-drift",css)
+  self.assertIn("prefers-reduced-motion:reduce",css)
+
  def test_frontend_modules_exist_and_are_nontrivial(self):
   css=(ROOT/'css'/'app.css').read_text(encoding='utf-8')
   self.assertGreater(len(css),50000)

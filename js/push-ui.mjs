@@ -2,7 +2,7 @@ import {
   pushCapability, readPushCredential, getCoastalPushConfiguration, enrollCoastalNotifications, getCoastalNotificationPreferences, getCoastalNotificationHistory, sendCoastalTestNotification,
   updateCoastalNotificationPreferences, disableCoastalNotifications, getCoastalThresholdPreferences,
   saveCoastalThresholdPreferences, requestCoastalThresholdEmail,
-} from './push-subscriptions.mjs?v=20261014-8';
+} from './push-subscriptions.mjs?v=20261208-audible-push-1';
 
 const byId = id => document.getElementById(id);
 const alertsButton = byId('alertsButton');
@@ -42,13 +42,13 @@ updateAlertsEntryState();
 const getPrefs = () => {
   try {
     const stored = JSON.parse(localStorage.getItem(prefsStorageKey) || 'null');
-    return { starts: stored?.starts !== false, ends: stored?.ends !== false, changes: stored?.changes !== false };
-  } catch (_) { return { starts: true, ends: true, changes: true }; }
+    return { starts: stored?.starts !== false, ends: stored?.ends !== false, changes: stored?.changes !== false, sound: stored?.sound !== false };
+  } catch (_) { return { starts: true, ends: true, changes: true, sound: true }; }
 };
 function setPrefs(value) {
-  for (const [name, key] of [['pushStarts', 'starts'], ['pushEnds', 'ends'], ['pushChanges', 'changes']]) byId(name).checked = value[key];
+  for (const [name, key] of [['pushStarts', 'starts'], ['pushEnds', 'ends'], ['pushChanges', 'changes'], ['pushSounds', 'sound']]) byId(name).checked = value[key] !== false;
 }
-function currentPrefs() { return { starts: byId('pushStarts').checked, ends: byId('pushEnds').checked, changes: byId('pushChanges').checked }; }
+function currentPrefs() { return { starts: byId('pushStarts').checked, ends: byId('pushEnds').checked, changes: byId('pushChanges').checked, sound: byId('pushSounds').checked }; }
 function updateAlertsEntryState() {
   const label = appPushVerified === null ? 'Alerts' : appPushVerified ? 'Manage Alerts' : 'Create Alerts';
   alertsButton.textContent = label;
@@ -192,7 +192,7 @@ async function initialize() {
     status.textContent = capability.reason + (capability.reason?.includes('Home Screen') ? '. In Safari, use Share → Add to Home Screen, then launch the installed SacoCast icon.' : '.');
     return;
   }
-  const registration = await navigator.serviceWorker.register('./push-sw.js', { scope: './' }).catch(() => navigator.serviceWorker.getRegistration('./').catch(() => null));
+  const registration = await navigator.serviceWorker.register('./push-sw.js', { scope: './', updateViaCache: 'none' }).catch(() => navigator.serviceWorker.getRegistration('./').catch(() => null));
   const existing = await registration?.pushManager?.getSubscription().catch(() => null);
   const credential = readPushCredential();
   if (existing && credential) {
@@ -266,7 +266,7 @@ enable.addEventListener('click', async () => {
   try {
     const result = await enrollCoastalNotifications({ onSave: setPrefs, vapidPublicKey: pushConfig?.publicKey });
     if (!result.enrolled) { status.textContent = 'Notifications were not enabled. You can try again whenever you like.'; return; }
-    const next = { starts: true, ends: true, changes: true };
+    const next = { starts: true, ends: true, changes: true, sound: true };
     localStorage.setItem(prefsStorageKey, JSON.stringify(next));
     showEnrolled();
     status.textContent = 'App notifications are on for this device.';

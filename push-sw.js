@@ -4,6 +4,22 @@ const SITE_SCOPE = new URL(self.registration.scope);
 const SAFE_TAG = 'sacocast-coastal-event';
 const MANAGE_ALERTS_URL = new URL('index.html?openAlerts=1', SITE_SCOPE);
 
+async function showPushNotification(title, options, soundEnabled) {
+  const notificationOptions = { ...options, silent: soundEnabled === false, renotify: false };
+  try {
+    await self.registration.showNotification(title, notificationOptions);
+  } catch (error) {
+    // Older implementations may reject the standard silent option. Keep the
+    // notification deliverable, while acknowledging that its sound cannot be
+    // controlled on that implementation.
+    if (!(error instanceof TypeError) && error?.name !== 'TypeError') throw error;
+    const fallback = { ...notificationOptions };
+    delete fallback.silent;
+    delete fallback.renotify;
+    await self.registration.showNotification(title, fallback);
+  }
+}
+
 function scopedUrl(value, fallback = SITE_SCOPE.href) {
   try {
     const url = new URL(typeof value === 'string' && value ? value : fallback, SITE_SCOPE);
@@ -25,12 +41,12 @@ self.addEventListener('push', event => {
     const body = typeof message.body === 'string' ? message.body.slice(0, 280) : 'Coastal conditions have changed.';
     const url = scopedUrl(message.url, MANAGE_ALERTS_URL.href);
     if (!url || (typeof message.url === 'string' && message.url && !scopedUrl(message.url))) return;
-    await self.registration.showNotification(title, {
+    await showPushNotification(title, {
       body,
       tag: SAFE_TAG + '-' + (typeof message.eventId === 'string' && /^[a-f0-9]{64}$/.test(message.eventId) ? message.eventId : 'general') + '-' + message.kind,
       icon: new URL('sacocast-app-icon-192.png', SITE_SCOPE).href,
       data: { url: url.href },
-    });
+    }, message.silent !== true);
   })());
 });
 

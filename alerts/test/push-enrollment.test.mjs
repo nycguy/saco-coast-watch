@@ -34,9 +34,11 @@ test('failed server enrollment unsubscribes to avoid orphaned registration', asy
   const key = Buffer.from([4, ...Array(64).fill(1)]).toString('base64url');
   let unsubscribed = false;
   const subscription = { toJSON: () => ({ endpoint: 'https://example.com' }), unsubscribe: async () => { unsubscribed = true; } };
-  const serviceWorker = { register: async () => ({ pushManager: { getSubscription: async () => null, subscribe: async () => subscription } }) };
+  let registerOptions;
+  const serviceWorker = { register: async (_script, options) => { registerOptions = options; return { pushManager: { getSubscription: async () => null, subscribe: async () => subscription } }; } };
   await assert.rejects(enrollPushFromGesture({ serviceWorker, notification: { requestPermission: async () => 'granted' }, vapidPublicKey: key, saveSubscription: async () => { throw Error('server unavailable'); } }));
   assert.equal(unsubscribed, true);
+  assert.deepEqual(registerOptions, { scope: './', updateViaCache: 'none' });
 });
 
 test('failed server enrollment preserves an existing browser subscription', async () => {

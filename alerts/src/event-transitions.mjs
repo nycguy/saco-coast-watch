@@ -30,7 +30,7 @@ export function classifyEventTransition(previous, current) {
 
 /** Preferences for newly created subscriptions only. */
 export function defaultEventPreferences() {
-  return { starts: true, ends: true, changes: true };
+  return { starts: true, ends: true, changes: true, sound: true };
 }
 
 export function notificationAllowed(kind, preferences) {

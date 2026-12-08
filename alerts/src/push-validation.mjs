@@ -23,10 +23,10 @@ export function validatePushSubscription(payload) {
 
 /** Explicitly allow only known event preferences. Missing keys use new-user defaults. */
 export function validateEventPreferences(value) {
-  if (value == null) return { starts: true, ends: true, changes: true };
+  if (value == null) return { starts: true, ends: true, changes: true, sound: true };
   if (typeof value !== 'object' || Array.isArray(value)) return null;
   const result = {};
-  for (const key of ['starts', 'ends', 'changes']) {
+  for (const key of ['starts', 'ends', 'changes', 'sound']) {
     if (value[key] !== undefined && typeof value[key] !== 'boolean') return null;
     result[key] = value[key] === undefined ? true : value[key];
   }

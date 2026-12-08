@@ -1,9 +1,18 @@
 import { createVapidAuthorization } from './vapid.mjs';
 import { encryptWebPushPayload } from './webpush-encryption.mjs';
 import { TEST_NOTIFICATION_URL } from './push-destinations.mjs';
+import { validateEventPreferences } from './push-validation.mjs';
 
 const RETRY_SECONDS = [60, 300, 1800, 7200, 43200];
 const hex = bytes => Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+function soundPreference(value) {
+  try { return validateEventPreferences(typeof value === 'string' ? JSON.parse(value) : value)?.sound !== false; }
+  catch (_) { return true; }
+}
+function withSoundPreference(message, sound = true) {
+  const payload = typeof message === 'string' ? JSON.parse(message) : { ...message };
+  return { ...payload, silent: sound !== true };
+}
 async function deliveryId(deviceId, event) {
   const value = `${deviceId}\0${event.eventKey}\0${event.kind}\0${event.fingerprint || ''}`;
   return hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value))));
@@ -17,7 +26,8 @@ export async function enqueuePushTransition(db, event, now) {
     const preference = { start: 'starts', end: 'ends', change: 'changes' }[event.kind];
     if (!preference || prefs?.[preference] !== true) continue;
     const id = await deliveryId(device.id, event);
-    const message = { application: 'SacoCast', eventId: await hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(event.eventKey)))), kind: event.kind, title: event.title, body: event.body, url: event.url };
+    const eventId = await hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${event.eventKey}\0${event.fingerprint || ''}`))));
+    const message = { application: 'SacoCast', eventId, kind: event.kind, title: event.title, body: event.body, url: event.url, silent: !soundPreference(prefs) };
     await db.prepare("INSERT OR IGNORE INTO push_delivery_queue(id,device_id,event_key,transition_kind,event_fingerprint,payload_json,status,attempts,next_attempt_at,created_at) VALUES(?,?,?,?,?,?,'pending',0,?,?)")
       .bind(id, device.id, event.eventKey, event.kind, event.fingerprint || null, JSON.stringify(message), now, now).run();
   }
@@ -52,7 +62,7 @@ async function sendOne(env, row, now) {
 
 /** Explicit, owner-authenticated delivery check for a single enrolled device. */
 export async function sendControlledTestPush(env, device, now = Math.floor(Date.now() / 1000)) {
-  const message = createControlledTestPushMessage();
+  const message = createControlledTestPushMessage({ sound: soundPreference(device.event_prefs_json) });
   const response = await sendPush(device.endpoint, { p256dh: device.p256dh, auth: device.auth }, message, env, now);
   if (response.status === 404 || response.status === 410) {
     await env.DB.prepare('DELETE FROM push_devices WHERE id=?').bind(device.id).run();
@@ -62,8 +72,8 @@ export async function sendControlledTestPush(env, device, now = Math.floor(Date.
   return { sent: true, expired: false };
 }
 
-export function createControlledTestPushMessage() {
-  return { application: 'SacoCast', kind: 'test', eventId: '0'.repeat(64), title: 'SacoCast Test Notification', body: 'This confirms that Web Push reached this browser.', url: TEST_NOTIFICATION_URL };
+export function createControlledTestPushMessage({ sound = true } = {}) {
+  return { application: 'SacoCast', kind: 'test', eventId: '0'.repeat(64), title: 'SacoCast Test Notification', body: 'This confirms that Web Push reached this browser.', url: TEST_NOTIFICATION_URL, silent: sound !== true };
 }
 
 /** Delivery is best-effort, bounded, deduplicated, and isolated from email processing. */
@@ -80,6 +90,12 @@ export async function deliverQueuedPush(env, now = Math.floor(Date.now() / 1000)
     if (!preference || prefs?.[preference] !== true) {
       await env.DB.prepare("UPDATE push_delivery_queue SET status='cancelled',last_error='preference disabled' WHERE id=? AND status='pending'").bind(row.id).run();
       continue;
+    }
+    try {
+      const message = JSON.parse(row.payload_json);
+      row.payload_json = JSON.stringify(withSoundPreference(message, soundPreference(prefs)));
+    } catch (_) {
+      // Keep the existing bounded retry behavior for malformed queue payloads.
     }
     attempted++;
     try { const result = await sendOne(env, row, now); if (result === 'sent') sent++; else expired++; }
@@ -106,6 +122,7 @@ export async function sendThresholdPush(env, device, message, now = Math.floor(D
     title: message.title,
     body: message.body,
     url: message.url,
+    silent: !soundPreference(device.event_prefs_json),
   };
   const response = await sendPush(device.endpoint, { p256dh: device.p256dh, auth: device.auth }, payload, env, now);
   if (response.status === 404 || response.status === 410) {

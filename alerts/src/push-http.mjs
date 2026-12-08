@@ -122,7 +122,7 @@ export async function handlePushApi(req, env) {
     const token = parseDeviceAuthorization(req.headers.get('Authorization'));
     if (!body || typeof body !== 'object' || !validDeviceId(body.deviceId) || !token) return reply({ error: 'Unauthorized' }, 401);
     const tokenHash = await hashDeviceToken(token);
-    const device = await env.DB.prepare('SELECT id,endpoint,p256dh,auth FROM push_devices WHERE id=? AND token_hash=? AND enabled=1').bind(body.deviceId, tokenHash).first();
+    const device = await env.DB.prepare('SELECT id,endpoint,p256dh,auth,event_prefs_json FROM push_devices WHERE id=? AND token_hash=? AND enabled=1').bind(body.deviceId, tokenHash).first();
     if (!device) return reply({ error: 'Not found' }, 404);
     const secret = env.TOKEN_SECRET;
     if (typeof secret !== 'string' || secret.length < 32) return reply({ error: 'Test delivery unavailable' }, 503);

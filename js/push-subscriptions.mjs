@@ -21,7 +21,7 @@ export async function enrollPushFromGesture({ serviceWorker, notification, vapid
   // Caller must invoke this directly from a deliberate user click/tap.
   const permission = await notification.requestPermission();
   if (permission !== 'granted') return { enrolled: false, reason: 'permission-not-granted' };
-  const registration = await serviceWorker.register('./push-sw.js', { scope: './' });
+  const registration = await serviceWorker.register('./push-sw.js', { scope: './', updateViaCache: 'none' });
   const prior = await registration.pushManager.getSubscription();
   const subscription = prior || await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: decodeVapidPublicKey(vapidPublicKey) });
   try {
@@ -63,7 +63,7 @@ export async function enrollCoastalNotifications({ serviceWorker = navigator.ser
   const result = await enrollPushFromGesture({
     serviceWorker, notification, vapidPublicKey,
     saveSubscription: async (subscription) => {
-      const preferences = { starts: true, ends: true, changes: true };
+      const preferences = { starts: true, ends: true, changes: true, sound: true };
       const registered = await api('/push/devices', { method: 'POST', body: { subscription, preferences } });
       storage.setItem(CREDENTIAL_KEY, JSON.stringify({ deviceId: registered.deviceId, token: registered.token }));
       if (onSave) onSave(preferences);

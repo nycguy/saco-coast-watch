@@ -39,6 +39,20 @@ test('event queue is deterministic and respects the current event preferences', 
   assert.equal(disabled.calls.length,1);
 });
 
+test('event payloads request sound by default and honor an existing device opt-out', async()=>{
+  const enabled=db();
+  await enqueuePushTransition(enabled,event,1000);
+  assert.equal(JSON.parse(enabled.calls.at(-1).args[5]).silent,false);
+  const muted=db({devices:[{...device,event_prefs_json:JSON.stringify({starts:true,ends:true,changes:true,sound:false})}]});
+  await enqueuePushTransition(muted,event,1000);
+  assert.equal(JSON.parse(muted.calls.at(-1).args[5]).silent,true);
+});
+
+test('controlled test payload exposes the same sound preference contract', () => {
+  assert.equal(createControlledTestPushMessage().silent, false);
+  assert.equal(createControlledTestPushMessage({sound:false}).silent, true);
+});
+
 test('successful Web Push marks the idempotent delivery sent', async()=>{
   const pair=await vapidPair(), previous=globalThis.fetch;
   const row={id:'d'.repeat(64),device_id:device.id,payload_json:JSON.stringify({application:'SacoCast',kind:'start'}),transition_kind:'start',event_prefs_json:device.event_prefs_json,endpoint:'https://fcm.googleapis.com/fcm/send/x',p256dh:validSubscription.keys.p256dh,auth:validSubscription.keys.auth,attempts:0};

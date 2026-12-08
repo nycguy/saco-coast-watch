@@ -209,6 +209,7 @@ def run_mocked(browser):
     assert page.locator('#emailOnlyEntry').is_visible()
     assert page.locator('#emailOnlyLink').inner_text() == 'Email Alerts'
     assert all(page.locator(f'[name="{name}"]').is_checked() for name in ('pushStarts','pushEnds','pushChanges'))
+    assert page.locator('#pushSounds').is_checked()
 
     page.locator('#thresholdPreferences').wait_for(state='visible', timeout=5000)
     page.locator('#threshold-tempHigh-enabled').check()
@@ -244,6 +245,13 @@ def run_mocked(browser):
         page.locator(f'[name="{name}"]').uncheck()
         page.get_by_text('Notification preferences updated.').wait_for(timeout=10000)
         assert not page.locator(f'[name="{name}"]').is_checked()
+
+    page.locator('#pushSounds').uncheck()
+    page.get_by_text('Notification preferences updated.').wait_for(timeout=10000)
+    assert state['eventPreferences']['sound'] is False
+    page.reload(wait_until='domcontentloaded', timeout=45000)
+    open_alerts(page)
+    assert not page.locator('#pushSounds').is_checked()
 
     page.locator('#pushTest').click()
     page.get_by_text('The push service accepted the test. Check this device’s notification center; acceptance does not confirm that it was displayed.').wait_for(timeout=10000)

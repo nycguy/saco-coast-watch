@@ -13,7 +13,7 @@ test('new browser subscription is stored without an email subscriber record', as
   const db = mockDb();
   const result = await registerDevice(db, subscription, null, 100, { id: deviceId, tokenHash: credentialHash });
   assert.equal(result.id, deviceId);
-  assert.deepEqual(result.preferences, { starts: true, ends: true, changes: true });
+  assert.deepEqual(result.preferences, { starts: true, ends: true, changes: true, sound: true });
   assert.match(db.calls[0].sql, /^INSERT INTO push_devices/);
   assert.equal(db.calls[0].args[5], JSON.stringify(result.preferences));
 });
@@ -38,7 +38,7 @@ test('preference changes and disabling require matching credential hash', async 
 test('reading preferences requires the owner token and returns stored choices', async()=>{
   const prefs={starts:false,ends:true,changes:false};
   const db=mockDb({event_prefs_json:JSON.stringify(prefs)});
-  assert.deepEqual(await getDevicePreferences(db,deviceId,credentialHash),prefs);
+  assert.deepEqual(await getDevicePreferences(db,deviceId,credentialHash),{...prefs,sound:true});
   assert.match(db.calls[0].sql,/WHERE id=\? AND token_hash=\? AND enabled=1/);
   assert.equal(await getDevicePreferences(mockDb(null),deviceId,credentialHash),null);
 });

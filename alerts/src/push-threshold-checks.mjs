@@ -24,7 +24,7 @@ async function saveState(db, deviceId, metric, decision) {
 /** Evaluate opted-in app thresholds; failed provider sends remain eligible next run. */
 export async function evaluatePushThresholds(env, measurements, now = Math.floor(Date.now() / 1000)) {
   const result = { devicesScanned: 0, attempted: 0, sent: 0, expired: 0, failed: 0 };
-  const rows = await env.DB.prepare('SELECT d.id,d.endpoint,d.p256dh,d.auth,p.prefs_json FROM push_devices d JOIN push_threshold_preferences p ON p.device_id=d.id WHERE d.enabled=1 ORDER BY d.id LIMIT 500').all();
+  const rows = await env.DB.prepare('SELECT d.id,d.endpoint,d.p256dh,d.auth,d.event_prefs_json,p.prefs_json FROM push_devices d JOIN push_threshold_preferences p ON p.device_id=d.id WHERE d.enabled=1 ORDER BY d.id LIMIT 500').all();
   for (const device of rows.results || []) {
     result.devicesScanned++;
     let preferences;

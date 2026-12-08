@@ -21,7 +21,7 @@ async () => {
     registration=await navigator.serviceWorker.register('./push-sw.js',{scope:'./'});
     await navigator.serviceWorker.ready;
     subscription=await registration.pushManager.getSubscription() || await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:decodeKey(config.publicKey)});
-    const registered=await api('/push/devices','POST',{subscription:subscription.toJSON(),preferences:{starts:true,ends:true,changes:true}});
+      const registered=await api('/push/devices','POST',{subscription:subscription.toJSON(),preferences:{starts:true,ends:true,changes:true,sound:true}});
     device=registered.deviceId; token=registered.token;
     const sent=await api('/push/devices/test','POST',{deviceId:device},token);
     if(!sent.sent)throw Error('Worker did not confirm test push acceptance');

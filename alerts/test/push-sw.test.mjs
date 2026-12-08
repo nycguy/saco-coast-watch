@@ -6,10 +6,10 @@ import vm from 'node:vm';
 const scope = 'https://example.org/saco-coast-watch/';
 const manageAlerts = `${scope}index.html?openAlerts=1`;
 
-function setup({ windows = [], openWindow = async () => null, matchAll = async () => windows } = {}) {
+function setup({ windows = [], openWindow = async () => null, matchAll = async () => windows, showNotification } = {}) {
   const handlers = new Map();
   const notifications = [];
-  const registration = { scope, showNotification: async (title, options) => notifications.push({ title, options }) };
+  const registration = { scope, showNotification: showNotification || (async (title, options) => notifications.push({ title, options })) };
   const self = { registration, addEventListener: (name, fn) => handlers.set(name, fn) };
   const clients = { matchAll, openWindow };
   const context = vm.createContext({ self, URL, clients });
@@ -40,6 +40,24 @@ test('valid coastal event produces a bounded notification with its alert destina
   assert.equal(h.notifications.length, 1);
   assert.equal(h.notifications[0].title.length, 120);
   assert.equal(h.notifications[0].options.data.url, `${scope}index.html#alerts`);
+  assert.equal(h.notifications[0].options.silent, false);
+  assert.equal(h.notifications[0].options.renotify, false);
+});
+test('sound preference explicitly requests a silent notification when disabled', async () => {
+  const h = setup();
+  await push(h, { application: 'SacoCast', kind: 'threshold', silent: true, title: 'Threshold reached' });
+  assert.equal(h.notifications[0].options.silent, true);
+});
+test('unsupported silent option falls back to a deliverable notification', async () => {
+  const calls = [];
+  const h = setup({ showNotification: async (title, options) => {
+    calls.push({ title, options });
+    if (calls.length === 1) throw new TypeError('silent option unsupported');
+  }});
+  await push(h, { application: 'SacoCast', kind: 'test', title: 'Test' });
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].options.silent, false);
+  assert.equal('silent' in calls[1].options, false);
 });
 test('test notification kind opens the Manage Alerts deep link', async () => {
   const h = setup();

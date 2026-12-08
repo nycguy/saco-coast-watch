@@ -28,7 +28,7 @@ test('missing or malformed snapshots fail closed', () => {
   }
 });
 test('new subscription defaults enable all event kinds', () => {
-  assert.deepEqual(defaultEventPreferences(), { starts: true, ends: true, changes: true });
+  assert.deepEqual(defaultEventPreferences(), { starts: true, ends: true, changes: true, sound: true });
 });
 test('each kind can be disabled independently', () => {
   const preferences = { starts: true, ends: false, changes: true };

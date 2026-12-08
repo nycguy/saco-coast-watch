@@ -28,7 +28,7 @@ function makeDb({ registered = true, rateLimitChanges = 1 } = {}) {
       return {
         bind(...args) { call.args = args; return this; },
         async first() {
-          if (sql.startsWith('SELECT id,endpoint,p256dh,auth FROM push_devices')) {
+          if (sql.startsWith('SELECT id,endpoint,p256dh,auth,event_prefs_json FROM push_devices')) {
             return registered && call.args[0] === deviceId && call.args[1] === tokenHash ? { ...device } : null;
           }
           return null;

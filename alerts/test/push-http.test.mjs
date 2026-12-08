@@ -27,7 +27,7 @@ test('valid enrollment creates a device with default event preferences', async (
   assert.equal(response.status, 201);
   const data = await response.json();
   assert.match(data.token, /^[0-9a-f]{64}$/);
-  assert.deepEqual(data.preferences, { starts: true, ends: true, changes: true });
+  assert.deepEqual(data.preferences, { starts: true, ends: true, changes: true, sound: true });
   assert.equal(database.calls.length, 2);
 });
 test('rate-limited enrollment returns 429 before device creation', async () => {
@@ -47,7 +47,7 @@ test('device preferences can be restored with the device ownership credential',a
   const req=new Request('https://worker.example.test/push/devices/preferences?deviceId=11111111-1111-4111-8111-111111111111',{method:'GET',headers:{Origin:'https://nycguy.github.io',Authorization:'Bearer '+'a'.repeat(64)}});
   const response=await handlePushApi(req,{...env(database),PUSH_API_ENABLED:'true'});
   assert.equal(response.status,200);
-  assert.deepEqual((await response.json()).preferences,{starts:false,ends:true,changes:false});
+  assert.deepEqual((await response.json()).preferences,{starts:false,ends:true,changes:false,sound:true});
   assert.match(database.calls[0].sql,/SELECT event_prefs_json/);
 });
 
@@ -118,7 +118,7 @@ test('preference update accepts false selectors with valid device ownership', as
   const response = await handlePushApi(req, env(database));
   assert.equal(response.status, 200);
   assert.match(database.calls.at(-1).sql, /UPDATE push_devices SET event_prefs_json/);
-  assert.equal(database.calls.at(-1).args[0], JSON.stringify({ starts: false, ends: false, changes: false }));
+  assert.equal(database.calls.at(-1).args[0], JSON.stringify({ starts: false, ends: false, changes: false, sound: true }));
 });
 
 

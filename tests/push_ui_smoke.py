@@ -20,7 +20,7 @@ INIT = r"""
   Object.defineProperty(window, 'PushManager', {configurable:true, value:function PushManager(){}});
   const subscription={toJSON:()=>({endpoint:'https://fcm.googleapis.com/fcm/send/test-device',keys:{p256dh:'BGsX0fLhLEJH-Lzm5WOkQPJ3A32BLeszoPShOUXYmMKWT-NC4v4af5uO5-tKfA-eFivOM1drMV7Oy7ZAaDe_UfU',auth:'BwcHBwcHBwcHBwcHBwcHBw'}}),unsubscribe:async()=>true};
   let current=localStorage.getItem('sacocast.test-existing')==='true'?subscription:null;
-  const manager={getSubscription:async()=>current,subscribe:async()=>{current=subscription;return subscription;}};
+  const manager={getSubscription:async()=>current,subscribe:async()=>{current=subscription;localStorage.setItem('sacocast.test-existing','true');return subscription;},unsubscribe:async()=>{current=null;localStorage.removeItem('sacocast.test-existing');return true;}};
   Object.defineProperty(navigator,'serviceWorker',{configurable:true,value:{
     getRegistration:async()=>({pushManager:manager}),
     register:async()=>{window.__registerCalls++;return {pushManager:manager};}
@@ -34,7 +34,7 @@ def init_script(permission='default'):
 def worker_mock(calls, state=None):
     if state is None:
         state = {}
-    state.setdefault('eventPreferences', {'starts': True, 'ends': True, 'changes': True})
+    state.setdefault('eventPreferences', {'starts': True, 'ends': True, 'changes': True, 'sound': True})
     state.setdefault('history', [{'kind':'start','title':'Coastal Flood Advisory','body':'Official event update','status':'delivered','createdAt':100,'sentAt':110}])
     state.setdefault('thresholdHistory', [
         {'kind':'threshold','channel':'app','metric':'waterObserved','title':'Observed water level threshold reached','status':'delivered','sentAt':120},

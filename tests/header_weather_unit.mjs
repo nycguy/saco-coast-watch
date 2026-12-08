@@ -135,3 +135,30 @@ test('fog graphic uses layered muted mist motion with a static reduced-motion fa
  assert.match(weatherCss,/\.wx-fog-front[^\{]*\{[^}]*28s/);
  assert.match(weatherCss,/prefers-reduced-motion:reduce\)\{\.header-weather-item \*\{animation:none!important\}\}/);
 });
+
+test('wind motion scales across observed speed boundaries and valid gusts',()=>{
+ const {api}=setup();
+ for(const [w,g,level,label] of [[8,null,'light','Breezy'],[24.9,null,'light','Breezy'],[25,null,'moderate','Windy'],[39,null,'strong','Strong Wind'],[12,45,'strong','Strong Gusts'],[null,30,'moderate','Gusty']]){
+  const m=api.windMotion(w,g);assert.equal(m.level,level);assert.equal(m.label,label);
+ }
+ assert.equal(api.windMotion(-1,Infinity),null);
+ assert.equal(api.windMotion(7.9,null),null);
+ const {icons}=setup({observation:{t:now,wind:15,gust:48}});
+ assert.equal(icons()[0].attrs['data-intensity'],'strong');
+ assert.equal(icons()[0].attrs['data-gusty'],'true');
+ assert.match(icons()[0].attrs['aria-label'],/Observed gust 48 mph/);
+});
+test('forecast wording controls precipitation density, not probability',()=>{
+ for(const [summary,level] of [['Light Rain','light'],['Rain Showers','normal'],['Heavy Rain','strong'],['Snow Flurries','light'],['Blizzard','strong']]){
+  const {icons}=setup({forecast:[period(summary)]});
+  assert.equal(icons()[0].attrs['data-intensity'],level);
+ }
+});
+test('surf graphic intensity uses only fresh valid offshore wave heights',()=>{
+ const {api}=setup(),stamp=new Date(now-60000).toISOString();
+ for(const [height,level] of [[2,'light'],[6,'moderate'],[12,'strong']]){
+  assert.equal(api.surfMotion({'44007':{wave_observed_at:stamp,wave_height_ft:height}},now,now).level,level);
+ }
+ assert.equal(api.surfMotion({'44007':{wave_observed_at:new Date(now-7200000).toISOString(),wave_height_ft:12}},now,now).height,null);
+ assert.equal(api.surfMotion({'44007':{wave_observed_at:stamp,wave_height_ft:'12'}},now,now).height,null);
+});

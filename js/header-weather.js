@@ -19,21 +19,42 @@
  const shapes={
   sun:'<circle cx="32" cy="32" r="12" class="wx-sun"/><g class="wx-rays"><path d="M32 4v10M32 50v10M4 32h10M50 32h10M12 12l7 7M45 45l7 7M52 12l-7 7M19 45l-7 7"/></g>',
   cloud:'<path class="wx-cloud" d="M14 45h35a10 10 0 0 0 0-20 17 17 0 0 0-32-1A11 11 0 0 0 14 45Z"/>',
-  rain:'<path class="wx-cloud" d="M14 37h35a9 9 0 0 0 0-18 17 17 0 0 0-32-1A10 10 0 0 0 14 37Z"/><g class="wx-drops"><path d="M20 43l-4 9M34 43l-4 9M48 43l-4 9"/></g>',
-  snow:'<path class="wx-cloud" d="M14 35h35a9 9 0 0 0 0-18 17 17 0 0 0-32-1A10 10 0 0 0 14 35Z"/><g class="wx-flakes"><path d="M20 42v13m-5-6h10M43 42v13m-5-6h10"/></g>',
+  rain:'<path class="wx-cloud" d="M13 34h37a9 9 0 0 0 0-18 17 17 0 0 0-32-1A10 10 0 0 0 13 34Z"/><g class="wx-drops"><path d="M14 38l-3 7"/><path d="M28 38l-3 7"/><path d="M42 38l-3 7"/><path class="wx-extra" d="M21 47l-3 7"/><path class="wx-extra" d="M49 46l-3 7"/><path class="wx-extra" d="M35 49l-3 7"/></g>',
+  snow:'<path class="wx-cloud" d="M13 34h37a9 9 0 0 0 0-18 17 17 0 0 0-32-1A10 10 0 0 0 13 34Z"/><g class="wx-flakes"><path d="M16 41v8m-4-4h8"/><path d="M32 40v8m-4-4h8"/><path d="M48 42v8m-4-4h8"/><path class="wx-extra" d="M24 49v8m-4-4h8"/><path class="wx-extra" d="M41 50v8m-4-4h8"/></g>',
   sleet:'<path class="wx-cloud" d="M14 35h35a9 9 0 0 0 0-18 17 17 0 0 0-32-1A10 10 0 0 0 14 35Z"/><g class="wx-drops"><path d="M19 42l-4 9M34 42l-4 9"/></g><g class="wx-flakes"><path d="M49 42v13m-5-6h10"/></g>',
   freezing:'<path class="wx-cloud" d="M14 35h35a9 9 0 0 0 0-18 17 17 0 0 0-32-1A10 10 0 0 0 14 35Z"/><g class="wx-drops"><path d="M20 42l-4 9M43 42l-4 9"/></g><path class="wx-flakes" d="M28 55h13m-6-6v12"/>',
-  thunder:'<path class="wx-cloud" d="M14 35h35a9 9 0 0 0 0-18 17 17 0 0 0-32-1A10 10 0 0 0 14 35Z"/><path class="wx-bolt" d="M34 36 24 50h10l-4 12 16-20H35Z"/>',
+  thunder:'<path class="wx-cloud" d="M13 34h37a9 9 0 0 0 0-18 17 17 0 0 0-32-1A10 10 0 0 0 13 34Z"/><g class="wx-drops"><path d="M12 39l-4 10"/><path d="M49 39l-4 10"/></g><path class="wx-bolt" d="M33 32 23 46h10l-4 13 16-20H34Z"/>',
   fog:'<g class="wx-fog wx-fog-back"><path d="M8 23h45M15 34h39M7 45h45"/></g><g class="wx-fog wx-fog-front"><path d="M10 25h43M7 36h43M14 47h40"/></g>',
-  wind:'<g class="wx-wind"><path d="M5 22h37q12 0 9-9t-12-2M6 34h49q8 0 6 8t-12 4M11 46h24q11 0 9 8"/></g>',
+  wind:'<g class="wx-wind"><path d="M5 20h36q13 0 11-9t-12-2"/><path d="M4 32h47q9 0 8 7t-11 6"/><path d="M8 44h25q11 0 10 8"/><path class="wx-extra" d="M7 12h20"/><path class="wx-extra" d="M9 54h22"/></g><g class="wx-flow"><path d="M5 20h36q13 0 11-9t-12-2"/><path d="M4 32h47q9 0 8 7t-11 6"/><path d="M8 44h25q11 0 10 8"/><path class="wx-extra" d="M7 12h20"/><path class="wx-extra" d="M9 54h22"/></g>',
   storm:'<path class="wx-storm" d="M32 7a25 25 0 1 0 25 25M32 16a16 16 0 1 1-16 16M32 24a8 8 0 1 0 8 8"/><circle cx="32" cy="32" r="3" class="wx-eye"/>',
-  blizzard:'<path class="wx-cloud" d="M11 35h39a9 9 0 0 0 0-18 17 17 0 0 0-32-1A10 10 0 0 0 11 35Z"/><g class="wx-flakes"><path d="M17 42v13m-5-6h10M33 42v13m-5-6h10M49 42v13m-5-6h10"/></g>',
+  blizzard:'<path class="wx-cloud" d="M13 34h37a9 9 0 0 0 0-18 17 17 0 0 0-32-1A10 10 0 0 0 13 34Z"/><g class="wx-flakes"><path d="M16 41v8m-4-4h8"/><path d="M32 40v8m-4-4h8"/><path d="M48 42v8m-4-4h8"/><path class="wx-extra" d="M24 49v8m-4-4h8"/><path class="wx-extra" d="M41 50v8m-4-4h8"/></g>',
   noreaster:'<path class="wx-cloud" d="M13 33h34a8 8 0 0 0 0-16 16 16 0 0 0-30-1A9 9 0 0 0 13 33Z"/><g class="wx-wind"><path d="M7 41h43M13 49h39M6 57h30"/></g>',
   coastal:'<g class="wx-water"><path d="M5 28q7-8 14 0t14 0 14 0 12 0M5 39q7-8 14 0t14 0 14 0 12 0M5 50q7-8 14 0t14 0 14 0 12 0"/></g>',
-  surf:'<path class="wx-surf" d="M6 46q9-16 19-3 5 7 12-1 6-8 13-3 4 3 8 9M9 53h45M14 59h39"/><path class="wx-surf-foam" d="M30 39q4-13 15-14-3 9-11 11"/>',
-  surge:'<g class="wx-surge"><path d="M6 30q7-8 14 0t14 0 14 0 12 0M6 42q7-8 14 0t14 0 14 0 12 0M6 54q7-8 14 0t14 0 14 0 12 0"/><path d="M47 9v12m-5-7 5 7 5-7"/></g>'
+  surf:'<path class="wx-surf" d="M5 48q10-25 22-25 17-3 23 15-10-8-15 3-5 10-14 4-9-5-16 3Z"/><path class="wx-surf-foam" d="M22 25q16-7 25 9M5 54q8-4 16 0t16 0 16 0"/><path class="wx-surf-foam" d="M10 59h45"/>',
+  surge:'<g class="wx-surge"><path d="M6 36q7-8 14 0t14 0 14 0 12 0M6 46q7-8 14 0t14 0 14 0 12 0M6 56q7-8 14 0t14 0 14 0 12 0"/></g><path class="wx-surge-arrow" d="M32 24V6m-7 7 7-7 7 7"/>'
  };
  function icon(type){return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+(shapes[type]||shapes.cloud)+'</svg>';}
+ function validSpeed(value){return typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=250?value:null;}
+ function windMotion(wind,gust){
+  const w=validSpeed(wind),g=validSpeed(gust),peak=Math.max(w??0,g??0);
+  if(peak<8)return null;
+  const level=peak>=39?'strong':peak>=25?'moderate':'light';
+  const label=w!==null&&w>=39?'Strong Wind':g!==null&&g>=39?'Strong Gusts':w!==null&&w>=25?'Windy':g!==null&&g>=25?'Gusty':w!==null&&w>=8?'Breezy':'Wind Gusts';
+  return {level,label,gusty:g!==null&&w!==null&&g-w>=8};
+ }
+ function precipitationMotion(summary,type){
+  if(type==='blizzard')return 'strong';
+  if(!['rain','snow','sleet','freezing'].includes(type))return 'normal';
+  if(/\\b(heavy|intense)\\b/i.test(summary||''))return 'strong';
+  if(/\\b(light|drizzle|flurries)\\b/i.test(summary||''))return 'light';
+  return 'normal';
+ }
+ function surfMotion(marine,snapshotAt,at){
+  const station=marine?.['44007'],stamp=Date.parse(station?.wave_observed_at||station?.observed_at||'');
+  const age=at-stamp,snapshotAge=at-snapshotAt,height=station?.wave_height_ft;
+  if(!Number.isFinite(snapshotAt)||snapshotAge< -600000||snapshotAge>5400000||!Number.isFinite(age)||age< -600000||age>3600000||typeof height!=='number'||!Number.isFinite(height)||height<0||height>100)return {level:'normal',height:null};
+  return {level:height>=10?'strong':height>=5?'moderate':'light',height};
+ }
  function observationDisplay(obs,at=Date.now()){
   const age=at-Number(obs?.t),fresh=Number.isFinite(age)&&age>=-10*60000&&age<=2*3600000;
   const temp=typeof obs?.temp==='number'&&Number.isFinite(obs.temp)&&obs.temp>=-100&&obs.temp<=140?obs.temp:null;
@@ -46,7 +67,8 @@
   const fresh=obs&&Number.isFinite(obs.t)&&t-obs.t>=0&&t-obs.t<=2*3600000;
   const forecast=(state.weatherForecast||[]).find(x=>x.t<=t&&x.end>t);
   const condition=classify(forecast?.summary);
-  const wind=fresh&&Number.isFinite(obs.wind)?obs.wind:null;
+  const wind=fresh?validSpeed(obs.wind):null,gust=fresh?validSpeed(obs.gust):null;
+  const motion=windMotion(wind,gust);
   const hazards=[...(state.hazards?.alerts||[]),...(Array.isArray(state.alerts)?state.alerts:(state.alerts?.features||[]))];
   const officialStorm=stormLabel(hazards);
   const classifiedStorm=stormLabel((state.hazards?.active_modes||[]));
@@ -54,14 +76,19 @@
    ?{label:officialStorm,source:'Official NWS alert'}
    :classifiedStorm?{label:classifiedStorm,source:'SacoCast hazard classification'}:null;
   const items=[];
-  if(condition)items.push({type:condition==='blizzard'?'snow':condition,label:condition==='sun'?'Clear / Sunny':condition==='cloud'?'Cloudy':condition==='freezing'?'Freezing Rain':condition==='sleet'?'Wintry Mix':condition==='thunder'?'Thunderstorms':condition[0].toUpperCase()+condition.slice(1),source:'NWS hourly forecast'});
-  if(wind!==null&&wind>=8)items.push({type:'wind',label:wind>=39?'Strong Wind':wind>=25?'Windy':'Breezy',source:'Observed '+Math.round(wind)+' mph'});
-  if(storm)items.push({type:stormIcon(storm.label),label:storm.label,source:storm.source});
+  if(condition)items.push({type:condition,level:precipitationMotion(forecast?.summary,condition),label:condition==='sun'?'Clear / Sunny':condition==='cloud'?'Cloudy':condition==='freezing'?'Freezing Rain':condition==='sleet'?'Wintry Mix':condition==='thunder'?'Thunderstorms':condition[0].toUpperCase()+condition.slice(1),source:'NWS hourly forecast'});
+  if(motion)items.push({type:'wind',level:motion.level,gusty:motion.gusty,label:motion.label,source:[wind!==null?'Observed '+Math.round(wind)+' mph':null,gust!==null?'Observed gust '+Math.round(gust)+' mph':null].filter(Boolean).join('; ')});
+  if(storm){
+   const type=storm.label==='Winter Storm'?'snow':stormIcon(storm.label),surf=type==='surf'?surfMotion(state.marine,state.marineSnapshotAt,t):null;
+   items.push({type,level:surf?.level||(type==='blizzard'?'strong':'normal'),label:storm.label,source:storm.source+(surf?.height!=null?'; offshore buoy 44007 observed wave height '+surf.height.toFixed(1)+' ft (not shoreline runup)':'')});
+  }
   if(!items.length)items.push({type:'cloud',label:'Weather Unavailable',source:'No current NWS forecast or wind observation'});
   host.replaceChildren();
   const iconRow=document.createElement('div');iconRow.className='header-weather-icons';
   for(const item of items.slice(0,3)){
    const el=document.createElement('div');el.className='header-weather-item';el.setAttribute('role','img');el.setAttribute('aria-label',item.label+' — '+item.source);
+   el.setAttribute('data-weather',item.type);el.setAttribute('data-intensity',item.level||'normal');
+   if(item.gusty)el.setAttribute('data-gusty','true');
    el.innerHTML=icon(item.type);
    const caption=document.createElement('span');caption.textContent=item.label;el.append(caption);iconRow.append(el);
   }
@@ -80,6 +107,6 @@
   }
   host.hidden=items.length===0;
  }
- window.SacoHeaderWeather={classify,stormLabel,stormIcon,observationDisplay,render};
+ window.SacoHeaderWeather={classify,stormLabel,stormIcon,observationDisplay,windMotion,precipitationMotion,surfMotion,render};
  document.addEventListener('DOMContentLoaded',()=>{render();setInterval(render,60000);});
 })();

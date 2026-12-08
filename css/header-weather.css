@@ -11,24 +11,54 @@
 .wx-cloud{fill:#5e9eaf;stroke:#b9dce5;stroke-width:2}
 .wx-sun{fill:#ffc65b;stroke:#f6a623;stroke-width:2}
 .wx-rays{fill:none;stroke:#ffc65b;stroke-width:3;transform-origin:32px 32px;animation:sacocast-sun 18s linear infinite}
-.wx-drops{fill:none;stroke:#62b9e8;stroke-width:3;animation:sacocast-fall 1.1s ease-in infinite}
-.wx-flakes{fill:none;stroke:#d9efff;stroke-width:2;animation:sacocast-fall 2.5s ease-in-out infinite}
-.wx-wind{fill:none;stroke:#74c9cf;stroke-width:3;stroke-dasharray:85;animation:sacocast-wind 2.8s ease-in-out infinite}
+.wx-drops{fill:none;stroke:#62b9e8;stroke-width:2.8}
+.wx-drops path{animation:sacocast-fall 1.1s linear infinite}
+.wx-drops path:nth-child(2n){animation-delay:-.35s}.wx-drops path:nth-child(3n){animation-delay:-.7s}
+.wx-flakes{fill:none;stroke:#d9efff;stroke-width:2}
+.wx-flakes path{animation:sacocast-snow 2.5s linear infinite}
+.wx-flakes path:nth-child(2n){animation-delay:-.8s}.wx-flakes path:nth-child(3n){animation-delay:-1.5s}
+.header-weather-item[data-intensity=light] :is(.wx-drops,.wx-flakes) .wx-extra,.header-weather-item[data-intensity=normal] :is(.wx-drops,.wx-flakes) .wx-extra{display:none}
+.header-weather-item[data-intensity=light] .wx-drops path{animation-duration:1.8s}
+.header-weather-item[data-intensity=strong] .wx-drops path{animation-duration:.65s}
+.header-weather-item[data-intensity=light] .wx-flakes path{animation-duration:3.5s}
+.header-weather-item[data-intensity=strong] .wx-flakes path{animation-duration:1.35s}
+.header-weather-item[data-weather=blizzard] .wx-flakes path{animation:sacocast-blizzard .8s linear infinite}
+.header-weather-item[data-weather=blizzard] .wx-flakes path:nth-child(2n){animation-delay:-.4s}
+.header-weather-item[data-weather=thunder] .wx-cloud{animation:sacocast-cloud 4s ease-in-out infinite}
+.header-weather-item .wx-wind{fill:none;stroke:#74c9cf;stroke-width:2.6;opacity:.8}
+.wx-flow{fill:none;stroke:#d5fffa;stroke-width:3;stroke-dasharray:12 26;animation:sacocast-flow 2.4s linear infinite}
+.wx-flow path:nth-child(2){stroke-dashoffset:16}.wx-flow path:nth-child(3){stroke-dashoffset:30}
+.header-weather-item[data-weather=wind][data-intensity=light] .wx-extra{display:none}
+.header-weather-item[data-weather=wind][data-intensity=moderate] .wx-flow{animation-duration:1.15s;stroke-dasharray:18 18}
+.header-weather-item[data-weather=wind][data-intensity=strong] .wx-flow{animation-duration:.55s;stroke-dasharray:20 12;stroke-width:3.6}
+.header-weather-item[data-gusty=true] .wx-wind{animation:sacocast-gust 2.8s ease-in-out infinite}
+.header-weather-item[data-weather=noreaster] .wx-wind{stroke-dasharray:17 10;animation:sacocast-flow .9s linear infinite}
 .wx-fog{fill:none;stroke:#d4dfe3;stroke-linecap:round;stroke-linejoin:round;filter:blur(.7px)}
 .wx-fog-back{stroke-width:5.5;opacity:.48;animation:sacocast-mist-back 22s ease-in-out infinite alternate}
 .wx-fog-front{stroke:#edf2f3;stroke-width:3;opacity:.78;animation:sacocast-mist-front 28s ease-in-out infinite alternate}
-.wx-bolt{fill:#ffcb52;stroke:#ffd977;stroke-width:2;animation:sacocast-flash 3s step-end infinite}
+.wx-bolt{fill:#ffcb52;stroke:#ffd977;stroke-width:2;animation:sacocast-flash 5s ease-in-out infinite}
 .wx-storm{fill:none;stroke:#efb35e;stroke-width:4;transform-origin:32px 32px;animation:sacocast-sun 8s linear infinite}
 .wx-eye{fill:#efb35e}
 .wx-water,.wx-surge,.wx-surf{fill:none;stroke:#55c8d4;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .wx-water path,.wx-surge path:first-child{animation:sacocast-wave 2.4s ease-in-out infinite}
-.wx-surf-foam{fill:none;stroke:#d8f4f7;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;animation:sacocast-wave 1.8s ease-in-out infinite}
+.wx-surf{fill:#277c91;transform-origin:32px 50px;animation:sacocast-break 2.3s ease-in-out infinite}
+.wx-surf-foam{fill:none;stroke:#d8f4f7;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;animation:sacocast-break 2.3s ease-in-out infinite;transform-origin:32px 50px}
+.header-weather-item[data-intensity=light] :is(.wx-surf,.wx-surf-foam){animation-duration:3.5s;--wave-lift:2px}
+.header-weather-item[data-intensity=strong] :is(.wx-surf,.wx-surf-foam){animation-duration:1.6s;--wave-lift:6px}
+.wx-surge{animation:sacocast-rise 3.8s ease-in-out infinite}.wx-surge path:first-child{animation:none}
+.wx-surge-arrow{fill:none;stroke:#d8f4f7;stroke-width:3}
+@keyframes sacocast-break{0%,100%{transform:translate(-2px,1px) scale(.96)}50%{transform:translate(2px,calc(-1 * var(--wave-lift,4px))) scale(1.06)}}
+@keyframes sacocast-rise{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @keyframes sacocast-sun{to{transform:rotate(360deg)}}
-@keyframes sacocast-fall{0%{transform:translateY(-3px);opacity:.35}70%{opacity:1}100%{transform:translateY(5px);opacity:.3}}
-@keyframes sacocast-wind{0%{stroke-dashoffset:90;opacity:.4}60%{opacity:1}100%{stroke-dashoffset:-90;opacity:.4}}
-@keyframes sacocast-flash{0%,82%,90%,100%{opacity:1}85%,93%{opacity:.15}}
+@keyframes sacocast-fall{0%{transform:translateY(-4px);opacity:.45}25%,75%{opacity:1}100%{transform:translate(-4px,7px);opacity:.3}}
+@keyframes sacocast-snow{0%{transform:translate(-3px,-3px);opacity:.5}50%{transform:translate(3px,2px);opacity:1}100%{transform:translate(-2px,8px);opacity:.4}}
+@keyframes sacocast-blizzard{0%{transform:translate(-9px,-2px);opacity:.5}35%,70%{opacity:1}100%{transform:translate(9px,5px);opacity:.4}}
+@keyframes sacocast-cloud{0%,100%{transform:translateX(-2px)}50%{transform:translateX(2px)}}
+@keyframes sacocast-flow{to{stroke-dashoffset:-160}}
+@keyframes sacocast-gust{0%,100%{opacity:.75}45%{opacity:1;transform:translateX(3px)}}
+@keyframes sacocast-flash{0%,70%,100%{opacity:.75}80%{opacity:1}90%{opacity:.75}}
 @keyframes sacocast-wave{0%,100%{transform:translateX(-2px);opacity:.65}50%{transform:translateX(2px);opacity:1}}
-@keyframes sacocast-mist-back{from{transform:translateX(-2px);opacity:.36}to{transform:translateX(3px);opacity:.52}}
-@keyframes sacocast-mist-front{from{transform:translateX(2px);opacity:.58}to{transform:translateX(-3px);opacity:.82}}
+@keyframes sacocast-mist-back{from{transform:translateX(-5px);opacity:.36}to{transform:translateX(5px);opacity:.52}}
+@keyframes sacocast-mist-front{from{transform:translateX(5px);opacity:.58}to{transform:translateX(-5px);opacity:.82}}
 @media(max-width:760px){.header-weather{width:100%;justify-content:space-between;gap:9px;min-height:0}.header-weather-icons{justify-content:flex-start;gap:9px}.header-weather-item{min-width:58px}.header-weather-item svg{width:43px;height:43px}.header-weather-readout{max-width:58%;text-align:left}.header-weather-readout strong{font-size:14px}.header-weather-readout small{font-size:9.5px}}
 @media(prefers-reduced-motion:reduce){.header-weather-item *{animation:none!important}}

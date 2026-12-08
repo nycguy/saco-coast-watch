@@ -83,6 +83,13 @@ def main():
    assert page.locator('#briefOpen').evaluate('e=>e===document.activeElement'),'modal must restore focus'
    page.evaluate('scrollTo(0,0)')
    if width in (375,390,1440):page.screenshot(path=str(OUT/f'product-{width}.png'),full_page=True,animations='disabled')
+   # Compare real SVG animation durations at each responsive viewport.
+   motion=page.evaluate("""()=>{const old=state.weatherObservation;try{
+    const samples=[];
+    for(const wind of [10,28,45]){state.weatherObservation={t:Date.now(),wind};SacoHeaderWeather.render();
+     const e=document.querySelector('[data-weather=wind] .wx-flow');samples.push(parseFloat(getComputedStyle(e).animationDuration));}
+    return samples;}finally{state.weatherObservation=old;SacoHeaderWeather.render();}}""")
+   assert motion[0]>motion[1]>motion[2],('wind motion intensity',width,motion)
    page.emulate_media(reduced_motion='reduce')
    assert page.locator('.uiux-glow-one').evaluate('e=>getComputedStyle(e).animationName')=='none','device reduced motion must remain respected'
    assert page.locator('.header-weather-item svg').count()>0

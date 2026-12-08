@@ -87,7 +87,7 @@ def main():
    motion=page.evaluate("""()=>{const old=state.weatherObservation;try{
     const samples=[];
     for(const wind of [10,28,45]){state.weatherObservation={t:Date.now(),wind};SacoHeaderWeather.render();
-     const e=document.querySelector('[data-weather=wind] .wx-flow');samples.push(parseFloat(getComputedStyle(e).animationDuration));}
+     const e=document.querySelector('[data-weather=wind] .wx-flow path');samples.push(parseFloat(getComputedStyle(e).animationDuration));}
     return samples;}finally{state.weatherObservation=old;SacoHeaderWeather.render();}}""")
    assert motion[0]>motion[1]>motion[2],('wind motion intensity',width,motion)
    page.emulate_media(reduced_motion='reduce')

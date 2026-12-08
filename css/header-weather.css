@@ -26,11 +26,12 @@
 .header-weather-item[data-weather=blizzard] .wx-flakes path:nth-child(2n){animation-delay:-.4s}
 .header-weather-item[data-weather=thunder] .wx-cloud{animation:sacocast-cloud 4s ease-in-out infinite}
 .header-weather-item .wx-wind{fill:none;stroke:#74c9cf;stroke-width:2.6;opacity:.8}
-.wx-flow{fill:none;stroke:#d5fffa;stroke-width:3;stroke-dasharray:12 26;animation:sacocast-flow 2.4s linear infinite}
-.wx-flow path:nth-child(2){stroke-dashoffset:16}.wx-flow path:nth-child(3){stroke-dashoffset:30}
+.wx-flow{fill:none;stroke:#d5fffa;stroke-width:3;stroke-dasharray:12 26;--wind-cycle:2.4s}
+.wx-flow path{animation:sacocast-flow var(--wind-cycle) linear infinite}
+.wx-flow path:nth-child(2n){animation-delay:calc(var(--wind-cycle) * -.35)}.wx-flow path:nth-child(3n){animation-delay:calc(var(--wind-cycle) * -.7)}
 .header-weather-item[data-weather=wind][data-intensity=light] .wx-extra{display:none}
-.header-weather-item[data-weather=wind][data-intensity=moderate] .wx-flow{animation-duration:1.15s;stroke-dasharray:18 18}
-.header-weather-item[data-weather=wind][data-intensity=strong] .wx-flow{animation-duration:.55s;stroke-dasharray:20 12;stroke-width:3.6}
+.header-weather-item[data-weather=wind][data-intensity=moderate] .wx-flow{--wind-cycle:1.15s;stroke-dasharray:18 18}
+.header-weather-item[data-weather=wind][data-intensity=strong] .wx-flow{--wind-cycle:.55s;stroke-dasharray:20 12;stroke-width:3.6}
 .header-weather-item[data-gusty=true] .wx-wind{animation:sacocast-gust 2.8s ease-in-out infinite}
 .header-weather-item[data-weather=noreaster] .wx-wind{stroke-dasharray:17 10;animation:sacocast-flow .9s linear infinite}
 .wx-fog{fill:none;stroke:#d4dfe3;stroke-linecap:round;stroke-linejoin:round;filter:blur(.7px)}

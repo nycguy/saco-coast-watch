@@ -17,7 +17,7 @@ function setup({forecast=[],observation=null,hazards=null,alerts=[]}={}){
  const window={};
  // Hold the clock fixed so an observation exactly at the freshness boundary
  // cannot become stale between fixture creation and render().
- const context={window,document,state,Date:{now:()=>now},setInterval(){}};
+ const context={window,document,state,Date:{now:()=>now,parse:Date.parse},setInterval(){}};
  vm.runInNewContext(script,context);
  return {host,children,icons:()=>children.flatMap(row=>row.children||[]).filter(x=>x.attrs?.['aria-label']),readout:()=>children.find(x=>x.className==='header-weather-readout'),api:window.SacoHeaderWeather,state};
 }

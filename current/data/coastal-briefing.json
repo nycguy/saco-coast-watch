@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-09T18:30:50Z",
+  "generated_at": "2026-12-09T18:50:58Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "past_24h": {
-    "text": "Over the past 24 hours, the Portland gauge reached 10.02 ft MLLW around Wed, Dec 9 at 10:54 AM ET, 1.98 ft below the 12.0 ft Minor Flood threshold. Marine observations: 44007 gusted to 31.3 mph; WEXM1 reached 6.9 mph sustained. Portland water reached +0.58 ft above the predicted astronomical tide around Wed, Dec 9 at 5:06 AM ET. NWS alert changes: Small Craft Advisory ended; Small Craft Advisory ended; Small Craft Advisory ended; Small Craft Advisory ended. Local reporting noted: Old Orchard Beach baseball team brings back Raging Tide name, unveils mascot - WMTW.",
+    "text": "Over the past 24 hours, the Portland gauge reached 10.02 ft MLLW around Wed, Dec 9 at 10:54 AM ET, 1.98 ft below the 12.0 ft Minor Flood threshold. Marine observations: 44007 gusted to 31.3 mph; WEXM1 reached 6.9 mph sustained. Portland water reached +0.58 ft above the predicted astronomical tide around Wed, Dec 9 at 5:06 AM ET. The latest offshore significant wave height at NOAA/NDBC offshore buoy 44007 was 2.3 ft, fell from 3.3 ft in the compatible snapshot nearest 24 hours earlier. This offshore buoy reading is not a local surf measurement. NWS alert changes: Small Craft Advisory ended; Small Craft Advisory ended; Small Craft Advisory ended; Small Craft Advisory ended. Local reporting noted: Old Orchard Beach baseball team brings back Raging Tide name, unveils mascot - WMTW.",
     "dashboard_text": "Portland gauge peak: 10.02 ft MLLW (1.98 ft below Minor Flood). Water ran as much as +0.58 ft above predicted tide. Marine: 44007 gusted to 31.3 mph.",
     "observed_peak_ft": 10.02,
     "observed_peak_time": "2026-12-09T15:54:00Z",
@@ -11,24 +11,18 @@
       "44007 gusted to 31.3 mph",
       "WEXM1 reached 6.9 mph sustained"
     ],
-    "marine_changes": [],
+    "marine_changes": [
+      {
+        "station": "44007",
+        "metric": "wave_height_ft",
+        "current": 2.3,
+        "previous": 3.3,
+        "current_at": "2026-12-09T18:10:00Z",
+        "previous_at": "2026-12-08T18:10:00Z",
+        "text": "The latest offshore significant wave height at NOAA/NDBC offshore buoy 44007 was 2.3 ft, fell from 3.3 ft in the compatible snapshot nearest 24 hours earlier. This offshore buoy reading is not a local surf measurement."
+      }
+    ],
     "alert_changes": [
-      {
-        "change_type": "issued",
-        "event": "Small Craft Advisory",
-        "alert_id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bec26f21aff4ba76824f67b90130fd872938ace8.002.1",
-        "at": "2026-12-08T13:41:00-05:00",
-        "source": "NWS snapshot comparison",
-        "source_type": "official_alert"
-      },
-      {
-        "change_type": "ended",
-        "event": "Small Craft Advisory",
-        "alert_id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.662e633fe058688ad731e2a4a09c8795e0d6e7be.001.1",
-        "at": "2026-12-08T18:45:21Z",
-        "source": "NWS snapshot comparison",
-        "source_type": "official_alert"
-      },
       {
         "change_type": "ended",
         "event": "Small Craft Advisory",
@@ -106,15 +100,15 @@
     },
     "wind_comparison": {
       "44007": {
-        "speed_delta_mph": -2.2,
-        "gust_delta_mph": -4.4,
+        "speed_delta_mph": -4.4,
+        "gust_delta_mph": -6.7,
         "current_direction_deg": 280,
         "previous_direction_deg": 260
       },
       "WEXM1": {
         "speed_delta_mph": 0.0,
         "gust_delta_mph": null,
-        "current_direction_deg": 260,
+        "current_direction_deg": 280,
         "previous_direction_deg": 270
       }
     }
@@ -178,7 +172,7 @@
       {
         "label": "Now",
         "target_hours_ago": 0,
-        "snapshot_at": "2026-12-09T18:30:50Z",
+        "snapshot_at": "2026-12-09T18:50:58Z",
         "peak_ft": 10.23,
         "peak_time": "2026-12-11T17:18:00Z",
         "minor_margin_ft": 1.77,
@@ -211,7 +205,7 @@
       "peak_at": "2026-12-11T17:18:00Z",
       "window_start": null,
       "window_end": null,
-      "hours_until_peak": 46.8,
+      "hours_until_peak": 46.5,
       "basis": "NOAA OFS modeled total-water peak"
     },
     "coastal_impact": {
@@ -456,7 +450,7 @@
           }
         ]
       },
-      "hours_until_peak": 10.2,
+      "hours_until_peak": 9.8,
       "data_coverage": {
         "available": 4,
         "assessed": 5,
@@ -519,13 +513,8 @@
         },
         {
           "label": "Latest offshore wave observation",
-          "value": "2.6 ft at 4.0 sec dominant period",
+          "value": "2.3 ft",
           "source": "NDBC 44007"
-        },
-        {
-          "label": "Wave energy estimate",
-          "value": "1.2 kW/m estimate",
-          "source": "Estimated from NDBC wave height and dominant period"
         },
         {
           "label": "Latest buoy onshore-wind component",
@@ -534,10 +523,10 @@
         }
       ],
       "wave_context": {
-        "height_ft": 2.6,
-        "dominant_period_sec": 4.0,
-        "direction_deg": 198.0,
-        "power_proxy_kw_m": 1.2
+        "height_ft": 2.3,
+        "dominant_period_sec": null,
+        "direction_deg": 208.0,
+        "power_proxy_kw_m": null
       },
       "onshore_reference": {
         "shore_normal_from_deg": 120.0,
@@ -871,36 +860,18 @@
   },
   "impact_timeline": [
     {
-      "at": "2026-12-08T18:40:00Z",
-      "type": "wind",
-      "title": "Buoy 44007 gust reached 31.3 mph",
+      "at": "2026-12-08T19:10:00Z",
+      "type": "waves",
+      "title": "Buoy 44007 significant wave height reached 3.6 ft",
       "source": "NOAA/NDBC buoy 44007",
       "source_type": "official_observation",
       "url": null,
       "anecdotal": false
     },
     {
-      "at": "2026-12-08T13:41:00-05:00",
-      "type": "alert",
-      "title": "Small Craft Advisory issued",
-      "source": "NWS snapshot comparison",
-      "source_type": "official_alert",
-      "url": null,
-      "anecdotal": false
-    },
-    {
-      "at": "2026-12-08T18:45:21Z",
-      "type": "alert",
-      "title": "Small Craft Advisory ended",
-      "source": "NWS snapshot comparison",
-      "source_type": "official_alert",
-      "url": null,
-      "anecdotal": false
-    },
-    {
-      "at": "2026-12-08T18:50:00Z",
-      "type": "waves",
-      "title": "Buoy 44007 significant wave height reached 3.6 ft",
+      "at": "2026-12-08T19:10:00Z",
+      "type": "wind",
+      "title": "Buoy 44007 gust reached 31.3 mph",
       "source": "NOAA/NDBC buoy 44007",
       "source_type": "official_observation",
       "url": null,
@@ -996,7 +967,7 @@
     {
       "start": "2026-12-10T00:00:00Z",
       "end": "2026-12-10T01:00:00Z",
-      "temperature_f": 40.0,
+      "temperature_f": 39.0,
       "wind_mph": 5.0,
       "gust_mph": null,
       "wind_direction": "W",
@@ -1034,39 +1005,39 @@
       "gust_mph": null,
       "wind_direction": "",
       "precip_probability_pct": 0,
-      "summary": "Mostly Clear",
+      "summary": "Clear",
       "precip_type": "Dry / Clouds"
     },
     {
       "start": "2026-12-10T12:00:00Z",
       "end": "2026-12-10T13:00:00Z",
-      "temperature_f": 31.0,
+      "temperature_f": 32.0,
       "wind_mph": 0.0,
       "gust_mph": null,
       "wind_direction": "",
       "precip_probability_pct": 0,
-      "summary": "Mostly Sunny",
+      "summary": "Mostly Cloudy",
       "precip_type": "Dry / Clouds"
     },
     {
       "start": "2026-12-10T15:00:00Z",
       "end": "2026-12-10T16:00:00Z",
-      "temperature_f": 37.0,
+      "temperature_f": 39.0,
       "wind_mph": 0.0,
       "gust_mph": null,
       "wind_direction": "",
-      "precip_probability_pct": 0,
-      "summary": "Partly Sunny",
+      "precip_probability_pct": 1,
+      "summary": "Mostly Cloudy",
       "precip_type": "Dry / Clouds"
     },
     {
       "start": "2026-12-10T18:00:00Z",
       "end": "2026-12-10T19:00:00Z",
-      "temperature_f": 43.0,
+      "temperature_f": 44.0,
       "wind_mph": 0.0,
       "gust_mph": null,
       "wind_direction": "",
-      "precip_probability_pct": 0,
+      "precip_probability_pct": 1,
       "summary": "Mostly Cloudy",
       "precip_type": "Dry / Clouds"
     }
@@ -1120,14 +1091,14 @@
     "peak_time": "2026-12-10T16:36:00Z"
   },
   "next_72h": {
-    "text": "The highest NOAA forecast water level in the next 72 hours is 10.23 ft MLLW around Fri, Dec 11 at 12:18 PM ET, 1.77 ft below Minor Flood. The astronomical tide at that time is 9.58 ft MLLW, so NOAA's water forecast is +0.65 ft above the tide prediction. Maximum hourly precipitation probability in the 72-hour guidance is 30%.",
+    "text": "The highest NOAA forecast water level in the next 72 hours is 10.23 ft MLLW around Fri, Dec 11 at 12:18 PM ET, 1.77 ft below Minor Flood. The astronomical tide at that time is 9.58 ft MLLW, so NOAA's water forecast is +0.65 ft above the tide prediction. Maximum hourly precipitation probability in the 72-hour guidance is 27%.",
     "peak_ft": 10.23,
     "peak_time": "2026-12-11T17:18:00Z"
   },
   "local_pulse": {
     "summary": "1 weather/coastal public report retained in the past 7 days (1 news/other public, 0 community). Source check: Public community search temporarily unavailable. An empty scan is not proof that no local impacts occurred. Community reports are labeled anecdotal. Public Facebook coverage is not assumed comprehensive because indexing and access are inconsistent.",
     "dashboard_summary": "1 weather/coastal public reports found; community posts are anecdotal. A source feed is temporarily unavailable.",
-    "updated_at": "2026-12-09T18:15:20Z",
+    "updated_at": "2026-12-09T18:45:24Z",
     "items": [
       {
         "type": "news",
@@ -1171,7 +1142,7 @@
   },
   "alerts": [],
   "current_snapshot": {
-    "snapshot_at": "2026-12-09T18:30:50Z",
+    "snapshot_at": "2026-12-09T18:50:58Z",
     "snapshot_kind": "realtime",
     "provenance": {
       "forecast": "live_noaa_ofs_capture",
@@ -1189,12 +1160,12 @@
         "forecast": null,
         "predictions": null
       },
-      "latest_observed_ft": 6.93,
-      "latest_observed_at": "2026-12-09T18:24:00Z",
+      "latest_observed_ft": 6.22,
+      "latest_observed_at": "2026-12-09T18:42:00Z",
       "observed_24h_max_ft": 10.02,
       "observed_24h_max_time": "2026-12-09T15:54:00Z",
-      "residual_current_ft": 0.1,
-      "residual_current_at": "2026-12-09T18:24:00Z",
+      "residual_current_ft": 0.09,
+      "residual_current_at": "2026-12-09T18:42:00Z",
       "residual_24h_max_ft": 0.58,
       "residual_24h_max_time": "2026-12-09T10:06:00Z",
       "forecast_peak_24h_ft": 10.13,
@@ -1258,17 +1229,17 @@
       "next24_max_sustained_wind_mph": 10.0,
       "next72_max_sustained_wind_mph": 10.0,
       "next24_max_precip_probability_pct": 1,
-      "next72_max_precip_probability_pct": 30,
+      "next72_max_precip_probability_pct": 27,
       "next24_summaries": [
         "Sunny",
-        "Clear",
         "Mostly Clear",
-        "Mostly Sunny"
+        "Clear",
+        "Partly Sunny"
       ]
     },
     "hazards": {
       "schema_version": 1,
-      "generated_at": "2026-12-09T18:30:50.701762Z",
+      "generated_at": "2026-12-09T18:50:58.831169Z",
       "location": {
         "name": "Saco Bay coastal reference",
         "lat": 43.472,
@@ -1304,7 +1275,7 @@
           "peak_at": "2026-12-11T17:18:00Z",
           "window_start": null,
           "window_end": null,
-          "hours_until_peak": 46.8,
+          "hours_until_peak": 46.5,
           "basis": "NOAA OFS modeled total-water peak"
         },
         "coastal_impact": {
@@ -1549,7 +1520,7 @@
               }
             ]
           },
-          "hours_until_peak": 10.2,
+          "hours_until_peak": 9.8,
           "data_coverage": {
             "available": 4,
             "assessed": 5,
@@ -1612,13 +1583,8 @@
             },
             {
               "label": "Latest offshore wave observation",
-              "value": "2.6 ft at 4.0 sec dominant period",
+              "value": "2.3 ft",
               "source": "NDBC 44007"
-            },
-            {
-              "label": "Wave energy estimate",
-              "value": "1.2 kW/m estimate",
-              "source": "Estimated from NDBC wave height and dominant period"
             },
             {
               "label": "Latest buoy onshore-wind component",
@@ -1627,10 +1593,10 @@
             }
           ],
           "wave_context": {
-            "height_ft": 2.6,
-            "dominant_period_sec": 4.0,
-            "direction_deg": 198.0,
-            "power_proxy_kw_m": 1.2
+            "height_ft": 2.3,
+            "dominant_period_sec": null,
+            "direction_deg": 208.0,
+            "power_proxy_kw_m": null
           },
           "onshore_reference": {
             "shore_normal_from_deg": 120.0,
@@ -1660,7 +1626,7 @@
       },
       "rain": {
         "qpf_24h_in": 0.0,
-        "qpf_72h_in": 0.01
+        "qpf_72h_in": 0.0
       },
       "wind": {
         "max_sustained_24h_mph": 10.0,
@@ -1673,7 +1639,7 @@
       },
       "cold": {
         "min_temp_24h_f": 30.0,
-        "min_temp_24h_time": "2026-12-10T10:00:00Z"
+        "min_temp_24h_time": "2026-12-10T08:00:00Z"
       },
       "tropical": {
         "active": false,
@@ -1707,7 +1673,7 @@
         {
           "start": "2026-12-10T00:00:00Z",
           "end": "2026-12-10T01:00:00Z",
-          "temperature_f": 40.0,
+          "temperature_f": 39.0,
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "W",
@@ -1745,39 +1711,39 @@
           "gust_mph": null,
           "wind_direction": "",
           "precip_probability_pct": 0,
-          "summary": "Mostly Clear",
+          "summary": "Clear",
           "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-10T12:00:00Z",
           "end": "2026-12-10T13:00:00Z",
-          "temperature_f": 31.0,
+          "temperature_f": 32.0,
           "wind_mph": 0.0,
           "gust_mph": null,
           "wind_direction": "",
           "precip_probability_pct": 0,
-          "summary": "Mostly Sunny",
+          "summary": "Mostly Cloudy",
           "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-10T15:00:00Z",
           "end": "2026-12-10T16:00:00Z",
-          "temperature_f": 37.0,
+          "temperature_f": 39.0,
           "wind_mph": 0.0,
           "gust_mph": null,
           "wind_direction": "",
-          "precip_probability_pct": 0,
-          "summary": "Partly Sunny",
+          "precip_probability_pct": 1,
+          "summary": "Mostly Cloudy",
           "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-10T18:00:00Z",
           "end": "2026-12-10T19:00:00Z",
-          "temperature_f": 43.0,
+          "temperature_f": 44.0,
           "wind_mph": 0.0,
           "gust_mph": null,
           "wind_direction": "",
-          "precip_probability_pct": 0,
+          "precip_probability_pct": 1,
           "summary": "Mostly Cloudy",
           "precip_type": "Dry / Clouds"
         }
@@ -1808,7 +1774,7 @@
         {
           "start": "2026-12-09T20:00:00Z",
           "end": "2026-12-09T21:00:00Z",
-          "temperature_f": 46.0,
+          "temperature_f": 47.0,
           "wind_mph": 10.0,
           "gust_mph": null,
           "wind_direction": "W",
@@ -1846,13 +1812,13 @@
           "gust_mph": null,
           "wind_direction": "W",
           "precip_probability_pct": 0,
-          "summary": "Clear",
+          "summary": "Mostly Clear",
           "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-10T00:00:00Z",
           "end": "2026-12-10T01:00:00Z",
-          "temperature_f": 40.0,
+          "temperature_f": 39.0,
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "W",
@@ -1863,12 +1829,12 @@
         {
           "start": "2026-12-10T01:00:00Z",
           "end": "2026-12-10T02:00:00Z",
-          "temperature_f": 38.0,
+          "temperature_f": 37.0,
           "wind_mph": 5.0,
           "gust_mph": null,
-          "wind_direction": "W",
+          "wind_direction": "NW",
           "precip_probability_pct": 0,
-          "summary": "Mostly Clear",
+          "summary": "Clear",
           "precip_type": "Dry / Clouds"
         },
         {
@@ -1877,7 +1843,7 @@
           "temperature_f": 36.0,
           "wind_mph": 5.0,
           "gust_mph": null,
-          "wind_direction": "W",
+          "wind_direction": "NW",
           "precip_probability_pct": 0,
           "summary": "Mostly Clear",
           "precip_type": "Dry / Clouds"
@@ -1896,7 +1862,7 @@
         {
           "start": "2026-12-10T04:00:00Z",
           "end": "2026-12-10T05:00:00Z",
-          "temperature_f": 33.0,
+          "temperature_f": 34.0,
           "wind_mph": 0.0,
           "gust_mph": null,
           "wind_direction": "",
@@ -1907,7 +1873,7 @@
         {
           "start": "2026-12-10T05:00:00Z",
           "end": "2026-12-10T06:00:00Z",
-          "temperature_f": 33.0,
+          "temperature_f": 32.0,
           "wind_mph": 0.0,
           "gust_mph": null,
           "wind_direction": "",
@@ -1934,13 +1900,13 @@
           "gust_mph": null,
           "wind_direction": "",
           "precip_probability_pct": 0,
-          "summary": "Mostly Clear",
+          "summary": "Clear",
           "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-10T08:00:00Z",
           "end": "2026-12-10T09:00:00Z",
-          "temperature_f": 31.0,
+          "temperature_f": 30.0,
           "wind_mph": 0.0,
           "gust_mph": null,
           "wind_direction": "",
@@ -1956,13 +1922,13 @@
           "gust_mph": null,
           "wind_direction": "",
           "precip_probability_pct": 0,
-          "summary": "Mostly Clear",
+          "summary": "Clear",
           "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-10T10:00:00Z",
           "end": "2026-12-10T11:00:00Z",
-          "temperature_f": 30.0,
+          "temperature_f": 31.0,
           "wind_mph": 0.0,
           "gust_mph": null,
           "wind_direction": "",
@@ -1978,78 +1944,67 @@
           "gust_mph": null,
           "wind_direction": "",
           "precip_probability_pct": 0,
-          "summary": "Mostly Sunny",
+          "summary": "Partly Sunny",
           "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-10T12:00:00Z",
           "end": "2026-12-10T13:00:00Z",
-          "temperature_f": 31.0,
-          "wind_mph": 0.0,
-          "gust_mph": null,
-          "wind_direction": "",
-          "precip_probability_pct": 0,
-          "summary": "Mostly Sunny",
-          "precip_type": "Dry / Clouds"
-        },
-        {
-          "start": "2026-12-10T13:00:00Z",
-          "end": "2026-12-10T14:00:00Z",
           "temperature_f": 32.0,
           "wind_mph": 0.0,
           "gust_mph": null,
           "wind_direction": "",
           "precip_probability_pct": 0,
-          "summary": "Mostly Sunny",
+          "summary": "Mostly Cloudy",
+          "precip_type": "Dry / Clouds"
+        },
+        {
+          "start": "2026-12-10T13:00:00Z",
+          "end": "2026-12-10T14:00:00Z",
+          "temperature_f": 33.0,
+          "wind_mph": 0.0,
+          "gust_mph": null,
+          "wind_direction": "",
+          "precip_probability_pct": 0,
+          "summary": "Mostly Cloudy",
           "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-10T14:00:00Z",
           "end": "2026-12-10T15:00:00Z",
-          "temperature_f": 35.0,
+          "temperature_f": 37.0,
           "wind_mph": 0.0,
           "gust_mph": null,
           "wind_direction": "",
-          "precip_probability_pct": 0,
-          "summary": "Partly Sunny",
+          "precip_probability_pct": 1,
+          "summary": "Mostly Cloudy",
           "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-10T15:00:00Z",
           "end": "2026-12-10T16:00:00Z",
-          "temperature_f": 37.0,
+          "temperature_f": 39.0,
           "wind_mph": 0.0,
           "gust_mph": null,
           "wind_direction": "",
-          "precip_probability_pct": 0,
-          "summary": "Partly Sunny",
+          "precip_probability_pct": 1,
+          "summary": "Mostly Cloudy",
           "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-10T16:00:00Z",
           "end": "2026-12-10T17:00:00Z",
-          "temperature_f": 40.0,
-          "wind_mph": 0.0,
-          "gust_mph": null,
-          "wind_direction": "",
-          "precip_probability_pct": 0,
-          "summary": "Partly Sunny",
-          "precip_type": "Dry / Clouds"
-        },
-        {
-          "start": "2026-12-10T17:00:00Z",
-          "end": "2026-12-10T18:00:00Z",
           "temperature_f": 42.0,
           "wind_mph": 0.0,
           "gust_mph": null,
           "wind_direction": "",
           "precip_probability_pct": 0,
-          "summary": "Partly Sunny",
+          "summary": "Mostly Cloudy",
           "precip_type": "Dry / Clouds"
         },
         {
-          "start": "2026-12-10T18:00:00Z",
-          "end": "2026-12-10T19:00:00Z",
+          "start": "2026-12-10T17:00:00Z",
+          "end": "2026-12-10T18:00:00Z",
           "temperature_f": 43.0,
           "wind_mph": 0.0,
           "gust_mph": null,
@@ -2059,13 +2014,24 @@
           "precip_type": "Dry / Clouds"
         },
         {
-          "start": "2026-12-10T19:00:00Z",
-          "end": "2026-12-10T20:00:00Z",
-          "temperature_f": 43.0,
+          "start": "2026-12-10T18:00:00Z",
+          "end": "2026-12-10T19:00:00Z",
+          "temperature_f": 44.0,
           "wind_mph": 0.0,
           "gust_mph": null,
           "wind_direction": "",
-          "precip_probability_pct": 0,
+          "precip_probability_pct": 1,
+          "summary": "Mostly Cloudy",
+          "precip_type": "Dry / Clouds"
+        },
+        {
+          "start": "2026-12-10T19:00:00Z",
+          "end": "2026-12-10T20:00:00Z",
+          "temperature_f": 44.0,
+          "wind_mph": 0.0,
+          "gust_mph": null,
+          "wind_direction": "",
+          "precip_probability_pct": 1,
           "summary": "Partly Sunny",
           "precip_type": "Dry / Clouds"
         },
@@ -2076,18 +2042,18 @@
           "wind_mph": 0.0,
           "gust_mph": null,
           "wind_direction": "",
-          "precip_probability_pct": 0,
-          "summary": "Mostly Cloudy",
+          "precip_probability_pct": 1,
+          "summary": "Partly Sunny",
           "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-10T21:00:00Z",
           "end": "2026-12-10T22:00:00Z",
-          "temperature_f": 42.0,
+          "temperature_f": 43.0,
           "wind_mph": 0.0,
           "gust_mph": null,
           "wind_direction": "",
-          "precip_probability_pct": 0,
+          "precip_probability_pct": 1,
           "summary": "Partly Sunny",
           "precip_type": "Dry / Clouds"
         },
@@ -2098,35 +2064,24 @@
           "wind_mph": 0.0,
           "gust_mph": null,
           "wind_direction": "",
-          "precip_probability_pct": 0,
+          "precip_probability_pct": 1,
           "summary": "Partly Sunny",
           "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-10T23:00:00Z",
           "end": "2026-12-11T00:00:00Z",
-          "temperature_f": 41.0,
+          "temperature_f": 42.0,
           "wind_mph": 0.0,
           "gust_mph": null,
           "wind_direction": "",
-          "precip_probability_pct": 0,
+          "precip_probability_pct": 1,
           "summary": "Mostly Cloudy",
           "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-11T00:00:00Z",
           "end": "2026-12-11T01:00:00Z",
-          "temperature_f": 40.0,
-          "wind_mph": 0.0,
-          "gust_mph": null,
-          "wind_direction": "",
-          "precip_probability_pct": 0,
-          "summary": "Partly Cloudy",
-          "precip_type": "Dry / Clouds"
-        },
-        {
-          "start": "2026-12-11T01:00:00Z",
-          "end": "2026-12-11T02:00:00Z",
           "temperature_f": 39.0,
           "wind_mph": 0.0,
           "gust_mph": null,
@@ -2136,24 +2091,35 @@
           "precip_type": "Dry / Clouds"
         },
         {
-          "start": "2026-12-11T02:00:00Z",
-          "end": "2026-12-11T03:00:00Z",
+          "start": "2026-12-11T01:00:00Z",
+          "end": "2026-12-11T02:00:00Z",
           "temperature_f": 38.0,
-          "wind_mph": 5.0,
+          "wind_mph": 0.0,
           "gust_mph": null,
-          "wind_direction": "N",
+          "wind_direction": "",
           "precip_probability_pct": 3,
           "summary": "Mostly Cloudy",
           "precip_type": "Dry / Clouds"
         },
         {
+          "start": "2026-12-11T02:00:00Z",
+          "end": "2026-12-11T03:00:00Z",
+          "temperature_f": 37.0,
+          "wind_mph": 0.0,
+          "gust_mph": null,
+          "wind_direction": "",
+          "precip_probability_pct": 3,
+          "summary": "Partly Cloudy",
+          "precip_type": "Dry / Clouds"
+        },
+        {
           "start": "2026-12-11T03:00:00Z",
           "end": "2026-12-11T04:00:00Z",
-          "temperature_f": 37.0,
+          "temperature_f": 36.0,
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "N",
-          "precip_probability_pct": 5,
+          "precip_probability_pct": 3,
           "summary": "Mostly Cloudy",
           "precip_type": "Dry / Clouds"
         },
@@ -2164,7 +2130,7 @@
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "N",
-          "precip_probability_pct": 9,
+          "precip_probability_pct": 5,
           "summary": "Mostly Cloudy",
           "precip_type": "Dry / Clouds"
         },
@@ -2175,51 +2141,51 @@
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "N",
-          "precip_probability_pct": 13,
+          "precip_probability_pct": 9,
           "summary": "Mostly Cloudy",
           "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-11T06:00:00Z",
           "end": "2026-12-11T07:00:00Z",
-          "temperature_f": 36.0,
+          "temperature_f": 35.0,
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "N",
-          "precip_probability_pct": 17,
+          "precip_probability_pct": 19,
           "summary": "Slight Chance Light Rain",
           "precip_type": "Rain"
         },
         {
           "start": "2026-12-11T07:00:00Z",
           "end": "2026-12-11T08:00:00Z",
-          "temperature_f": 36.0,
+          "temperature_f": 35.0,
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "N",
-          "precip_probability_pct": 21,
+          "precip_probability_pct": 22,
           "summary": "Slight Chance Light Rain",
           "precip_type": "Rain"
         },
         {
           "start": "2026-12-11T08:00:00Z",
           "end": "2026-12-11T09:00:00Z",
-          "temperature_f": 36.0,
+          "temperature_f": 35.0,
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "N",
-          "precip_probability_pct": 25,
-          "summary": "Chance Light Rain",
+          "precip_probability_pct": 24,
+          "summary": "Slight Chance Light Rain",
           "precip_type": "Rain"
         },
         {
           "start": "2026-12-11T09:00:00Z",
           "end": "2026-12-11T10:00:00Z",
-          "temperature_f": 36.0,
+          "temperature_f": 34.0,
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "N",
-          "precip_probability_pct": 29,
+          "precip_probability_pct": 27,
           "summary": "Chance Light Rain",
           "precip_type": "Rain"
         },
@@ -2230,7 +2196,7 @@
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "N",
-          "precip_probability_pct": 29,
+          "precip_probability_pct": 27,
           "summary": "Chance Light Rain",
           "precip_type": "Rain"
         },
@@ -2238,67 +2204,67 @@
           "start": "2026-12-11T11:00:00Z",
           "end": "2026-12-11T12:00:00Z",
           "temperature_f": 35.0,
-          "wind_mph": 10.0,
+          "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "N",
-          "precip_probability_pct": 29,
-          "summary": "Chance Light Rain",
+          "precip_probability_pct": 19,
+          "summary": "Slight Chance Light Rain",
           "precip_type": "Rain"
         },
         {
           "start": "2026-12-11T12:00:00Z",
           "end": "2026-12-11T13:00:00Z",
           "temperature_f": 35.0,
-          "wind_mph": 10.0,
+          "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "N",
-          "precip_probability_pct": 29,
-          "summary": "Chance Light Rain",
+          "precip_probability_pct": 15,
+          "summary": "Slight Chance Light Rain",
           "precip_type": "Rain"
         },
         {
           "start": "2026-12-11T13:00:00Z",
           "end": "2026-12-11T14:00:00Z",
-          "temperature_f": 36.0,
-          "wind_mph": 10.0,
+          "temperature_f": 37.0,
+          "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "N",
-          "precip_probability_pct": 29,
-          "summary": "Chance Light Rain",
+          "precip_probability_pct": 15,
+          "summary": "Slight Chance Light Rain",
           "precip_type": "Rain"
         },
         {
           "start": "2026-12-11T14:00:00Z",
           "end": "2026-12-11T15:00:00Z",
-          "temperature_f": 37.0,
+          "temperature_f": 39.0,
           "wind_mph": 10.0,
           "gust_mph": null,
           "wind_direction": "N",
-          "precip_probability_pct": 29,
-          "summary": "Chance Light Rain",
+          "precip_probability_pct": 17,
+          "summary": "Slight Chance Light Rain",
           "precip_type": "Rain"
         },
         {
           "start": "2026-12-11T15:00:00Z",
           "end": "2026-12-11T16:00:00Z",
-          "temperature_f": 39.0,
-          "wind_mph": 10.0,
-          "gust_mph": null,
-          "wind_direction": "N",
-          "precip_probability_pct": 30,
-          "summary": "Chance Light Rain",
-          "precip_type": "Rain"
-        },
-        {
-          "start": "2026-12-11T16:00:00Z",
-          "end": "2026-12-11T17:00:00Z",
           "temperature_f": 40.0,
           "wind_mph": 10.0,
           "gust_mph": null,
           "wind_direction": "N",
-          "precip_probability_pct": 26,
-          "summary": "Chance Light Rain",
-          "precip_type": "Rain"
+          "precip_probability_pct": 12,
+          "summary": "Mostly Cloudy",
+          "precip_type": "Dry / Clouds"
+        },
+        {
+          "start": "2026-12-11T16:00:00Z",
+          "end": "2026-12-11T17:00:00Z",
+          "temperature_f": 41.0,
+          "wind_mph": 10.0,
+          "gust_mph": null,
+          "wind_direction": "N",
+          "precip_probability_pct": 7,
+          "summary": "Mostly Cloudy",
+          "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-11T17:00:00Z",
@@ -2307,9 +2273,9 @@
           "wind_mph": 10.0,
           "gust_mph": null,
           "wind_direction": "N",
-          "precip_probability_pct": 22,
-          "summary": "Slight Chance Light Rain",
-          "precip_type": "Rain"
+          "precip_probability_pct": 5,
+          "summary": "Mostly Cloudy",
+          "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-11T18:00:00Z",
@@ -2318,7 +2284,7 @@
           "wind_mph": 10.0,
           "gust_mph": null,
           "wind_direction": "N",
-          "precip_probability_pct": 7,
+          "precip_probability_pct": 5,
           "summary": "Mostly Cloudy",
           "precip_type": "Dry / Clouds"
         },
@@ -2326,44 +2292,44 @@
           "start": "2026-12-11T19:00:00Z",
           "end": "2026-12-11T20:00:00Z",
           "temperature_f": 43.0,
-          "wind_mph": 10.0,
+          "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "N",
-          "precip_probability_pct": 7,
+          "precip_probability_pct": 4,
           "summary": "Mostly Cloudy",
           "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-11T20:00:00Z",
           "end": "2026-12-11T21:00:00Z",
-          "temperature_f": 42.0,
-          "wind_mph": 10.0,
+          "temperature_f": 43.0,
+          "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "N",
-          "precip_probability_pct": 7,
+          "precip_probability_pct": 3,
           "summary": "Mostly Cloudy",
           "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-11T21:00:00Z",
           "end": "2026-12-11T22:00:00Z",
-          "temperature_f": 42.0,
+          "temperature_f": 43.0,
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "N",
-          "precip_probability_pct": 7,
+          "precip_probability_pct": 2,
           "summary": "Mostly Cloudy",
           "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-11T22:00:00Z",
           "end": "2026-12-11T23:00:00Z",
-          "temperature_f": 41.0,
+          "temperature_f": 42.0,
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "N",
-          "precip_probability_pct": 6,
-          "summary": "Partly Sunny",
+          "precip_probability_pct": 2,
+          "summary": "Mostly Cloudy",
           "precip_type": "Dry / Clouds"
         },
         {
@@ -2372,8 +2338,8 @@
           "temperature_f": 40.0,
           "wind_mph": 5.0,
           "gust_mph": null,
-          "wind_direction": "NW",
-          "precip_probability_pct": 5,
+          "wind_direction": "N",
+          "precip_probability_pct": 1,
           "summary": "Mostly Cloudy",
           "precip_type": "Dry / Clouds"
         },
@@ -2384,7 +2350,7 @@
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "NW",
-          "precip_probability_pct": 1,
+          "precip_probability_pct": 0,
           "summary": "Mostly Cloudy",
           "precip_type": "Dry / Clouds"
         },
@@ -2395,7 +2361,7 @@
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "NW",
-          "precip_probability_pct": 1,
+          "precip_probability_pct": 0,
           "summary": "Mostly Cloudy",
           "precip_type": "Dry / Clouds"
         },
@@ -2406,7 +2372,7 @@
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "NW",
-          "precip_probability_pct": 1,
+          "precip_probability_pct": 0,
           "summary": "Mostly Cloudy",
           "precip_type": "Dry / Clouds"
         },
@@ -2417,8 +2383,8 @@
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "NW",
-          "precip_probability_pct": 1,
-          "summary": "Mostly Cloudy",
+          "precip_probability_pct": 0,
+          "summary": "Partly Cloudy",
           "precip_type": "Dry / Clouds"
         },
         {
@@ -2428,30 +2394,30 @@
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "NW",
-          "precip_probability_pct": 1,
+          "precip_probability_pct": 0,
           "summary": "Partly Cloudy",
           "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-12T05:00:00Z",
           "end": "2026-12-12T06:00:00Z",
-          "temperature_f": 34.0,
+          "temperature_f": 35.0,
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "NW",
-          "precip_probability_pct": 1,
+          "precip_probability_pct": 0,
           "summary": "Partly Cloudy",
           "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-12T06:00:00Z",
           "end": "2026-12-12T07:00:00Z",
-          "temperature_f": 34.0,
+          "temperature_f": 35.0,
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "NW",
           "precip_probability_pct": 0,
-          "summary": "Mostly Clear",
+          "summary": "Partly Cloudy",
           "precip_type": "Dry / Clouds"
         },
         {
@@ -2462,7 +2428,7 @@
           "gust_mph": null,
           "wind_direction": "NW",
           "precip_probability_pct": 0,
-          "summary": "Mostly Clear",
+          "summary": "Partly Cloudy",
           "precip_type": "Dry / Clouds"
         },
         {
@@ -2473,46 +2439,46 @@
           "gust_mph": null,
           "wind_direction": "NW",
           "precip_probability_pct": 0,
-          "summary": "Mostly Clear",
+          "summary": "Partly Cloudy",
           "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-12T09:00:00Z",
           "end": "2026-12-12T10:00:00Z",
-          "temperature_f": 34.0,
+          "temperature_f": 35.0,
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "NW",
           "precip_probability_pct": 0,
-          "summary": "Mostly Clear",
+          "summary": "Partly Cloudy",
           "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-12T10:00:00Z",
           "end": "2026-12-12T11:00:00Z",
-          "temperature_f": 33.0,
+          "temperature_f": 34.0,
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "NW",
           "precip_probability_pct": 0,
-          "summary": "Mostly Clear",
+          "summary": "Partly Cloudy",
           "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-12T11:00:00Z",
           "end": "2026-12-12T12:00:00Z",
-          "temperature_f": 33.0,
+          "temperature_f": 34.0,
           "wind_mph": 5.0,
           "gust_mph": null,
-          "wind_direction": "W",
+          "wind_direction": "NW",
           "precip_probability_pct": 0,
-          "summary": "Sunny",
+          "summary": "Mostly Sunny",
           "precip_type": "Dry / Clouds"
         },
         {
           "start": "2026-12-12T12:00:00Z",
           "end": "2026-12-12T13:00:00Z",
-          "temperature_f": 33.0,
+          "temperature_f": 35.0,
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "W",
@@ -2523,7 +2489,7 @@
         {
           "start": "2026-12-12T13:00:00Z",
           "end": "2026-12-12T14:00:00Z",
-          "temperature_f": 35.0,
+          "temperature_f": 37.0,
           "wind_mph": 10.0,
           "gust_mph": null,
           "wind_direction": "W",
@@ -2534,10 +2500,10 @@
         {
           "start": "2026-12-12T14:00:00Z",
           "end": "2026-12-12T15:00:00Z",
-          "temperature_f": 37.0,
+          "temperature_f": 39.0,
           "wind_mph": 10.0,
           "gust_mph": null,
-          "wind_direction": "NW",
+          "wind_direction": "W",
           "precip_probability_pct": 0,
           "summary": "Sunny",
           "precip_type": "Dry / Clouds"
@@ -2545,10 +2511,10 @@
         {
           "start": "2026-12-12T15:00:00Z",
           "end": "2026-12-12T16:00:00Z",
-          "temperature_f": 39.0,
+          "temperature_f": 42.0,
           "wind_mph": 10.0,
           "gust_mph": null,
-          "wind_direction": "NW",
+          "wind_direction": "W",
           "precip_probability_pct": 0,
           "summary": "Sunny",
           "precip_type": "Dry / Clouds"
@@ -2556,10 +2522,10 @@
         {
           "start": "2026-12-12T16:00:00Z",
           "end": "2026-12-12T17:00:00Z",
-          "temperature_f": 41.0,
+          "temperature_f": 43.0,
           "wind_mph": 10.0,
           "gust_mph": null,
-          "wind_direction": "NW",
+          "wind_direction": "W",
           "precip_probability_pct": 0,
           "summary": "Sunny",
           "precip_type": "Dry / Clouds"
@@ -2567,7 +2533,7 @@
         {
           "start": "2026-12-12T17:00:00Z",
           "end": "2026-12-12T18:00:00Z",
-          "temperature_f": 42.0,
+          "temperature_f": 43.0,
           "wind_mph": 10.0,
           "gust_mph": null,
           "wind_direction": "NW",
@@ -2578,7 +2544,7 @@
         {
           "start": "2026-12-12T18:00:00Z",
           "end": "2026-12-12T19:00:00Z",
-          "temperature_f": 42.0,
+          "temperature_f": 44.0,
           "wind_mph": 10.0,
           "gust_mph": null,
           "wind_direction": "NW",
@@ -2603,33 +2569,33 @@
     "marine": {
       "stations": {
         "44007": {
-          "observed_at": "2026-12-09T17:50:00Z",
-          "speed_mph": 17.9,
-          "gust_mph": 22.4,
+          "observed_at": "2026-12-09T18:10:00Z",
+          "speed_mph": 15.7,
+          "gust_mph": 20.1,
           "direction_deg": 280,
-          "wave_height_ft": 2.6,
+          "wave_height_ft": 2.3,
           "wave_height_supported": true,
-          "dominant_period_sec": 4.0,
+          "dominant_period_sec": null,
           "average_period_sec": 4.0,
-          "wave_direction_deg": 198,
-          "pressure_mb": 1014.0,
+          "wave_direction_deg": 208,
+          "pressure_mb": 1014.1,
           "pressure_tendency_mb": null,
           "water_temp_f": 48.9,
-          "air_temp_f": 46.9,
-          "wave_observed_at": "2026-12-09T17:50:00Z",
+          "air_temp_f": 47.1,
+          "wave_observed_at": "2026-12-09T18:10:00Z",
           "source": "https://www.ndbc.noaa.gov/data/realtime2/44007.txt",
           "max_24h_speed_mph": 26.8,
           "max_24h_speed_at": "2026-12-08T19:30:00Z",
           "max_24h_gust_mph": 31.3,
-          "max_24h_gust_at": "2026-12-08T18:40:00Z",
+          "max_24h_gust_at": "2026-12-08T19:10:00Z",
           "max_24h_wave_height_ft": 3.6,
-          "max_24h_wave_at": "2026-12-08T18:50:00Z"
+          "max_24h_wave_at": "2026-12-08T19:10:00Z"
         },
         "WEXM1": {
-          "observed_at": "2026-12-09T17:00:00Z",
+          "observed_at": "2026-12-09T18:00:00Z",
           "speed_mph": 5.8,
           "gust_mph": null,
-          "direction_deg": 260,
+          "direction_deg": 280,
           "wave_height_ft": null,
           "wave_height_supported": true,
           "dominant_period_sec": null,
@@ -2638,7 +2604,7 @@
           "pressure_mb": null,
           "pressure_tendency_mb": null,
           "water_temp_f": null,
-          "air_temp_f": 45.7,
+          "air_temp_f": 46.6,
           "wave_observed_at": null,
           "source": "https://www.ndbc.noaa.gov/data/realtime2/WEXM1.txt",
           "max_24h_speed_mph": 6.9,
@@ -2675,7 +2641,7 @@
         "peak_at": "2026-12-11T17:18:00Z",
         "window_start": null,
         "window_end": null,
-        "hours_until_peak": 46.8,
+        "hours_until_peak": 46.5,
         "basis": "NOAA OFS modeled total-water peak"
       },
       "coastal_impact": {
@@ -2920,7 +2886,7 @@
             }
           ]
         },
-        "hours_until_peak": 10.2,
+        "hours_until_peak": 9.8,
         "data_coverage": {
           "available": 4,
           "assessed": 5,
@@ -2983,13 +2949,8 @@
           },
           {
             "label": "Latest offshore wave observation",
-            "value": "2.6 ft at 4.0 sec dominant period",
+            "value": "2.3 ft",
             "source": "NDBC 44007"
-          },
-          {
-            "label": "Wave energy estimate",
-            "value": "1.2 kW/m estimate",
-            "source": "Estimated from NDBC wave height and dominant period"
           },
           {
             "label": "Latest buoy onshore-wind component",
@@ -2998,10 +2959,10 @@
           }
         ],
         "wave_context": {
-          "height_ft": 2.6,
-          "dominant_period_sec": 4.0,
-          "direction_deg": 198.0,
-          "power_proxy_kw_m": 1.2
+          "height_ft": 2.3,
+          "dominant_period_sec": null,
+          "direction_deg": 208.0,
+          "power_proxy_kw_m": null
         },
         "onshore_reference": {
           "shore_normal_from_deg": 120.0,

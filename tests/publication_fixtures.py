@@ -1,5 +1,6 @@
 """Make mocked browser feeds one checksummed publication, just like production."""
 def install(page, archive=False):
+    page.route('https://api.github.com/repos/nycguy/saco-coast-watch/git/ref/heads/data-delivery*',lambda route:route.fulfill(status=503,body='{}'))
     page.route('**/data-delivery/current/publication.json*',lambda route:route.fulfill(status=503,body='{}'))
     script = '''(() => {
       const original=window.fetch.bind(window);

@@ -4,6 +4,7 @@ import pathlib
 import tempfile
 import subprocess
 import os
+import io
 import urllib.error
 import unittest
 from unittest.mock import patch
@@ -17,12 +18,35 @@ import record_operational_validation as recorder
 from verify_data_delivery import verify_convergence, resolve
 
 class ReliabilityTests(unittest.TestCase):
+    def test_superseded_cohort_preserves_failed_workflow_evidence(self):
+        manifest={'manifest_schema_version':1,'published_at':'2026-12-10T00:00:00Z','publication_id':'a','delivery':{'protocol':'authoritative-ref-v2'},'datasets':{'wind':{'generated_at':'2026-12-10T00:00:00Z','max_age_minutes':45}}}
+        with tempfile.TemporaryDirectory() as directory:
+            history=pathlib.Path(directory)/'history.json';output=pathlib.Path(directory)/'out.json'
+            history.write_text(json.dumps({'entries':[],'assessment':{'started_at':'2026-12-09T23:00:00Z'},'workflow_metrics':{'conclusions':{'failure':1}}}))
+            with patch.dict(os.environ,{'GITHUB_ACTIONS':'true','GH_TOKEN':''}),patch.object(recorder,'fetch_manifest',return_value=manifest),patch.object(recorder,'probe',return_value={'application':{'available':True,'release_available':False},'worker':{'available':True}}):
+                recorder.run('base',history,output,now=dt.datetime(2026,12,10,0,5,tzinfo=dt.timezone.utc))
+            result=json.loads(output.read_text())
+            self.assertEqual(result['assessment']['status'],'pending')
+            self.assertEqual(result['cohort_history'][0]['workflow_metrics']['conclusions']['failure'],1)
+
+    def test_authoritative_discovery_never_reads_stale_mutable_objects(self):
+        revision='a'*40
+        with patch('verify_data_delivery.urllib.request.urlopen',return_value=io.BytesIO(json.dumps({'object':{'sha':revision}}).encode())) as request,patch('verify_data_delivery.fetch',side_effect=AssertionError('mutable cache read')):
+            base=resolve('https://raw.githubusercontent.com/nycguy/saco-coast-watch/data-delivery/current')
+        self.assertEqual(base,'https://raw.githubusercontent.com/nycguy/saco-coast-watch/'+revision+'/current')
+        self.assertIn('/git/ref/heads/data-delivery',request.call_args.args[0].full_url)
+
+    def test_invalid_authoritative_reference_is_never_accepted(self):
+        with patch('verify_data_delivery.urllib.request.urlopen',return_value=io.BytesIO(b'{"object":{"sha":"bad"}}')):
+            with self.assertRaisesRegex(RuntimeError,'invalid authoritative'):
+                resolve('https://raw.githubusercontent.com/nycguy/saco-coast-watch/data-delivery/current')
+
     def test_service_probe_identifies_itself_and_checks_real_worker_configuration(self):
         class Response:
             status=200
             def __enter__(self):return self
             def __exit__(self,*args):pass
-            def read(self):return b'SacoCast 20261210-atomic-publication-1' if self.application else b'{"configurationReady":true,"cron":{"available":true}}'
+            def read(self):return b'SacoCast 20261210-atomic-publication-2' if self.application else b'{"configurationReady":true,"cron":{"available":true}}'
         def open_request(request,timeout):
             self.assertIn('SacoCast-Operations',request.get_header('User-agent'))
             response=Response();response.application=request.full_url==production_health.APP;return response
@@ -55,7 +79,7 @@ class ReliabilityTests(unittest.TestCase):
             self.assertEqual(git('--git-dir='+str(remote),'show','HEAD:publication.json').stdout,'left')
 
     def test_validation_clock_waits_for_live_application_release(self):
-        manifest={'manifest_schema_version':1,'published_at':'2026-12-10T00:00:00Z','publication_id':'a','delivery':{'protocol':'commit-pointer-v1'},'datasets':{'wind':{'generated_at':'2026-12-10T00:00:00Z','max_age_minutes':45}}}
+        manifest={'manifest_schema_version':1,'published_at':'2026-12-10T00:00:00Z','publication_id':'a','delivery':{'protocol':'authoritative-ref-v2'},'datasets':{'wind':{'generated_at':'2026-12-10T00:00:00Z','max_age_minutes':45}}}
         with tempfile.TemporaryDirectory() as directory:
             output=pathlib.Path(directory)/'out.json'
             with patch.dict(os.environ,{'GITHUB_ACTIONS':'true','GH_TOKEN':''}),patch.object(recorder,'fetch_manifest',return_value=manifest),patch.object(recorder,'probe',return_value={'application':{'available':True,'release_available':False},'worker':{'available':True}}):
@@ -91,7 +115,7 @@ class ReliabilityTests(unittest.TestCase):
                 self.assertEqual(recorder.run('base',p,out,now=dt.datetime(2026,12,10,0,10,tzinfo=dt.timezone.utc)),1)
             entries=json.loads(out.read_text())['entries'];self.assertEqual(len(entries),2);self.assertEqual(entries[-1]['status'],'unavailable')
     def test_missing_slots_never_become_green_or_complete_early(self):
-        e={'checked_at':'2026-12-10T00:00:00Z','protocol':'commit-pointer-v1','status':'healthy','integrity_verified':True}
+        e={'checked_at':'2026-12-10T00:00:00Z','protocol':'authoritative-ref-v2','status':'healthy','integrity_verified':True}
         result=assess([e],dt.datetime(2026,12,10,1,tzinfo=dt.timezone.utc))
         self.assertEqual(result['expected_10_minute_opportunities'],7)
         self.assertEqual(result['missing_or_unhealthy_slots'],6)

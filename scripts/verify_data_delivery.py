@@ -9,6 +9,7 @@ import time
 import urllib.error
 import urllib.request
 import re
+import os
 from build_data_manifest import DATASETS
 
 
@@ -34,14 +35,18 @@ def fetch(url, attempts=1):
 
 def resolve(base):
     """Discovery can be stale; all payload reads are pinned to one commit."""
-    pointer, _ = fetch(base.rstrip('/') + '/publication.json?check=' + str(time.time_ns()))
-    pointer = json.loads(pointer)
-    revision = pointer.get('revision', '')
-    if not re.fullmatch(r'[0-9a-f]{40}', revision):
-        raise RuntimeError('invalid publication revision')
     match = re.fullmatch(r'https://raw.githubusercontent.com/([^/]+/[^/]+)/data-delivery/current', base.rstrip('/'))
     if not match:
         raise RuntimeError('unsupported discovery origin')
+    headers = {'Accept':'application/vnd.github+json','User-Agent':'SacoCast-Operations/1.0','Cache-Control':'no-cache'}
+    if os.environ.get('GH_TOKEN'):
+        headers['Authorization'] = 'Bearer ' + os.environ['GH_TOKEN']
+    request = urllib.request.Request(f'https://api.github.com/repos/{match[1]}/git/ref/heads/data-delivery',headers=headers)
+    with urllib.request.urlopen(request,timeout=15) as response:
+        reference = json.load(response)
+    revision = reference.get('object',{}).get('sha','')
+    if not re.fullmatch(r'[0-9a-f]{40}', revision):
+        raise RuntimeError('invalid authoritative publication revision')
     return f'https://raw.githubusercontent.com/{match[1]}/{revision}/current'
 
 
@@ -82,7 +87,7 @@ def verify(base, fetch_attempts=None):
 
 
 def verify_convergence(mutable_base, expected_manifest, attempts=12, delay=5):
-    """Wait at most one bounded window for raw branch URLs to serve the verified commit."""
+    """Verify the authoritative head within a bounded retry window, accepting valid supersession."""
     if attempts < 1:
         raise ValueError("convergence attempts must be positive")
     last_error = None
@@ -105,7 +110,7 @@ def verify_convergence(mutable_base, expected_manifest, attempts=12, delay=5):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("base")
-    parser.add_argument("--mutable-base", help="also wait for the browser-facing branch URL to serve this exact snapshot")
+    parser.add_argument("--mutable-base", help="also verify the authoritative branch head used by the primary browser discovery path")
     args = parser.parse_args()
     result = verify(args.base)
     print(f"Published commit data verified: {result['publication_id']} ({len(result['datasets'])} datasets)", flush=True)

@@ -113,7 +113,7 @@ def build(data_root: Path, output: Path, published_at: str | None = None, histor
         "manifest_schema_version": SCHEMA_VERSION,
         "publication_id": hashlib.sha256((published_at + json.dumps(datasets, sort_keys=True)).encode()).hexdigest()[:16],
         "published_at": published_at,
-        "delivery": {"protocol": "commit-pointer-v1", "provider": "GitHub raw content", "branch": "data-delivery", "consistency": "single-commit publication", "fallback": "same-origin Pages snapshot and in-session last-known-good"},
+        "delivery": {"protocol": "authoritative-ref-v2", "provider": "GitHub raw content", "branch": "data-delivery", "consistency": "single-commit publication", "fallback": "same-origin Pages snapshot and in-session last-known-good"},
         "datasets": datasets,
         "source_health": {relative: {"status": "published", "generated_at": meta["generated_at"], "max_age_minutes": meta["max_age_minutes"], "upstream": sources[relative]} for relative, meta in datasets.items()},
     }

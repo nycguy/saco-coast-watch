@@ -3,7 +3,7 @@ import datetime as dt
 import math
 
 def assess(entries, now, interval=600):
-    current=[e for e in entries if e.get('protocol')=='commit-pointer-v1']
+    current=[e for e in entries if e.get('protocol')=='authoritative-ref-v2']
     if not current:
         return {'status':'pending','reason':'No post-release samples'}
     start=dt.datetime.fromisoformat(current[0]['checked_at'].replace('Z','+00:00'))

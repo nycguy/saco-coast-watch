@@ -136,7 +136,7 @@ def run(base, history_path, output, now=None, max_manifest_age=30):
     record['protocol'] = (manifest or {}).get('delivery', {}).get('protocol') or (previous or {}).get('protocol')
     if os.environ.get('GITHUB_ACTIONS') == 'true':
         record['services'] = probe()
-        if not record['services'].get('application',{}).get('release_available') and (previous or {}).get('protocol') != 'commit-pointer-v1':
+        if not record['services'].get('application',{}).get('release_available') and (previous or {}).get('protocol') != 'authoritative-ref-v2':
             record['protocol'] = None
         for service, health in record['services'].items():
             if not health['available']:
@@ -146,6 +146,11 @@ def run(base, history_path, output, now=None, max_manifest_age=30):
     entries = [item for item in entries if (parse_time(item.get("checked_at")) or now) >= cutoff]
     entries.append(record)
     document = {"schema_version": 1, "validation_window_hours": WINDOW_HOURS, "retention_days": RETENTION_DAYS, "entries": entries, "assessment": assess(entries, now)}
+    document['cohort_history'] = history.get('cohort_history', [])
+    prior = history.get('assessment', {})
+    if prior.get('started_at') and prior.get('started_at') != document['assessment'].get('started_at'):
+        if not any(item.get('assessment',{}).get('started_at') == prior['started_at'] for item in document['cohort_history']):
+            document['cohort_history'].append({'status':'superseded_by_design_revision','assessment':prior,'workflow_metrics':history.get('workflow_metrics',{})})
     start = document['assessment'].get('started_at')
     if start and os.environ.get('GH_TOKEN') and os.environ.get('GITHUB_REPOSITORY'):
         try:

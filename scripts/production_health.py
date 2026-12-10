@@ -19,7 +19,7 @@ def probe():
                     value['available']=value['available'] and health.get('configurationReady') is True
                 else:
                     value['available']=value['available'] and b'SacoCast' in body
-                    value['release_available']=b'20261210-atomic-publication-1' in body
+                    value['release_available']=b'20261210-atomic-publication-2' in body
                 result[name]=value
         except Exception as error:
             result[name]={'available':False,'error':type(error).__name__,'http_status':getattr(error,'code',None)}

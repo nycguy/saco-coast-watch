@@ -19,10 +19,10 @@ export async function validate(manifest, raw, cryptoImpl=globalThis.crypto){
 }
 export function createDelivery({fetchImpl=globalThis.fetch,storage,pagesBase=new URL('../',import.meta.url).href,clock=Date.now,cryptoImpl=globalThis.crypto,onActivate=()=>{}}={}){
  if(storage===undefined)try{storage=globalThis.localStorage;}catch(_){}
- let active,pending,lastBundle;const status={mode:'unknown',publicationId:null,error:null};
+ let active,pending,lastBundle,discoveredRevision,discoveredAt=0,apiRetryAt=0;const status={mode:'unknown',publicationId:null,error:null};
  async function text(url){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetchImpl(url,{cache:'no-store',signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.text();}finally{clearTimeout(t);}}
  async function load(base,mode){
-  const manifest=JSON.parse(await text(base+(mode==='pages-fallback'?'/data/manifest.json':'/manifest.json')));
+  const manifest=lastBundle?.base===base?lastBundle.manifest:JSON.parse(await text(base+(mode==='pages-fallback'?'/data/manifest.json':'/manifest.json')));
   const age=clock()-Date.parse(manifest.published_at);
   if(mode==='independent'&&(!Number.isFinite(age)||age< -300000||age>1800000))throw Error('Independent data manifest is stale');
   if(mode==='independent')for(const path of PATHS){
@@ -30,17 +30,33 @@ export function createDelivery({fetchImpl=globalThis.fetch,storage,pagesBase=new
    const datasetAge=clock()-generated;
    if(!Number.isFinite(generated)||!Number.isFinite(limit)||limit<=0||datasetAge< -300000||datasetAge>limit*60000)throw Error('Independent dataset is stale: '+path);
   }
+  if(lastBundle?.base===base)return {...lastBundle,mode};
   const raw=Object.fromEntries(await Promise.all(PATHS.map(async path=>[path,await text(base+'/'+path)])));
   const data=await validate(manifest,raw,cryptoImpl);
-  return {manifest,raw,data,mode};
+  return {manifest,raw,data,mode,base};
  }
  async function activate(){
   let saved=lastBundle;try{const stored=JSON.parse(storage?.getItem(KEY)||'null');if(stored&&(!saved||Date.parse(stored.manifest.published_at)>Date.parse(saved.manifest.published_at)))saved=stored;}catch(_){}
   let bundle;
   try{
-   const pointer=JSON.parse(await text(BASE+'/publication.json'));
-   if(!/^[0-9a-f]{40}$/.test(pointer.revision))throw Error('Invalid publication revision');
-   bundle=await load(BASE.replace('/data-delivery/current','/'+pointer.revision+'/current'),'independent');
+   let revision;
+   try{
+    if(discoveredRevision&&clock()-discoveredAt<240000){revision=discoveredRevision;}
+    else{
+     if(clock()<apiRetryAt)throw Error('API discovery retry cooling down');
+     apiRetryAt=clock()+240000;
+     const reference=JSON.parse(await text('https://api.github.com/repos/nycguy/saco-coast-watch/git/ref/heads/data-delivery'));
+     revision=reference?.object?.sha;
+     if(!/^[0-9a-f]{40}$/.test(revision))throw Error('Invalid authoritative publication revision');
+     discoveredRevision=revision;discoveredAt=clock();
+    }
+    status.discovery='github-ref';
+   }catch(apiError){
+    const pointer=JSON.parse(await text(BASE+'/publication.json'));revision=pointer.revision;
+    status.discovery='raw-pointer-fallback';
+   }
+   if(!/^[0-9a-f]{40}$/.test(revision))throw Error('Invalid publication revision');
+   bundle=await load(BASE.replace('/data-delivery/current','/'+revision+'/current'),'independent');
    if(saved&&Date.parse(bundle.manifest.published_at)<Date.parse(saved.manifest.published_at))throw Error('Publication rollback rejected');
   }catch(e){
    bundle=null;

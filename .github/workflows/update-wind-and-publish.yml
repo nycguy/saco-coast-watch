@@ -19,6 +19,7 @@ concurrency:
 jobs:
   due:
     runs-on: ubuntu-24.04
+    timeout-minutes: 2
     outputs:
       refresh: ${{ steps.due.outputs.refresh }}
     steps:
@@ -194,7 +195,7 @@ jobs:
           if [ -f "$previous_manifest" ] && python3 - "$previous_manifest" "$publish_dir/current/manifest.json" <<'PY'
           import json,sys
           a=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2]))
-          raise SystemExit(0 if a.get('delivery',{}).get('protocol')=='commit-pointer-v1' and a.get('datasets')==b.get('datasets') and a.get('history_archive')==b.get('history_archive') else 1)
+          raise SystemExit(0 if a.get('delivery',{}).get('protocol')=='authoritative-ref-v2' and a.get('datasets')==b.get('datasets') and a.get('history_archive')==b.get('history_archive') else 1)
           PY
           then
             echo "Independent publication skipped: dataset hashes are unchanged."
@@ -218,6 +219,7 @@ jobs:
           echo "Published independent data snapshot to data-delivery."
       - name: Verify published commit and browser-facing data delivery
         env:
+          GH_TOKEN: ${{ github.token }}
           DATA_DELIVERY_REVISION: ${{ steps.publish_data.outputs.revision }}
         run: |
           set -euo pipefail

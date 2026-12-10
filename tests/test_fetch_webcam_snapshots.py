@@ -62,6 +62,14 @@ class WebcamSnapshotTests(unittest.TestCase):
   self.assertIn('id="ferryReturnLive"',html)
   self.assertIn('loadFerryArchive();',webcams)
   self.assertIn('data/webcams/ferry-history/index.json',webcams)
+ def test_preview_bytes_travel_inside_the_checksummed_feed(self):
+  import base64
+  with tempfile.TemporaryDirectory() as td:
+   dest=pathlib.Path(td)/'frame.jpg'
+   entry=w.camera_entry('Test','Source','https://example.test/live','data/webcams/test.jpg',dest,lambda path:path.write_bytes(self.jpeg()),'2026-12-10T01:00:00Z')
+   self.assertEqual(entry['status'],'ok')
+   self.assertEqual(base64.b64decode(entry['image'].split(',',1)[1]),self.jpeg())
+   self.assertEqual(dest.read_bytes(),self.jpeg())
  def test_camera_entry_marks_source_unavailable_without_fake_image(self):
   with tempfile.TemporaryDirectory() as td:
    dest=pathlib.Path(td)/'failed.jpg'

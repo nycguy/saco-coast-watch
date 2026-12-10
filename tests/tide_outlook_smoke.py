@@ -1,3 +1,4 @@
+from publication_fixtures import install as install_publication_fixtures
 #!/usr/bin/env python3
 """Deterministic browser regression for the 14-day tide + NOAA OFS outlook."""
 from datetime import datetime, timedelta, timezone
@@ -14,6 +15,7 @@ def stamp(dt):
     return dt.strftime("%Y-%m-%d %H:%M")
 
 def install_noaa_fixture(page):
+    install_publication_fixtures(page, archive=True)
     # Daily summaries are keyed in America/New_York; keep fixture day zero aligned
     # even when UTC has crossed midnight before the local coastal day changes.
     start=datetime.now(ZoneInfo("America/New_York")).date()
@@ -79,7 +81,7 @@ def install_noaa_fixture(page):
         {"title":"Tropical Storm Alex","started_at":(now-timedelta(hours=1)).isoformat().replace("+00:00","Z"),"ended_at":now.isoformat().replace("+00:00","Z"),"phase":"Recent","highest_impact":{"rank":1,"label":"Elevated"},"official_products":[],"snapshot_count":2},
     ]
     briefing={
-        "schema_version":1,
+        "schema_version":2,
         "generated_at":datetime.now(timezone.utc).isoformat().replace("+00:00","Z"),
         "window_basis":"Fixed rolling windows; never based on a visitor's last app visit.",
         "past_24h":{"text":"Past 24 hours: the Portland gauge remained below the Minor Flood threshold. Full source-backed details remain available in the full briefing.","dashboard_text":"In the past 24 hours, Portland's gauge stayed below the Minor Flood threshold."},
@@ -128,7 +130,7 @@ def install_noaa_fixture(page):
     page.route("**/data/webcams/ferry-history/index.json*",lambda route: route.fulfill(status=200,content_type="application/json",body=json.dumps(archive)))
     tiny_png=base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=")
     page.route("**/data/webcams/ferry-history/*.jpg*",lambda route: route.fulfill(status=200,content_type="image/png",body=tiny_png))
-    preview={"schema_version":1,"generated_at":now.isoformat().replace("+00:00","Z"),"cameras":{"ferry_beach":{"name":"Ferry Beach","status":"ok","image":"data/webcams/ferry-beach.jpg","fetched_at":now.isoformat().replace("+00:00","Z")},"abellona":{"status":"live_embed","image":None}}}
+    preview={"schema_version":1,"generated_at":now.isoformat().replace("+00:00","Z"),"cameras":{"ferry_beach":{"name":"Ferry Beach","status":"ok","image":"data:image/png;base64,"+base64.b64encode(tiny_png).decode("ascii"),"fetched_at":now.isoformat().replace("+00:00","Z")},"abellona":{"status":"live_embed","image":None}}}
     page.route("**/data/webcams/webcams.json*",lambda route: route.fulfill(status=200,content_type="application/json",body=json.dumps(preview)))
     page.route("**/data/webcams/ferry-beach.jpg*",lambda route: route.fulfill(status=200,content_type="image/png",body=tiny_png))
 

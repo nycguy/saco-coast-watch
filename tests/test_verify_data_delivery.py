@@ -7,19 +7,23 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
 from verify_data_delivery import verify, verify_convergence
+from build_data_manifest import DATASETS
 
 
 class DeliveryVerificationTests(unittest.TestCase):
     def setUp(self):
+        self.resolver = patch('verify_data_delivery.resolve', side_effect=lambda base: base)
+        self.resolver.start()
+        self.addCleanup(self.resolver.stop)
         self.new_data = b'{"wind":"new"}'
         self.old_data = b'{"wind":"old"}'
         self.manifest = {
             "manifest_schema_version": 1,
             "publication_id": "new-commit",
-            "datasets": {"wind": {
-                "path": "current/data/wind.json",
+            "datasets": {logical: {
+                "path": "current/" + logical,
                 "sha256": hashlib.sha256(self.new_data).hexdigest(),
-            }},
+            } for logical in DATASETS},
         }
         self.headers = {"cache-control": "public, max-age=60"}
 
@@ -40,7 +44,7 @@ class DeliveryVerificationTests(unittest.TestCase):
         with patch("verify_data_delivery.fetch", side_effect=fetch):
             with self.assertRaisesRegex(RuntimeError, hashlib.sha256(self.old_data).hexdigest()) as caught:
                 verify("https://raw.example/branch/current")
-        self.assertIn(self.manifest["datasets"]["wind"]["sha256"], str(caught.exception))
+        self.assertIn(self.manifest["datasets"]["data/wind.json"]["sha256"], str(caught.exception))
 
     def test_mixed_mutable_snapshot_converges_after_retry(self):
         calls = {"wind": 0}
@@ -53,7 +57,7 @@ class DeliveryVerificationTests(unittest.TestCase):
 
         with patch("verify_data_delivery.fetch", side_effect=fetch), patch("verify_data_delivery.time.sleep") as sleep:
             self.assertEqual(verify_convergence("https://raw.example/branch/current", self.manifest, attempts=3), self.manifest)
-        self.assertEqual(calls["wind"], 2)
+        self.assertEqual(calls["wind"], 9)
         sleep.assert_called_once_with(5)
 
     def test_persistent_mismatch_fails_after_bounded_checks(self):

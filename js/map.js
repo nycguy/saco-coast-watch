@@ -121,6 +121,7 @@
    button.hidden=!storms.length;node.textContent=storms.length?storms.length+' locally relevant NHC tropical track'+(storms.length===1?'':'s')+' available':'No NHC tropical track is close enough to activate local tropical focus';node.className='map-good';
   }catch(err){tropical.clearLayers();tropicalBounds=null;button.hidden=true;node.textContent='NHC tropical layer unavailable. '+(err?.message||'');node.className='map-bad';}
  }
+ document.addEventListener('sacocast:publication',()=>{updateAlertMap();updateTropicalMap();});
  updateAlertMap();updateTropicalMap();setInterval(()=>{if(!document.hidden){updateAlertMap();updateTropicalMap();}},60*1000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){updateAlertMap();updateTropicalMap();}});
  window.addEventListener('resize',()=>map.invalidateSize());

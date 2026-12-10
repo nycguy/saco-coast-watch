@@ -20,6 +20,8 @@ class LocalAssets(html.parser.HTMLParser):
 def verify(root):
     root = root.resolve()
     missing = []
+    if not (root / "js/publication.mjs").is_file():
+        missing.append("js/publication.mjs")
     pages=[root/'index.html',root/'eastcast/index.html']
     pages.extend(page for page in (root/'alerts-privacy.html',root/'alerts-terms.html') if page.is_file())
     for page in pages:

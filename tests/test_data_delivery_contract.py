@@ -6,11 +6,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 class DataDeliveryFrontendTests(unittest.TestCase):
     def test_primary_loaders_use_independent_path_with_pages_fallback(self):
-        data = (ROOT / "js/data.js").read_text(encoding="utf-8")
+        data = (ROOT / "js/publication.mjs").read_text(encoding="utf-8")
         self.assertIn("raw.githubusercontent.com/nycguy/saco-coast-watch/data-delivery/current", data)
-        self.assertIn("getDeliveryManifest", data)
+        self.assertIn("publication.json", data)
         self.assertIn("Independent data manifest is stale", data)
-        self.assertIn("delivery=fallback", data)
+        self.assertIn("pages-fallback", data)
         self.assertIn("last-known-good", data)
         for path in ("data/wind.json", "data/coastal-briefing.json", "data/hazards.json", "data/coastal-alerts.json", "data/webcams/webcams.json"):
             self.assertIn(f"getGeneratedJSON('{path}'", "\n".join((ROOT / name).read_text(encoding="utf-8") for name in ("js/marine.js", "js/briefing.js", "js/hazards.js", "js/map.js", "js/webcams.js")))

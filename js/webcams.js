@@ -18,6 +18,7 @@
   const ferryArchiveContext=document.getElementById('ferryArchiveContext');
   const ferryArchiveStatus=document.getElementById('ferryArchiveStatus');
   const ferryReturnLive=document.getElementById('ferryReturnLive');
+  let archiveBase=dataPath('data/webcams/ferry-history/');
   let hls=null,archiveFrames=[],ferryStarted=false,ferryListenersAttached=false,hubVisible=false,archiveSelected=false,selectedCamera=document.querySelector('.camera-choice.active')?.dataset.camera||'ferry-camera';
 
   function etTime(value){
@@ -59,7 +60,7 @@
         resolve();
       };
       const sep=cam.image.includes('?')?'&':'?';
-      probe.src=cam.image+sep+'v='+encodeURIComponent(cam.fetched_at||Date.now());
+      probe.src=cam.image.startsWith('data:image/')?cam.image:cam.image+sep+'v='+encodeURIComponent(cam.fetched_at||Date.now());
     });
   }
   async function loadWebcamPreviews(){
@@ -87,7 +88,7 @@
     for(const [label,value] of rows){const d=document.createElement('div'),span=document.createElement('span'),strong=document.createElement('strong');span.textContent=label;strong.textContent=value;d.append(span,strong);ferryArchiveContext.append(d);}
   }
   function archiveImageUrl(frame){
-    return dataPath('data/webcams/ferry-history/')+encodeURIComponent(frame.file)+'?v='+encodeURIComponent(frame.captured_at||'');
+    return archiveBase+encodeURIComponent(frame.file)+'?v='+encodeURIComponent(frame.captured_at||'');
   }
   function plainArchiveReason(value){
     return String(value||'')
@@ -157,7 +158,10 @@
   async function loadFerryArchive(){
     if(!ferryArchive)return;
     try{
-      const r=await fetch(dataPath('data/webcams/ferry-history/index.json')+'?t='+Date.now(),{cache:'no-store'});
+      const {delivery}=await getPublicationModule();
+      const pinned=await delivery.archive();
+      archiveBase=pinned?.base||dataPath('data/webcams/ferry-history/');
+      const r=pinned?{ok:true,json:async()=>pinned.doc}:await fetch(dataPath('data/webcams/ferry-history/index.json')+'?t='+Date.now(),{cache:'no-store'});
       if(!r.ok){if(r.status===404){ferryArchive.hidden=true;if(ferryArchiveStatus){ferryArchiveStatus.hidden=false;ferryArchiveStatus.textContent='Saved event-image archive is not available. The live camera remains available.';}return;}throw Error('archive manifest HTTP '+r.status);}
       const doc=await r.json();
       const archive=SacoPresentation.recentArchiveFrames(doc,Date.now());archiveFrames=archive.frames;
@@ -242,6 +246,7 @@
     selectedCamera=event.detail?.camera==='abellona-camera'?'abellona-camera':'ferry-camera';
     if(selectedCamera==='ferry-camera')activateFerry();else deactivateFerry();
   });
+  document.addEventListener('sacocast:publication',()=>loadWebcamPreviews());
   loadWebcamPreviews();
   loadFerryArchive();
   const hub=document.querySelector('.camera-hub');

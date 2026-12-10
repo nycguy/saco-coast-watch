@@ -6,7 +6,7 @@ import argparse
 import datetime as dt
 import json
 
-from verify_data_delivery import verify
+from verify_data_delivery import verify, resolve
 
 UTC = dt.timezone.utc
 
@@ -56,7 +56,7 @@ def main() -> None:
     parser.add_argument("base")
     parser.add_argument("--max-manifest-age-minutes", type=int, default=30)
     args = parser.parse_args()
-    manifest = verify(args.base)
+    manifest = verify(resolve(args.base))
     result = check_freshness(manifest, dt.datetime.now(UTC), args.max_manifest_age_minutes)
     print(json.dumps({"status": "healthy", **result}, sort_keys=True))
 

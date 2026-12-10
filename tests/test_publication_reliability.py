@@ -1,0 +1,78 @@
+import datetime as dt
+import json
+import pathlib
+import tempfile
+import subprocess
+import os
+import unittest
+from unittest.mock import patch
+import sys
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'scripts'))
+from publication_guard import check
+from refresh_due import due
+from reliability_metrics import assess
+import record_operational_validation as recorder
+from verify_data_delivery import verify_convergence, resolve
+
+class ReliabilityTests(unittest.TestCase):
+    def test_non_fast_forward_push_prevents_concurrent_publication_overwrite(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=pathlib.Path(directory);remote=root/'remote.git'
+            def git(*args, cwd=root, check=True):
+                return subprocess.run(['git','-c','user.name=Reliability Test','-c','user.email=test@example.invalid',*args],cwd=cwd,check=check,capture_output=True,text=True)
+            git('init','--bare','--initial-branch=data-delivery',str(remote))
+            seed=root/'seed';git('clone',str(remote),str(seed))
+            (seed/'publication.json').write_text('seed')
+            git('add','.',cwd=seed);git('commit','-m','seed',cwd=seed);git('push','origin','HEAD:data-delivery',cwd=seed)
+            left=root/'left';right=root/'right'
+            for clone in (left,right):git('clone',str(remote),str(clone))
+            for clone in (left,right):
+                (clone/'publication.json').write_text(clone.name)
+                git('add','.',cwd=clone);git('commit','-m',clone.name,cwd=clone)
+            git('push','origin','HEAD:data-delivery',cwd=left)
+            rejected=git('push','origin','HEAD:data-delivery',cwd=right,check=False)
+            self.assertNotEqual(rejected.returncode,0)
+            self.assertEqual(git('--git-dir='+str(remote),'show','HEAD:publication.json').stdout,'left')
+
+    def test_validation_clock_waits_for_live_application_release(self):
+        manifest={'manifest_schema_version':1,'published_at':'2026-12-10T00:00:00Z','publication_id':'a','delivery':{'protocol':'commit-pointer-v1'},'datasets':{'wind':{'generated_at':'2026-12-10T00:00:00Z','max_age_minutes':45}}}
+        with tempfile.TemporaryDirectory() as directory:
+            output=pathlib.Path(directory)/'out.json'
+            with patch.dict(os.environ,{'GITHUB_ACTIONS':'true','GH_TOKEN':''}),patch.object(recorder,'fetch_manifest',return_value=manifest),patch.object(recorder,'probe',return_value={'application':{'available':True,'release_available':False},'worker':{'available':True}}):
+                recorder.run('base',None,output,now=dt.datetime(2026,12,10,0,5,tzinfo=dt.timezone.utc))
+            self.assertEqual(json.loads(output.read_text())['assessment']['status'],'pending')
+
+    def test_duplicate_primary_backup_request_skips_but_manual_release_runs(self):
+        now=dt.datetime(2026,12,10,0,5,tzinfo=dt.timezone.utc)
+        for event in ('schedule','repository_dispatch'):
+            self.assertFalse(due(event,'2026-12-10T00:00:00Z',now))
+            self.assertTrue(due(event,'2026-12-09T23:50:00Z',now))
+        self.assertTrue(due('push','2026-12-10T00:00:00Z',now))
+
+    def test_concurrent_or_older_publication_rejected(self):
+        for stamp in ['2026-12-09T00:00:00Z','2026-12-10T00:00:00Z']:
+            with self.assertRaises(ValueError):
+                check({'published_at':'2026-12-10T00:00:00Z','publication_id':'a'}, {'published_at':stamp,'publication_id':'b'})
+    def test_newer_valid_publication_is_success(self):
+        expected={'published_at':'2026-12-10T00:00:00Z','publication_id':'a'}
+        newer={'published_at':'2026-12-10T00:10:00Z','publication_id':'b'}
+        with patch('verify_data_delivery.resolve',return_value='immutable'),patch('verify_data_delivery.verify',return_value=newer):
+            self.assertEqual(verify_convergence('mutable',expected),newer)
+    def test_delayed_pointer_over_60_seconds_does_not_mix_payloads(self):
+        expected={'published_at':'2026-12-10T00:00:00Z','publication_id':'a'}
+        with patch('verify_data_delivery.resolve',return_value='immutable'),patch('verify_data_delivery.verify',side_effect=[OSError('propagation')]*13+[expected]),patch('verify_data_delivery.time.sleep') as wait:
+            self.assertEqual(verify_convergence('mutable',expected,attempts=14),expected)
+            self.assertEqual(wait.call_count,13)
+    def test_unavailable_sample_preserves_history(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d)/'history.json';out=pathlib.Path(d)/'out.json'
+            p.write_text(json.dumps({'entries':[{'checked_at':'2026-12-10T00:00:00Z','status':'healthy'}]}))
+            with patch.object(recorder,'fetch_manifest',side_effect=TimeoutError('source timeout')):
+                self.assertEqual(recorder.run('base',p,out,now=dt.datetime(2026,12,10,0,10,tzinfo=dt.timezone.utc)),1)
+            entries=json.loads(out.read_text())['entries'];self.assertEqual(len(entries),2);self.assertEqual(entries[-1]['status'],'unavailable')
+    def test_missing_slots_never_become_green_or_complete_early(self):
+        e={'checked_at':'2026-12-10T00:00:00Z','protocol':'commit-pointer-v1','status':'healthy','integrity_verified':True}
+        result=assess([e],dt.datetime(2026,12,10,1,tzinfo=dt.timezone.utc))
+        self.assertEqual(result['expected_10_minute_opportunities'],7)
+        self.assertEqual(result['missing_or_unhealthy_slots'],6)
+        self.assertEqual(result['status'],'collecting')

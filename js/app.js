@@ -79,7 +79,7 @@ function updateClock(){
 
 function render(){renderSummary();renderHistoricalComparison();renderMarine();renderWeather();renderTable();renderCalendar();renderCoastalIntelligence();renderAlerts();renderChart();renderBriefing();renderHazards();renderCampEllisForecast();updateNotice();updateDeliveryStatus();updateClock();}
 async function load(){
-if(state.loading)return;state.loading=true;state.lastAttempt=now();updateClock();const t=now(),start=ymd(t-3*86400000),end=ymd(t+4*86400000);
+if(state.loading)return;state.loading=true;try{const {delivery}=await getPublicationModule();await delivery.refresh();}catch(_){/* Existing publication remains available and reports its age. */}state.lastAttempt=now();updateClock();const t=now(),start=ymd(t-3*86400000),end=ymd(t+4*86400000);
 const calls=[
 ['observed',query('water_level',{date:'recent'}),data=>{const pts=decodeObservations(data);if(!pts.length)throw Error('No valid Portland gauge observations returned');state.obs=pts;},0],
 ['predicted',query('predictions',{begin_date:start,end_date:end,interval:'6'}),data=>{const pts=decodeSeries(data,['predictions','data']);if(!pts.length)throw Error('No short-range tide predictions returned');state.predShort=pts;combinePredictions();},5*60000],

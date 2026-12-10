@@ -12,6 +12,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 UTC = dt.timezone.utc
@@ -88,13 +89,17 @@ def validate_dataset(path: Path, relative: str):
     return doc
 
 
-def build(data_root: Path, output: Path, published_at: str | None = None):
+def build(data_root: Path, output: Path, published_at: str | None = None, history_root: Path | None = None):
     published_at = published_at or iso_now()
     if not parse_time(published_at):
         raise ValueError("published_at must be an ISO-8601 timestamp")
     datasets = {}
+    sources = {}
     for relative, contract in DATASETS.items():
         doc = validate_dataset(data_root / relative, relative)
+        sources[relative] = {key: doc[key] for key in ('errors','error','source_status','sources','status') if key in doc}
+        if relative == 'data/wind.json':
+            sources[relative]['observed_at'] = {key: value.get('observed_at') if isinstance(value, dict) else None for key,value in doc.get('stations',{}).items()}
         file_path = data_root / relative
         datasets[relative] = {
             "path": f"current/{relative}",
@@ -108,10 +113,15 @@ def build(data_root: Path, output: Path, published_at: str | None = None):
         "manifest_schema_version": SCHEMA_VERSION,
         "publication_id": hashlib.sha256((published_at + json.dumps(datasets, sort_keys=True)).encode()).hexdigest()[:16],
         "published_at": published_at,
-        "delivery": {"provider": "GitHub raw content", "branch": "data-delivery", "consistency": "single-commit publication", "fallback": "same-origin Pages snapshot and in-session last-known-good"},
+        "delivery": {"protocol": "commit-pointer-v1", "provider": "GitHub raw content", "branch": "data-delivery", "consistency": "single-commit publication", "fallback": "same-origin Pages snapshot and in-session last-known-good"},
         "datasets": datasets,
-        "source_health": {relative: {"status": "published", "generated_at": meta["generated_at"], "max_age_minutes": meta["max_age_minutes"]} for relative, meta in datasets.items()},
+        "source_health": {relative: {"status": "published", "generated_at": meta["generated_at"], "max_age_minutes": meta["max_age_minutes"], "upstream": sources[relative]} for relative, meta in datasets.items()},
     }
+    if history_root:
+        archive = history_root / 'data/webcams/ferry-history/index.json'
+        if archive.is_file():
+            revision = subprocess.check_output(['git','-C',str(history_root),'rev-parse','HEAD'], text=True).strip()
+            manifest['history_archive'] = {'revision':revision,'sha256':hashlib.sha256(archive.read_bytes()).hexdigest()}
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
@@ -122,8 +132,9 @@ def main():
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--published-at")
+    parser.add_argument("--history-root", type=Path)
     args = parser.parse_args()
-    manifest = build(args.data_root, args.output, args.published_at)
+    manifest = build(args.data_root, args.output, args.published_at, args.history_root)
     print(f"Validated {len(manifest['datasets'])} datasets for publication {manifest['publication_id']}")
 
 

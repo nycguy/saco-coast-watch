@@ -1,3 +1,4 @@
+from publication_fixtures import install as install_publication_fixtures
 #!/usr/bin/env python3
 """Browser regression for the Camp Ellis official total-water forecast panel."""
 import json
@@ -34,6 +35,7 @@ def main():
         browser = launch_configured_browser(playwright, "camp-ellis-total-water")
         for width in (390, 1440):
             page = browser.new_page(viewport={"width": width, "height": 900}, has_touch=width < 500, is_mobile=width < 500)
+            install_publication_fixtures(page)
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.route("**/data/wave-runup.json*", lambda route: route.fulfill(status=200, content_type="application/json", body=json.dumps(fixture())))
             page.goto(BASE, wait_until="domcontentloaded", timeout=30000)

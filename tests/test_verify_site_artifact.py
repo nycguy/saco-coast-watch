@@ -20,7 +20,7 @@ class ArtifactTests(unittest.TestCase):
         (self.root / 'index.html').write_text('<link href="css/app.css"><script src="js/app.js"></script><script type="module" src="js/push-ui.mjs"></script><script type="module" src="js/abellona-player.mjs"></script>')
         (self.root / 'eastcast/index.html').write_text('<link href="style.css">')
         (self.root / 'manifest.webmanifest').write_text(json.dumps({'display':'standalone','icons':[{'src':'icon.png'}]}))
-        for p in ('css/app.css', 'js/app.js', 'js/push-ui.mjs', 'js/push-subscriptions.mjs', 'js/abellona-player.mjs', 'eastcast/style.css', 'icon.png', 'favicon.svg', 'favicon-16x16.png', 'favicon-32x32.png', 'apple-touch-icon.png', 'sacocast-app-icon-192.png', 'push-sw.js'):
+        for p in ('css/app.css', 'js/app.js', 'js/publication.mjs', 'js/push-ui.mjs', 'js/push-subscriptions.mjs', 'js/abellona-player.mjs', 'eastcast/style.css', 'icon.png', 'favicon.svg', 'favicon-16x16.png', 'favicon-32x32.png', 'apple-touch-icon.png', 'sacocast-app-icon-192.png', 'push-sw.js'):
             (self.root / p).write_text('ok')
         (self.root / 'data/wind.json').write_text(json.dumps({'stations': {}}))
         (self.root / 'data/coastal-alerts.json').write_text(json.dumps({'features': []}))

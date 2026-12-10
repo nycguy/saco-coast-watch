@@ -1,7 +1,8 @@
-name: Refresh marine winds and deploy dashboard
+name: Refresh coastal data and release application
 on:
   push:
     branches: [main]
+    paths-ignore: ["docs/**", "PROJECT_STATE.json", "**/*.md"]
   schedule:
     - cron: '*/10 * * * *'
   workflow_dispatch:
@@ -13,14 +14,30 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: pages # Preserve serialization with runs queued before this release.
   cancel-in-progress: false
 jobs:
+  due:
+    runs-on: ubuntu-24.04
+    outputs:
+      refresh: ${{ steps.due.outputs.refresh }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - id: due
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          git fetch --quiet origin data-delivery
+          git show FETCH_HEAD:current/manifest.json > /tmp/last-publication.json
+          python3 scripts/refresh_due.py
   publish:
+    needs: due
+    if: needs.due.outputs.refresh == 'true'
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Check out durable coastal history
@@ -85,7 +102,7 @@ jobs:
           mkdir -p dist/eastcast/data
           python3 scripts/fetch_eastcast.py --output dist/eastcast/data/snapshot.json
       - name: Build independently delivered data manifest
-        run: python3 scripts/build_data_manifest.py --data-root dist --output dist/data/manifest.json
+        run: python3 scripts/build_data_manifest.py --data-root dist --output dist/data/manifest.json --history-root .history-store
       - name: Summarize source freshness and validate durable history health
         run: >-
           python3 scripts/monitor_data_health.py
@@ -149,6 +166,68 @@ jobs:
           assert w['cameras']['abellona'].get('image') is None
           PY
           python3 -c "import json; d=json.load(open('dist/eastcast/data/snapshot.json')); assert d['schema_version']==2; assert 'summary' in d and 'alerts' in d and 'outlooks' in d; assert len(d.get('coastal_pulse',[])) >= 4; assert d.get('sources',{}).get('coastal_pulse',{}).get('ok')"
+      - name: Publish validated data snapshot to independent delivery branch
+        id: publish_data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          publish_dir="$(mktemp -d)"
+          previous_manifest="/tmp/sacocast-previous-manifest.json"
+          if git fetch --quiet origin data-delivery:refs/remotes/origin/data-delivery; then
+            git clone --quiet --depth 1 --branch data-delivery "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$publish_dir"
+            if [ -f "$publish_dir/current/manifest.json" ]; then cp "$publish_dir/current/manifest.json" "$previous_manifest"; fi
+          else
+            git clone --quiet --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$publish_dir"
+            git -C "$publish_dir" checkout --quiet --orphan data-delivery
+            git -C "$publish_dir" rm -rf . >/dev/null 2>&1 || true
+          fi
+          if [ -f "$previous_manifest" ]; then
+            python3 scripts/publication_guard.py "$previous_manifest" dist/data/manifest.json
+          fi
+          rm -rf "$publish_dir/current"
+          mkdir -p "$publish_dir/current/data/webcams" "$publish_dir/current/eastcast/data"
+          cp dist/data/manifest.json "$publish_dir/current/manifest.json"
+          cp dist/data/wind.json dist/data/coastal-alerts.json dist/data/hazards.json dist/data/wave-runup.json dist/data/coastal-briefing.json dist/data/coastal-history.json "$publish_dir/current/data/"
+          cp dist/data/webcams/webcams.json "$publish_dir/current/data/webcams/webcams.json"
+          cp dist/eastcast/data/snapshot.json "$publish_dir/current/eastcast/data/snapshot.json"
+          if [ -f "$previous_manifest" ] && python3 - "$previous_manifest" "$publish_dir/current/manifest.json" <<'PY'
+          import json,sys
+          a=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2]))
+          raise SystemExit(0 if a.get('delivery',{}).get('protocol')=='commit-pointer-v1' and a.get('datasets')==b.get('datasets') and a.get('history_archive')==b.get('history_archive') else 1)
+          PY
+          then
+            echo "Independent publication skipped: dataset hashes are unchanged."
+            echo "revision=$(git -C "$publish_dir" rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git -C "$publish_dir" config user.name "github-actions[bot]"
+          git -C "$publish_dir" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$publish_dir" add current
+          git -C "$publish_dir" commit --quiet -m "Publish coastal data snapshot ${GITHUB_SHA::12}"
+          revision="$(git -C "$publish_dir" rev-parse HEAD)"
+          python3 - "$publish_dir/current/publication.json" "$revision" <<'PYCODE'
+          import json,sys
+          from pathlib import Path
+          Path(sys.argv[1]).write_text(json.dumps({'revision':sys.argv[2]})+'\n')
+          PYCODE
+          git -C "$publish_dir" add current/publication.json
+          git -C "$publish_dir" commit --quiet -m "Activate immutable publication $revision"
+          git -C "$publish_dir" push --quiet origin HEAD:data-delivery
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          echo "Published independent data snapshot to data-delivery."
+      - name: Verify published commit and browser-facing data delivery
+        env:
+          DATA_DELIVERY_REVISION: ${{ steps.publish_data.outputs.revision }}
+        run: |
+          set -euo pipefail
+          echo "::notice::Independent data delivery is checked before application release."
+          python3 scripts/verify_data_delivery.py \
+            "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${DATA_DELIVERY_REVISION}/current" \
+            --mutable-base "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/data-delivery/current"
+
+
+
       - name: Browser map smoke test before publishing
         if: github.event_name != 'schedule' && github.event_name != 'repository_dispatch'
         run: |
@@ -178,10 +257,13 @@ jobs:
             push-notifications-smoke-*.png
           if-no-files-found: ignore
       - uses: actions/configure-pages@v6.0.0
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
       - uses: actions/upload-pages-artifact@v5.0.0
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         with:
           path: dist
       - name: Wait for Pages artifact registration
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -205,6 +287,7 @@ jobs:
           echo "Pages artifact was uploaded but did not become visible before deployment." >&2
           exit 1
       - name: Publish GitHub Pages
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         id: deployment
         uses: actions/deploy-pages@v5.0.1
       - name: Verify live production after Pages deployment
@@ -247,53 +330,3 @@ jobs:
             ui-audit/*.jpg
             ui-audit/active-alert-*.png
           if-no-files-found: error
-      - name: Publish validated data snapshot to independent delivery branch
-        id: publish_data
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          publish_dir="$(mktemp -d)"
-          previous_manifest="/tmp/sacocast-previous-manifest.json"
-          if git fetch --quiet origin data-delivery:refs/remotes/origin/data-delivery; then
-            git clone --quiet --depth 1 --branch data-delivery "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$publish_dir"
-            if [ -f "$publish_dir/current/manifest.json" ]; then cp "$publish_dir/current/manifest.json" "$previous_manifest"; fi
-          else
-            git clone --quiet --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$publish_dir"
-            git -C "$publish_dir" checkout --quiet --orphan data-delivery
-            git -C "$publish_dir" rm -rf . >/dev/null 2>&1 || true
-          fi
-          rm -rf "$publish_dir/current"
-          mkdir -p "$publish_dir/current/data/webcams" "$publish_dir/current/eastcast/data"
-          cp dist/data/manifest.json "$publish_dir/current/manifest.json"
-          cp dist/data/wind.json dist/data/coastal-alerts.json dist/data/hazards.json dist/data/wave-runup.json dist/data/coastal-briefing.json dist/data/coastal-history.json "$publish_dir/current/data/"
-          cp dist/data/webcams/webcams.json "$publish_dir/current/data/webcams/webcams.json"
-          cp dist/eastcast/data/snapshot.json "$publish_dir/current/eastcast/data/snapshot.json"
-          if [ -f "$previous_manifest" ] && python3 - "$previous_manifest" "$publish_dir/current/manifest.json" <<'PY'
-          import json,sys
-          a=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2]))
-          raise SystemExit(0 if a.get('datasets')==b.get('datasets') else 1)
-          PY
-          then
-            echo "Independent publication skipped: dataset hashes are unchanged."
-            echo "revision=$(git -C "$publish_dir" rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          git -C "$publish_dir" config user.name "github-actions[bot]"
-          git -C "$publish_dir" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C "$publish_dir" add current
-          git -C "$publish_dir" commit --quiet -m "Publish coastal data snapshot ${GITHUB_SHA::12}"
-          git -C "$publish_dir" push --quiet origin HEAD:data-delivery
-          echo "revision=$(git -C "$publish_dir" rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          echo "Published independent data snapshot to data-delivery."
-      - name: Verify published commit and browser-facing data delivery
-        env:
-          DATA_DELIVERY_REVISION: ${{ steps.publish_data.outputs.revision }}
-        run: |
-          set -euo pipefail
-          echo "::notice::Pages deployment succeeded; independent data delivery is checked separately."
-          python3 scripts/verify_data_delivery.py \
-            "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${DATA_DELIVERY_REVISION}/current" \
-            --mutable-base "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/data-delivery/current"
-
-

@@ -7,6 +7,10 @@ import datetime as dt
 import json
 import os
 import urllib.request
+from verify_data_delivery import verify, resolve
+from reliability_metrics import assess
+from workflow_metrics import collect
+from production_health import probe
 from pathlib import Path
 
 UTC = dt.timezone.utc
@@ -69,6 +73,7 @@ def build_record(manifest, now, previous=None, max_manifest_age=30):
             "age_minutes": result["manifest_age_minutes"],
         },
         "datasets": result["datasets"],
+        "source_health": (manifest or {}).get("source_health", {}),
         "violations": result["violations"],
         "recovery_event": None,
         "check_interval_minutes": None,
@@ -88,9 +93,7 @@ def build_record(manifest, now, previous=None, max_manifest_age=30):
 
 
 def fetch_manifest(base):
-    request = urllib.request.Request(base.rstrip("/") + "/manifest.json", headers={"Accept": "application/json", "User-Agent": "SacoCast operational validation"})
-    with urllib.request.urlopen(request, timeout=20) as response:
-        return json.load(response)
+    return verify(resolve(base))
 
 
 def load_history(path):
@@ -107,13 +110,48 @@ def run(base, history_path, output, now=None, max_manifest_age=30):
     now = now or dt.datetime.now(UTC)
     history = load_history(history_path)
     entries = [item for item in history.get("entries", []) if isinstance(item, dict)]
-    manifest = fetch_manifest(base)
+    error = None
+    try:
+        manifest = fetch_manifest(base)
+    except Exception as exc:
+        manifest = None
+        error = type(exc).__name__ + ': ' + str(exc)
+
     previous = entries[-1] if entries else None
     record = build_record(manifest, now, previous, max_manifest_age)
+    record['external_source_limitations'] = {}
+    for logical, health in (manifest or {}).get('source_health', {}).items():
+        upstream = health.get('upstream', {})
+        limitations = {key: upstream[key] for key in ('error','errors') if upstream.get(key)}
+        if 'observed_at' in upstream:
+            ages = {station: age_minutes(stamp, now) for station,stamp in upstream['observed_at'].items()}
+            record.setdefault('upstream_observation_ages_minutes', {})[logical] = ages
+            delayed = {station:age for station,age in ages.items() if age is None or age>45 or age< -5}
+            if delayed: limitations['unavailable_or_delayed_observations'] = delayed
+        if limitations: record['external_source_limitations'][logical] = limitations
+    if error:
+        record['status'] = 'unavailable'
+        record['violations'] = [error]
+    record['integrity_verified'] = error is None
+    record['protocol'] = (manifest or {}).get('delivery', {}).get('protocol') or (previous or {}).get('protocol')
+    if os.environ.get('GITHUB_ACTIONS') == 'true':
+        record['services'] = probe()
+        if not record['services'].get('application',{}).get('release_available') and (previous or {}).get('protocol') != 'commit-pointer-v1':
+            record['protocol'] = None
+        for service, health in record['services'].items():
+            if not health['available']:
+                record['status'] = 'unavailable'
+                record['violations'].append(service + ': public service unavailable')
     cutoff = now - dt.timedelta(days=RETENTION_DAYS)
     entries = [item for item in entries if (parse_time(item.get("checked_at")) or now) >= cutoff]
     entries.append(record)
-    document = {"schema_version": 1, "validation_window_hours": WINDOW_HOURS, "retention_days": RETENTION_DAYS, "entries": entries}
+    document = {"schema_version": 1, "validation_window_hours": WINDOW_HOURS, "retention_days": RETENTION_DAYS, "entries": entries, "assessment": assess(entries, now)}
+    start = document['assessment'].get('started_at')
+    if start and os.environ.get('GH_TOKEN') and os.environ.get('GITHUB_REPOSITORY'):
+        try:
+            document['workflow_metrics'] = collect(start)
+        except Exception as exc:
+            document['workflow_metrics'] = {'status':'unavailable','error':type(exc).__name__}
     Path(output).write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(record, sort_keys=True))
     return 0 if record["status"] == "healthy" else 1
@@ -131,6 +169,8 @@ def main():
     except Exception as error:
         now = dt.datetime.now(UTC)
         fallback = {"schema_version": 1, "validation_window_hours": WINDOW_HOURS, "retention_days": RETENTION_DAYS, "entries": [{"checked_at": now.replace(microsecond=0).isoformat().replace("+00:00", "Z"), "trigger": os.environ.get("GITHUB_EVENT_NAME", "local"), "status": "unavailable", "manifest": {}, "datasets": {}, "violations": [type(error).__name__ + ": validation request failed"], "recovery_event": None, "check_interval_minutes": None, "publication_interval_minutes": None}]}
+        previous = load_history(args.history)
+        fallback['entries'] = previous.get('entries', []) + fallback['entries']
         Path(args.output).write_text(json.dumps(fallback, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(fallback["entries"][-1], sort_keys=True))
         raise SystemExit(1)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build lightweight webcam preview data for Saco Coast Watch."""
 from __future__ import annotations
-import argparse, datetime as dt, json, shutil, subprocess
+import argparse, datetime as dt, json, shutil, subprocess, base64
 from pathlib import Path
 
 FERRY_STREAM="https://stage-ams.srv.axds.co/stream/adaptive/neracoos/ferrybeach_north/hls.m3u8"
@@ -35,7 +35,7 @@ def capture_ferry(dest):
 def camera_entry(name,source,live_url,image_rel,dest,fetch_fn,stamp):
     try:
         fetch_fn(dest)
-        return {"name":name,"status":"ok","image":image_rel,"fetched_at":stamp,"source":source,"live_url":live_url}
+        return {"name":name,"status":"ok","image":"data:image/jpeg;base64,"+base64.b64encode(dest.read_bytes()).decode("ascii"),"image_path":image_rel,"fetched_at":stamp,"source":source,"live_url":live_url}
     except Exception as exc:
         try:
             dest.unlink(missing_ok=True)

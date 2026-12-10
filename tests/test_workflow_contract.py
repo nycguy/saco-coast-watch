@@ -79,7 +79,7 @@ class WorkflowContractTests(unittest.TestCase):
     def test_data_verification_uses_published_revision_and_checks_mutable_delivery(self):
         pages=(ROOT/'.github/workflows/update-wind-and-publish.yml').read_text(encoding='utf-8')
         self.assertIn('id: publish_data',pages)
-        self.assertEqual(pages.count('echo "revision=$(git -C "$publish_dir" rev-parse HEAD)" >> "$GITHUB_OUTPUT"'),2)
+        self.assertEqual(pages.count('echo "revision=$(git -C "$publish_dir" rev-parse HEAD)" >> "$GITHUB_OUTPUT"'),1)
         self.assertIn('DATA_DELIVERY_REVISION: ${{ steps.publish_data.outputs.revision }}',pages)
         self.assertIn('${GITHUB_REPOSITORY}/${DATA_DELIVERY_REVISION}/current',pages)
         self.assertIn('--mutable-base "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/data-delivery/current"',pages)

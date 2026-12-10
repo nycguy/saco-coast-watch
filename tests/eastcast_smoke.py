@@ -1,3 +1,4 @@
+from publication_fixtures import install as install_publication_fixtures
 #!/usr/bin/env python3
 import sys
 from pathlib import Path
@@ -28,6 +29,7 @@ def main():
     with sync_playwright() as p:
         browser=launch_configured_browser(p,"eastcast")
         page=browser.new_page(viewport={"width":390,"height":844},device_scale_factor=2)
+        install_publication_fixtures(page)
         page.on("pageerror",lambda exc: errors.append("pageerror: "+str(exc)))
         install_snapshot_fixture(page)
         page.goto(BASE,wait_until="domcontentloaded",timeout=30000)
@@ -92,6 +94,7 @@ def main():
 
         # Desktop layout and key hierarchy.
         desktop=browser.new_page(viewport={"width":1440,"height":1000})
+        install_publication_fixtures(desktop)
         install_snapshot_fixture(desktop)
         desktop.goto(BASE,wait_until="domcontentloaded",timeout=30000)
         desktop.wait_for_function("document.querySelector('#metricAlerts').textContent.trim() !== '…'",timeout=25000)

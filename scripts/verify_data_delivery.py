@@ -8,6 +8,8 @@ import json
 import time
 import urllib.error
 import urllib.request
+import re
+from build_data_manifest import DATASETS
 
 
 def fetch(url, attempts=1):
@@ -30,6 +32,19 @@ def fetch(url, attempts=1):
     raise last_error or RuntimeError(f"{url}: delivery did not respond")
 
 
+def resolve(base):
+    """Discovery can be stale; all payload reads are pinned to one commit."""
+    pointer, _ = fetch(base.rstrip('/') + '/publication.json?check=' + str(time.time_ns()))
+    pointer = json.loads(pointer)
+    revision = pointer.get('revision', '')
+    if not re.fullmatch(r'[0-9a-f]{40}', revision):
+        raise RuntimeError('invalid publication revision')
+    match = re.fullmatch(r'https://raw.githubusercontent.com/([^/]+/[^/]+)/data-delivery/current', base.rstrip('/'))
+    if not match:
+        raise RuntimeError('unsupported discovery origin')
+    return f'https://raw.githubusercontent.com/{match[1]}/{revision}/current'
+
+
 def verify(base, fetch_attempts=None):
     """Verify one delivery URL, including CORS, cache policy, JSON, and hashes."""
     raw, headers = fetch(base.rstrip("/") + "/manifest.json", attempts=12 if fetch_attempts is None else fetch_attempts)
@@ -39,12 +54,30 @@ def verify(base, fetch_attempts=None):
     cache = headers.get("cache-control", "")
     if "max-age=" not in cache:
         raise RuntimeError("manifest cache policy is not observable")
+    if set(manifest.get("datasets", {})) != set(DATASETS):
+        raise RuntimeError("incomplete publication dataset set")
     for logical, meta in manifest.get("datasets", {}).items():
+        if meta.get('path') != 'current/' + logical:
+            raise RuntimeError(f'{logical}: invalid publication path')
         data, _ = fetch(base.rstrip("/") + "/" + meta["path"].removeprefix("current/"), attempts=3 if fetch_attempts is None else fetch_attempts)
         received = hashlib.sha256(data).hexdigest()
         if received != meta.get("sha256"):
             raise RuntimeError(f"{logical}: SHA-256 received {received}, manifest expects {meta.get('sha256')}")
-        json.loads(data)
+        doc = json.loads(data)
+        if not isinstance(doc, dict) or (meta.get('schema_version') is not None and doc.get('schema_version') != meta['schema_version']):
+            raise RuntimeError(f'{logical}: invalid dataset schema')
+    archive = manifest.get('history_archive')
+    if archive:
+        if not re.fullmatch(r'[0-9a-f]{40}', archive.get('revision', '')):
+            raise RuntimeError('invalid archive revision')
+        match = re.fullmatch(r'https://raw.githubusercontent.com/([^/]+/[^/]+)/[^/]+/current', base.rstrip('/'))
+        if not match: raise RuntimeError('invalid archive origin')
+        data, _ = fetch(f'https://raw.githubusercontent.com/{match[1]}/{archive["revision"]}/data/webcams/ferry-history/index.json', attempts=3 if fetch_attempts is None else fetch_attempts)
+        if hashlib.sha256(data).hexdigest() != archive['sha256']:
+            raise RuntimeError('archive index checksum mismatch')
+        doc = json.loads(data)
+        if doc.get('schema_version') != 1 or not isinstance(doc.get('frames'), list):
+            raise RuntimeError('invalid archive index')
     return manifest
 
 
@@ -55,14 +88,14 @@ def verify_convergence(mutable_base, expected_manifest, attempts=12, delay=5):
     last_error = None
     for attempt in range(attempts):
         try:
-            manifest = verify(mutable_base, fetch_attempts=1)
-            if manifest != expected_manifest:
+            manifest = verify(resolve(mutable_base), fetch_attempts=1)
+            if manifest != expected_manifest and manifest.get("published_at", "") <= expected_manifest.get("published_at", ""):
                 raise RuntimeError(
                     f"mutable manifest publication {manifest.get('publication_id')} differs from "
                     f"published commit {expected_manifest.get('publication_id')}"
                 )
             return manifest
-        except (RuntimeError, ValueError, urllib.error.URLError) as exc:
+        except (RuntimeError, ValueError, OSError) as exc:
             last_error = exc
             if attempt < attempts - 1:
                 time.sleep(delay)
@@ -77,5 +110,5 @@ if __name__ == "__main__":
     result = verify(args.base)
     print(f"Published commit data verified: {result['publication_id']} ({len(result['datasets'])} datasets)", flush=True)
     if args.mutable_base:
-        verify_convergence(args.mutable_base, result)
+        result = verify_convergence(args.mutable_base, result)
         print(f"Browser-facing branch data verified: {result['publication_id']} ({len(result['datasets'])} datasets)")

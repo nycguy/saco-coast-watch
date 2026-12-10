@@ -22,7 +22,7 @@ def main():
    install_noaa_fixture(page)
    at=datetime.now(timezone.utc)
    frames=[{'file':'current.jpg','captured_at':(at-timedelta(hours=2)).isoformat()},{'file':'old.jpg','captured_at':(at-timedelta(hours=25)).isoformat()},{'file':'future.jpg','captured_at':(at+timedelta(hours=2)).isoformat()},{'file':'bad.jpg','captured_at':'not-a-time'}]
-   page.route('**/data/webcams/ferry-history/index.json*',lambda route:route.fulfill(status=200,content_type='application/json',body=json.dumps({'retention_hours':24,'frames':frames})))
+   page.route('**/data/webcams/ferry-history/index.json*',lambda route:route.fulfill(status=200,content_type='application/json',body=json.dumps({'schema_version':1,'retention_hours':24,'frames':frames})))
    page.goto(BASE,wait_until='domcontentloaded')
    assert page.locator('#uiuxMotionToggle').count()==0,'motion toggle must not appear'
    assert page.locator('.uiux-glow-one').evaluate('e=>getComputedStyle(e).animationName')=='uiux-drift','legacy opt-out must not disable default motion'

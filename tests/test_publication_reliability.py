@@ -4,10 +4,12 @@ import pathlib
 import tempfile
 import subprocess
 import os
+import urllib.error
 import unittest
 from unittest.mock import patch
 import sys
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'scripts'))
+import production_health
 from publication_guard import check
 from refresh_due import due
 from reliability_metrics import assess
@@ -15,6 +17,24 @@ import record_operational_validation as recorder
 from verify_data_delivery import verify_convergence, resolve
 
 class ReliabilityTests(unittest.TestCase):
+    def test_service_probe_identifies_itself_and_checks_real_worker_configuration(self):
+        class Response:
+            status=200
+            def __enter__(self):return self
+            def __exit__(self,*args):pass
+            def read(self):return b'SacoCast 20261210-atomic-publication-1' if self.application else b'{"configurationReady":true,"cron":{"available":true}}'
+        def open_request(request,timeout):
+            self.assertIn('SacoCast-Operations',request.get_header('User-agent'))
+            response=Response();response.application=request.full_url==production_health.APP;return response
+        with patch.object(production_health.urllib.request,'urlopen',side_effect=open_request):
+            result=production_health.probe()
+        self.assertTrue(result['application']['release_available']);self.assertTrue(result['worker']['available'])
+
+    def test_service_probe_does_not_hide_http_rejection(self):
+        with patch.object(production_health.urllib.request,'urlopen',side_effect=urllib.error.HTTPError('url',403,'denied',{},None)):
+            result=production_health.probe()
+        self.assertFalse(result['worker']['available']);self.assertEqual(result['worker']['http_status'],403)
+
     def test_non_fast_forward_push_prevents_concurrent_publication_overwrite(self):
         with tempfile.TemporaryDirectory() as directory:
             root=pathlib.Path(directory);remote=root/'remote.git'

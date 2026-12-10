@@ -6,7 +6,7 @@ This file distinguishes implementation tests, deployment and later operational a
 
 Pinned browser environment: Playwright 1.60.0, Pillow 11.3.0, bundled Chromium 148.0.7778.96 (build 1223), headless. Command: `SACOCAST_PYTHON=/tmp/saco-venv/bin/python bash scripts/validate-local.sh`.
 
-Python deterministic suite: 184 passing tests including a real temporary bare-Git concurrent-push rejection and a validation-clock test that requires the live release marker. Node suite: 245 passing tests, including Worker, subscription/preferences, checksums, cached corruption, whole-publication recovery, overlapping readers, unavailable storage and pinned archive retrieval. Syntax and workflow YAML parsing passed. The artifact verifier includes the dynamic publication module.
+Python deterministic suite: 186 passing tests including a real temporary bare-Git concurrent-push rejection and a validation-clock test that requires the live release marker. Node suite: 245 passing tests, including Worker, subscription/preferences, checksums, cached corruption, whole-publication recovery, overlapping readers, unavailable storage and pinned archive retrieval. Syntax and workflow YAML parsing passed. The artifact verifier includes the dynamic publication module.
 
 The full local suite also exercises street/aerial/mobile maps, NOAA tide/OFS and briefing/modal fixtures, six responsive widths (320–1440), weather alerts, Camp Ellis forecast, EastCast and mocked push enrollment/persistence. Browser mocks generate matching manifests; production code never bypasses checksums. Additional fixture coverage exercises an embedded current still and the commit-pinned saved-image archive.
 
@@ -18,7 +18,11 @@ Reviewed actual code and workflow changes against integrity, privacy, cost, rele
 
 ## Production and 72-hour acceptance
 
-Deployment and live evidence will be appended after the release completes. The 72-hour result is pending until at least 72 real hours after the live release marker is observed. Inspect [the persistent validation branch](https://github.com/nycguy/saco-coast-watch/blob/ops-validation/operational-validation.json), particularly `assessment`, `workflow_metrics`, and raw entries; inspect the health workflow for integrity or service failures. Healthy delivery slots alone do not establish successful refresh opportunities or external-source health. Missing/cancelled/failed executions remain visible.
+First release attempt [48448187205](https://github.com/nycguy/saco-coast-watch/actions/runs/48448187205) published immutable revision `c03f75d631b5fc18a3ba3301057937205ff738c2`, publication `84a293da6e98e05b`, and passed its full data/archival integrity verification. It correctly stopped before Pages at a malformed responsive-test archive fixture (missing schema_version). The fixture was corrected to the actual index contract rather than weakening validation. The prior production application remained deployed, and independent data remained healthy. This failed release is retained as operational evidence.
+
+Public cache headers captured 2026-12-10 01:27:15 UTC: both branch manifest and discovery pointer advertise `Cache-Control: max-age=300`; the pointer was a CDN HIT, `source-age: 26`. This directly demonstrates why repeated checks over about 60 seconds cannot require all independently cached mutable objects to reach one revision. The new design uses that mutable cache only for discovery.
+
+Final deployment and live evidence will be appended after the corrected release completes. The 72-hour result is pending until at least 72 real hours after the live release marker is observed. Inspect [the persistent validation branch](https://github.com/nycguy/saco-coast-watch/blob/ops-validation/operational-validation.json), particularly `assessment`, `workflow_metrics`, and raw entries; inspect the health workflow for integrity or service failures. Healthy delivery slots alone do not establish successful refresh opportunities or external-source health. Missing/cancelled/failed executions remain visible.
 
 ## Modified paths
 
@@ -62,3 +66,8 @@ Deployment and live evidence will be appended after the release completes. The 7
 - `tests/test_verify_site_artifact.py`
 - `tests/test_workflow_contract.py`
 - `tests/tide_outlook_smoke.py`
+
+
+Automatic run [48448980159](https://github.com/nycguy/saco-coast-watch/actions/runs/48448980159) completed successfully with the publish/Pages job skipped: a five-minute-old verified publication satisfied the deduplication gate. History run [48448913799](https://github.com/nycguy/saco-coast-watch/actions/runs/48448913799) succeeded independently.
+
+Monitor [48448980248](https://github.com/nycguy/saco-coast-watch/actions/runs/48448980248) verified all data but failed its new Worker service probe. Investigation reproduced Cloudflare HTTP 403/error 1010 for Python's generic user-agent and HTTP 200 for the identified `SacoCast-Operations/1.0` client. The probe now uses that explicit identity and retains HTTP rejection codes; tests verify success and fail-closed rejection. No Cloudflare security setting or health gate was disabled. That sample also honestly recorded upstream NWS surf HTTP 500 and a 90.8-minute-old WEXM1 observation as external source limitations, separate from healthy SacoCast delivery.

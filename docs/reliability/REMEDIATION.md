@@ -1,6 +1,6 @@
 # SacoCast production reliability remediation — 2026-12-10
 
-Status: implementation and verification in progress. This is not a claim of a completed 72-hour acceptance window.
+Status: production remediation deployed and verified; persistent 72-hour acceptance remains collecting. See OWNER_REPORT.md for the latest quantitative checkpoint.
 
 ## Acceptance and release boundaries
 
@@ -98,3 +98,10 @@ Run 48450730076 acquired and published `b6b7cfd5bd13aead` at immutable snapshot 
 
 
 Final measured station cadence from seven days of authoritative NDBC realtime reports: 44007 median 10 minutes (999 timestamps, maximum gap 30 minutes); WEXM1 median 15 minutes (669 timestamps, maximum gap 15 minutes). At retrieval WEXM1's latest reported time was 01:00 UTC despite observation at approximately 01:58 UTC, confirming upstream delay rather than a SacoCast transport gap. The 45-minute operational observation limit is three WEXM1 or four-plus buoy reporting intervals; the existing marine UI withholds values after 60 minutes. These are conservative product requirements, separate from the 45-minute generated-feed threshold and 30-minute publication delivery threshold. No missing observation was fabricated. NWS RR9 issue/valid times remain disclosed separately from retrieval time; refreshing a snapshot does not imply a new forecast issuance.
+
+
+## UTC opportunity accounting correction
+
+The first post-release assessor used floor((sample_time - first_sample_time)/600). A first sample at 02:00:52 followed by routine checks at :10:45 and :20:53 could place two valid checks in one relative bucket and falsely invent an empty bucket. After 21.16 hours it reported 104/127 coverage even though every health sample was valid and the UTC cron windows were covered. The prior calculation, raw timestamps, failures and limitations are preserved in `validation-slot-correction-evidence.json`.
+
+The corrected counter uses the actual cron schedule: the first eligible target is ceil(cohort_start_UTC/600)*600 and the last is floor(check_time_UTC/600)*600. Each eligible window retains its place in the denominator whether its sample is healthy, failed, cancelled indirectly, or absent. The initial partial window precedes the first scheduled target; its samples/runs remain explicitly counted as partial and are retained in raw records. No completed run outcome is removed from the workflow ledger. Health success is counted at most once per expected window. The same UTC alignment is used for workflow opportunity slots. This corrects clock jitter, not production outcomes, and does not reset the 72-hour start or erase the earlier rollout cohort. A failed or absent later window still lowers coverage. Before the first scheduled target the fraction is null, not a fictitious 100%.

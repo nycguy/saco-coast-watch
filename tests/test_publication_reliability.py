@@ -11,6 +11,7 @@ from unittest.mock import patch
 import sys
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'scripts'))
 import production_health
+import workflow_metrics
 from publication_guard import check
 from refresh_due import due, deploys_application
 from reliability_metrics import assess
@@ -18,6 +19,37 @@ import record_operational_validation as recorder
 from verify_data_delivery import verify_convergence, resolve
 
 class ReliabilityTests(unittest.TestCase):
+    def test_workflow_windows_keep_cancellations_and_partial_runs_visible(self):
+        rows=[{'id':i,'created_at':'2026-12-10T00:'+stamp+'Z','conclusion':state,'status':'completed','event':'repository_dispatch','head_sha':'a'*40} for i,stamp,state in [(1,'03:00','success'),(2,'10:33','success'),(3,'20:40','cancelled')]]
+        with patch.dict(os.environ,{'GH_TOKEN':'unit-token','GITHUB_REPOSITORY':'owner/repo'}),patch.object(workflow_metrics.urllib.request,'urlopen',return_value=io.BytesIO(json.dumps({'workflow_runs':rows}).encode())):
+            result=workflow_metrics.collect('2026-12-10T00:00:52Z')
+        self.assertEqual(result['initial_partial_window_runs'],1)
+        self.assertEqual(result['observed_slots'],2)
+        self.assertEqual(result['successful_run_slots'],1)
+        self.assertEqual(result['conclusions']['cancelled'],1)
+        self.assertEqual(len(result['runs']),3)
+
+    def test_jitter_does_not_create_false_missing_cron_opportunities(self):
+        entries=[{'checked_at':'2026-12-10T00:'+stamp+'Z','protocol':'authoritative-ref-v2','status':'healthy','integrity_verified':True} for stamp in ('00:52','10:45','20:51','30:44')]
+        result=assess(entries,dt.datetime(2026,12,10,0,30,55,tzinfo=dt.timezone.utc))
+        self.assertEqual(result['expected_10_minute_opportunities'],3)
+        self.assertEqual(result['verified_healthy_slots'],3)
+        self.assertEqual(result['missing_or_unhealthy_slots'],0)
+        self.assertEqual(result['initial_partial_window_samples'],1)
+
+    def test_failed_and_absent_cron_windows_remain_in_denominator(self):
+        entries=[{'checked_at':'2026-12-10T00:00:52Z','protocol':'authoritative-ref-v2','status':'healthy','integrity_verified':True}, {'checked_at':'2026-12-10T00:10:45Z','protocol':'authoritative-ref-v2','status':'healthy','integrity_verified':True}, {'checked_at':'2026-12-10T00:20:45Z','protocol':'authoritative-ref-v2','status':'unavailable','integrity_verified':False}]
+        result=assess(entries,dt.datetime(2026,12,10,0,30,55,tzinfo=dt.timezone.utc))
+        self.assertEqual(result['missing_or_unhealthy_slots'],2)
+        self.assertEqual(result['failed_samples'],1)
+        self.assertAlmostEqual(result['observed_delivery_success_fraction'],1/3)
+
+    def test_initial_partial_window_is_explicit_not_a_fictitious_cron_target(self):
+        entry={'checked_at':'2026-12-10T00:00:52Z','protocol':'authoritative-ref-v2','status':'healthy','integrity_verified':True}
+        result=assess([entry],dt.datetime(2026,12,10,0,0,52,tzinfo=dt.timezone.utc))
+        self.assertEqual(result['expected_10_minute_opportunities'],0)
+        self.assertIsNone(result['observed_delivery_success_fraction'])
+
     def test_only_application_payload_changes_trigger_application_deployment(self):
         for path in ['index.html','js/publication.mjs','css/app.css','eastcast/app.mjs','push-sw.js','favicon.svg']:
             self.assertTrue(deploys_application('push',[path]),path)

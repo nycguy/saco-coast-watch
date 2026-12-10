@@ -3,8 +3,8 @@
   "framework_version": "1.0.0",
   "repository": "nycguy/saco-coast-watch",
   "branch": "main",
-  "code_sha": "d1dc3bb4c85495776abe072940daa6e38e3ece70",
-  "status": "authoritative_discovery_validated_final_release_pending",
+  "code_sha": "2e7510a652f9c41f3756aa08333b7e73dfd28bd2",
+  "status": "application_and_atomic_delivery_verified_final_ops_policy_pending",
   "acceptance": [
     "P0 independent delivery verified on exact published revision and browser-facing URL",
     "Keep scheduled health checks without a pre-publish code-push race",
@@ -38,23 +38,28 @@
     "2026-12-10: Python 184 passed; Node/Worker 245 passed (including new concurrency, cache and archive regressions); syntax, workflow YAML, artifact and pinned Playwright 1.60.0 Chromium desktop/mobile map, tide/briefing, responsive, weather alert, Camp Ellis, EastCast and mocked push enrollment suites passed. Supplemental embedded-preview and commit-pinned nonempty archive browser fixtures passed.",
     "2026-12-10: Initial release 48448187205 verified immutable data and archive but stopped before Pages on a malformed responsive archive fixture; schema corrected. Full local browser suite passed. Python now 186 tests, Node 245 tests. Monitor 48448980248 identified generic Python user-agent rejection by Cloudflare (HTTP 403/1010); explicit SacoCast operations client succeeds and HTTP failures remain enforced. Automatic dispatch 48448980159 correctly deduplicated a recent publication with no Pages deployment.",
     "2026-12-10: Release 48449373837 deployed and passed hosted live tests; independent real desktop/mobile checks verified 46 assets, consistent eight-dataset revisions, actual Coastal Briefing dialog and Camp Ellis, EastCast, 83 historical snapshots and a valid embedded JPEG.",
-    "2026-12-10: Data-only run 48450730076 exposed remaining raw-pointer staleness despite cache-busting (immutable b6b7cfd5bd13aead verified, raw pointer stayed on prior revision). Final correction uses authoritative GitHub refs, raw-pointer fallback, 4-minute client API limit and unchanged-bundle reuse; no timeout increase. Python 189 and Node 248 passed, full pinned browser suites passed, real unauthenticated API/CORS browser preflight passed, and exact failed snapshot reverified through the new authoritative path."
+    "2026-12-10: Data-only run 48450730076 exposed remaining raw-pointer staleness despite cache-busting (immutable b6b7cfd5bd13aead verified, raw pointer stayed on prior revision). Final correction uses authoritative GitHub refs, raw-pointer fallback, 4-minute client API limit and unchanged-bundle reuse; no timeout increase. Python 189 and Node 248 passed, full pinned browser suites passed, real unauthenticated API/CORS browser preflight passed, and exact failed snapshot reverified through the new authoritative path.",
+    "2026-12-10: Authoritative release 48452060889 passed Pages and hosted live checks; full routine repository-dispatch 48453442960 acquired/published fresh data and passed immutable/authoritative checks with all Pages steps skipped (55 runner-seconds vs baseline success median 89).",
+    "2026-12-10: Final low-risk operational policy separates coastal-data and github-pages environment records and avoids Pages for scripts/workflow/tests-only pushes. Python 190, Node 248 and complete pinned browser suite passed. New final 72-hour cohort started 02:00:52Z; prior incomplete cohort and failed outcomes retained."
   ],
   "deployment": {
-    "status": "prior_pages_verified_final_discovery_release_pending",
-    "revision": "f90356930307c379d61cadb4461884ae07c74e3d",
+    "status": "verified_application_and_routine_data_validation_collecting",
+    "revision": "147799066385f340fd19b803fe0a68647a476455",
     "live_verified_at": "2026-12-08T11:34:12Z",
-    "workflow_run": "48449373837",
+    "workflow_run": "48452060889",
     "worker_release_run": "48050256511",
     "remediation_first_run": "48448187205",
     "independent_data_revision": "c03f75d631b5fc18a3ba3301057937205ff738c2",
     "prior_validation_started_at": "2026-12-10T01:39:29Z",
-    "final_validation_protocol": "authoritative-ref-v2"
+    "final_validation_protocol": "authoritative-ref-v2",
+    "routine_data_run": "48453442960",
+    "final_validation_started_at": "2026-12-10T02:00:52Z",
+    "earliest_final_validation_completion": "2026-12-13T02:00:52Z"
   },
   "blockers": [
     "Actual automatic skill activation in a fresh Codex Cloud session remains unverified",
     "Physical iPhone PWA safe-area behavior remains unverified",
     "72-hour operational validation has not yet accumulated 72 hours of actual samples and must not be treated as passed"
   ],
-  "next_action": "Push final authoritative-ref release, monitor Actions through completion, reverify live actual API discovery and assets, then verify a full repository-dispatch acquisition/publication with Pages skipped. Preserve prior cohort failures and start 72 final hours only after live version 2 marker is observed; checkpoint evidence."
+  "next_action": "Push operational deployment classification; verify push runs in coastal-data, all validation and publication pass, and Pages steps/environment remain untouched. Refresh live API-discovery evidence and final persistent cohort snapshot, then commit final report/checkpoint. 72-hour acceptance is not complete before 2026-12-13T02:00:52Z."
 }

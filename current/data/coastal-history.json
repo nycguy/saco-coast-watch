@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-10T11:41:11Z",
+  "generated_at": "2026-12-10T11:51:11Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "station": "8418150",
   "thresholds_ft_mllw": {
@@ -183562,7 +183562,7 @@
       }
     },
     {
-      "snapshot_at": "2026-12-10T11:41:11Z",
+      "snapshot_at": "2026-12-10T11:51:11Z",
       "snapshot_kind": "realtime",
       "provenance": {
         "forecast": "live_noaa_ofs_capture",
@@ -183580,12 +183580,12 @@
           "forecast": null,
           "predictions": null
         },
-        "latest_observed_ft": 2.56,
-        "latest_observed_at": "2026-12-10T11:30:00Z",
+        "latest_observed_ft": 2.79,
+        "latest_observed_at": "2026-12-10T11:42:00Z",
         "observed_24h_max_ft": 10.02,
         "observed_24h_max_time": "2026-12-09T15:54:00Z",
         "residual_current_ft": 0.68,
-        "residual_current_at": "2026-12-10T11:30:00Z",
+        "residual_current_at": "2026-12-10T11:42:00Z",
         "residual_24h_max_ft": 0.72,
         "residual_24h_max_time": "2026-12-10T11:12:00Z",
         "forecast_peak_24h_ft": 10.13,
@@ -183659,7 +183659,7 @@
       },
       "hazards": {
         "schema_version": 1,
-        "generated_at": "2026-12-10T11:41:11.845152Z",
+        "generated_at": "2026-12-10T11:51:11.670342Z",
         "location": {
           "name": "Saco Bay coastal reference",
           "lat": 43.472,
@@ -183695,7 +183695,7 @@
             "peak_at": "2026-12-10T16:30:00Z",
             "window_start": null,
             "window_end": null,
-            "hours_until_peak": 4.8,
+            "hours_until_peak": 4.6,
             "basis": "NOAA OFS modeled total-water peak"
           },
           "coastal_impact": {
@@ -183715,9 +183715,9 @@
                 "modeled_total_ft": 10.13,
                 "modeled_time": "2026-12-10T16:30:00Z",
                 "modeled_uplift_ft": 0.43,
-                "forecast_wind_mph": 0.0,
-                "forecast_wind_direction": "",
-                "onshore_component_mph": null,
+                "forecast_wind_mph": 5.0,
+                "forecast_wind_direction": "E",
+                "onshore_component_mph": 4.3,
                 "surf_context_ft": null,
                 "impact": {
                   "score": 0,
@@ -183735,6 +183735,11 @@
                     "label": "Predicted high tide",
                     "value": "9.70 ft MLLW",
                     "source": "NOAA CO-OPS tide prediction"
+                  },
+                  {
+                    "label": "Wind pushing toward shore",
+                    "value": "4 mph",
+                    "source": "Calculated from NWS hourly wind direction and speed"
                   }
                 ]
               },
@@ -183922,9 +183927,9 @@
               "modeled_total_ft": 10.13,
               "modeled_time": "2026-12-10T16:30:00Z",
               "modeled_uplift_ft": 0.43,
-              "forecast_wind_mph": 0.0,
-              "forecast_wind_direction": "",
-              "onshore_component_mph": null,
+              "forecast_wind_mph": 5.0,
+              "forecast_wind_direction": "E",
+              "onshore_component_mph": 4.3,
               "surf_context_ft": null,
               "impact": {
                 "score": 0,
@@ -183942,10 +183947,15 @@
                   "label": "Predicted high tide",
                   "value": "9.70 ft MLLW",
                   "source": "NOAA CO-OPS tide prediction"
+                },
+                {
+                  "label": "Wind pushing toward shore",
+                  "value": "4 mph",
+                  "source": "Calculated from NWS hourly wind direction and speed"
                 }
               ]
             },
-            "hours_until_peak": 4.9,
+            "hours_until_peak": 4.8,
             "data_coverage": {
               "available": 4,
               "assessed": 5,
@@ -184007,13 +184017,18 @@
                 "source": "NOAA CO-OPS tide prediction"
               },
               {
+                "label": "Wind pushing toward shore",
+                "value": "4 mph",
+                "source": "Calculated from NWS hourly wind direction and speed"
+              },
+              {
                 "label": "Latest offshore wave observation",
-                "value": "1.0 ft at 7.0 sec dominant period",
+                "value": "1.0 ft at 8.0 sec dominant period",
                 "source": "NDBC 44007"
               },
               {
                 "label": "Wave energy estimate",
-                "value": "0.3 kW/m estimate",
+                "value": "0.4 kW/m estimate",
                 "source": "Estimated from NDBC wave height and dominant period"
               },
               {
@@ -184024,9 +184039,9 @@
             ],
             "wave_context": {
               "height_ft": 1.0,
-              "dominant_period_sec": 7.0,
-              "direction_deg": 147.0,
-              "power_proxy_kw_m": 0.3
+              "dominant_period_sec": 8.0,
+              "direction_deg": 155.0,
+              "power_proxy_kw_m": 0.4
             },
             "onshore_reference": {
               "shore_normal_from_deg": 120.0,
@@ -184051,7 +184066,7 @@
           "snowfall_72h_in": 0.0,
           "ice_72h_in": 0.0,
           "max_average_snow_rate_24h_in_hr": 0.0,
-          "min_visibility_24h_mi": 5.0,
+          "min_visibility_24h_mi": 10.0,
           "precip_transition_24h": "No wintry or rainy precipitation signal in hourly guidance"
         },
         "rain": {
@@ -184068,8 +184083,8 @@
           "max_gust_72h_time": null
         },
         "cold": {
-          "min_temp_24h_f": 32.0,
-          "min_temp_24h_time": "2026-12-10T12:00:00Z"
+          "min_temp_24h_f": 33.0,
+          "min_temp_24h_time": "2026-12-10T11:00:00Z"
         },
         "tropical": {
           "active": false,
@@ -184092,7 +184107,7 @@
           {
             "start": "2026-12-10T14:00:00Z",
             "end": "2026-12-10T15:00:00Z",
-            "temperature_f": 36.0,
+            "temperature_f": 38.0,
             "wind_mph": 0.0,
             "gust_mph": null,
             "wind_direction": "",
@@ -184104,9 +184119,9 @@
             "start": "2026-12-10T17:00:00Z",
             "end": "2026-12-10T18:00:00Z",
             "temperature_f": 43.0,
-            "wind_mph": 0.0,
+            "wind_mph": 5.0,
             "gust_mph": null,
-            "wind_direction": "",
+            "wind_direction": "E",
             "precip_probability_pct": 1,
             "summary": "Mostly Cloudy",
             "precip_type": "Dry / Clouds"
@@ -184193,7 +184208,7 @@
           {
             "start": "2026-12-10T12:00:00Z",
             "end": "2026-12-10T13:00:00Z",
-            "temperature_f": 32.0,
+            "temperature_f": 35.0,
             "wind_mph": 0.0,
             "gust_mph": null,
             "wind_direction": "",
@@ -184204,7 +184219,7 @@
           {
             "start": "2026-12-10T13:00:00Z",
             "end": "2026-12-10T14:00:00Z",
-            "temperature_f": 33.0,
+            "temperature_f": 36.0,
             "wind_mph": 0.0,
             "gust_mph": null,
             "wind_direction": "",
@@ -184215,7 +184230,7 @@
           {
             "start": "2026-12-10T14:00:00Z",
             "end": "2026-12-10T15:00:00Z",
-            "temperature_f": 36.0,
+            "temperature_f": 38.0,
             "wind_mph": 0.0,
             "gust_mph": null,
             "wind_direction": "",
@@ -184249,9 +184264,9 @@
             "start": "2026-12-10T17:00:00Z",
             "end": "2026-12-10T18:00:00Z",
             "temperature_f": 43.0,
-            "wind_mph": 0.0,
+            "wind_mph": 5.0,
             "gust_mph": null,
-            "wind_direction": "",
+            "wind_direction": "E",
             "precip_probability_pct": 1,
             "summary": "Mostly Cloudy",
             "precip_type": "Dry / Clouds"
@@ -184260,9 +184275,9 @@
             "start": "2026-12-10T18:00:00Z",
             "end": "2026-12-10T19:00:00Z",
             "temperature_f": 44.0,
-            "wind_mph": 0.0,
+            "wind_mph": 5.0,
             "gust_mph": null,
-            "wind_direction": "",
+            "wind_direction": "SE",
             "precip_probability_pct": 1,
             "summary": "Mostly Cloudy",
             "precip_type": "Dry / Clouds"
@@ -184999,25 +185014,25 @@
       "marine": {
         "stations": {
           "44007": {
-            "observed_at": "2026-12-10T11:10:00Z",
+            "observed_at": "2026-12-10T11:20:00Z",
             "speed_mph": 8.9,
             "gust_mph": 11.2,
             "direction_deg": 60,
             "wave_height_ft": 1.0,
             "wave_height_supported": true,
-            "dominant_period_sec": 7.0,
-            "average_period_sec": 5.6,
-            "wave_direction_deg": 147,
-            "pressure_mb": 1016.6,
+            "dominant_period_sec": 8.0,
+            "average_period_sec": 4.9,
+            "wave_direction_deg": 155,
+            "pressure_mb": 1016.4,
             "pressure_tendency_mb": null,
             "water_temp_f": 48.7,
             "air_temp_f": 41.9,
-            "wave_observed_at": "2026-12-10T10:50:00Z",
+            "wave_observed_at": "2026-12-10T11:20:00Z",
             "source": "https://www.ndbc.noaa.gov/data/realtime2/44007.txt",
             "max_24h_speed_mph": 22.4,
-            "max_24h_speed_at": "2026-12-09T11:50:00Z",
+            "max_24h_speed_at": "2026-12-09T12:00:00Z",
             "max_24h_gust_mph": 29.1,
-            "max_24h_gust_at": "2026-12-09T11:50:00Z",
+            "max_24h_gust_at": "2026-12-09T13:30:00Z",
             "max_24h_wave_height_ft": 3.0,
             "max_24h_wave_at": "2026-12-09T15:20:00Z"
           },
@@ -185071,7 +185086,7 @@
           "peak_at": "2026-12-10T16:30:00Z",
           "window_start": null,
           "window_end": null,
-          "hours_until_peak": 4.8,
+          "hours_until_peak": 4.6,
           "basis": "NOAA OFS modeled total-water peak"
         },
         "coastal_impact": {
@@ -185091,9 +185106,9 @@
               "modeled_total_ft": 10.13,
               "modeled_time": "2026-12-10T16:30:00Z",
               "modeled_uplift_ft": 0.43,
-              "forecast_wind_mph": 0.0,
-              "forecast_wind_direction": "",
-              "onshore_component_mph": null,
+              "forecast_wind_mph": 5.0,
+              "forecast_wind_direction": "E",
+              "onshore_component_mph": 4.3,
               "surf_context_ft": null,
               "impact": {
                 "score": 0,
@@ -185111,6 +185126,11 @@
                   "label": "Predicted high tide",
                   "value": "9.70 ft MLLW",
                   "source": "NOAA CO-OPS tide prediction"
+                },
+                {
+                  "label": "Wind pushing toward shore",
+                  "value": "4 mph",
+                  "source": "Calculated from NWS hourly wind direction and speed"
                 }
               ]
             },
@@ -185298,9 +185318,9 @@
             "modeled_total_ft": 10.13,
             "modeled_time": "2026-12-10T16:30:00Z",
             "modeled_uplift_ft": 0.43,
-            "forecast_wind_mph": 0.0,
-            "forecast_wind_direction": "",
-            "onshore_component_mph": null,
+            "forecast_wind_mph": 5.0,
+            "forecast_wind_direction": "E",
+            "onshore_component_mph": 4.3,
             "surf_context_ft": null,
             "impact": {
               "score": 0,
@@ -185318,10 +185338,15 @@
                 "label": "Predicted high tide",
                 "value": "9.70 ft MLLW",
                 "source": "NOAA CO-OPS tide prediction"
+              },
+              {
+                "label": "Wind pushing toward shore",
+                "value": "4 mph",
+                "source": "Calculated from NWS hourly wind direction and speed"
               }
             ]
           },
-          "hours_until_peak": 4.9,
+          "hours_until_peak": 4.8,
           "data_coverage": {
             "available": 4,
             "assessed": 5,
@@ -185383,13 +185408,18 @@
               "source": "NOAA CO-OPS tide prediction"
             },
             {
+              "label": "Wind pushing toward shore",
+              "value": "4 mph",
+              "source": "Calculated from NWS hourly wind direction and speed"
+            },
+            {
               "label": "Latest offshore wave observation",
-              "value": "1.0 ft at 7.0 sec dominant period",
+              "value": "1.0 ft at 8.0 sec dominant period",
               "source": "NDBC 44007"
             },
             {
               "label": "Wave energy estimate",
-              "value": "0.3 kW/m estimate",
+              "value": "0.4 kW/m estimate",
               "source": "Estimated from NDBC wave height and dominant period"
             },
             {
@@ -185400,9 +185430,9 @@
           ],
           "wave_context": {
             "height_ft": 1.0,
-            "dominant_period_sec": 7.0,
-            "direction_deg": 147.0,
-            "power_proxy_kw_m": 0.3
+            "dominant_period_sec": 8.0,
+            "direction_deg": 155.0,
+            "power_proxy_kw_m": 0.4
           },
           "onshore_reference": {
             "shore_normal_from_deg": 120.0,
@@ -185799,7 +185829,7 @@
     }
   ],
   "source_health": {
-    "checked_at": "2026-12-10T11:30:22Z",
+    "checked_at": "2026-12-10T11:45:26Z",
     "feeds": [
       {
         "name": "Local news search",

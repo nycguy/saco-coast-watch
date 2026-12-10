@@ -30,7 +30,7 @@ def push_paths():
             before = json.load(event_file).get('before','')
         if not re.fullmatch('[0-9a-f]{40}',before) or before == '0'*40:
             return None
-        subprocess.run(['git','fetch','--quiet','origin',before],check=True)
+        subprocess.run(['git','fetch','--depth=1','--quiet','origin',before],check=True)
         return subprocess.check_output(['git','diff','--name-only',before,'HEAD'],text=True).splitlines()
     except (OSError, KeyError, subprocess.CalledProcessError, ValueError):
         return None

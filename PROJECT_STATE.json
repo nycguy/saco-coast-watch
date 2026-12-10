@@ -3,8 +3,8 @@
   "framework_version": "1.0.0",
   "repository": "nycguy/saco-coast-watch",
   "branch": "main",
-  "code_sha": "42d65db8575357bc4715fd2b4214c80246832cb6",
-  "status": "data_deployed_application_release_corrected_pending",
+  "code_sha": "d1dc3bb4c85495776abe072940daa6e38e3ece70",
+  "status": "authoritative_discovery_validated_final_release_pending",
   "acceptance": [
     "P0 independent delivery verified on exact published revision and browser-facing URL",
     "Keep scheduled health checks without a pre-publish code-push race",
@@ -36,21 +36,25 @@
     "2026-12-08: Audible push implementation: Python 174, Node 30, syntax, artifact, and diff checks passed; hosted Pages workflow 48050046195 passed all browser smoke, Pages, live verification, screenshots, and independent delivery stages",
     "2026-12-08: Guarded Worker release 48050256511 passed Worker tests, D1/VAPID preflight, additive migration checks, unchanged subscriber-count check, deploy, live health, push configuration, and cron-heartbeat verification; no test alert was sent",
     "2026-12-10: Python 184 passed; Node/Worker 245 passed (including new concurrency, cache and archive regressions); syntax, workflow YAML, artifact and pinned Playwright 1.60.0 Chromium desktop/mobile map, tide/briefing, responsive, weather alert, Camp Ellis, EastCast and mocked push enrollment suites passed. Supplemental embedded-preview and commit-pinned nonempty archive browser fixtures passed.",
-    "2026-12-10: Initial release 48448187205 verified immutable data and archive but stopped before Pages on a malformed responsive archive fixture; schema corrected. Full local browser suite passed. Python now 186 tests, Node 245 tests. Monitor 48448980248 identified generic Python user-agent rejection by Cloudflare (HTTP 403/1010); explicit SacoCast operations client succeeds and HTTP failures remain enforced. Automatic dispatch 48448980159 correctly deduplicated a recent publication with no Pages deployment."
+    "2026-12-10: Initial release 48448187205 verified immutable data and archive but stopped before Pages on a malformed responsive archive fixture; schema corrected. Full local browser suite passed. Python now 186 tests, Node 245 tests. Monitor 48448980248 identified generic Python user-agent rejection by Cloudflare (HTTP 403/1010); explicit SacoCast operations client succeeds and HTTP failures remain enforced. Automatic dispatch 48448980159 correctly deduplicated a recent publication with no Pages deployment.",
+    "2026-12-10: Release 48449373837 deployed and passed hosted live tests; independent real desktop/mobile checks verified 46 assets, consistent eight-dataset revisions, actual Coastal Briefing dialog and Camp Ellis, EastCast, 83 historical snapshots and a valid embedded JPEG.",
+    "2026-12-10: Data-only run 48450730076 exposed remaining raw-pointer staleness despite cache-busting (immutable b6b7cfd5bd13aead verified, raw pointer stayed on prior revision). Final correction uses authoritative GitHub refs, raw-pointer fallback, 4-minute client API limit and unchanged-bundle reuse; no timeout increase. Python 189 and Node 248 passed, full pinned browser suites passed, real unauthenticated API/CORS browser preflight passed, and exact failed snapshot reverified through the new authoritative path."
   ],
   "deployment": {
-    "status": "independent_data_verified_application_release_pending",
-    "revision": "720634af5294ba02f3617b87b7075f73ffc3390b",
+    "status": "prior_pages_verified_final_discovery_release_pending",
+    "revision": "f90356930307c379d61cadb4461884ae07c74e3d",
     "live_verified_at": "2026-12-08T11:34:12Z",
-    "workflow_run": "48050046195",
+    "workflow_run": "48449373837",
     "worker_release_run": "48050256511",
     "remediation_first_run": "48448187205",
-    "independent_data_revision": "c03f75d631b5fc18a3ba3301057937205ff738c2"
+    "independent_data_revision": "c03f75d631b5fc18a3ba3301057937205ff738c2",
+    "prior_validation_started_at": "2026-12-10T01:39:29Z",
+    "final_validation_protocol": "authoritative-ref-v2"
   },
   "blockers": [
     "Actual automatic skill activation in a fresh Codex Cloud session remains unverified",
     "Physical iPhone PWA safe-area behavior remains unverified",
     "72-hour operational validation has not yet accumulated 72 hours of actual samples and must not be treated as passed"
   ],
-  "next_action": "Push corrected main; monitor application release through completion; independently check live assets, desktop/mobile atomic delivery, Worker health, persistent validation and a full automatic data-only acquisition/publication run. 72-hour acceptance remains pending actual elapsed observations."
+  "next_action": "Push final authoritative-ref release, monitor Actions through completion, reverify live actual API discovery and assets, then verify a full repository-dispatch acquisition/publication with Pages skipped. Preserve prior cohort failures and start 72 final hours only after live version 2 marker is observed; checkpoint evidence."
 }

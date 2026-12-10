@@ -3,8 +3,8 @@
   "framework_version": "1.0.0",
   "repository": "nycguy/saco-coast-watch",
   "branch": "main",
-  "code_sha": "b2ca91f3ab226dc43db192abf782071077597b2e",
-  "status": "production_verified_72h_collecting_metric_alignment_pending",
+  "code_sha": "ee8a53bce7bad0bad4b38a04319c863094316237",
+  "status": "production_verified_72h_collecting_final_resource_check",
   "acceptance": [
     "P0 independent delivery verified on exact published revision and browser-facing URL",
     "Keep scheduled health checks without a pre-publish code-push race",
@@ -42,10 +42,12 @@
     "2026-12-10: Authoritative release 48452060889 passed Pages and hosted live checks; full routine repository-dispatch 48453442960 acquired/published fresh data and passed immutable/authoritative checks with all Pages steps skipped (55 runner-seconds vs baseline success median 89).",
     "2026-12-10: Final low-risk operational policy separates coastal-data and github-pages environment records and avoids Pages for scripts/workflow/tests-only pushes. Python 190, Node 248 and complete pinned browser suite passed. New final 72-hour cohort started 02:00:52Z; prior incomplete cohort and failed outcomes retained.",
     "2026-12-10 23:10Z: 132 completed post-cohort refresh workflows all succeeded; 125 full routine publications, six deduplicated routine requests, one operational push. Every job inspected: zero routine Pages deployments. Full routine median elapsed 79 seconds vs pre-change successful-routine median 89; 21.16h final-cohort health samples all healthy.",
-    "2026-12-10 resume: Fixed false missing-opportunity counts from sample-second jitter by aligning with actual UTC cron targets. Identical preserved observations cover 127/127 expected windows; initial partial windows remain explicit, failed/cancelled/missing later windows still count, original cohort start unchanged. Python 194, Node 248, complete pinned Chromium/artifact/workflow validation and unmocked live desktop/mobile checks passed."
+    "2026-12-10 resume: Fixed false missing-opportunity counts from sample-second jitter by aligning with actual UTC cron targets. Identical preserved observations cover 127/127 expected windows; initial partial windows remain explicit, failed/cancelled/missing later windows still count, original cohort start unchanged. Python 194, Node 248, complete pinned Chromium/artifact/workflow validation and unmocked live desktop/mobile checks passed.",
+    "2026-12-10 23:22:54Z: Corrected production assessment persisted 128/128 eligible UTC cron windows at 21.37h, zero failed health samples, original cohort start retained. Accounting-only CI 48671670239 and health 48671773861 passed without Pages deployment.",
+    "2026-12-10: Operational Git reads bounded to depth one to avoid repeated delivery-history downloads. Full Python 194, Node 248, syntax/workflow/artifact and pinned desktop/mobile Chromium suite passed; non-force publication protection unchanged."
   ],
   "deployment": {
-    "status": "verified_application_routine_data_and_ops_policy",
+    "status": "verified_application_data_ops_and_utc_accounting",
     "revision": "147799066385f340fd19b803fe0a68647a476455",
     "live_verified_at": "2026-12-10T23:19:40.454586+00:00",
     "workflow_run": "48452060889",
@@ -57,12 +59,14 @@
     "routine_data_run": "48453442960",
     "final_validation_started_at": "2026-12-10T02:00:52Z",
     "earliest_final_validation_completion": "2026-12-13T02:00:52Z",
-    "operational_policy_run": "48453930446"
+    "operational_policy_run": "48453930446",
+    "monitoring_correction_run": "48671670239",
+    "corrected_health_run": "48671773861"
   },
   "blockers": [
     "Actual automatic skill activation in a fresh Codex Cloud session remains unverified",
     "Physical iPhone PWA safe-area behavior remains unverified",
     "72-hour operational validation has not yet accumulated 72 hours of actual samples and must not be treated as passed"
   ],
-  "next_action": "Push UTC slot-alignment correction; monitor operations-only CI and post-update health sample. Confirm no Pages deployment, verify persisted corrected assessment while preserving prior evidence, then commit final owner report and checkpoint. 72-hour validation remains collecting until at least 2026-12-13T02:00:52Z; do not claim acceptance early."
+  "next_action": "Push bounded-fetch resource correction and verify its operations-only CI, with Pages skipped. Commit final owner report, live evidence, quantitative job summaries and checkpoint. Automated final cohort remains collecting; review after 2026-12-13T02:00:52Z and do not declare 72-hour acceptance early."
 }

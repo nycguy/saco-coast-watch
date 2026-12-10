@@ -23,7 +23,7 @@ class ReliabilityWorkflowContractTests(unittest.TestCase):
         workflow=(ROOT / '.github/workflows/update-wind-and-publish.yml').read_text()
         for action in ('configure-pages','upload-pages-artifact','deploy-pages'):
             block=next(block for block in workflow.split('      - ') if 'uses: actions/'+action+'@' in block)
-            self.assertIn("if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'",block)
+            self.assertIn("if: needs.due.outputs.deploy == 'true'",block)
         self.assertIn('scripts/refresh_due.py',workflow)
         self.assertIn('scripts/publication_guard.py',workflow)
         self.assertNotIn('push --force',workflow)

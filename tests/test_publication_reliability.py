@@ -12,12 +12,20 @@ import sys
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'scripts'))
 import production_health
 from publication_guard import check
-from refresh_due import due
+from refresh_due import due, deploys_application
 from reliability_metrics import assess
 import record_operational_validation as recorder
 from verify_data_delivery import verify_convergence, resolve
 
 class ReliabilityTests(unittest.TestCase):
+    def test_only_application_payload_changes_trigger_application_deployment(self):
+        for path in ['index.html','js/publication.mjs','css/app.css','eastcast/app.mjs','push-sw.js','favicon.svg']:
+            self.assertTrue(deploys_application('push',[path]),path)
+        self.assertFalse(deploys_application('push',['scripts/refresh_due.py','.github/workflows/update-wind-and-publish.yml','tests/test_workflow_contract.py']))
+        self.assertFalse(deploys_application('repository_dispatch',['index.html']))
+        self.assertTrue(deploys_application('workflow_dispatch',[]))
+        self.assertTrue(deploys_application('push',None))
+
     def test_superseded_cohort_preserves_failed_workflow_evidence(self):
         manifest={'manifest_schema_version':1,'published_at':'2026-12-10T00:00:00Z','publication_id':'a','delivery':{'protocol':'authoritative-ref-v2'},'datasets':{'wind':{'generated_at':'2026-12-10T00:00:00Z','max_age_minutes':45}}}
         with tempfile.TemporaryDirectory() as directory:

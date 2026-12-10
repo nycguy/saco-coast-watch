@@ -22,6 +22,7 @@ jobs:
     timeout-minutes: 2
     outputs:
       refresh: ${{ steps.due.outputs.refresh }}
+      deploy: ${{ steps.due.outputs.deploy }}
     steps:
       - uses: actions/checkout@v7.0.1
       - id: due
@@ -36,7 +37,7 @@ jobs:
     if: needs.due.outputs.refresh == 'true'
     runs-on: ubuntu-24.04
     environment:
-      name: github-pages
+      name: ${{ needs.due.outputs.deploy == 'true' && 'github-pages' || 'coastal-data' }}
       url: ${{ steps.deployment.outputs.page_url }}
     timeout-minutes: 20
     steps:
@@ -259,13 +260,13 @@ jobs:
             push-notifications-smoke-*.png
           if-no-files-found: ignore
       - uses: actions/configure-pages@v6.0.0
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        if: needs.due.outputs.deploy == 'true'
       - uses: actions/upload-pages-artifact@v5.0.0
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        if: needs.due.outputs.deploy == 'true'
         with:
           path: dist
       - name: Wait for Pages artifact registration
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        if: needs.due.outputs.deploy == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -289,11 +290,11 @@ jobs:
           echo "Pages artifact was uploaded but did not become visible before deployment." >&2
           exit 1
       - name: Publish GitHub Pages
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        if: needs.due.outputs.deploy == 'true'
         id: deployment
         uses: actions/deploy-pages@v5.0.1
       - name: Verify live production after Pages deployment
-        if: github.event_name != 'schedule' && github.event_name != 'repository_dispatch'
+        if: needs.due.outputs.deploy == 'true'
         env:
           SACOCAST_SMOKE_URL: ${{ steps.deployment.outputs.page_url }}
           SACOCAST_LIVE_SMOKE: '1'
@@ -318,12 +319,12 @@ jobs:
           /tmp/saco-map-venv/bin/python tests/responsive_accessibility_smoke.py
           echo "Live Pages production verification passed."
       - name: Capture deployed UI audit screenshots
-        if: github.event_name != 'schedule' && github.event_name != 'repository_dispatch'
+        if: needs.due.outputs.deploy == 'true'
         env:
           SACOCAST_SMOKE_URL: ${{ steps.deployment.outputs.page_url }}
         run: /tmp/saco-map-venv/bin/python tests/capture_ui_audit.py --base-url "$SACOCAST_SMOKE_URL" --output-dir ui-audit --prefix after
       - name: Retain before and after UI audit screenshots
-        if: github.event_name != 'schedule' && github.event_name != 'repository_dispatch'
+        if: needs.due.outputs.deploy == 'true'
         uses: actions/upload-artifact@v7.0.2
         with:
           name: sacocast-ui-audit-before-after

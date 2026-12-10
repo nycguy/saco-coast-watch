@@ -28,10 +28,24 @@ Final deployment and live evidence will be appended after the corrected release 
 
 - `.github/workflows/data-delivery-health.yml`
 - `.github/workflows/update-wind-and-publish.yml`
+- `PROJECT_STATE.json`
+- `docs/reliability/OWNER_REPORT.md`
 - `docs/reliability/REMEDIATION.md`
 - `docs/reliability/VERIFICATION.md`
 - `docs/reliability/baseline-2026-12-10.json`
+- `docs/reliability/bounded-fetch-action-result.json`
 - `docs/reliability/failure-classification.json`
+- `docs/reliability/live-data-assets.json`
+- `docs/reliability/live-pages-fallback.json`
+- `docs/reliability/live-production-verification.json`
+- `docs/reliability/ops-policy-action-result.json`
+- `docs/reliability/post-deployment-job-evidence.json`
+- `docs/reliability/post-deployment-summary.json`
+- `docs/reliability/release-action-result.json`
+- `docs/reliability/slot-correction-action-result.json`
+- `docs/reliability/upstream-cadence.json`
+- `docs/reliability/validation-checkpoint.json`
+- `docs/reliability/validation-slot-correction-evidence.json`
 - `docs/reliability/workflow-baseline-runs.json`
 - `eastcast/app.mjs`
 - `eastcast/index.html`
@@ -58,6 +72,7 @@ Final deployment and live evidence will be appended after the corrected release 
 - `tests/eastcast_smoke.py`
 - `tests/publication.test.mjs`
 - `tests/publication_fixtures.py`
+- `tests/responsive_accessibility_smoke.py`
 - `tests/test_data_delivery_contract.py`
 - `tests/test_fetch_webcam_snapshots.py`
 - `tests/test_publication_reliability.py`
@@ -84,3 +99,6 @@ A final operational-record check found that skipped Pages steps still produced `
 Resume checkpoint, 2026-12-10 23:10 UTC observations: the operational-only push [48453930446](https://github.com/nycguy/saco-coast-watch/actions/runs/48453930446) passed and skipped every Pages stage, using `coastal-data`. All 132 completed refresh workflows since the final cohort began succeeded (129 repository-dispatch, two native schedule, one operational push). The 131 routine requests included 125 full acquisitions/publications and six deduplicated requests. Inspection of every job found zero executed routine Pages deployments. Median full routine elapsed time was 79 seconds versus the seven-day baseline successful-routine median of 89 seconds (11.2% lower); median summed runner time was 70 seconds. The earlier 55-second example remains documented as a single sample, not the sustained result.
 
 All final-cohort integrity/freshness/service samples were healthy. The observed longest interval between publications was 18.52 minutes, within the 30-minute delivery limit. A reporting regression falsely reported 23 missing slots because it anchored buckets to the first sample's second. UTC cron alignment on the identical stored timestamps gives 127/127 eligible scheduled windows, with three initial-partial-window samples preserved separately. New deterministic tests cover jitter, genuine missing/failed windows, initial partial windows and cancelled workflow outcomes. The cohort clock remains 2026-12-10 02:00:52 UTC. At 21.16 hours this is still collecting, not a 72-hour pass.
+
+
+Final resource-only run [48673244459](https://github.com/nycguy/saco-coast-watch/actions/runs/48673244459) passed real source acquisition, publication, authoritative integrity checks and all code/browser validation using depth-one Git reads. Pages registration/deployment/live-deploy stages were skipped. Accounting run [48671670239](https://github.com/nycguy/saco-coast-watch/actions/runs/48671670239) and corrected health [48671773861](https://github.com/nycguy/saco-coast-watch/actions/runs/48671773861) also passed. Isolated browser fault injection against the public production site blocked both discovery routes and verified the actual Pages fallback's eight checksums; its older publication was explicitly labelled pages-fallback rather than a fresh independent publication. This injection affected only the test browser and sent no notification.

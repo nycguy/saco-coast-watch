@@ -12,7 +12,7 @@ Campaign II inherits the prior research branch's explicit gates. The research br
 
 ## Current findings
 
-The cumulative implementation is strong at M3-M6 for source-aware presentation and bounded contracts. Forecast archival is only M3: a schema/health validator is not a continuous archive. Historical evidence is M4: four events are searchable, but local time-series depth and advance forecasts are incomplete. NWS coastal-grid guidance supplies partial native height/period fields; directional and partition fields can be absent. USGS Cornish provides upstream context in station-native units; it does not support a compound coastal prediction.
+The cumulative implementation is strong at M3-M6 for source-aware presentation and bounded contracts. Forecast archival is M5 for a bounded collector and one real capture, but not a continuous archive. Historical evidence is M5: seven source-backed event dossiers are searchable, but local time-series depth and advance forecasts are incomplete. NWS coastal-grid guidance supplies partial native height/period fields; directional and partition fields can be absent. Campaign II adds a first-to-last native-interval trend indicator only when sample coverage is sufficient; it is not a fitted trend or a beach transformation. USGS Cornish provides upstream context in station-native units; it does not support a compound coastal prediction.
 
 ## Campaign II validation path
 

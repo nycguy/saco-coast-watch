@@ -89,6 +89,42 @@ is unavailable or semantically unsuitable, record that exact gap and continue
 with shared publication, failure isolation, accessibility and reliability
 backlog; do not stop at this checkpoint.
 
+WP14 is checkpointed in `5464e5856d631240dc292220fe8ac626f5bd1550`. The
+official NWS ANZ234 Buzzards Bay Feature was captured at 398,721 bytes and
+published as `data/map-layers/cape-cod-buzzards-bay-marine-zone.geojson`.
+Cape Cod alone renders the geometry as `1 marine zone`; the UI explicitly says
+it is geometry context with no beach exposure or inundation claim. Offline
+builds publish an unavailable record instead of stale geometry.
+
+Exact next task: execute WP15 shared-data and reliability review. Add or repair
+deterministic tests for complete immutable publication loading, whole-bundle
+last-known-good recovery, independent source failure, product-local cache and
+notification namespaces, and bounded resource status. Do not alter SacoCast
+publication contracts, Workers, D1, schedules, subscribers or main. Run the
+focused suite, checkpoint implementation, update all registers, push, then
+continue to accessibility, forecast-archive and scientific backlog.
+
+WP15 is checkpointed in `fef88a1140765f4da7664928d4ce4f0539a909d2` along with
+the regional forecast archive extension. The platform smoke now forces the
+manifest unavailable after a verified load and confirms whole-publication
+last-known-good recovery. The namespace test confirms product-local
+publication, preference, service-worker and cache identity with no SacoCast
+token in the platform app.
+
+WP16 currently retains one real NWS GYX/70,49 issued wave-height run and one
+real NWS BOX/91,66 issued wave-height run in separate archives. The capture
+tool now accepts explicit product and geographic identities, preventing a
+regional response from inheriting GYX identity. Both verification artifacts
+remain `insufficient_sample` with zero compatible observations; no accuracy
+claim is allowed.
+
+Exact next task: execute WP16 forecast verification continuation. Probe only
+compatible free observation paths for the declared GYX and BOX products, or
+retain an explicit unavailable result when blocked. Add no weak sample to
+accuracy metrics. Then run focused tests, update evidence and maturity,
+checkpoint and push before continuing accessibility, resource and scientific
+backlog.
+
 The durable WP02 library is `data/historical-storms.json`: four Portland
 8418150 event windows with observed water, hourly astronomical predictions,
 departures, pressure, wind where available, and inherited source-linked impact

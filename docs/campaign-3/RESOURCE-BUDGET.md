@@ -8,13 +8,18 @@ are retained per product. The artifact has no visitor-side API fan-out: it
 reads one immutable local bundle and stores only a product-scoped last-known-
 good copy.
 
-The corrected WP02/WP03/WP04/WP06/WP07/WP11/WP12/WP13 artifact contains
-seventeen publication datasets (fifteen JSON plus two GeoJSON layers) and a
-16-character publication identifier (`8792bd9e41396da0`), totaling 1,337,228
-dataset bytes. The added Cape Cod historical cohort is source-native and
+The corrected WP02/WP03/WP04/WP06/WP07/WP11/WP12/WP13/WP14/WP15 artifact
+contains twenty publication datasets (eighteen JSON plus two GeoJSON layers)
+and a 16-character publication identifier (`6e46a6c13650d976`), totaling
+1,743,406 dataset bytes. Two separate 4,457-byte regional issued-forecast
+archives retain source-native GYX and BOX identities; their verification
+artifacts remain zero-pair insufficient samples.
+The added Cape Cod historical cohort is source-native and
 station-specific rather than a copy of the Portland library; the added tide
 dataset is explicitly astronomical prediction, not observation or flood
 forecast.
+The added 398,721-byte NWS ANZ234 Feature is a bounded official marine-zone
+geometry record and remains under the 2 MiB per-dataset cap.
 The Portland historical library is 624,412 bytes and the Cape Cod library is
 501,613 bytes: each of the eight events has
 192 water levels, 96 hourly tide predictions, 192 departures and 192 pressure

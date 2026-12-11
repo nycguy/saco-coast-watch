@@ -69,7 +69,7 @@ notification was performed.
 - Bounded naming research ranks CoastSignal, CoastAtlas, ShoreCurrent, ShoreLens
   and CoastBeacon. CoastIQ and ShoreCast are excluded; no rename or domain
   purchase was made. The GitHub collision checks are not trademark clearance.
-- The independent WP10 challenge review passed thirteen repository checks covering
+- The independent WP10 challenge review passed fourteen repository checks covering
   immutable publication integrity, production boundaries, TLS posture,
   accessibility semantics, scientific role separation, failure isolation and
   release restrictions. Its explicit limitations remain in
@@ -87,6 +87,14 @@ notification was performed.
   where available. Twelve NOAA CO-OPS high/low predictions are published as a
   separately identified astronomical-prediction dataset; no Portland threshold
   or Saco Bay historical record is transferred.
+- Cape Cod also renders the official NWS ANZ234 Buzzards Bay marine-zone
+  Feature as a 398,721-byte immutable geometry dataset. It is labeled as
+  marine-zone context only and does not claim shoreline exposure, inundation or
+  beach transformation.
+- The forecast capture tool now accepts explicit product and geographic
+  identities. A real BOX/91,66 issued wave-height run is retained separately
+  from GYX/70,49 with 22 native points; both regional verification artifacts
+  report zero compatible observations and `insufficient_sample`, not accuracy.
 ## Evidence and tests
 
 Focused Campaign III tests: 34 tests passed across 29 Python historical,
@@ -100,7 +108,7 @@ focus and camera failure isolation; screenshots are retained under
 `docs/campaign-3/evidence/`.
 The reusable command is `tests/platform_smoke.py`.
 
-The complete deterministic and artifact stages are now green: 288 Python tests,
+The complete deterministic and artifact stages are now green: 289 Python tests,
 261 Node tests, syntax, and SacoCast artifact verification. The local browser
 stage passed tide/briefing, responsive/accessibility, alerts, Camp Ellis,
 coastal intelligence, push, and location/marine suites. Map and EastCast remain
@@ -118,8 +126,8 @@ station or fabricated value.
 
 ## Resource and release status
 
-Recurring cost remains $0. The corrected platform publication contains 17
-SHA-256-covered datasets (`8792bd9e41396da0`). The artifact has no production target and no new
+Recurring cost remains $0. The corrected platform publication contains 20
+SHA-256-covered datasets (`6e46a6c13650d976`). The artifact has no production target and no new
 service, domain, Worker/D1, subscriber, or schedule. The protected acceptance
 cohort remains intact. Campaign III continues with WP08 integrated validation
 and WP09 naming research complete; WP10 independent review has passed its local

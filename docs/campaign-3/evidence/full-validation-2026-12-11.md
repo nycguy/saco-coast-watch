@@ -2,7 +2,7 @@
 
 ## Deterministic and artifact stages
 
-- `python3 -m unittest discover -s tests -v`: 288 tests passed after correcting
+- `python3 -m unittest discover -s tests -v`: 289 tests passed after correcting
   the action-contract allowlist for the existing pinned setup-python and
   upload-artifact versions.
 - `node --test tests/*.mjs alerts/test/*.test.mjs`: 261 tests passed.
@@ -94,3 +94,17 @@ selected, showing the Woods Hole gauge, next astronomical tide, four-event
 historical status and source-native regional wave guidance. No Portland
 thresholds, Saco Bay GIS, Cornish river records or unrelated wave station values
 were transferred.
+
+WP14 refresh: the official NWS ANZ234 Buzzards Bay Feature was captured at
+398,721 bytes and passed polygon identity checks. The immutable publication
+contains 18 datasets (`82e1a66846194ecb`, 1,735,948 dataset bytes). Cape Cod
+alone renders the geometry as `1 marine zone`; the platform does not present it
+as shoreline exposure, inundation, bathymetry or beach-wave transformation.
+The focused platform and independent-review tests passed, and the six-width
+platform smoke remained green.
+
+WP16 refresh: `data/forecast-archive-cape-cod.json` retains one real NWS
+BOX/91,66 issued wave-height run with 22 source-native points and explicit
+product/geographic identity. The GYX and BOX verification artifacts both have
+zero compatible observation pairs and display `insufficient_sample`. No
+accuracy, skill, beach impact or cross-region matching is claimed.

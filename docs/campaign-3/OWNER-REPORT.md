@@ -36,10 +36,18 @@ notification was performed.
 - Historical capture retains per-product URLs and SHA-256 hashes and records
   NDBC/NCEI/NERACOOS wave and USGS river gaps as unavailable. No forecast
   accuracy result is claimed.
+- A legitimate NWS GYX/70,49 revision issued at `2026-12-11T19:06:21Z` is
+  retained in `data/forecast-archive.json` with 16 native intervals and raw
+  SHA-256 integrity. The platform reports one retained run and
+  `insufficient_sample` verification with zero compatible observations.
+- Wave guidance now exposes five linear bulk energy-density intervals derived
+  from source-native Hs using `rho*g*Hs²/16`; this is explicitly not beach
+  energy flux, transformation, runup, or impact severity.
 
 ## Evidence and tests
 
-Focused Campaign III tests: 9 Python tests passed. Platform JavaScript syntax
+Focused Campaign III tests: 29 Python tests passed across historical, archive,
+verification, wave and platform contracts. Platform JavaScript syntax
 checks passed. The live artifact build passed and captured 240 CO-OPS observations
 for each region plus NWS height/period guidance. NDBC 44007/44013 returned HTTP
 403 in this environment and is shown as unavailable. Managed Chromium 1223
@@ -47,7 +55,7 @@ verified the artifact at 390px and 1440px; screenshots are retained under
 `docs/campaign-3/evidence/`.
 The reusable command is `tests/platform_smoke.py`.
 
-The complete deterministic and artifact stages are now green: 276 Python tests,
+The complete deterministic and artifact stages are now green: 281 Python tests,
 256 Node tests, syntax, and SacoCast artifact verification. The local browser
 stage passed tide/briefing, responsive/accessibility, alerts, Camp Ellis,
 coastal intelligence, push, and location/marine suites. Map and EastCast remain
@@ -67,5 +75,5 @@ station or fabricated value.
 
 Recurring cost remains $0. The artifact has no production target and no new
 service, domain, Worker/D1, subscriber, or schedule. The protected acceptance
-cohort remains intact. Campaign III continues with WP03 alternative wave
-acquisition and compatible issued-forecast verification.
+cohort remains intact. Campaign III continues with WP03 source alternatives and
+then WP04 authoritative GIS layers if the alternatives remain unavailable.

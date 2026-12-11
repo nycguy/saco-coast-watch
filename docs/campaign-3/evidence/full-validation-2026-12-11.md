@@ -52,3 +52,7 @@ refreshed 390px evidence selected the January 2018 historical event, showed
 source-linked documented impact section. The archive includes four real NOAA
 CO-OPS event windows; wave and river roles remain unavailable rather than
 inferred.
+
+The subsequent WP03 browser refresh also displayed the retained one-run issued
+forecast archive, `insufficient_sample` verification status, and the linear
+source-native wave energy-density status. No accuracy result was displayed.

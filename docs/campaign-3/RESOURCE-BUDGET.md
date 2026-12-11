@@ -8,13 +8,15 @@ are retained per product. The artifact has no visitor-side API fan-out: it
 reads one immutable local bundle and stores only a product-scoped last-known-
 good copy.
 
-The WP02 artifact contains six JSON datasets and a 16-character publication
-identifier. Its historical library is 624,412 bytes: each of four events has
+The WP02/WP03 artifact contains eight JSON datasets and a 16-character
+publication identifier (`90defa46c37aa789`), totaling 713,440 dataset bytes.
+Its historical library is 624,412 bytes: each of four events has
 192 water levels, 96 hourly tide predictions, 192 departures and 192 pressure
 records; wind is present for three events. NDBC/NCEI/NERACOOS and USGS probes
 returned HTTP 403 and remain unavailable. No retry loop, paid service,
 production branch, subscriber store, Worker/D1 write, or notification send was
-used.
+used. The issued forecast archive is 5,175 bytes with one 16-point run; the
+verification artifact is 712 bytes and has no compatible observations.
 
 Remaining measurements are hosted workflow duration, repository artifact growth,
 and external-source quota headroom. Passing a local build does not establish

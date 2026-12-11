@@ -8,13 +8,21 @@ verified HEAD `a36af1e2525da2c1089d32bb9549f03c06bd43cc`.
 ## Exact next task
 
 WP02 is checkpointed in implementation commit
-`101b8f24438068e8b67d607982b3e380c9ca1840`. Run the complete local validation,
-then implement WP03: probe NDBC, NCEI, and NERACOOS alternatives with bounded
+`101b8f24438068e8b67d607982b3e380c9ca1840`. WP03 implementation is checkpointed
+in `96ddd2f2c39e32d855824886de6bb7e51ae9b1c4`. Run the complete local
+validation, then continue WP03: probe NDBC, NCEI, and NERACOOS alternatives with bounded
 HTTPS requests and integrate only source-identified directional/spectral/swell
 records. Preserve native units, timestamps, station identity, and explicit
 unavailable states. In parallel, advance the issued-forecast archive gate only
 when source identity, geography, datum, units, issue time, valid time, and lead
-time are compatible. Never call a weak sample accurate.
+time are compatible. Never call a weak sample accurate. The current archive
+contains one new 16-point NWS GYX/70,49 run (issued 19:06:21Z), and its
+verification status is `collecting` with zero compatible observation pairs.
+
+If the bounded alternative-source probes remain HTTP 403, stop retrying that
+path and advance WP04: authoritative shoreline, stations, structures, marine
+zones, and beach-comparison layers with qualitative sheltering/orientation
+notes only.
 
 The durable WP02 library is `data/historical-storms.json`: four Portland
 8418150 event windows with observed water, hourly astronomical predictions,

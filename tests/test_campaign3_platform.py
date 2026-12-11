@@ -32,6 +32,8 @@ class Campaign3PlatformTests(unittest.TestCase):
                 self.assertTrue((output / relative).is_file(), relative)
             for relative in ("data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/source-register.json"):
                 self.assertIn(relative, manifest["datasets"], relative)
+            saco = json.loads((output / "data/regions/saco-bay.json").read_text(encoding="utf-8"))
+            self.assertEqual(saco["water_level"]["status"], "unavailable")
             self.assertIn("coastal-intelligence-platform", (output / "push-sw.js").read_text())
             self.assertIn("cip:verified-publication:v1", (output / "app.mjs").read_text())
 

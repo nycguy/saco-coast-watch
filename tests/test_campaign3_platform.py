@@ -37,6 +37,7 @@ class Campaign3PlatformTests(unittest.TestCase):
             self.assertTrue((output / "data/map-layers/cape-cod-buzzards-bay-marine-zone.geojson").is_file())
             self.assertTrue((output / "data/forecast-archive-cape-cod.json").is_file())
             self.assertTrue((output / "data/forecast-verification-cape-cod.json").is_file())
+            self.assertTrue((output / "data/une-monitoring-registry.json").is_file())
             for relative in ("data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/forecast-archive.json", "data/forecast-verification.json", "data/geographic-context.json", "data/river-context.json", "data/camera-status.json", "data/source-register.json", "data/historical-storms.json"):
                 self.assertIn(relative, manifest["datasets"], relative)
             for relative in ("data/map-layers/mgs-shoreline-saco-bay.geojson", "data/map-layers/anz154-marine-zone.geojson"):
@@ -47,6 +48,7 @@ class Campaign3PlatformTests(unittest.TestCase):
             self.assertIn("data/map-layers/cape-cod-buzzards-bay-marine-zone.geojson", manifest["datasets"])
             self.assertIn("data/forecast-archive-cape-cod.json", manifest["datasets"])
             self.assertIn("data/forecast-verification-cape-cod.json", manifest["datasets"])
+            self.assertIn("data/une-monitoring-registry.json", manifest["datasets"])
             tide = json.loads((output / "data/region-tides/cape-cod.json").read_text(encoding="utf-8"))
             self.assertEqual(tide["station"], "8447930")
             self.assertIn(tide["status"], {"available", "unavailable"})
@@ -62,6 +64,9 @@ class Campaign3PlatformTests(unittest.TestCase):
             cape_archive = json.loads((output / "data/forecast-archive-cape-cod.json").read_text(encoding="utf-8"))
             self.assertEqual(cape_archive["runs"][0]["geographic_id"], "BOX/91,66")
             self.assertEqual(cape_archive["runs"][0]["product_id"], "nws-box-grid-91-66-wave-height")
+            une = json.loads((output / "data/une-monitoring-registry.json").read_text(encoding="utf-8"))
+            self.assertEqual(une["status"], "access_blocked")
+            self.assertEqual(une["observations"], [])
             self.assertEqual(json.loads((output / "data/wave-intelligence.json").read_text(encoding="utf-8"))["applicable_region_ids"], ["saco-bay"])
             context = json.loads((output / "data/geographic-context.json").read_text(encoding="utf-8"))
             self.assertEqual(len(context["beach_comparisons"]), 10)

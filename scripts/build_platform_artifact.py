@@ -235,6 +235,9 @@ def build(output: Path, *, offline: bool = False, now: dt.datetime | None = None
         shutil.copy2(camera_source, output / "data/camera-status.json")
     else:
         (output / "data/camera-status.json").write_text(json.dumps({"schema_version": 1, "status": "unavailable", "cameras": {}}, indent=2) + "\n", encoding="utf-8")
+    une_source = ROOT / "data/une-monitoring-registry.json"
+    if une_source.is_file():
+        shutil.copy2(une_source, output / "data/une-monitoring-registry.json")
     archive_source = ROOT / "data/forecast-archive.json"
     if archive_source.is_file():
         shutil.copy2(archive_source, output / "data/forecast-archive.json")

@@ -42,6 +42,10 @@ def review() -> dict:
     cape_zone = json.loads((artifact / "data/map-layers/cape-cod-buzzards-bay-marine-zone.geojson").read_text(encoding="utf-8")) if (artifact / "data/map-layers/cape-cod-buzzards-bay-marine-zone.geojson").is_file() else {}
     cape_zone_safe = "data/map-layers/cape-cod-buzzards-bay-marine-zone.geojson" in manifest.get("datasets", {}) and cape_zone.get("status") == "available" and cape_zone.get("region_id") == "cape-cod" and "not a shoreline" in cape_zone.get("role", "") and "cape-cod-buzzards-bay-marine-zone.geojson" in app
     checks.append(check("cape-marine-zone-context", cape_zone_safe, "Official NWS ANZ234 geometry is published only as Cape Cod marine-zone context, not beach exposure or inundation"))
+    une_path = artifact / "data/une-monitoring-registry.json"
+    une = json.loads(une_path.read_text(encoding="utf-8")) if une_path.is_file() else {}
+    une_safe = "data/une-monitoring-registry.json" in manifest.get("datasets", {}) and une.get("status") == "access_blocked" and une.get("observations") == [] and "UNE Marine & Environmental Monitoring" in app and "no observations published" in app
+    checks.append(check("une-access-isolation", une_safe, "UNE is represented as an access-blocked research candidate with no fabricated observations"))
     wave_gate = "applicable_region_ids" in app and "Unavailable for selected region" in app
     checks.append(check("region-wave-applicability", wave_gate, "Native GYX wave guidance is gated to its declared Saco Bay applicability"))
     regions = json.loads((ROOT / "data/regions/v1.json").read_text(encoding="utf-8"))

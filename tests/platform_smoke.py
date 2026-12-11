@@ -50,6 +50,19 @@ def main() -> int:
         assert page.locator("#historyStatus").inner_text() == "240 observations"
         if args.output_dir:
             page.screenshot(path=str(args.output_dir / "platform-1440.png"), full_page=True)
+        for width in (320, 375, 390, 430, 768, 1440):
+            page.set_viewport_size({"width": width, "height": 1000})
+            assert page.locator("h1").inner_text() == "Coastal Intelligence Platform"
+            assert page.get_by_role("checkbox", name="Water-level alerts").is_visible()
+        page.get_by_role("checkbox", name="Water-level alerts").focus()
+        assert page.evaluate("document.activeElement.id") == "alertWaterLevel"
+        injected = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=1)
+        injected.route("**/data/camera-status.json", lambda route: route.fulfill(status=503, body="unavailable"))
+        injected.goto(args.base_url, wait_until="networkidle", timeout=45000)
+        assert injected.locator("#integrityStatus").inner_text() == "Degraded · verified partial"
+        assert "source dataset failed" in injected.locator("#cameraStatus").inner_text()
+        assert injected.locator("#waterValue").is_visible()
+        injected.close()
         print("PASS: platform publication, history, region selector, source isolation, and 390/1440 layouts")
         browser.close()
     return 0

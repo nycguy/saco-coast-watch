@@ -11,13 +11,21 @@ preserved for integration.
 ## Current implementation focus
 
 The source-aware coastal-intelligence package, WP1 Unified Coastal Outlook,
-WP2 upstream Saco River context, WP3 historical storm library and WP4
-forecast-run archive health contract are integrated and validated on the
-cumulative branch. WP2 adds a bounded USGS Cornish adapter; WP3 adds a
-seed-backed searchable historical library; WP4 adds structural, identity,
-timing, retention and byte-budget checks without forecast accuracy claims.
-The next active package is expanded wave intelligence. No production changes
+WP2 upstream Saco River context, WP3 historical storm library, WP4
+forecast-run archive health contract and WP5 bounded wave intelligence are
+integrated and validated on the cumulative branch. WP2 adds a bounded USGS
+Cornish adapter; WP3 adds a seed-backed searchable historical library; WP4
+adds structural, identity, timing, retention and byte-budget checks without
+forecast accuracy claims; WP5 adds optional native NWS coastal-grid wave
+height/period guidance and qualified ten-location context. The next active
+package is coastal mapping and shoreline intelligence. No production changes
 are authorized while operational acceptance is active.
+
+WP5 adds an optional bounded NWS coastal-grid wave reader and a progressively
+disclosed panel for native wave-height and period intervals. Empty directional
+and component fields remain visibly unsupported. The existing NDBC offshore
+observation, NWS regional surf guidance, Camp Ellis RR9 and qualitative
+Hampton/Saco Bay comparison remain separate.
 
 ## Scientific position
 

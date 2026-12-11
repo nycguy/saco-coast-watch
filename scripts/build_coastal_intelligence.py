@@ -20,6 +20,7 @@ UTC = dt.timezone.utc
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 from build_river_context import build as build_river_context
+from build_wave_intelligence import load as load_wave_intelligence
 
 SOURCE_URLS = {
     "ndbc_44007": "https://www.ndbc.noaa.gov/station_page.php?station=44007",
@@ -29,6 +30,7 @@ SOURCE_URLS = {
     "mgs_beach_mapping": "https://mobile.maine.gov/dacf/mgs/hazards/beach_mapping/faq.htm",
     "noaa_coops": "https://tidesandcurrents.noaa.gov/",
     "usgs_cornish": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items",
+    "nws_wave_grid": "https://api.weather.gov/gridpoints/GYX/70,49",
 }
 
 
@@ -302,6 +304,7 @@ def build(data_dir: Path = ROOT / "data", at: dt.datetime | None = None) -> dict
     hazards, hazards_error = read_json(data_dir / "hazards.json")
     rr9, rr9_error = read_json(data_dir / "wave-runup.json")
     river_context = build_river_context(data_dir / "river-context.json", at)
+    wave_forecast = load_wave_intelligence(data_dir / "wave-intelligence.json", at)
     offshore, offshore_source = offshore_observation(wind, at)
     surf = hazards.get("surf") or {}
     surf_height = number(surf.get("max_surf_height_ft"), 0, 100)
@@ -322,6 +325,12 @@ def build(data_dir: Path = ROOT / "data", at: dt.datetime | None = None) -> dict
         river_context.get("reason") or "Bounded upstream observations; stage datum remains station-native.",
         SOURCE_URLS["usgs_cornish"],
     ))
+    sources.append(source_status(
+        "NWS GYX/70,49 coastal grid wave guidance",
+        wave_forecast.get("status", "unavailable"),
+        "Native wave-height and period intervals; direction and component fields remain unavailable when not supplied." if wave_forecast.get("lanes") else wave_forecast.get("reason", "No usable coastal-grid wave guidance was captured."),
+        SOURCE_URLS["nws_wave_grid"],
+    ))
     return {
         "schema_version": 1, "generated_at": iso(at),
         "sources": sources,
@@ -330,6 +339,7 @@ def build(data_dir: Path = ROOT / "data", at: dt.datetime | None = None) -> dict
         "impact_timeline": timeline(hazards, at),
         "outlook": unified_outlook(wind, hazards, rr9, at),
         "river_context": river_context,
+        "wave_forecast": wave_forecast,
         "locations": BEACHES,
         "comparison": {
             "headline": "Nearby beaches can respond differently to the same storm.",
@@ -338,11 +348,12 @@ def build(data_dir: Path = ROOT / "data", at: dt.datetime | None = None) -> dict
         },
         "methodology": {
             "observations": "NDBC 44007 significant wave height, periods, and direction remain offshore observations.",
-            "forecast": "NWS Coastal York surf guidance remains regional; NWS RR9 remains Camp Ellis point-specific total-water guidance in ft MLLW.",
+            "forecast": "NWS Coastal York surf guidance remains regional; NWS RR9 remains Camp Ellis point-specific total-water guidance in ft MLLW. Optional NWS GYX/70,49 wave guidance preserves native height/period intervals and is not a beach forecast.",
             "energy": "Relative offshore proxy proportional to significant wave height squared times a reported period; it is not a measured nearshore energy flux.",
             "missing_data": "Missing, stale, malformed, or unsupported inputs are unavailable and never interpreted as zero risk.",
             "thresholds": "Portland 12/13/14 ft MLLW thresholds are not applied to Camp Ellis or other beaches.",
             "river": "USGS Cornish discharge and station-gage stage are upstream context only; no estuary or coastal impact is inferred.",
+            "wave_grid": "NWS GYX/70,49 wave height and period are coastal-grid guidance. Directional, swell-partition, wind-wave and energy fields are unavailable unless the source supplies them; no beach transformation is calculated.",
             "sources": [SOURCE_URLS[key] for key in ("mgs_camp_ellis", "mgs_beach_mapping", "noaa_coops", "usgs_cornish")],
         },
     }

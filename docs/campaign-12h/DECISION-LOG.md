@@ -79,3 +79,18 @@
 - Deferred collector and publication changes until a source-specific issue,
   station/datum equivalence and full-subset gate can be independently
   validated. This preserves the active production reliability cohort.
+
+## 2026-12-11 — WP5 Bounded Wave Intelligence
+
+- Validated the NWS GYX/70,49 coastal grid as a conditional source for native
+  wave-height and wave-period interval display. The observed response did not
+  provide directional, swell-partition or wind-wave fields, so those remain
+  unavailable rather than derived.
+- Added an optional reader and progressively disclosed UI panel that keeps
+  grid guidance separate from NDBC offshore observations, NWS surf guidance
+  and Camp Ellis RR9 total water.
+- Kept Hampton and the nine Saco Bay / northern-open-coast locations as
+  qualitative geographic explanations. No quantitative local wave, energy,
+  runup, flood-depth or exposure score was introduced.
+- Deferred WaveWatch/NOMADS, nearshore transformation and energy-flux work
+  pending verified applicability, coverage, uncertainty and calibration.

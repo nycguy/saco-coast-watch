@@ -16,4 +16,4 @@ The cumulative implementation is strong at M3-M6 for source-aware presentation a
 
 ## Campaign II validation path
 
-The archive and verification modules must first report acquisition and pair coverage. Accuracy statistics are withheld when matched samples are insufficient; no synthetic or retrospective forecasts may be counted as issued forecasts.
+The archive and verification modules must first report acquisition and pair coverage. Accuracy statistics are withheld when matched samples are insufficient; no synthetic or retrospective forecasts may be counted as issued forecasts. The compound-flooding matcher applies the same gate to Cornish discharge and coastal water observations: it can report timestamp-compatible coverage, but it does not infer causation, estuary boundary conditions, or property impacts.

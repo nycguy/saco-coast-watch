@@ -24,10 +24,29 @@ publishes the MGS historical shoreline subset, NWS ANZ154 polygon, coarse NOAA
 station references, and ten beach comparisons. It deliberately leaves
 structures, bathymetry and validated exposure unavailable.
 
-Exact next task: advance WP06 using the existing USGS Cornish path. Capture only
-station-identified level/discharge records, add hydrologic-lag context only when
-time and geography are compatible, and preserve explicit HTTP 403/unavailable
-states. Do not derive compound flood predictions.
+WP06 is now checkpointed in `4bd1ef327e145786a704b164a38aef766653233c`. The
+USGS Cornish request returned HTTP 403 in the managed environment, so the
+platform exposes an explicit station-identified unavailable state and no
+discharge, stage, lag, or compound result.
+
+Exact next task: advance WP07 with deterministic contracts for product-local
+notification preferences, quiet hours, alert categories, duplicate suppression,
+camera freshness and bounded resource controls. Keep all state under the
+Coastal Intelligence Platform namespace; do not access subscribers, send live
+notifications, or modify Worker/D1.
+
+WP07 is now checkpointed in `01544c5579005d0a34be2909f29b7e20cf48c7ea`. The
+controls are local development behavior, not operational notification delivery:
+the camera dataset contains two official links with no captured frames, and
+resource status is calculated from the immutable publication manifest.
+
+WP08 is now checkpointed in `9f0dc600693b35cf0bd8002f5d090f0cef61d951`.
+The platform smoke covers 320, 375, 390, 430, 768 and 1440 pixels, keyboard
+focus for alert controls, and camera-source failure isolation.
+
+Exact next task: complete bounded Coast/Shore naming research and a ranked
+shortlist, explicitly excluding CoastIQ and ShoreCast. Do not rename the
+application or purchase domains; then conduct WP10 independent review.
 
 The durable WP02 library is `data/historical-storms.json`: four Portland
 8418150 event windows with observed water, hourly astronomical predictions,

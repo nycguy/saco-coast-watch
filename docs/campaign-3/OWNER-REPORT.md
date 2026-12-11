@@ -48,20 +48,30 @@ notification was performed.
   zone polygon, coarse Portland/Seavey station references, and ten named beach
   comparisons. The location-intelligence panel exposes qualitative context only;
   structures, bathymetry and validated wave exposure remain unavailable.
-
+- The platform includes a station-identified USGS Cornish river source-health
+  record and River Conditions panel. The bounded request returned HTTP 403, so
+  zero river observations are published and no lag-aware or compound result is
+  inferred.
+- Local controls now normalize alert categories, quiet hours, sound preference,
+  duplicate suppression, camera freshness and publication resource budgets.
+  Two official camera links remain link-only with no captured frames. This is
+  not operational notification delivery and no subscriber or Worker/D1 state
+  was accessed.
 ## Evidence and tests
 
-Focused Campaign III tests: 29 Python tests passed across historical, archive,
-verification, wave and platform contracts. Platform JavaScript syntax
+Focused Campaign III tests: 31 tests passed across 26 Python historical,
+archive, verification, wave, GIS, river and platform contracts plus 5 Node
+control tests. Platform JavaScript syntax
 checks passed. The live artifact build passed and captured 240 CO-OPS observations
 for each region plus NWS height/period guidance. NDBC 44007/44013 returned HTTP
 403 in this environment and is shown as unavailable. Managed Chromium 1223
-verified the artifact at 390px and 1440px; screenshots are retained under
+verified the artifact at 320, 375, 390, 430, 768 and 1440px, including keyboard
+focus and camera failure isolation; screenshots are retained under
 `docs/campaign-3/evidence/`.
 The reusable command is `tests/platform_smoke.py`.
 
-The complete deterministic and artifact stages are now green: 281 Python tests,
-256 Node tests, syntax, and SacoCast artifact verification. The local browser
+The complete deterministic and artifact stages are now green: 284 Python tests,
+261 Node tests, syntax, and SacoCast artifact verification. The local browser
 stage passed tide/briefing, responsive/accessibility, alerts, Camp Ellis,
 coastal intelligence, push, and location/marine suites. Map and EastCast remain
 blocked only at external tile loading in the managed environment; no TLS bypass
@@ -80,6 +90,7 @@ station or fabricated value.
 
 Recurring cost remains $0. The artifact has no production target and no new
 service, domain, Worker/D1, subscriber, or schedule. The protected acceptance
-cohort remains intact. Campaign III continues with WP06 river/estuary context;
-WP03 alternative wave paths remain blocked until an authoritative endpoint is
-available.
+cohort remains intact. Campaign III continues with WP08 integrated validation,
+then WP09 bounded naming research and WP10 independent review; WP03 wave
+alternatives and WP06 river observations remain blocked until authoritative
+endpoints are available.

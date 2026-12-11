@@ -15,11 +15,12 @@
 ## WP02 follow-up validation
 
 After the historical storm library was added, the deterministic rerun recorded
-`python3 -m unittest discover -s tests -q`: **281 tests passed**. The Node suite
-remained **256 passed**, all JavaScript syntax checks passed, and both validation
-artifact commands passed again. The Campaign III focused suite recorded **9
-tests passed**, including event selection, nearest-hour departure calculation,
-offline non-fabrication, and source-identity failure isolation.
+`python3 -m unittest discover -s tests -q`: **284 tests passed**. The Node suite
+recorded **261 passed**, all JavaScript syntax checks passed, and both validation
+artifact commands passed again. The Campaign III focused suite recorded **31
+tests passed** across 26 Python historical/archive/GIS/river/platform tests and
+5 Node control tests, including event selection, source isolation, camera
+freshness, quiet hours and resource budgets.
 
 ## Browser stages
 
@@ -59,3 +60,13 @@ source-native wave energy-density status. No accuracy result was displayed.
 The WP04 refresh additionally displayed `10 beaches` and `4 historical
 shoreline features`; no exposure score, structure layer or bathymetric claim
 was shown.
+The WP06 refresh displayed River Conditions as `Unavailable` with the USGS
+HTTP 403 source reason and no zero-valued observations. The WP07 refresh
+displayed local alert-category, quiet-hour, sound and camera freshness controls
+plus the bounded resource status. Both camera entries were shown as
+captured-frame unavailable; no notification was sent.
+The WP08 platform browser check covered all six requested widths, focused the
+Water-level alerts checkbox by keyboard, and injected a 503 camera dataset
+failure. The publication remained usable and only camera freshness degraded.
+The WP06 refresh displayed River Conditions as `Unavailable` with the USGS
+HTTP 403 source reason and no zero-valued observations.

@@ -18,6 +18,14 @@ is not release-ready as a comprehensive archive; missing wave and river records
 are explicit unavailable states. WP04 geographic context is also development
 evidence only: the MGS and ANZ154 layers do not establish current shoreline
 position, bathymetry, wave exposure, structures, runup or inundation.
+WP07 controls are local-only development behavior: camera freshness is
+link-only, notification delivery is not connected, and no operational
+subscriber or Worker/D1 evidence exists. WP08 now has six-width, keyboard-focus
+and camera-failure-isolation evidence, but physical iPhone/VoiceOver and hosted
+independent review remain outstanding.
+WP07 controls are local-only development behavior: camera freshness is
+link-only, notification delivery is not connected, and no operational
+subscriber or Worker/D1 evidence exists.
 
 Before any future owner-authorized release, reconcile with current `main`, run
 the complete prescribed local suite, run the narrow hosted read-only checks,

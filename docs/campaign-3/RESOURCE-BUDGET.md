@@ -8,8 +8,9 @@ are retained per product. The artifact has no visitor-side API fan-out: it
 reads one immutable local bundle and stores only a product-scoped last-known-
 good copy.
 
-The WP02/WP03/WP04 artifact contains nine JSON datasets and a 16-character
-publication identifier (`f3190ea87734b883`), totaling 722,473 dataset bytes.
+The WP02/WP03/WP04/WP06/WP07/WP08 artifact contains eleven JSON datasets and a
+16-character publication identifier (`80564562e843df43`), totaling 724,575
+dataset bytes.
 Its historical library is 624,412 bytes: each of four events has
 192 water levels, 96 hourly tide predictions, 192 departures and 192 pressure
 records; wind is present for three events. NDBC/NCEI/NERACOOS and USGS probes
@@ -19,6 +20,10 @@ used. The issued forecast archive is 5,175 bytes with one 16-point run; the
 verification artifact is 712 bytes and has no compatible observations. The
 geographic context is 7,969 bytes; the NWS zone response and MGS proxy are
 bounded local layers with retained source hashes.
+The 769-byte river-context status is a bounded source-health record with zero
+observations after the USGS 403; it adds no recurring request or visitor fanout.
+The 797-byte camera status is link-only metadata; no image retention, push
+delivery, or recurring camera polling is introduced.
 
 Remaining measurements are hosted workflow duration, repository artifact growth,
 and external-source quota headroom. Passing a local build does not establish

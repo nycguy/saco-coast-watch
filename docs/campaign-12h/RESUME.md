@@ -1,21 +1,22 @@
 # SacoCast 12-hour campaign resume
 
-Last checkpoint: WP1 Unified Coastal Outlook validated on the cumulative branch.
+Last checkpoint: WP2 Saco River context validated on the cumulative branch.
 Branch: `implementation/sacocast-12h-campaign`  
 Baseline: `4919a3a3ba717180393fc8bb52fe6a90dc0936e0`
 
 ## Exact next executable task
 
-Begin WP2 by validating the recovered USGS OGC Cornish source contract and
-adding deterministic fixtures for pagination, station datum, provisional
-records, empty/stale/invalid/duplicate pages and explicit no-estuary-inference
-behavior. Then implement the smallest bounded river-context adapter over the
-existing source architecture. Preserve the independent publication and all
-existing dashboard routes; do not turn discharge or stage into a coastal flood
-depth, Camp Ellis total-water estimate or unsupported risk score.
+Begin WP3 by inventorying retained `data/coastal-history.json`, historical
+event records and the recovered next-generation research dossiers. First add
+deterministic fixtures for evidence role, source hash, date/window,
+completeness, geographic scope, search, empty and malformed records. Then
+implement the smallest sourced historical-storm index/comparison reader while
+preserving the existing event history and fixed-window semantics. Keep observed
+outcomes, archived forecasts, model reconstructions and anecdotal reports
+separate; do not invent impacts or reconstruct missing observations.
 
-WP1 implementation commit: pending push checkpoint after this state update.
-The preceding integration commit was `2b756126f16bed88075346f1923e5d5ea6`.
+WP2 implementation commit: pending push checkpoint after this state update.
+The preceding WP1 implementation commit was `8662d1e9ec4ef33171b8528d56e8137aea84b8d3`.
 
 ## Recovery rules
 

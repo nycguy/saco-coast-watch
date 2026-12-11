@@ -10,6 +10,26 @@
 - Maine Geological Survey supports qualitative Camp Ellis and shoreline context.
 - USGS Cornish data is suitable only as explicitly qualified upstream context.
 
+## WP2 source validation
+
+- The canonical USGS OGC API v1 bounded query was read-only validated with
+  `monitoring_location_id=USGS-01066000`, an explicit UTC interval and a
+  capped page size. The response contained 15-minute GeoJSON observations for
+  parameter `00060` discharge in ft^3/s and `00065` stage in ft.
+- The adapter requires the exact Cornish station identity, bounded timestamps,
+  native units, finite values, allowlisted HTTPS pagination, and explicit
+  retrieval freshness. It preserves provisional/estimated qualifiers and
+  deduplicates exact repeated records while rejecting conflicting duplicates.
+- Stage is labeled `station_gage_datum`; it is not MLLW. Discharge and stage
+  are upstream observations, not Camp Ellis total water, estuary conditions,
+  flood depth, runup, beach impact or a composite score.
+- The recovered NWPS Cornish response was tested as not current because its
+  forecast carries `-999` and `fcst_not_current`; the adapter displays that as
+  unavailable rather than zero or a forecast.
+- This is a development adapter over a pre-collected snapshot. Repeated
+  acquisition latency, source availability over multiple cycles, and a
+  production publication decision remain open gates.
+
 ## Not yet validated for operational use
 
 - Beach breaking-wave heights or local wave transformation.

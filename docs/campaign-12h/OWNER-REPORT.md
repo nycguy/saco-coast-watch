@@ -10,11 +10,13 @@ preserved for integration.
 
 ## Current implementation focus
 
-The source-aware coastal-intelligence package and WP1 Unified Coastal Outlook
-are now integrated and validated on the cumulative branch. WP1 keeps RR9,
-offshore observations and regional guidance in separate native-time lanes and
-does not invent timing or a composite risk score. The next active package is a
-bounded USGS Cornish river-context adapter. No production changes are
+The source-aware coastal-intelligence package, WP1 Unified Coastal Outlook and
+WP2 upstream Saco River context are integrated and validated on the cumulative
+branch. WP2 adds a bounded USGS Cornish adapter and an optional dashboard
+context panel that preserves provisional status, station-native stage datum,
+freshness and missing-source states. It rejects untrusted pagination,
+conflicting duplicates and the known not-current NWPS sentinel. The next
+active package is the historical storm library. No production changes are
 authorized while operational acceptance is active.
 
 ## Scientific position

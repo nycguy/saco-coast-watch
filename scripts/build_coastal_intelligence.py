@@ -12,10 +12,14 @@ import argparse
 import datetime as dt
 import json
 import math
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 UTC = dt.timezone.utc
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+from build_river_context import build as build_river_context
 
 SOURCE_URLS = {
     "ndbc_44007": "https://www.ndbc.noaa.gov/station_page.php?station=44007",
@@ -24,6 +28,7 @@ SOURCE_URLS = {
     "mgs_camp_ellis": "https://www.maine.gov/DACF/mgs/hazards/erosion/campellis.htm",
     "mgs_beach_mapping": "https://mobile.maine.gov/dacf/mgs/hazards/beach_mapping/faq.htm",
     "noaa_coops": "https://tidesandcurrents.noaa.gov/",
+    "usgs_cornish": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items",
 }
 
 
@@ -296,6 +301,7 @@ def build(data_dir: Path = ROOT / "data", at: dt.datetime | None = None) -> dict
     wind, wind_error = read_json(data_dir / "wind.json")
     hazards, hazards_error = read_json(data_dir / "hazards.json")
     rr9, rr9_error = read_json(data_dir / "wave-runup.json")
+    river_context = build_river_context(data_dir / "river-context.json", at)
     offshore, offshore_source = offshore_observation(wind, at)
     surf = hazards.get("surf") or {}
     surf_height = number(surf.get("max_surf_height_ft"), 0, 100)
@@ -310,6 +316,12 @@ def build(data_dir: Path = ROOT / "data", at: dt.datetime | None = None) -> dict
         sources.append(source_status("NWS Gray Camp Ellis RR9", "unavailable" if rr9_error else rr9.get("source_status", {}).get("status", "missing"), "Official point forecast is unavailable.", SOURCE_URLS["nws_rr9"]))
     else:
         sources.append(source_status("NWS Gray Camp Ellis RR9", "available", "Official hourly total-water forecast at the Camp Ellis point.", SOURCE_URLS["nws_rr9"]))
+    sources.append(source_status(
+        "USGS Saco River at Cornish",
+        "available" if river_context.get("status") == "available" else "unavailable",
+        river_context.get("reason") or "Bounded upstream observations; stage datum remains station-native.",
+        SOURCE_URLS["usgs_cornish"],
+    ))
     return {
         "schema_version": 1, "generated_at": iso(at),
         "sources": sources,
@@ -317,6 +329,7 @@ def build(data_dir: Path = ROOT / "data", at: dt.datetime | None = None) -> dict
         "forecast_windows": forecast_windows(hazards, rr9, at),
         "impact_timeline": timeline(hazards, at),
         "outlook": unified_outlook(wind, hazards, rr9, at),
+        "river_context": river_context,
         "locations": BEACHES,
         "comparison": {
             "headline": "Nearby beaches can respond differently to the same storm.",
@@ -329,7 +342,8 @@ def build(data_dir: Path = ROOT / "data", at: dt.datetime | None = None) -> dict
             "energy": "Relative offshore proxy proportional to significant wave height squared times a reported period; it is not a measured nearshore energy flux.",
             "missing_data": "Missing, stale, malformed, or unsupported inputs are unavailable and never interpreted as zero risk.",
             "thresholds": "Portland 12/13/14 ft MLLW thresholds are not applied to Camp Ellis or other beaches.",
-            "sources": [SOURCE_URLS[key] for key in ("mgs_camp_ellis", "mgs_beach_mapping", "noaa_coops")],
+            "river": "USGS Cornish discharge and station-gage stage are upstream context only; no estuary or coastal impact is inferred.",
+            "sources": [SOURCE_URLS[key] for key in ("mgs_camp_ellis", "mgs_beach_mapping", "noaa_coops", "usgs_cornish")],
         },
     }
 

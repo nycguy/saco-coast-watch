@@ -29,6 +29,7 @@ def fixture():
         ],
         "impact_timeline": [{"start": (at + timedelta(hours=12)).isoformat().replace("+00:00", "Z"), "end": (at + timedelta(hours=15)).isoformat().replace("+00:00", "Z"), "driver_count": 2, "drivers": [{"label": "Astronomical high tide", "value": "11.2 ft MLLW"}, {"label": "Regional surf guidance", "value": "8.0 ft"}], "interpretation": "Multiple forecast drivers overlap; exposure may be greater during this window.", "basis": "Not a composite risk score."}],
         "outlook": {"schema_version": 1, "time_basis": "UTC storage; local display may use Eastern Time", "generated_at": at.isoformat().replace("+00:00", "Z"), "horizons": [{"id": "next_24h", "start": at.isoformat().replace("+00:00", "Z"), "end": (at + timedelta(hours=24)).isoformat().replace("+00:00", "Z")}, {"id": "next_72h", "start": at.isoformat().replace("+00:00", "Z"), "end": (at + timedelta(hours=72)).isoformat().replace("+00:00", "Z")}], "lanes": [{"id": "camp_ellis_rr9", "label": "Camp Ellis RR9 Total Water", "status": "available", "points": [{"valid_at": (at + timedelta(hours=12)).isoformat().replace("+00:00", "Z"), "value": 11.9, "unit": "ft MLLW"}], "limitation": "Point-specific guidance."}, {"id": "coastal_york_surf", "label": "NWS Coastal York Surf Guidance", "status": "available", "points": [], "limitation": "No timing is invented."}], "limitations": "Gaps remain gaps."},
+        "river_context": {"schema_version": 1, "status": "available", "station": {"id": "USGS-01066000", "name": "Saco River at Cornish, Maine"}, "observations": [{"parameter_code": "00060", "valid_at": at.isoformat().replace("+00:00", "Z"), "value": 3010, "unit": "ft^3/s", "approval_status": "Provisional", "qualifiers": ["ESTIMATED"]}, {"parameter_code": "00065", "valid_at": at.isoformat().replace("+00:00", "Z"), "value": 4.56, "unit": "ft", "approval_status": "Provisional", "qualifiers": []}], "limitation": "Upstream context only; station gage datum is not MLLW."},
         "locations": [{"id": str(index), "name": name, "setting": "Test setting", "orientation": "Test orientation", "exposure_context": "Test geographic context", "qualifier": "No quantitative rating."} for index, name in enumerate(["Camp Ellis", "Ferry Beach", "Bay View Beach", "Kinney Shores", "Ocean Park", "Old Orchard Beach", "Pine Point", "Scarborough Beach", "Higgins Beach", "Hampton Beach, New Hampshire"])],
         "comparison": {"hampton_vs_saco_bay": "Hampton and Saco Bay have different coastal settings; this is qualitative context only."},
         "methodology": {"energy": "Relative offshore proxy; not a nearshore energy flux."},
@@ -55,6 +56,9 @@ def main():
             assert "Unified Coastal Outlook" in panel.inner_text()
             assert "Camp Ellis RR9 Total Water" in page.locator("#coastalOutlookLanes").inner_text()
             assert "No values are averaged" in page.locator("#coastalOutlookBasis").inner_text()
+            assert "Saco River at Cornish" in panel.inner_text()
+            assert "3,010 ft³/s" in page.locator("#coastalRiverMetrics").inner_text()
+            assert "station gage datum, not MLLW" in panel.inner_text()
             page.locator(".coastal-intel-locations > summary").click()
             page.locator("#coastalIntelLocationSelect").select_option(label="Hampton Beach, New Hampshire")
             assert "different coastal settings" in page.locator("#coastalIntelComparison").inner_text()

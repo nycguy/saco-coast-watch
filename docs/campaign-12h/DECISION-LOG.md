@@ -30,6 +30,21 @@
 - Preserved the classic timeline, chart/table/CSV routes, location/marine
   panels and existing production acceptance cohort.
 
+## 2026-12-11 — WP2 Saco River Context
+
+- Selected the canonical USGS OGC API v1 bounded snapshot contract after a
+  read-only endpoint check; the legacy NWIS endpoint remains a failed research
+  alternative, not a production dependency.
+- Added an optional upstream Cornish display path with a hard 60-minute
+  development freshness gate, bounded page/byte budgets, exact station/unit
+  checks, duplicate/conflict handling and allowlisted next links.
+- Preserved provisional/estimated qualifiers and station-gage stage datum;
+  explicitly rejected estuary transfer, MLLW conversion, coastal flood depth,
+  Camp Ellis prediction and unsupported NWPS sentinel forecasts.
+- Kept source acquisition out of visitor code and did not change the
+  independent publication, Worker, scheduler, Cloudflare, subscriber or
+  operational accounting systems.
+
 ## Pending decisions
 
 - Whether non-Ferry profiles remain in the first public launch set after physical

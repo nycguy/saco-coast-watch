@@ -115,6 +115,9 @@ def parse_csv_bytes(raw: bytes, *, station_id: str, source_url: str, file_name: 
             result["rejected_rows"].append({"row": row_number, "reason": "malformed_or_timezone_missing_timestamp", "raw": dict(row)})
             continue
         observed_at, original_offset = stamp
+        if None in row:
+            result["rejected_rows"].append({"row": row_number, "reason": "extra_csv_columns", "raw": dict(row)})
+            continue
         fingerprint = hashlib.sha256(json.dumps(row, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
         if observed_at in seen:
             result["duplicate_count"] += 1
@@ -134,7 +137,7 @@ def parse_csv_bytes(raw: bytes, *, station_id: str, source_url: str, file_name: 
                 "raw": row.get(field),
                 "normalized": numeric(row.get(field)),
                 "quality": flag,
-                "qualified": flag["qualified"] and numeric(row.get(field)) is not None,
+                "qualified": flag["qualified"] and isinstance(numeric(row.get(field)), (int, float)) and not isinstance(numeric(row.get(field)), bool),
             }
         result["records"].append({
             "row": row_number,

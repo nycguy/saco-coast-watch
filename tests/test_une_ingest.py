@@ -43,6 +43,19 @@ class UneIngestTests(unittest.TestCase):
         self.assertEqual(quality["meaning"], "missing_flag")
         self.assertFalse(result["records"][0]["values"]["value"]["qualified"])
 
+    def test_invalid_numeric_value_is_retained_but_not_qualified(self):
+        raw = b"timestamp,Hs,Hs_qc\n2026-12-01T00:00:00+00:00,oops,1\n"
+        result = MODULE.parse_csv_bytes(raw, station_id="Spotter_RamIsland", source_url="https://example.invalid")
+        value = result["records"][0]["values"]["Hs"]
+        self.assertEqual(value["normalized"], "oops")
+        self.assertFalse(value["qualified"])
+
+    def test_extra_csv_columns_are_rejected_without_crashing(self):
+        raw = b"timestamp,Hs\n2026-12-01T00:00:00+00:00,1.0,unexpected\n"
+        result = MODULE.parse_csv_bytes(raw, station_id="Spotter_RamIsland", source_url="https://example.invalid")
+        self.assertEqual(result["records"], [])
+        self.assertEqual(result["rejected_rows"][0]["reason"], "extra_csv_columns")
+
     def test_unavailable_source_is_explicit_and_not_zero(self):
         result = MODULE.unavailable_source("UNE_PORTAL", "https://data.iceandclimate.org/", "environment tunnel blocked")
         self.assertEqual(result["status"], "unavailable")

@@ -54,6 +54,10 @@ def parse_nwis_json(payload: dict, *, source_url: str = DEFAULT_URL) -> dict:
         code = variable.get("variableCode") or []
         variable_code = next((str(entry.get("value")) for entry in code if isinstance(entry, dict) and entry.get("value") is not None), None)
         unit = (variable.get("unit") or {}).get("unitCode")
+        if not variable_code:
+            return unavailable("USGS response is missing native variable identity", source_url=source_url)
+        if not isinstance(unit, str) or not unit.strip():
+            return unavailable("USGS response is missing native unit identity", source_url=source_url)
         parameter = {"variable_code": variable_code, "unit": unit, "name": variable.get("variableName"), "datum": variable.get("options", {}).get("option") if isinstance(variable.get("options"), dict) else None}
         parameters.append(parameter)
         value_groups = item.get("values") if isinstance(item.get("values"), list) else []

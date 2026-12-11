@@ -25,6 +25,10 @@ class UneUsgsTests(unittest.TestCase):
         self.assertEqual(MODULE.parse_nwis_json(wrong)["status"], "unavailable")
         self.assertEqual(MODULE.parse_nwis_json({})["observations"], [])
 
+    def test_missing_native_metadata_fails_closed(self):
+        payload = {"value": {"timeSeries": [{"sourceInfo": {"siteCode": [{"value": MODULE.SITE_ID}]}, "variable": {}, "values": [{"value": [{"dateTime": "2026-12-11T12:00:00-05:00", "value": "4.2"}]}]}]}}
+        self.assertEqual(MODULE.parse_nwis_json(payload)["status"], "unavailable")
+
 
 if __name__ == "__main__":
     unittest.main()

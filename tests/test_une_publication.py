@@ -33,6 +33,22 @@ class UnePublicationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
             MODULE.verify(publication)
 
+    def test_publication_identity_and_duplicate_station_are_checked(self):
+        publication = MODULE.build([self.good], product_id="sacocast-candidate", generated_at=self.stamp)
+        publication["manifest"]["product_id"] = "other-product"
+        with self.assertRaisesRegex(ValueError, "identity mismatch"):
+            MODULE.verify(publication)
+        with self.assertRaisesRegex(ValueError, "duplicate UNE station"):
+            MODULE.build([self.good, self.good], product_id="sacocast-candidate", generated_at=self.stamp)
+
+    def test_unavailable_or_untrusted_station_is_not_published(self):
+        rejected = dict(self.good, status="unavailable")
+        self.assertEqual(MODULE.build([rejected], product_id="sacocast-candidate", generated_at=self.stamp)["datasets"], {})
+        unknown = dict(self.good, station_id="../escape")
+        publication = MODULE.build([unknown], product_id="sacocast-candidate", generated_at=self.stamp)
+        self.assertEqual(publication["datasets"], {})
+        self.assertEqual(publication["manifest"]["source_health"][0]["status"], "rejected")
+
     def test_no_records_remains_unavailable(self):
         publication = MODULE.build([self.failed], product_id="coastal-intelligence-platform", generated_at=self.stamp)
         self.assertEqual(publication["manifest"]["status"], "unavailable")

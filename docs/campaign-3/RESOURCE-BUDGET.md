@@ -10,7 +10,7 @@ good copy.
 
 The corrected WP02/WP03/WP04/WP06/WP07/WP11/WP12/WP13/WP14/WP15 artifact
 contains twenty publication datasets (eighteen JSON plus two GeoJSON layers)
-and a 16-character publication identifier (`6e46a6c13650d976`), totaling
+and a 16-character publication identifier (`86b7ac6b0d8dafef`), totaling
 1,743,406 dataset bytes. Two separate 4,457-byte regional issued-forecast
 archives retain source-native GYX and BOX identities; their verification
 artifacts remain zero-pair insufficient samples.

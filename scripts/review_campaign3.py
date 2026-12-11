@@ -39,6 +39,9 @@ def review() -> dict:
     map_manifest = all(path in manifest.get("datasets", {}) for path in ("data/map-layers/mgs-shoreline-saco-bay.geojson", "data/map-layers/anz154-marine-zone.geojson"))
     map_ui = all(token in app for token in ("renderGeoMap", "geoMap", "map-layers/mgs-shoreline-saco-bay.geojson"))
     checks.append(check("gis-visualization", map_manifest and map_ui, "Official GeoJSON layers are immutable publication datasets and are rendered in the platform map"))
+    cape_zone = json.loads((artifact / "data/map-layers/cape-cod-buzzards-bay-marine-zone.geojson").read_text(encoding="utf-8")) if (artifact / "data/map-layers/cape-cod-buzzards-bay-marine-zone.geojson").is_file() else {}
+    cape_zone_safe = "data/map-layers/cape-cod-buzzards-bay-marine-zone.geojson" in manifest.get("datasets", {}) and cape_zone.get("status") == "available" and cape_zone.get("region_id") == "cape-cod" and "not a shoreline" in cape_zone.get("role", "") and "cape-cod-buzzards-bay-marine-zone.geojson" in app
+    checks.append(check("cape-marine-zone-context", cape_zone_safe, "Official NWS ANZ234 geometry is published only as Cape Cod marine-zone context, not beach exposure or inundation"))
     wave_gate = "applicable_region_ids" in app and "Unavailable for selected region" in app
     checks.append(check("region-wave-applicability", wave_gate, "Native GYX wave guidance is gated to its declared Saco Bay applicability"))
     regions = json.loads((ROOT / "data/regions/v1.json").read_text(encoding="utf-8"))

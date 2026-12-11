@@ -127,7 +127,7 @@ station or fabricated value.
 ## Resource and release status
 
 Recurring cost remains $0. The corrected platform publication contains 20
-SHA-256-covered datasets (`6e46a6c13650d976`). The artifact has no production target and no new
+SHA-256-covered datasets (`86b7ac6b0d8dafef`). The artifact has no production target and no new
 service, domain, Worker/D1, subscriber, or schedule. The protected acceptance
 cohort remains intact. Campaign III continues with WP08 integrated validation
 and WP09 naming research complete; WP10 independent review has passed its local

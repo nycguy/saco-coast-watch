@@ -89,7 +89,7 @@ Stop the new release workflow, restore the last-known-good immutable application
 
 ## EXACT CONTINUATION INSTRUCTIONS
 
-Read [RESUME.md](RESUME.md) and [CAMPAIGN-STATE.json](CAMPAIGN-STATE.json), verify the branch and clean working tree, then continue at WP10 with release-review remediation. Do not repeat WP00–WP07. Keep production restrictions unchanged and checkpoint implementation before documentation after every coherent change.
+Read [RESUME.md](RESUME.md) and [CAMPAIGN-STATE.json](CAMPAIGN-STATE.json), verify the branch and clean working tree, and preserve the current development-only state. After `2026-12-13T02:00:52Z`, and only with owner authorization, reconcile with current `main`, perform live read-only validation, and follow the existing guarded publication or rollback procedure. Do not repeat WP00–WP07 or alter production before that gate.
 
 ## WHY THE CAMPAIGN HAS NOT CONCLUDED
 

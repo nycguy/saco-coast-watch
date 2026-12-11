@@ -18,6 +18,14 @@ with:
 - duplicate/rejection counts and temporal coverage;
 - license and attribution state.
 
+The USGS Camp Ellis adapter in `scripts/une_usgs.py` is a separate source-native
+contract for site `432742070225401`. It preserves variable codes, native units,
+qualifiers, offset-bearing timestamps, source-reported site metadata and datum
+fields when supplied by NWIS. It rejects site-identity mismatches and keeps the
+Camp Ellis threshold state unavailable; Portland thresholds are never copied.
+The adapter has only synthetic contract coverage because the managed environment
+could not reach NWIS during this checkpoint.
+
 The SacoCast candidate should consume only a compact current-observation
 summary and station-native freshness fields. It must not modify production
 data-delivery, Worker/D1, schedules, subscribers or notification contracts.

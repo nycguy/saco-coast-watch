@@ -1,20 +1,19 @@
 # SacoCast 12-hour campaign resume
 
-Last checkpoint: WP7 Notification, Camera and Preference Review validated on the cumulative branch.
+Last checkpoint: WP8 integrated UI/UX review validated on the cumulative branch.
 Branch: `implementation/sacocast-12h-campaign`  
 Baseline: `4919a3a3ba717180393fc8bb52fe6a90dc0936e0`
 
 ## Exact next executable task
 
-Begin WP8 with an integrated mobile-first UI/UX review across the accumulated
-outlook, river, history, wave and map disclosures. Preserve Current Conditions
-as the first substantive content, reduced-motion system behavior, hazard color
-semantics, unavailable-data states, accessibility, safe-area behavior and
-existing deep links. Test all six browser widths and inspect assembled
-desktop/mobile screenshots before selecting the next remediation.
+Run WP9 independent challenge review: inspect the cumulative diff for any
+production workflow/schedule/Worker/Cloudflare/subscriber mutation, verify
+scientific source-role and zero-cost claims, run the complete local suite and
+assembled-artifact checks, and reconcile release readiness. Remediate only
+confirmed defects. Do not merge or deploy while the operational acceptance
+cohort is active.
 
-WP5 implementation commit: pending push checkpoint after this state update.
-The preceding WP4 implementation commit was `324ac127`.
+WP8 review evidence: `docs/checkpoints/2026-12-11-uiux-review.md`.
 
 ## Recovery rules
 

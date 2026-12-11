@@ -33,6 +33,15 @@ delivery accounting, subscriber records and schedules are unchanged.
 Server-side location/category selection and quiet hours remain explicitly
 deferred pending a separately authorized schema and migration design.
 
+WP8 completed an integrated mobile-first review of the assembled artifact. The
+captured 390px and 1440px renders preserve Current Conditions first, keep the
+new intelligence progressively disclosed, retain explicit unavailable states,
+and show no horizontal overflow. The six-width accessibility suite also
+passed focus-visible behavior, keyboard chart inspection, dialog containment,
+200% text, reduced motion and touch-target checks. No cosmetic remediation was
+warranted by the observed evidence. Physical iPhone Safari/PWA and VoiceOver
+remain manual release checks.
+
 WP5 adds an optional bounded NWS coastal-grid wave reader and a progressively
 disclosed panel for native wave-height and period intervals. Empty directional
 and component fields remain visibly unsupported. The existing NDBC offshore
@@ -47,6 +56,6 @@ flooding without validated local data and calibration.
 
 ## Cost and release
 
-Target recurring cost remains `$0`. The branch is not release-ready until all
-feasible packages are tested, challenged, documented and separately authorized
-after operational acceptance.
+Target recurring cost remains `$0`. The branch is not release-ready until WP9
+challenge review is complete and all feasible packages are separately
+authorized after operational acceptance.

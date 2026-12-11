@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Build the isolated Campaign III Coastal Intelligence Platform artifact.
+
+This builder is deliberately independent of the SacoCast Pages assembly.  It
+captures bounded NOAA snapshots into a local, immutable publication with its
+own product identity.  A source outage produces an explicit unavailable
+dataset and never contaminates the other region or the existing product.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import shutil
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+UTC = dt.timezone.utc
+MAX_BYTES = 2 * 1024 * 1024
+COOPS_BASE = "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter"
+NDBC_BASE = "https://www.ndbc.noaa.gov/data/realtime2"
+NWS_GRID = "https://api.weather.gov/gridpoints/GYX/70,49"
+UA = "SacoCast-Campaign-III/1.0 (public coastal research; github.com/nycguy/saco-coast-watch)"
+
+
+def iso(value: dt.datetime) -> str:
+    return value.astimezone(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def get_bytes(url: str, limit: int = MAX_BYTES) -> bytes:
+    request = Request(url, headers={"User-Agent": UA, "Accept": "application/json,text/plain"})
+    with urlopen(request, timeout=18) as response:
+        body = response.read(limit + 1)
+    if len(body) > limit:
+        raise ValueError("response exceeded bounded byte cap")
+    return body
+
+
+def fetch_json(url: str) -> dict:
+    document = json.loads(get_bytes(url).decode("utf-8"))
+    if not isinstance(document, dict):
+        raise ValueError("source JSON must be an object")
+    return document
+
+
+def coops_snapshot(region: dict, at: dt.datetime, *, offline: bool = False) -> dict:
+    station = region["water_level"]["station"]
+    begin = (at - dt.timedelta(hours=24)).strftime("%Y%m%d")
+    end = (at + dt.timedelta(days=1)).strftime("%Y%m%d")
+    url = (f"{COOPS_BASE}?product=water_level&station={station}&begin_date={begin}"
+           f"&end_date={end}&datum=MLLW&units=english&time_zone=gmt&format=json"
+           f"&application=coastal-platform-campaign-3")
+    if offline:
+        return {"status": "unavailable", "station": station, "source": url, "observations": [], "reason": "offline deterministic build"}
+    try:
+        document = fetch_json(url)
+        metadata = document.get("metadata") or {}
+        if str(metadata.get("id")) != station or metadata.get("name") != region["water_level"]["name"]:
+            raise ValueError("station identity mismatch")
+        observations = []
+        for item in document.get("data") or []:
+            try:
+                value = float(item["v"])
+                timestamp = dt.datetime.strptime(item["t"], "%Y-%m-%d %H:%M").replace(tzinfo=UTC)
+            except (KeyError, TypeError, ValueError):
+                continue
+            if -20 <= value <= 50:
+                observations.append({"observed_at": iso(timestamp), "t": timestamp.strftime("%Y-%m-%d %H:%MZ"), "v": round(value, 3), "sigma": item.get("s")})
+        return {"status": "available" if observations else "missing", "station": station, "name": metadata.get("name"), "datum": "MLLW", "source": url, "observations": observations[-240:], "retrieved_at": iso(at), "reason": None if observations else "no valid observations"}
+    except Exception as exc:  # source isolation: a failed region remains explicit
+        return {"status": "unavailable", "station": station, "source": url, "observations": [], "retrieved_at": iso(at), "reason": type(exc).__name__ + ": " + str(exc)[:160]}
+
+
+def ndbc_snapshot(region: dict, at: dt.datetime, *, offline: bool = False) -> dict:
+    station = region["marine"]["station"]
+    url = f"{NDBC_BASE}/{station}.txt"
+    base = {"status": "unavailable", "station": station, "source": url, "observed_at": None, "significant_wave_height_ft": None, "dominant_period_sec": None, "average_period_sec": None, "direction_deg": None, "swell_1_height_ft": None, "swell_1_period_sec": None, "swell_1_direction_deg": None, "wind_wave_height_ft": None, "wind_wave_period_sec": None, "wind_wave_direction_deg": None, "direction_role": "Native offshore direction; no shoreline transformation."}
+    if offline:
+        base["reason"] = "offline deterministic build"
+        return base
+    try:
+        lines = get_bytes(url).decode("utf-8", errors="replace").splitlines()
+        header = next((line.lstrip("#").split() for line in lines if line.startswith("#") and "WVHT" in line), None)
+        if not header:
+            raise ValueError("NDBC response missing wave columns")
+        for line in lines:
+            if not line or line.startswith("#"):
+                continue
+            values = line.split()
+            if len(values) < len(header):
+                continue
+            row = dict(zip(header, values))
+            try:
+                year = int(row.get("YY", row.get("YYYY")))
+                if year < 100: year += 2000
+                stamp = dt.datetime(year, int(row["MM"]), int(row["DD"]), int(row["hh"]), int(row["mm"]), tzinfo=UTC)
+            except (KeyError, TypeError, ValueError):
+                continue
+            def num(key, scale=1):
+                try:
+                    value = float(row.get(key, ""))
+                    return round(value * scale, 3) if value >= 0 and value < 999 else None
+                except (TypeError, ValueError):
+                    return None
+            wave = {"status": "available", "station": station, "source": url, "observed_at": iso(stamp), "significant_wave_height_ft": num("WVHT", 3.280839895), "dominant_period_sec": num("DPD"), "average_period_sec": num("APD"), "direction_deg": num("MWD"), "swell_1_height_ft": num("SwH", 3.280839895), "swell_1_period_sec": num("SwP"), "swell_1_direction_deg": num("SwD"), "wind_wave_height_ft": num("WWH", 3.280839895), "wind_wave_period_sec": num("WWP"), "wind_wave_direction_deg": num("WWD"), "direction_role": "Native offshore direction; no shoreline transformation."}
+            return wave
+        raise ValueError("NDBC response contained no timestamped observation")
+    except Exception as exc:
+        base["reason"] = type(exc).__name__ + ": " + str(exc)[:160]
+        return base
+
+
+def build(output: Path, *, offline: bool = False, now: dt.datetime | None = None) -> dict:
+    now = now or dt.datetime.now(UTC).replace(microsecond=0)
+    output = output.resolve()
+    if output.exists():
+        shutil.rmtree(output)
+    (output / "data/regions").mkdir(parents=True)
+    for name in ("index.html", "styles.css", "app.mjs", "manifest.webmanifest", "push-sw.js", "coastal-intelligence-platform-icon.svg"):
+        shutil.copy2(ROOT / "platform" / name, output / name)
+    registry = json.loads((ROOT / "data/regions/v1.json").read_text(encoding="utf-8"))
+    shutil.copy2(ROOT / "data/regions/v1.json", output / "data/regions/v1.json")
+    wave_path = output / "data/wave-intelligence.json"
+    guidance = {"schema_version": 1, "status": "unavailable", "generated_at": iso(now), "source": {"provider": "National Weather Service", "url": NWS_GRID, "grid_id": "GYX/70,49"}, "lanes": [], "unsupported_fields": ["wave_height", "wave_period", "wave_direction", "primary_swell_height", "primary_swell_direction", "wind_wave_height", "wind_wave_period", "wind_wave_direction"], "reason": "not captured in this bounded build", "limitations": "Native coastal-grid guidance only; no beach transformation."}
+    if not offline:
+        try:
+            from build_wave_intelligence import parse
+            guidance = parse(fetch_json(NWS_GRID), now)
+        except Exception as exc:
+            guidance["reason"] = type(exc).__name__ + ": " + str(exc)[:160]
+    wave_path.write_text(json.dumps(guidance, indent=2) + "\n", encoding="utf-8")
+    source_register = {"schema_version": 1, "generated_at": iso(now), "sources": [{"provider": "NOAA CO-OPS", "role": "water-level observation", "url": COOPS_BASE, "datum": "MLLW"}, {"provider": "NOAA NDBC", "role": "offshore spectral/wave observation", "url": NDBC_BASE}, {"provider": "National Weather Service", "role": "native coastal-grid wave guidance", "url": NWS_GRID}], "limitations": ["Observations and model guidance remain separate roles.", "Missing data is unavailable, not zero hazard."]}
+    (output / "data/source-register.json").write_text(json.dumps(source_register, indent=2) + "\n", encoding="utf-8")
+    for region in registry["regions"]:
+        snapshot = {"schema_version": 1, "region_id": region["id"], "retrieved_at": iso(now), "water_level": coops_snapshot(region, now, offline=offline), "wave": ndbc_snapshot(region, now, offline=offline), "limitations": region["limitations"]}
+        (output / f"data/regions/{region['id']}.json").write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8")
+    datasets = {}
+    for path in sorted((output / "data").rglob("*.json")):
+        relative = path.relative_to(output).as_posix()
+        datasets[relative] = {"path": relative, "bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "max_bytes": MAX_BYTES}
+    manifest = {"protocol": "immutable-local-v1", "product_id": "coastal-intelligence-platform", "product_display_name": "Coastal Intelligence Platform", "publication_id": hashlib.sha256((iso(now) + json.dumps(datasets, sort_keys=True)).encode()).hexdigest()[:16], "published_at": iso(now), "datasets": datasets, "failure_isolation": "Each region and optional source has an independent status; a failed source cannot activate unverified bytes from another dataset.", "release_boundary": "development-only; no production target"}
+    (output / "data/publication-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return manifest
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, default=ROOT / "artifacts/coastal-intelligence-platform")
+    parser.add_argument("--offline", action="store_true", help="use explicit unavailable source states without network requests")
+    args = parser.parse_args()
+    manifest = build(args.output, offline=args.offline)
+    print(json.dumps({"artifact": str(args.output), "publication_id": manifest["publication_id"], "datasets": len(manifest["datasets"]), "offline": args.offline}, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

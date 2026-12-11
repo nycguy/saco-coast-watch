@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "registry_version": "coastal-regions-v1",
+  "default_region_id": "saco-bay",
+  "regions": [
+    {
+      "id": "saco-bay",
+      "display_name": "Saco Bay · Maine",
+      "state": "ME",
+      "reference": {"latitude": 43.4786, "longitude": -70.3839, "role": "coarse public coastal reference"},
+      "water_level": {"station": "8418150", "name": "Portland", "datum": "MLLW", "source": "NOAA CO-OPS", "thresholds_scope": "Portland gauge only"},
+      "marine": {"station": "44007", "name": "Gulf of Maine Buoy", "source": "NOAA NDBC", "role": "offshore observation"},
+      "limitations": ["Portland gauge thresholds do not transfer to beaches.", "Offshore buoy values are not breaking-wave measurements."]
+    },
+    {
+      "id": "new-hampshire-seacoast",
+      "display_name": "New Hampshire Seacoast",
+      "state": "NH",
+      "reference": {"latitude": 43.0797, "longitude": -70.7411, "role": "coarse public coastal reference"},
+      "water_level": {"station": "8419870", "name": "Seavey Island", "datum": "MLLW", "source": "NOAA CO-OPS", "thresholds_scope": "No Portland thresholds applied"},
+      "marine": {"station": "44013", "name": "Boston Buoy", "source": "NOAA NDBC", "role": "offshore observation"},
+      "limitations": ["No Portland thresholds or Saco Bay alert logic are transferred to this region.", "Seavey Island is an estuary reference; it is not a beach water level."]
+    }
+  ]
+}

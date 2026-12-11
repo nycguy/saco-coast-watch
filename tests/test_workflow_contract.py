@@ -10,16 +10,19 @@ class WorkflowContractTests(unittest.TestCase):
         refs=re.findall(r'uses:\s*(actions/[\w-]+)@(v?\d+)',workflows)
         self.assertTrue(refs)
         expected={
-            'actions/checkout':'7',
-            'actions/setup-node':'7',
-            'actions/upload-artifact':'7',
-            'actions/configure-pages':'6',
-            'actions/upload-pages-artifact':'5',
-            'actions/deploy-pages':'5',
+            'actions/checkout':{'7'},
+            'actions/setup-python':{'6'},
+            'actions/setup-node':{'7'},
+            # The validation-only archive workflow intentionally remains on
+            # upload-artifact v4 while the Pages workflow uses v7.
+            'actions/upload-artifact':{'4', '7'},
+            'actions/configure-pages':{'6'},
+            'actions/upload-pages-artifact':{'5'},
+            'actions/deploy-pages':{'5'},
         }
         for action,major in refs:
             self.assertEqual(action in expected,True,f'unreviewed GitHub action: {action}')
-            self.assertEqual(major.lstrip('v'),expected[action],action)
+            self.assertIn(major.lstrip('v'),expected[action],action)
 
     def test_pages_environment_url_is_a_github_expression(self):
         workflow=(ROOT/'.github/workflows/update-wind-and-publish.yml').read_text(encoding='utf-8')

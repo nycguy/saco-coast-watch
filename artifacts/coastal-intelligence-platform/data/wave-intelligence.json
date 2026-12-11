@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "status": "available",
+  "generated_at": "2026-12-11T18:56:32Z",
+  "source": {
+    "provider": "National Weather Service",
+    "url": "https://api.weather.gov/gridpoints/GYX/70,49",
+    "grid_id": "GYX/70,49",
+    "updated_at": "2026-12-11T11:27:38Z",
+    "age_hours": 7.48
+  },
+  "coverage": {
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            -70.3609,
+            43.4682
+          ],
+          [
+            -70.3555,
+            43.4894
+          ],
+          [
+            -70.3848,
+            43.4933
+          ],
+          [
+            -70.3902,
+            43.472
+          ],
+          [
+            -70.3609,
+            43.4682
+          ]
+        ]
+      ]
+    },
+    "description": "NWS GYX coastal grid cell; coverage is a model grid polygon, not a beach footprint."
+  },
+  "horizon_hours": 72,
+  "lanes": [
+    {
+      "id": "wave_height",
+      "label": "NWS wave height",
+      "source_type": "nws_coastal_grid_guidance",
+      "unit": "m",
+      "status": "available",
+      "points": [
+        {
+          "valid_at": "2026-12-11T06:00:00Z",
+          "valid_end": "2026-12-12T06:00:00Z",
+          "value": 0.3048,
+          "unit": "m",
+          "value_ft": 1.0
+        },
+        {
+          "valid_at": "2026-12-12T06:00:00Z",
+          "valid_end": "2026-12-12T15:00:00Z",
+          "value": 0.6096,
+          "unit": "m",
+          "value_ft": 2.0
+        },
+        {
+          "valid_at": "2026-12-12T15:00:00Z",
+          "valid_end": "2026-12-13T03:00:00Z",
+          "value": 0.9144,
+          "unit": "m",
+          "value_ft": 3.0
+        },
+        {
+          "valid_at": "2026-12-13T03:00:00Z",
+          "valid_end": "2026-12-13T11:00:00Z",
+          "value": 0.6096,
+          "unit": "m",
+          "value_ft": 2.0
+        },
+        {
+          "valid_at": "2026-12-13T11:00:00Z",
+          "valid_end": "2026-12-14T20:00:00Z",
+          "value": 0.3048,
+          "unit": "m",
+          "value_ft": 1.0
+        }
+      ],
+      "endpoint_change": {
+        "status": "available",
+        "direction": "steady",
+        "sample_count": 5,
+        "first_value": 0.3048,
+        "last_value": 0.3048,
+        "change": 0.0,
+        "tolerance": 0.05,
+        "method": "First-to-last native guidance interval only; no smoothing, interpolation, or beach transformation."
+      },
+      "limitation": "Native NWS grid guidance; not a beach breaking-wave measurement."
+    },
+    {
+      "id": "wave_period",
+      "label": "NWS wave period",
+      "source_type": "nws_coastal_grid_guidance",
+      "unit": "s",
+      "status": "available",
+      "points": [
+        {
+          "valid_at": "2026-12-11T16:00:00Z",
+          "valid_end": "2026-12-11T21:00:00Z",
+          "value": 3.0,
+          "unit": "s"
+        },
+        {
+          "valid_at": "2026-12-11T21:00:00Z",
+          "valid_end": "2026-12-12T02:00:00Z",
+          "value": 4.0,
+          "unit": "s"
+        },
+        {
+          "valid_at": "2026-12-12T02:00:00Z",
+          "valid_end": "2026-12-12T07:00:00Z",
+          "value": 5.0,
+          "unit": "s"
+        },
+        {
+          "valid_at": "2026-12-12T07:00:00Z",
+          "valid_end": "2026-12-12T09:00:00Z",
+          "value": 6.0,
+          "unit": "s"
+        },
+        {
+          "valid_at": "2026-12-12T09:00:00Z",
+          "valid_end": "2026-12-12T14:00:00Z",
+          "value": 7.0,
+          "unit": "s"
+        },
+        {
+          "valid_at": "2026-12-12T14:00:00Z",
+          "valid_end": "2026-12-12T20:00:00Z",
+          "value": 8.0,
+          "unit": "s"
+        },
+        {
+          "valid_at": "2026-12-12T20:00:00Z",
+          "valid_end": "2026-12-13T10:00:00Z",
+          "value": 9.0,
+          "unit": "s"
+        },
+        {
+          "valid_at": "2026-12-13T10:00:00Z",
+          "valid_end": "2026-12-14T01:00:00Z",
+          "value": 8.0,
+          "unit": "s"
+        },
+        {
+          "valid_at": "2026-12-14T01:00:00Z",
+          "valid_end": "2026-12-14T13:00:00Z",
+          "value": 9.0,
+          "unit": "s"
+        },
+        {
+          "valid_at": "2026-12-14T13:00:00Z",
+          "valid_end": "2026-12-14T20:00:00Z",
+          "value": 8.0,
+          "unit": "s"
+        }
+      ],
+      "endpoint_change": {
+        "status": "available",
+        "direction": "rising",
+        "sample_count": 10,
+        "first_value": 3.0,
+        "last_value": 8.0,
+        "change": 5.0,
+        "tolerance": 0.5,
+        "method": "First-to-last native guidance interval only; no smoothing, interpolation, or beach transformation."
+      },
+      "limitation": "Native NWS grid guidance; not a beach breaking-wave measurement."
+    },
+    {
+      "id": "wave_period_2",
+      "label": "NWS secondary wave period",
+      "source_type": "nws_coastal_grid_guidance",
+      "unit": "s",
+      "status": "available",
+      "points": [
+        {
+          "valid_at": "2026-12-11T05:00:00Z",
+          "valid_end": "2026-12-12T13:00:00Z",
+          "value": 0.0,
+          "unit": "s"
+        },
+        {
+          "valid_at": "2026-12-12T13:00:00Z",
+          "valid_end": "2026-12-12T15:00:00Z",
+          "value": 7.0,
+          "unit": "s"
+        },
+        {
+          "valid_at": "2026-12-12T15:00:00Z",
+          "valid_end": "2026-12-12T19:00:00Z",
+          "value": 8.0,
+          "unit": "s"
+        },
+        {
+          "valid_at": "2026-12-12T19:00:00Z",
+          "valid_end": "2026-12-12T23:00:00Z",
+          "value": 9.0,
+          "unit": "s"
+        },
+        {
+          "valid_at": "2026-12-12T23:00:00Z",
+          "valid_end": "2026-12-13T03:00:00Z",
+          "value": 0.0,
+          "unit": "s"
+        },
+        {
+          "valid_at": "2026-12-13T03:00:00Z",
+          "valid_end": "2026-12-13T12:00:00Z",
+          "value": 9.0,
+          "unit": "s"
+        },
+        {
+          "valid_at": "2026-12-13T12:00:00Z",
+          "valid_end": "2026-12-13T14:00:00Z",
+          "value": 0.0,
+          "unit": "s"
+        },
+        {
+          "valid_at": "2026-12-13T14:00:00Z",
+          "valid_end": "2026-12-14T00:00:00Z",
+          "value": 9.0,
+          "unit": "s"
+        },
+        {
+          "valid_at": "2026-12-14T00:00:00Z",
+          "valid_end": "2026-12-14T03:00:00Z",
+          "value": 0.0,
+          "unit": "s"
+        },
+        {
+          "valid_at": "2026-12-14T03:00:00Z",
+          "valid_end": "2026-12-14T05:00:00Z",
+          "value": 9.0,
+          "unit": "s"
+        },
+        {
+          "valid_at": "2026-12-14T05:00:00Z",
+          "valid_end": "2026-12-14T09:00:00Z",
+          "value": 10.0,
+          "unit": "s"
+        },
+        {
+          "valid_at": "2026-12-14T09:00:00Z",
+          "valid_end": "2026-12-14T13:00:00Z",
+          "value": 9.0,
+          "unit": "s"
+        },
+        {
+          "valid_at": "2026-12-14T13:00:00Z",
+          "valid_end": "2026-12-14T14:00:00Z",
+          "value": 0.0,
+          "unit": "s"
+        },
+        {
+          "valid_at": "2026-12-14T14:00:00Z",
+          "valid_end": "2026-12-14T15:00:00Z",
+          "value": 9.0,
+          "unit": "s"
+        },
+        {
+          "valid_at": "2026-12-14T15:00:00Z",
+          "valid_end": "2026-12-15T00:00:00Z",
+          "value": 0.0,
+          "unit": "s"
+        }
+      ],
+      "endpoint_change": {
+        "status": "available",
+        "direction": "steady",
+        "sample_count": 15,
+        "first_value": 0.0,
+        "last_value": 0.0,
+        "change": 0.0,
+        "tolerance": 0.5,
+        "method": "First-to-last native guidance interval only; no smoothing, interpolation, or beach transformation."
+      },
+      "limitation": "Native NWS grid guidance; not a beach breaking-wave measurement."
+    }
+  ],
+  "unsupported_fields": [
+    "wave_direction",
+    "primary_swell_height",
+    "primary_swell_direction",
+    "wind_wave_height",
+    "wind_wave_period",
+    "wind_wave_direction"
+  ],
+  "limitations": "Wave height and period are native coastal-grid guidance. Directional, swell-partition, wind-wave and energy fields are shown only when the source provides them. No beach wave height, runup, setup, flood depth or impact score is derived."
+}

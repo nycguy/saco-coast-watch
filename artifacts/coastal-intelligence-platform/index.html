@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09202e">
+  <meta name="description" content="Development-only regional coastal intelligence with source-aware observations and wave guidance.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="coastal-intelligence-platform-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Coastal Intelligence Platform</title>
+</head>
+<body>
+  <header class="masthead">
+    <div>
+      <p class="eyebrow">Development artifact · Campaign III</p>
+      <h1>Coastal Intelligence Platform</h1>
+      <p class="lede">A regional view of observed conditions, official guidance, and uncertainty.</p>
+    </div>
+    <span class="status-pill" id="integrityStatus">Checking publication</span>
+  </header>
+
+  <main>
+    <section class="control-panel" aria-labelledby="regionHeading">
+      <div>
+        <p class="eyebrow">Current conditions first</p>
+        <h2 id="regionHeading">Choose a region</h2>
+      </div>
+      <label>Region<select id="regionSelect" aria-describedby="regionMeta"></select></label>
+      <p id="regionMeta" class="muted">Loading region registry…</p>
+    </section>
+
+    <section class="conditions-grid" aria-labelledby="conditionsHeading">
+      <h2 id="conditionsHeading" class="sr-only">Current conditions</h2>
+      <article class="metric-card"><span>Observed water level</span><strong id="waterValue">Unavailable</strong><small id="waterMeta">NOAA CO-OPS · unavailable</small></article>
+      <article class="metric-card"><span>Offshore wave</span><strong id="waveValue">Unavailable</strong><small id="waveMeta">NOAA NDBC · unavailable</small></article>
+      <article class="metric-card"><span>Wave direction</span><strong id="directionValue">Unavailable</strong><small id="directionMeta">Native directional field only</small></article>
+      <article class="metric-card"><span>Publication</span><strong id="publicationValue">Checking</strong><small id="publicationMeta">Whole-bundle verification</small></article>
+    </section>
+
+    <section class="panel" aria-labelledby="waveHeading">
+      <div class="section-heading"><div><p class="eyebrow">Native fields, no transformation</p><h2 id="waveHeading">Wave intelligence</h2></div><span class="badge" id="waveStatus">Unavailable</span></div>
+      <div id="waveLanes" class="lane-list"><p class="muted">No wave guidance available.</p></div>
+      <p class="limitation">Spectral, swell, direction, height, and period fields are displayed only when the authoritative source supplies them. No beach breaking-wave height, runup, setup, inundation, or exposure score is derived.</p>
+    </section>
+
+    <section class="two-column">
+      <article class="panel"><div class="section-heading"><div><p class="eyebrow">Geographic context</p><h2>Regional comparison</h2></div></div><div id="comparison" class="comparison-list"></div></article>
+      <article class="panel"><div class="section-heading"><div><p class="eyebrow">Personal controls</p><h2>Notifications & cameras</h2></div></div>
+        <label class="check-row"><input id="notifyEnabled" type="checkbox"> Enable platform notifications</label>
+        <label class="check-row"><input id="cameraFreshness" type="checkbox"> Show camera freshness notices</label>
+        <label class="field-row">Quiet hours start <input id="quietStart" type="time" value="22:00"></label>
+        <label class="field-row">Quiet hours end <input id="quietEnd" type="time" value="07:00"></label>
+        <p class="muted">Preferences are stored only under this development product’s namespace. No subscriber or Worker/D1 state is connected.</p>
+      </article>
+    </section>
+
+    <section class="panel source-panel" aria-labelledby="sourcesHeading"><div class="section-heading"><div><p class="eyebrow">Provenance</p><h2 id="sourcesHeading">Source and integrity register</h2></div></div><div id="sourceRegister"></div></section>
+    <p class="footnote">Development-only artifact. Missing data is unavailable, not zero hazard. Portland water-level thresholds are not applied to New Hampshire.</p>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

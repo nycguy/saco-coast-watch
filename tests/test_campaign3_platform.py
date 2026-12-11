@@ -1,0 +1,61 @@
+import hashlib
+import importlib.util
+import json
+import tempfile
+import unittest
+from unittest import mock
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("build_platform_artifact", ROOT / "scripts/build_platform_artifact.py")
+MODULE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MODULE)
+
+
+class Campaign3PlatformTests(unittest.TestCase):
+    def test_region_registry_has_two_authoritative_station_identities(self):
+        registry = json.loads((ROOT / "data/regions/v1.json").read_text(encoding="utf-8"))
+        self.assertEqual(registry["default_region_id"], "saco-bay")
+        self.assertEqual({region["id"] for region in registry["regions"]}, {"saco-bay", "new-hampshire-seacoast"})
+        self.assertEqual(registry["regions"][0]["water_level"]["station"], "8418150")
+        self.assertEqual(registry["regions"][1]["water_level"]["station"], "8419870")
+        self.assertNotEqual(registry["regions"][0]["water_level"]["thresholds_scope"], registry["regions"][1]["water_level"]["thresholds_scope"])
+
+    def test_offline_build_is_complete_and_namespaced(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "artifact"
+            manifest = MODULE.build(output, offline=True, now=MODULE.dt.datetime(2026, 12, 11, tzinfo=MODULE.UTC))
+            self.assertEqual(manifest["product_id"], "coastal-intelligence-platform")
+            self.assertEqual(manifest["release_boundary"], "development-only; no production target")
+            for relative in ("index.html", "manifest.webmanifest", "push-sw.js", "data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/source-register.json"):
+                self.assertTrue((output / relative).is_file(), relative)
+            for relative in ("data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/source-register.json"):
+                self.assertIn(relative, manifest["datasets"], relative)
+            self.assertIn("coastal-intelligence-platform", (output / "push-sw.js").read_text())
+            self.assertIn("cip:verified-publication:v1", (output / "app.mjs").read_text())
+
+    def test_publication_hashes_cover_every_dataset(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "artifact"
+            manifest = MODULE.build(output, offline=True, now=MODULE.dt.datetime(2026, 12, 11, tzinfo=MODULE.UTC))
+            for relative, metadata in manifest["datasets"].items():
+                actual = hashlib.sha256((output / relative).read_bytes()).hexdigest()
+                self.assertEqual(actual, metadata["sha256"], relative)
+
+    def test_ndbc_parser_preserves_swell_and_direction_roles(self):
+        region = {"marine": {"station": "44013"}}
+        with mock.patch.object(MODULE, "get_bytes", return_value=(
+            b"#YY MM DD hh mm WDIR WSPD WVHT DPD APD MWD SwH SwP SwD WWH WWP WWD\n"
+            b"26 12 11 12 00 180 10 2.1 11 9 140 1.4 13 150 1.0 6 180\n"
+        )):
+            result = MODULE.ndbc_snapshot(region, MODULE.dt.datetime(2026, 12, 11, 12, 30, tzinfo=MODULE.UTC))
+        self.assertEqual(result["status"], "available")
+        self.assertAlmostEqual(result["significant_wave_height_ft"], 6.89, places=2)
+        self.assertEqual(result["swell_1_period_sec"], 13.0)
+        self.assertEqual(result["direction_deg"], 140.0)
+        self.assertIn("no shoreline transformation", result["direction_role"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -22,6 +22,7 @@ MAX_BYTES = 2 * 1024 * 1024
 COOPS_BASE = "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter"
 NDBC_BASE = "https://www.ndbc.noaa.gov/data/realtime2"
 NWS_GRID = "https://api.weather.gov/gridpoints/GYX/70,49"
+NWS_CAPE_MARINE_ZONE = "https://api.weather.gov/zones/marine/ANZ234"
 UA = "SacoCast-Campaign-III/1.0 (public coastal research; github.com/nycguy/saco-coast-watch)"
 
 
@@ -111,6 +112,8 @@ def ndbc_snapshot(region: dict, at: dt.datetime, *, offline: bool = False) -> di
     if offline:
         base["reason"] = "offline deterministic build"
         return base
+
+
     try:
         lines = get_bytes(url).decode("utf-8", errors="replace").splitlines()
         header = next((line.lstrip("#").split() for line in lines if line.startswith("#") and "WVHT" in line), None)
@@ -138,6 +141,26 @@ def ndbc_snapshot(region: dict, at: dt.datetime, *, offline: bool = False) -> di
             wave = {"status": "available", "station": station, "source": url, "observed_at": iso(stamp), "significant_wave_height_ft": num("WVHT", 3.280839895), "dominant_period_sec": num("DPD"), "average_period_sec": num("APD"), "direction_deg": num("MWD"), "swell_1_height_ft": num("SwH", 3.280839895), "swell_1_period_sec": num("SwP"), "swell_1_direction_deg": num("SwD"), "wind_wave_height_ft": num("WWH", 3.280839895), "wind_wave_period_sec": num("WWP"), "wind_wave_direction_deg": num("WWD"), "direction_role": "Native offshore direction; no shoreline transformation."}
             return wave
         raise ValueError("NDBC response contained no timestamped observation")
+    except Exception as exc:
+        base["reason"] = type(exc).__name__ + ": " + str(exc)[:160]
+        return base
+
+
+def cape_marine_zone(at: dt.datetime, *, offline: bool = False) -> dict:
+    base = {"schema_version": 1, "status": "unavailable", "region_id": "cape-cod", "source": NWS_CAPE_MARINE_ZONE, "role": "official marine-zone geometry; not a shoreline, exposure, or inundation layer", "features": [], "retrieved_at": iso(at), "reason": None, "limitations": "Buzzards Bay marine-zone context is not a beach forecast or property-level hazard model."}
+    if offline:
+        base["reason"] = "offline deterministic build"
+        return base
+    try:
+        feature = fetch_json(NWS_CAPE_MARINE_ZONE)
+        if feature.get("type") != "Feature" or feature.get("geometry", {}).get("type") not in {"Polygon", "MultiPolygon"}:
+            raise ValueError("official marine-zone response did not contain polygon geometry")
+        properties = feature.get("properties") or {}
+        if properties.get("id") != "ANZ234" or not properties.get("name"):
+            raise ValueError("marine-zone identity mismatch")
+        base["features"] = [feature]
+        base["status"] = "available"
+        return base
     except Exception as exc:
         base["reason"] = type(exc).__name__ + ": " + str(exc)[:160]
         return base
@@ -182,6 +205,9 @@ def build(output: Path, *, offline: bool = False, now: dt.datetime | None = None
             pass
     source_register = {"schema_version": 1, "generated_at": iso(now), "sources": [{"provider": "NOAA CO-OPS", "role": "water-level observation", "url": COOPS_BASE, "datum": "MLLW"}, {"provider": "NOAA NDBC", "role": "offshore spectral/wave observation", "url": NDBC_BASE}, {"provider": "National Weather Service", "role": "native coastal-grid wave guidance", "url": NWS_GRID}], "limitations": ["Observations and model guidance remain separate roles.", "Missing data is unavailable, not zero hazard."]}
     (output / "data/source-register.json").write_text(json.dumps(source_register, indent=2) + "\n", encoding="utf-8")
+    map_output = output / "data/map-layers"
+    map_output.mkdir(parents=True, exist_ok=True)
+    (map_output / "cape-cod-buzzards-bay-marine-zone.geojson").write_text(json.dumps(cape_marine_zone(now, offline=offline), indent=2) + "\n", encoding="utf-8")
     history_source = ROOT / "data/historical-storms.json"
     if history_source.is_file():
         shutil.copy2(history_source, output / "data/historical-storms.json")
@@ -193,8 +219,6 @@ def build(output: Path, *, offline: bool = False, now: dt.datetime | None = None
     geographic_source = ROOT / "data/geographic-context.json"
     if geographic_source.is_file():
         shutil.copy2(geographic_source, output / "data/geographic-context.json")
-        map_output = output / "data/map-layers"
-        map_output.mkdir(parents=True, exist_ok=True)
         for layer_name in ("mgs-shoreline-saco-bay.geojson", "anz154-marine-zone.geojson"):
             layer_source = ROOT / "data/map-layers" / layer_name
             if layer_source.is_file():

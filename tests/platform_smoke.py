@@ -35,7 +35,7 @@ def main() -> int:
         assert page.locator("#riverStatus").inner_text() == "Unavailable"
         assert "HTTP 403" in page.locator("#riverSummary").inner_text()
         assert "captured frames unavailable" in page.locator("#cameraStatus").inner_text()
-        assert "17 datasets" in page.locator("#resourceStatus").inner_text()
+        assert "18 datasets" in page.locator("#resourceStatus").inner_text()
         assert page.locator("#geoMap path").count() > 0
         assert page.locator("#waveValue").inner_text() == "Unavailable"
         assert "3 independently failed source dataset(s)" in page.locator("#sourceRegister").inner_text()
@@ -51,7 +51,8 @@ def main() -> int:
         assert page.locator("#waveStatus").inner_text() == "available"
         assert page.locator("#stormsStatus").inner_text() == "4 events"
         assert "Woods Hole gauge 8447930" in page.locator("#stormSummary").inner_text()
-        assert page.locator("#geoStatus").inner_text() == "Unavailable for selected region"
+        assert page.locator("#geoStatus").inner_text() == "1 marine zone"
+        assert "ANZ234 Buzzards Bay" in page.locator("#geoSummary").inner_text()
         if args.output_dir:
             page.screenshot(path=str(args.output_dir / "platform-new-hampshire-390.png"), full_page=True)
         page.set_viewport_size({"width": 1440, "height": 1000})

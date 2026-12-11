@@ -34,6 +34,7 @@ class Campaign3PlatformTests(unittest.TestCase):
             self.assertTrue((output / "data/wave-guidance/cape-cod.json").is_file())
             self.assertTrue((output / "data/historical-storms-cape-cod.json").is_file())
             self.assertTrue((output / "data/region-tides/cape-cod.json").is_file())
+            self.assertTrue((output / "data/map-layers/cape-cod-buzzards-bay-marine-zone.geojson").is_file())
             for relative in ("data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/forecast-archive.json", "data/forecast-verification.json", "data/geographic-context.json", "data/river-context.json", "data/camera-status.json", "data/source-register.json", "data/historical-storms.json"):
                 self.assertIn(relative, manifest["datasets"], relative)
             for relative in ("data/map-layers/mgs-shoreline-saco-bay.geojson", "data/map-layers/anz154-marine-zone.geojson"):
@@ -41,6 +42,7 @@ class Campaign3PlatformTests(unittest.TestCase):
             self.assertIn("data/wave-guidance/cape-cod.json", manifest["datasets"])
             self.assertIn("data/historical-storms-cape-cod.json", manifest["datasets"])
             self.assertIn("data/region-tides/cape-cod.json", manifest["datasets"])
+            self.assertIn("data/map-layers/cape-cod-buzzards-bay-marine-zone.geojson", manifest["datasets"])
             tide = json.loads((output / "data/region-tides/cape-cod.json").read_text(encoding="utf-8"))
             self.assertEqual(tide["station"], "8447930")
             self.assertIn(tide["status"], {"available", "unavailable"})
@@ -96,6 +98,16 @@ class Campaign3PlatformTests(unittest.TestCase):
         self.assertEqual(result["swell_1_period_sec"], 13.0)
         self.assertEqual(result["direction_deg"], 140.0)
         self.assertIn("no shoreline transformation", result["direction_role"])
+
+    def test_cape_marine_zone_preserves_official_identity_and_unavailable_offline(self):
+        feature = {"type": "Feature", "properties": {"id": "ANZ234", "name": "Buzzards Bay"}, "geometry": {"type": "MultiPolygon", "coordinates": []}}
+        with mock.patch.object(MODULE, "fetch_json", return_value=feature):
+            result = MODULE.cape_marine_zone(MODULE.dt.datetime(2026, 12, 11, tzinfo=MODULE.UTC))
+        self.assertEqual(result["status"], "available")
+        self.assertEqual(result["region_id"], "cape-cod")
+        self.assertEqual(result["features"][0]["properties"]["id"], "ANZ234")
+        self.assertIn("not a shoreline", result["role"])
+        self.assertEqual(MODULE.cape_marine_zone(MODULE.dt.datetime(2026, 12, 11, tzinfo=MODULE.UTC), offline=True)["status"], "unavailable")
 
 
 if __name__ == "__main__":

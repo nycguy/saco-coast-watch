@@ -10,14 +10,14 @@ preserved for integration.
 
 ## Current implementation focus
 
-The source-aware coastal-intelligence package, WP1 Unified Coastal Outlook and
-WP2 upstream Saco River context are integrated and validated on the cumulative
-branch. WP2 adds a bounded USGS Cornish adapter and WP3 adds a seed-backed,
-searchable historical storm library embedded in the existing durable history
-asset. Historical records preserve observed versus report roles, fixed
-windows, source hashes where retained, explicit missing hashes and capture
-completeness. The next active package is forecast archival health. No
-production changes are authorized while operational acceptance is active.
+The source-aware coastal-intelligence package, WP1 Unified Coastal Outlook,
+WP2 upstream Saco River context, WP3 historical storm library and WP4
+forecast-run archive health contract are integrated and validated on the
+cumulative branch. WP2 adds a bounded USGS Cornish adapter; WP3 adds a
+seed-backed searchable historical library; WP4 adds structural, identity,
+timing, retention and byte-budget checks without forecast accuracy claims.
+The next active package is expanded wave intelligence. No production changes
+are authorized while operational acceptance is active.
 
 ## Scientific position
 

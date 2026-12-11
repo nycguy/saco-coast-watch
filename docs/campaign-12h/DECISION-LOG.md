@@ -65,3 +65,17 @@
 - Whether future CWF ingestion belongs in the immutable server-side publication.
 - Rights and retention for imagery.
 - Owner release authorization after operational acceptance.
+
+## 2026-12-11 — WP4 Forecast Archive Health
+
+- Implemented a bounded validator for the recovered forecast-run contract;
+  it records capture health only and deliberately publishes no accuracy or
+  skill result.
+- Required genuine issuance, explicit geographic/station identity, units,
+  vertical datum, raw SHA-256, unique finite valid times and a valid horizon.
+- Retained late and retrospective records for audit but excluded them from
+  operational cohorts. Enforced duplicate detection, rolling retention labels
+  and a byte budget without deleting history.
+- Deferred collector and publication changes until a source-specific issue,
+  station/datum equivalence and full-subset gate can be independently
+  validated. This preserves the active production reliability cohort.

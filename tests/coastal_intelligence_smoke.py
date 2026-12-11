@@ -46,7 +46,11 @@ def main():
             page.route("**/data/coastal-intelligence.json*", lambda route: route.fulfill(status=200, content_type="application/json", body=json.dumps(fixture())))
             page.route("**/data/coastal-history.json*", lambda route: route.fulfill(status=200, content_type="application/json", body=json.dumps({"schema_version": 2, "historical_library": {"schema_version": 1, "status": "available", "events": [{"id": "coastal-2022-dec", "name": "December 2022 Coastal Storm", "start_at": "2022-12-23T00:00:00Z", "end_at": "2022-12-26T00:00:00Z", "locations": ["Camp Ellis", "Old Orchard Beach"], "hazards": ["coastal flooding"], "portland_observed_peak": {"value_ft": 13.716, "valid_at": "2022-12-23T15:24:00Z"}, "evidence": [{"role": "observed"}, {"role": "official_report"}], "capture_completeness": "Portland observation and regional report retained."}]}})))
             page.goto(BASE, wait_until="domcontentloaded", timeout=30000)
-            page.wait_for_function("document.querySelectorAll('#coastalIntelLocationSelect option').length===10", timeout=20000)
+            # The assembled artifact still performs its normal source checks
+            # before the independent coastal publication becomes available.
+            # Allow the managed browser's bounded network fallbacks to finish
+            # without weakening the exact ten-location assertion.
+            page.wait_for_function("document.querySelectorAll('#coastalIntelLocationSelect option').length===10", timeout=60000)
             panel = page.locator("#coastalIntelligencePanel")
             assert panel.is_visible()
             assert "Offshore Observation" in panel.inner_text()

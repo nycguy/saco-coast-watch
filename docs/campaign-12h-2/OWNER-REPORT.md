@@ -64,7 +64,7 @@ Current-head `bash scripts/validate-local.sh` passed 261 Python tests, 255 Node/
 
 ## RESOURCE SUSTAINABILITY
 
-The $0 recurring-cost target is preserved. Archive byte/run/retention caps, bounded source requests, optional-source isolation and mobile payload guards remain. Open risks are client request fan-out/backoff, publication response-size ceilings, and Git history growth from rolling imagery; these block a stronger release qualification claim.
+The $0 recurring-cost target is preserved. Archive byte/run/retention caps, bounded source requests, optional-source isolation, mobile payload guards, and 4 MiB/12 MiB publication response caps remain. Open risks are client request fan-out/backoff and Git history growth from rolling imagery; these block a stronger release qualification claim.
 
 ## WHAT PREVENTS PRODUCTION RELEASE
 
@@ -73,7 +73,7 @@ The protected 72-hour operational acceptance cohort remains active until earlies
 ## COMMITS AND LINKS
 
 - Campaign branch: [implementation/sacocast-12h-campaign-2](https://github.com/nycguy/saco-coast-watch/tree/implementation/sacocast-12h-campaign-2)
-- Latest implementation checkpoint: `b2f132c9`
+- Latest implementation checkpoint: `da61ced5`
 - Prior durable campaign checkpoint: `d9de428a`
 - [Campaign state](https://github.com/nycguy/saco-coast-watch/blob/implementation/sacocast-12h-campaign-2/docs/campaign-12h-2/CAMPAIGN-STATE.json)
 - [Resume instructions](https://github.com/nycguy/saco-coast-watch/blob/implementation/sacocast-12h-campaign-2/docs/campaign-12h-2/RESUME.md)

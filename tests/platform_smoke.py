@@ -30,6 +30,8 @@ def main() -> int:
         assert "Issued forecast archive: 1 retained run" in page.locator("#forecastArchiveStatus").inner_text()
         assert "verification insufficient_sample" in page.locator("#forecastArchiveStatus").inner_text()
         assert "Linear wave energy density:" in page.locator("#waveEnergyStatus").inner_text()
+        assert page.locator("#geoStatus").inner_text() == "10 beaches"
+        assert "4 historical shoreline features" in page.locator("#geoSummary").inner_text()
         assert page.locator("#waveValue").inner_text() == "Unavailable"
         assert "2 independently failed source dataset(s)" in page.locator("#sourceRegister").inner_text()
         assert page.locator("#regionSelect option").count() == 2

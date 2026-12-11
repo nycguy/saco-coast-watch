@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "context_id": "coastal-geographic-context-v1",
+  "generated_at": "2026-12-11T19:49:03Z",
+  "status": "available",
+  "sources": [
+    {
+      "id": "mgs-beach-mapping",
+      "provider": "Maine Geological Survey",
+      "role": "historical shoreline proxy",
+      "url": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/MGS_Beach_Mapping/FeatureServer",
+      "raw_sha256": "82e021950aa33be5814b132405591117d0915c9c3c88c21c128c3876273eb783",
+      "rights_status": "public_reference"
+    },
+    {
+      "id": "nws-anz154",
+      "provider": "National Weather Service",
+      "role": "official marine-zone reference",
+      "url": "https://api.weather.gov/zones/marine/ANZ154",
+      "raw_sha256": "fe6820613ec0bcb4b74a4f57a4a56d170c0fd72e5f623b0803567a9ed846c08a",
+      "status": "available",
+      "reason": null
+    }
+  ],
+  "layers": {
+    "historical_shorelines": {
+      "status": "available",
+      "path": "map-layers/mgs-shoreline-saco-bay.geojson",
+      "feature_count": 4,
+      "features": [
+        {
+          "id": 261,
+          "name": "Hills",
+          "survey_year": 2017,
+          "shore_type": "VEG",
+          "orientation_bearing_deg": 324.8,
+          "orientation_status": "geometry-only; not validated wave exposure"
+        },
+        {
+          "id": 282,
+          "name": "Old Orchard",
+          "survey_year": 2008,
+          "shore_type": "VEG",
+          "orientation_bearing_deg": 28.3,
+          "orientation_status": "geometry-only; not validated wave exposure"
+        },
+        {
+          "id": 303,
+          "name": "Saco",
+          "survey_year": 2007,
+          "shore_type": "VEG",
+          "orientation_bearing_deg": 359.9,
+          "orientation_status": "geometry-only; not validated wave exposure"
+        },
+        {
+          "id": 387,
+          "name": "Pine Point",
+          "survey_year": 2006,
+          "shore_type": "VEG",
+          "orientation_bearing_deg": 257.3,
+          "orientation_status": "geometry-only; not validated wave exposure"
+        }
+      ],
+      "semantics": "Historical surveyed proxy; not current shoreline, erosion rate, flood extent, or exposure."
+    },
+    "monitoring_station_references": {
+      "status": "available",
+      "features": [
+        {
+          "id": "coops-portland-8418150",
+          "name": "Portland",
+          "station": "8418150",
+          "coordinates": [
+            -70.2442,
+            43.6581
+          ],
+          "role": "coarse station reference; Portland thresholds scoped here only",
+          "source": "NOAA CO-OPS"
+        },
+        {
+          "id": "coops-seavey-8419870",
+          "name": "Seavey Island",
+          "station": "8419870",
+          "coordinates": [
+            -70.7411,
+            43.0797
+          ],
+          "role": "coarse estuary reference; not a beach measurement",
+          "source": "NOAA CO-OPS"
+        }
+      ],
+      "semantics": "Coarse public station context; station observations are not beach observations."
+    },
+    "marine_zones": {
+      "status": "available",
+      "path": "map-layers/anz154-marine-zone.geojson",
+      "zone_id": "ANZ154",
+      "semantics": "Official coastal-water zone reference; not a beach forecast or inundation polygon."
+    },
+    "coastal_structures": {
+      "status": "unavailable",
+      "reason": "No bounded authoritative structure dataset was captured; no structures are drawn."
+    }
+  },
+  "beach_comparisons": [
+    {
+      "id": "camp-ellis",
+      "name": "Camp Ellis",
+      "region": "Saco Bay",
+      "geometry_status": "unavailable",
+      "context": "No verified public reference geometry is published in the inherited registry.",
+      "wave_exposure_status": "not_validated",
+      "bathymetry_status": "unavailable",
+      "historical_impacts_status": "source-linked event narratives only"
+    },
+    {
+      "id": "ferry-beach",
+      "name": "Ferry Beach",
+      "region": "Saco Bay",
+      "geometry_status": "unavailable",
+      "context": "Management reference point only; shoreline orientation is not independently established.",
+      "wave_exposure_status": "not_validated",
+      "bathymetry_status": "unavailable",
+      "historical_impacts_status": "source-linked event narratives only"
+    },
+    {
+      "id": "bay-view",
+      "name": "Bay View",
+      "region": "Saco Bay",
+      "geometry_status": "unavailable",
+      "context": "Management reference point only; shoreline orientation is not independently established.",
+      "wave_exposure_status": "not_validated",
+      "bathymetry_status": "unavailable",
+      "historical_impacts_status": "source-linked event narratives only"
+    },
+    {
+      "id": "kinney-shores",
+      "name": "Kinney Shores",
+      "region": "Saco Bay",
+      "geometry_status": "unavailable",
+      "context": "Management reference point only; shoreline orientation is not independently established.",
+      "wave_exposure_status": "not_validated",
+      "bathymetry_status": "unavailable",
+      "historical_impacts_status": "source-linked event narratives only"
+    },
+    {
+      "id": "ocean-park",
+      "name": "Ocean Park",
+      "region": "Old Orchard Beach",
+      "geometry_status": "unavailable",
+      "context": "Management reference point only; shoreline orientation is not independently established.",
+      "wave_exposure_status": "not_validated",
+      "bathymetry_status": "unavailable",
+      "historical_impacts_status": "source-linked event narratives only"
+    },
+    {
+      "id": "old-orchard-beach",
+      "name": "Old Orchard Beach",
+      "region": "Old Orchard Beach",
+      "geometry_status": "available_from_proxy",
+      "context": "MGS historical shoreline proxy exists nearby; geometry is historical and not current exposure.",
+      "wave_exposure_status": "not_validated",
+      "bathymetry_status": "unavailable",
+      "historical_impacts_status": "source-linked event narratives only"
+    },
+    {
+      "id": "pine-point",
+      "name": "Pine Point",
+      "region": "Scarborough",
+      "geometry_status": "available_from_proxy",
+      "context": "MGS historical shoreline proxy exists; estuarine setting and geometry do not validate wave exposure.",
+      "wave_exposure_status": "not_validated",
+      "bathymetry_status": "unavailable",
+      "historical_impacts_status": "source-linked event narratives only"
+    },
+    {
+      "id": "scarborough-beach",
+      "name": "Scarborough Beach",
+      "region": "Scarborough",
+      "geometry_status": "unavailable",
+      "context": "No bounded authoritative beach-specific shoreline subset captured in this package.",
+      "wave_exposure_status": "not_validated",
+      "bathymetry_status": "unavailable",
+      "historical_impacts_status": "source-linked event narratives only"
+    },
+    {
+      "id": "higgins-beach",
+      "name": "Higgins Beach",
+      "region": "Scarborough",
+      "geometry_status": "unavailable",
+      "context": "No bounded authoritative beach-specific shoreline subset captured in this package.",
+      "wave_exposure_status": "not_validated",
+      "bathymetry_status": "unavailable",
+      "historical_impacts_status": "source-linked event narratives only"
+    },
+    {
+      "id": "hampton-beach",
+      "name": "Hampton Beach",
+      "region": "New Hampshire Seacoast",
+      "geometry_status": "unavailable",
+      "context": "No bounded authoritative beach-specific shoreline subset captured in this package.",
+      "wave_exposure_status": "not_validated",
+      "bathymetry_status": "unavailable",
+      "historical_impacts_status": "source-linked event narratives only"
+    }
+  ],
+  "limitations": [
+    "Geometry alignment is descriptive only and is not validated wave exposure.",
+    "No shoreline normal, bathymetry, wave transformation, runup, inundation, property impact, or beach hazard score is derived.",
+    "Missing geographic evidence is unavailable, not a favorable or unfavorable exposure result."
+  ]
+}

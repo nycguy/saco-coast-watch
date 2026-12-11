@@ -34,6 +34,8 @@ def main() -> int:
         assert "4 historical shoreline features" in page.locator("#geoSummary").inner_text()
         assert page.locator("#riverStatus").inner_text() == "Unavailable"
         assert "HTTP 403" in page.locator("#riverSummary").inner_text()
+        assert "captured frames unavailable" in page.locator("#cameraStatus").inner_text()
+        assert "11 datasets" in page.locator("#resourceStatus").inner_text()
         assert page.locator("#waveValue").inner_text() == "Unavailable"
         assert "2 independently failed source dataset(s)" in page.locator("#sourceRegister").inner_text()
         assert page.locator("#regionSelect option").count() == 2

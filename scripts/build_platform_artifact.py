@@ -118,7 +118,7 @@ def build(output: Path, *, offline: bool = False, now: dt.datetime | None = None
     if output.exists():
         shutil.rmtree(output)
     (output / "data/regions").mkdir(parents=True)
-    for name in ("index.html", "styles.css", "app.mjs", "manifest.webmanifest", "push-sw.js", "coastal-intelligence-platform-icon.svg"):
+    for name in ("index.html", "styles.css", "app.mjs", "controls.mjs", "manifest.webmanifest", "push-sw.js", "coastal-intelligence-platform-icon.svg"):
         shutil.copy2(ROOT / "platform" / name, output / name)
     registry = json.loads((ROOT / "data/regions/v1.json").read_text(encoding="utf-8"))
     shutil.copy2(ROOT / "data/regions/v1.json", output / "data/regions/v1.json")
@@ -154,6 +154,11 @@ def build(output: Path, *, offline: bool = False, now: dt.datetime | None = None
         shutil.copy2(river_source, output / "data/river-context.json")
     else:
         (output / "data/river-context.json").write_text(json.dumps({"schema_version": 1, "status": "unavailable", "observations": [], "reason": "No bounded river context has been published."}, indent=2) + "\n", encoding="utf-8")
+    camera_source = ROOT / "data/camera-status.json"
+    if camera_source.is_file():
+        shutil.copy2(camera_source, output / "data/camera-status.json")
+    else:
+        (output / "data/camera-status.json").write_text(json.dumps({"schema_version": 1, "status": "unavailable", "cameras": {}}, indent=2) + "\n", encoding="utf-8")
     archive_source = ROOT / "data/forecast-archive.json"
     if archive_source.is_file():
         shutil.copy2(archive_source, output / "data/forecast-archive.json")

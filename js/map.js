@@ -53,7 +53,7 @@
   }
  }));
  activateBasemap('streets');
- const surge=L.layerGroup().addTo(map), coastal=L.layerGroup().addTo(map), tropical=L.layerGroup().addTo(map), cams=L.layerGroup().addTo(map);let tropicalBounds=null;
+ const surge=L.layerGroup().addTo(map), coastal=L.layerGroup().addTo(map), tropical=L.layerGroup().addTo(map), shoreline=L.layerGroup().addTo(map), cams=L.layerGroup().addTo(map);let tropicalBounds=null;
  for(const c of cameras){
   const icon=L.divIcon({html:'<div class="cam-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg></div>',className:'',iconSize:[29,29],iconAnchor:[14,14]});
   const pop=document.createElement('div');pop.className='map-pop';
@@ -62,10 +62,25 @@
   const link=document.createElement('a');link.href=c.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open live camera ↗';pop.append(link);
   L.marker([c.lat,c.lng],{icon,title:c.name}).bindPopup(pop).addTo(cams);
  }
+ async function loadHistoricalShoreline(){
+  const node=document.getElementById('mapShorelineStatus');
+  try{
+   const response=await fetch('data/map-layers/mgs-shoreline-saco-bay.geojson',{cache:'no-store'}); if(!response.ok)throw new Error('layer request failed');
+   const json=await response.json(); if(json?.type!=='FeatureCollection'||!Array.isArray(json.features)||!json.features.length)throw new Error('layer is empty or malformed');
+   const next=L.layerGroup();
+   for(const feature of json.features){
+    const props=feature.properties||{}; const line=L.geoJSON(feature,{style:{color:'#b9e3c6',weight:3,opacity:.85,dashArray:'6 5'}});
+    const pop=document.createElement('div'); pop.className='map-pop'; const strong=document.createElement('strong'); strong.textContent=(props.Beach_Name||'Historical shoreline')+' · MGS'; pop.append(strong);
+    const p=document.createElement('p'); p.textContent='Survey year '+(props.Survey_Year||'unknown')+'. Historical geometry only; not current shoreline, erosion rate or inundation.'; pop.append(p); line.bindPopup(pop); line.addTo(next);
+   }
+   shoreline.clearLayers(); next.eachLayer(layer=>shoreline.addLayer(layer));
+   node.textContent=json.features.length+' MGS historical shoreline segments · surveyed years retained · not a flood forecast'; node.className='map-status map-good';
+  }catch(error){ shoreline.clearLayers(); node.textContent='Historical shoreline context unavailable. Current alerts and cameras remain independent.'; node.className='map-status map-bad'; }
+ }
  basemapSelect.addEventListener('change',e=>activateBasemap(e.target.value));
  document.addEventListener('sacocast:section-toggle',()=>{map.invalidateSize();});
  document.getElementById('mapHome').addEventListener('click',()=>map.flyTo([43.47,-70.40],12,{duration:.65}));
- [['showSurgeAlerts',surge],['showCoastalAlerts',coastal],['showCameras',cams]].forEach(([id,layer])=>document.getElementById(id).addEventListener('change',e=>e.target.checked?layer.addTo(map):map.removeLayer(layer)));const tropicalToggle=document.getElementById('showTropicalTrack');tropicalToggle.addEventListener('change',e=>{if(e.target.checked){tropical.addTo(map);if(tropicalBounds?.isValid())map.fitBounds(tropicalBounds.pad(.12));}else map.removeLayer(tropical);});document.getElementById('mapStormTrack').addEventListener('click',()=>{if(tropicalBounds?.isValid())map.fitBounds(tropicalBounds.pad(.12));});
+ [['showSurgeAlerts',surge],['showCoastalAlerts',coastal],['showHistoricalShoreline',shoreline],['showCameras',cams]].forEach(([id,layer])=>document.getElementById(id).addEventListener('change',e=>e.target.checked?layer.addTo(map):map.removeLayer(layer)));const tropicalToggle=document.getElementById('showTropicalTrack');tropicalToggle.addEventListener('change',e=>{if(e.target.checked){tropical.addTo(map);if(tropicalBounds?.isValid())map.fitBounds(tropicalBounds.pad(.12));}else map.removeLayer(tropical);});document.getElementById('mapStormTrack').addEventListener('click',()=>{if(tropicalBounds?.isValid())map.fitBounds(tropicalBounds.pad(.12));});
  const approved=new Set(['Storm Surge Watch','Storm Surge Warning','Coastal Flood Watch','Coastal Flood Warning','Coastal Flood Advisory']);
  const getColor=name=>name.startsWith('Storm Surge')?(name.endsWith('Warning')?'#df3e99':'#c89de9'):(name.endsWith('Warning')?'#f69b45':name.endsWith('Watch')?'#f1cb64':'#ffe3a0');
  async function updateAlertMap(){
@@ -122,7 +137,7 @@
   }catch(err){tropical.clearLayers();tropicalBounds=null;button.hidden=true;node.textContent='NHC tropical layer unavailable. '+(err?.message||'');node.className='map-bad';}
  }
  document.addEventListener('sacocast:publication',()=>{updateAlertMap();updateTropicalMap();});
- updateAlertMap();updateTropicalMap();setInterval(()=>{if(!document.hidden){updateAlertMap();updateTropicalMap();}},60*1000);
+ updateAlertMap();updateTropicalMap();loadHistoricalShoreline();setInterval(()=>{if(!document.hidden){updateAlertMap();updateTropicalMap();}},60*1000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){updateAlertMap();updateTropicalMap();}});
  window.addEventListener('resize',()=>map.invalidateSize());
 })();

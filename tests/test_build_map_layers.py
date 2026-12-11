@@ -54,6 +54,12 @@ class MapLayerTests(unittest.TestCase):
             path = Path(temp) / "layer.json"; path.write_text("{bad", encoding="utf-8")
             self.assertEqual(MOD.load(path, **kwargs)["status"], "unavailable")
 
+    def test_campaign_shoreline_subset_is_source_bounded_and_populated(self):
+        result = MOD.load(ROOT / "data/map-layers/mgs-shoreline-saco-bay.geojson", source_id="mgs-beach-mapping", source_role="historical_shoreline_proxy", source_url="https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/MGS_Beach_Mapping/FeatureServer", rights_status="public_reference", max_features=10, max_vertices=100)
+        self.assertEqual(result["status"], "available")
+        self.assertEqual(result["feature_count"], 4)
+        self.assertEqual(result["vertex_count"], 40)
+
 
 if __name__ == "__main__":
     unittest.main()

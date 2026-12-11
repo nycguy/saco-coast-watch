@@ -32,6 +32,9 @@ def main():
     location_source = ROOT / 'data/locations'
     if location_source.is_dir():
         shutil.copytree(location_source, OUT / 'data/locations', dirs_exist_ok=True)
+    map_layer_source = ROOT / 'data/map-layers'
+    if map_layer_source.is_dir():
+        shutil.copytree(map_layer_source, OUT / 'data/map-layers', dirs_exist_ok=True)
     write_json(OUT / 'eastcast/data/snapshot.json', {'schema_version': 2, 'summary': {}, 'alerts': [], 'outlooks': [], 'coastal_pulse': [], 'sources': {'coastal_pulse': {'ok': True}}})
     from build_data_manifest import build
     build(OUT, OUT / 'data/manifest.json')

@@ -28,9 +28,9 @@ class Campaign3PlatformTests(unittest.TestCase):
             manifest = MODULE.build(output, offline=True, now=MODULE.dt.datetime(2026, 12, 11, tzinfo=MODULE.UTC))
             self.assertEqual(manifest["product_id"], "coastal-intelligence-platform")
             self.assertEqual(manifest["release_boundary"], "development-only; no production target")
-            for relative in ("index.html", "manifest.webmanifest", "push-sw.js", "data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/forecast-archive.json", "data/forecast-verification.json", "data/geographic-context.json", "data/source-register.json"):
+            for relative in ("index.html", "manifest.webmanifest", "push-sw.js", "data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/forecast-archive.json", "data/forecast-verification.json", "data/geographic-context.json", "data/river-context.json", "data/source-register.json"):
                 self.assertTrue((output / relative).is_file(), relative)
-            for relative in ("data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/forecast-archive.json", "data/forecast-verification.json", "data/geographic-context.json", "data/source-register.json", "data/historical-storms.json"):
+            for relative in ("data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/forecast-archive.json", "data/forecast-verification.json", "data/geographic-context.json", "data/river-context.json", "data/source-register.json", "data/historical-storms.json"):
                 self.assertIn(relative, manifest["datasets"], relative)
             saco = json.loads((output / "data/regions/saco-bay.json").read_text(encoding="utf-8"))
             self.assertEqual(saco["water_level"]["status"], "unavailable")
@@ -45,6 +45,9 @@ class Campaign3PlatformTests(unittest.TestCase):
             self.assertEqual(len(context["beach_comparisons"]), 10)
             self.assertEqual(context["layers"]["historical_shorelines"]["feature_count"], 4)
             self.assertIn(context["layers"]["marine_zones"]["status"], {"available", "unavailable"})
+            river = json.loads((output / "data/river-context.json").read_text(encoding="utf-8"))
+            self.assertEqual(river["status"], "unavailable")
+            self.assertEqual(river["observations"], [])
 
     def test_publication_hashes_cover_every_dataset(self):
         with tempfile.TemporaryDirectory() as directory:

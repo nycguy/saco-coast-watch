@@ -149,6 +149,11 @@ def build(output: Path, *, offline: bool = False, now: dt.datetime | None = None
                 shutil.copy2(layer_source, map_output / layer_name)
     else:
         (output / "data/geographic-context.json").write_text(json.dumps({"schema_version": 1, "status": "unavailable", "beach_comparisons": [], "limitations": ["No bounded geographic context has been published."]}, indent=2) + "\n", encoding="utf-8")
+    river_source = ROOT / "data/river-context.json"
+    if river_source.is_file():
+        shutil.copy2(river_source, output / "data/river-context.json")
+    else:
+        (output / "data/river-context.json").write_text(json.dumps({"schema_version": 1, "status": "unavailable", "observations": [], "reason": "No bounded river context has been published."}, indent=2) + "\n", encoding="utf-8")
     archive_source = ROOT / "data/forecast-archive.json"
     if archive_source.is_file():
         shutil.copy2(archive_source, output / "data/forecast-archive.json")

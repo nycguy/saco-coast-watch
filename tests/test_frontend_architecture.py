@@ -88,6 +88,7 @@ class FrontendArchitectureTests(unittest.TestCase):
   self.assertIn('How source labels work',html)
   self.assertLess(html.index('aria-label="Portland Water-Level Status"'), html.index('id="campEllisPanel"'))
   self.assertIn('coastalIntelligencePanel',html)
+  self.assertIn('COASTAL_INTELLIGENCE_MARKUP',coastal_intelligence)
   self.assertLess(app.index('status,metrics,weather,campEllis,coastalIntelligence,brief'), app.index('brief,chart,intel'))
   self.assertIn('async function loadHazards()',hazards)
   self.assertIn('eventPeakSummary',html)

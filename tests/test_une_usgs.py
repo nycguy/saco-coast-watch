@@ -10,13 +10,14 @@ SPEC.loader.exec_module(MODULE)
 
 class UneUsgsTests(unittest.TestCase):
     def test_parser_requires_camp_ellis_site_identity_and_preserves_native_fields(self):
-        payload = {"value": {"timeSeries": [{"sourceInfo": {"siteCode": [{"value": MODULE.SITE_ID}]}, "variable": {"variableCode": [{"value": "00065"}], "variableName": "Gage height", "unit": {"unitCode": "ft"}}, "values": [{"value": [{"dateTime": "2026-12-11T12:00:00-05:00", "value": "4.2", "qualifiers": ["A"]}]}]}]}}
+        payload = {"value": {"timeSeries": [{"sourceInfo": {"siteCode": [{"value": MODULE.SITE_ID}], "siteName": "Camp Ellis", "geoLocation": {"geogLocation": {"latitude": 43.0, "longitude": -70.0}}}, "variable": {"variableCode": [{"value": "00065"}], "variableName": "Gage height", "unit": {"unitCode": "ft"}}, "values": [{"value": [{"dateTime": "2026-12-11T12:00:00-05:00", "value": "4.2", "qualifiers": ["A"]}]}]}]}}
         result = MODULE.parse_nwis_json(payload)
         self.assertEqual(result["status"], "available")
         self.assertEqual(result["site_id"], MODULE.SITE_ID)
         self.assertEqual(result["observations"][0]["observed_at"], "2026-12-11T17:00:00Z")
         self.assertEqual(result["observations"][0]["native_value"], "4.2")
         self.assertEqual(result["observations"][0]["unit"], "ft")
+        self.assertEqual(result["site_metadata"]["site_name"], "Camp Ellis")
         self.assertFalse(result["thresholds"]["portland_thresholds_applied"])
 
     def test_wrong_site_and_empty_series_fail_closed(self):

@@ -8,7 +8,7 @@ Baseline main: `bd2402c5986ec912743436f06ba32ed026f49992`
 
 Research reference: `05e191d6242e009c7842593190942a121ad23d37`
 
-Current implementation: `e602287cbf1ae73e54e06bac5376d0f1f9130fc0`
+Current implementation: `2232e76f6510a4c0951e90be25d790f2fc7ba7b1`
 
 This candidate implements only Sprint 1 discovery, clarity, source attribution and bounded refresh UX. It does not deploy, change the scheduler, change Worker configuration, access subscribers, or send notifications.
 

@@ -115,7 +115,7 @@ notification was performed.
   no Camp Ellis threshold or tide departure is derived.
 ## Evidence and tests
 
-Focused Campaign III tests: 53 tests passed across 48 Python historical,
+Focused Campaign III tests: 56 tests passed across 51 Python historical,
 archive, verification, wave, GIS, river and platform contracts plus 5 Node
 control tests. Platform JavaScript syntax
 checks passed. The live artifact build passed and captured 240 CO-OPS observations
@@ -126,7 +126,7 @@ focus and camera failure isolation; screenshots are retained under
 `docs/campaign-3/evidence/`.
 The reusable command is `tests/platform_smoke.py`.
 
-The complete deterministic and artifact stages are now green: 309 Python tests,
+The complete deterministic and artifact stages are now green: 310 Python tests,
 261 Node tests, syntax, and SacoCast artifact verification. The local browser
 stage passed tide/briefing, responsive/accessibility, alerts, Camp Ellis,
 coastal intelligence, push, and location/marine suites. Map and EastCast remain
@@ -144,8 +144,8 @@ station or fabricated value.
 
 ## Resource and release status
 
-Recurring cost remains $0. The corrected platform publication contains 22
-SHA-256-covered datasets (`841cb5d71ac16ba5`). The artifact has no production target and no new
+Recurring cost remains $0. The corrected platform publication contains 23
+SHA-256-covered datasets (`2897a4eb68af1d5c`). The artifact has no production target and no new
 service, domain, Worker/D1, subscriber, or schedule. The protected acceptance
 cohort remains intact. Campaign III continues with WP08 integrated validation
 and WP09 naming research complete; WP10 independent review has passed its local

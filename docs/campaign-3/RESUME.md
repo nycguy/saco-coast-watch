@@ -157,15 +157,22 @@ parameter-00065, statistic-00011, six-minute, `ft`, Provisional observations
 were captured in `data/usgs-camp-ellis.json`. The sample retains coordinates,
 site type, coverage dates, Eastern/DST behavior and NAVD88 site-altitude datum;
 the gage-height measurement datum remains unmapped to MLLW. The independent
-platform has a source-native provisional local-gage card in its 22-dataset
+platform has a source-native provisional local-gage card in its 23-dataset
 immutable publication; UNE itself remains access-blocked with zero UNE
 observations. Raw connector response bytes were not retained, so this is bounded
 normalized evidence, not a complete USGS archive.
 
+The same OGC source also supplied bounded ten-record samples for the January
+10–14, 2024 and December 20–25, 2022 windows. They are retained in
+`data/usgs-camp-ellis-event-samples.json` and surfaced when the matching
+historical event is selected. Both samples are approved source-native gage
+height in feet; neither is converted to MLLW, used as a flood threshold, or
+treated as a complete event archive or forecast-verification cohort.
+
 Trust-boundary review corrected invalid qualified numerics, malformed CSV row
 handling, incomplete USGS metadata acceptance, publication identity checking,
 raw-hash validation, duplicate/path-unsafe station handling and total bundle
-resource bounds. The full deterministic suite is 309 Python tests and the
+resource bounds. The full deterministic suite is 310 Python tests and the
 platform smoke passes all six requested widths.
 
 Exact next task: acquire source-identified UNE station metadata and one

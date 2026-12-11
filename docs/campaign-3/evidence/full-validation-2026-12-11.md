@@ -2,7 +2,7 @@
 
 ## Deterministic and artifact stages
 
-- `python3 -m unittest discover -s tests -q`: **309 tests passed** after adding
+- `python3 -m unittest discover -s tests -q`: **310 tests passed** after adding
   the source-preserving UNE ingestion, USGS Camp Ellis contract, and shared UNE
   publication-boundary tests. The prescribed pinned-browser stage remains
   unavailable at its missing executable path.
@@ -117,7 +117,7 @@ documented OGC API were separately reachable through the approved public
 web-fetch path.
 The synthetic UNE ingestion contract suite passed five tests covering DST
 offset preservation, UTC normalization, QC qualification, duplicate conflicts,
-missing flags and byte limits. The platform artifact now contains 22 datasets;
+missing flags and byte limits. The platform artifact now contains 23 datasets;
 its UNE record is explicitly access-blocked with zero UNE observations.
 
 WP18 USGS partner capture: the USGS page supplied the Camp Ellis station name,
@@ -131,14 +131,21 @@ sample is in `data/usgs-camp-ellis.json`, shown in the platform as a bounded
 source-native local-gage card, and is not converted to MLLW or assigned a flood
 threshold.
 
+The same OGC API returned ten `Approved` source-native records in each bounded
+January 10–14, 2024 and December 20–25, 2022 query. The first ten six-minute
+records were retained in `data/usgs-camp-ellis-event-samples.json` and are
+shown when the matching inherited event is selected. They are explicitly not a
+complete event archive, not a Portland-compatible MLLW series, and not a
+forecast-verification cohort.
+
 WP18 UNE continuation: `scripts/une_usgs.py` now provides a source-native,
 fail-closed NWIS contract for site `432742070225401`, preserving variable codes,
 units, qualifiers, offset-to-UTC timestamps and source metadata when a permitted
 payload is supplied. `scripts/une_publication.py` provides the shared candidate
 publication boundary: one bounded dataset per station, explicit product-local
 namespace, source-health isolation, SHA-256 manifest verification and a
-whole-bundle tamper check. Its focused UNE suite now has 17 contract tests (7
-ingestion, 3 USGS, 5 publication and 2 manifest tests). The USGS evidence is a
+whole-bundle tamper check. Its focused UNE suite now has 18 contract tests (7
+ingestion, 3 USGS, 5 publication and 3 manifest tests). The USGS evidence is a
 bounded normalized sample; no raw connector response was retained, and no UNE
 bytes or permissions were acquired.
 

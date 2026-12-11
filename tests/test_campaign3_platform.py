@@ -32,6 +32,8 @@ class Campaign3PlatformTests(unittest.TestCase):
                 self.assertTrue((output / relative).is_file(), relative)
             for relative in ("data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/forecast-archive.json", "data/forecast-verification.json", "data/geographic-context.json", "data/river-context.json", "data/camera-status.json", "data/source-register.json", "data/historical-storms.json"):
                 self.assertIn(relative, manifest["datasets"], relative)
+            for relative in ("data/map-layers/mgs-shoreline-saco-bay.geojson", "data/map-layers/anz154-marine-zone.geojson"):
+                self.assertIn(relative, manifest["datasets"], relative)
             saco = json.loads((output / "data/regions/saco-bay.json").read_text(encoding="utf-8"))
             self.assertEqual(saco["water_level"]["status"], "unavailable")
             self.assertIn("coastal-intelligence-platform", (output / "push-sw.js").read_text())
@@ -41,6 +43,7 @@ class Campaign3PlatformTests(unittest.TestCase):
             self.assertEqual(archive["run_count"], 1)
             self.assertEqual(verification["coverage"]["matched_pair_count"], 0)
             self.assertEqual(verification["display_status"], "insufficient_sample")
+            self.assertEqual(json.loads((output / "data/wave-intelligence.json").read_text(encoding="utf-8"))["applicable_region_ids"], ["saco-bay"])
             context = json.loads((output / "data/geographic-context.json").read_text(encoding="utf-8"))
             self.assertEqual(len(context["beach_comparisons"]), 10)
             self.assertEqual(context["layers"]["historical_shorelines"]["feature_count"], 4)

@@ -123,11 +123,12 @@ def build(output: Path, *, offline: bool = False, now: dt.datetime | None = None
     registry = json.loads((ROOT / "data/regions/v1.json").read_text(encoding="utf-8"))
     shutil.copy2(ROOT / "data/regions/v1.json", output / "data/regions/v1.json")
     wave_path = output / "data/wave-intelligence.json"
-    guidance = {"schema_version": 1, "status": "unavailable", "generated_at": iso(now), "source": {"provider": "National Weather Service", "url": NWS_GRID, "grid_id": "GYX/70,49"}, "lanes": [], "unsupported_fields": ["wave_height", "wave_period", "wave_direction", "primary_swell_height", "primary_swell_direction", "wind_wave_height", "wind_wave_period", "wind_wave_direction"], "reason": "not captured in this bounded build", "limitations": "Native coastal-grid guidance only; no beach transformation."}
+    guidance = {"schema_version": 1, "status": "unavailable", "generated_at": iso(now), "source": {"provider": "National Weather Service", "url": NWS_GRID, "grid_id": "GYX/70,49"}, "applicable_region_ids": ["saco-bay"], "lanes": [], "unsupported_fields": ["wave_height", "wave_period", "wave_direction", "primary_swell_height", "primary_swell_direction", "wind_wave_height", "wind_wave_period", "wind_wave_direction"], "reason": "not captured in this bounded build", "limitations": "Native coastal-grid guidance only; no beach transformation."}
     if not offline:
         try:
             from build_wave_intelligence import parse
             guidance = parse(fetch_json(NWS_GRID), now)
+            guidance["applicable_region_ids"] = ["saco-bay"]
         except Exception as exc:
             guidance["reason"] = type(exc).__name__ + ": " + str(exc)[:160]
     wave_path.write_text(json.dumps(guidance, indent=2) + "\n", encoding="utf-8")
@@ -179,7 +180,9 @@ def build(output: Path, *, offline: bool = False, now: dt.datetime | None = None
         snapshot = {"schema_version": 1, "region_id": region["id"], "retrieved_at": iso(now), "water_level": coops_snapshot(region, now, offline=offline), "wave": ndbc_snapshot(region, now, offline=offline), "limitations": region["limitations"]}
         (output / f"data/regions/{region['id']}.json").write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8")
     datasets = {}
-    for path in sorted((output / "data").rglob("*.json")):
+    for path in sorted((output / "data").rglob("*")):
+        if path.suffix.lower() not in {".json", ".geojson"}:
+            continue
         relative = path.relative_to(output).as_posix()
         datasets[relative] = {"path": relative, "bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "max_bytes": MAX_BYTES}
     manifest = {"protocol": "immutable-local-v1", "product_id": "coastal-intelligence-platform", "product_display_name": "Coastal Intelligence Platform", "publication_id": hashlib.sha256((iso(now) + json.dumps(datasets, sort_keys=True)).encode()).hexdigest()[:16], "published_at": iso(now), "datasets": datasets, "failure_isolation": "Each region and optional source has an independent status; a failed source cannot activate unverified bytes from another dataset.", "release_boundary": "development-only; no production target"}

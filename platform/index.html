@@ -41,7 +41,8 @@
     <section class="panel" aria-labelledby="historyHeading">
       <div class="section-heading"><div><p class="eyebrow">Observed series</p><h2 id="historyHeading">Recent water-level history</h2></div><span class="badge" id="historyStatus">Unavailable</span></div>
       <p id="historySummary" class="muted">Loading station observations…</p>
-      <div id="historyChart" class="history-chart" role="img" aria-label="Recent observed water levels"></div>
+      <div id="historyChart" class="history-chart" aria-label="Recent observed water levels"></div>
+      <div id="historyAccessibleData" class="sr-only"></div>
       <p class="limitation">This bounded view is an observed NOAA CO-OPS gauge series in station-native MLLW. Wave, wind, pressure, river, and beach values are not reconstructed from it.</p>
     </section>
 
@@ -57,7 +58,8 @@
       <div class="section-heading"><div><p class="eyebrow">Observed event library</p><h2 id="stormsHeading">Historical storms</h2></div><span class="badge" id="stormsStatus">Unavailable</span></div>
       <label>Event<select id="stormSelect"></select></label>
       <p id="stormSummary" class="muted">Loading historical event library…</p>
-      <div id="stormChart" class="history-chart" role="img" aria-label="Historical storm observed water levels and departures"></div>
+      <div id="stormChart" class="series-list" aria-label="Historical storm observed series"></div>
+      <div id="stormAccessibleData" class="sr-only"></div>
       <div id="stormImpacts" class="comparison-list"></div>
       <p class="limitation">Observed water, astronomical predictions, and departures are kept as separate roles. Wave and river series remain unavailable for this capture; documented impacts are source-linked narratives, not local measurements.</p>
     </section>
@@ -65,6 +67,7 @@
     <section class="panel" aria-labelledby="geoHeading">
       <div class="section-heading"><div><p class="eyebrow">Geographic context</p><h2 id="geoHeading">Location intelligence</h2></div><span class="badge" id="geoStatus">Unavailable</span></div>
       <p id="geoSummary" class="muted">Loading authoritative geographic context…</p>
+      <svg id="geoMap" class="geo-map" viewBox="0 0 400 220" role="img" aria-label="Historical shoreline and official marine-zone geometry"></svg>
       <div id="beachComparisons" class="comparison-list"></div>
       <p class="limitation">Shoreline geometry is historical context, not validated wave exposure. Missing structures, bathymetry and local orientation are unavailable; no beach hazard score is derived.</p>
     </section>

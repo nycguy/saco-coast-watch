@@ -128,6 +128,8 @@ def normalize_nws_grid(payload: dict, raw: bytes, source_url: str, retrieved_at:
         "source_url": source_url,
         "raw_sha256": hashlib.sha256(raw).hexdigest(),
         "variable": field,
+        "source_identity": "National Weather Service|" + source_url,
+        "station_identity": geography_id,
         "provenance": {"provider": "National Weather Service", "retrieved_at": iso(retrieved_at), "parser": "forecast_archive.normalize_nws_grid"},
     }
 

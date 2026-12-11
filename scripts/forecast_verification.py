@@ -36,6 +36,16 @@ def compatible(forecast: dict, observation: dict) -> tuple[bool, str]:
     for field in ("geographic_id", "variable", "unit", "vertical_datum"):
         if forecast.get(field) != observation.get(field):
             return False, f"{field}_mismatch"
+    forecast_source = forecast.get("source_identity") or forecast.get("provenance", {}).get("provider")
+    observation_source = observation.get("source_identity") or observation.get("source")
+    if not isinstance(forecast_source, str) or not forecast_source.strip():
+        return False, "forecast_source_identity_missing"
+    if not isinstance(observation_source, str) or not observation_source.strip():
+        return False, "observation_source_identity_missing"
+    if not isinstance(forecast.get("station_identity") or forecast.get("geographic_id"), str):
+        return False, "forecast_station_identity_missing"
+    if not isinstance(observation.get("station_id"), str) or not observation["station_id"].strip():
+        return False, "observation_station_identity_missing"
     if observation.get("quality_status") in {"bad", "reject", "missing"}:
         return False, "observation_quality_excluded"
     return True, "compatible"
@@ -88,11 +98,11 @@ def verify(forecasts: list[dict], observations: list[dict], *, tolerance_minutes
             if lead_hours < 0:
                 rejection_counts["negative_lead"] += 1
                 continue
-            pairs.append({"run_id": run.get("run_id"), "product_id": run.get("product_id"), "issued_at": issued.isoformat().replace("+00:00", "Z"), "valid_at": valid_at.isoformat().replace("+00:00", "Z"), "valid_end": valid_end.isoformat().replace("+00:00", "Z"), "observed_at": observed_at.isoformat().replace("+00:00", "Z"), "lead_hours": round(lead_hours, 3), "lead_bin": lead_bin(lead_hours), "forecast_value": float(forecast_value), "observation_value": float(observation.get("value")), "station_id": observation.get("station_id")})
+            pairs.append({"run_id": run.get("run_id"), "product_id": run.get("product_id"), "issued_at": issued.isoformat().replace("+00:00", "Z"), "valid_at": valid_at.isoformat().replace("+00:00", "Z"), "valid_end": valid_end.isoformat().replace("+00:00", "Z"), "observed_at": observed_at.isoformat().replace("+00:00", "Z"), "lead_hours": round(lead_hours, 3), "lead_bin": lead_bin(lead_hours), "forecast_value": float(forecast_value), "observation_value": float(observation.get("value")), "forecast_source_identity": run.get("source_identity") or run.get("provenance", {}).get("provider"), "observation_source_identity": observation.get("source_identity") or observation.get("source"), "forecast_station_identity": run.get("station_identity") or run.get("geographic_id"), "station_id": observation.get("station_id")})
     by_bin = {}
     for label in sorted({pair["lead_bin"] for pair in pairs}):
         by_bin[label] = _metrics([pair for pair in pairs if pair["lead_bin"] == label])
     independent_days = len({pair["valid_at"][:10] for pair in pairs})
     overall = _metrics(pairs)
     qualification = "insufficient_sample" if independent_days < minimum_independent_days else "exploratory_review_required"
-    return {"schema_version": 1, "status": "available" if pairs else "collecting", "display_status": qualification, "coverage": {"forecast_run_count": len(forecasts) if isinstance(forecasts, list) else 0, "eligible_run_count": eligible_runs, "observation_count": len(observations) if isinstance(observations, list) else 0, "matched_pair_count": len(pairs), "independent_day_count": independent_days, "rejection_counts": dict(sorted(rejection_counts.items()))}, "metrics": {"overall": overall, "by_lead_bin": by_bin}, "pairs": pairs, "limitations": "Pairs require matching geography, variable, unit, vertical datum and quality. Exploratory metrics are not operational forecast accuracy; serial hourly pairs are not independent samples."}
+    return {"schema_version": 1, "status": "available" if pairs else "collecting", "display_status": qualification, "coverage": {"forecast_run_count": len(forecasts) if isinstance(forecasts, list) else 0, "eligible_run_count": eligible_runs, "observation_count": len(observations) if isinstance(observations, list) else 0, "matched_pair_count": len(pairs), "independent_day_count": independent_days, "rejection_counts": dict(sorted(rejection_counts.items()))}, "metrics": {"overall": overall, "by_lead_bin": by_bin}, "pairs": pairs, "limitations": "Pairs require source identity, station identity, geography, variable, unit, vertical datum and quality. Exploratory metrics are not operational forecast accuracy; serial hourly pairs are not independent samples."}

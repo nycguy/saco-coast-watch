@@ -35,7 +35,8 @@ def main() -> int:
         assert page.locator("#riverStatus").inner_text() == "Unavailable"
         assert "HTTP 403" in page.locator("#riverSummary").inner_text()
         assert "captured frames unavailable" in page.locator("#cameraStatus").inner_text()
-        assert "11 datasets" in page.locator("#resourceStatus").inner_text()
+        assert "13 datasets" in page.locator("#resourceStatus").inner_text()
+        assert page.locator("#geoMap path").count() > 0
         assert page.locator("#waveValue").inner_text() == "Unavailable"
         assert "2 independently failed source dataset(s)" in page.locator("#sourceRegister").inner_text()
         assert page.locator("#regionSelect option").count() == 2
@@ -43,6 +44,7 @@ def main() -> int:
             page.screenshot(path=str(args.output_dir / "platform-390.png"), full_page=True)
         page.select_option("#regionSelect", "new-hampshire-seacoast")
         assert "Seavey Island" in page.locator("#regionMeta").inner_text()
+        assert page.locator("#waveStatus").inner_text() == "Unavailable for selected region"
         if args.output_dir:
             page.screenshot(path=str(args.output_dir / "platform-new-hampshire-390.png"), full_page=True)
         page.set_viewport_size({"width": 1440, "height": 1000})

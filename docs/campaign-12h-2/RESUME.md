@@ -6,7 +6,7 @@ Baseline is cumulative commit `88a41706920bab39c8def122da8410c8434c2045`, verifi
 
 ## Exact next task
 
-WP01 and WP02 are complete as development implementations. A real NWS GYX/70,49 wave-height response is durably captured in `evidence/forecast-archive.json`; it is structurally valid but late and explicitly ineligible, so it is not misrepresented as continuous archival or accuracy evidence. The next task is WP03: expand the historical event library with authoritative compact records and fixed-window comparisons, preserving roles and limitations.
+WP01 and WP02 are complete as development implementations. WP03 expanded the seed to seven source-backed events, including January 2018 and January 2024, with real CO-OPS Portland hashes and source-linked cards. The next task is WP04: populate a compact authoritative GIS shoreline/context subset, validate geometry/CRS/roles/rights/budgets, and preserve the distinction between historical geometry and hazard forecasting.
 
 ## Release restrictions
 

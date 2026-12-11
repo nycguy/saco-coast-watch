@@ -83,3 +83,14 @@ Water-level alerts checkbox by keyboard, and injected a 503 camera dataset
 failure. The publication remained usable and only camera freshness degraded.
 The WP06 refresh displayed River Conditions as `Unavailable` with the USGS
 HTTP 403 source reason and no zero-valued observations.
+
+WP13 refresh: the artifact contains 17 datasets with publication
+`8792bd9e41396da0` and 1,337,228 dataset bytes. A separate Cape Cod historical
+library contains four Woods Hole 8447930 event windows with observed water,
+hourly astronomical predictions, departures, pressure and wind where available.
+A separate 12-record CO-OPS Woods Hole high/low prediction dataset is rendered
+as astronomical prediction only. The platform smoke passed with Cape Cod
+selected, showing the Woods Hole gauge, next astronomical tide, four-event
+historical status and source-native regional wave guidance. No Portland
+thresholds, Saco Bay GIS, Cornish river records or unrelated wave station values
+were transferred.

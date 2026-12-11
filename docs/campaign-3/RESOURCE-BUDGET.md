@@ -8,10 +8,15 @@ are retained per product. The artifact has no visitor-side API fan-out: it
 reads one immutable local bundle and stores only a product-scoped last-known-
 good copy.
 
-The corrected WP02/WP03/WP04/WP06/WP07/WP11/WP12 artifact contains fifteen
-publication datasets (thirteen JSON plus two GeoJSON layers) and a 16-character
-publication identifier (`406876ed7bb027fd`), totaling 833,753 dataset bytes.
-Its historical library is 624,412 bytes: each of four events has
+The corrected WP02/WP03/WP04/WP06/WP07/WP11/WP12/WP13 artifact contains
+seventeen publication datasets (fifteen JSON plus two GeoJSON layers) and a
+16-character publication identifier (`8792bd9e41396da0`), totaling 1,337,228
+dataset bytes. The added Cape Cod historical cohort is source-native and
+station-specific rather than a copy of the Portland library; the added tide
+dataset is explicitly astronomical prediction, not observation or flood
+forecast.
+The Portland historical library is 624,412 bytes and the Cape Cod library is
+501,613 bytes: each of the eight events has
 192 water levels, 96 hourly tide predictions, 192 departures and 192 pressure
 records; wind is present for three events. NDBC/NCEI/NERACOOS and USGS probes
 returned HTTP 403 and remain unavailable. No retry loop, paid service,

@@ -69,7 +69,7 @@ notification was performed.
 - Bounded naming research ranks CoastSignal, CoastAtlas, ShoreCurrent, ShoreLens
   and CoastBeacon. CoastIQ and ShoreCast are excluded; no rename or domain
   purchase was made. The GitHub collision checks are not trademark clearance.
-- The independent WP10 challenge review passed twelve repository checks covering
+- The independent WP10 challenge review passed thirteen repository checks covering
   immutable publication integrity, production boundaries, TLS posture,
   accessibility semantics, scientific role separation, failure isolation and
   release restrictions. Its explicit limitations remain in
@@ -82,6 +82,11 @@ notification was performed.
   publication with native height, period, secondary period and wind-wave lanes.
   It is source-native model guidance, not buoy observation or beach
   transformation, and remains isolated from the GYX/Saco publication.
+- Cape Cod now has a separate four-event Woods Hole 8447930 historical storm
+  cohort with observed water, astronomical tide, departures, pressure and wind
+  where available. Twelve NOAA CO-OPS high/low predictions are published as a
+  separately identified astronomical-prediction dataset; no Portland threshold
+  or Saco Bay historical record is transferred.
 ## Evidence and tests
 
 Focused Campaign III tests: 34 tests passed across 29 Python historical,
@@ -113,8 +118,8 @@ station or fabricated value.
 
 ## Resource and release status
 
-Recurring cost remains $0. The corrected platform publication contains 15
-SHA-256-covered datasets (`406876ed7bb027fd`). The artifact has no production target and no new
+Recurring cost remains $0. The corrected platform publication contains 17
+SHA-256-covered datasets (`8792bd9e41396da0`). The artifact has no production target and no new
 service, domain, Worker/D1, subscriber, or schedule. The protected acceptance
 cohort remains intact. Campaign III continues with WP08 integrated validation
 and WP09 naming research complete; WP10 independent review has passed its local

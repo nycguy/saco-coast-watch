@@ -74,10 +74,20 @@ also has a separate immutable NWS BOX/91,66 guidance dataset with native wave
 height, period, secondary period and wind-wave lanes. These are model-grid
 fields, not buoy observations or beach transformation.
 
-Exact next task: execute WP13 stretch historical regional context. Probe
-bounded NOAA CO-OPS tide predictions and official Cape Cod marine-zone paths,
-integrate only source-identified records, run focused tests, update the
-registers, commit and push; do not stop at this checkpoint.
+WP13 is checkpointed in `1e355aea6799a48d3c666072852ec3dd2a1b97e5`. Cape Cod
+now has a separate four-event Woods Hole 8447930 historical cohort with
+observed water, astronomical predictions, departures, pressure and wind where
+available, plus the separate 12-record NOAA CO-OPS astronomical tide dataset.
+The UI uses the Cape library only for Cape Cod, retains station identity and
+datum, and does not transfer Portland thresholds or Saco Bay context.
+
+Exact next task: execute WP14 stretch coastal context. Probe bounded official
+Cape Cod marine-zone geometry, integrate it only if source identity, region
+applicability, display semantics and the mobile artifact budget remain clear,
+then run focused tests, update the registers, commit and push. If the source
+is unavailable or semantically unsuitable, record that exact gap and continue
+with shared publication, failure isolation, accessibility and reliability
+backlog; do not stop at this checkpoint.
 
 The durable WP02 library is `data/historical-storms.json`: four Portland
 8418150 event windows with observed water, hourly astronomical predictions,

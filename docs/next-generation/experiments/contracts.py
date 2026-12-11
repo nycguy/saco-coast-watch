@@ -14,8 +14,8 @@ def measurement(r,now):
  else:
   if not r.get('reason'):raise ValueError('status reason required')
  if r['variable'] in VARIABLES and (r['unit'],r['vertical_datum'])!=VARIABLES[r['variable']]:raise ValueError('unit/datum identity')
- if r['kind']=='official_forecast' and r['issued_at'] is None:raise ValueError('forecast issue absent')
- if r['kind']=='observation' and timestamp(r['valid_at'])>timestamp(now)+dt.timedelta(minutes=5):raise ValueError('future observation')
+ if r['status']=='available' and r['kind']=='official_forecast' and r['issued_at'] is None:raise ValueError('forecast issue absent')
+ if r['kind']=='observation' and r['valid_at'] is not None and timestamp(r['valid_at'])>timestamp(now)+dt.timedelta(minutes=5):raise ValueError('future observation')
  if not r['geographic_id']:raise ValueError('geography absent')
  return r
 
@@ -34,9 +34,9 @@ def fixed_lead_pairs(runs,observations,lead_hours,cohort_start,cohort_end):
    if not timestamp(cohort_start)<=valid<timestamp(cohort_end) or (valid-issue).total_seconds()!=lead_hours*3600:continue
    if timestamp(run['first_captured_at'])>valid or run['capture_kind']!='realtime':continue
    o=obs.get(p['valid_at'])
-   if not o or any(run[k]!=o[k] for k in ['variable','geographic_id','unit','vertical_datum']):continue
+   if not o or o.get('status')!='available' or any(run[k]!=o[k] for k in ['variable','geographic_id','unit','vertical_datum']):continue
    if p['value'] is None or o['value'] is None:continue
    if not all(isinstance(v,(float,int)) and not isinstance(v,bool) and math.isfinite(v) for v in [p['value'],o['value']]):continue
-   out.append({'valid_at':p['valid_at'],'issued_at':run['issued_at'],'forecast':p['value'],'observed':o['value'],'lead_hours':lead_hours})
+   out.append({'product_id':run['product_id'],'run_id':run['run_id'],'valid_at':p['valid_at'],'issued_at':run['issued_at'],'forecast':p['value'],'observed':o['value'],'lead_hours':lead_hours})
  # One forecast for each predeclared issue/valid identity, avoiding duplicate capture weighting.
- return list({(r['issued_at'],r['valid_at']):r for r in out}.values())
+ return list({(r['product_id'],r['run_id'],r['issued_at'],r['valid_at']):r for r in out}.values())

@@ -1,3 +1,5 @@
+> First-cohort analysis retained for provenance. Current decisions, corrected findings and release gates are in [completion/29-Final-Executive-Decision-Report.md](completion/29-Final-Executive-Decision-Report.md) and the completion package.
+
 # Unified Coastal Outlook and Marine Intelligence
 
 Use UTC internally and America/New_York for labels, including repeated DST hours with offsets. Default next 72 hours, expanded past 24 hours and 7/14-day tide-only views. Each series stops at its actual horizon. No extrapolation or zero-filling.

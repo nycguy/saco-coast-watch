@@ -1,3 +1,5 @@
+> First-cohort analysis retained for provenance. Current decisions, corrected findings and release gates are in [completion/29-Final-Executive-Decision-Report.md](completion/29-Final-Executive-Decision-Report.md) and the completion package.
+
 # Flood Mapping and Compound Flooding
 
 Current alert polygons are official warning coverage, not inundation. FEMA NFHL is regulatory probability/hazard information, not today's expected extent. Historical documented extent is an observation/report layer with event/source uncertainty. NOAA sea-level scenarios are potential planning scenarios, not an event forecast. Each requires separate legend and toggle; do not use identical fills without semantics.

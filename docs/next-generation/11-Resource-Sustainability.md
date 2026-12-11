@@ -1,3 +1,5 @@
+> First-cohort analysis retained for provenance. Current decisions, corrected findings and release gates are in [completion/29-Final-Executive-Decision-Report.md](completion/29-Final-Executive-Decision-Report.md) and the completion package.
+
 # Zero-Cost Resource Model — Planning Bounds
 
 Model assumptions are in resource-model.csv; these are estimates, not measured account usage. Current source has routine 10-minute refresh (144/day), 15-minute history (96/day), 15-minute health (96/day), with dispatch/dedup effects; count actual jobs and avoid multiplying all triggers as full acquisitions. A 79-second full-routine median from operational records implies 189.6 runner-min/day for 144 runs, before due/history/health overhead. Public standard runners have documented free use; this does not make storage, traffic or abusive scheduling unlimited.

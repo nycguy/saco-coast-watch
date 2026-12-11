@@ -1,18 +1,7 @@
-# Assignment Completion Coverage
+# Completion Coverage and Evidence Boundaries
 
-This checkpoint partially addresses A–U. It does not satisfy all31 mandatory deliverables. The following items are **incomplete**, not silently omitted:
+The first-pass gap list is preserved in Git history. All31original deliverable categories now map to concrete artifacts in [deliverables-31.csv](completion/deliverables-31.csv). This is design/accounting closure, not proof that every proposed capability is scientifically or operationally ready.
 
-- Exhaustive screen/card/dialog/notification inventory and severe-event/mobile/offline production audit.
-- Comprehensive competitors, research systems and pinned open-source license/maintenance review.
-- Catalog completion for NCEI/OFS/NWC/waves/NDFD/NHC/NERACOOS/USGS/3DEP/Digital Coast/FEMA/Maine/municipal sources, repeat availability, spatial resolution, datums, CORS and rights.
-- Actual authoritative shoreline geometry, bathymetry and defensible differentiated location profiles.
-- Forecast-wave subset and independent scientific validation, spectral moment calculations and calibrated coincidence windows.
-- Defensible geospatial map prototype and local official forecast-extent coverage determination.
-- Repeated current river acquisition/pagination validation, historical coincident events and monitoring/model requirements with local evidence. One bounded current query succeeded; see targeted findings.
-- Historical dossiers beyond January2024 and statistically eligible forecast verification records.
-- Programmatic beach monitoring metadata, rights-cleared actual-frame playback prototype, notification volume replay.
-- Alternative UI task comparison, complete feature prototype fidelity, screen-reader/contrast/zoom/performance/offline loading tests and physical iPhone behavior.
-- Fully elaborated per-capability requirements, quantitative weighted prioritization, measured account-wide resource usage and31 standalone final deliverables.
-- Complete independent second-pass scientific/architecture/product/UI review and consistency resolution.
+S1 existing-data discovery/copy changes can proceed into separately authorized implementation. Source/datum/rights/calibration/free-account/headroom/manualaccessibility gates are explicit in readiness; blocked advanced capabilities do not delay independent releases. Commercial proprietaryUX, physicaliPhone/screenreader testing and external expert certification are not claimed. The six-perspective challenge was a separate internal pass, not six external reviewers.
 
-Next action details are in CHECKPOINT.json. Completed artifacts are a starting evidence package, not a substitute for these tasks. No production implementation or deployment is authorized by this work.
+See final executive report, readinessv2 and checkpoint for exact completion scope and remaining conditions. No production deployment,workflowdispatch,subscriptionchange or notification was performed.

@@ -1,3 +1,5 @@
+> First-cohort analysis retained for provenance. Current decisions, corrected findings and release gates are in [completion/29-Final-Executive-Decision-Report.md](completion/29-Final-Executive-Decision-Report.md) and the completion package.
+
 # Coastal Location Profiles
 
 Proposed locations: Camp Ellis, Ferry Beach, Kinney Shores, Bay View, Ocean Park, Old Orchard Beach, Pine Point. Biddeford Pool and Hills Beach are adjacent research candidates with distinct shoreline/river-mouth applicability; do not silently fold them into Saco Bay assumptions.

@@ -1,3 +1,5 @@
+> First-cohort analysis retained for provenance. Current decisions, corrected findings and release gates are in [completion/29-Final-Executive-Decision-Report.md](completion/29-Final-Executive-Decision-Report.md) and the completion package.
+
 # Historical Intelligence and Forecast Verification
 
 Actual durable archive retrieved: 176 realtime snapshots and a backfill summary reporting 27 reconstructed cycles out of 28 attempted. Its complete response is about 12.5 MB. Current snapshots retain water peaks/high tides rather than complete issued point forecasts. A reconstructed-cycle count alone cannot establish eligible forecast-observation pairs.

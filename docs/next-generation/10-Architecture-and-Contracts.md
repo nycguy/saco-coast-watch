@@ -1,3 +1,5 @@
+> First-cohort analysis retained for provenance. Current decisions, corrected findings and release gates are in [completion/29-Final-Executive-Decision-Report.md](completion/29-Final-Executive-Decision-Report.md) and the completion package.
+
 # Technical Architecture and Data Contracts
 
 Preserve static Pages shell, browser-direct NOAA/NWS requests, Cloudflare Cron dispatcher, GitHub repository-dispatch backup, independent data-delivery branch, immutable commit revisions, SHA-256 validation, atomic browser activation and whole-publication LKG. Keep durable coastal-history and ops-validation independent. Worker/D1 remain notifications/control only; no per-visitor all-source proxy.

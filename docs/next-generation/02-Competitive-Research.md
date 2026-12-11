@@ -1,3 +1,5 @@
+> First-cohort analysis retained for provenance. Current decisions, corrected findings and release gates are in [completion/29-Final-Executive-Decision-Report.md](completion/29-Final-Executive-Decision-Report.md) and the completion package.
+
 # Competitive Research — Partial Evidence
 
 Government products win on authority and transparent applicability; SacoCast should win on cross-source coastal interpretation and fixed-window changes. NOAA inundation dashboards offer station context, NWS Gray supplies local official forecasts, NDBC provides observations, NERACOOS/WebCOOS provides regional sensing/imagery, Digital Coast offers planning layers. Surf and tide applications compete on fast mobile task completion, but their proprietary local wave transformations cannot be assumed reproducible or freely redistributable.

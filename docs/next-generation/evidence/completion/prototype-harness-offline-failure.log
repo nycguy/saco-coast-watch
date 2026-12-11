@@ -1,0 +1,22 @@
+BROWSER_LAUNCH {"browser": "Playwright-managed Chromium", "executable": "/home/agent/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome", "headless": true, "launchTimeoutMs": 30000, "playwrightVersion": "1.60.0", "python": "/tmp/sacocast-research-venv/bin/python", "suite": "completion-prototype"}
+BROWSER_LAUNCHED {"browser": "Playwright-managed Chromium", "browserVersion": "148.0.7778.96", "executable": "/home/agent/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome", "headless": true, "launchTimeoutMs": 30000, "playwrightVersion": "1.60.0", "python": "/tmp/sacocast-research-venv/bin/python", "suite": "completion-prototype"}
+127.0.0.1 - - [11/Dec/2026 01:30:51] "GET /?layout=tasks HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 01:30:51] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 01:30:51] "GET /shorelines.js HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 01:30:51] "GET /data.js HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 01:30:51] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 01:30:51] "GET /research-sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 01:30:51] code 404, message File not found
+127.0.0.1 - - [11/Dec/2026 01:30:51] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [11/Dec/2026 01:30:51] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 01:30:51] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 01:30:51] "GET /style.css HTTP/1.1" 304 -
+127.0.0.1 - - [11/Dec/2026 01:30:51] "GET /app.js HTTP/1.1" 304 -
+127.0.0.1 - - [11/Dec/2026 01:30:52] "GET /?layout=tasks HTTP/1.1" 304 -
+127.0.0.1 - - [11/Dec/2026 01:30:52] "GET /style.css HTTP/1.1" 304 -
+127.0.0.1 - - [11/Dec/2026 01:30:52] "GET /app.js HTTP/1.1" 304 -
+Traceback (most recent call last):
+  File "/workspace/saco-coast-watch/docs/next-generation/experiments/completion_browser.py", line 22, in <module>
+    page.reload();page.wait_for_function('navigator.serviceWorker.controller !== null');context.set_offline(True);page.reload();assert 'Offline' in page.locator('#connection').inner_text();context.set_offline(False)
+                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

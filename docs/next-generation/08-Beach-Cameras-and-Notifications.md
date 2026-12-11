@@ -1,3 +1,5 @@
+> First-cohort analysis retained for provenance. Current decisions, corrected findings and release gates are in [completion/29-Final-Executive-Decision-Report.md](completion/29-Final-Executive-Decision-Report.md) and the completion package.
+
 # Beach, Camera and Notification Strategy
 
 Beach conditions should be integrated into each location profile with a direct main-navigation entry, using seasonal content rather than a separate disconnected application. Summer: official advisory status with sample/publication time, regional water temperature, tide, official surf/rip guidance and sun exposure only where authoritative. Winter: coastal access context, cold water, wind/waves and cameras. Shoulder seasons must say monitoring may be seasonal. No recent sample, no reported advisory, and safe swimming are three different claims.

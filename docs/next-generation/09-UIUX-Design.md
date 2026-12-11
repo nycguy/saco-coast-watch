@@ -1,3 +1,5 @@
+> First-cohort analysis retained for provenance. Current decisions, corrected findings and release gates are in [completion/29-Final-Executive-Decision-Report.md](completion/29-Final-Executive-Decision-Report.md) and the completion package.
+
 # UI/UX Design and Prototype Scope
 
 Reviewed approved framework UI review and prior UI/UX Pro Max artifacts. The generated reference categorized the product as Agriculture/Farm Tech with a marketing showcase pattern; this is not evidence supporting operational coastal UX. No new external skill scripts executed.

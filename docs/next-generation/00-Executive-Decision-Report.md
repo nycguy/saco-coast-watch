@@ -1,40 +1,47 @@
-# Executive Decision Report — Research Checkpoint
+# Executive Decision Report
 
-This is a validated first research increment, **not the completed assignment or an implementation-ready blueprint**. Production source inspected: `bd2402c5986ec912743436f06ba32ed026f49992`. Framework reviewed: `4d4b7f0b022bd57490c76cf6db98484486ec91d0` (working checkout); v1.0.0 verified as `50e35ece6acbe0fd640d250a6dd18691b263b03f`. Review/recovery/UI skill files are unchanged between release and current checkout. No production changes, dispatches, subscriptions, or notifications were made.
+The research now supports a phased implementation blueprint with explicit scientific, source, rights and capacity gates. S1 can proceed into separately authorized implementation using existing data. Advanced local forecasts, unlimited notifications and continuous camera archives are not approved by this design. Production main, deployment, scheduling, reliability validation and subscribers remain untouched.
 
-## Findings that change the proposed scope
+## What should change?
 
-1. Preserve the static application and independent atomic publication architecture. Most proposed foundational features already exist. Improve contracts and discoverability before expanding sources.
-2. Give offshore sea state more prominence: 44007 height, period, direction and water temperature currently sit behind “More buoy measurements.” Do not translate these into beach surf height.
-3. Introduce a shared coastal time axis, preserving distinct lanes for Portland water, Camp Ellis total water, marine forecasts, point weather and official alerts. Keep the useful tide chart and calendar as focused views.
-4. Start location profiles with source applicability, official links and cameras. Defer quantitative local exposure until shoreline geometry and independent observations are validated.
-5. Add issued point-series retention before an accuracy dashboard. Existing peak summaries do not support fixed-lead error estimates.
-6. Treat beach monitoring and imagery rights as research gates. HTTP accessibility alone grants no redistribution permission.
-7. Reject property flood forecasts based on Portland levels or a terrain threshold. Retain official alert polygons with explicit non-inundation labels.
-8. Keep EastCast a regional companion. Share small source/time/alert utilities only after contract tests; regional radar and narratives should not displace Saco Bay tasks.
+Expose existing offshore sea-state measurements, simplify repeated explanations, distinguish source freshness from acquisition/integrity, and preserve useful detail through clearer task navigation. Replace full-page manual refresh only when bounded refresh and recovery remain reliable. Keep tide charts, tables, calendars, CSV, official warnings, camera controls and saved notification categories. Consolidate threshold explanations and move January 2024 references into sourced historical dossiers with contextual links. No existing subscribed category is deleted by assumption.
 
-## Initial answers to the owner's decisions
+## What should be added?
 
-Change: information hierarchy, data applicability and source states. Add: aligned outlook, issued-series archive, location profiles and marine text guidance. Delete: no existing capability yet qualifies for unconditional deletion. Consolidate repeated threshold descriptions and January 2024 references into shared accessible explanations and event dossiers; preserve contextual links. Move advanced weather and source details behind explicit navigation, preserving deep links.
+Add public location/source-applicability profiles, regional official marine text, a display-only unified outlook, searchable sourced history and upstream Cornish context. Build complete issued-series retention and archive health before forecast-accuracy statistics. Historical shoreline context is defensible with proxy/date labels; it is not forecast inundation. Keep EastCast as the regional companion at its existing URL and share small adapters only when independently testable.
 
-Validated recommendations: hyperlocal profiles, unified timeline, historical library, uncertain-data states and zero-cost incremental architecture. Substantially revised: location differentiation must begin as attribution, not invented local forecasts; camera time-lapse already exists in limited event form; accuracy needs new retention. Rejected: adding offshore wave height to water level, RR9 component decomposition, long-period swell use of RR9, bathtub property forecasts and unconditional all-clear from missing advisories.
+## Which science is defensible?
 
-Additional opportunities: acquisition contract testing that catches HTTP 200 HTML; a compact source-applicability matrix per location; forecast archive health reporting before skill scores; deployment-independent research artifact allowlists; explicit separation of event duration and captured coverage.
+Attributed Portland observations/tides/model guidance, exact Camp Ellis official RR9 guidance within its limitations, offshore buoy measurements, regional CWF forecasts and verified upstream observations are defensible with identity/time/unit/datum/quality contracts. Preserve Portland Minor 12.0, Moderate 13.0 and Major 14.0 ft MLLW. No tide/wave addition, invented RR9 components, regional-to-property transfer, or inferred safe swimming.
 
-Successfully acquired and semantically examined: CO-OPS Portland observations, tide predictions, datums and retrospective OFS; NDBC 44007 observations and spectrum files; NWS points, alerts, RR9 and coastal-waters text; complete durable SacoCast history and operational validation. Alternate unbounded USGS initially returned older records. A corrected time-bounded query then returned 96 provisional discharge and 96 stage samples for December 10 at Saco River at Cornish; upstream context only. A directory listing or service landing page is not a verified integration. See catalog for failures.
+Actual new evidence includes USGS pagination/bounds/empty/error tests; Cornish CNHM1 datum and unavailable forecast sentinel; Maine beach reference/site metadata; 552 MGS shoreline curves; 3DEP terrain metadata; direct NOAA spectral units and missing-value definition; adjacent/offshore NWS grid comparisons; NERACOOS bounded buoy samples and explicit free redistribution terms; 113 relevant NCEI records across four years and fixed-window Portland six-minute observations. The 2,093 spectral matches remain same-buoy numerical consistency, not independent shoreline validation.
 
-Scientifically defensible now: attributed observations, astronomical predictions, official point/zone guidance, fixed-window history, transparent time-aligned context. Uncertain: local wave transformations, calibrated coincidence severity, quantitative compound flood forecasts, property inundation. Keep Portland 12/13/14 ft MLLW thresholds unchanged.
+## What is ready, conditional or rejected?
 
-Recommended appearance: retain dark coastal palette and teal identity, compact current briefing followed by explicit task navigation and aligned outlook; diagrams and actual-data prototype are isolated below this directory. Prototype scenarios are labeled fixtures, not operational forecasts.
+Ready for implementation: S1 existing-data discovery, copy, source terminology and recovery improvements with preservation tests. Conditional: metadata profiles, original marine text, upstream river context, native-time outlook, sourced history and historical shoreline display. Technical gates remain for genuine issued forecast archival; no accuracy claims are supported by the currently established advance pairs. Current Maine advisory integration remains unverified; an apparently relevant advisory service was rejected because it covered Louisiana. Extended imagery retention needs permission. Energy flux, local exposure/runup, quantitative compound flooding and inundation need additional scientific validation. Portland-to-terrain property forecasts and unrestricted email/continuous Git imagery are not recommended.
 
-Zero-cost feasibility: small cached public metadata, attributed official text, compact point series and bounded history are plausible. Continuous camera archival and 10,000-user per-user proxy polling are not supported by the baseline model. Account-wide quotas and current terms require verification.
+## What should the next production release contain?
 
-Implement first only after reliability acceptance and separate owner authorization: improve hidden sea-state discovery and consistent source states, then archive contracts, then unified outlook. Initial planning envelope: 8–15 engineer-weeks for these foundations and bounded location/history/beach work, excluding scientific modeling, legal permissions, physical iPhone checks and owner review. This is a rough planning estimate, not a committed schedule.
+Only S1: visible existing offshore wave/period/direction/temperature context, compact shared explanations, clear source states and bounded refresh recovery. No new scheduler, forecast score, source service, subscriber migration or paid dependency. Prepared prompts specify modules, tests, deployment prerequisites and rollback, but were not executed. S2A, S4 and S5 can progress independently after their own gates; unresolved advanced research does not block S1.
 
-Owner decisions: imagery retention/permissions, email availability and daily volume caps, scope of location support, historical retention, and whether to pursue a calibrated nearshore/estuary research partnership. None authorize production implementation here.
+## What architecture and appearance are recommended?
 
-Outstanding risks: live feed discontinuities, short observational verification windows, rights, Git growth, quota exhaustion, mobile PWA behavior, misleading precision, and incomplete test coverage. **Do not proceed to the whole proposed implementation from this checkpoint.** Narrow low-risk capabilities still require their individual acceptance gates and subsequent production authorization.
+Preserve static GitHub Pages, browser-direct authoritative sources, Cloudflare dispatch, immutable independent publication, SHA-256 checks, atomic base activation, whole-publication LKG, separate durable history and Worker/D1 notifications. Optional packs require exact base compatibility and cannot break core data. No wholesale rewrite or per-user all-source Worker proxy.
 
-## Targeted Follow-Up
+Keep the dark coastal identity with compact current briefing, selected public location and task navigation. Two working alternatives support section navigation and task views. The latter is provisionally recommended by task walkthrough, pending real participant comparison. The prototype uses actual archived water series and historical geometry; all hazard messages are deterministic, labeled fixtures. Seventeen scenarios were tested across six widths and both layouts, including enlarged text and real local offline reload.
 
-See [15-Targeted-Findings.md](15-Targeted-Findings.md) for successful bounded river acquisition, actual NWS wave grid variables and spectral consistency tests. Earlier failed/unbounded requests remain evidence; they do not negate the follow-up success. These findings refine, but do not complete, the scientific acceptance gates.
+## Can it operate at $0?
+
+The bounded incremental design can fit conservative free-plan budgets when actual account headroom and hard stop mechanisms are verified. The full wish list at unrestricted 10,000-user traffic cannot be guaranteed: the storm scenario estimates 420 GB/month uncached or 120 GB with assumed caching, above the Pages soft reference. Unrestricted email, continuous camera retention and advanced models exceed demonstrated free capacity. Global request/row/write/mail/attempt/storage caps and priority degradation must be implemented before expanded delivery. No billing, trial or overage was activated.
+
+## Owner decisions and effort
+
+Decide the first-release scope, public location launch set, imagery rights/retention, email allocation, archive lifecycle, usability/device acceptance and whether to pursue a coastal/estuary research partnership. S1 is estimated at 5–8 engineer-days. The bounded seven-sprint envelope is 34–60 engineer-days excluding owner review, rights, scientific sampling and unresolved connector gates. Advanced modeling is unestimated research, not a hidden dependency.
+
+## Validation and remaining risks
+
+Pinned baseline: 194 Python tests, 248 Node tests, artifact/syntax and existing desktop/mobile browser suites passed. Research calculation/contract tests: 12 passed. Both prototype architectures passed 204 scenario-width-layout combinations plus interaction/offline assertions; live read-only checks covered six additional SacoCast/EastCast pages and dialogs. Eight schemas and actual-data examples were validated. The final consistency report records package checks.
+
+Principal risks are unsupported local precision, source changes, rights, short/sparse verification records, growing Git objects, quota amplification, mobile accessibility and notification capacity/fairness. Physical iPhone and real screen-reader testing were not performed. The six-perspective review was a separate internal critical pass, not external specialist certification or six independent reviewers. That distinction remains a limitation of independent validation, especially for advanced science.
+
+All 31 original deliverable categories are mapped to concrete artifacts. This provides a reviewable phased design with explicit blocked capabilities; it does not certify every proposed capability as production-ready or replace subsequent owner implementation/deployment authorization.

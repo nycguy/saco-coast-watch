@@ -1,3 +1,5 @@
+> First-cohort analysis retained for provenance. Current decisions, corrected findings and release gates are in [completion/29-Final-Executive-Decision-Report.md](completion/29-Final-Executive-Decision-Report.md) and the completion package.
+
 # Requirements, Testing and Roadmap
 
 All requirements below are proposals, not production authorization. RTM connects capability, evidence, experiment and acceptance. Capability-level requirements remain incomplete for the full requested scope.

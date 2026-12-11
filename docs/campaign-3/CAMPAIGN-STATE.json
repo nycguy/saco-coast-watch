@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "campaign_id": "coastal-platform-2026-12-11-campaign-3",
+  "status": "active_wp01_artifact_and_region_foundation",
+  "started_at": "2026-12-11T18:41:00Z",
+  "branch": "implementation/coastal-platform-campaign-3",
+  "baseline": {
+    "source_branch": "origin/implementation/sacocast-12h-campaign-2",
+    "source_commit": "a36af1e2525da2c1089d32bb9549f03c06bd43cc",
+    "production_boundary": "main and production services are unchanged"
+  },
+  "latest_checkpoint": "53be60cd386181323aa90ffa7d96efb794d003e1",
+  "active_execution_seconds": null,
+  "measurement": "Wall-clock timestamps are recorded; a reliable cumulative active-tool counter is not exposed.",
+  "completed": [
+    "WP00 recovery, branch isolation, and Campaign II maturity/release review",
+    "WP01 independent Coastal Intelligence Platform artifact, immutable local publication, two-region NOAA snapshot build, native wave guidance, isolated preferences, and browser evidence"
+  ],
+  "current_work_package": "WP02",
+  "current_task": "Expand historical observations and scientific verification without promoting weak samples",
+  "maturity_summary": {"M0": 0, "M1": 0, "M2": 1, "M3": 2, "M4": 3, "M5": 1, "M6": 1, "M7": 0, "M8": 0},
+  "next_executable_task": "Add bounded historical region observations and deterministic verification contracts, then run the complete local validation and checkpoint again.",
+  "implementation_commit": "53be60cd386181323aa90ffa7d96efb794d003e1",
+  "release_restrictions": {
+    "production_allowed": false,
+    "main_merge_allowed": false,
+    "worker_or_d1_changes_allowed": false,
+    "subscriber_changes_allowed": false,
+    "notification_sends_allowed": false,
+    "recurring_cost_target_usd": 0,
+    "protected_acceptance_earliest_completion": "2026-12-13T02:00:52Z"
+  },
+  "scientific_limitations": [
+    "NDBC upstream returned HTTP 403 during the bounded build; wave observations are explicitly unavailable rather than substituted.",
+    "NWS guidance is native coastal-grid model guidance, not a beach breaking-wave forecast.",
+    "Portland thresholds remain scoped to station 8418150 and are not used for New Hampshire.",
+    "Forecast accuracy and compound flooding remain unqualified until compatible repeated cohorts exist."
+  ],
+  "validation": {"python_tests": 276, "node_tests": 256, "syntax": "passed", "sacocast_artifact": "passed", "browser": {"local_suites": "passed except external map/EastCast tile stages", "platform_artifact": "passed at 390px and 1440px"}},
+  "updated_at": "2026-12-11T18:57:00Z"
+}

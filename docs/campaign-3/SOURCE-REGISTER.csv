@@ -1,0 +1,8 @@
+source_id,provider,endpoint_or_reference,role,geography,units_or_datum,status,limitation,next_validation
+COOPS_PORTLAND,NOAA CO-OPS,https://api.tidesandcurrents.noaa.gov/api/prod/datagetter,observed water level,Saco Bay regional reference,ft MLLW,available,Portland thresholds stay at station 8418150,WP02 repeat capture
+COOPS_SEAVEY,NOAA CO-OPS,https://api.tidesandcurrents.noaa.gov/api/prod/datagetter,observed water level,New Hampshire Seacoast / 8419870,ft MLLW,available,estuary gauge is not a beach measurement,WP02 repeat capture
+NWS_GYX_GRID,National Weather Service,https://api.weather.gov/gridpoints/GYX/70,49,native model guidance,Saco coastal grid,m and s native units,available,height/period are not beach waves,WP03 preserve swell/direction fields
+NDBC_44007,NOAA NDBC,https://www.ndbc.noaa.gov/data/realtime2/44007.txt,offshore spectral observation,Gulf of Maine,native buoy fields,unavailable HTTP 403,never substitute another station,WP03 retry in hosted validation
+NDBC_44013,NOAA NDBC,https://www.ndbc.noaa.gov/data/realtime2/44013.txt,offshore spectral observation,Boston / NH context,native buoy fields,unavailable HTTP 403,no local beach transfer,WP03 retry in hosted validation
+MGS_SHORELINE,Maine Geological Survey,https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/MGS_Beach_Mapping/FeatureServer,historical shoreline proxy,Saco Bay,GeoJSON EPSG:4326,inherited,not current shoreline or flood extent,WP04
+USGS_CORNISH,USGS,https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items,upstream observation,Saco River,station-native ft and ft3/s,inherited,not estuary or compound forecast,WP06

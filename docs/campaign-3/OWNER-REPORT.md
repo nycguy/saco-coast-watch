@@ -1,0 +1,58 @@
+# Campaign III owner report — initial implementation checkpoint
+
+## Outcome
+
+Campaign III began from `a36af1e2525da2c1089d32bb9549f03c06bd43cc`, the verified
+HEAD of `implementation/sacocast-12h-campaign-2`, and created the isolated branch
+`implementation/coastal-platform-campaign-3`. The first work package is
+implemented in commit `53be60cd386181323aa90ffa7d96efb794d003e1`; no production
+deployment or notification was performed.
+
+## Actual functionality
+
+- `platform/` is a distinct PWA artifact with a separate manifest, icon,
+  service-worker application identity, cache/storage namespace, and notification
+  preference namespace.
+- `scripts/build_platform_artifact.py` captures bounded NOAA CO-OPS observations
+  for Portland 8418150 and Seavey Island 8419870, NWS GYX/70,49 native wave
+  guidance, and NDBC wave/swell fields when available.
+- `data/regions/v1.json` keeps Saco Bay and New Hampshire Seacoast station
+  identity, datum, geography, and limitations separate.
+- `data/publication-manifest.json` uses SHA-256 per-dataset integrity and the
+  browser retains only a product-scoped last-known-good bundle. Dataset failures
+  are isolated and visible.
+- The platform UI puts current conditions first, renders native wave lanes,
+  offers a second-region selector, and stores quiet hours, notification, and
+  camera-freshness preferences locally under the new namespace.
+
+## Evidence and tests
+
+Focused Campaign III tests: 4 Python tests passed. Platform JavaScript syntax
+checks passed. The live artifact build passed and captured 240 CO-OPS observations
+for each region plus NWS height/period guidance. NDBC 44007/44013 returned HTTP
+403 in this environment and is shown as unavailable. Managed Chromium 1223
+verified the artifact at 390px and 1440px; screenshots are retained under
+`docs/campaign-3/evidence/`.
+
+The complete deterministic and artifact stages are now green: 276 Python tests,
+256 Node tests, syntax, and SacoCast artifact verification. The local browser
+stage passed tide/briefing, responsive/accessibility, alerts, Camp Ellis,
+coastal intelligence, push, and location/marine suites. Map and EastCast remain
+blocked only at external tile loading in the managed environment; no TLS bypass
+or external browser pass is claimed. Full details are in
+`evidence/full-validation-2026-12-11.md`.
+
+## Scientific limitations
+
+No forecast accuracy, beach-specific wave height, runup, setup, inundation,
+exposure, or compound-flood prediction is claimed. Portland thresholds remain
+limited to Portland. Seavey Island is an estuary reference, not a beach gauge.
+NWS wave fields remain model guidance; NDBC failure is not replaced with another
+station or fabricated value.
+
+## Resource and release status
+
+Recurring cost remains $0. The artifact has no production target and no new
+service, domain, Worker/D1, subscriber, or schedule. The protected acceptance
+cohort remains intact. Campaign III continues with WP02 historical observations
+and compatible verification.

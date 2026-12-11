@@ -1,0 +1,40 @@
+# Campaign III validation evidence — 2026-12-11
+
+## Deterministic and artifact stages
+
+- `python3 -m unittest discover -s tests -v`: 276 tests passed after correcting
+  the action-contract allowlist for the existing pinned setup-python and
+  upload-artifact versions.
+- `node --test tests/*.mjs alerts/test/*.test.mjs`: 256 tests passed.
+- JavaScript syntax checks passed for the existing SacoCast, EastCast, alert,
+  and service-worker files.
+- `scripts/build_validation_artifact.py dist` and
+  `scripts/verify_site_artifact.py dist` passed. The generated feed data in
+  `dist` is explicitly test-only and does not replace production data.
+
+## Browser stages
+
+Using the explicitly configured workspace Chromium executable
+`/workspace/.sacocast-tools/browsers/chromium-1223/chrome-linux64/chrome`
+(reported browser version `148.0.7778.96`):
+
+- Tide/OFS briefing: passed desktop/mobile.
+- Responsive/accessibility: passed 320, 375, 390, 430, 768, and 1440px.
+- Weather alert responsive: passed 1440, 390, and 375px.
+- Camp Ellis total-water: passed desktop/mobile.
+- Coastal intelligence: passed desktop/mobile.
+- Push UI: passed.
+- Location/marine: passed six widths and outage/stale isolation.
+- Map smoke: blocked by the managed environment; Leaflet initialized with
+  18 requested tiles but zero loaded and the rendered blank fraction was
+  `0.9871`. No TLS check was disabled and no external browser pass is claimed.
+- EastCast smoke: blocked at Leaflet map initialization in the same external
+  tile environment. Its deterministic/unit coverage remains passed.
+
+## Campaign III artifact browser check
+
+The independently assembled platform artifact passed a local browser check at
+390px and 1440px. The page reported `Verified publication`, displayed current
+Portland water level, switched to `New Hampshire Seacoast` and the `Seavey
+Island` station, and displayed `2 independently failed source dataset(s)` for
+the two NDBC HTTP 403 results. No failed NDBC source was rendered as zero.

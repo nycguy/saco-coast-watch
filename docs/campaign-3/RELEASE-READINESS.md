@@ -1,0 +1,21 @@
+# Campaign III release readiness
+
+Status: **development-only; not release-ready**.
+
+The branch `implementation/coastal-platform-campaign-3` is based on the
+verified Campaign II HEAD and has no production target. SacoCast, `main`, the
+Worker/D1 service, subscribers, schedules, data-delivery branch, and protected
+72-hour acceptance cohort remain out of scope and unchanged.
+
+WP01 has a separately assembled artifact with its own PWA manifest, service
+worker notification identity, local-storage keys, immutable data manifest, and
+source-failure isolation. It has browser evidence at 390px and 1440px. This is
+M6 development evidence, not M7/M8: hosted independent review, repeated forecast
+verification, physical-device accessibility, and production rollback evidence
+remain outstanding.
+
+Before any future owner-authorized release, reconcile with current `main`, run
+the complete prescribed local suite, run the narrow hosted read-only checks,
+verify all manifest hashes and source limitations, and obtain a separate target
+and rollback approval. Do not publish this artifact through the SacoCast Pages
+workflow.

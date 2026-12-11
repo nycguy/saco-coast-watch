@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "manifest_id": "sacocast-product-manifest-v1",
+  "status": "development-only",
+  "default_product_id": "sacocast",
+  "shared_contracts": [
+    "immutable-coastal-publication-v2",
+    "source-provenance-v1",
+    "location-registry-v1"
+  ],
+  "protected_resources": [
+    "main",
+    "production-pages",
+    "production-worker-d1",
+    "production-subscribers"
+  ],
+  "products": [
+    {
+      "id": "sacocast",
+      "display_name": "SacoCast",
+      "role": "established local coastal conditions application",
+      "artifact_root": ".",
+      "data_namespace": "data-delivery",
+      "release_boundary": "existing-production-guarded-workflow"
+    },
+    {
+      "id": "coastal-intelligence-platform",
+      "display_name": "Coastal Intelligence Platform",
+      "role": "regional coastal intelligence and analytical development platform",
+      "artifact_root": "artifacts/coastal-intelligence-platform",
+      "data_namespace": "development-only",
+      "release_boundary": "no-production-target"
+    }
+  ]
+}

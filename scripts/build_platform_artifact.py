@@ -187,6 +187,9 @@ def build(output: Path, *, offline: bool = False, now: dt.datetime | None = None
         shutil.copy2(history_source, output / "data/historical-storms.json")
     else:
         (output / "data/historical-storms.json").write_text(json.dumps({"schema_version": 1, "library_id": "coastal-storm-observations-v1", "generated_at": iso(now), "events": [], "status": "unavailable", "limitation": "No bounded historical storm capture has been published."}, indent=2) + "\n", encoding="utf-8")
+    cape_history_source = ROOT / "data/historical-storms-cape-cod.json"
+    if cape_history_source.is_file():
+        shutil.copy2(cape_history_source, output / "data/historical-storms-cape-cod.json")
     geographic_source = ROOT / "data/geographic-context.json"
     if geographic_source.is_file():
         shutil.copy2(geographic_source, output / "data/geographic-context.json")

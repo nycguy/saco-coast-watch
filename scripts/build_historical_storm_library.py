@@ -101,21 +101,21 @@ def unavailable_source(provider: str, reason: str, url: str) -> dict:
     return {"provider": provider, "status": "unavailable", "url": url, "reason": reason, "records": [], "limitation": "No substitute station or fabricated historical values are used."}
 
 
-def acquire_event(event: dict, *, offline: bool = False) -> dict:
+def acquire_event(event: dict, *, offline: bool = False, station_id: str = "8418150", station_name: str = "Portland", geography: str = "NOAA CO-OPS Portland gauge", wave_station: str = "44007", impacts: dict[str, list[dict]] | None = None) -> dict:
     source_records = []
-    base = {"station": "8418150", "station_name": "Portland", "datum": "MLLW", "geography": "NOAA CO-OPS Portland gauge", "begin": event["begin"], "end": event["end"]}
+    base = {"station": station_id, "station_name": station_name, "datum": "MLLW", "geography": geography, "begin": event["begin"], "end": event["end"]}
     if offline:
-        return {**base, "status": "unavailable", "sources": [unavailable_source("NOAA CO-OPS", "offline deterministic build", COOPS)], "water_level": [], "astronomical_tide": [], "departure": [], "wind": [], "air_pressure": [], "wave": unavailable_source("NOAA NDBC", "offline deterministic build", "https://www.ndbc.noaa.gov/data/historical/stdmet/44007h2024.txt.gz"), "river": unavailable_source("USGS", "offline deterministic build", "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items")}
-    common = {"station": "8418150", "begin_date": event["begin"], "end_date": event["end"], "time_zone": "gmt", "units": "english", "format": "json"}
+        return {**base, "status": "unavailable", "sources": [unavailable_source("NOAA CO-OPS", "offline deterministic build", COOPS)], "water_level": [], "astronomical_tide": [], "departure": [], "wind": [], "air_pressure": [], "wave": unavailable_source("NOAA NDBC", "offline deterministic build", f"https://www.ndbc.noaa.gov/data/historical/stdmet/{wave_station}h2024.txt.gz"), "river": unavailable_source("USGS", "offline deterministic build", "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items")}
+    common = {"station": station_id, "begin_date": event["begin"], "end_date": event["end"], "time_zone": "gmt", "units": "english", "format": "json"}
     def fetch(product: str, key: str, transform, extra: dict | None = None):
         params = {**common, "product": product, **(extra or {})}
         try:
             document, url, digest = get_json(params)
             metadata = document.get("metadata") or {}
-            if product != "predictions" and (str(metadata.get("id")) != "8418150" or metadata.get("name") != "Portland"):
+            if product != "predictions" and (str(metadata.get("id")) != station_id or metadata.get("name") != station_name):
                 raise ValueError("station identity mismatch")
             parsed = rows(document, key, transform)
-            source_records.append({"provider": "NOAA CO-OPS", "product": product, "status": "available" if parsed else "missing", "url": url, "raw_sha256": digest, "record_count": len(parsed), "role": {"water_level": "observed water level", "predictions": "astronomical tide prediction", "wind": "observed wind speed and gust", "air_pressure": "observed atmospheric pressure"}.get(product, product), "station": "8418150", "datum": "MLLW" if product in {"water_level", "predictions"} else "not_applicable"})
+            source_records.append({"provider": "NOAA CO-OPS", "product": product, "status": "available" if parsed else "missing", "url": url, "raw_sha256": digest, "record_count": len(parsed), "role": {"water_level": "observed water level", "predictions": "astronomical tide prediction", "wind": "observed wind speed and gust", "air_pressure": "observed atmospheric pressure"}.get(product, product), "station": station_id, "datum": "MLLW" if product in {"water_level", "predictions"} else "not_applicable"})
             return parsed
         except Exception as exc:
             source_records.append({"provider": "NOAA CO-OPS", "product": product, "status": "unavailable", "url": COOPS, "raw_sha256": None, "record_count": 0, "reason": type(exc).__name__ + ": " + str(exc)[:160]})
@@ -127,14 +127,14 @@ def acquire_event(event: dict, *, offline: bool = False) -> dict:
     water = downsample(water)
     wind = downsample(wind)
     pressure = downsample(pressure)
-    impacts = inherited_impacts().get(event["impact_key"], [])
-    return {**base, "status": "available" if water and predictions else "partial", "sources": source_records, "water_level": water, "astronomical_tide": predictions, "departure": nearest_prediction(water, predictions), "wind": wind, "air_pressure": pressure, "wave": unavailable_source("NOAA NDBC", "historical NDBC/alternative endpoints returned HTTP 403 in this environment", "https://www.ndbc.noaa.gov/data/historical/stdmet/44007h2024.txt.gz"), "river": unavailable_source("USGS", "USGS historical request returned HTTP 403 in this environment", "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items"), "documented_impacts": impacts, "limitations": ["Portland observations and predictions are station-specific and remain in ft MLLW.", "Departure is observed water level minus nearest hourly astronomical prediction; it is not a surge decomposition.", "Wave and river records are unavailable for this capture and are not inferred."]}
+    impact_records = (impacts or {}).get(event["impact_key"], [])
+    return {**base, "status": "available" if water and predictions else "partial", "sources": source_records, "water_level": water, "astronomical_tide": predictions, "departure": nearest_prediction(water, predictions), "wind": wind, "air_pressure": pressure, "wave": unavailable_source("NOAA NDBC", "historical NDBC/alternative endpoints returned HTTP 403 in this environment", f"https://www.ndbc.noaa.gov/data/historical/stdmet/{wave_station}h2024.txt.gz"), "river": unavailable_source("USGS", "USGS historical request returned HTTP 403 in this environment", "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items"), "documented_impacts": impact_records, "limitations": [f"{station_name} observations and predictions are station-specific and remain in ft MLLW.", "Departure is observed water level minus nearest hourly astronomical prediction; it is not a surge decomposition.", "Wave and river records are unavailable for this capture and are not inferred."]}
 
 
-def build(output: Path, *, offline: bool = False, now: dt.datetime | None = None) -> dict:
+def build(output: Path, *, offline: bool = False, now: dt.datetime | None = None, station_id: str = "8418150", station_name: str = "Portland", region_id: str = "portland", latitude: float = 43.6581, longitude: float = -70.2442, wave_station: str = "44007") -> dict:
     now = now or dt.datetime.now(UTC).replace(microsecond=0)
-    events = [acquire_event(event, offline=offline) | {"id": event["id"], "name": event["name"], "window": {"begin": event["begin"], "end": event["end"]}} for event in EVENTS]
-    document = {"schema_version": 1, "library_id": "coastal-storm-observations-v1", "generated_at": iso(now), "station": {"id": "8418150", "name": "Portland", "datum": "MLLW", "latitude": 43.6581, "longitude": -70.2442}, "events": events, "methodology": {"sampling": "CO-OPS 6-minute records retained at 30-minute cadence for bounded artifact size; raw response SHA-256 retained per product.", "departure": "Observed water level minus nearest hourly NOAA astronomical prediction within 31 minutes.", "wave_role": "NDBC/NERACOOS historical wave observations are not substituted when unavailable.", "river_role": "USGS Cornish river records are not substituted when unavailable."}, "limitations": ["This is a bounded event library, not a continuous archive.", "Documented impacts are source-linked narratives and are not local measurements.", "No forecast accuracy or beach exposure claim is made."]}
+    events = [acquire_event(event, offline=offline, station_id=station_id, station_name=station_name, geography=f"NOAA CO-OPS {station_name} gauge", wave_station=wave_station, impacts=inherited_impacts() if region_id == "portland" else None) | {"id": f"{region_id}-{event['id'].removeprefix('portland-')}", "name": event["name"].replace("January", "January") if region_id == "portland" else f"{event['name']} · {station_name}", "window": {"begin": event["begin"], "end": event["end"]}} for event in EVENTS]
+    document = {"schema_version": 1, "library_id": f"coastal-storm-observations-{region_id}-v1", "generated_at": iso(now), "station": {"id": station_id, "name": station_name, "datum": "MLLW", "latitude": latitude, "longitude": longitude}, "events": events, "methodology": {"sampling": "CO-OPS 6-minute records retained at 30-minute cadence for bounded artifact size; raw response SHA-256 retained per product.", "departure": "Observed water level minus nearest hourly NOAA astronomical prediction within 31 minutes.", "wave_role": "NDBC/NERACOOS historical wave observations are not substituted when unavailable.", "river_role": "USGS historical river records are not substituted when unavailable."}, "limitations": ["This is a bounded event library, not a continuous archive.", "Documented impacts are source-linked narratives and are not local measurements.", "No forecast accuracy or beach exposure claim is made."]}
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
     return document
@@ -144,6 +144,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=ROOT / "data/historical-storms.json")
     parser.add_argument("--offline", action="store_true")
+    parser.add_argument("--station", default="8418150")
+    parser.add_argument("--station-name", default="Portland")
+    parser.add_argument("--region-id", default="portland")
+    parser.add_argument("--latitude", type=float, default=43.6581)
+    parser.add_argument("--longitude", type=float, default=-70.2442)
+    parser.add_argument("--wave-station", default="44007")
     args = parser.parse_args()
-    document = build(args.output, offline=args.offline)
+    document = build(args.output, offline=args.offline, station_id=args.station, station_name=args.station_name, region_id=args.region_id, latitude=args.latitude, longitude=args.longitude, wave_station=args.wave_station)
     print(json.dumps({"events": len(document["events"]), "output": str(args.output), "statuses": [event["status"] for event in document["events"]]}, sort_keys=True))

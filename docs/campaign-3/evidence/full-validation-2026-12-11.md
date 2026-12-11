@@ -65,13 +65,16 @@ HTTP 403 source reason and no zero-valued observations. The WP07 refresh
 displayed local alert-category, quiet-hour, sound and camera freshness controls
 plus the bounded resource status. Both camera entries were shown as
 captured-frame unavailable; no notification was sent.
-The corrected platform refresh published 13 datasets (`e06edf4e2ad7a02a`), including SHA-256-covered
+The corrected platform refresh published 14 datasets (`5956b894910aed49`), including SHA-256-covered
 MGS shoreline and NWS ANZ154 GeoJSON layers rendered in an inline map. The
 New Hampshire selector correctly suppresses Saco Bay-only GYX wave guidance.
 Historical storms render observed water, astronomical tide, departure, pressure
 and wind series with a screen-reader table for the visible cohort. The LKG
 failure path now revalidates every cached dataset before recovery and rejects
 partial or legacy caches.
+The Cape Cod selector displays the real Woods Hole gauge, while Saco Bay-only
+GIS, storm and river context is unavailable for Cape Cod and no NDBC 44020
+wave value is substituted.
 The WP08 platform browser check covered all six requested widths, focused the
 Water-level alerts checkbox by keyboard, and injected a 503 camera dataset
 failure. The publication remained usable and only camera freshness degraded.

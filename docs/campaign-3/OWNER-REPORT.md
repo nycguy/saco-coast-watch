@@ -69,11 +69,15 @@ notification was performed.
 - Bounded naming research ranks CoastSignal, CoastAtlas, ShoreCurrent, ShoreLens
   and CoastBeacon. CoastIQ and ShoreCast are excluded; no rename or domain
   purchase was made. The GitHub collision checks are not trademark clearance.
-- The independent WP10 challenge review passed eleven repository checks covering
+- The independent WP10 challenge review passed twelve repository checks covering
   immutable publication integrity, production boundaries, TLS posture,
   accessibility semantics, scientific role separation, failure isolation and
   release restrictions. Its explicit limitations remain in
   `evidence/independent-review.json`.
+- A bounded third-region demonstration now acquires real NOAA CO-OPS Woods Hole
+  observations (station 8447930) for Cape Cod. NDBC 44020 returned HTTP 403,
+  and Cape Cod correctly receives no Saco Bay GIS, Portland storm, or Cornish
+  river context. No threshold or wave value was transferred.
 ## Evidence and tests
 
 Focused Campaign III tests: 34 tests passed across 29 Python historical,
@@ -105,8 +109,8 @@ station or fabricated value.
 
 ## Resource and release status
 
-Recurring cost remains $0. The corrected platform publication contains 13
-SHA-256-covered datasets (`e06edf4e2ad7a02a`). The artifact has no production target and no new
+Recurring cost remains $0. The corrected platform publication contains 14
+SHA-256-covered datasets (`5956b894910aed49`). The artifact has no production target and no new
 service, domain, Worker/D1, subscriber, or schedule. The protected acceptance
 cohort remains intact. Campaign III continues with WP08 integrated validation
 and WP09 naming research complete; WP10 independent review has passed its local

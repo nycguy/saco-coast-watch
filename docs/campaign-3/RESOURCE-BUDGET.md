@@ -8,9 +8,9 @@ are retained per product. The artifact has no visitor-side API fan-out: it
 reads one immutable local bundle and stores only a product-scoped last-known-
 good copy.
 
-The corrected WP02/WP03/WP04/WP06/WP07/WP08 artifact contains thirteen
-publication datasets (eleven JSON plus two GeoJSON layers) and a 16-character
-publication identifier (`e06edf4e2ad7a02a`), totaling 782,850 dataset bytes.
+The corrected WP02/WP03/WP04/WP06/WP07/WP08/WP11 artifact contains fourteen
+publication datasets (twelve JSON plus two GeoJSON layers) and a 16-character
+publication identifier (`5956b894910aed49`), totaling 819,232 dataset bytes.
 Its historical library is 624,412 bytes: each of four events has
 192 water levels, 96 hourly tide predictions, 192 departures and 192 pressure
 records; wind is present for three events. NDBC/NCEI/NERACOOS and USGS probes

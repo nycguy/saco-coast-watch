@@ -63,9 +63,16 @@ installed on `main`; enabling it would require an unauthorized main-branch
 change. Do not alter main to unblock it. Local validation remains authoritative
 for this checkpoint, with the external map/EastCast tile limitation preserved.
 
-Exact next task: finish the durable WP10 state commit, then continue the
-stretch backlog with additional authoritative regional GIS/data acquisition;
-do not stop at this validation checkpoint.
+WP11 is checkpointed in `26b45c299f9101faf2cefa42e4a790637f34a22b`. Cape Cod
+uses the real NOAA CO-OPS Woods Hole station 8447930 and currently has no
+authoritative NDBC 44020 wave result, no Cape Cod GIS layer, no compatible
+historical storm cohort and no river context. The platform gates those gaps
+instead of showing Saco Bay data.
+
+Exact next task: execute WP12 stretch regional coverage. Probe bounded NOAA,
+NWS and CO-OPS paths for additional Cape Cod/New Hampshire observations or
+geographic context, integrate only source-identified records, run focused
+tests, update the registers, commit and push; do not stop at this checkpoint.
 
 The durable WP02 library is `data/historical-storms.json`: four Portland
 8418150 event windows with observed water, hourly astronomical predictions,

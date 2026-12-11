@@ -34,14 +34,14 @@ function arrangeDashboard(){
  document.querySelectorAll('.table-wrap').forEach(table=>{table.tabIndex=0;table.setAttribute('role','region');table.setAttribute('aria-label','Scrollable data table');});
  document.querySelectorAll('.section-links a').forEach(link=>link.addEventListener('click',()=>{const target=$(link.hash.slice(1));if(target){let parent=target;while(parent){if(parent.tagName==='DETAILS')parent.open=true;parent=parent.parentElement;}target.scrollIntoView({block:'start'});}}));
  const cameraPanels=hub?.querySelector('.camera-panels');
- let savedCamera='ferry-camera';try{const value=sessionStorage.getItem('sacocast-selected-camera');if(value==='abellona-camera')savedCamera=value;}catch(_err){}
+ let savedCamera='ferry-camera';try{const value=localStorage.getItem('sacocast-selected-camera')||sessionStorage.getItem('sacocast-selected-camera');if(value==='abellona-camera')savedCamera=value;}catch(_err){}
  for(const cls of ['ferry-camera','abellona-camera']){const camera=document.querySelector('main > .'+cls);if(camera&&cameraPanels)cameraPanels.append(camera);}
  cameraPanels?.querySelectorAll('.ferry-camera').forEach(camera=>{camera.hidden=savedCamera==='abellona-camera'?!camera.classList.contains('abellona-camera'):camera.classList.contains('abellona-camera');});
  const choices=hub?.querySelectorAll('[data-camera]');
  choices?.forEach(button=>{const selected=button.dataset.camera===savedCamera;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected));});
  choices?.forEach(button=>button.addEventListener('click',()=>{
   const selectedCamera=button.dataset.camera;
-  try{sessionStorage.setItem('sacocast-selected-camera',selectedCamera);}catch(_err){}
+  try{localStorage.setItem('sacocast-selected-camera',selectedCamera);sessionStorage.setItem('sacocast-selected-camera',selectedCamera);}catch(_err){}
   cameraPanels?.querySelectorAll('.ferry-camera').forEach(camera=>{
    const selected=selectedCamera==='abellona-camera'
     ?camera.classList.contains('abellona-camera')

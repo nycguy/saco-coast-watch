@@ -24,8 +24,14 @@ are authorized while operational acceptance is active.
 WP6 adds a fail-closed GeoJSON layer contract and optional Source-aware Map
 Layers disclosure for MGS historical shoreline proxies and future
 official/model/observed layers. The panel preserves roles and limitations; no
-unvalidated overlay is shown. The next active package is notifications,
-cameras and preferences.
+unvalidated overlay is shown. The next active package is integrated mobile
+UI/UX review.
+
+WP7 reviewed the existing device-owned notification contracts and made camera
+selection persistent locally across reloads. Notification identity, sound,
+delivery accounting, subscriber records and schedules are unchanged.
+Server-side location/category selection and quiet hours remain explicitly
+deferred pending a separately authorized schema and migration design.
 
 WP5 adds an optional bounded NWS coastal-grid wave reader and a progressively
 disclosed panel for native wave-height and period intervals. Empty directional

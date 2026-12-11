@@ -106,3 +106,15 @@
   wave height or exposure scoring. Historical shoreline proxies remain dated
   geometry only; no overlay is activated until CRS, vertical reference, terms
   and lazy-load behavior are independently verified.
+
+## 2026-12-11 — WP7 Notification, Camera and Preference Review
+
+- Preserved the existing device-owned notification contract and its tested
+  identity, origin, sound, retry, expiry, deduplication and delivery-history
+  behavior.
+- Made camera selection persistent on the local device, retaining Ferry Beach
+  as the safe default and pausing the Ferry stream when Abellona is selected.
+- Deferred server-side location/category selection and quiet hours because
+  they require a separate schema, migration replay, IANA/DST policy, global
+  budget and rollback review. No Worker, D1, subscriber or schedule change was
+  made.

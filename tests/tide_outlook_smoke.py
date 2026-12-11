@@ -163,7 +163,7 @@ def assert_common(page):
     page.locator("#ferryReturnLive").click()
     assert page.locator("#ferryArchiveThumbs .ferry-archive-thumb.active").count()==0
 
-    assert page.locator("#tideOutlookPeak").inner_text().strip()=="10.71 ft"
+    assert page.locator("#tideOutlookPeak").inner_text().strip()=="10.71 ft", repr(page.locator("#tideOutlookPeak").inner_text())
     assert page.locator("#tideOutlookChange").inner_text().strip()=="+0.87 ft"
     assert page.locator("#tideOutlookMinorGap").inner_text().strip()=="1.29 ft below"
     assert page.locator("#tideTrend .tide-point").count()==14
@@ -440,6 +440,13 @@ def assert_common(page):
     assert page.locator("#highTideCalendar .daytile").first.is_visible()
     return section
 
+def verify_camera_persistence(page):
+    page.locator('[data-camera="abellona-camera"]').click()
+    assert page.evaluate("localStorage.getItem('sacocast-selected-camera')") == "abellona-camera"
+    page.reload(wait_until="domcontentloaded", timeout=30000)
+    page.wait_for_function("document.querySelector('.camera-choice.active')?.dataset.camera === 'abellona-camera'", timeout=20000)
+    page.locator('[data-camera="ferry-camera"]').click()
+
 def assert_header_weather(page):
     page.evaluate("""() => {
       const now=Date.now();
@@ -512,6 +519,7 @@ def main():
         assert desktop_overflow<=3,f"desktop horizontal overflow: {desktop_overflow}px"
         section.screenshot(path="tide-outlook-smoke-desktop.png")
         desktop.locator(".threshold-reference").screenshot(path="tide-outlook-smoke-threshold-desktop.png")
+        verify_camera_persistence(desktop)
         desktop.close()
 
         mobile=browser.new_page(viewport={"width":390,"height":844},device_scale_factor=2)

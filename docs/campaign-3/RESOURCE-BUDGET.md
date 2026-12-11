@@ -9,15 +9,16 @@ reads one immutable local bundle and stores only a product-scoped last-known-
 good copy.
 
 The corrected WP02/WP03/WP04/WP06/WP07/WP11/WP12/WP13/WP14/WP15/WP17
-artifact contains twenty-one publication datasets (nineteen JSON plus two
+artifact contains twenty-two publication datasets (twenty JSON plus two
 GeoJSON layers) and a 16-character publication identifier
-(`6c70ee91474461ca`), totaling 1,744,535 dataset bytes. Two separate
+(`841cb5d71ac16ba5`), totaling 1,748,140 dataset bytes. Two separate
 4,457-byte regional issued-forecast
 archives retain source-native GYX and BOX identities; their verification
 artifacts remain zero-pair insufficient samples.
 The 1,129-byte UNE dataset is a source-health record only: it contains no
-observations and adds no visitor-side acquisition, storage of raw files or
-recurring service.
+observations. The separate 3,605-byte USGS Camp Ellis evidence dataset contains
+ten bounded provisional observations and adds no visitor-side acquisition or
+recurring service; its measurement datum is not mapped to MLLW.
 The added Cape Cod historical cohort is source-native and
 station-specific rather than a copy of the Portland library; the added tide
 dataset is explicitly astronomical prediction, not observation or flood

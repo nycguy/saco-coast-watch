@@ -1,6 +1,9 @@
 # UNE access, permissions and acquisition register
 
-Status: research-only, no UNE bytes acquired.
+Status: research-only for UNE files; no UNE Box or portal observation files acquired.
+USGS Camp Ellis partner metadata and a bounded 10-observation OGC sample were
+acquired through an approved public web-fetch path and are kept separate from
+the access-blocked UNE publication.
 
 ## Bounded source probes
 
@@ -8,12 +11,31 @@ Status: research-only, no UNE bytes acquired.
 |---|---|---|---|
 | UNE monitoring portal | `https://data.iceandclimate.org/` | Managed HTTPS tunnel failed with `Tunnel connection failed: 403 Forbidden` | Environment restriction; not a provider response |
 | UNE Box share | `https://une.app.box.com/s/6gm2pq078kwrdsxzy94zenltzu4gppmy` | Managed HTTPS tunnel failed with `Tunnel connection failed: 403 Forbidden` | Environment restriction; no authentication bypass attempted |
-| USGS Camp Ellis page | `https://waterdata.usgs.gov/monitoring-location/432742070225401/` | Managed HTTPS tunnel failed with `Tunnel connection failed: 403 Forbidden` | Environment restriction; no station data acquired |
+| USGS Camp Ellis page | `https://waterdata.usgs.gov/monitoring-location/432742070225401/` | Managed runtime tunnel failed with `Tunnel connection failed: 403 Forbidden`; public web fetch returned station metadata | Metadata acquired through alternate authorized public path; runtime tunnel result is not provider unavailability |
 
-The same results occurred through the direct runtime HTTPS client, a bounded
-escalated read-only probe, and the authorized browser surface. No TLS
+## Acquired USGS partner evidence
+
+The documented USGS OGC API endpoint
+`https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items` returned
+a bounded 10-feature GeoJSON sample for `USGS-432742070225401`, parameter
+`00065`, statistic `00011`, unit `ft`, with six-minute timestamps from
+`2026-12-11T00:00:00Z` through `00:54:00Z`. All ten values were marked
+`Provisional`; they are retained as source-native observations but none are
+classified as approved/qualified. Coordinates, station name, estuary type,
+continuous/daily coverage dates, Eastern/DST behavior and NAVD88 site-altitude
+datum were retrieved from the USGS page. The measurement datum was not mapped
+to MLLW, and no Camp Ellis threshold was inferred.
+
+Durable evidence is `data/usgs-camp-ellis.json` and the parser contract is
+`scripts/une_usgs.py`. The normalized evidence has `raw_sha256: null` because
+the connector returned extracted JSON rather than a retained raw response body;
+the immutable platform publication still hashes the normalized dataset.
+
+The same UNE results occurred through the direct runtime HTTPS client, a
+bounded escalated read-only probe, and the authorized browser surface. No TLS
 verification was disabled, no authentication was attempted, and no repeated
-retry loop was used.
+retry loop was used. The USGS OGC request was a separate bounded public-web
+retrieval, not a bypass of the managed runtime tunnel.
 
 `UNE-ACQUISITION-MANIFEST.json` is the durable acquisition record. It records
 zero acquired files and does not reinterpret the owner-supplied inventory count

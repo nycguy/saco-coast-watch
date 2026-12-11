@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "manifest_id": "une-acquisition-campaign-3-v1",
-  "status": "blocked_before_provider_response",
+  "status": "partial_bounded",
   "generated_at": "2026-12-11T21:40:12Z",
   "sources": [
     {
@@ -28,14 +28,14 @@
     },
     {
       "source_id": "USGS_CAMP_ELLIS",
-      "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=432742070225401&siteStatus=all",
-      "retrieval_status": "environment_blocked",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items",
+      "retrieval_status": "available_bounded",
       "http_status": null,
-      "content_type": null,
-      "retrieved_at": null,
-      "files_acquired": 0,
-      "observations_acquired": null,
-      "reason": "Managed HTTPS tunnel failed with 403 Forbidden before provider response."
+      "content_type": "application/geo+json",
+      "retrieved_at": "2026-12-11T21:44:57Z",
+      "files_acquired": 1,
+      "observations_acquired": 10,
+      "reason": "Bounded public web-fetch sample; normalized evidence retained, raw response body not retained."
     }
   ],
   "selection_policy": {
@@ -48,15 +48,16 @@
     "redistribution_gate": "permission and attribution status must be verified before repository publication"
   },
   "totals": {
-    "files_acquired": 0,
-    "unique_observations": null,
-    "qualified_observations": null,
+    "files_acquired": 1,
+    "unique_observations": 10,
+    "qualified_observations": 0,
     "rejected_observations": null,
-    "bytes_acquired": 0
+    "bytes_acquired": 3605,
+    "bytes_basis": "normalized evidence file; raw connector response bytes were not retained"
   },
   "limitations": [
     "The reported 3,082 daily CSV files are an owner-supplied inventory count, not acquired files or observation counts.",
-    "No UNE or Camp Ellis data is published by this manifest.",
+    "No UNE Box or portal data is published by this manifest; the separate bounded USGS sample is partner evidence.",
     "A managed tunnel failure does not establish provider unavailability, licensing, or station metadata.",
     "Synthetic parser and publication tests are not acquisition evidence."
   ]

@@ -149,6 +149,35 @@ shared UNE adapter and synthetic scientific tests. Do not classify UNE as
 operational, do not publish raw files, and do not apply Portland thresholds to
 Camp Ellis.
 
+WP18 continuation is now checkpointed at `a23870238286f8696ddfa48dfc1c08af5e06435a`.
+The UNE portal and Box remain blocked in the managed runtime and UNE permissions
+remain unverified. A separate approved public web-fetch path reached the USGS
+Camp Ellis page and documented OGC API: station metadata and ten actual
+parameter-00065, statistic-00011, six-minute, `ft`, Provisional observations
+were captured in `data/usgs-camp-ellis.json`. The sample retains coordinates,
+site type, coverage dates, Eastern/DST behavior and NAVD88 site-altitude datum;
+the gage-height measurement datum remains unmapped to MLLW. The independent
+platform has a source-native provisional local-gage card in its 22-dataset
+immutable publication; UNE itself remains access-blocked with zero UNE
+observations. Raw connector response bytes were not retained, so this is bounded
+normalized evidence, not a complete USGS archive.
+
+Trust-boundary review corrected invalid qualified numerics, malformed CSV row
+handling, incomplete USGS metadata acceptance, publication identity checking,
+raw-hash validation, duplicate/path-unsafe station handling and total bundle
+resource bounds. The full deterministic suite is 309 Python tests and the
+platform smoke passes all six requested widths.
+
+Exact next task: acquire source-identified UNE station metadata and one
+authorized representative `Spotter_RamIsland` or `Spotter_BiddefordPool` file
+through an owner-authorized/publicly documented path, then verify its license,
+QC columns, native units, station identity and raw SHA-256 before any UNE
+publication. Do not infer UNE variables from the inventory or promote the USGS
+Camp Ellis sample to a Portland/MLLW threshold. If UNE remains inaccessible,
+continue bounded USGS Camp Ellis metadata/observation refresh, local Camp Ellis
+historical-window design, shared adapter tests and the P1 UNE water-quality and
+marsh contracts without fabricating records.
+
 The durable WP02 library is `data/historical-storms.json`: four Portland
 8418150 event windows with observed water, hourly astronomical predictions,
 departures, pressure, wind where available, and inherited source-linked impact

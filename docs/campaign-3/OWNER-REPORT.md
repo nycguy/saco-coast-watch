@@ -97,18 +97,25 @@ notification was performed.
   report zero compatible observations and `insufficient_sample`, not accuracy.
 - The UNE workstream now has a source inventory covering the reported 3,082
   daily CSV files and P0 stations, a station-registry and permissions contract,
-  and a draft inquiry that has not been sent. Direct runtime, escalated runtime
-  and browser probes all failed at the managed tunnel with 403 before provider
-  responses; no UNE or USGS Camp Ellis bytes were acquired.
+  and a draft inquiry that has not been sent. UNE portal/Box runtime, escalated
+  runtime and browser probes failed at the managed tunnel with 403 before
+  provider responses. A separate approved public fetch acquired USGS Camp Ellis
+  station metadata and a bounded 10-observation OGC sample; no UNE files were
+  acquired.
 - `scripts/une_ingest.py` is implemented and tested against synthetic fixtures:
   offset-bearing timestamps are normalized to UTC while original offsets and
   raw values remain, QC flags qualify only flag 1, conflicts and malformed
   rows are rejected, and bounded SHA-256 provenance is retained. The platform
   publishes UNE only as an access-blocked research candidate with zero
   observations.
+- `data/usgs-camp-ellis.json` now retains the actual source-native USGS sample:
+  parameter 00065, statistic 00011, feet, ten six-minute provisional values,
+  coordinates, site type, operating history and NAVD88 site-altitude datum.
+  The sample is displayed as a bounded local gage card, explicitly not MLLW;
+  no Camp Ellis threshold or tide departure is derived.
 ## Evidence and tests
 
-Focused Campaign III tests: 41 tests passed across 36 Python historical,
+Focused Campaign III tests: 53 tests passed across 48 Python historical,
 archive, verification, wave, GIS, river and platform contracts plus 5 Node
 control tests. Platform JavaScript syntax
 checks passed. The live artifact build passed and captured 240 CO-OPS observations
@@ -119,7 +126,7 @@ focus and camera failure isolation; screenshots are retained under
 `docs/campaign-3/evidence/`.
 The reusable command is `tests/platform_smoke.py`.
 
-The complete deterministic and artifact stages are now green: 295 Python tests,
+The complete deterministic and artifact stages are now green: 309 Python tests,
 261 Node tests, syntax, and SacoCast artifact verification. The local browser
 stage passed tide/briefing, responsive/accessibility, alerts, Camp Ellis,
 coastal intelligence, push, and location/marine suites. Map and EastCast remain
@@ -137,8 +144,8 @@ station or fabricated value.
 
 ## Resource and release status
 
-Recurring cost remains $0. The corrected platform publication contains 21
-SHA-256-covered datasets (`6c70ee91474461ca`). The artifact has no production target and no new
+Recurring cost remains $0. The corrected platform publication contains 22
+SHA-256-covered datasets (`841cb5d71ac16ba5`). The artifact has no production target and no new
 service, domain, Worker/D1, subscriber, or schedule. The protected acceptance
 cohort remains intact. Campaign III continues with WP08 integrated validation
 and WP09 naming research complete; WP10 independent review has passed its local

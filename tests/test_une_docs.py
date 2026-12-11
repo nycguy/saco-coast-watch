@@ -12,7 +12,7 @@ class UneDocumentationTests(unittest.TestCase):
         manifest = json.loads((UNE / "UNE-ACQUISITION-MANIFEST.json").read_text(encoding="utf-8"))
         self.assertEqual(inventory["retrieval"]["status"], "environment_blocked")
         self.assertEqual(inventory["records_or_observations_count"], None)
-        self.assertEqual(manifest["status"], "blocked_before_provider_response")
+        self.assertEqual(manifest["status"], "partial_bounded")
         self.assertEqual(manifest["totals"]["files_acquired"], 1)
         self.assertEqual(manifest["totals"]["unique_observations"], 10)
         self.assertEqual(manifest["totals"]["bytes_acquired"], 3605)

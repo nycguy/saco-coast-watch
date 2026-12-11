@@ -2,7 +2,7 @@
 
 ## Deterministic and artifact stages
 
-- `python3 -m unittest discover -s tests -q`: **307 tests passed** after adding
+- `python3 -m unittest discover -s tests -q`: **309 tests passed** after adding
   the source-preserving UNE ingestion, USGS Camp Ellis contract, and shared UNE
   publication-boundary tests. The prescribed pinned-browser stage remains
   unavailable at its missing executable path.
@@ -110,13 +110,26 @@ product/geographic identity. The GYX and BOX verification artifacts both have
 zero compatible observation pairs and display `insufficient_sample`. No
 accuracy, skill, beach impact or cross-region matching is claimed.
 
-WP17 UNE refresh: the portal, Box share and USGS Camp Ellis page each failed
-at the managed HTTPS tunnel with `Tunnel connection failed: 403 Forbidden` in
-direct, escalated and browser probes. No UNE or Camp Ellis bytes were acquired.
+WP17 UNE refresh: the portal and Box share failed at the managed HTTPS tunnel
+with `Tunnel connection failed: 403 Forbidden` in direct, escalated and browser
+probes. No UNE files or permissions were acquired. The USGS Camp Ellis page and
+documented OGC API were separately reachable through the approved public
+web-fetch path.
 The synthetic UNE ingestion contract suite passed five tests covering DST
 offset preservation, UTC normalization, QC qualification, duplicate conflicts,
-missing flags and byte limits. The platform artifact now contains 21 datasets;
-its UNE record is explicitly access-blocked with zero observations.
+missing flags and byte limits. The platform artifact now contains 22 datasets;
+its UNE record is explicitly access-blocked with zero UNE observations.
+
+WP18 USGS partner capture: the USGS page supplied the Camp Ellis station name,
+estuary type, coordinates `43.46162777777778,-70.3817`, continuous start
+2016-04-21, daily start 2016-04-22, field-measurement start 2024-02-14,
+Eastern/DST handling and NAVD88 site-altitude datum. The OGC continuous-values
+endpoint supplied ten actual six-minute observations for parameter 00065,
+statistic 00011, unit ft, from 00:00 through 00:54 UTC on 2026-12-11. All ten
+were Provisional, so zero were classified approved/qualified. The normalized
+sample is in `data/usgs-camp-ellis.json`, shown in the platform as a bounded
+source-native local-gage card, and is not converted to MLLW or assigned a flood
+threshold.
 
 WP18 UNE continuation: `scripts/une_usgs.py` now provides a source-native,
 fail-closed NWIS contract for site `432742070225401`, preserving variable codes,
@@ -124,10 +137,10 @@ units, qualifiers, offset-to-UTC timestamps and source metadata when a permitted
 payload is supplied. `scripts/une_publication.py` provides the shared candidate
 publication boundary: one bounded dataset per station, explicit product-local
 namespace, source-health isolation, SHA-256 manifest verification and a
-whole-bundle tamper check. Its focused synthetic suite now has 10 UNE-focused
-contract tests (7 ingestion, 3 USGS, 5 publication and 2 manifest tests).
-These contracts do not imply that USGS or UNE bytes were acquired, licensed or
-published.
+whole-bundle tamper check. Its focused UNE suite now has 17 contract tests (7
+ingestion, 3 USGS, 5 publication and 2 manifest tests). The USGS evidence is a
+bounded normalized sample; no raw connector response was retained, and no UNE
+bytes or permissions were acquired.
 
 The sidecar scientific/engineering review then identified and the implementation
 corrected invalid-numeric qualification, malformed-row handling, missing USGS

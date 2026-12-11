@@ -21,6 +21,12 @@ height/period guidance and qualified ten-location context. The next active
 package is coastal mapping and shoreline intelligence. No production changes
 are authorized while operational acceptance is active.
 
+WP6 adds a fail-closed GeoJSON layer contract and optional Source-aware Map
+Layers disclosure for MGS historical shoreline proxies and future
+official/model/observed layers. The panel preserves roles and limitations; no
+unvalidated overlay is shown. The next active package is notifications,
+cameras and preferences.
+
 WP5 adds an optional bounded NWS coastal-grid wave reader and a progressively
 disclosed panel for native wave-height and period intervals. Empty directional
 and component fields remain visibly unsupported. The existing NDBC offshore

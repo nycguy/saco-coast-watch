@@ -94,3 +94,15 @@
   runup, flood-depth or exposure score was introduced.
 - Deferred WaveWatch/NOMADS, nearshore transformation and energy-flux work
   pending verified applicability, coverage, uncertainty and calibration.
+
+## 2026-12-11 — WP6 Coastal Map Layer Contract
+
+- Recovered MGS Beach Mapping ArcGIS and USGS 3DEP metadata evidence, while
+  retaining failed MGS PDF retrievals as unavailable rather than treating them
+  as evidence.
+- Added a bounded GeoJSON validator with explicit roles, EPSG:4326 geometry,
+  Southern Maine scope, rights status and feature/vertex/byte budgets.
+- Rejected any property or label that implies flood depth, runup, breaking
+  wave height or exposure scoring. Historical shoreline proxies remain dated
+  geometry only; no overlay is activated until CRS, vertical reference, terms
+  and lazy-load behavior are independently verified.

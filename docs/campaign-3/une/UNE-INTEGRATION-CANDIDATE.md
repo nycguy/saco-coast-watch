@@ -26,6 +26,13 @@ Camp Ellis threshold state unavailable; Portland thresholds are never copied.
 The adapter has only synthetic contract coverage because the managed environment
 could not reach NWIS during this checkpoint.
 
+`scripts/une_publication.py` is the shared publication boundary for both
+candidate products. It packages one station per bounded dataset, carries source
+health for failed stations, assigns a product-local `product_namespace`, and
+verifies the complete dataset set and SHA-256 values before activation. Its
+tests use synthetic parsed results only; it has not promoted the access-blocked
+UNE registry or altered SacoCast production delivery.
+
 The SacoCast candidate should consume only a compact current-observation
 summary and station-native freshness fields. It must not modify production
 data-delivery, Worker/D1, schedules, subscribers or notification contracts.

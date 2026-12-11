@@ -7,12 +7,15 @@ verified Campaign II HEAD and has no production target. SacoCast, `main`, the
 Worker/D1 service, subscribers, schedules, data-delivery branch, and protected
 72-hour acceptance cohort remain out of scope and unchanged.
 
-WP01 has a separately assembled artifact with its own PWA manifest, service
-worker notification identity, local-storage keys, immutable data manifest, and
-source-failure isolation. It has browser evidence at 390px and 1440px. This is
-M6 development evidence, not M7/M8: hosted independent review, repeated forecast
-verification, physical-device accessibility, and production rollback evidence
-remain outstanding.
+WP01 and the bounded WP02 historical package have separately assembled artifact
+evidence with their own PWA manifest, service worker notification identity,
+local-storage keys, immutable data manifest, and source-failure isolation. They
+have browser evidence at 390px and 1440px. This is M6 development evidence, not
+M7/M8: hosted independent review, repeated forecast verification,
+physical-device accessibility, and production rollback evidence remain
+outstanding. The historical package is a four-event Portland gauge cohort and
+is not release-ready as a comprehensive archive; missing wave and river records
+are explicit unavailable states.
 
 Before any future owner-authorized release, reconcile with current `main`, run
 the complete prescribed local suite, run the narrow hosted read-only checks,

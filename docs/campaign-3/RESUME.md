@@ -7,13 +7,21 @@ verified HEAD `a36af1e2525da2c1089d32bb9549f03c06bd43cc`.
 
 ## Exact next task
 
-Run the complete local validation, then implement WP02: a bounded historical
-observation library for both region identities with source-native units,
-timestamps, datum, freshness, and explicit missing-state handling. Reuse the
-existing forecast verification gate but do not call a weak sample accurate.
-Add deterministic tests for station mismatch, duplicate intervals, stale data,
-and unavailable sources. Build fresh screenshots only after the artifact is
-updated.
+WP02 is checkpointed in implementation commit
+`101b8f24438068e8b67d607982b3e380c9ca1840`. Run the complete local validation,
+then implement WP03: probe NDBC, NCEI, and NERACOOS alternatives with bounded
+HTTPS requests and integrate only source-identified directional/spectral/swell
+records. Preserve native units, timestamps, station identity, and explicit
+unavailable states. In parallel, advance the issued-forecast archive gate only
+when source identity, geography, datum, units, issue time, valid time, and lead
+time are compatible. Never call a weak sample accurate.
+
+The durable WP02 library is `data/historical-storms.json`: four Portland
+8418150 event windows with observed water, hourly astronomical predictions,
+departures, pressure, wind where available, and inherited source-linked impact
+records. It is deliberately not a continuous archive. NDBC/NCEI/NERACOOS wave
+paths and USGS historical river requests were HTTP 403 in this environment;
+retain those gaps and continue with independent work.
 
 After each coherent work package: run focused tests, run the full prescribed
 suite before a release-sized checkpoint, commit implementation changes, update

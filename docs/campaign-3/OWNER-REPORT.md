@@ -5,8 +5,9 @@
 Campaign III began from `a36af1e2525da2c1089d32bb9549f03c06bd43cc`, the verified
 HEAD of `implementation/sacocast-12h-campaign-2`, and created the isolated branch
 `implementation/coastal-platform-campaign-3`. The first work package is
-implemented through commit `47c7bb9c05929c7f1b8a32069d71b32767846671`; no production
-deployment or notification was performed.
+implemented through commits `47c7bb9c05929c7f1b8a32069d71b32767846671` and
+`101b8f24438068e8b67d607982b3e380c9ca1840`; no production deployment or
+notification was performed.
 
 ## Actual functionality
 
@@ -27,10 +28,18 @@ deployment or notification was performed.
 - The selected region now renders the bounded 240-observation NOAA CO-OPS
   history series as an accessible bar history view; no unavailable wave, wind,
   pressure, river, or beach history is inferred from it.
+- The platform now renders a four-event historical storm library for Portland
+  8418150. Each event includes 192 observed water levels, 96 hourly
+  astronomical predictions, 192 nearest-hour departures, and 192 pressure
+  records; three events include 192 wind records. Source-linked documented
+  impacts are displayed separately from measurements.
+- Historical capture retains per-product URLs and SHA-256 hashes and records
+  NDBC/NCEI/NERACOOS wave and USGS river gaps as unavailable. No forecast
+  accuracy result is claimed.
 
 ## Evidence and tests
 
-Focused Campaign III tests: 4 Python tests passed. Platform JavaScript syntax
+Focused Campaign III tests: 9 Python tests passed. Platform JavaScript syntax
 checks passed. The live artifact build passed and captured 240 CO-OPS observations
 for each region plus NWS height/period guidance. NDBC 44007/44013 returned HTTP
 403 in this environment and is shown as unavailable. Managed Chromium 1223
@@ -58,5 +67,5 @@ station or fabricated value.
 
 Recurring cost remains $0. The artifact has no production target and no new
 service, domain, Worker/D1, subscriber, or schedule. The protected acceptance
-cohort remains intact. Campaign III continues with WP02 historical observations
-and compatible verification.
+cohort remains intact. Campaign III continues with WP03 alternative wave
+acquisition and compatible issued-forecast verification.

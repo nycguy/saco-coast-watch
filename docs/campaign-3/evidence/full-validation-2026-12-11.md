@@ -12,6 +12,15 @@
   `scripts/verify_site_artifact.py dist` passed. The generated feed data in
   `dist` is explicitly test-only and does not replace production data.
 
+## WP02 follow-up validation
+
+After the historical storm library was added, the deterministic rerun recorded
+`python3 -m unittest discover -s tests -q`: **281 tests passed**. The Node suite
+remained **256 passed**, all JavaScript syntax checks passed, and both validation
+artifact commands passed again. The Campaign III focused suite recorded **9
+tests passed**, including event selection, nearest-hour departure calculation,
+offline non-fabrication, and source-identity failure isolation.
+
 ## Browser stages
 
 Using the explicitly configured workspace Chromium executable
@@ -37,4 +46,9 @@ The independently assembled platform artifact passed a local browser check at
 390px and 1440px. The page reported `Verified publication`, displayed current
 Portland water level, switched to `New Hampshire Seacoast` and the `Seavey
 Island` station, and displayed `2 independently failed source dataset(s)` for
-the two NDBC HTTP 403 results. No failed NDBC source was rendered as zero.
+the two NDBC HTTP 403 results. No failed NDBC source was rendered as zero. The
+refreshed 390px evidence selected the January 2018 historical event, showed
+`Portland gauge 8418150`, rendered the historical chart, and displayed the
+source-linked documented impact section. The archive includes four real NOAA
+CO-OPS event windows; wave and river roles remain unavailable rather than
+inferred.

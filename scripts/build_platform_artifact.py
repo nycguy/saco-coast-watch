@@ -138,6 +138,22 @@ def build(output: Path, *, offline: bool = False, now: dt.datetime | None = None
         shutil.copy2(history_source, output / "data/historical-storms.json")
     else:
         (output / "data/historical-storms.json").write_text(json.dumps({"schema_version": 1, "library_id": "coastal-storm-observations-v1", "generated_at": iso(now), "events": [], "status": "unavailable", "limitation": "No bounded historical storm capture has been published."}, indent=2) + "\n", encoding="utf-8")
+    archive_source = ROOT / "data/forecast-archive.json"
+    if archive_source.is_file():
+        shutil.copy2(archive_source, output / "data/forecast-archive.json")
+    else:
+        (output / "data/forecast-archive.json").write_text(json.dumps({"schema_version": 1, "status": "unavailable", "runs": [], "run_count": 0, "limitation": "No issued forecast capture has been published."}, indent=2) + "\n", encoding="utf-8")
+    try:
+        try:
+            from scripts.forecast_verification import verify
+        except ModuleNotFoundError:
+            from forecast_verification import verify
+        archive = json.loads((output / "data/forecast-archive.json").read_text(encoding="utf-8"))
+        runs = archive.get("runs", []) if isinstance(archive, dict) else []
+        verification = verify(runs, [])
+    except Exception as exc:
+        verification = {"schema_version": 1, "status": "collecting", "display_status": "unavailable", "coverage": {"forecast_run_count": 0, "eligible_run_count": 0, "observation_count": 0, "matched_pair_count": 0, "independent_day_count": 0}, "metrics": {"overall": {"sample_count": 0, "mae": None, "rmse": None, "mean_bias": None}}, "limitations": "Verification unavailable: " + type(exc).__name__ + ": " + str(exc)[:160]}
+    (output / "data/forecast-verification.json").write_text(json.dumps(verification, indent=2) + "\n", encoding="utf-8")
     for region in registry["regions"]:
         snapshot = {"schema_version": 1, "region_id": region["id"], "retrieved_at": iso(now), "water_level": coops_snapshot(region, now, offline=offline), "wave": ndbc_snapshot(region, now, offline=offline), "limitations": region["limitations"]}
         (output / f"data/regions/{region['id']}.json").write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8")

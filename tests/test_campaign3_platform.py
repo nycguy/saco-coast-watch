@@ -28,14 +28,19 @@ class Campaign3PlatformTests(unittest.TestCase):
             manifest = MODULE.build(output, offline=True, now=MODULE.dt.datetime(2026, 12, 11, tzinfo=MODULE.UTC))
             self.assertEqual(manifest["product_id"], "coastal-intelligence-platform")
             self.assertEqual(manifest["release_boundary"], "development-only; no production target")
-            for relative in ("index.html", "manifest.webmanifest", "push-sw.js", "data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/source-register.json"):
+            for relative in ("index.html", "manifest.webmanifest", "push-sw.js", "data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/forecast-archive.json", "data/forecast-verification.json", "data/source-register.json"):
                 self.assertTrue((output / relative).is_file(), relative)
-            for relative in ("data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/source-register.json", "data/historical-storms.json"):
+            for relative in ("data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/forecast-archive.json", "data/forecast-verification.json", "data/source-register.json", "data/historical-storms.json"):
                 self.assertIn(relative, manifest["datasets"], relative)
             saco = json.loads((output / "data/regions/saco-bay.json").read_text(encoding="utf-8"))
             self.assertEqual(saco["water_level"]["status"], "unavailable")
             self.assertIn("coastal-intelligence-platform", (output / "push-sw.js").read_text())
             self.assertIn("cip:verified-publication:v1", (output / "app.mjs").read_text())
+            archive = json.loads((output / "data/forecast-archive.json").read_text(encoding="utf-8"))
+            verification = json.loads((output / "data/forecast-verification.json").read_text(encoding="utf-8"))
+            self.assertEqual(archive["run_count"], 1)
+            self.assertEqual(verification["coverage"]["matched_pair_count"], 0)
+            self.assertEqual(verification["display_status"], "insufficient_sample")
 
     def test_publication_hashes_cover_every_dataset(self):
         with tempfile.TemporaryDirectory() as directory:

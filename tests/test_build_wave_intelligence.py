@@ -35,6 +35,8 @@ class WaveIntelligenceTests(unittest.TestCase):
         self.assertEqual(result["lanes"][0]["points"][0]["value_ft"], 2.0)
         self.assertIn("wave_direction", result["unsupported_fields"])
         self.assertIn("No beach wave height", result["limitations"])
+        self.assertEqual(result["derived_indicators"]["linear_wave_energy_density"]["status"], "available")
+        self.assertGreater(result["derived_indicators"]["linear_wave_energy_density"]["points"][0]["value_j_m2"], 200)
 
     def test_zero_guidance_is_preserved_and_not_converted_to_missing(self):
         result = MOD.parse(grid(), NOW)

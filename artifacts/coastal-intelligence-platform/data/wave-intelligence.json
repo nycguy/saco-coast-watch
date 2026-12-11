@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "status": "available",
-  "generated_at": "2026-12-11T19:31:35Z",
+  "generated_at": "2026-12-11T19:43:22Z",
   "source": {
     "provider": "National Weather Service",
     "url": "https://api.weather.gov/gridpoints/GYX/70,49",
     "grid_id": "GYX/70,49",
     "updated_at": "2026-12-11T11:27:38Z",
-    "age_hours": 8.07
+    "age_hours": 8.26
   },
   "coverage": {
     "geometry": {
@@ -295,5 +295,45 @@
     "wind_wave_period",
     "wind_wave_direction"
   ],
+  "derived_indicators": {
+    "linear_wave_energy_density": {
+      "status": "available",
+      "unit": "J/m\u00b2",
+      "points": [
+        {
+          "valid_at": "2026-12-11T06:00:00Z",
+          "valid_end": "2026-12-12T06:00:00Z",
+          "value_j_m2": 58.37,
+          "source_height_m": 0.3048
+        },
+        {
+          "valid_at": "2026-12-12T06:00:00Z",
+          "valid_end": "2026-12-12T15:00:00Z",
+          "value_j_m2": 233.46,
+          "source_height_m": 0.6096
+        },
+        {
+          "valid_at": "2026-12-12T15:00:00Z",
+          "valid_end": "2026-12-13T03:00:00Z",
+          "value_j_m2": 525.29,
+          "source_height_m": 0.9144
+        },
+        {
+          "valid_at": "2026-12-13T03:00:00Z",
+          "valid_end": "2026-12-13T11:00:00Z",
+          "value_j_m2": 233.46,
+          "source_height_m": 0.6096
+        },
+        {
+          "valid_at": "2026-12-13T11:00:00Z",
+          "valid_end": "2026-12-14T20:00:00Z",
+          "value_j_m2": 58.37,
+          "source_height_m": 0.3048
+        }
+      ],
+      "method": "Linear bulk wave energy density E = rho*g*Hs\u00b2/16 using rho=1025 kg/m\u00b3 and source-native wave height Hs; no energy flux or nearshore transformation.",
+      "limitations": "Only a source-native significant-wave-height energy-density estimate; not beach wave energy, runup, setup, inundation, or impact severity."
+    }
+  },
   "limitations": "Wave height and period are native coastal-grid guidance. Directional, swell-partition, wind-wave and energy fields are shown only when the source provides them. No beach wave height, runup, setup, flood depth or impact score is derived."
 }

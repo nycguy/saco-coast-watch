@@ -27,6 +27,9 @@ def main() -> int:
         assert page.locator("#stormsStatus").inner_text() == "4 events"
         assert "January 2018 Coastal Flood" in page.locator("#stormSelect").inner_text()
         assert "Portland gauge 8418150" in page.locator("#stormSummary").inner_text()
+        assert "Issued forecast archive: 1 retained run" in page.locator("#forecastArchiveStatus").inner_text()
+        assert "verification insufficient_sample" in page.locator("#forecastArchiveStatus").inner_text()
+        assert "Linear wave energy density:" in page.locator("#waveEnergyStatus").inner_text()
         assert page.locator("#waveValue").inner_text() == "Unavailable"
         assert "2 independently failed source dataset(s)" in page.locator("#sourceRegister").inner_text()
         assert page.locator("#regionSelect option").count() == 2

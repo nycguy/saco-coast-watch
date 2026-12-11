@@ -18,6 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 UTC = dt.timezone.utc
 URL = "https://api.weather.gov/gridpoints/GYX/70,49"
+WATER_DENSITY_KG_M3 = 1025.0
+GRAVITY_M_S2 = 9.80665
 FIELD_SPECS = {
     "waveHeight": ("wave_height", "NWS wave height", "m"),
     "wavePeriod": ("wave_period", "NWS wave period", "s"),
@@ -134,6 +136,28 @@ def endpoint_change(points: list[dict], unit: str) -> dict:
     }
 
 
+def linear_wave_energy_density(points: list[dict]) -> dict:
+    """Calculate E = rho*g*Hs^2/16 for source-native significant wave height.
+
+    This is a bulk linear-wave energy density estimate in J/m². It is not
+    energy flux, nearshore transformation, breaking-wave energy, runup, or an
+    impact score; those require additional source and bathymetric evidence.
+    """
+    indicators = []
+    for point in points:
+        height = number(point.get("value"))
+        if height is None or height < 0:
+            continue
+        indicators.append({"valid_at": point["valid_at"], "valid_end": point["valid_end"], "value_j_m2": round(WATER_DENSITY_KG_M3 * GRAVITY_M_S2 * height * height / 16.0, 2), "source_height_m": point["value"]})
+    return {
+        "status": "available" if indicators else "unavailable",
+        "unit": "J/m²",
+        "points": indicators,
+        "method": "Linear bulk wave energy density E = rho*g*Hs²/16 using rho=1025 kg/m³ and source-native wave height Hs; no energy flux or nearshore transformation.",
+        "limitations": "Only a source-native significant-wave-height energy-density estimate; not beach wave energy, runup, setup, inundation, or impact severity.",
+    }
+
+
 def unavailable(reason: str, at: dt.datetime) -> dict:
     return {
         "schema_version": 1,
@@ -142,6 +166,7 @@ def unavailable(reason: str, at: dt.datetime) -> dict:
         "source": {"provider": "National Weather Service", "url": URL, "grid_id": "GYX/70,49"},
         "lanes": [],
         "unsupported_fields": [spec[0] for spec in FIELD_SPECS.values()],
+        "derived_indicators": {"linear_wave_energy_density": {"status": "unavailable", "unit": "J/m²", "points": [], "method": "Requires source-native wave height.", "limitations": "No source-native wave height was published; no energy indicator is inferred."}},
         "reason": reason,
         "limitations": "NWS coastal-grid guidance is not a beach breaking-wave forecast; missing data is unavailable, not zero risk.",
     }
@@ -212,6 +237,8 @@ def parse(document: object, at: dt.datetime | None = None, horizon_hours: int = 
             lanes.append({"id": lane_id, "label": label, "source_type": "nws_coastal_grid_guidance", "unit": parsed["points"][0]["unit"], "status": parsed["status"], "points": parsed["points"], "endpoint_change": parsed.get("endpoint_change"), "limitation": "Native NWS grid guidance; not a beach breaking-wave measurement."})
         else:
             unsupported.append(lane_id)
+    height_lane = next((lane for lane in lanes if lane["id"] == "wave_height"), None)
+    derived = {"linear_wave_energy_density": linear_wave_energy_density(height_lane["points"])} if height_lane else {"linear_wave_energy_density": {"status": "unavailable", "unit": "J/m²", "points": [], "method": "Requires source-native wave height.", "limitations": "No source-native wave height was published; no energy indicator is inferred."}}
     return {
         "schema_version": 1,
         "status": status if lanes else "missing",
@@ -221,6 +248,7 @@ def parse(document: object, at: dt.datetime | None = None, horizon_hours: int = 
         "horizon_hours": horizon_hours,
         "lanes": lanes,
         "unsupported_fields": unsupported,
+        "derived_indicators": derived,
         "limitations": "Wave height and period are native coastal-grid guidance. Directional, swell-partition, wind-wave and energy fields are shown only when the source provides them. No beach wave height, runup, setup, flood depth or impact score is derived.",
     }
 

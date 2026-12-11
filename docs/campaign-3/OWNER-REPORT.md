@@ -5,7 +5,7 @@
 Campaign III began from `a36af1e2525da2c1089d32bb9549f03c06bd43cc`, the verified
 HEAD of `implementation/sacocast-12h-campaign-2`, and created the isolated branch
 `implementation/coastal-platform-campaign-3`. The first work package is
-implemented through commit `34a9dc3dbba0e5c9a962de290af8d3ea06e44df7`; no production
+implemented through commit `47c7bb9c05929c7f1b8a32069d71b32767846671`; no production
 deployment or notification was performed.
 
 ## Actual functionality
@@ -36,6 +36,7 @@ for each region plus NWS height/period guidance. NDBC 44007/44013 returned HTTP
 403 in this environment and is shown as unavailable. Managed Chromium 1223
 verified the artifact at 390px and 1440px; screenshots are retained under
 `docs/campaign-3/evidence/`.
+The reusable command is `tests/platform_smoke.py`.
 
 The complete deterministic and artifact stages are now green: 276 Python tests,
 256 Node tests, syntax, and SacoCast artifact verification. The local browser

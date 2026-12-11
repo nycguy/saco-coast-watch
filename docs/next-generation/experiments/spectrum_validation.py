@@ -11,6 +11,17 @@ def moments(pairs):
  if any(a>=b for a,b in zip(x,x[1:])):raise ValueError('nonascending frequency')
  m0=trap(x,y);mneg1=trap(x,[e/f for e,f in pairs]);m2=trap(x,[e*f*f for e,f in pairs])
  return {'m0':m0,'hm0_m':4*math.sqrt(m0),'energy_period_s':mneg1/m0 if m0 else None,'tm02_s':math.sqrt(m0/m2) if m2 else None}
+def parse_spectrum_line(line):
+ fields=line.split(None,6)
+ if len(fields)!=7:raise ValueError('incomplete spectral row')
+ key=tuple(fields[:5]);payload=fields[6]
+ pattern=r'(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|MM)\s+\((\d+(?:\.\d+)?)\)'
+ matches=list(re.finditer(pattern,payload))
+ if re.sub(pattern,'',payload).strip() or any(m[1]=='MM' for m in matches):raise ValueError('missing or malformed spectral bin')
+ pairs=[(float(m[1]),float(m[2])) for m in matches]
+ moments(pairs) # Reject signed negatives, fill values, nonascending frequencies and nonfinite values.
+ return key,pairs
+
 def main():
  obs={}
  for line in (S/'ndbc_44007.body').read_text().splitlines():
@@ -20,8 +31,8 @@ def main():
  rows=[]
  for line in (S/'ndbc_spectrum.body').read_text().splitlines():
   if line.startswith('#'):continue
-  key=tuple(line.split()[:5]);pairs=[(float(e),float(f)) for e,f in re.findall(r'([\d.]+)\s+\(([\d.]+)\)',line)]
-  try:r=moments(pairs)
+  try:
+   key,pairs=parse_spectrum_line(line);r=moments(pairs)
   except ValueError:continue
   if key not in obs:continue
   rows.append({'time_parts':key,**r,'published_hs_m':obs[key],'difference_m':r['hm0_m']-obs[key]})

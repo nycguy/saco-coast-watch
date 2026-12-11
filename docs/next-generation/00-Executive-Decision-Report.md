@@ -40,7 +40,7 @@ Decide the first-release scope, public location launch set, imagery rights/reten
 
 ## Validation and remaining risks
 
-Pinned baseline: 194 Python tests, 248 Node tests, artifact/syntax and existing desktop/mobile browser suites passed. Research calculation/contract tests: 12 passed. Both prototype architectures passed 204 scenario-width-layout combinations plus interaction/offline assertions; live read-only checks covered six additional SacoCast/EastCast pages and dialogs. Eight schemas and actual-data examples were validated. The final consistency report records package checks.
+Pinned baseline: 194 Python tests, 248 Node tests, artifact/syntax and existing desktop/mobile browser suites passed. Research calculation/contract tests: 14 passed. Both prototype architectures passed 204 scenario-width-layout combinations plus interaction/offline assertions; live read-only checks covered six additional SacoCast/EastCast pages and dialogs. Eight schemas and actual-data examples were validated. The final consistency report records package checks.
 
 Principal risks are unsupported local precision, source changes, rights, short/sparse verification records, growing Git objects, quota amplification, mobile accessibility and notification capacity/fairness. Physical iPhone and real screen-reader testing were not performed. The six-perspective review was a separate internal critical pass, not external specialist certification or six independent reviewers. That distinction remains a limitation of independent validation, especially for advanced science.
 

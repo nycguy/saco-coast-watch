@@ -29,6 +29,15 @@ class UneUsgsTests(unittest.TestCase):
         payload = {"value": {"timeSeries": [{"sourceInfo": {"siteCode": [{"value": MODULE.SITE_ID}]}, "variable": {}, "values": [{"value": [{"dateTime": "2026-12-11T12:00:00-05:00", "value": "4.2"}]}]}]}}
         self.assertEqual(MODULE.parse_nwis_json(payload)["status"], "unavailable")
 
+    def test_ogc_parser_preserves_provisional_observation_and_geometry(self):
+        payload = {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"monitoring_location_id": "USGS-" + MODULE.SITE_ID, "parameter_code": "00065", "statistic_id": "00011", "time": "2026-12-11T00:00:00+00:00", "value": "-3.87", "unit_of_measure": "ft", "approval_status": "Provisional", "qualifier": None, "time_series_id": "series"}, "geometry": {"type": "Point", "coordinates": [-70.3817, 43.46162777777778]}}]}
+        result = MODULE.parse_ogc_json(payload, source_url="https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items")
+        self.assertEqual(result["status"], "available")
+        self.assertEqual(result["observations"][0]["approval_status"], "Provisional")
+        self.assertFalse(result["observations"][0]["qualified"])
+        self.assertEqual(result["site_metadata"]["coordinates"]["longitude"], -70.3817)
+        self.assertFalse(result["thresholds"]["portland_thresholds_applied"])
+
 
 if __name__ == "__main__":
     unittest.main()

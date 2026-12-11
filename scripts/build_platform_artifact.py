@@ -166,9 +166,14 @@ def cape_marine_zone(at: dt.datetime, *, offline: bool = False) -> dict:
         return base
 
 
-def build(output: Path, *, offline: bool = False, now: dt.datetime | None = None) -> dict:
+def build(output: Path, *, offline: bool = False, preserve_existing_data: bool = False, now: dt.datetime | None = None) -> dict:
     now = now or dt.datetime.now(UTC).replace(microsecond=0)
     output = output.resolve()
+    preserved_data = {}
+    if preserve_existing_data and output.exists():
+        for existing in (output / "data").rglob("*"):
+            if existing.is_file() and existing.suffix.lower() in {".json", ".geojson"} and existing.name != "publication-manifest.json":
+                preserved_data[existing.relative_to(output).as_posix()] = existing.read_bytes()
     if output.exists():
         shutil.rmtree(output)
     (output / "data/regions").mkdir(parents=True)
@@ -238,6 +243,9 @@ def build(output: Path, *, offline: bool = False, now: dt.datetime | None = None
     une_source = ROOT / "data/une-monitoring-registry.json"
     if une_source.is_file():
         shutil.copy2(une_source, output / "data/une-monitoring-registry.json")
+    usgs_source = ROOT / "data/usgs-camp-ellis.json"
+    if usgs_source.is_file():
+        shutil.copy2(usgs_source, output / "data/usgs-camp-ellis.json")
     archive_source = ROOT / "data/forecast-archive.json"
     if archive_source.is_file():
         shutil.copy2(archive_source, output / "data/forecast-archive.json")
@@ -274,6 +282,11 @@ def build(output: Path, *, offline: bool = False, now: dt.datetime | None = None
         if region.get("tide_predictions"):
             tide = coops_tide_predictions(region, now, offline=offline)
             (output / f"data/region-tides/{region['id']}.json").write_text(json.dumps(tide, indent=2) + "\n", encoding="utf-8")
+    if preserve_existing_data:
+        for relative, raw in preserved_data.items():
+            target = output / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(raw)
     datasets = {}
     for path in sorted((output / "data").rglob("*")):
         if path.suffix.lower() not in {".json", ".geojson"}:
@@ -289,9 +302,10 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=ROOT / "artifacts/coastal-intelligence-platform")
     parser.add_argument("--offline", action="store_true", help="use explicit unavailable source states without network requests")
+    parser.add_argument("--preserve-existing-data", action="store_true", help="retain already captured artifact data while refreshing code and manifest")
     args = parser.parse_args()
-    manifest = build(args.output, offline=args.offline)
-    print(json.dumps({"artifact": str(args.output), "publication_id": manifest["publication_id"], "datasets": len(manifest["datasets"]), "offline": args.offline}, sort_keys=True))
+    manifest = build(args.output, offline=args.offline, preserve_existing_data=args.preserve_existing_data)
+    print(json.dumps({"artifact": str(args.output), "publication_id": manifest["publication_id"], "datasets": len(manifest["datasets"]), "offline": args.offline, "preserve_existing_data": args.preserve_existing_data}, sort_keys=True))
     return 0
 
 

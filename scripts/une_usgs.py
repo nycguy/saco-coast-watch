@@ -79,3 +79,69 @@ def parse_nwis_json(payload: dict, *, source_url: str = DEFAULT_URL) -> dict:
     if not observations:
         return unavailable("USGS response has no valid site observations", source_url=source_url)
     return {"schema_version": 1, "status": "available", "site_id": SITE_ID, "source_url": source_url, "observations": observations, "parameters": parameters, "site_metadata": site_metadata, "datum": None, "reason": None, "thresholds": {"status": "unavailable", "portland_thresholds_applied": False}}
+
+
+def parse_ogc_json(payload: dict, *, source_url: str) -> dict:
+    """Parse a bounded USGS OGC continuous-values GeoJSON response."""
+    if not isinstance(payload, dict) or payload.get("type") != "FeatureCollection":
+        return unavailable("USGS OGC response is not a FeatureCollection", source_url=source_url)
+    features = payload.get("features")
+    if not isinstance(features, list):
+        return unavailable("USGS OGC response has no features", source_url=source_url)
+    observations = []
+    site_metadata = {}
+    parameter_keys = set()
+    for feature in features:
+        if not isinstance(feature, dict) or not isinstance(feature.get("properties"), dict):
+            continue
+        properties = feature["properties"]
+        location = str(properties.get("monitoring_location_id", ""))
+        if location not in {SITE_ID, "USGS-" + SITE_ID}:
+            return unavailable("USGS OGC monitoring location mismatch", source_url=source_url)
+        code = properties.get("parameter_code")
+        unit = properties.get("unit_of_measure")
+        stamp = parse_time(properties.get("time"))
+        if not code or not isinstance(unit, str) or not unit.strip() or not stamp:
+            continue
+        try:
+            normalized = None if properties.get("value") in (None, "", "Ice") else float(properties["value"])
+        except (TypeError, ValueError):
+            normalized = None
+        geometry = feature.get("geometry") if isinstance(feature.get("geometry"), dict) else {}
+        coordinates = geometry.get("coordinates") if isinstance(geometry.get("coordinates"), list) else None
+        if coordinates and len(coordinates) >= 2:
+            site_metadata["coordinates"] = {"longitude": coordinates[0], "latitude": coordinates[1], "crs": "OGC:CRS84"}
+        key = (str(code), stamp)
+        if key in parameter_keys:
+            continue
+        parameter_keys.add(key)
+        approval = properties.get("approval_status") or "unknown"
+        observations.append({
+            "site_id": SITE_ID,
+            "variable_code": str(code),
+            "statistic_id": properties.get("statistic_id"),
+            "time_series_id": properties.get("time_series_id"),
+            "unit": unit,
+            "observed_at": stamp,
+            "native_value": properties.get("value"),
+            "normalized_value": normalized,
+            "approval_status": approval,
+            "qualified": approval == "Approved" and normalized is not None,
+            "qualifier": properties.get("qualifier"),
+        })
+    if not observations:
+        return unavailable("USGS OGC response has no valid Camp Ellis observations", source_url=source_url)
+    parameters = sorted({(item["variable_code"], item["unit"]) for item in observations})
+    return {
+        "schema_version": 1,
+        "status": "available",
+        "site_id": SITE_ID,
+        "source_url": source_url,
+        "observations": observations,
+        "parameters": [{"variable_code": code, "unit": unit} for code, unit in parameters],
+        "site_metadata": site_metadata,
+        "datum": None,
+        "reason": None,
+        "thresholds": {"status": "unavailable", "portland_thresholds_applied": False},
+        "limitations": ["USGS OGC approval status is preserved; provisional values are not promoted to approved/qualified observations.", "No Camp Ellis flood threshold is inferred."]
+    }

@@ -69,9 +69,10 @@ def verify(forecasts: list[dict], observations: list[dict], *, tolerance_minutes
             if not valid_at or not isinstance(forecast_value, (int, float)) or not math.isfinite(forecast_value):
                 rejection_counts["invalid_forecast_point"] += 1
                 continue
-            candidates = [(at, item) for at, item in by_key.get(key, []) if abs((at - valid_at).total_seconds()) <= tolerance_minutes * 60]
+            valid_end = parse_time(point.get("valid_end")) or valid_at
+            candidates = [(at, item) for at, item in by_key.get(key, []) if (valid_at <= at < valid_end) or (valid_end == valid_at and abs((at - valid_at).total_seconds()) <= tolerance_minutes * 60)]
             if not candidates:
-                rejection_counts["missing_observation"] += 1
+                rejection_counts["interval_observation_mismatch" if valid_end > valid_at else "missing_observation"] += 1
                 continue
             observed_at, observation = min(candidates, key=lambda candidate: abs((candidate[0] - valid_at).total_seconds()))
             ok, reason = compatible(run, observation)
@@ -87,7 +88,7 @@ def verify(forecasts: list[dict], observations: list[dict], *, tolerance_minutes
             if lead_hours < 0:
                 rejection_counts["negative_lead"] += 1
                 continue
-            pairs.append({"run_id": run.get("run_id"), "product_id": run.get("product_id"), "issued_at": issued.isoformat().replace("+00:00", "Z"), "valid_at": valid_at.isoformat().replace("+00:00", "Z"), "observed_at": observed_at.isoformat().replace("+00:00", "Z"), "lead_hours": round(lead_hours, 3), "lead_bin": lead_bin(lead_hours), "forecast_value": float(forecast_value), "observation_value": float(observation.get("value")), "station_id": observation.get("station_id")})
+            pairs.append({"run_id": run.get("run_id"), "product_id": run.get("product_id"), "issued_at": issued.isoformat().replace("+00:00", "Z"), "valid_at": valid_at.isoformat().replace("+00:00", "Z"), "valid_end": valid_end.isoformat().replace("+00:00", "Z"), "observed_at": observed_at.isoformat().replace("+00:00", "Z"), "lead_hours": round(lead_hours, 3), "lead_bin": lead_bin(lead_hours), "forecast_value": float(forecast_value), "observation_value": float(observation.get("value")), "station_id": observation.get("station_id")})
     by_bin = {}
     for label in sorted({pair["lead_bin"] for pair in pairs}):
         by_bin[label] = _metrics([pair for pair in pairs if pair["lead_bin"] == label])

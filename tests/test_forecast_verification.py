@@ -25,5 +25,12 @@ class ForecastVerificationTests(unittest.TestCase):
         self.assertEqual(result["coverage"]["eligible_run_count"], 0)
         self.assertIn("run_not_operationally_eligible", result["coverage"]["rejection_counts"])
 
+    def test_observation_inside_native_interval_is_matched(self):
+        run = {**self.run, "points": [{"valid_at": "2026-12-11T06:00:00Z", "valid_end": "2026-12-11T08:00:00Z", "value": 12.0}]}
+        observation = [{**self.observations[0], "observed_at": "2026-12-11T07:30:00Z"}]
+        result = verify([run], observation)
+        self.assertEqual(result["coverage"]["matched_pair_count"], 1)
+        self.assertEqual(result["pairs"][0]["valid_end"], "2026-12-11T08:00:00Z")
+
 
 if __name__ == "__main__": unittest.main()

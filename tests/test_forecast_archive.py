@@ -31,6 +31,7 @@ class ForecastArchiveTests(unittest.TestCase):
             run = archive.capture_nws_grid("https://api.weather.gov/gridpoints/GYX/70,49")
         self.assertEqual(run["issued_at"], "2026-12-11T12:00:00Z")
         self.assertEqual(run["points"][0]["valid_at"], "2026-12-11T13:00:00Z")
+        self.assertEqual(run["points"][0]["valid_end"], "2026-12-11T14:00:00Z")
         self.assertEqual(len(run["raw_sha256"]), 64)
         self.assertEqual(run["geographic_id"], "GYX/70,49")
 

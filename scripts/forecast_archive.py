@@ -13,6 +13,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 import tempfile
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -36,11 +37,17 @@ def iso(value: dt.datetime) -> str:
     return value.astimezone(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
-def parse_valid_interval(value: object) -> dt.datetime | None:
-    """Return the start of an RFC3339/ISO8601 interval used by NWS grids."""
-    if not isinstance(value, str):
+def parse_valid_interval(value: object) -> tuple[dt.datetime, dt.datetime] | None:
+    """Return both bounds of an RFC3339/ISO8601 NWS valid interval."""
+    if not isinstance(value, str) or "/" not in value:
         return None
-    return parse_time(value.split("/", 1)[0])
+    start = parse_time(value.split("/", 1)[0])
+    duration = value.split("/", 1)[1]
+    match = re.fullmatch(r"P(?:(?P<days>\d+(?:\.\d+)?)D)?(?:T(?:(?P<hours>\d+(?:\.\d+)?)H)?(?:(?P<minutes>\d+(?:\.\d+)?)M)?(?:(?P<seconds>\d+(?:\.\d+)?)S)?)?", duration)
+    if not start or not match:
+        return None
+    seconds = sum(float(match.group(name) or 0) * multiplier for name, multiplier in (("days", 86400), ("hours", 3600), ("minutes", 60), ("seconds", 1)))
+    return (start, start + dt.timedelta(seconds=seconds)) if seconds > 0 else None
 
 
 def finite(value: object) -> float | None:
@@ -81,12 +88,13 @@ def _period_points(payload: dict, field: str) -> list[dict]:
     for row in rows:
         if not isinstance(row, dict):
             continue
-        valid_at = parse_valid_interval(row.get("validTime"))
+        interval = parse_valid_interval(row.get("validTime"))
         value = finite(row.get("value"))
-        if not valid_at or value is None or valid_at in seen:
+        if not interval or value is None or interval[0] in seen:
             continue
+        valid_at, valid_end = interval
         seen.add(valid_at)
-        points.append({"valid_at": iso(valid_at), "value": value, "quality_flags": [], "native_valid_time": row.get("validTime")})
+        points.append({"valid_at": iso(valid_at), "valid_end": iso(valid_end), "value": value, "quality_flags": [], "native_valid_time": row.get("validTime")})
     return points
 
 

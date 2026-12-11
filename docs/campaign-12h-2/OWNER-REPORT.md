@@ -60,7 +60,7 @@ Seven source-backed event dossiers are searchable. Portland gauge evidence is no
 
 ## TEST RESULTS
 
-Current-head `bash scripts/validate-local.sh` passed 261 Python tests, 255 Node/Worker tests, syntax and artifact checks, map/tide/briefing/coastal-intelligence/EastCast/alerts/push/location browser smoke, and six responsive widths. This is Chromium-managed validation, not physical iPhone Safari or VoiceOver verification.
+Current-head `bash scripts/validate-local.sh` passed 262 Python tests, 255 Node/Worker tests, syntax and artifact checks, map/tide/briefing/coastal-intelligence/EastCast/alerts/push/location browser smoke, and six responsive widths. This is Chromium-managed validation, not physical iPhone Safari or VoiceOver verification.
 
 ## RESOURCE SUSTAINABILITY
 

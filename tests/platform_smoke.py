@@ -54,6 +54,7 @@ def main() -> int:
         assert "next astronomical tide" in page.locator("#regionMeta").inner_text()
         assert page.locator("#waveStatus").inner_text() == "available"
         assert "Issued forecast archive: 1 retained run" in page.locator("#forecastArchiveStatus").inner_text()
+        assert "BOX/91,66" in page.locator("#forecastArchiveStatus").inner_text()
         assert page.locator("#stormsStatus").inner_text() == "4 events"
         assert "Woods Hole gauge 8447930" in page.locator("#stormSummary").inner_text()
         assert page.locator("#geoStatus").inner_text() == "1 marine zone"

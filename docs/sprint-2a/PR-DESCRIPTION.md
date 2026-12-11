@@ -31,3 +31,8 @@ The final gate is the complete pinned `bash scripts/validate-local.sh` run,
 including Python/Node/worker/syntax/artifact, existing browser suites and the
 new location/marine smoke. No production deployment, main merge, scheduler
 change or notification dispatch is part of this candidate.
+
+Latest result: 194 Python tests passed; 255 Node/worker/alert tests passed;
+artifact, syntax and all browser suites passed. The S2A screenshots are
+`evidence/sprint2a/location-marine-390.png` and
+`evidence/sprint2a/location-marine-1440.png`.

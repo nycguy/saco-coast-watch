@@ -11,6 +11,10 @@ This branch was created directly from the final validated Sprint 1 candidate
 `implementation/sacocast-s1-discovery-clarity`. Sprint 1 remains independently
 reviewable and this branch must not be merged back into it.
 
+The implementation checkpoint before this document update is
+`f1c6a09ec973e5d0539a5ae6c2fdc15c36319723`; the final branch SHA is recorded in
+the release report after the documentation checkpoint commit.
+
 ## Implemented
 
 - Versioned public registry: `data/locations/v1.json`.
@@ -27,6 +31,24 @@ reviewable and this branch must not be merged back into it.
   original-text disclosure and explicit stale/unavailable states.
 - Artifact copying and validation for the registry, deterministic unit tests and
   six-width browser smoke coverage.
+
+## Validation evidence
+
+The complete pinned `bash scripts/validate-local.sh` passed on this branch:
+
+- Python: `194` tests, `0` failures.
+- Node/worker/alerts: `255` tests, `255` passed, `0` failures.
+- JavaScript/module/service-worker syntax: passed.
+- Assembled artifact and schema/data-contract verification: passed.
+- Existing browser suites: map; tide/OFS and Coastal Briefing; responsive and
+  accessibility; weather alerts; Camp Ellis; EastCast; mocked push UI: passed.
+- New S2A browser suite: six widths (`320`, `375`, `390`, `430`, `768`, `1440`),
+  persistent selection, Camp Ellis safeguards, recent/stale/outage/HTML
+  source states and optional-failure isolation: passed.
+
+Representative screenshots are retained at
+`evidence/sprint2a/location-marine-390.png` and
+`evidence/sprint2a/location-marine-1440.png`.
 
 ## Scientific boundaries
 

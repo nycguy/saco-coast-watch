@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "campaign_id": "coastal-platform-2026-12-11-campaign-3",
-  "status": "active_wp16_forecast-verification",
+  "status": "active_wp17_une-monitoring-integration",
   "started_at": "2026-12-11T18:41:00Z",
   "branch": "implementation/coastal-platform-campaign-3",
   "baseline": {
@@ -9,7 +9,7 @@
     "source_commit": "a36af1e2525da2c1089d32bb9549f03c06bd43cc",
     "production_boundary": "main and production services are unchanged"
   },
-  "latest_checkpoint": "4b080a0a22847514ae3c61eb1b2f800ce9496d33",
+  "latest_checkpoint": "208eb890976f1231dc3ddf099a3fd5898e6a8cff",
   "active_execution_seconds": null,
   "measurement": "Wall-clock timestamps are recorded; a reliable cumulative active-tool counter is not exposed.",
   "completed": [
@@ -26,13 +26,15 @@
     "WP12 source-native NWS BOX/91,66 Cape Cod wave guidance with separate immutable dataset and applicability gate",
     "WP13 source-identified Cape Cod Woods Hole historical storm cohort and astronomical tide predictions with station-native roles",
     "WP14 official NWS ANZ234 Buzzards Bay marine-zone geometry rendered only as Cape Cod context with explicit non-exposure semantics",
-    "WP15 whole-publication recovery and product namespace isolation tests with independent Saco/Cape archive paths"
+    "WP15 whole-publication recovery and product namespace isolation tests with independent Saco/Cape archive paths",
+    "WP16 separate source-identified GYX and BOX issued forecast archives with insufficient-sample verification",
+    "WP17 UNE source-preserving ingestion contracts and access-blocked research-candidate publication status"
   ],
-  "current_work_package": "WP16",
-  "current_task": "Advance source-identified issued forecast archive retrieval and verification without claiming skill from insufficient cohorts",
-  "maturity_summary": {"M0": 0, "M1": 1, "M2": 0, "M3": 1, "M4": 2, "M5": 3, "M6": 5, "M7": 0, "M8": 0},
-  "next_executable_task": "Retain the genuine NWS BOX/91,66 issued run, add archive identity/verification evidence, and probe only bounded compatible observations; keep both regional verification statuses insufficient_sample until eligible pairs exist.",
-  "implementation_commit": "78e9c50f23ea8abc64be05e627d9b1850ec99dc0",
+  "current_work_package": "WP18",
+  "current_task": "Acquire source-identified UNE station metadata and one authorized representative P0 file when environment access or owner-authorized delivery permits",
+  "maturity_summary": {"M0": 0, "M1": 1, "M2": 1, "M3": 1, "M4": 2, "M5": 3, "M6": 5, "M7": 0, "M8": 0},
+  "next_executable_task": "Retry UNE and USGS discovery only through an authorized accessible path; otherwise advance the Camp Ellis contract, permissions register, and shared publication adapter using synthetic fixtures without classifying UNE as operational.",
+  "implementation_commit": "208eb890976f1231dc3ddf099a3fd5898e6a8cff",
   "release_restrictions": {
     "production_allowed": false,
     "main_merge_allowed": false,
@@ -54,6 +56,6 @@
     "USGS Cornish acquisition returned HTTP 403; river observations and lag-aware comparisons remain unavailable rather than zero.",
     "Notification and camera controls are local development behavior only; camera sources are link-only with no captured freshness frame and no delivery channel."
   ],
-  "validation": {"focused_campaign3_tests": "36 (31 Python + 5 Node)", "python_tests": 290, "node_tests": 261, "syntax": "passed", "sacocast_artifact": "passed at 6 widths; 20 datasets; 86b7ac6b0d8dafef", "browser": {"platform_smoke": "passed at 320/375/390/430/768/1440; keyboard focus, whole-publication last-known-good recovery, map geometry, regional wave guidance, Cape Cod historical/tide/marine-zone context and visible BOX/91,66 archive identity passed", "known_external_blocks": "OSM/Leaflet tiles and EastCast initialization in managed environment; forecast workflow API unavailable because workflow is not on main"}},
+  "validation": {"focused_campaign3_tests": "41 (36 Python + 5 Node)", "python_tests": 295, "node_tests": 261, "syntax": "passed", "sacocast_artifact": "passed at 6 widths; 21 datasets; 6c70ee91474461ca", "browser": {"platform_smoke": "passed at 320/375/390/430/768/1440; keyboard focus, whole-publication last-known-good recovery, map geometry, regional wave guidance, Cape Cod context, visible BOX/91,66 archive identity and UNE access-blocked source status passed", "known_external_blocks": "OSM/Leaflet tiles and EastCast initialization in managed environment; UNE/USGS HTTPS tunnel blocked before provider response; forecast workflow API unavailable because workflow is not on main"}},
   "updated_at": "2026-12-11T21:12:00Z"
 }

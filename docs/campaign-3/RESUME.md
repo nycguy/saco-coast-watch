@@ -125,6 +125,30 @@ accuracy metrics. Then run focused tests, update evidence and maturity,
 checkpoint and push before continuing accessibility, resource and scientific
 backlog.
 
+WP17 is checkpointed in `208eb890976f1231dc3ddf099a3fd5898e6a8cff`. The UNE
+workstream contains `docs/campaign-3/une/UNE-SOURCE-INVENTORY.json`,
+`UNE-STATION-REGISTRY.json`, an access/permissions register, a QC specification,
+and a draft owner inquiry that has not been sent. Direct HTTPS, bounded
+escalated HTTPS and the authorized browser surface all failed at the managed
+tunnel with `Tunnel connection failed: 403 Forbidden` for the UNE portal, Box
+share and USGS Camp Ellis page. No UNE bytes, metadata, coordinates, units or
+permissions were acquired.
+
+The real implementation is `scripts/une_ingest.py`: it enforces bounded file
+bytes, offset-bearing timestamps, UTC normalization with original offsets,
+raw-value preservation, per-variable QC, duplicate conflict rejection,
+provenance SHA-256 and explicit rejection states. The fixture under
+`tests/fixtures/une/` is synthetic only. The independent platform publishes a
+research-candidate UNE status dataset with zero observations and displays the
+access-blocked state in its source register.
+
+Exact next task: execute WP18 UNE P0 metadata and authorized acquisition.
+Retry only through an authorized accessible path; do not bypass Box controls or
+TLS. If blocked, advance the Camp Ellis USGS contract, permissions evidence,
+shared UNE adapter and synthetic scientific tests. Do not classify UNE as
+operational, do not publish raw files, and do not apply Portland thresholds to
+Camp Ellis.
+
 The durable WP02 library is `data/historical-storms.json`: four Portland
 8418150 event windows with observed water, hourly astronomical predictions,
 departures, pressure, wind where available, and inherited source-linked impact

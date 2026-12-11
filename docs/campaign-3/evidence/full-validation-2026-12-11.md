@@ -2,7 +2,9 @@
 
 ## Deterministic and artifact stages
 
-- `python3 -m unittest discover -s tests -v`: 289 tests passed after correcting
+- `python3 -m unittest discover -s tests -v`: 295 tests passed after adding the
+  source-preserving UNE ingestion contracts; the prescribed pinned-browser
+  stage remains unavailable at its missing executable path.
   the action-contract allowlist for the existing pinned setup-python and
   upload-artifact versions.
 - `node --test tests/*.mjs alerts/test/*.test.mjs`: 261 tests passed.
@@ -108,3 +110,11 @@ BOX/91,66 issued wave-height run with 22 source-native points and explicit
 product/geographic identity. The GYX and BOX verification artifacts both have
 zero compatible observation pairs and display `insufficient_sample`. No
 accuracy, skill, beach impact or cross-region matching is claimed.
+
+WP17 UNE refresh: the portal, Box share and USGS Camp Ellis page each failed
+at the managed HTTPS tunnel with `Tunnel connection failed: 403 Forbidden` in
+direct, escalated and browser probes. No UNE or Camp Ellis bytes were acquired.
+The synthetic UNE ingestion contract suite passed five tests covering DST
+offset preservation, UTC normalization, QC qualification, duplicate conflicts,
+missing flags and byte limits. The platform artifact now contains 21 datasets;
+its UNE record is explicitly access-blocked with zero observations.

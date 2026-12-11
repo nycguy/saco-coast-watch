@@ -8,12 +8,16 @@ are retained per product. The artifact has no visitor-side API fan-out: it
 reads one immutable local bundle and stores only a product-scoped last-known-
 good copy.
 
-The corrected WP02/WP03/WP04/WP06/WP07/WP11/WP12/WP13/WP14/WP15 artifact
-contains twenty publication datasets (eighteen JSON plus two GeoJSON layers)
-and a 16-character publication identifier (`86b7ac6b0d8dafef`), totaling
-1,743,406 dataset bytes. Two separate 4,457-byte regional issued-forecast
+The corrected WP02/WP03/WP04/WP06/WP07/WP11/WP12/WP13/WP14/WP15/WP17
+artifact contains twenty-one publication datasets (nineteen JSON plus two
+GeoJSON layers) and a 16-character publication identifier
+(`6c70ee91474461ca`), totaling 1,744,535 dataset bytes. Two separate
+4,457-byte regional issued-forecast
 archives retain source-native GYX and BOX identities; their verification
 artifacts remain zero-pair insufficient samples.
+The 1,129-byte UNE dataset is a source-health record only: it contains no
+observations and adds no visitor-side acquisition, storage of raw files or
+recurring service.
 The added Cape Cod historical cohort is source-native and
 station-specific rather than a copy of the Portland library; the added tide
 dataset is explicitly astronomical prediction, not observation or flood

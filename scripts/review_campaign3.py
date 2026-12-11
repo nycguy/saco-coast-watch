@@ -41,6 +41,10 @@ def review() -> dict:
     checks.append(check("gis-visualization", map_manifest and map_ui, "Official GeoJSON layers are immutable publication datasets and are rendered in the platform map"))
     wave_gate = "applicable_region_ids" in app and "Unavailable for selected region" in app
     checks.append(check("region-wave-applicability", wave_gate, "Native GYX wave guidance is gated to its declared Saco Bay applicability"))
+    regions = json.loads((ROOT / "data/regions/v1.json").read_text(encoding="utf-8"))
+    region_ids = {item.get("id") for item in regions.get("regions", []) if isinstance(item, dict)}
+    region_gate = {"saco-bay", "new-hampshire-seacoast", "cape-cod"}.issubset(region_ids) and "No region-compatible geographic layer is published" in app and "No station-compatible historical storm cohort" in app
+    checks.append(check("regional-failure-isolation", region_gate, "Cape Cod uses the real Woods Hole gauge while Saco Bay-only GIS, storm and river context remain unavailable"))
     historical = json.loads((ROOT / "data/historical-storms.json").read_text(encoding="utf-8"))
     no_fabrication = all(event.get("wave", {}).get("status") == "unavailable" and event.get("river", {}).get("status") == "unavailable" for event in historical.get("events", []))
     historical_ui = all(token in app for token in ("astronomical_tide_ft_mllw", "departure_ft", "pressure_mb", "wind_gust_knots"))

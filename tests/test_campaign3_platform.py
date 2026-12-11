@@ -14,12 +14,13 @@ SPEC.loader.exec_module(MODULE)
 
 
 class Campaign3PlatformTests(unittest.TestCase):
-    def test_region_registry_has_two_authoritative_station_identities(self):
+    def test_region_registry_has_three_authoritative_station_identities(self):
         registry = json.loads((ROOT / "data/regions/v1.json").read_text(encoding="utf-8"))
         self.assertEqual(registry["default_region_id"], "saco-bay")
-        self.assertEqual({region["id"] for region in registry["regions"]}, {"saco-bay", "new-hampshire-seacoast"})
+        self.assertEqual({region["id"] for region in registry["regions"]}, {"saco-bay", "new-hampshire-seacoast", "cape-cod"})
         self.assertEqual(registry["regions"][0]["water_level"]["station"], "8418150")
         self.assertEqual(registry["regions"][1]["water_level"]["station"], "8419870")
+        self.assertEqual(registry["regions"][2]["water_level"]["station"], "8447930")
         self.assertNotEqual(registry["regions"][0]["water_level"]["thresholds_scope"], registry["regions"][1]["water_level"]["thresholds_scope"])
 
     def test_offline_build_is_complete_and_namespaced(self):

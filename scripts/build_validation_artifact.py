@@ -27,6 +27,9 @@ def main():
     write_json(OUT / 'data/coastal-briefing.json', {'schema_version': 2, 'generated_at': test_time, 'status': 'unavailable', 'current_snapshot': {'water': {'latest_observed_ft': None, 'latest_observed_at': None}, 'hazards': {'errors': {'test': 'Not collected in a validation artifact'}}}})
     write_json(OUT / 'data/coastal-history.json', {'schema_version': 2, 'generated_at': test_time, 'window_basis': 'Fixed rolling windows', 'station': '8418150', 'thresholds_ft_mllw': {'minor': 12.0, 'moderate': 13.0, 'major': 14.0}, 'snapshots': [{'snapshot_at': test_time, 'snapshot_kind': 'validation_placeholder'}]})
     write_json(OUT / 'data/webcams/webcams.json', {'schema_version': 1, 'cameras': {'ferry_beach': {'status': 'unavailable'}, 'abellona': {'status': 'live_embed'}}})
+    location_source = ROOT / 'data/locations'
+    if location_source.is_dir():
+        shutil.copytree(location_source, OUT / 'data/locations', dirs_exist_ok=True)
     write_json(OUT / 'eastcast/data/snapshot.json', {'schema_version': 2, 'summary': {}, 'alerts': [], 'outlooks': [], 'coastal_pulse': [], 'sources': {'coastal_pulse': {'ok': True}}})
     from build_data_manifest import build
     build(OUT, OUT / 'data/manifest.json')

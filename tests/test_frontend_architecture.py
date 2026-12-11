@@ -3,7 +3,7 @@ import pathlib, re, unittest
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 INDEX=ROOT/'index.html'
 EXPECTED_JS=[
- 'js/config.js','js/presentation.js','js/marine.js','js/data.js','js/weather.js','js/water-levels.js','js/intelligence.js','js/wave-runup.js','js/coastal-events.js',
+ 'js/config.js','js/presentation.js','js/location-profiles.js','js/marine-forecast.js','js/marine.js','js/data.js','js/weather.js','js/water-levels.js','js/intelligence.js','js/wave-runup.js','js/coastal-events.js',
  'js/alerts.js','js/chart.js','js/hazards.js','js/briefing.js','js/app.js','js/map.js','js/webcams.js','js/abellona-player.mjs','js/disclosures.js','js/icons.js'
 ]
 
@@ -78,6 +78,8 @@ class FrontendArchitectureTests(unittest.TestCase):
   self.assertIn('loadCampEllisForecast()',app)
   self.assertIn('campEllisPanel',html)
   self.assertIn('id="currentConditions"',html)
+  self.assertIn('id="locationSelector"',html)
+  self.assertIn('id="marineForecastPanel"',html)
   self.assertIn('Significant Wave Height',html)
   self.assertIn('Dominant Wave Period',html)
   self.assertIn('id="marine44007WaterTemp"',html)

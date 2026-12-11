@@ -30,6 +30,16 @@ class ArtifactTests(unittest.TestCase):
         history = {'schema_version': 2, 'thresholds_ft_mllw': {'minor': 12.0, 'moderate': 13.0, 'major': 14.0}, 'snapshots': [{'snapshot_at': '2026-10-15T12:00:00Z'}]}
         (self.root / 'data/coastal-history.json').write_text(json.dumps(history))
         (self.root / 'data/webcams/webcams.json').write_text(json.dumps({'schema_version': 1, 'cameras': {'ferry_beach': {}, 'abellona': {}}}))
+        locations = {
+            'schema_version': 1,
+            'registry_version': 'locations-v1',
+            'locations': [
+                {'id': 'ferry-beach-saco', 'reference': {'latitude': 43.4, 'longitude': -70.3}},
+                {'id': 'camp-ellis', 'reference': {'latitude': None, 'longitude': None}},
+            ],
+        }
+        (self.root / 'data/locations').mkdir()
+        (self.root / 'data/locations/v1.json').write_text(json.dumps(locations))
         (self.root / 'eastcast/data/snapshot.json').write_text(json.dumps({'schema_version': 2}))
     def tearDown(self):
         self.tmp.cleanup()

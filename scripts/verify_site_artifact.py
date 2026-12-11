@@ -63,7 +63,7 @@ def verify(root):
             missing.append('manifest.webmanifest -> display must be standalone for iPhone Web Push')
     if (root / 'index.html').is_file() and 'js/push-ui.mjs' not in (root / 'index.html').read_text(encoding='utf-8'):
         missing.append('index.html -> notification controls script js/push-ui.mjs')
-    data_assets = ('data/wind.json', 'data/coastal-alerts.json', 'data/hazards.json', 'data/wave-runup.json', 'data/coastal-briefing.json', 'data/coastal-history.json', 'data/webcams/webcams.json', 'eastcast/data/snapshot.json')
+    data_assets = ('data/wind.json', 'data/coastal-alerts.json', 'data/hazards.json', 'data/wave-runup.json', 'data/coastal-briefing.json', 'data/coastal-history.json', 'data/webcams/webcams.json', 'data/locations/v1.json', 'eastcast/data/snapshot.json')
     for asset in data_assets:
         if not (root / asset).is_file():
             missing.append(asset)
@@ -112,6 +112,14 @@ def verify(root):
     webcams = documents.get('data/webcams/webcams.json', {})
     require(webcams.get('schema_version') == 1, 'data/webcams/webcams.json -> unsupported schema version')
     require(isinstance(webcams.get('cameras'), dict) and set(webcams.get('cameras', {})) == {'ferry_beach', 'abellona'}, 'data/webcams/webcams.json -> expected camera entries are required')
+    locations = documents.get('data/locations/v1.json', {})
+    require(locations.get('schema_version') == 1 and locations.get('registry_version') == 'locations-v1', 'data/locations/v1.json -> unsupported location registry')
+    require(isinstance(locations.get('locations'), list) and bool(locations.get('locations')), 'data/locations/v1.json -> public locations are required')
+    if isinstance(locations.get('locations'), list):
+        ids = [item.get('id') for item in locations['locations'] if isinstance(item, dict)]
+        require(len(ids) == len(set(ids)), 'data/locations/v1.json -> location ids must be unique')
+        camp = next((item for item in locations['locations'] if isinstance(item, dict) and item.get('id') == 'camp-ellis'), None)
+        require(camp is not None and camp.get('reference', {}).get('latitude') is None and camp.get('reference', {}).get('longitude') is None, 'data/locations/v1.json -> Camp Ellis geometry must remain null')
     eastcast = documents.get('eastcast/data/snapshot.json', {})
     require(eastcast.get('schema_version') == 2, 'eastcast/data/snapshot.json -> unsupported schema version')
     briefing_path = root / 'data/coastal-briefing.json'

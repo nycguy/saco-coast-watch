@@ -40,7 +40,7 @@ See the authoritative [MATURITY-REGISTER.csv](MATURITY-REGISTER.csv). Current co
 ## AUTHORITATIVE DATA ACQUIRED
 
 - NOAA CO-OPS Portland station 8418150 water-level captures for January 2018, January 10 2024 and January 13 2024, with source hashes and provenance.
-- A real NWS GYX/70,49 capture with 13 normalized points, retained as late/ineligible rather than presented as an operational archive.
+- A real NWS GYX/70,49 capture with 13 normalized points, retained as late/ineligible rather than presented as an operational archive; pre-issuance points are now always excluded from eligibility.
 - Maine Geological Survey Beach Mapping ArcGIS response, reduced to four bounded EPSG:4326 segments with source hash, survey year and shore type.
 
 ## HISTORICAL, GIS AND VERIFICATION COVERAGE
@@ -60,7 +60,7 @@ Seven source-backed event dossiers are searchable. Portland gauge evidence is no
 
 ## TEST RESULTS
 
-Current-head `bash scripts/validate-local.sh` passed 262 Python tests, 255 Node/Worker tests, syntax and artifact checks, map/tide/briefing/coastal-intelligence/EastCast/alerts/push/location browser smoke, and six responsive widths. This is Chromium-managed validation, not physical iPhone Safari or VoiceOver verification.
+Current-head deterministic validation passed 263 Python tests, 33 Node test files, syntax checks and assembled-artifact checks. The sandbox again blocked the local HTTP listener, so the current head did not rerun browser smoke; the preceding interval-checkpoint evidence passed map/tide/briefing/coastal-intelligence/EastCast/alerts/push/location browser smoke at six responsive widths. This is Chromium-managed validation, not physical iPhone Safari or VoiceOver verification.
 
 ## RESOURCE SUSTAINABILITY
 
@@ -73,7 +73,7 @@ The protected 72-hour operational acceptance cohort remains active until earlies
 ## COMMITS AND LINKS
 
 - Campaign branch: [implementation/sacocast-12h-campaign-2](https://github.com/nycguy/saco-coast-watch/tree/implementation/sacocast-12h-campaign-2)
-- Latest implementation checkpoint: `d5e1b9be`
+- Latest implementation checkpoint: `cdb458a0`
 - Prior durable campaign checkpoint: `d9de428a`
 - [Campaign state](https://github.com/nycguy/saco-coast-watch/blob/implementation/sacocast-12h-campaign-2/docs/campaign-12h-2/CAMPAIGN-STATE.json)
 - [Resume instructions](https://github.com/nycguy/saco-coast-watch/blob/implementation/sacocast-12h-campaign-2/docs/campaign-12h-2/RESUME.md)

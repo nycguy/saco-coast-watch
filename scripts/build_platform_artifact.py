@@ -127,11 +127,27 @@ def build(output: Path, *, offline: bool = False, now: dt.datetime | None = None
     if not offline:
         try:
             from build_wave_intelligence import parse
-            guidance = parse(fetch_json(NWS_GRID), now)
-            guidance["applicable_region_ids"] = ["saco-bay"]
+            guidance = parse(fetch_json(NWS_GRID), now, source_url=NWS_GRID, grid_id="GYX/70,49", applicable_region_ids=["saco-bay"])
         except Exception as exc:
             guidance["reason"] = type(exc).__name__ + ": " + str(exc)[:160]
     wave_path.write_text(json.dumps(guidance, indent=2) + "\n", encoding="utf-8")
+    wave_guidance_dir = output / "data/wave-guidance"
+    wave_guidance_dir.mkdir(parents=True, exist_ok=True)
+    if not offline:
+        try:
+            from build_wave_intelligence import parse, unavailable
+            for region in registry["regions"]:
+                configuration = region.get("wave_guidance")
+                if not configuration:
+                    continue
+                url = configuration["url"]
+                try:
+                    regional_guidance = parse(fetch_json(url), now, source_url=url, grid_id=configuration["grid_id"], applicable_region_ids=configuration.get("applicable_region_ids", [region["id"]]))
+                except Exception as exc:
+                    regional_guidance = unavailable(type(exc).__name__ + ": " + str(exc)[:160], now, source_url=url, grid_id=configuration["grid_id"], applicable_region_ids=[region["id"]])
+                (wave_guidance_dir / f"{region['id']}.json").write_text(json.dumps(regional_guidance, indent=2) + "\n", encoding="utf-8")
+        except Exception:
+            pass
     source_register = {"schema_version": 1, "generated_at": iso(now), "sources": [{"provider": "NOAA CO-OPS", "role": "water-level observation", "url": COOPS_BASE, "datum": "MLLW"}, {"provider": "NOAA NDBC", "role": "offshore spectral/wave observation", "url": NDBC_BASE}, {"provider": "National Weather Service", "role": "native coastal-grid wave guidance", "url": NWS_GRID}], "limitations": ["Observations and model guidance remain separate roles.", "Missing data is unavailable, not zero hazard."]}
     (output / "data/source-register.json").write_text(json.dumps(source_register, indent=2) + "\n", encoding="utf-8")
     history_source = ROOT / "data/historical-storms.json"
@@ -176,6 +192,11 @@ def build(output: Path, *, offline: bool = False, now: dt.datetime | None = None
     except Exception as exc:
         verification = {"schema_version": 1, "status": "collecting", "display_status": "unavailable", "coverage": {"forecast_run_count": 0, "eligible_run_count": 0, "observation_count": 0, "matched_pair_count": 0, "independent_day_count": 0}, "metrics": {"overall": {"sample_count": 0, "mae": None, "rmse": None, "mean_bias": None}}, "limitations": "Verification unavailable: " + type(exc).__name__ + ": " + str(exc)[:160]}
     (output / "data/forecast-verification.json").write_text(json.dumps(verification, indent=2) + "\n", encoding="utf-8")
+    if offline:
+        for region in registry["regions"]:
+            configuration = region.get("wave_guidance")
+            if configuration:
+                (wave_guidance_dir / f"{region['id']}.json").write_text(json.dumps({"schema_version": 1, "status": "unavailable", "generated_at": iso(now), "source": {"provider": configuration["provider"], "url": configuration["url"], "grid_id": configuration["grid_id"]}, "applicable_region_ids": configuration.get("applicable_region_ids", [region["id"]]), "lanes": [], "reason": "offline deterministic build", "limitations": "Native NWS grid guidance only; no beach transformation."}, indent=2) + "\n", encoding="utf-8")
     for region in registry["regions"]:
         snapshot = {"schema_version": 1, "region_id": region["id"], "retrieved_at": iso(now), "water_level": coops_snapshot(region, now, offline=offline), "wave": ndbc_snapshot(region, now, offline=offline), "limitations": region["limitations"]}
         (output / f"data/regions/{region['id']}.json").write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8")

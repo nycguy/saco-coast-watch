@@ -31,10 +31,12 @@ class Campaign3PlatformTests(unittest.TestCase):
             self.assertEqual(manifest["release_boundary"], "development-only; no production target")
             for relative in ("index.html", "manifest.webmanifest", "push-sw.js", "controls.mjs", "data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/forecast-archive.json", "data/forecast-verification.json", "data/geographic-context.json", "data/river-context.json", "data/camera-status.json", "data/source-register.json"):
                 self.assertTrue((output / relative).is_file(), relative)
+            self.assertTrue((output / "data/wave-guidance/cape-cod.json").is_file())
             for relative in ("data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/forecast-archive.json", "data/forecast-verification.json", "data/geographic-context.json", "data/river-context.json", "data/camera-status.json", "data/source-register.json", "data/historical-storms.json"):
                 self.assertIn(relative, manifest["datasets"], relative)
             for relative in ("data/map-layers/mgs-shoreline-saco-bay.geojson", "data/map-layers/anz154-marine-zone.geojson"):
                 self.assertIn(relative, manifest["datasets"], relative)
+            self.assertIn("data/wave-guidance/cape-cod.json", manifest["datasets"])
             saco = json.loads((output / "data/regions/saco-bay.json").read_text(encoding="utf-8"))
             self.assertEqual(saco["water_level"]["status"], "unavailable")
             self.assertIn("coastal-intelligence-platform", (output / "push-sw.js").read_text())

@@ -158,12 +158,13 @@ def linear_wave_energy_density(points: list[dict]) -> dict:
     }
 
 
-def unavailable(reason: str, at: dt.datetime) -> dict:
+def unavailable(reason: str, at: dt.datetime, *, source_url: str = URL, grid_id: str = "GYX/70,49", applicable_region_ids: list[str] | None = None) -> dict:
     return {
         "schema_version": 1,
         "status": "unavailable",
         "generated_at": iso(at),
-        "source": {"provider": "National Weather Service", "url": URL, "grid_id": "GYX/70,49"},
+        "source": {"provider": "National Weather Service", "url": source_url, "grid_id": grid_id},
+        "applicable_region_ids": applicable_region_ids or [],
         "lanes": [],
         "unsupported_fields": [spec[0] for spec in FIELD_SPECS.values()],
         "derived_indicators": {"linear_wave_energy_density": {"status": "unavailable", "unit": "J/m²", "points": [], "method": "Requires source-native wave height.", "limitations": "No source-native wave height was published; no energy indicator is inferred."}},
@@ -208,21 +209,21 @@ def parse_series(field: object, key: str, at: dt.datetime, horizon_hours: int) -
     return result, None
 
 
-def parse(document: object, at: dt.datetime | None = None, horizon_hours: int = 72, max_age_hours: int = 12) -> dict:
+def parse(document: object, at: dt.datetime | None = None, horizon_hours: int = 72, max_age_hours: int = 12, *, source_url: str = URL, grid_id: str = "GYX/70,49", applicable_region_ids: list[str] | None = None) -> dict:
     at = at or dt.datetime.now(UTC).replace(microsecond=0)
     if not isinstance(document, dict) or not isinstance(document.get("properties"), dict):
-        return unavailable("NWS grid response is missing properties", at)
+        return unavailable("NWS grid response is missing properties", at, source_url=source_url, grid_id=grid_id, applicable_region_ids=applicable_region_ids)
     properties = document["properties"]
     update_time = parse_time(properties.get("updateTime"))
     if not update_time:
-        return unavailable("NWS grid update time is missing or malformed", at)
+        return unavailable("NWS grid update time is missing or malformed", at, source_url=source_url, grid_id=grid_id, applicable_region_ids=applicable_region_ids)
     if update_time > at + dt.timedelta(minutes=10):
-        return unavailable("NWS grid update time is future-dated", at)
+        return unavailable("NWS grid update time is future-dated", at, source_url=source_url, grid_id=grid_id, applicable_region_ids=applicable_region_ids)
     age = at - update_time
     status = "stale" if age > dt.timedelta(hours=max_age_hours) else "available"
     geometry = document.get("geometry")
     if not valid_polygon(geometry):
-        return unavailable("NWS grid coverage polygon is missing or malformed", at)
+        return unavailable("NWS grid coverage polygon is missing or malformed", at, source_url=source_url, grid_id=grid_id, applicable_region_ids=applicable_region_ids)
     lanes = []
     unsupported = []
     for field_name, (lane_id, label, _) in FIELD_SPECS.items():
@@ -232,7 +233,7 @@ def parse(document: object, at: dt.datetime | None = None, horizon_hours: int = 
             continue
         parsed, error = parse_series(field, field_name, at, horizon_hours)
         if error:
-            return unavailable(f"{field_name}: {error}", at)
+            return unavailable(f"{field_name}: {error}", at, source_url=source_url, grid_id=grid_id, applicable_region_ids=applicable_region_ids)
         if parsed and parsed["status"] == "available":
             lanes.append({"id": lane_id, "label": label, "source_type": "nws_coastal_grid_guidance", "unit": parsed["points"][0]["unit"], "status": parsed["status"], "points": parsed["points"], "endpoint_change": parsed.get("endpoint_change"), "limitation": "Native NWS grid guidance; not a beach breaking-wave measurement."})
         else:
@@ -243,7 +244,8 @@ def parse(document: object, at: dt.datetime | None = None, horizon_hours: int = 
         "schema_version": 1,
         "status": status if lanes else "missing",
         "generated_at": iso(at),
-        "source": {"provider": "National Weather Service", "url": URL, "grid_id": "GYX/70,49", "updated_at": iso(update_time), "age_hours": round(age.total_seconds() / 3600, 2)},
+        "source": {"provider": "National Weather Service", "url": source_url, "grid_id": grid_id, "updated_at": iso(update_time), "age_hours": round(age.total_seconds() / 3600, 2)},
+        "applicable_region_ids": applicable_region_ids or [],
         "coverage": {"geometry": geometry, "description": "NWS GYX coastal grid cell; coverage is a model grid polygon, not a beach footprint."},
         "horizon_hours": horizon_hours,
         "lanes": lanes,

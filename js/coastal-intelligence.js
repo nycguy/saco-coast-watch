@@ -155,6 +155,7 @@ function renderWaveIntelligence() {
   const windows = Array.isArray(data?.forecast_windows) ? data.forecast_windows : [];
   const timeline = Array.isArray(data?.impact_timeline) ? data.impact_timeline : [];
   const locations = Array.isArray(data?.locations) ? data.locations : [];
+  const geometrySegments = Array.isArray(data?.geometry_context?.segments) ? data.geometry_context.segments : [];
   root.hidden = false;
   if (!data) {
     $('coastalIntelStatus').textContent = state.coastalIntelligenceError ? 'Wave intelligence is temporarily unavailable. Missing data is not an all-clear.' : 'Wave intelligence is loading.';
@@ -237,6 +238,9 @@ function renderWaveIntelligence() {
     profile.replaceChildren();
     const heading = document.createElement('h5'); heading.textContent = location.name; profile.append(heading);
     for (const text of [location.setting, location.orientation, location.exposure_context, location.qualifier]) { const p = document.createElement('p'); p.textContent = text; profile.append(p); }
+    const geometry = geometrySegments.find(item => { const segment = String(item.name || '').toLowerCase(); const profileName = String(location.name || '').toLowerCase(); return profileName === segment || profileName.startsWith(segment + ' '); });
+    if (geometry) { const p = document.createElement('p'); p.textContent = `MGS surveyed ${geometry.name} segment: approximate endpoint bearing ${geometry.bearing_deg}°; survey year ${geometry.survey_year || 'unknown'}. Geometry is historical context only, not a shoreline normal or exposure estimate.`; profile.append(p); }
+    else { const p = document.createElement('p'); p.textContent = 'No matching surveyed segment is included in this compact geometry subset; no local orientation or exposure value is inferred.'; profile.append(p); }
   };
   if (select && !select.dataset.bound) { select.addEventListener('change', showLocation); select.dataset.bound = 'true'; }
   showLocation();

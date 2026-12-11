@@ -86,6 +86,11 @@ class CoastalIntelligenceTests(unittest.TestCase):
         self.assertIn("qualitative", MOD.build(Path("/definitely/not/a/data/dir"), AT)["comparison"]["explanation"].lower())
         self.assertIn("Hampton", MOD.build(Path("/definitely/not/a/data/dir"), AT)["comparison"]["hampton_vs_saco_bay"])
 
+    def test_geometry_context_is_optional_and_never_an_exposure_score(self):
+        result = MOD.build(Path("/definitely/not/a/data/dir"), AT)
+        self.assertEqual(result["geometry_context"]["status"], "unavailable")
+        self.assertIn("geometry", result["methodology"])
+
     def test_unified_outlook_preserves_native_times_and_gaps(self):
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp)

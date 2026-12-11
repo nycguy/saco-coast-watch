@@ -20,6 +20,7 @@ UTC = dt.timezone.utc
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 from build_river_context import build as build_river_context
+from build_beach_geometry import load as load_beach_geometry
 from build_wave_intelligence import load as load_wave_intelligence
 
 SOURCE_URLS = {
@@ -305,6 +306,7 @@ def build(data_dir: Path = ROOT / "data", at: dt.datetime | None = None) -> dict
     rr9, rr9_error = read_json(data_dir / "wave-runup.json")
     river_context = build_river_context(data_dir / "river-context.json", at)
     wave_forecast = load_wave_intelligence(data_dir / "wave-intelligence.json", at)
+    geometry_context = load_beach_geometry(data_dir / "map-layers/mgs-shoreline-saco-bay.geojson")
     offshore, offshore_source = offshore_observation(wind, at)
     surf = hazards.get("surf") or {}
     surf_height = number(surf.get("max_surf_height_ft"), 0, 100)
@@ -340,6 +342,7 @@ def build(data_dir: Path = ROOT / "data", at: dt.datetime | None = None) -> dict
         "outlook": unified_outlook(wind, hazards, rr9, at),
         "river_context": river_context,
         "wave_forecast": wave_forecast,
+        "geometry_context": geometry_context,
         "locations": BEACHES,
         "comparison": {
             "headline": "Nearby beaches can respond differently to the same storm.",
@@ -354,6 +357,7 @@ def build(data_dir: Path = ROOT / "data", at: dt.datetime | None = None) -> dict
             "thresholds": "Portland 12/13/14 ft MLLW thresholds are not applied to Camp Ellis or other beaches.",
             "river": "USGS Cornish discharge and station-gage stage are upstream context only; no estuary or coastal impact is inferred.",
             "wave_grid": "NWS GYX/70,49 wave height and period are coastal-grid guidance. Directional, swell-partition, wind-wave and energy fields are unavailable unless the source supplies them; no beach transformation is calculated.",
+            "geometry": geometry_context.get("method") or geometry_context.get("reason", "Surveyed shoreline geometry is unavailable."),
             "sources": [SOURCE_URLS[key] for key in ("mgs_camp_ellis", "mgs_beach_mapping", "noaa_coops", "usgs_cornish")],
         },
     }

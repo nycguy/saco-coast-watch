@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {webcrypto,createHash} from 'node:crypto';
-import {PATHS,createDelivery,validate} from '../js/publication.mjs';
+import {PATHS,createDelivery,validate,MAX_DATASET_BYTES} from '../js/publication.mjs';
 const stamp='2026-12-10T01:00:00Z', revision='a'.repeat(40);
 function fixture(id='new',published_at=stamp){
  const raw=Object.fromEntries(PATHS.map(path=>[path,JSON.stringify({schema_version:1,id,path})]));
@@ -19,6 +19,7 @@ function harness({broken, saved, pointer=revision,archive,staleDataset=false,api
   if(broken==='network')throw Error('network timeout');
   const path=PATHS.find(p=>url.endsWith('/'+p));
   let text=url.endsWith('manifest.json')?JSON.stringify(good.manifest):good.raw[path];
+  if(path&&broken==='oversized')text='x'.repeat(MAX_DATASET_BYTES+1);
   if(path&&broken==='mismatch')text='{}';
   if(path&&broken==='malformed')text='{';
   return {ok:broken!=='missing'||!path,status:404,text:async()=>text};
@@ -70,6 +71,9 @@ test('durable archive index and frame base remain pinned during data-only refres
 test('fresh discovery cannot promote a stale dataset to independent success',async()=>{
  const {delivery}=harness({staleDataset:true});await delivery.get(PATHS[0]);
  assert.equal(delivery.status.mode,'pages-fallback');assert.match(delivery.status.error,/dataset is stale/);
+});
+test('oversized publication dataset fails before activation',async()=>{
+ const {delivery}=harness({broken:'oversized'});await assert.rejects(delivery.get(PATHS[0]),/byte cap/);assert.equal(delivery.status.publicationId,null);
 });
 
 test('stale mutable pointer cannot block discovery of the authoritative newer head',async()=>{

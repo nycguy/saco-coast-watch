@@ -1,6 +1,8 @@
 // Each refresh activates a complete verified bundle; readers retain the prior bundle during validation.
 export const BASE='https://raw.githubusercontent.com/nycguy/saco-coast-watch/data-delivery/current';
 export const PATHS=['data/wind.json','data/coastal-alerts.json','data/hazards.json','data/wave-runup.json','data/coastal-intelligence.json','data/coastal-briefing.json','data/coastal-history.json','data/webcams/webcams.json','eastcast/data/snapshot.json'];
+export const MAX_DATASET_BYTES=4*1024*1024;
+export const MAX_PUBLICATION_BYTES=12*1024*1024;
 const KEY='sacocast:verified-publication:v1';
 export async function validate(manifest, raw, cryptoImpl=globalThis.crypto){
  if(manifest?.manifest_schema_version!==1||!manifest.publication_id||!Number.isFinite(Date.parse(manifest.published_at)))throw Error('Invalid publication manifest');
@@ -20,7 +22,7 @@ export async function validate(manifest, raw, cryptoImpl=globalThis.crypto){
 export function createDelivery({fetchImpl=globalThis.fetch,storage,pagesBase=new URL('../',import.meta.url).href,clock=Date.now,cryptoImpl=globalThis.crypto,onActivate=()=>{}}={}){
  if(storage===undefined)try{storage=globalThis.localStorage;}catch(_){}
  let active,pending,lastBundle,discoveredRevision,discoveredAt=0,apiRetryAt=0;const status={mode:'unknown',publicationId:null,error:null};
- async function text(url){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetchImpl(url,{cache:'no-store',signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.text();}finally{clearTimeout(t);}}
+ async function text(url,maxBytes=MAX_DATASET_BYTES){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetchImpl(url,{cache:'no-store',signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);const declared=Number(r.headers?.get?.('content-length'));if(Number.isFinite(declared)&&declared>maxBytes)throw Error('Response exceeds byte cap');const value=await r.text();if(new TextEncoder().encode(value).byteLength>maxBytes)throw Error('Response exceeds byte cap');return value;}finally{clearTimeout(t);}}
  async function load(base,mode){
   const manifest=lastBundle?.base===base?lastBundle.manifest:JSON.parse(await text(base+(mode==='pages-fallback'?'/data/manifest.json':'/manifest.json')));
   const age=clock()-Date.parse(manifest.published_at);
@@ -31,7 +33,8 @@ export function createDelivery({fetchImpl=globalThis.fetch,storage,pagesBase=new
    if(!Number.isFinite(generated)||!Number.isFinite(limit)||limit<=0||datasetAge< -300000||datasetAge>limit*60000)throw Error('Independent dataset is stale: '+path);
   }
   if(lastBundle?.base===base)return {...lastBundle,mode};
-  const raw=Object.fromEntries(await Promise.all(PATHS.map(async path=>[path,await text(base+'/'+path)])));
+  const raw=Object.fromEntries(await Promise.all(PATHS.map(async path=>[path,await text(base+'/'+path,MAX_DATASET_BYTES)])));
+  const totalBytes=Object.values(raw).reduce((sum,value)=>sum+new TextEncoder().encode(value).byteLength,0);if(totalBytes>MAX_PUBLICATION_BYTES)throw Error('Publication exceeds aggregate byte cap');
   const data=await validate(manifest,raw,cryptoImpl);
   return {manifest,raw,data,mode,base};
  }

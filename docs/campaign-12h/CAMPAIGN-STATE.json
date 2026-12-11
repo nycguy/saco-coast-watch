@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "campaign_id": "sacocast-12h-2026-12-11",
-  "status": "initialized_active",
+  "status": "active_wp1",
   "branch": "implementation/sacocast-12h-campaign",
   "baseline": {
     "remote_branch": "origin/implementation/sacocast-s2a-location-marine",
@@ -15,11 +15,11 @@
     "status": "unique_validated_package_pending_integration"
   },
   "inherited_completed_packages": ["Sprint 1 discovery and clarity", "Sprint 2A location and marine profiles"],
-  "completed_packages": [],
-  "current_work_package": "CI-INTEGRATE",
-  "current_task": "Conflict-aware integration of local source-aware coastal intelligence onto Sprint 2A cumulative baseline",
+  "completed_packages": ["CI-INTEGRATE"],
+  "current_work_package": "WP1",
+  "current_task": "Inspect the existing coastal impact timeline and implement a display-only Unified Coastal Outlook reader over existing source snapshots",
   "next_work_package": "WP1",
-  "next_task": "Display-only Unified Coastal Outlook and coastal impact timeline after integration validation",
+  "next_task": "Add deterministic native-time interval, DST, gap, conflict, stale/missing and fixed 24/72-hour contract tests before changing the outlook renderer",
   "deployment": {
     "production_allowed": false,
     "main_merge_allowed": false,
@@ -33,10 +33,10 @@
   },
   "checkpoint": {
     "initialized_at": "2026-12-11T03:54:27Z",
-    "commit": null,
+    "commit": "2b756126f16bed88075346b6fa96f1923e5d5ea6",
     "pushed": false,
-    "tests": [],
-    "screenshots": [],
+    "tests": ["198 Python passed", "255 Node/Worker/alert passed", "syntax passed", "artifact passed", "full Chromium browser suite passed", "coastal-intelligence 390/1440 passed", "location/marine six-width suite passed"],
+    "screenshots": ["/tmp/sacocast-coastal-intelligence/coastal-intelligence-390.png", "/tmp/sacocast-coastal-intelligence/coastal-intelligence-1440.png"],
     "release_ready": false
   }
 }

@@ -10,10 +10,11 @@ preserved for integration.
 
 ## Current implementation focus
 
-The first executable task is conflict-aware integration of the local
-coastal-intelligence package. The next planned package is a display-only
-Unified Coastal Outlook and coastal-impact timeline. No production changes are
-authorized while operational acceptance is active.
+The local source-aware coastal-intelligence package is now integrated and
+validated on the cumulative branch at
+`2b756126f16bed88075346b6fa96f1923e5d5ea6`. The next active package is a
+display-only Unified Coastal Outlook and coastal-impact timeline. No production
+changes are authorized while operational acceptance is active.
 
 ## Scientific position
 

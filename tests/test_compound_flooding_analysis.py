@@ -23,10 +23,11 @@ class CompoundFloodingAnalysisTests(unittest.TestCase):
 
     def test_compatible_pairs_produce_bounded_metrics(self):
         result = MOD.analyze(self.coastal(10), self.river(10), minimum_pairs=5)
-        self.assertEqual(result["status"], "available")
+        self.assertEqual(result["status"], "exploratory")
         self.assertEqual(result["pair_count"], 10)
         self.assertIn("pearson_r", result["metrics"])
         self.assertIn("not causation", result["limitation"])
+        self.assertEqual(len({row["river_at"] for row in result["pairs"]}), result["pair_count"])
 
     def test_units_and_time_tolerance_are_fail_closed(self):
         bad_units = [{"valid_at": "2026-12-11T12:00:00Z", "value": 2, "unit": "m"}]

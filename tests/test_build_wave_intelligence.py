@@ -41,24 +41,29 @@ class WaveIntelligenceTests(unittest.TestCase):
         heights = result["lanes"][0]["points"]
         self.assertEqual(heights[-1]["value"], 0)
         self.assertEqual(heights[-1]["value_ft"], 0)
-        self.assertEqual(result["lanes"][0]["trend"]["direction"], "falling")
-        self.assertEqual(result["lanes"][0]["trend"]["sample_count"], 2)
+        self.assertEqual(result["lanes"][0]["endpoint_change"]["direction"], "falling")
+        self.assertEqual(result["lanes"][0]["endpoint_change"]["sample_count"], 2)
 
-    def test_native_trend_is_insufficient_without_two_intervals(self):
+    def test_endpoint_change_is_insufficient_without_two_intervals(self):
         document = grid()
         document["properties"]["wavePeriod"]["values"] = document["properties"]["wavePeriod"]["values"][:1]
         result = MOD.parse(document, NOW)
         period = next(lane for lane in result["lanes"] if lane["id"] == "wave_period")
-        self.assertEqual(period["trend"]["status"], "insufficient_sample")
-        self.assertEqual(period["trend"]["direction"], "unavailable")
+        self.assertEqual(period["endpoint_change"]["status"], "insufficient_sample")
+        self.assertEqual(period["endpoint_change"]["direction"], "unavailable")
 
-    def test_native_trend_tolerance_reports_steady_without_smoothing(self):
+    def test_endpoint_change_tolerance_reports_steady_without_smoothing(self):
         document = grid()
         document["properties"]["waveHeight"]["values"][1]["value"] = 0.62
         result = MOD.parse(document, NOW)
         height = next(lane for lane in result["lanes"] if lane["id"] == "wave_height")
-        self.assertEqual(height["trend"]["direction"], "steady")
-        self.assertIn("no smoothing", height["trend"]["method"])
+        self.assertEqual(height["endpoint_change"]["direction"], "steady")
+        self.assertIn("no smoothing", height["endpoint_change"]["method"])
+
+    def test_direction_unit_and_range_are_validated(self):
+        document = grid()
+        document["properties"]["waveDirection"] = {"uom": "wmoUnit:degree_(angle)", "values": [{"validTime": "2026-12-11T10:00:00Z/PT4H", "value": 361}]}
+        self.assertEqual(MOD.parse(document, NOW)["status"], "unavailable")
 
     def test_missing_directional_and_partition_fields_are_explicit(self):
         document = grid()

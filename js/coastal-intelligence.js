@@ -96,19 +96,19 @@ function renderCoastalWaveGuidance(forecast) {
   const root = $('coastalWaveGuidanceRows');
   if (!details || !root) return;
   const lanes = Array.isArray(forecast?.lanes) ? forecast.lanes : [];
-  details.hidden = !lanes.length;
+  details.hidden = !lanes.length || forecast.status === 'stale';
   if (!lanes.length) return;
   root.replaceChildren();
   const basis = $('coastalWaveGuidanceBasis');
-  if (basis) basis.textContent = `NWS GYX/70,49 updated ${forecast.source?.updated_at ? dayTime(Date.parse(forecast.source.updated_at)) + ' ET' : 'at an unknown time'}. Native grid guidance is not a beach breaking-wave forecast; unsupported fields remain unavailable.`;
+  if (basis) basis.textContent = `NWS GYX/70,49 status ${forecast.status || 'unknown'}, updated ${forecast.source?.updated_at ? dayTime(Date.parse(forecast.source.updated_at)) + ' ET' : 'at an unknown time'}. Native grid guidance is not a beach breaking-wave forecast; stale guidance is withheld and unsupported fields remain unavailable.`;
   for (const lane of lanes.slice(0, 4)) {
     const article = document.createElement('article');
     article.className = 'coastal-wave-guidance-lane';
     const heading = document.createElement('h5'); heading.textContent = lane.label || 'NWS wave field';
-    const trend = lane.trend;
-    if (trend) {
+    const change = lane.endpoint_change;
+    if (change) {
       const suffix = document.createElement('small');
-      suffix.textContent = trend.status === 'available' ? ` · ${trend.direction} across ${trend.sample_count} native intervals` : ' · trend unavailable: insufficient native intervals';
+      suffix.textContent = change.status === 'available' ? ` · endpoint change ${change.direction} across ${change.sample_count} native intervals` : ' · endpoint change unavailable: insufficient native intervals';
       heading.append(suffix);
     }
     article.append(heading);

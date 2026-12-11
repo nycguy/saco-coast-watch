@@ -53,20 +53,23 @@ def analyze(coastal_rows: list[dict], river_rows: list[dict], tolerance_minutes:
     discharge = [_value(row, {"ft^3/s", "cfs"}) for row in river_rows or []]
     discharge = [item for item in discharge if item]
     pairs = []
+    used_river_indices: set[int] = set()
     tolerance = dt.timedelta(minutes=max(1, int(tolerance_minutes)))
     for coastal_time, coastal_value in coastal:
-        nearest = min(discharge, key=lambda item: abs(item[0] - coastal_time), default=None)
+        candidates = [(index, item) for index, item in enumerate(discharge) if index not in used_river_indices]
+        nearest_index, nearest = min(candidates, key=lambda pair: abs(pair[1][0] - coastal_time), default=(None, None))
         if nearest and abs(nearest[0] - coastal_time) <= tolerance:
+            used_river_indices.add(nearest_index)
             pairs.append({"coastal_at": coastal_time.isoformat().replace("+00:00", "Z"), "coastal_ft_mllw": coastal_value, "river_at": nearest[0].isoformat().replace("+00:00", "Z"), "discharge_cfs": nearest[1], "offset_minutes": round(abs(nearest[0] - coastal_time).total_seconds() / 60, 1)})
     result = {
         "schema_version": 1,
-        "status": "available" if len(pairs) >= minimum_pairs else "insufficient_sample",
+        "status": "exploratory" if len(pairs) >= minimum_pairs else "insufficient_sample",
         "pair_count": len(pairs),
         "minimum_pairs": minimum_pairs,
         "tolerance_minutes": tolerance_minutes,
         "pairs": pairs,
         "metrics": {},
-        "limitation": "Upstream discharge and coastal water levels are different geographic measurements. Coincidence is not causation, an estuary boundary condition, or a property-impact forecast.",
+        "limitation": "Upstream discharge and coastal water levels are different geographic measurements. This exploratory endpoint pairing does not account for river travel time, tidal phase, autocorrelation, or seasonal confounding; it is not causation, an estuary boundary condition, or a property-impact forecast.",
     }
     if len(pairs) >= minimum_pairs:
         xs = [row["discharge_cfs"] for row in pairs]

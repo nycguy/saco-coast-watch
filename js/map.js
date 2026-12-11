@@ -71,7 +71,7 @@
    for(const feature of json.features){
     const props=feature.properties||{}; const line=L.geoJSON(feature,{style:{color:'#b9e3c6',weight:3,opacity:.85,dashArray:'6 5'}});
     const pop=document.createElement('div'); pop.className='map-pop'; const strong=document.createElement('strong'); strong.textContent=(props.Beach_Name||'Historical shoreline')+' · MGS'; pop.append(strong);
-    const p=document.createElement('p'); p.textContent='Survey year '+(props.Survey_Year||'unknown')+'. Historical geometry only; not current shoreline, erosion rate or inundation.'; pop.append(p); line.bindPopup(pop); line.addTo(next);
+    const p=document.createElement('p'); p.textContent='Survey year '+(props.Survey_Year||'unknown')+' · Shore type '+(props.Shore_Type||'not stated')+' · EPSG:4326. Historical geometry only; not current shoreline, erosion rate or inundation.'; pop.append(p); const source=document.createElement('a'); source.href='https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/MGS_Beach_Mapping/FeatureServer'; source.target='_blank'; source.rel='noopener noreferrer'; source.textContent='Open MGS source ↗'; pop.append(source); line.bindPopup(pop); line.addTo(next);
    }
    shoreline.clearLayers(); next.eachLayer(layer=>shoreline.addLayer(layer));
    node.textContent=json.features.length+' MGS historical shoreline segments · surveyed years retained · not a flood forecast'; node.className='map-status map-good';
@@ -133,6 +133,7 @@
     }
    }
    if(pts.length)tropicalBounds=L.latLngBounds(pts);
+   if(document.getElementById('showTropicalTrack')?.checked)tropical.addTo(map);
    button.hidden=!storms.length;node.textContent=storms.length?storms.length+' locally relevant NHC tropical track'+(storms.length===1?'':'s')+' available':'No NHC tropical track is close enough to activate local tropical focus';node.className='map-good';
   }catch(err){tropical.clearLayers();tropicalBounds=null;button.hidden=true;node.textContent='NHC tropical layer unavailable. '+(err?.message||'');node.className='map-bad';}
  }

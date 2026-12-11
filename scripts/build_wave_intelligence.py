@@ -90,7 +90,7 @@ def valid_polygon(geometry: object) -> bool:
     return all(isinstance(point, list) and len(point) == 2 and number(point[0]) is not None and number(point[1]) is not None for point in rings[0])
 
 
-def native_trend(points: list[dict], unit: str) -> dict:
+def endpoint_change(points: list[dict], unit: str) -> dict:
     """Describe only the first-to-last native guidance change.
 
     This is a display aid, not a fitted trend or a prediction.  The tolerances
@@ -144,6 +144,9 @@ def parse_series(field: object, key: str, at: dt.datetime, horizon_hours: int) -
     if not isinstance(field, dict) or not isinstance(field.get("values"), list):
         return None, "field is missing or malformed"
     expected_unit = "wmoUnit:m" if key in {"waveHeight", "primarySwellHeight", "windWaveHeight"} else "nwsUnit:s" if "Period" in key else None
+    direction_field = key in {"waveDirection", "primarySwellDirection", "windWaveDirection"}
+    if direction_field and field.get("uom") not in {"wmoUnit:degree_(angle)", "wmoUnit:deg", "deg"}:
+        return None, "unexpected native direction unit"
     if expected_unit and field.get("uom") != expected_unit:
         return None, "unexpected native unit"
     points = []
@@ -154,7 +157,7 @@ def parse_series(field: object, key: str, at: dt.datetime, horizon_hours: int) -
             return None, "interval row is malformed"
         parsed = interval(row.get("validTime"))
         value = number(row.get("value"))
-        if not parsed or value is None or value < 0:
+        if not parsed or value is None or value < 0 or (direction_field and value > 360):
             return None, "interval or value is malformed"
         start, end = parsed
         if end <= start or start in seen:
@@ -169,7 +172,7 @@ def parse_series(field: object, key: str, at: dt.datetime, horizon_hours: int) -
     points.sort(key=lambda item: item["valid_at"])
     result = {"status": "available" if points else "missing", "points": points}
     if points:
-        result["trend"] = native_trend(points, result["points"][0]["unit"])
+        result["endpoint_change"] = endpoint_change(points, result["points"][0]["unit"])
     return result, None
 
 
@@ -199,7 +202,7 @@ def parse(document: object, at: dt.datetime | None = None, horizon_hours: int = 
         if error:
             return unavailable(f"{field_name}: {error}", at)
         if parsed and parsed["status"] == "available":
-            lanes.append({"id": lane_id, "label": label, "source_type": "nws_coastal_grid_guidance", "unit": parsed["points"][0]["unit"], "status": parsed["status"], "points": parsed["points"], "trend": parsed.get("trend"), "limitation": "Native NWS grid guidance; not a beach breaking-wave measurement."})
+            lanes.append({"id": lane_id, "label": label, "source_type": "nws_coastal_grid_guidance", "unit": parsed["points"][0]["unit"], "status": parsed["status"], "points": parsed["points"], "endpoint_change": parsed.get("endpoint_change"), "limitation": "Native NWS grid guidance; not a beach breaking-wave measurement."})
         else:
             unsupported.append(lane_id)
     return {

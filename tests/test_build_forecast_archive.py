@@ -56,6 +56,15 @@ class ForecastArchiveTests(unittest.TestCase):
         result = MOD.validate_run(preissuance, NOW)
         self.assertEqual(result["preissuance_point_count"], 1)
         self.assertFalse(result["operational_eligible"])
+
+    def test_preissuance_point_cannot_become_eligible_when_later_points_are_timely(self):
+        run_value = run()
+        run_value["first_captured_at"] = "2026-12-10T22:30:00Z"
+        run_value["points"] = [{"valid_at": "2026-12-10T23:00:00Z", "value": 11.0, "quality_flags": []}, {"valid_at": "2026-12-11T02:00:00Z", "value": 11.5, "quality_flags": []}]
+        result = MOD.validate_run(run_value, NOW)
+        self.assertEqual(result["preissuance_point_count"], 1)
+        self.assertFalse(result["late"])
+        self.assertFalse(result["operational_eligible"])
         self.assertIn("before issuance", " ".join(result["eligibility_reasons"]))
 
     def test_invalid_horizon_and_missing_points_fail_closed(self):

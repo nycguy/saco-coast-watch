@@ -93,7 +93,7 @@ def validate_run(run, now=None):
         return {"status": "invalid", "reason": "all forecast points precede issuance"}
     late = times["first_captured_at"] > first_valid
     retrospective = run.get("capture_kind") == "retrospective_archive"
-    operational_eligible = not late and not retrospective
+    operational_eligible = not late and not retrospective and preissuance_points == 0
     reasons = []
     if late: reasons.append("first capture is after first valid forecast point")
     if preissuance_points: reasons.append("source response contains points before issuance; retained but not eligible")

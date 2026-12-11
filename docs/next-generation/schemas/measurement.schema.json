@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/sacocast/research/measurement",
+  "title": "measurement",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source_id",
+    "product_id",
+    "geographic_id",
+    "applicability",
+    "kind",
+    "variable",
+    "unit",
+    "vertical_datum",
+    "horizontal_datum",
+    "value",
+    "valid_at",
+    "issued_at",
+    "source_updated_at",
+    "retrieved_at",
+    "status",
+    "reason",
+    "quality_flags",
+    "source_url",
+    "raw_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "product_id": {
+      "type": "string"
+    },
+    "geographic_id": {
+      "type": "string"
+    },
+    "applicability": {
+      "enum": [
+        "local_observation",
+        "regional_observation",
+        "official_point_forecast",
+        "regional_guidance",
+        "experimental"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "observation",
+        "astronomical_prediction",
+        "official_forecast",
+        "model_guidance"
+      ]
+    },
+    "variable": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "vertical_datum": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "horizontal_datum": {
+      "type": "string"
+    },
+    "value": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "valid_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "issued_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "source_updated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "retrieved_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "available",
+        "missing",
+        "stale",
+        "malformed",
+        "unavailable",
+        "unsupported",
+        "conflict"
+      ]
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "quality_flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "raw_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}

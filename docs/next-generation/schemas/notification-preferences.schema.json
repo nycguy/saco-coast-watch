@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/sacocast/research/notification-preferences",
+  "title": "notification-preferences",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "location_ids",
+    "categories",
+    "quiet_start",
+    "quiet_end",
+    "timezone",
+    "sound",
+    "official_quiet_exception",
+    "legacy_metrics",
+    "channels"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "location_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "quiet_start": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "quiet_end": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "sound": {
+      "type": "boolean"
+    },
+    "official_quiet_exception": {
+      "type": "boolean"
+    },
+    "legacy_metrics": {
+      "type": "object"
+    },
+    "channels": {
+      "type": "object",
+      "required": [
+        "push",
+        "email"
+      ],
+      "properties": {
+        "push": {
+          "type": "boolean"
+        },
+        "email": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

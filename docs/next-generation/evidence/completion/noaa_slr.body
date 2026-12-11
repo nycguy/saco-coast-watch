@@ -1,0 +1,1452 @@
+<!--
+ * Shaunak Vairagare - shaunak.vairagare@noaa.gov
+ * Keith Forsythe    - keith.forsythe@noaa.gov
+ * Ash Thomas        - ashley.thomas@noaa.gov
+ * Lynker Tech, 2019
+ * NOAA - National Oceanic and Atmospheric Administration
+ * -->
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" lang="en">
+<!--<![endif]-->
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Sea Level Rise and Coastal Flooding Impacts</title>
+    <meta name="description"
+        content="Sea Level Rise Viewer: Visualize community-level impacts from coastal flooding or sea level rise (up to 10 feet above average high tides) at U.S. coastal locations.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <!-- iOS - mobile web app -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <!-- Android - mobile web app-->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <!-- Windows mobile Phone specific -->
+    <meta name="MobileOptimized" content="width">
+    <!-- Windows task bar - Name a pinned site on Windows task bar -->
+    <meta name="application-name" content="Sea Level Rise Viewer">
+    <!-- Windows task bar - give pinned site a tooltip -->
+    <meta name="msapplication-tooltip" content="Real-time sea level rise viewer with scenario projections.">
+    <!-- Windows task bar - set default page for pinned site -->
+    <meta name="msapplication-starturl" content="http://www.example.com/index.html?pinned=true">
+    <!-- Windows task bar - Recolor IE's controls manually for a Pinned Site -->
+    <meta name="msapplication-navbutton-color" content="#ff0000">
+    <!-- Blackberry specific -->
+    <meta name="HandheldFriendly" content="true">
+    <!-- Disable implicit prefetching -->
+    <meta http-equiv="x-dns-prefetch-control" content="off">
+    <!-- Facebook - controls the information sent to Open Graph when shared -->
+    <meta property="og:title" content="">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="">
+    <!-- Twitter - controls the information sent to Twitter when shared -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@site_account">
+    <meta name="twitter:creator" content="@individual_account">
+    <meta name="twitter:url" content="http://www.example.com/path/to/page.html">
+    <meta name="twitter:title" content="">
+    <meta name="twitter:description" content="">
+    <meta name="twitter:image" content="http://www.example.com/path/to/image.jpg">
+
+    <!-- Place favicon.ico and apple-touch-icon.png in the root directory -->
+    <link rel="icon" type="image/png" href="img/favicon.ico">
+
+    <!-- iOS specific tags -->
+    <meta name="apple-mobile-web-app-title" content="Sea Level Rise">
+    <link rel="apple-touch-icon" href="touch-icon-iphone.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="apple-touch-icon-167x167-precomposed.png">
+
+    <!-- Android specific tags -->
+    <link rel="shortcut icon" sizes="196x196" href="img/nice-highres.png">
+    <link rel="shortcut icon" sizes="128x128" href="img/niceicon.png">
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="css/fonts.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="font/fontawesome/css/fontawesome.min.css">
+    <link rel="stylesheet" href="font/fontawesome/css/regular.min.css">
+    <link rel="stylesheet" href="font/fontawesome/css/thin.min.css">
+
+    <!-- Application CSS file -->
+    <link rel="stylesheet" href="css/slr.min.css?3307c30efc4381d5">
+
+    <!-- Google Analytics -->
+    <script type="text/javascript" src="//coast.noaa.gov/js/federated-analytics.js"></script>
+ 
+    <!-- Esri Banner -->
+    <link rel="stylesheet" href="https://coast.noaa.gov/js/archive/esriBanner/esriBanner.css" type="text/css" />
+	<script src="https://coast.noaa.gov/js/archive/esriBanner/esriBanner.js" defer></script>
+</head>
+
+<body>
+<div class="mobile-banner">
+    <p>This application is designed for use on desktop computers and tablets in landscape mode.</p>
+</div>
+<!-- =============================================================================
+SITE HEADER  --
+============================================================================= -->
+    
+    <header class="site-header">
+        <div class="flex-it">
+            <!-- Resource Menu -->
+
+            <!-- Header Brand -->
+            <div class="brand-section drop-down-group">
+                <h1 title="Back to Launch Screen" role="link" class="js-dropdown-toggle" data-toggle="brandMenu"
+                    role="button" aria-haspopup="true" data-ga="SLR Branding: Splash">
+                    <span class="noaa-brand pointer-events">NOAA Logo</span>
+                    Sea Level Rise Viewer
+                </h1>
+
+                <div class="drop-down brand-menu" data-target="brandMenu">
+                    <a href="#" class="brand-link">Back to Splash Screen</a>
+                    <a href="https://coast.noaa.gov/digitalcoast/tools/slr.html" class="brand-link" data-ga="SLR Branding: Digital Coast Tool">Digital Coast Tool
+                        Page</a>
+                    <a href="https://coast.noaa.gov/digitalcoast" class="brand-link" data-ga="SLR Branding: Digital Coast Home">Digital Coast</a>
+                </div><!-- drop-down -->
+
+            </div><!-- /brand-section -->
+        </div>
+
+        <!-- Header Search -->
+        <div class="search-section">
+
+            <div id="search" class="search" role="group">
+                <!-- autocomplete -->
+                <label class="hidden" for="searchquery">Location Search</label>
+                <input type="text" id="searchquery" class="text-field-search" placeholder="Enter an address or city"
+                    role="search">
+
+            </div><!-- /search -->
+
+            <!-- regions toggle -->
+            <div class="drop-down-group regions-drop-down">
+                <button class="header-action js-dropdown-toggle js-blur has-menu" id="regionstoggle"
+                    data-toggle="regionsMenu" title="Toggle Region Select" role="button" aria-haspopup="true">
+                    <i class="fa-thin fa-globe"></i>
+                    <span class="header-action-text">Zoom to Region</span>
+                </button>
+
+                <div class="drop-down regions-menu" data-target="regionsMenu" id="regions">
+
+                    <h1>Zoom to a State or Territory</h1>
+
+                    <label for="statedropdown" class="html-dropdown">
+                        <span class="hidden">Select a State</span>
+                        <span class="custom-dropdown custom-dropdown--white">
+                            <select id="statedropdown"
+                                class="states-select js-dropdown custom-dropdown__select custom-dropdown__select--white"
+                                role="gridcell"></select>
+                    </label>
+
+                    <div class="grid-container js-icons regional-locations" role="grid">
+
+                        <button data-region="4" class="grid-cell" role="gridcell button" title="Go to CNMI">
+                            <span class="saipan icon-region icon-siapan-cnmi"></span>
+                            <span>CNMI</span>
+                        </button>
+                        <button data-region="2" class="grid-cell" role="gridcell button" title="Go to American Samoa">
+                            <span class="carib icon-region icon-american-somoa"></span>
+                            <span>American Samoa</span>
+                        </button>
+                        <button data-region="8" class="grid-cell" role="gridcell button" title="Go to Guam">
+                            <span class="guam icon-region icon-guam"></span>
+                            <span>Guam</span>
+                        </button>
+                        <button data-region="9" class="grid-cell" role="gridcell button" title="Go to Hawaii">
+                            <span class="hawaii icon-region icon-hawaii"></span>
+                            <span>Hawaii</span>
+                        </button>
+                        <button data-region="20" class="grid-cell" role="gridcell" title="Go to Puerto Rico and US Virgin Islands">
+                            <span class="puerto-rico-virgins icon-region icon-puerto-rico-us-virgins"></span>
+                            <span>Puerto Rico and U.S. Virgin Islands</span>
+                        </button>
+                        <button data-region="29" class="grid-cell has-submenu" role="gridcell" title="Go to Alaska">
+                            <span class="alaska icon-region icon-alaska"></span>
+                            <span>Alaska</span>
+                        </button>
+                    </div><!-- /regional-locations -->
+                    
+                    <hr />
+                    <h2>Alaska Communities</h2>
+                    <div class="grid-container js-icons alaskan-locations alaskan-point-list" role="grid">
+                        <!-- Alaskan locations will be populated here -->
+                    </div><!-- /alaskan-locations -->
+
+                </div><!-- regions-menu -->
+
+            </div><!-- drop-down-group -->
+
+        </div><!-- /search-section -->
+
+        <div class="map-actions-container">
+            <div class="map-actions-section">
+
+                <div class="basemap drop-down-group">
+                    <button class="header-action has-menu js-dropdown-toggle" data-toggle="basemap"
+                        title="Select a Base Map" role="button" aria-haspopup="true" data-ga="SLR Menu: Basemap">
+                        <i class="fa-thin fa-map"></i>
+                        <span class="header-action-text pointer-events">Select Map</span>
+                    </button>
+                </div><!-- opacity -->
+
+                <div class="opacity drop-down-group">
+                    <button class="header-action has-menu js-dropdown-toggle" data-toggle="opacity"
+                        title="Toggle Layer Opacity" role="button" aria-haspopup="true" data-ga="SLR Menu: Opacity">
+                        <span class="icon-layer-header icon-opacity pointer-events"></span>
+                        <span class="header-action-text pointer-events">Toggle Layer Opacity</span>
+                    </button>
+                </div><!-- opacity -->
+
+                <!-- LEGEND PANEL -->
+                <div class="map-legend drop-down-group">
+                    <button class="header-action has-menu js-dropdown-toggle" data-toggle="legends" title="Legend Toggle" role="button" aria-haspopup="true" data-ga="SLR Menu: Legend">
+                      <i class="fa-thin fa-list"></i>
+                      <span class="header-action-text pointer-events">Legend Toggle</span>
+                    </button>
+
+                    <div id="legends" class="legends drop-down" data-target="legends">
+
+                      <!-- SEA LEVEL RISE LEGEND -->
+                      <div class="legend-content slr">
+                        <h3>SEA LEVEL RISE</h3>
+                        <ul class="legend scrollbar-inner">
+                          <li>
+                            <p><img src="img/legends/canvis_legend.png" alt="" class="legend-item"/>
+                                Visualization Location</p> 
+                          </li>
+                          <li>
+                            <img src="img/legends/water.png" alt=""/>
+                          </li>
+                          <li>
+                            <p><img src="img/legends/green.png" alt="" class="legend-item">
+                                Low-lying Areas</p>
+                          </li>
+                          <li>
+                            <p><img src="img/legends/areanotmapped_swatch.png" alt="" class="legend-item"/>
+                                Area Not Mapped</p> 
+                          </li>
+                          <li>
+                            <p><img src="img/legends/leveedarea_swatch.png" alt="" class="legend-item"/>
+                                Leveed Areas <button class="button-info js-open-toggle js-blur" data-toggle="leveedAccessOverlay" role="button" aria-haspopup="true">?</button></p> 
+                          </li>
+                        </ul>    
+                      </div>  
+
+                      <!-- MAPPING CONFIDENCE LEGEND -->
+                      <div class="legend-content cof">
+                        <h3>MAPPING CONFIDENCE</h3>
+                        <ul class="legend scrollbar-inner">
+                          <li>
+                            <p><img src="img/legends/blue.png" alt="" class="legend-item">
+                             High Confidence</p>
+                          </li>
+                          <li>
+                            <p><img src="img/legends/orange.png" alt="" class="legend-item"/>
+                            Low Confidence</p>
+                          </li>
+                          <li>
+                            <p><img src="img/legends/areanotmapped_swatch.png" alt="" class="legend-item"/>
+                            Area Not Mapped</p>
+                          </li>
+                          <li>
+                            <p><img src="img/legends/leveedarea_swatch.png" alt="" class="legend-item"/>
+                            Leveed Areas <button class="button-info js-open-toggle js-blur" data-toggle="leveedAccessOverlay" role="button" aria-haspopup="true">?</button></p> 
+                          </li>
+                        </ul>
+                      </div>
+
+                      <!-- SCENARIOS LEGEND -->
+                      <div class="legend-content sce">
+                        <h3>SCENARIOS</h3>
+                        <ul class="legend scrollbar-inner">
+                          <li>
+                            <p><img src="img/legends/scenarios_legend.png" alt="" class="legend-item"/>
+                            Scenario Location</p> 
+                          </li>
+                          <li>
+                            <img src="img/legends/water.png" alt="" />
+                          </li>
+                          <li>
+                            <p><img src="img/legends/green.png" alt="" class="legend-item"/>
+                            Low-lying Areas</p>
+                          </li>
+                          <li>
+                            <p><img src="img/legends/areanotmapped_swatch.png" alt="" class="legend-item"/>
+                            Area Not Mapped</p> 
+                          </li>
+                          <li>
+                            <p><img src="img/legends/leveedarea_swatch.png" alt="" class="legend-item"/>
+                            Leveed Areas <button class="button-info js-open-toggle js-blur" data-toggle="leveedAccessOverlay" role="button" aria-haspopup="true">?</button></p> 
+                          </li>
+                        </ul>
+                         
+                      </div>
+
+                      <!-- MARSH LEGEND -->
+                      <div class="legend-content mar">
+                        <h3>MARSH</h3>
+                        <ul class="legend scrollbar-inner">
+                          <li>
+                            <p><img src="img/legends/scenarios_legend.png" alt="" class="legend-item"/>
+                            Marsh Location</p> 
+                          </li>
+                          <li>
+                            <p><span class="legend-item marsh-hid"></span>
+                            High Intensity Developed</p>
+                          </li>
+                          <li>
+                            <p><span class="legend-item marsh-mid"></span>
+                            Medium Intensity Developed</p>
+                          </li>
+                          <li>
+                            <p><span class="legend-item marsh-lid"></span>
+                            Low Intensity Developed</p>
+                          </li>
+                          <li>
+                            <p><span class="legend-item marsh-doc"></span>
+                            Developed Open Space</p>
+                          </li>
+                          <li>
+                            <p><span class="legend-item marsh-upl"></span>
+                            Upland</p>
+                          </li>
+                          <li>
+                            <p><span class="legend-item marsh-ffw"></span>
+                            Freshwater Forested Wetland</p>
+                          </li>
+                          <li>
+                            <p><span class="legend-item marsh-fsw"></span>
+                            Freshwater Shrub Wetland</p>
+                          </li>
+                          <li>
+                            <p><span class="legend-item marsh-few"></span>
+                            Freshwater Emergent Wetland</p>
+                          </li>
+                          <li>
+                            <p><span class="legend-item marsh-btm"></span>
+                            Brackish/Transitional Marsh</p>
+                          </li>
+                          <li>
+                            <p><span class="legend-item marsh-swm"></span>
+                            Saltwater Marsh</p>
+                          </li>
+                          <li>
+                            <p><span class="legend-item marsh-ucs"></span>
+                            Unconsolidated Shore</p>
+                          </li>
+                          <li>
+                            <p><span class="legend-item marsh-wtr"></span>
+                            Water</p>
+                          </li>
+                        </ul>
+                      </div>
+
+                      <!-- FLOOD FREQUENCY LEGEND -->
+                      <div class="legend-content fld">
+                        <h3>FLOOD FREQUENCY</h3>
+                        <ul class="legend scrollbar-inner">
+                          <li>
+                            <p><img src="img/legends/flood-frequency_legend.png" alt="" class="legend-item" />
+                            Tide Gauges</p>
+                          </li>
+                          <li>
+                            <p id="legend-flood-layer"><img src="img/legends/red.png" alt="" class="legend-item" />
+                            NOS Minor</p>
+                          </li>
+                          <li>
+                            <p><img src="img/legends/areanotmapped_swatch.png" alt="" class="legend-item" />
+                            Area Not Mapped</p> 
+                          </li>
+                          <li>
+                            <p><img src="img/legends/leveedarea_swatch.png" alt="" class="legend-item" />
+                            Leveed Areas <button class="button-info js-open-toggle js-blur" data-toggle="leveedAccessOverlay" role="button" aria-haspopup="true">?</button></p> 
+                          </li>
+                        </ul> 
+                      </div>
+
+                    </div><!-- /modal-content -->
+                </div><!-- /map-legend -->
+
+            </div><!-- map actions -->
+
+            <!-- Header Utilities -->
+            <div class="utility-section">
+
+                <!-- download button -->
+                <a id="downloadbtn" href="https://coast.noaa.gov/slrdata/" class="header-action download"
+                    target="_blank" title="View Downloads" data-ga="SLR Menu: Download">
+                    <i class="fa-thin fa-arrow-down-to-bracket"></i>
+                    <span class="header-action-text pointer-events">Download</span>
+                </a>
+
+                <!-- share drop down group -->
+                <div id="share" class="drop-down-group share-drop-down">
+
+                    <button class="js-dropdown-toggle header-action has-menu" id="sharetoggle" data-toggle="shareMenu"
+                        title="Toggle Share Menu" role="button" aria-haspopup="true" daga-ga="SLR Menu: Share">
+                        <i class="fa-thin fa-paper-plane"></i>
+                        <span class="header-action-text pointer-events">Share</span>
+                    </button>
+
+                    <div class="drop-down share-menu" id="shareurls" data-target="shareMenu">
+
+                        <!-- FACEBOOK -->
+                        <a id="fb" href="#" target="_blank" title="Share on Facebook" class="share-link" data-ga="Outbound: Click Text - Facebook">
+                            <span class="icon-layer-header icon-facebook pointer-events"></span>
+                            <span class="share-link-text pointer-events">Facebook</span>
+                        </a>
+                        <!-- TWITTER -->
+                        <a id="tw" href="#" target="_blank" title="Share on Twitter" class="share-link" data-ga="Outbound: Click Text - Twitter">
+                            <span class="icon-layer-header icon-twitter pointer-events"></span>
+                            <span class="share-link-text pointer-events">Twitter</span>
+                        </a>
+                        <!-- GOOGLE PLUS -->
+                        <a id="gp" href="#" target="_blank" title="Share on Google Plus" class="share-link" data-ga="Outbound: Click Text - Google Plus">
+                            <span class="icon-layer-header icon-google-plus pointer-events"></span>
+                            <span class="share-link-text pointer-events">Google Plus</span>
+                        </a>
+
+                        <div class="share-link">
+                            <span class="icon-layer-header icon-embed"></span>
+                            <span class="share-link-text">Share URL</span>
+                            <label class="hidden" for="shorturl">Copy the Shortened URL</label>
+                            <input id="shorturl" type="text" class="share-url">
+                        </div>
+
+                    </div><!-- /drop-down share-menu -->
+
+                </div><!-- drop-down-group -->
+
+            </div><!-- utility-section -->
+        </div>
+    </header>
+
+<!-- =============================================================================
+    SPLASH ENTRY SCREEN
+============================================================================= -->
+    <section class="splash-screen js-parallax--image" role="main">
+        <span class="noaa-brand">NOAA Logo</span>
+        <article class="splash-boilerplate">
+
+            <!-- Header Brand -->
+            <div class="brand-section">
+                <h1>Sea Level Rise Viewer</h1>
+            </div><!-- /brand-section -->
+
+            <!-- CAROUSEL -->
+            <div class="swiper-container" role="marquee">
+            
+                <!-- Additional required wrapper -->
+                <div class="swiper-wrapper" id="swiper"> 
+                    
+                    <!-- SEA LEVEL RISE LAYER TOGGLE GROUP -->
+                    <div class="swiper-slide slr" role="group">
+                        <div class="slide-content">
+                            <div class="icon-layer-header icon-sea-level-rise"></div>
+                            <h2>Sea Level Rise</h2>
+                            <p>View sea level rise and potential coastal flooding impact areas and relative depth.</p>
+                        </div>
+                    </div><!-- swiper-slide -->
+
+                    <!-- SCENARIOS LAYER TOGGLE GROUP -->
+                    <div class="swiper-slide sce" role="group">
+                        <div class="slide-content">
+                            <div class="icon-layer-header icon-scenarios"></div>
+                            <h2>Local Scenarios</h2>
+                            <p>Compare inundation levels to local relative sea level rise scenarios.</p>
+                        </div> 
+                    </div>
+
+                    <!-- MAPPING CONFIDENCE LAYER TOGGLE GROUP -->
+                    <div class="swiper-slide cof" role="group">
+                        <div class="slide-content">
+                            <div class="icon-layer-header icon-mapping-confidence"></div>
+                            <h2>Mapping Confidence</h2>
+                            <p>View the level of confidence in the base data used for mapping inundation levels.</p>
+                        </div> 
+                    </div>
+                    
+                    <!-- MARSH LAYER TOGGLE GROUP -->
+                    <div class="swiper-slide mar" role="group">
+                        <div class="slide-content">
+                            <div class="icon-layer-header icon-marsh"></div>
+                            <h2>Marsh Migration</h2>
+                            <p>View potential changes in marsh and other land cover types based on inundation levels.</p>
+                        </div> 
+                    </div>
+
+                    <!-- HIGH TIDE FLOODING LAYER TOGGLE GROUP -->
+                    <div class="swiper-slide fld" role="group">
+                        <div class="slide-content">
+                            <div class="icon-layer-header icon-flood-frequency"></div>
+                            <h2>High Tide Flooding</h2>
+                            <p>View areas susceptible to high tide flooding, or "nuisance flooding," and the number of historical flood events that have occurred.</p>
+                        </div>
+                    </div>
+                
+                </div>
+
+                <div class="swiper-pagination" data-ga="SLR Splash: Carousel"></div>
+            
+            </div><!-- swiper-container -->
+
+            <button id="launchApp" class="button-primary app-launch-button" role="button" aria-haspopup="true" data-ga="SLR Splash: Launch">GET STARTED</button>
+
+            <footer class="splash-footer">
+                <div class="content-centered disclaimer-desktop">
+                    <h3>Disclaimer</h3>
+                    <p>The data and maps in this tool illustrate the scale of potential flooding, not the exact location, and do not
+                        account for erosion, subsidence, or future construction. Water levels are shown as they would appear during the
+                        highest high tides (excludes wind-driven tides). As with all remotely sensed data, all features should be verified
+                        with a site visit. The data and maps in this tool are provided “as is” without warranty to their performance,
+                        merchantable state, or fitness for any particular purpose. The entire risk associated with the results and
+                        performance of these data is assumed by the user. This tool should be used strictly as a planning reference tool
+                        and should not be used for navigation, permitting, or other legal purposes.
+                    </p>
+                </div><!-- container -->
+            </footer><!-- /footer -->
+
+        </article><!-- splash-noilerplate -->
+
+        <button class="button-clear data-update-toggle js-open-toggle" data-toggle="dataUpdates" data-ga="SLR Splash: Updates">Data Updates</button>
+
+        <!-- MOBILE DISCLAIMER MODAL -->
+        <div class="disclaimer-mobile">
+            <button class="button-clear mobile-disclaimer-toggle js-open-toggle" data-toggle="mobileDisclaimer">Disclaimer</button>
+            <!-- SITE INFO MODAL OVERLAY -->
+            <div class="modal-overlay-bottom full-width" data-target="mobileDisclaimer">
+
+                <button class="button-close js-close" role="button" aria-expanded="true">&times;</button>
+
+                <div class="modal-content">
+
+                    <div class="scrollbar-inner">
+            			<h1>Disclaimer</h1>
+            			<p>The data and maps in this tool illustrate the scale of potential flooding, not the exact location, and do not
+                            account for erosion, subsidence, or future construction. Water levels are shown as they would appear during the
+                            highest high tides (excludes wind-driven tides). As with all remotely sensed data, all features should be verified
+                            with a site visit. The data and maps in this tool are provided “as is” without warranty to their performance,
+                            merchantable state, or fitness for any particular purpose. The entire risk associated with the results and
+                            performance of these data is assumed by the user. This tool should be used strictly as a planning reference tool
+                            and should not be used for navigation, permitting, or other legal purposes.
+                        </p>
+                    </div><!-- /scrollbar-inner -->
+
+                </div><!-- modal-content -->
+                
+            </div><!-- modal-overlay-bottom -->
+        </div>
+
+        <!-- DATA UPDATES MODAL -->
+        <!-- DATA UPDATES OVERLAY -->
+        <div class="modal-overlay-bottom full-width" data-target="dataUpdates">
+        <button class="button-close js-close" data-ga="SLR Splash: Close Data Updates Modal">&times;</button>
+
+        <div class="modal-content">
+            <div class="scrollbar-inner">
+
+                <h3>April 2026</h3>
+                <p>Marsh Migration updated to use 2021 land cover data for Contiguous U.S.</p>
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-13695143.061344502/4779919.904511741/7.000/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Minor" title="View Data in App">California</a> – San Mateo County north to Del Norte County remapped with new elevation data and VDatum tidal surfaces. Sacramento-San Joaquin Delta mapped for the first time in the Viewer. New DEMs available.</p>
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-8098493.934998519/5095265.4055168/9.371/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Minor" title="View Data in App">Connecticut</a> – Remapped with new elevation data. New DEM available.</p>
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-9538382.15864257/3544768.8874682826/8.346/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Minor" title="View Data in App">Florida Panhandle</a> – Jefferson County west to Escambia County remapped with new elevation data. New DEMs available.</p>
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-8561790.796532324/4197696.83821429/8.154/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Minor" title="View Data in App">North Carolina</a> – Remapped with new elevation data. New DEMs available.</p>
+                <p style="margin-bottom: 0;">Alaska – Regions or communities mapped for the first time in the Viewer:</p>
+                <ul style="margin-top: 0;">
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18436130.787939914/7199361.723772145/12.245/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Minor">Akun Island</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-16650448.375425458/8660767.729965992/9.113/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Minor">Anchorage</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-14982103.893001283/7861359.71752223/12.619/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Minor">Angoon</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18086376.339815937/10080922.03068418/10.837/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Minor">Baldwin Peninsula</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18291830.74483085/8429499.140260316/11.673/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Minor">Chefornak</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18110809.47595908/7410197.466409367/11.529/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Minor">Cold Bay</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-17660536.88509989/8211400.3719303515/10.051/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Minor">Aleknagik and Dillingham</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18037183.106586356/8447362.164666979/13.732/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Minor">Eek</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-17646803.16749646/8150458.011492767/11.140/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Minor">Ekuk</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18065741.294743393/9506388.84199529/12.268/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Minor">Elim</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-19121617.56903446/9287896.050781738/11.600/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Gambell</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-17988058.17332943/8207072.023670909/13.531/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Goodnews Bay</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-15111178.43587073/8054535.654734539/11.586/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Gustavus</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-15072209.635022463/7992691.195745049/12.463/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Hoonah</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-15978084.360957354/11111300.964827638/11.341/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Kaktovik</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18317840.903783888/10366207.111707991/11.295/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Kivalina</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18164047.45016487/8365603.316482497/11.850/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Kwigillingok</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-17461152.200448386/8204774.106749271/12.450/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Levelock</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-17689343.218389597/8181032.763837814/11.841/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Manokotak</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-17949626.687567085/7558952.435209551/11.653/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Nelson Lagoon</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-16885878.371419095/8410729.748910718/12.510/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Ninilchik</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18416015.54684305/9479957.326231726/12.265/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Nome</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-14798426.9064306/7718351.704165514/11.795/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Petersburg and Kupreanof</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18146321.82236067/10987805.84078982/11.921/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Point Lay</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18028120.03973702/8336400.353984339/11.576/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Quinhagak</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18981574.088746782/9274159.403927287/11.916/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Savoonga</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-16898801.094183914/8267319.677988593/11.408/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Seldovia, Port Graham, and Nanwalek</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-17934905.069362238/9420862.375361666/10.763/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Shaktoolik</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18485647.87094658/9951135.01786882/10.152/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Shishmaref</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-15052459.025757164/7919702.121109401/13.162/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Tenakee Springs</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-17854017.031406328/8189896.205644263/11.117/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Togiak and Twin Hills</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18109229.64873122/8479552.132069197/12.786/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Tuntutuliak</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18391250.541086964/8526079.836457392/11.251/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Tununak and Toksook Bay</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-16823872.87940672/8645757.816718753/11.106/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Tyonek and Beluga</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-17903794.937941123/9319147.248782419/11.281/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Unalakleet</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-17435154.798171304/11518843.428112356/9.949/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Utqiagvik</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-17813930.568580702/11280008.336193059/10.286/satellite/none/0.8/2050/interHigh/noAccretion/NOS_Major">Wainwright</a></li>
+                </ul>
+                <p style="margin-bottom: 0;">New Visualization Locations added:</p>
+                <ul style="margin-top: 0;">
+                    <li>Alaska
+                        <ul>
+                            <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18520182.494999766/9678059.44177329/16.000/satellite/222/0.8/2050/interHigh/noAccretion/NOS_Minor">James C. Isabell School</a></li>
+                            <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18207046.082596526/9108238.30314152/16.000/satellite/223/0.8/2050/interHigh/noAccretion/NOS_Minor">Kotlik Post Office</a></li>
+                            <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18315999.67782351/9045659.621319674/16.000/satellite/221/0.8/2050/interHigh/noAccretion/NOS_Minor">Emmonak Community Center</a></li>
+                            <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18330217.401238598/9023104.562555347/16.000/satellite/220/0.8/2050/interHigh/noAccretion/NOS_Minor">Alakanuk Post Office</a></li>
+                            <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18432956.318075433/8822151.521380223/16.000/satellite/224/0.8/2050/interHigh/noAccretion/NOS_Minor">Scammon Bay Airport</a></li>
+                        </ul>
+                    </li>
+                    <li>California
+                        <ul>
+                            <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-13558287.906348059/4412237.639326725/15.327/satellite/217/0.8/2050/interHigh/noAccretion/NOS_Minor">Moss Landing</a></li>
+                        </ul>
+                    </li>
+                    <li>Hawaii
+                        <ul>
+                            <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-17475285.098637063/2400573.4861988984/16.000/satellite/219/0.8/2050/interHigh/noAccretion/NOS_Minor">Ali&rsquo;i Fishpond, Molokai</a></li>
+                            <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-17264831.635117397/2240721.104239876/16.000/satellite/218/0.8/2050/interHigh/noAccretion/NOS_Minor">Coconut Point Lighthouse</a></li>
+                        </ul>
+                    </li>
+                    <li>Louisiana
+                        <ul>
+                            <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-10093077.42968649/3407952.1259679417/16.000/satellite/216/0.8/2050/interHigh/noAccretion/NOS_Minor">Louisiana Universities Marine Consortium</a></li>
+                            <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-10105947.961270506/3428582.255874648/16.000/satellite/215/0.8/2050/interHigh/noAccretion/NOS_Minor">Bayou Dularge Fire Station</a></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3>January 2025</h3>
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-13497974.760686047/6013374.335804093/7/satellite/41/0.8/2050/interHigh/midAccretion" title="View Data in App">Washington</a> – Remapped with new elevation data and VDatum tidal surfaces. New DEMs available.</p>
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-13332574.491000626/4183612.611585108/7/satellite/41/0.8/2050/interHigh/midAccretion" title="View Data in App">California</a> – Santa Cruz County south to San Diego County remapped with new elevation data and VDatum tidal surfaces. New DEMs available.</p>
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18901745.790456064/-1607149.6252048519/9/satellite/41/0.8/2050/interHigh/midAccretion" title="View Data in App">American Samoa</a> – Tutuila, Tau, Ofu, and Olosega remapped with new elevation data. Rose Atoll mapped for the first time in the Viewer. New DEMs available.</p>
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-7721362.849255364/5530371.870489073/8/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">Maine</a> – Remapped with new elevation data. New DEMs available.</p>
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-7885226.148482137/5319104.95233901/10/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">New Hampshire</a> – Remapped with new elevation data. New DEM available.</p>
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-7915713.919533683/5194374.806268115/8/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">Massachusetts</a> – Remapped with new elevation data. New DEM available.</p>
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-7948443.613726857/5096009.466294488/9/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">Rhode Island</a> – Remapped with new elevation data. New DEM available.</p>
+                <p style="margin-bottom: 0;">Alaska – Regions or communities mapped for the first time in the Viewer:</p>
+                <ul style="margin-top: 0;">
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-14641329.313559206/7394701.567041958/10/satellite/41/0.8/2050/interHigh/midAccretion">Metlakatla</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-14740483.387461841/7473951.479834183/8/satellite/41/0.8/2050/interHigh/midAccretion">Prince of Wales Island</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-14929396.186289297/7745014.795239421/10/satellite/41/0.8/2050/interHigh/midAccretion">Kake to Security Bay</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18182844.65513656/9121821.466864798/11/satellite/none/0.8/2050/interHigh/midAccretion">Kotlik</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-16850357.069110595/8316125.807651411/10/satellite/41/0.8/2050/interHigh/midAccretion">Kachemak</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18552909.217585508/9665935.818519505/10/satellite/41/0.8/2050/interHigh/midAccretion">Teller</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18559574.789313875/10551937.322858792/9/satellite/none/0.8/2050/interHigh/midAccretion">Point Hope</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18442495.28044698/8824542.22222219/11/satellite/41/0.8/2050/interHigh/midAccretion">Scammon Bay</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18513665.7215348/8490108.186207125/11/satellite/41/0.8/2050/interHigh/midAccretion">Mekoryuk</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18419318.957664806/8674221.628309079/9/satellite/41/0.8/2050/interHigh/midAccretion">Hooper Bay to Newtok</a></li>
+                    <li><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-18324427.73343529/9037461.560661927/11/satellite/41/0.8/2050/interHigh/midAccretion">Emmonak</a></li>
+                </ul>
+
+
+
+                <h3>June 2023</h3> 
+                   
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-9255250.054874673/3289214.945200043/7/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">Florida</a> – Peninsula remapped with new elevation data. New DEMs available.</p>
+
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-9078948.139126476/3694501.511143793/9/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">Georgia</a> – Remapped with new elevation data. New DEMs available.</p>
+
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-13186327.019231237/3947919.139010769/12/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">Catalina Island, California</a> – Previously unmapped. New DEM available.</p>
+                
+                
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/16113803.819734309/1512299.4127121074/11/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">Guam</a> – Remapped with new elevation data. New DEM available.</p>
+
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/16194744.0508142/1664592.572565288/9/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">Northern Mariana Islands</a> – Saipan remapped and new data for Rota, Aguijan, and Tinian. New DEM available.</p>
+
+               <p><a href="https://coast.noaa.gov/elearning/localscenarios">Local Scenarios</a> and <a href="https://coast.noaa.gov/elearning/marshmigration">Marsh</a> Tutorials updated to include the 2022 Interagency Sea Level Rise Technical Report scenarios.</p>
+
+                
+                <h3>March 2022</h3> 
+                
+                <p>New sea level rise scenarios from the <a href="https://oceanservice.noaa.gov/hazards/sealevelrise/sealevelrise-tech-report.html">2022 Sea Level Rise Technical Report</a> are available under the Local Scenarios tab.</p>
+
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-9798862.77113736/3601544.9385911175/9/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">Alabama</a> – Remapped with new elevation data. New DEM available.</p>
+
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-9553958.532511663/3545898.7819995093/8/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">Florida</a> – Panhandle remapped with new elevation data. New DEMs available.</p>
+
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-7420086.782719072/2055964.0769739246/9/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">Puerto Rico</a> – Remapped with new elevation data. New DEM available.</p>
+
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-7232663.189363821/2046180.1373534217/10/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">U.S. Virgin Islands</a> – Remapped with new elevation data. New DEM available.</p>
+
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-8326340.680232181/4816454.762753857/9/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">New Jersey</a> – Central and southern New Jersey remapped with new elevation data. New DEMs available.</p>
+                
+                <h3>July 2020</h3> 
+                
+                <p>Users can now zoom in one more level under Sea Level Rise, Scenarios and High Tide Flooding.</p>
+
+                <p>All locations – Photo simulations now have images for 7-10ft.</p>
+
+                <p>High Tide Flooding Historical Yearly Inundation Events charts now updating dynamically and showing data through 2019.</p>
+
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-13628253.47625933/6179802.14870956/10/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">Washington</a> – Eastern Puget Sound updated with new elevation data for Padilla Bay NERR and Skagit River Delta.</p>
+
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-9261974.826785838/3257426.7561200596/8/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">Florida</a> – Remapped with updated VDatum tidal surface.</p>
+
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-8952512.296141163/3934311.97830588/8/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">South Carolina</a> – Remapped with new elevation data. New DEM available.</p>
+
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-10200464.676217936/3516880.7394878943/8/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">Louisiana</a> – Remapped with new elevation data. New DEM available.</p>
+
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-10760595.219491709/3327928.40556694/7/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">Texas</a> – Remapped with new elevation data. New DEM available.</p>
+
+                <h3>July 2019</h3> 
+                                                                    
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-7407463.45174269/2074083.8331529815/9/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">Puerto Rico</a> – Remapped with new elevation data. New DEM available.</p>
+
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-7980242.2248025825/5100932.906901165/9/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">Rhode Island</a> – Remapped with new elevation data. New DEM available.</p>
+
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-7957820.6654032925/5176690.502192118/8/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">Massachusetts</a> – Remapped with new elevation data. New DEM available.</p>
+
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-7885328.976820092/5311779.096570782/11/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">New Hampshire</a> – Remapped with new elevation data. New DEM available.</p>
+
+                <p><a href="https://coast.noaa.gov/slr/#/layer/slr/0/-7691107.588027283/5518675.455978799/8/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">Maine</a> – Remapped with new elevation data. New DEM available.</p>
+
+               
+                <h3>March 2019</h3> 
+                                                                    
+                <p><a href="http://bit.ly/2uifxRz" title="View Data in App">Connecticut</a> – Remapped with new elevation data. New DEM available.</p>
+
+                <p><a href="http://bit.ly/2uc9Apc" title="View Data in App">Pennsylvania</a> – Remapped with new elevation data. New DEM available.</p>
+
+                <p><a href="http://bit.ly/2u7hY9g" title="View Data in App">Maryland</a> – Northern and western Chesapeake Bay counties remapped with new elevation data. New DEMs available.</p>
+
+                <p><a href="http://bit.ly/2ue0cB7" title="View Data in App">Washington</a> – Eastern and southern Puget Sound counties remapped with new elevation data. New DEMs available.</p>
+
+                <h3>September 2018</h3> 
+                
+                <p>All locations - Source land cover data updated from 2006 to 2010.</p>
+
+                <p>All locations - Sea level rise, mapping confidence, and marsh migration mapped to 10 feet.</p>
+                
+                <p>Hawaii, Guam, Saipan, American Samoa, Puerto Rico, and the U.S. Virgin Islands - High tide flooding mapping added.</p>
+                
+                <p><a href="http://bit.ly/2wwilfn" title="View Data in App">Oahu, Hawaii</a> - Remapped with new elevation data. New DEM available.</p>
+
+                <p><a href="http://bit.ly/2PUU5LE" title="View Data in App">Guam</a> - Remapped with new elevation data. New DEM available.</p>
+
+               
+                <h3>April 2017</h3> 
+
+                <p><a href="https://coast.noaa.gov/slr/beta/#/layer/slr/0/-9920583.098340938/3564931.3294803877/10/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">Mississippi</a> - Remapped with new elevation data. New DEM available.</p>
+
+                <p><a href="https://coast.noaa.gov/slr/beta/#/layer/slr/0/-13606512.487097282/4559370.907329317/9/satellite/none/0.8/2050/interHigh/midAccretion" title="View Data in App">San Francisco Bay</a> - Remapped with updated VDatum tidal surface.</p>
+
+
+                <p class="alert-vdatum"><a href="https://vdatum.noaa.gov/" target="_blank">Important – Transformation uncertainties in the "Louisiana/Mississippi–Eastern Louisiana to Mississippi Sound" regional model have been found to range from 20 to 50 centimeters in particular locations from the Mississippi River Delta north to Lake Pontchartrain. These issues most likely can be attributed to subsidence, newly established datums, and changes to the understanding of NAVD88 based on new versions of the GEOID. The VDatum team is currently looking at resolving these uncertainties.
+                </a></p>
+
+                <h3>August 2016</h3>
+
+                <p>
+                    <a href="#/layer/slr/0/-8803405.421660317/3992235.47463839/10/satellite/none/0.8/2075/interHigh/midAccretion" title="View Data in App" role="link">Northern South Carolina</a>, <a href="#/layer/slr/0/-8641664.669808885/4169294.3832973284/8/satellite/none/0.8/2075/interHigh/midAccretion" title="View Data in App" role="link">North Carolina</a>, <a href="#/layer/slr/0/-8532206.845304513/4465032.682471634/8/satellite/none/0.8/2075/interHigh/midAccretion" title="View Data in App" role="link">Virginia</a>, <a href="#/layer/slr/0/-8469528.48211067/4690042.124160301/9/satellite/none/0.8/2075/interHigh/midAccretion" title="View Data in App" role="link">Maryland</a>, <a href="#/layer/slr/0/-8378109.796281598/4721102.1087911455/9/satellite/none/0.8/2075/interHigh/midAccretion" title="View Data in App" role="link">Delaware</a>, <a href="#/layer/slr/0/-8376275.307602755/4871997.624209283/8/satellite/none/0.8/2075/interHigh/midAccretion" title="View Data in App" role="link">New Jersey</a>, and <a href="#/layer/slr/0/-8198024.157641723/5006159.095790959/9/satellite/none/0.8/2075/interHigh/midAccretion" title="View Data in App" role="link">New York</a> – Remapped with new elevation data based on Post-Sandy lidar from USGS and NOAA National Geodetic Survey. New DEMs available.</p>
+
+                <h3>2015</h3>
+
+                <p><a href="#/layer/slr/0/-13605626.361336624/4549189.677805684/10/satellite/none/0.8/2075/interHigh/midAccretion" title="View Data in App" role="link">San Francisco Bay, CA</a> – Remapped to fix leveed areas. Levees and leveed areas displayed.</p>
+
+                <p><a href="#/layer/slr/0/-10215808.830313805/3591468.6625756975/8/satellite/none/0.8/2075/interHigh/midAccretion" title="View Data in App" role="link">Louisiana</a> – Mapped and added to viewer. Levees and leveed areas displayed.</p>
+
+                <p><a href="#/layer/slr/0/-7229872.7573816795/2039305.5299431125/9/satellite/none/0.8/2075/interHigh/midAccretion" title="View Data in App" role="link">U.S. Virgin Islands</a> – Remapped with new elevation data based on 2013 lidar from NOAA</p>
+
+                <p><a href="#/layer/slr/0/-10454980.291818125/3500413.9629987786/10/satellite/none/0.8/2075/interHigh/midAccretion" title="View Data in App" role="link">Port Arthur, TX</a> – Remapped to fix leveed area</p>
+
+                <p><a href="#/layer/slr/0/-10615192.303103851/3349677.14546229/10/satellite/none/0.8/2075/interHigh/midAccretion" title="View Data in App" role="link">Freeport, TX </a>– Remapped to fix leveed area</p>
+
+                <p><a href="#/layer/slr/0/-10571852.508066155/3420624.626190249/10/satellite/none/0.8/2075/interHigh/midAccretion" title="View Data in App" role="link">Texas City, TX</a> – Remapped to fix leveed area</p>
+
+                <p><a href="#/layer/slr/0/-8411207.02952908/4667376.6035499/10/satellite/none/0.8/2075/interHigh/midAccretion" title="View Data in App" role="link">Maryland/Delaware border</a> – Remapped to fix edge matching issue.</p>
+
+                <p><a href="#/layer/slr/0/-8748160.559467208/3988745.1513586217/10/satellite/none/0.8/2075/interHigh/midAccretion" title="View Data in App" role="link">North Carolina/South Carolina border</a> – Remapped to fix edge matching issue</p>
+
+                <p><a href="#/layer/slr/0/-8934772.00939693/3124353.6292138593/10/satellite/none/0.8/2075/interHigh/midAccretion" title="View Data in App" role="link">Palm City, FL</a> – Fixed elevation model and remapped</p>
+
+                <p><a href="#/layer/slr/0/-7914576.547503218/5215126.426800296/10/satellite/none/0.8/2075/interHigh/midAccretion" title="View Data in App" role="link">Charles and Mystic Rivers near Boston, MA</a> – Fixed elevation model and remapped to fix dam protected area</p>
+
+                <p><a href="#/layer/slr/0/-13794858.024224756/5688764.251294761/10/satellite/none/0.8/2075/interHigh/midAccretion" title="View Data in App" role="link">Tillamook Bay, OR</a> – Added elevation data and remapped to fill data gap</p>
+
+                <p><a href="#/layer/slr/0/-13958283.7622203/5560228.815024446/7/satellite/none/0.8/2075/interHigh/midAccretion" title="View Data in App" role="link">Oregon</a> and <a href="#/layer/slr/0/-10781919.698102517/3357160.8583931155/7/dark/none/0.8/2075/interHigh/midAccretion" title="View Data in App" role="link">Texas</a> – Marsh tab updated with 2010 Coastal Change Analysis Program (C-CAP) land cover data</p>
+            </div><!-- /scrollbar-inner -->
+        </div><!-- /modal-content -->
+        </div><!-- /modal-overlay-bottom -->
+
+    </section>
+
+<!-- =============================================================================
+    APPLICATION SCREEN
+============================================================================= -->
+    <section class="app" role="main">
+<!-- =============================================================================
+    MAP CONTROLS SIDE PANEL
+============================================================================= -->
+        <div class="side-panel controls" data-target="sidePanel">
+
+            <button type="button" class="mobile-toggle" title="View Site Actions">
+                <span class="icon">&#8250;</span>
+            </button>
+
+            <div class="tools tabs" role="menu">
+
+                <!-- DEV FUNCTION -->
+                    <!-- <button type="button" id="dev-log">Dev Log</button> -->
+                <!-- DEV FUNCTION -->
+
+                <!-- SEA LEVEL RISE LAYER TOGGLE GROUP -->
+                <div class="layer-toggle-container slr active" role="group">
+                    <button role="button" class="map-layer-toggle slr" data-layer="slr" title="Sea Level Rise" data-ga="SLR Tab: Sea Level Rise">
+                        <div class="icon-layer-header icon-sea-level-rise pointer-events"></div>
+                        <span class="layer-toggle-name pointer-events">Sea Level Rise</span>
+                    </button>
+                </div><!-- layer-toggle-container -->
+
+                <!-- SCENARIOS LAYER TOGGLE GROUP -->
+                <div class="layer-toggle-container sce" role="group">
+                    <button role="button" class="map-layer-toggle sce" data-layer="sce" title="Local Scenarios" data-ga="SLR Tab: Scenarios">
+                        <div class="icon-layer-header icon-scenarios pointer-events"></div>
+                        <span class="layer-toggle-name pointer-events">Local Scenarios</span>
+                    </button>
+                </div>
+
+                <!-- MAPPING CONFIDENCE LAYER TOGGLE GROUP -->
+                <div class="layer-toggle-container cof" role="group">
+                    <button role="button" class="map-layer-toggle cof" data-layer="cof" title="Mapping Confidence" data-ga="SLR Tab: Confidence">
+                        <div class="icon-layer-header icon-mapping-confidence pointer-events"></div>
+                        <span class="layer-toggle-name pointer-events">Mapping Confidence</span>
+                    </button>
+                </div>
+
+                <!-- MARSH LAYER TOGGLE GROUP -->
+                <div class="layer-toggle-container mar" role="group">
+                    <button role="button" class="map-layer-toggle mar" data-layer="mar" title="Marsh Migration" data-ga="SLR Tab: Marsh">
+                        <div class="icon-layer-header icon-marsh pointer-events"></div>
+                        <span class="layer-toggle-name pointer-events">Marsh Migration</span>
+                    </button>
+                </div>
+
+                <!-- High Tide Flooding LAYER TOGGLE GROUP -->
+                <div class="layer-toggle-container fld" role="group">
+                    <button role="button" class="map-layer-toggle fld" data-layer="fld" title="High Tide Flooding" data-ga="SLR Tab: Flooding">
+                        <div class="icon-layer-header flood-frequency-icon icon-flood-frequency pointer-events"></div>
+                        <span class="layer-toggle-name pointer-events">High Tide Flooding</span>
+                    </button>
+                </div>
+
+            </div><!-- /tools tabs -->
+
+            <aside class="layer-info-toggle--container">
+                <button role="button" class="layer-info-toggle" id="groupInfoToggle" title="View Layer Information" data-ga="SLR Info: View Layer Information">
+                    <span class="ion-android-bulb pointer-events">i</span>
+                </button>
+            </aside>
+            <!-- WATER LEVEL GAUGE -->
+            <div id="gauge" class="gauge-container"></div>
+
+            <!-- SITE INFO MODAL OVERLAY -->
+            <div class="modal-overlay-bottom layer-info full-width slr slr-info-modal">
+
+            	<button class="button-close js-close" role="button" aria-expanded="true">&times;</button>
+
+            	<div class="modal-content">
+
+            		<div class="scrollbar-inner">
+            			<span class="icon-layer-header icon-sea-level-rise"></span>
+            			<h1>Sea Level Rise</h1>
+
+            			<p>Use the vertical slider to simulate water level rise, the resulting inundation footprint, and relative depth. Click on
+            				map icons to view sea level rise simulations at specific locations.
+            			</p>
+
+            			<p>Water levels are relative to the local Mean Higher High Water (MHHW) Datum. Areas that are connected
+            				hydrologically to the ocean are shown in shades of blue (darker blue = greater depth).
+            			</p>
+
+            			<p>Low-lying areas, displayed in green, are hydrologically unconnected areas that may also flood. These areas are
+            				determined solely by how well the elevation data captures the area’s drainage characteristics. The mapping may
+            				not accurately capture detailed hydrologic and hydraulic features such as canals, ditches, and stormwater
+            				infrastructure. A more detailed analysis may be required to determine the area’s actual susceptibility to
+            				flooding.
+            			</p>
+
+            			<p>There is not 100 percent confidence in the elevation data or mapping process. It is important not to focus on the
+            				exact extent of inundation but rather to examine the level of confidence that the extent of inundation is
+            				accurate (<em>see</em> Mapping Confidence).
+            			</p>
+
+            		</div><!-- /scrollbar-inner -->
+            	</div><!-- modal-content -->
+            </div><!-- modal-overlay-bottom -->
+            <!-- SITE INFO MODAL OVERLAY -->
+            <div class="modal-overlay-bottom layer-info full-width sce sce-info-modal">
+
+                <button class="button-close js-close" role="button" aria-expanded="true">&times;</button>
+
+                <div class="modal-content">
+
+                    <div class="scrollbar-inner">
+                        <span class="icon-layer-header icon-scenarios"></span>
+                        <h1>Scenarios</h1>
+
+                        <p>Zoom in on your area of interest, and click on the closest Scenario Location icon or grid cell in the map. The
+                            selected station location or grid cell ID will be displayed at the bottom of the slider panel. Station locations will
+                            display scenarios associated with long-term NOAA tide gauges. Grid cells will display scenarios for each
+                            individual cell based on regional scenarios. Regional observational extrapolation values are displayed under the
+                            station location or grid cell ID. These values represent estimates of relative sea level rise projected out to 2050
+                            and are based on tide gauge data from 1970 to 2020.
+                        </p>
+
+                        <p>To create these trajectories, the rate of sea level rise is
+                            calculated from regional sets of tide gauge observations and then extrapolated to 2050. These trajectories have
+                            been adjusted for large-scale natural cycles such as the El Niño/La Niña Pacific Decadal Oscillation and North
+                            Atlantic Oscillation. Regional values may be higher or lower than the local tide gauge projections, because
+                            regional curves are based on the median of all stations within the region.
+                        </p>
+
+                        <p>Regional observational extrapolation values are very similar to the model-based projections through 2050,
+                            showing evidence for the confidence in the near-term trajectory of sea level rise.
+                        </p>
+
+                        <p><strong>“View by Year”</strong> (default): Select a year by sliding the year marker (on the right). The left side will show the
+                            amount of relative sea level rise associated with that year for each of the six local sea level rise scenarios—low,
+                            intermediate low, intermediate, intermediate high, high, and extreme (only available for 2017 scenarios). Adjust
+                            the half-foot-increment map layers control to view the potential inundation impacts for each scenario.
+                        </p>
+
+                        <p><strong>“View by Scenario”</strong>: Select a local scenario by sliding the scenario marker (on the right). The left side will show
+                            the amount of relative sea level rise associated with that scenario in 20-year increments. Adjust the half-foot-
+                            increment map layers control to view the potential inundation impacts for each year increment.
+                        </p>
+
+                        <p>Choose which sea level rise scenarios to view:</p>
+                        <ul class="spacing">
+                            <li>2022 - Based on NOAA, 2022</li>
+                            <li>2017 - Based on NOAA, 2017 (Note: A grid is not provided for 2017 scenarios.)</li>
+                        </ul>
+
+                        <h2>Understanding the Scenarios</h2>
+
+                        <p>
+                            Regional sea level rise scenarios (station locations and grid cells) represent possible future sea level changes. Use these scenarios to ask “what if” questions about the future.
+                        </p>
+
+                        <p>
+                            Some regions are experiencing sea level fall relative to the land (e.g., Southeast Alaska) which causes negative projection value. Projections falling below zero will not appear on the
+                            slider.
+                        </p>
+
+                        <h3>2022 Sea Level Rise Technical Report</h3>
+
+                        <p>
+                            The five relative sea level (RSL) rise scenarios shown in this tab are derived from the <a href="https://oceanservice.noaa.gov/hazards/sealevelrise/sealevelrise-tech-report.html"
+                                target="blank">2022 Sea Level Rise
+                                Technical Report</a> using the same methods as the <a href="https://climate.sec.usace.army.mil/slat/" target="blank">U.S. Army Corps of Engineers’ Sea Level Analysis Tool</a> and
+                            <a href="https://coast.noaa.gov/sealevelcalculator/">NOAA’s Sea Level Calculator</a>. These new scenarios were developed by the U.S. Sea Level Rise and Coastal Flood
+                            Hazard Scenarios and Tools Interagency Task Force as input into the <a href="https://www.globalchange.gov/our-work/national-climate-assessment" target="blank">the U.S. Global Change
+                                Research Program’s
+                                Sustained Assessment</a> process and the <a href="https://www.globalchange.gov/nca5" target="blank">Fifth National Climate Assessment</a>. These relative sea level rise scenarios
+                            provide an update to NOAA’s 2017 scenarios, which were developed as input to the <a href="https://nca2018.globalchange.gov/" target="blank">Fourth National
+                                Climate Assessment</a>.
+                        </p>
+
+                        <p>
+                            While these relative sea level rise scenarios begin in 2005, they have been adjusted to the year 2000 for easier
+                            comparison with 2017 scenarios. These scenarios take into account global mean sea level (GMSL) rise, regional
+                            changes in ocean circulation, changes in Earth’s gravity field due to ice melt redistribution, and local vertical land
+                            motion. By 2050 (relative to sea level in 2000), relative sea level rise projections range from 0.40–0.45 meters
+                            along the East Coast, 0.55–0.65 meters along the Gulf Coast, 0.20–0.30 meters along the West Coast, 0.20–0.35
+                            meters along the Caribbean and Hawaiian Islands, 0.30 meters along the northern coast of Alaska, and a relative
+                            sea level decrease along the southern coast of Alaska.
+                        </p>
+
+                        <p>
+                            The exclusion of the extreme (2.5 meter) scenario is an important change from the 2017 scenarios. Based on the
+                            most recent scientific understanding, and as discussed in the Intergovernmental Panel on Climate Change (IPCC)
+                            Sixth Assessment Report, the uncertain physical processes that could lead to much higher increases in sea level
+                            are now viewed as less plausible in the coming decades before potentially becoming a factor toward the end of
+                            the twenty-first century. A global mean sea level increase of 2.5 meters is thus viewed as less plausible, and the
+                            associated scenario has been removed.
+                        </p>
+
+                        <h3>2017 Sea Level Rise Technical Report</h3>
+
+                        <p>The five relative sea level (RSL) rise scenarios shown in this tab are derived from <a
+                                href="https://tidesandcurrents.noaa.gov/publications/techrpt83_Global_and_Regional_SLR_Scenarios_for_the_US_final.pdf" target="blank">NOAA Technical Report NOS
+                                CO-OPS 083: Global and Regional Sea Level Rise Scenarios for the United States.</a> These scenarios were
+                            developed by the Sea Level Rise and Coastal Flood Hazard Scenarios and Tools Interagency Task Force, jointly
+                            convened by the U.S. Global Change Research Program and the National Ocean Council, as input into the <a href="https://www.globalchange.gov/our-work/national-climate-assessment"
+                                target="blank">U.S.
+                                Global Change Research Program’s Sustained Assessment</a> process and the <a href="https://nca2018.globalchange.gov/" target="blank">Fourth National Climate Assessment</a>.
+                            These relative sea level rise scenarios provide a revision to the global scenarios that were developed <a href="https://nca2018.globalchange.gov/" target="blank">(Parris et. al
+                                2012)</a> as input into the <a href="https://nca2014.globalchange.gov/report/our-changing-climate/sea-level-rise" target="blank">Third National Climate Assessment</a>.</p>
+
+                        <p>
+                            These relative sea level rise scenarios begin in 2000 and take into account global mean sea level rise, regional
+                            changes in ocean circulation, changes in Earth’s gravity field due to ice melt redistribution, and local vertical land
+                            motion.
+                        </p>
+
+                        <p>
+                            For almost all the scenarios, relative sea level rise is likely to be greater than the global average in the
+                            U.S. Northeast and the western Gulf of America. In intermediate and low scenarios, relative sea level rise is likely
+                            to be less than the global average in much of the Pacific Northwest and Alaska. For high scenarios, relative sea
+                            level rise is likely to be higher than the global average along all U.S. coastlines outside Alaska.
+                        </p>
+
+                        <h3>Additional Information:</h3>
+
+                        <p>
+                            A relative sea level change adjustment to the current National Tidal Datum Epoch (1983–2001) will cause a
+                            minimal offset that may be needed for some applications. <a href="https://coast.noaa.gov/sealevelcalculator/" target="_blank">NOAA’s Sea Level Calculator</a> allows users to change
+                            the reference year from 2000 to 1992 and to correct for this offset.
+                        </p>
+
+                        <p>
+                            Rounding to the nearest half-foot mapping increment to view potential impacts is appropriate based on the
+                            accuracy of the elevation and tidal surface data used as mapping inputs.
+                        </p>
+
+                    </div><!-- /scrollbar-inner -->
+                </div><!-- modal-content -->
+            </div><!-- modal-overlay-bottom -->
+            <!-- SITE INFO MODAL OVERLAY -->
+            <div class="modal-overlay-bottom layer-info full-width cof cof-info-modal">
+
+                <button class="button-close js-close" role="button" aria-expanded="true">&times;</button>
+
+                <div class="modal-content">
+                    <div class="scrollbar-inner">
+                        <span class="icon-layer-header icon-mapping-confidence"></span>
+                        <h1>Mapping Confidence</h1>
+                        <p>The inundation areas depicted in the Sea Level Rise tab are not as precise as they may appear. There are many
+                            unknowns when mapping future conditions, including natural evolution of the coastal landforms (e.g., barrier
+                            island overwash and migration), as well as the data used to predict the changes. The confidence presented in
+                            these maps only represents the known error in the elevation data and tidal corrections.</p>
+                        <p>Blue areas denote a high confidence of inundation, orange areas denote a high degree of uncertainty, and
+                            unshaded areas denote a high confidence that these areas will be dry given the chosen water level.</p>
+                        <p>In this application, 80 percent is considered a high degree of confidence such that, for example, the blue areas
+                            denote locations that may be correctly mapped as 'inundated' more than 8 out of 10 times. Areas with a high
+                            degree of uncertainty represent locations that may be mapped correctly (either as inundated or dry) less than 8
+                            out of 10 times. For a detailed description of the confidence levels and their computation, see the <a
+                                href="http://www.jcronline.org/doi/abs/10.2112/JCOASTRES-D-13-00118.1?code=cerf-site" target="_blank">methods document</a>.</p>
+                    </div><!-- /scrollbar-inner -->
+                </div><!-- modal-content -->
+            </div><!-- modal-overlay-bottom -->
+            <!-- SITE INFO MODAL OVERLAY -->
+            <div class="modal-overlay-bottom layer-info full-width mar mar-info-modal">
+
+                <button class="button-close js-close" role="button" aria-expanded="true">&times;</button>
+
+                <div class="modal-content">
+
+                    <div class="scrollbar-inner">
+                        <span class="icon-layer-header icon-marsh"></span>
+                        <h1>Marsh</h1>
+
+                        <p>Zoom in on your area of interest, and click the closest Scenario Location icon or grid cell in the map. The selected
+                            station location or grid cell ID will be displayed on the bottom of the slider panel. Station locations will display
+                            scenarios associated with long-term NOAA tide gauges. Grid cells will display scenarios for each individual cell
+                            based on regional scenarios.
+                        </p>
+
+                        <p><em>NOTE: Currently, marsh migration data for Alaska is unavailable due to lack of adequate land cover data.</em></p>
+
+                        <p>“<strong>View by Year</strong>”
+                            (default): Select a year by sliding the year marker (on the right). The left side will show the
+                            amount of relative net sea level associated with that year for each of the six local sea level rise scenarios (low,
+                            intermediate low, intermediate, intermediate high, high, extreme). Adjust the half-foot-increment map layers
+                            control to view the potential net sea level changes for each scenario.
+                        </p>
+
+                        <p>“<strong>View by Scenario</strong>”: Select a local scenario by sliding the scenario marker (on the right). The left side will show
+                            the amount of relative net sea level change associated with that scenario in 20-year increments. Adjust the half-
+                            foot-increment map layers control to view the potential changes for each year increment.
+                        </p>
+
+                        <p>“<strong>Accretion Rate</strong>”: Customize the selected accretion rate to reflect sediment accumulation conditions that best
+                            reflect your area. These rates are flat values applied across the landscape and can be used to highlight how
+                            accretion can offset sea level rise.
+                        </p>
+
+                        <p>Choose which sea level rise scenarios to view:</p>
+                        <ul class="spacing">
+                            <li>2022 - Based on NOAA, 2022</li>
+                            <li>2017 - Based on NOAA, 2017</li>
+                        </ul>
+
+                        <p>
+                            Predictions represent the potential distribution of each wetland type (see legend) based on their elevation and
+                            how frequently they may be inundated under each scenario. As sea levels increase, some marshes may migrate
+                            into neighboring low-lying areas, while other sections of marsh will change type or be lost to open water.
+                        </p>
+
+                        <h2>Understanding the Scenarios</h2>
+
+                        <p>
+                            The scenarios are derived from NOAA’s Sea Level Rise Technical Reports and take into account global mean sea
+                            level (GMSL) rise, regional changes in ocean circulation, changes in Earth’s gravity field due to ice melt
+                            redistribution, and local vertical land motion. You can learn more about them within the Local Scenarios tab of
+                            this viewer.
+                        </p>
+
+                        <!-- p>The scenarios are derived from <a href="https://tidesandcurrents.noaa.gov/publications/techrpt83_Global_and_Regional_SLR_Scenarios_for_the_US_final.pdf" target="_blank">NOAA Technical Report NOS CO-OPS 083 “Global and regional sea level rise scenarios for the United States”</a>. You can learn more about them by reading this report, exploring the <a href="http://corpsmapu.usace.army.mil/rccinfo/slc/slcc_calc.html" target="_blank">USACE Sea Level Rise Calculator</a>, and within the Local Scenarios Tab of this viewer.</p -->
+
+                        <!-- <p><strong>Note</strong>: We do not show the low scenario as it is a continuation of the current global trend since the early
+                            1990s and has been determined to have a low probability of occurring by 2100. Furthermore, this
+                            scenario would be associated with low levels of risk even if it did occur.
+                        </p> -->
+
+                    </div><!-- /scrollbar-inner -->
+                </div><!-- modal-content -->
+            </div><!-- modal-overlay-bottom -->
+            <!-- SITE INFO MODAL OVERLAY -->
+            <div class="modal-overlay-bottom layer-info full-width fld fld-info-modal">
+
+            	<button class="button-close js-close" role="button" aria-expanded="true">&times;</button>
+
+            	<div class="modal-content">
+
+            		<div class="scrollbar-inner">
+            			<span class="icon-layer-header icon-flood-frequency"></span>
+            			<h1>High Tide Flooding</h1>
+
+            			<p>Annual occurrences of tidal flooding have increased 5- to 10-fold since the 1960s in several U.S. coastal cities.
+            				The changes in high tide flooding over time are greatest where elevation is lower, local relative sea level rise is
+            				higher, or extreme variability is less.</p>
+
+            			<p>In a sense, today’s flood will become tomorrow’s high tide, as sea level rise will cause flooding to occur more
+            				frequently and last for longer durations of time.</p>
+
+            			<p>Three tidal flooding levels are provided—minor, moderate, and major—each representing a threshold for
+            				impacts to coastal communities.</p>
+
+            			<p>Click a NOAA tide station icon on the map to view historical inundation events in flood days per year for the
+            				selected tidal flooding level. The flood thresholds used in these plots are derived national flood thresholds from
+            				<a href="https://www.tidesandcurrents.noaa.gov/publications/techrpt86_PaP_of_HTFlooding.pdf" target="_blank">NOAA Technical
+            					Report NOS CO-OPS 086: Patterns and Projections of High Tide Flooding Along the U.S. Coastline Using a Common Impact
+            					Threshold</a>. The derived thresholds used provide a national definition of coastal flooding and
+            				<a href="https://tidesandcurrents.noaa.gov/high-tide-flooding/" target="_blank">forecasting</a> impacts for
+            				quantifying and communicating risk. These thresholds may deviate from National Weather Service (NWS) impact
+            				thresholds that take into account local flood risk and are used to issue <a href="https://www.weather.gov/" target="_blank">NWS
+            					coastal flood watches, warnings, and advisories.</a>
+            			</p>
+
+
+
+            		</div><!-- /scrollbar-inner -->
+            	</div><!-- modal-content -->
+            </div><!-- modal-overlay-bottom -->
+
+        </div><!-- /side-panel -->
+
+<!-- =============================================================================
+    MAP LAYER INFO PANELS 
+============================================================================= -->
+
+        <!-- CANVIZ MODAL -->
+        <div id="canvis" class="modal-side-panel canvis" data-target="canviz">
+
+            <header>
+                <button class="button-close js-close" role="button" aria-expanded="true" title="Close">&times;</button>
+                <h1 id="canvisTitle"><span class="hidden">Current Location</span></h1>
+            </header>
+
+            <!-- canvis image display -->
+            <div id="canvisImage" class="canvis-image"></div>
+
+            <div class="canvis-placeholder-text">Use the slider to view a simulation of sea level rise at this location.
+            </div>
+
+            <div class="canvis-out-of-range-text">Sea Level Rise simulations are not available above the 6FT level.
+            </div>
+
+        </div><!-- modal-side-panel -->
+
+        <!-- High Tide Flooding TIDE CHART MODAL -->
+        <div id="tidegauge" class="modal-side-panel flood-frequency" data-target="floodfrequency">
+
+            <header>
+                <button class="button-close js-close" role="button" aria-expanded="true" title="Close">&times;</button>
+                <h1 id="tidegaugeTitle">High Tide Flooding</h1>
+            </header>
+            <p>Historical Yearly Inundation Events</p>
+            <!-- High Tide Flooding chart -->
+            <div id="tidegaugeChart" class="tidegauge-chart"></div>
+            <p id="tidegaugeFooter" class="tidegauge-footer"></p>
+
+            <div class="radio-group"> <!-- ATTN! Don't change the data tags to 'layer' - OL will pick it up and throw an error -->
+                <input type="radio" id="major" name="nos" />
+                <label for="major" class="radio-option" data-floodlayer="major">NOS Major</label> 
+              
+                <input type="radio" id="moderate" name="nos" />
+                <label for="moderate" class="radio-option" data-floodlayer="moderate">NOS Moderate</label>
+              
+                <input type="radio" id="minor" name="nos" checked />
+                <label for="minor" class="radio-option" data-floodlayer="minor">NOS Minor</label>
+              
+                <div class="is-active"></div>
+            </div>
+            
+        </div><!-- modal-side-panel -->
+
+<!-- =============================================================================
+     MAP APPLICATION SCREEN 
+============================================================================= -->
+        <div id="map" class="map public-map esri-banner-top-right" role="application"></div><!-- /map -->
+        <!-- <div class="map-disable"></div>     -->
+    </section><!-- app -->
+
+<!-- =============================================================================
+    FOOTER AND GLOBAL MODAL OVERLAYS
+============================================================================= -->
+    <!-- <section class="footer"> -->
+        <footer class="footer">
+            <button data-ga="SLR Info: About" class="about-toggle js-open-toggle js-blur" role="button" aria-haspopup="true" data-toggle="bottomOverlay">?</button>
+        </footer>
+
+        <div class="resource-menu-group">
+            <div class="resource-menu" id="resource-menu">
+                <a href="" data-ga="SLR Resource Menu: Opened" class="menu-toggle">
+                    <span>More Resources for Your Community</span>
+                </a>
+                <div class="inner-wrapper">
+                    <h6>Highlighted Resources</h6>
+                    <a target="_blank" data-ga="SLR Resource Menu: SLC Link Clicked" href="https://coast.noaa.gov/digitalcoast/tools/sea-level-calculator.html" class="resource-item">
+                        <div>
+                            <p class="item-headline">Sea Level Calculator</p>
+                            <p>Explore how sea levels and coastal flooding have changed in frequency and magnitude for your chosen location. Use the latest sea level scenario projections to plan for the future</p>
+                        </div>
+                        <div class="resource-svg">
+                            <svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" enable-background="new 0 0 24 24" viewBox="0 0 24 24">
+                                <g xmlns="http://www.w3.org/2000/svg">
+                                    <path fill="#ffffff" d="m7 18c-.3 0-.5-.1-.7-.3-.4-.4-.4-1 0-1.4l10-10c.4-.4 1-.4 1.4 0s.4 1 0 1.4l-10 10c-.2.2-.4.3-.7.3z"/>
+                                </g>
+                                <g>
+                                    <path xmlns="http://www.w3.org/2000/svg" fill="#ffffff" d="m17 17c-.6 0-1-.4-1-1v-8h-8c-.6 0-1-.4-1-1s.4-1 1-1h9c.6 0 1 .4 1 1v9c0 .6-.4 1-1 1z"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </a>
+                    <a target="_blank" data-ga="SLR Resource Menu: Snapshots Link Clicked" href="https://coast.noaa.gov/digitalcoast/tools/snapshots.html" class="resource-item">
+                        <div>
+                            <p class="item-headline">Coastal County Snapshots</p>
+                            <p>Use the sea level rise snapshot to communicate potential impacts at the county level</p>
+                        </div>
+                        <div class="resource-svg">
+                            <svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" enable-background="new 0 0 24 24" viewBox="0 0 24 24"><g xmlns="http://www.w3.org/2000/svg"><path fill="#ffffff" d="m7 18c-.3 0-.5-.1-.7-.3-.4-.4-.4-1 0-1.4l10-10c.4-.4 1-.4 1.4 0s.4 1 0 1.4l-10 10c-.2.2-.4.3-.7.3z"/></g><g><path xmlns="http://www.w3.org/2000/svg" fill="#ffffff" d="m17 17c-.6 0-1-.4-1-1v-8h-8c-.6 0-1-.4-1-1s.4-1 1-1h9c.6 0 1 .4 1 1v9c0 .6-.4 1-1 1z"/></g></svg>
+                        </div>
+                    </a>
+                    <a target="_blank" data-ga="SLR Resource Menu: LLV Link Clicked" href="https://coast.noaa.gov/digitalcoast/tools/llv.html" class="resource-item">
+                        <div>
+                            <p class="item-headline">Lake Level Viewer</p>
+                            <p>Visualize potential lake level changes and impacts for the U.S. Great Lakes</p>
+                        </div>
+                        <div class="resource-svg">
+                            <svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" enable-background="new 0 0 24 24" viewBox="0 0 24 24">
+                                <g xmlns="http://www.w3.org/2000/svg">
+                                    <path fill="#ffffff" d="m7 18c-.3 0-.5-.1-.7-.3-.4-.4-.4-1 0-1.4l10-10c.4-.4 1-.4 1.4 0s.4 1 0 1.4l-10 10c-.2.2-.4.3-.7.3z"/>
+                                </g>
+                                <g>
+                                    <path xmlns="http://www.w3.org/2000/svg" fill="#ffffff" d="m17 17c-.6 0-1-.4-1-1v-8h-8c-.6 0-1-.4-1-1s.4-1 1-1h9c.6 0 1 .4 1 1v9c0 .6-.4 1-1 1z"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </a>
+                    
+                    <a target="_blank" data-ga="SLR Resource Menu: Flood Exposure Mapper Link Clicked" href="https://coast.noaa.gov/digitalcoast/tools/flood-exposure.html" class="resource-item">
+                        <div>
+                            <p class="item-headline">Coastal Flood Exposure Mapper</p>
+                            <p>Map people, places, and natural resources that are potentially exposed to coastal flooding</p>
+                        </div>
+                        <div class="resource-svg">
+                            <svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" enable-background="new 0 0 24 24" viewBox="0 0 24 24">
+                                <g xmlns="http://www.w3.org/2000/svg">
+                                    <path fill="#ffffff" d="m7 18c-.3 0-.5-.1-.7-.3-.4-.4-.4-1 0-1.4l10-10c.4-.4 1-.4 1.4 0s.4 1 0 1.4l-10 10c-.2.2-.4.3-.7.3z"/>
+                                </g>
+                                <g>
+                                    <path xmlns="http://www.w3.org/2000/svg" fill="#ffffff" d="m17 17c-.6 0-1-.4-1-1v-8h-8c-.6 0-1-.4-1-1s.4-1 1-1h9c.6 0 1 .4 1 1v9c0 .6-.4 1-1 1z"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </a>
+                    
+                    <a target="_blank" data-ga="SLR Resource Menu: SLR Technical Report Link Clicked" href="https://coast.noaa.gov/elearning/video/slr/takeaways/" class="resource-item">
+                        <div>
+                            <p class="item-headline">Takeaways from the 2022 Sea Level Rise Technical Report</p>
+                            <p>Watch this video to explore four takeaways from the report and key actions that communities can take</p>
+                        </div>
+                        <div class="resource-svg">
+                            <svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" enable-background="new 0 0 24 24" viewBox="0 0 24 24">
+                                <g xmlns="http://www.w3.org/2000/svg">
+                                    <path fill="#ffffff" d="m7 18c-.3 0-.5-.1-.7-.3-.4-.4-.4-1 0-1.4l10-10c.4-.4 1-.4 1.4 0s.4 1 0 1.4l-10 10c-.2.2-.4.3-.7.3z"/>
+                                </g>
+                                <g>
+                                    <path xmlns="http://www.w3.org/2000/svg" fill="#ffffff" d="m17 17c-.6 0-1-.4-1-1v-8h-8c-.6 0-1-.4-1-1s.4-1 1-1h9c.6 0 1 .4 1 1v9c0 .6-.4 1-1 1z"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </a>
+                    
+                    <div class="resource-footer">
+                        <p>Get more sea level rise and inundation <a target="_blank" data-ga="SLR Resource Menu: Resources Link Clicked" href="https://coast.noaa.gov/digitalcoast/topics/coastal-inundation.html">resources</a> and <a target="_blank" data-ga="SLR Resource Menu: Tools Link Clicked" href="https://coast.noaa.gov/digitalcoast/tools/?keywords=Focus%20Area:%60Sea%20Level%20Rise%60,%60Water%20Levels%20and%20Flooding%60">tools</a> from the Digital Coast.</p>
+                    </div>
+                </div>
+
+            </div><!-- drop-down -->
+
+        </div><!-- /resource-menu -->
+
+        <div class="flood drop-down-group map-control fld-menu-toggle">
+            <button class="header-action has-menu js-dropdown-toggle" data-toggle="flood"
+                title="Select a Flood Layer" role="button" aria-haspopup="true" data-ga="">
+                <i class="fa-regular fa-layer-group"></i>
+                <span class="header-action-text pointer-events">Select Flood Layer</span>
+            </button>
+        </div><!-- flood layers -->
+
+        <footer class="footer footer--mini footer--dark">
+            <nav>
+                <ul class="list--unstyled">
+                    <li>
+                        <a rel="noopener" href="https://www.commerce.gov/" target="_blank"
+                        >United States Department of Commerce</a
+                        >
+                    </li>
+                    <li>
+                        <a rel="noopener" href="https://www.noaa.gov/" target="_blank"
+                        >National Oceanic and Atmospheric Administration</a
+                        >
+                    </li>
+                    <li>
+                        <a rel="noopener" href="https://oceanservice.noaa.gov/" target="_blank"
+                        >National Ocean Service</a
+                        >
+                    </li>
+                    <li>
+                        <a rel="noopener" href="https://coast.noaa.gov/" target="_blank"
+                        >Website Owner: Office for Coastal Management</a
+                        >
+                    </li>
+                </ul>
+            </nav>
+            <nav class="footer__links--flex-end">
+                <ul class="list--unstyled">
+                    <li>
+                        <span>Last Modified: <span id="ocm_frontend_last_modified"></span></span>
+                    </li>
+                    <li>
+                        <a rel="noopener" href="https://coast.noaa.gov/contactform" target="_blank">Contact Us</a>
+                    </li>
+                    <li>
+                        <a rel="noopener" href="https://coast.noaa.gov/PrivacyPolicy/privacyPolicy.html" target="_blank">Privacy Policy</a>
+                    </li>
+                    <li>
+                        <a rel="noopener" href="http://www.noaa.gov/disclaimer" target="_blank">Disclaimer</a>
+                    </li>
+                    <li>
+                        <a rel="noopener" href="https://usa.gov/" target="_blank">USA.gov</a>
+                    </li>
+                </ul>
+            </nav>
+        </footer>
+    <!-- </section> -->
+
+    <!-- MODAL OVERLAYS -->
+    <div class="modal-overlay-bottom full-width" data-target="bottomOverlay" style="background-color: white; z-index: 10000;">
+
+        <button class="button-close js-close" role="button" aria-expanded="true">&times;</button>
+
+        <div class="modal-content">
+
+            <div class="scrollbar-inner">
+
+                <h1>About</h1>
+                <p>The map viewer provides a preliminary look at sea level rise and coastal flooding impacts to coastal resource
+                    managers and planners. This screening-level tool uses best-available, nationally consistent datasets and
+                    analyses. The data and maps provided can be used at several scales to help estimate impacts and prioritize
+                    actions.
+                </p>
+
+                <p>The data and maps in this tool illustrate the scale of potential flooding, not the exact location, and do not
+                    account for erosion, subsidence, or future construction. Water levels are shown as they would appear during the
+                    highest high tides (excludes wind-driven tides). As with all remotely sensed data, all features should be verified
+                    with a site visit. The data and maps in this tool are provided “as is” without warranty to their performance,
+                    merchantable state, or fitness for any particular purpose. The entire risk associated with the results and
+                    performance of these data is assumed by the user. This tool should be used strictly as a planning reference tool
+                    and should not be used for navigation, permitting, or other legal purposes.
+                </p>
+
+                <div class="footer-links-col">
+
+                    <h3>Additional Resources</h3>
+
+                    <ul>
+                        <li><a id="digitalcoastLink" href="https://coast.noaa.gov/digitalcoast/tools/slr.html" target="_blank">About the Tool and Additional Resources</a></li>
+                        <li><a id="faqLink" href="https://coast.noaa.gov/data/digitalcoast/pdf/slr-faq.pdf" target="_blank">Frequently Asked Questions</a></li>
+                        <li><a id="digitalcoastLink" href="https://coast.noaa.gov/digitalcoast/tools/slr.html#mapping-methods" target="_blank">Mapping Methods</a></li>
+                        <li><a href="https://coast.noaa.gov/slr/#/updates/data" target="_blank">Data Updates</a></li>
+                        <li><a href="https://coast.noaa.gov/slrdata" target="_blank">Data Download</a></li>
+                        <!-- <li>Local Scenarios Tab: <a href="https://coast.noaa.gov/data/digitalcoast/video/slr-local-scenarios.mp4" target="_blank">Brief</a> and <a href="https://coast.noaa.gov/elearning/localscenarios/" target="_blank">Full Tutorial</a></li> -->
+                        <li>Local Scenarios Tutorial: <a href="https://coast.noaa.gov/elearning/localscenarios/" target="_blank">Full Tutorial</a></li>
+                        <li>Marsh Migration Tutorial Tab: <a href="https://coast.noaa.gov/elearning/marshmigration/" target="_blank">Full Tutorial</a></li>
+                    </ul>
+
+                </div><!-- /footer-links -->
+
+            </div><!-- /scrollbar-inner -->
+        </div><!-- modal-content -->
+    </div><!-- modal-overlay-bottom
+    <!-- Leveed Areas Disclaimer MODAL OVERLAY -->
+    <div class="modal-overlay-bottom full-width" data-target="leveedAccessOverlay">
+
+    	<button class="button-close js-close" role="button" aria-expanded="true">&times;</button>  
+
+    		<div class="modal-content">
+
+    		<div class="scrollbar-inner">
+
+    			<h1>Leveed Areas Disclaimer</h1>
+    			<ul>
+    				<li><strong>Data Representation and Source:</strong> Levees are visually represented as yellow lines, with enclosed leveed areas displayed using a white stippled pattern. These data come from the <a href="https://levees.sec.usace.army.mil/" target="_blank">National Levee Database</a> (NLD).</li>
+    				<li><strong>Major Federal Levees:</strong> These regions are assumed to provide sufficient protection against the inundation levels depicted in the viewer, resulting in no mapped inundation within these areas.</li>
+    				<li><strong>Minor (Nonfederal) Levees and Inundation Criteria:</strong>
+    					<ul>
+    						<li>Mapping utilizes the best available elevation data.</li>
+    						<li>Inundation behind these levees is only depicted if levee elevations are overtopped by the water surface or if breaks occur in the elevation data (e.g., due to removed flood control features, limitations in horizontal or vertical data resolution, or levee drainage features).</li>
+    						<li>A limitation exists where, at higher flood stages, water may flow via alternate pathways <em>around</em> levees, walls, dams, and flood gates, potentially impacting areas protected at lower levels.</li>
+    						<li>Minor data discrepancies can result in significant differences in inundated areas.</li>
+    					</ul>
+    				</li>
+    				<li><strong>Data Maintenance:</strong> NOAA&rsquo;s Office for Coastal Management periodically updates inundation and levee data. Updates are implemented upon the availability of new elevation data or additional information from interested parties.</li>
+    			</ul>
+
+    		</div><!-- /scrollbar-inner -->
+    	</div><!-- modal-content -->
+    </div><!-- modal-overlay-bottom -->
+
+
+
+
+
+
+
+
+
+
+
+    <!-- DO NOT INCLUDE SCRIPTS HERE, USE GRUNT. README! -->
+    <script src="js/slr.js?51c491adcb7a9e5f"></script>
+    <script>document.documentElement.setAttribute("data-browser", navigator.userAgent);</script>
+
+</body>
+
+</html>

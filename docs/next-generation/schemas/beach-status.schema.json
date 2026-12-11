@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/sacocast/research/beach-status",
+  "title": "beach-status",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "beach_id",
+    "authority",
+    "status",
+    "sampled_at",
+    "published_at",
+    "retrieved_at",
+    "monitoring_season",
+    "source_url",
+    "reason"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "beach_id": {
+      "type": "string"
+    },
+    "authority": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "official_advisory",
+        "official_closure",
+        "no_published_advisory",
+        "unknown",
+        "out_of_season"
+      ]
+    },
+    "sampled_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "published_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "retrieved_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "monitoring_season": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    }
+  }
+}

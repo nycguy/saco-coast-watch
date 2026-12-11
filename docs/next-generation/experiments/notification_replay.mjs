@@ -1,0 +1,9 @@
+// Pure replay of actual retained summaries. No Worker, database, subscribers or provider access.
+import fs from 'node:fs';
+import {decideAlert} from '../../../alerts/src/threshold-state.mjs';
+const h=JSON.parse(fs.readFileSync(new URL('../evidence/sources/history.body',import.meta.url),'utf8'));
+const specs=[['waterObserved',12,s=>s.water?.latest_observed_ft],['waterForecast',12,s=>s.water?.forecast_peak_72h_ft]];
+const results=[];
+for(const [metric,threshold,value] of specs){let state=null,sends=0,missing=0,reset=0;const events=[];for(const s of h.snapshots){const v=value(s),time=Date.parse(s.snapshot_at)/1000;if(!Number.isFinite(v)){missing++;continue;}const d=decideAlert(state,v,threshold,metric,time);if(d.send){sends++;events.push({at:s.snapshot_at,value:v,reason:d.reason});}if(state?.active===1&&d.active===0)reset++;state={active:d.active,lastSent:d.lastSent};}results.push({metric,threshold,snapshots:h.snapshots.length,sends_per_subscriber:sends,missing,resets:reset,events});}
+const output={source:'Actual retained realtime summaries; sampling gaps may miss crossings',threshold_engine:'Current pure production decideAlert; no notification sent',results,volume:[10,100,1000,10000].map(users=>({users,attempts_for_identical_two_metric_preferences:users*results.reduce((s,r)=>s+r.sends_per_subscriber,0)})),limitations:['Not a complete storm replay; sparse captures can miss crossings.','No private subscriber preferences were read; these are identical assumed preferences.','Full event-category and wave-threshold replay requires retained raw eligible inputs.','Future hysteresis and quiet hours need deterministic fixtures; current reset is immediate below threshold.']};
+fs.writeFileSync(new URL('../evidence/completion/notification-replay.json',import.meta.url),JSON.stringify(output,null,2)+'\n');console.log(JSON.stringify(output,null,2));

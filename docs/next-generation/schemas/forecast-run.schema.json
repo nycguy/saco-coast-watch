@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/sacocast/research/forecast-run",
+  "title": "forecast-run",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "product_id",
+    "geographic_id",
+    "nominal_cycle_at",
+    "issued_at",
+    "first_captured_at",
+    "publication_at",
+    "capture_kind",
+    "unit",
+    "vertical_datum",
+    "model_station_coordinates",
+    "geographic_match_evidence",
+    "points",
+    "source_url",
+    "raw_sha256",
+    "variable"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "product_id": {
+      "type": "string"
+    },
+    "geographic_id": {
+      "type": "string"
+    },
+    "nominal_cycle_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "issued_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "first_captured_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "publication_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "capture_kind": {
+      "enum": [
+        "realtime",
+        "retrospective_archive"
+      ]
+    },
+    "unit": {
+      "type": "string"
+    },
+    "vertical_datum": {
+      "type": "string"
+    },
+    "model_station_coordinates": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "geographic_match_evidence": {
+      "type": "string"
+    },
+    "points": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "valid_at",
+          "value",
+          "quality_flags"
+        ],
+        "properties": {
+          "valid_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "quality_flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "raw_sha256": {
+      "type": "string"
+    },
+    "variable": {
+      "type": "string"
+    }
+  }
+}

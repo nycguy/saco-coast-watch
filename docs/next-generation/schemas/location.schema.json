@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/sacocast/research/location",
+  "title": "location",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "country",
+    "state",
+    "reference_coordinates",
+    "coordinate_role",
+    "coordinate_source",
+    "sources",
+    "shoreline_normal_deg",
+    "shoreline_method",
+    "monitoring_season",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "country": {
+      "enum": [
+        "US"
+      ]
+    },
+    "state": {
+      "enum": [
+        "ME",
+        "NH"
+      ]
+    },
+    "reference_coordinates": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "number"
+      }
+    },
+    "coordinate_role": {
+      "type": "string"
+    },
+    "coordinate_source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "scope",
+          "evidence"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "shoreline_normal_deg": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "shoreline_method": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "monitoring_season": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

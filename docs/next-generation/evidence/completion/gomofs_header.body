@@ -1,0 +1,489 @@
+Attributes {
+    ntimes {
+        String long_name "number of long time-steps";
+    }
+    ndtfast {
+        String long_name "number of short time-steps";
+    }
+    dt {
+        String long_name "size of long time-steps";
+        String units "second";
+    }
+    dtfast {
+        String long_name "size of short time-steps";
+        String units "second";
+    }
+    dstart {
+        String long_name "time stamp assigned to model initilization";
+        String units "days since 2016-01-01 00:00:00";
+        String calendar "proleptic_gregorian";
+    }
+    nHIS {
+        String long_name "number of time-steps between history records";
+    }
+    ndefHIS {
+        String long_name "number of time-steps between the creation of history files";
+    }
+    nRST {
+        String long_name "number of time-steps between restart records";
+        String cycle "only latest two records are maintained";
+    }
+    nSTA {
+        String long_name "number of time-steps between stations records";
+    }
+    Falpha {
+        String long_name "Power-law shape barotropic filter parameter";
+    }
+    Fbeta {
+        String long_name "Power-law shape barotropic filter parameter";
+    }
+    Fgamma {
+        String long_name "Power-law shape barotropic filter parameter";
+    }
+    nl_tnu2 {
+        String long_name "nonlinear model Laplacian mixing coefficient for tracers";
+        String units "meter2 second-1";
+    }
+    nl_visc2 {
+        String long_name "nonlinear model Laplacian mixing coefficient for momentum";
+        String units "meter2 second-1";
+    }
+    LuvSponge {
+        String long_name "horizontal viscosity sponge activation switch";
+        Int32 flag_values 0, 1;
+        String flag_meanings ".FALSE. .TRUE.";
+    }
+    LtracerSponge {
+        String long_name "horizontal diffusivity sponge activation switch";
+        Int32 flag_values 0, 1;
+        String flag_meanings ".FALSE. .TRUE.";
+    }
+    Akt_bak {
+        String long_name "background vertical mixing coefficient for tracers";
+        String units "meter2 second-1";
+    }
+    Akv_bak {
+        String long_name "background vertical mixing coefficient for momentum";
+        String units "meter2 second-1";
+    }
+    Akk_bak {
+        String long_name "background vertical mixing coefficient for turbulent energy";
+        String units "meter2 second-1";
+    }
+    Akp_bak {
+        String long_name "background vertical mixing coefficient for length scale";
+        String units "meter2 second-1";
+    }
+    rdrg {
+        String long_name "linear drag coefficient";
+        String units "meter second-1";
+    }
+    rdrg2 {
+        String long_name "quadratic drag coefficient";
+    }
+    Zob {
+        String long_name "bottom roughness";
+        String units "meter";
+    }
+    Zos {
+        String long_name "surface roughness";
+        String units "meter";
+    }
+    gls_p {
+        String long_name "stability exponent";
+    }
+    gls_m {
+        String long_name "turbulent kinetic energy exponent";
+    }
+    gls_n {
+        String long_name "turbulent length scale exponent";
+    }
+    gls_cmu0 {
+        String long_name "stability coefficient";
+    }
+    gls_c1 {
+        String long_name "shear production coefficient";
+    }
+    gls_c2 {
+        String long_name "dissipation coefficient";
+    }
+    gls_c3m {
+        String long_name "buoyancy production coefficient (minus)";
+    }
+    gls_c3p {
+        String long_name "buoyancy production coefficient (plus)";
+    }
+    gls_sigk {
+        String long_name "constant Schmidt number for TKE";
+    }
+    gls_sigp {
+        String long_name "constant Schmidt number for PSI";
+    }
+    gls_Kmin {
+        String long_name "minimum value of specific turbulent kinetic energy";
+    }
+    gls_Pmin {
+        String long_name "minimum Value of dissipation";
+    }
+    Charnok_alpha {
+        String long_name "Charnock factor for surface roughness";
+    }
+    Zos_hsig_alpha {
+        String long_name "wave amplitude factor for surface roughness";
+    }
+    sz_alpha {
+        String long_name "surface flux from wave dissipation";
+    }
+    CrgBan_cw {
+        String long_name "surface flux due to Craig and Banner wave breaking";
+    }
+    Znudg {
+        String long_name "free-surface nudging/relaxation inverse time scale";
+        String units "day-1";
+    }
+    M2nudg {
+        String long_name "2D momentum nudging/relaxation inverse time scale";
+        String units "day-1";
+    }
+    M3nudg {
+        String long_name "3D momentum nudging/relaxation inverse time scale";
+        String units "day-1";
+    }
+    Tnudg {
+        String long_name "Tracers nudging/relaxation inverse time scale";
+        String units "day-1";
+    }
+    FSobc_in {
+        String long_name "free-surface inflow, nudging inverse time scale";
+        String units "second-1";
+    }
+    FSobc_out {
+        String long_name "free-surface outflow, nudging inverse time scale";
+        String units "second-1";
+    }
+    M2obc_in {
+        String long_name "2D momentum inflow, nudging inverse time scale";
+        String units "second-1";
+    }
+    M2obc_out {
+        String long_name "2D momentum outflow, nudging inverse time scale";
+        String units "second-1";
+    }
+    Tobc_in {
+        String long_name "tracers inflow, nudging inverse time scale";
+        String units "second-1";
+    }
+    Tobc_out {
+        String long_name "tracers outflow, nudging inverse time scale";
+        String units "second-1";
+    }
+    M3obc_in {
+        String long_name "3D momentum inflow, nudging inverse time scale";
+        String units "second-1";
+    }
+    M3obc_out {
+        String long_name "3D momentum outflow, nudging inverse time scale";
+        String units "second-1";
+    }
+    rho0 {
+        String long_name "mean density used in Boussinesq approximation";
+        String units "kilogram meter-3";
+    }
+    gamma2 {
+        String long_name "slipperiness parameter";
+    }
+    LuvSrc {
+        String long_name "momentum point sources and sink activation switch";
+        Int32 flag_values 0, 1;
+        String flag_meanings ".FALSE. .TRUE.";
+    }
+    LwSrc {
+        String long_name "mass point sources and sink activation switch";
+        Int32 flag_values 0, 1;
+        String flag_meanings ".FALSE. .TRUE.";
+    }
+    LtracerSrc {
+        String long_name "tracer point sources and sink activation switch";
+        Int32 flag_values 0, 1;
+        String flag_meanings ".FALSE. .TRUE.";
+    }
+    LsshCLM {
+        String long_name "sea surface height climatology processing switch";
+        Int32 flag_values 0, 1;
+        String flag_meanings ".FALSE. .TRUE.";
+    }
+    Lm2CLM {
+        String long_name "2D momentum climatology processing switch";
+        Int32 flag_values 0, 1;
+        String flag_meanings ".FALSE. .TRUE.";
+    }
+    Lm3CLM {
+        String long_name "3D momentum climatology processing switch";
+        Int32 flag_values 0, 1;
+        String flag_meanings ".FALSE. .TRUE.";
+    }
+    LtracerCLM {
+        String long_name "tracer climatology processing switch";
+        Int32 flag_values 0, 1;
+        String flag_meanings ".FALSE. .TRUE.";
+    }
+    LnudgeM2CLM {
+        String long_name "2D momentum climatology nudging activation switch";
+        Int32 flag_values 0, 1;
+        String flag_meanings ".FALSE. .TRUE.";
+    }
+    LnudgeM3CLM {
+        String long_name "3D momentum climatology nudging activation switch";
+        Int32 flag_values 0, 1;
+        String flag_meanings ".FALSE. .TRUE.";
+    }
+    LnudgeTCLM {
+        String long_name "tracer climatology nudging activation switch";
+        Int32 flag_values 0, 1;
+        String flag_meanings ".FALSE. .TRUE.";
+    }
+    spherical {
+        String long_name "grid type logical switch";
+        Int32 flag_values 0, 1;
+        String flag_meanings "Cartesian spherical";
+    }
+    xl {
+        String long_name "domain length in the XI-direction";
+        String units "meter";
+    }
+    el {
+        String long_name "domain length in the ETA-direction";
+        String units "meter";
+    }
+    Vtransform {
+        String long_name "vertical terrain-following transformation equation";
+    }
+    Vstretching {
+        String long_name "vertical terrain-following stretching function";
+    }
+    theta_s {
+        String long_name "S-coordinate surface control parameter";
+    }
+    theta_b {
+        String long_name "S-coordinate bottom control parameter";
+    }
+    Tcline {
+        String long_name "S-coordinate surface/bottom layer width";
+        String units "meter";
+    }
+    hc {
+        String long_name "S-coordinate parameter, critical depth";
+        String units "meter";
+    }
+    grid {
+        String cf_role "grid_topology";
+        Int32 topology_dimension 2;
+        String node_dimensions "xi_psi eta_psi";
+        String face_dimensions "xi_rho: xi_psi (padding: both) eta_rho: eta_psi (padding: both)";
+        String edge1_dimensions "xi_u: xi_psi eta_u: eta_psi (padding: both)";
+        String edge2_dimensions "xi_v: xi_psi (padding: both) eta_v: eta_psi";
+        String node_coordinates "lon_psi lat_psi";
+        String face_coordinates "lon_rho lat_rho";
+        String edge1_coordinates "lon_u lat_u";
+        String edge2_coordinates "lon_v lat_v";
+        String vertical_dimensions "s_rho: s_w (padding: none)";
+    }
+    s_rho {
+        String standard_name "ocean_s_coordinate_g2";
+        String long_name "S-coordinate at RHO-points";
+        Float64 valid_min -1.0;
+        Float64 valid_max 0.0;
+        String positive "up";
+        String formula_terms "s: s_rho C: Cs_r eta: zeta depth: h depth_c: hc";
+    }
+    s_w {
+        String standard_name "ocean_s_coordinate_g2";
+        String long_name "S-coordinate at W-points";
+        Float64 valid_min -1.0;
+        Float64 valid_max 0.0;
+        String positive "up";
+        String formula_terms "s: s_w C: Cs_w eta: zeta depth: h depth_c: hc";
+    }
+    Cs_r {
+        String long_name "S-coordinate stretching curves at RHO-points";
+        Float64 valid_min -1.0;
+        Float64 valid_max 0.0;
+    }
+    Cs_w {
+        String long_name "S-coordinate stretching curves at W-points";
+        Float64 valid_min -1.0;
+        Float64 valid_max 0.0;
+    }
+    Ipos {
+        String long_name "stations I-direction positions";
+    }
+    Jpos {
+        String long_name "stations J-direction positions";
+    }
+    h {
+        String standard_name "sea_floor_depth";
+        String long_name "time-independent bathymetry";
+        String units "meter";
+        String grid "grid";
+        String location "face";
+        String coordinates "lon_rho lat_rho";
+        String field "bathymetry";
+    }
+    lon_rho {
+        String standard_name "grid_longitude_at_cell_center";
+        String long_name "longitude of RHO-points";
+        String units "degree_east";
+        String field "lon_rho";
+    }
+    lat_rho {
+        String standard_name "grid_latitude_at_cell_center";
+        String long_name "latitude of RHO-points";
+        String units "degree_north";
+        String field "lat_rho";
+    }
+    angle {
+        String standard_name "grid_angle_of_rotation_from_east_to_y";
+        String long_name "angle between XI-axis and EAST";
+        String units "radians";
+        String grid "grid";
+        String location "face";
+        String coordinates "lon_rho lat_rho";
+        String field "angle";
+    }
+    ocean_time {
+        String long_name "time since initialization";
+        String units "seconds since 2016-01-01 00:00:00";
+        String calendar "proleptic_gregorian";
+        String field "time";
+        UInt32 _ChunkSizes 512;
+    }
+    zeta {
+        String long_name "free-surface";
+        String units "meter";
+        String time "ocean_time";
+        String field "free-surface";
+        UInt32 _ChunkSizes 1, 126;
+    }
+    u {
+        String long_name "u-momentum component";
+        String units "meter second-1";
+        String time "ocean_time";
+        String cell_methods "ocean_time: point";
+        String field "u-velocity";
+        Float32 _FillValue 1.0E37;
+        UInt32 _ChunkSizes 1, 126, 30;
+    }
+    v {
+        String long_name "v-momentum component";
+        String units "meter second-1";
+        String time "ocean_time";
+        String cell_methods "ocean_time: point";
+        String field "v-velocity";
+        Float32 _FillValue 1.0E37;
+        UInt32 _ChunkSizes 1, 126, 30;
+    }
+    w {
+        String long_name "vertical momentum component";
+        String time "ocean_time";
+        String cell_methods "ocean_time: point";
+        String field "w-velocity";
+        Float32 _FillValue 1.0E37;
+        String units "meter second-1";
+        UInt32 _ChunkSizes 1, 126, 31;
+    }
+    temp {
+        String long_name "potential temperature";
+        String units "Celsius";
+        String time "ocean_time";
+        String cell_methods "ocean_time: point";
+        String field "temperature";
+        Float32 _FillValue 1.0E37;
+        UInt32 _ChunkSizes 1, 126, 30;
+    }
+    salt {
+        String long_name "salinity";
+        String time "ocean_time";
+        String cell_methods "ocean_time: point";
+        String field "salinity";
+        Float32 _FillValue 1.0E37;
+        UInt32 _ChunkSizes 1, 126, 30;
+    }
+    Pair {
+        String long_name "surface air pressure";
+        String units "millibar";
+        String time "ocean_time";
+        String field "surface air pressure";
+        Float32 _FillValue 1.0E37;
+        UInt32 _ChunkSizes 1, 126;
+    }
+    Uwind {
+        String long_name "surface u-wind component";
+        String units "meter second-1";
+        String time "ocean_time";
+        String field "u-wind";
+        Float32 _FillValue 1.0E37;
+        UInt32 _ChunkSizes 1, 126;
+    }
+    Vwind {
+        String long_name "surface v-wind component";
+        String units "meter second-1";
+        String time "ocean_time";
+        String field "v-wind";
+        Float32 _FillValue 1.0E37;
+        UInt32 _ChunkSizes 1, 126;
+    }
+    NC_GLOBAL {
+        String file "gomofs.t18z.20261210.stations.forecast.nc";
+        String format "netCDF-4/HDF5 file";
+        String Conventions "CF-1.4, SGRID-0.3";
+        String type "ROMS/TOMS station file";
+        String title "gomofs forecast RUN in operational mode";
+        String var_info "varinfo.yaml";
+        String rst_file "gomofs.t18z.20261210.rst.forecast.nc";
+        String his_base "gomofs.t18z.20261210.fields.forecast";
+        String sta_file "gomofs.t18z.20261210.stations.forecast.nc";
+        String grd_file "gomofs.romsgrid.nc";
+        String ini_file "gomofs.t18z.20261210.rst.nowcast.nc";
+        String river_file "gomofs.t18z.20261210.river.nc";
+        String tide_file "gomofs.roms.tides.nc";
+        String frc_file_01 "gomofs.t18z.20261210.met.forecast.nc";
+        String bry_file_01 "gomofs.t18z.20261210.obc.nc";
+        String clm_file_01 "gomofs.t18z.20261210.clim.nc";
+        String nud_file "gomofs.nudgcoef.nc";
+        String script_file "./gomofs_ROMS_forecast.in";
+        String spos_file "gomofs.stations.in";
+        String NLM_TADV "
+ADVECTION:   HORIZONTAL   VERTICAL     
+temp:        HSIMT        HSIMT        
+salt:        HSIMT        HSIMT";
+        String NLM_LBC "
+EDGE:  WEST   SOUTH  EAST   NORTH  
+zeta:  Cha    Cha    Cha    Clo    
+ubar:  Fla    Fla    Fla    Clo    
+vbar:  Fla    Fla    Fla    Clo    
+u:     Rad    Rad    Rad    Clo    
+v:     Rad    Rad    Rad    Clo    
+temp:  RadNud RadNud RadNud Clo    
+salt:  RadNud RadNud RadNud Clo    
+tke:   Gra    Gra    Gra    Clo";
+        String git_url "https://github.com/NOAA-CO-OPS/2024-NOS-Code-Package_v3.6.0";
+        String git_rev "c1e184cd03c2208a7b6924f2ef264d1c9feeb838";
+        String svn_url "https://www.myroms.org/svn/src/trunk";
+        String svn_rev "1209";
+        String code_dir "/lfs/h1/ops/para/packages/nosofs.v3.6.18/sorc/ROMS.fd";
+        String header_dir "/lfs/h1/ops/para/packages/nosofs.v3.6.18/include";
+        String header_file "gomofs.h";
+        String os "Linux";
+        String cpu "x86_64";
+        String compiler_system "ftn-intel";
+        String compiler_command "/opt/cray/pe/craype/2.7.17/bin/ftn";
+        String compiler_flags "-fp-model precise -ip -O3";
+        String tiling "040x028";
+        String history "ROMS/TOMS, Version 4.2, Thursday - December 10, 2026 -  7:13:07 PM";
+        String ana_file "ROMS/Functionals/ana_btflux.h, ROMS/Functionals/ana_stflux.h";
+        String CPP_options "mode, ADD_FSOBC, ADD_M2OBC, ANA_BSFLUX, ANA_BTFLUX, ANA_SSFLUX, ASSUMED_SHAPE, ATM_PRESS, BOUNDARY_ALLREDUCE, BULK_FLUXES, COLLECT_ALLGATHER, CURVGRID, DIFF_GRID, DJ_GRADPS, DOUBLE_PRECISION, EMINUSP, GLS_MIXING, HDF5, LIMIT_BSTRESS, LIMIT_STFLX_COOLING, KANTHA_CLAYSON, LONGWAVE_OUT, MASKING, MIX_GEO_TS, MIX_S_UV, MPI, NONLINEAR, NONLIN_EOS, NO_LBC_ATT, N2S2_HORAVG, PERFECT_RESTART, POWER_LAW, PROFILE, K_GSCHEME, RADIATION_2D, REDUCE_ALLREDUCE, !RST_SINGLE, SALINITY, STEP2D_LF_AM3, SOLAR_SOURCE, SOLVE3D, SSH_TIDES, STATIONS, TS_DIF2, UV_ADV, UV_COR, UV_U3HADVECTION, UV_C4VADVECTION, UV_QDRAG, UV_TIDES, UV_VIS2, VAR_RHO_2D, VISC_GRID, WET_DRY";
+    }
+    DODS_EXTRA {
+        String Unlimited_Dimension "ocean_time";
+    }
+}

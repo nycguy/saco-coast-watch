@@ -6,7 +6,7 @@ import json,math,pathlib,re
 P=pathlib.Path(__file__).resolve().parents[1];S=P/'evidence/sources'
 def trap(x,y): return sum((x[i+1]-x[i])*(y[i]+y[i+1])/2 for i in range(len(x)-1))
 def moments(pairs):
- if len(pairs)<3 or any(f<=0 or e<0 or not math.isfinite(f+e) for e,f in pairs):raise ValueError('invalid spectrum')
+ if len(pairs)<3 or any(f<=0 or e<0 or e==999 or not math.isfinite(f+e) for e,f in pairs):raise ValueError('invalid spectrum')
  x=[f for e,f in pairs];y=[e for e,f in pairs]
  if any(a>=b for a,b in zip(x,x[1:])):raise ValueError('nonascending frequency')
  m0=trap(x,y);mneg1=trap(x,[e/f for e,f in pairs]);m2=trap(x,[e*f*f for e,f in pairs])

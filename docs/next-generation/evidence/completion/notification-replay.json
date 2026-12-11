@@ -1,0 +1,64 @@
+{
+  "source": "Actual retained realtime summaries; sampling gaps may miss crossings",
+  "threshold_engine": "Current pure production decideAlert; no notification sent",
+  "results": [
+    {
+      "metric": "waterObserved",
+      "threshold": 12,
+      "snapshots": 176,
+      "sends_per_subscriber": 0,
+      "missing": 3,
+      "resets": 0,
+      "events": []
+    },
+    {
+      "metric": "waterForecast",
+      "threshold": 12,
+      "snapshots": 176,
+      "sends_per_subscriber": 3,
+      "missing": 2,
+      "resets": 3,
+      "events": [
+        {
+          "at": "2026-11-24T14:28:59Z",
+          "value": 12.03,
+          "reason": "new-crossing"
+        },
+        {
+          "at": "2026-11-26T00:18:26Z",
+          "value": 12.04,
+          "reason": "new-crossing"
+        },
+        {
+          "at": "2026-11-27T01:55:50Z",
+          "value": 12.03,
+          "reason": "new-crossing"
+        }
+      ]
+    }
+  ],
+  "volume": [
+    {
+      "users": 10,
+      "attempts_for_identical_two_metric_preferences": 30
+    },
+    {
+      "users": 100,
+      "attempts_for_identical_two_metric_preferences": 300
+    },
+    {
+      "users": 1000,
+      "attempts_for_identical_two_metric_preferences": 3000
+    },
+    {
+      "users": 10000,
+      "attempts_for_identical_two_metric_preferences": 30000
+    }
+  ],
+  "limitations": [
+    "Not a complete storm replay; sparse captures can miss crossings.",
+    "No private subscriber preferences were read; these are identical assumed preferences.",
+    "Full event-category and wave-threshold replay requires retained raw eligible inputs.",
+    "Future hysteresis and quiet hours need deterministic fixtures; current reset is immediate below threshold."
+  ]
+}

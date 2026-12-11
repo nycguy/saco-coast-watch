@@ -5,7 +5,7 @@ class SpectralTests(unittest.TestCase):
   r=moments([(1,.1),(1,.2),(1,.3)])
   self.assertAlmostEqual(r['m0'],.2);self.assertAlmostEqual(r['hm0_m'],4*math.sqrt(.2))
  def test_invalid(self):
-  for p in [[(-1,.1),(1,.2),(1,.3)],[(1,.2),(1,.1),(1,.3)],[(1,0),(1,.1),(1,.2)]]:
+  for p in [[(-1,.1),(1,.2),(1,.3)],[(1,.2),(1,.1),(1,.3)],[(1,0),(1,.1),(1,.2)],[(999,.1),(1,.2),(1,.3)]]:
    with self.assertRaises(ValueError):moments(p)
  def test_zero(self):
   r=moments([(0,.1),(0,.2),(0,.3)]);self.assertEqual(r['hm0_m'],0);self.assertIsNone(r['energy_period_s'])

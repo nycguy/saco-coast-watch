@@ -17,6 +17,15 @@ class LocalAssets(html.parser.HTMLParser):
             if value and not value.startswith(('https:', 'http:', 'data:', 'mailto:', '#', '//')):
                 self.paths.append(value.split('?', 1)[0].split('#', 1)[0])
 
+
+# Guard optional intelligence from becoming an unbounded mobile download.
+# These are artifact budgets, not claims about source completeness or skill.
+MOBILE_DATA_BUDGETS = {
+    'data/coastal-intelligence.json': 256 * 1024,
+    'data/coastal-history.json': 512 * 1024,
+    'data/coastal-briefing.json': 1_000_000,
+}
+
 def verify(root):
     root = root.resolve()
     missing = []
@@ -105,7 +114,8 @@ def verify(root):
     require(isinstance(coastal_intelligence.get('forecast_windows'), list), 'data/coastal-intelligence.json -> forecast windows must be a list')
     outlook = coastal_intelligence.get('outlook')
     require(isinstance(outlook, dict) and outlook.get('schema_version') == 1, 'data/coastal-intelligence.json -> native-time outlook schema is required')
-    require(isinstance(outlook.get('lanes'), list) and isinstance(outlook.get('horizons'), list), 'data/coastal-intelligence.json -> native-time outlook lanes and horizons are required')
+    if isinstance(outlook, dict):
+        require(isinstance(outlook.get('lanes'), list) and isinstance(outlook.get('horizons'), list), 'data/coastal-intelligence.json -> native-time outlook lanes and horizons are required')
     require(isinstance(coastal_intelligence.get('methodology'), dict), 'data/coastal-intelligence.json -> methodology is required')
     briefing = documents.get('data/coastal-briefing.json', {})
     require(briefing.get('schema_version') == 2, 'data/coastal-briefing.json -> unsupported schema version')
@@ -140,6 +150,10 @@ def verify(root):
                 missing.append(f'data/coastal-briefing.json -> unexpected duplicated {key}')
         if briefing_path.stat().st_size > 1_000_000:
             missing.append('data/coastal-briefing.json -> exceeds 1 MB mobile payload budget')
+    for relative, budget in MOBILE_DATA_BUDGETS.items():
+        path = root / relative
+        if path.is_file() and path.stat().st_size > budget:
+            missing.append(f'{relative} -> exceeds {budget} byte mobile payload budget')
     if missing:
         raise SystemExit('Invalid assembled artifact:\n' + '\n'.join(missing))
     print('SacoCast assembled artifact: required files, references, JSON schemas, and critical data contracts are valid')

@@ -118,3 +118,24 @@
   they require a separate schema, migration replay, IANA/DST policy, global
   budget and rollback review. No Worker, D1, subscriber or schedule change was
   made.
+
+## 2026-12-11 — WP8 UI/UX Review
+
+- Reviewed actual assembled 390px and 1440px coastal-intelligence renders and
+  the six-width responsive/accessibility suite. Current Conditions remains
+  first, disclosures remain progressive, unavailable states stay explicit and
+  no horizontal overflow or evidence-backed cosmetic defect was found.
+- Kept the owner-approved removal of the motion toggle. The operating-system
+  reduced-motion preference remains the motion control, and physical iPhone
+  Safari/VoiceOver remains a separate release check.
+
+## 2026-12-11 — WP9 Challenge and Stretch Resource Guard
+
+- The independent challenge passed the complete local suite, artifact checks,
+  source-role guards and production restriction review. The candidate remains
+  blocked from main/deploy by the active operational acceptance cohort and
+  owner authorization gate.
+- Added fail-closed mobile payload budgets for coastal intelligence (256 KiB),
+  historical library (512 KiB) and briefing (1,000,000 bytes). These protect
+  mobile latency and free-tier sustainability without deleting history or
+  asserting scientific completeness.

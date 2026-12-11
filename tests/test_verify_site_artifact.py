@@ -86,6 +86,16 @@ class ArtifactTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             MODULE.verify(self.root)
 
+    def test_optional_coastal_intelligence_enforces_mobile_payload_budget(self):
+        (self.root / 'data/coastal-intelligence.json').write_text(json.dumps({'schema_version': 1, 'locations': [{}] * 10, 'forecast_windows': [], 'outlook': {'schema_version': 1, 'lanes': [], 'horizons': []}, 'methodology': {}, 'x': 'x' * (256 * 1024)}))
+        with self.assertRaisesRegex(SystemExit, 'coastal-intelligence.json -> exceeds'):
+            MODULE.verify(self.root)
+
+    def test_historical_library_enforces_mobile_payload_budget(self):
+        (self.root / 'data/coastal-history.json').write_text(json.dumps({'schema_version': 2, 'thresholds_ft_mllw': {'minor': 12.0, 'moderate': 13.0, 'major': 14.0}, 'snapshots': [{'snapshot_at': '2026-10-15T12:00:00Z'}], 'x': 'x' * (512 * 1024)}))
+        with self.assertRaisesRegex(SystemExit, 'coastal-history.json -> exceeds'):
+            MODULE.verify(self.root)
+
     def test_malformed_critical_json_fails_artifact_validation(self):
         (self.root / 'data/hazards.json').write_text('{malformed')
         with self.assertRaises(SystemExit):

@@ -42,6 +42,14 @@ passed focus-visible behavior, keyboard chart inspection, dialog containment,
 warranted by the observed evidence. Physical iPhone Safari/PWA and VoiceOver
 remain manual release checks.
 
+WP9 independently challenged the cumulative diff, source-role boundaries,
+resource claims, production restrictions and assembled artifact. The complete
+local validation passed with 239 Python and 255 Node/Worker/alert tests. The
+stretch resource guard now fails closed if the coastal-intelligence or
+historical-library payload exceeds its documented mobile budget. No production
+deployment, monitoring mutation, schedule change, Worker/D1 action,
+subscriber change or notification was performed.
+
 WP5 adds an optional bounded NWS coastal-grid wave reader and a progressively
 disclosed panel for native wave-height and period intervals. Empty directional
 and component fields remain visibly unsupported. The existing NDBC offshore

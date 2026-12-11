@@ -226,8 +226,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("url", nargs="?", default="https://api.weather.gov/gridpoints/GYX/70,49")
     parser.add_argument("--output", type=Path, default=Path("docs/campaign-12h-2/evidence/forecast-archive.json"))
+    parser.add_argument("--product-id", default="nws-gyx-grid-70-49-wave-height")
+    parser.add_argument("--geographic-id", default="GYX/70,49")
     args = parser.parse_args()
-    run = capture_nws_grid(args.url)
+    run = capture_nws_grid(args.url, product_id=args.product_id, geography_id=args.geographic_id)
     result = save_archive(args.output, run)
     print(json.dumps({"captured": run["run_id"], "points": len(run["points"]), "raw_sha256": run["raw_sha256"], "archive": str(args.output), "run_count": result["run_count"], "bytes": result["bytes"]}, sort_keys=True))
     return 0

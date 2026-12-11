@@ -251,6 +251,15 @@ def build(output: Path, *, offline: bool = False, now: dt.datetime | None = None
     except Exception as exc:
         verification = {"schema_version": 1, "status": "collecting", "display_status": "unavailable", "coverage": {"forecast_run_count": 0, "eligible_run_count": 0, "observation_count": 0, "matched_pair_count": 0, "independent_day_count": 0}, "metrics": {"overall": {"sample_count": 0, "mae": None, "rmse": None, "mean_bias": None}}, "limitations": "Verification unavailable: " + type(exc).__name__ + ": " + str(exc)[:160]}
     (output / "data/forecast-verification.json").write_text(json.dumps(verification, indent=2) + "\n", encoding="utf-8")
+    cape_archive_source = ROOT / "data/forecast-archive-cape-cod.json"
+    if cape_archive_source.is_file():
+        shutil.copy2(cape_archive_source, output / "data/forecast-archive-cape-cod.json")
+        try:
+            cape_archive = json.loads(cape_archive_source.read_text(encoding="utf-8"))
+            cape_verification = verify(cape_archive.get("runs", []), [])
+        except Exception as exc:
+            cape_verification = {"schema_version": 1, "status": "collecting", "display_status": "unavailable", "coverage": {"forecast_run_count": 0, "eligible_run_count": 0, "observation_count": 0, "matched_pair_count": 0, "independent_day_count": 0}, "metrics": {"overall": {"sample_count": 0, "mae": None, "rmse": None, "mean_bias": None}}, "limitations": "Cape Cod verification unavailable: " + type(exc).__name__ + ": " + str(exc)[:160]}
+        (output / "data/forecast-verification-cape-cod.json").write_text(json.dumps(cape_verification, indent=2) + "\n", encoding="utf-8")
     if offline:
         for region in registry["regions"]:
             configuration = region.get("wave_guidance")

@@ -41,6 +41,20 @@
   service.
 - Extended camera retention without rights evidence.
 
+## WP3 historical-library validation
+
+- The recovered library contains April 2007, October 2012, March 2018 and
+  December 2022 coastal dossiers. Portland observations retain station `8418150`
+  and MLLW identity; records without a same-station observation remain
+  non-comparable rather than receiving a derived value.
+- Evidence roles remain separate: observed gauge data, official regional
+  reports, archived forecasts, reconstructions, news and anecdotes cannot be
+  silently combined. Source hashes are retained where recovered; missing hashes
+  are explicitly marked not retained.
+- Search is local over event name, locations, hazards and evidence role. It
+  does not track visitors. Regional narratives are not relabeled as beach
+  measurements, and Portland comparisons are not Saco beach-depth forecasts.
+
 ## Required method
 
 Every new value must retain source role, geographic applicability, units, datum,

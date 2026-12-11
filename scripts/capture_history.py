@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse, datetime as dt, email.utils, json, math, re, urllib.error, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from pathlib import Path
 import history_core as hc
+import build_historical_library as hl
 import fetch_hazards as fh
 
 UA="SacoCoastWatch/2.0 (public coastal dashboard; github.com/nycguy/saco-coast-watch)"
@@ -17,6 +18,7 @@ RELEVANT_ALERT=("coastal","surf","rip current","storm surge","flood","wind","gal
 WEATHER_TOPIC_PATTERNS=(r"\bcoastal\b",r"\bsurf\b",r"\bwaves?\b",r"\bswells?\b",r"\bflood(?:ing|ed|s)?\b",r"\beros(?:ion|ive|ing)\b",r"\bwinds?\b",r"\bgust(?:s|ing|ed)?\b",r"\brain(?:fall|ing|ed|s)?\b",r"\bstorm(?:s|y)?\b",r"\btides?\b",r"\bocean\b",r"\bshore(?:line)?\b",r"\brip currents?\b",r"\bweather\b",r"\bmarine\b",r"\bseawalls?\b",r"\bdunes?\b",r"\binundat(?:ion|ed|ing)\b",r"\bsplash[- ]?over\b",r"\boverwash\b",r"\bhigh water\b",r"\brough seas?\b",r"\bsnow(?:fall|ing|ed|s)?\b",r"\bblizzard\b",r"\bhurricane\b",r"\btropical storm\b",r"\bfreezing rain\b",r"\bice storm\b")
 ROOT=Path(__file__).resolve().parents[1]
 SEED=ROOT/"data"/"briefing-seed-history.json"
+LIBRARY_SEED=ROOT/"docs"/"campaign-12h"/"historical-library-seed.json"
 
 def now_utc(): return dt.datetime.now(dt.timezone.utc)
 def fetch_bytes(url,accept="*/*"):
@@ -399,7 +401,7 @@ def update_history(path,model_backfill=None,now=None):
         backfill["model_archive"]={"attempted_at":model_doc.get("attempted_at"),"period_start":model_doc.get("period_start"),"period_end":model_doc.get("period_end"),"source":model_doc.get("source"),"summary":model_doc.get("summary"),"errors":model_doc.get("errors") or []}
     local=hc.merge_events(existing.get("local_events") or [],local)
     local=[e for e in local if coastal_topic((e.get("headline") or "")+" "+(e.get("summary") or ""))]
-    hist={"schema_version":2,"generated_at":hc.iso(now),"window_basis":"Fixed rolling windows; never based on a visitor's last app visit.","station":STATION,"thresholds_ft_mllw":hc.THRESHOLDS_FT_MLLW,"retention":{"detailed_snapshots_days":30,"older_history":"daily_rollups"},"snapshots":snapshots,"daily_rollups":hc.daily_rollups(snapshots,existing.get("daily_rollups") or []),"alert_events":hc.merge_events(existing.get("alert_events") or [],alert_changes),"event_events":event_events,"local_events":local,"source_health":{"checked_at":hc.iso(now),"feeds":source_health},"backfill":backfill,"provenance_notes":{"realtime":"Snapshots are captures of official source data at the listed snapshot time.","model_archive":"Only run-specific archived GoMOFS forecasts are eligible for historical forecast comparisons.","reconstructed_dashboard_snapshot":"Dashboard-capture reconstructions are marked explicitly and are not treated as an official NOAA forecast archive.","observations":"Historical observations describe what happened, not what a model forecast beforehand.","community":"Reddit and other community reports are anecdotal unless independently verified.","facebook":"Public Facebook coverage is not assumed comprehensive; inaccessible or unindexed posts are not fabricated."}}
+    hist={"schema_version":2,"generated_at":hc.iso(now),"window_basis":"Fixed rolling windows; never based on a visitor's last app visit.","station":STATION,"thresholds_ft_mllw":hc.THRESHOLDS_FT_MLLW,"retention":{"detailed_snapshots_days":30,"older_history":"daily_rollups"},"snapshots":snapshots,"daily_rollups":hc.daily_rollups(snapshots,existing.get("daily_rollups") or []),"alert_events":hc.merge_events(existing.get("alert_events") or [],alert_changes),"event_events":event_events,"local_events":local,"source_health":{"checked_at":hc.iso(now),"feeds":source_health},"backfill":backfill,"historical_library":hl.load_events(LIBRARY_SEED),"provenance_notes":{"realtime":"Snapshots are captures of official source data at the listed snapshot time.","model_archive":"Only run-specific archived GoMOFS forecasts are eligible for historical forecast comparisons.","reconstructed_dashboard_snapshot":"Dashboard-capture reconstructions are marked explicitly and are not treated as an official NOAA forecast archive.","observations":"Historical observations describe what happened, not what a model forecast beforehand.","community":"Reddit and other community reports are anecdotal unless independently verified.","facebook":"Public Facebook coverage is not assumed comprehensive; inaccessible or unindexed posts are not fabricated."}}
     Path(path).parent.mkdir(parents=True,exist_ok=True); Path(path).write_text(json.dumps(hist,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     return hist
 def compact_history(hist,days=7):
@@ -407,7 +409,7 @@ def compact_history(hist,days=7):
     snaps=[s for s in hist.get("snapshots") or [] if (hc.parse_iso(s.get("snapshot_at")) or now)>=cutoff]
     events=[e for e in hist.get("local_events") or [] if not (hc.parse_iso(e.get("published_at")) and hc.parse_iso(e.get("published_at"))<cutoff)]
     alerts=[e for e in hist.get("alert_events") or [] if not (hc.parse_iso(e.get("at")) and hc.parse_iso(e.get("at"))<cutoff)]
-    return {"schema_version":2,"generated_at":hist.get("generated_at"),"window_basis":hist.get("window_basis"),"station":hist.get("station"),"thresholds_ft_mllw":hist.get("thresholds_ft_mllw"),"snapshots":snaps,"daily_rollups":[r for r in hist.get("daily_rollups") or [] if r.get("date","")>=cutoff.date().isoformat()],"alert_events":alerts,"event_events":[e for e in hist.get("event_events") or [] if not (hc.parse_iso(e.get("at")) and hc.parse_iso(e.get("at"))<cutoff)],"local_events":events,"source_health":hist.get("source_health"),"backfill":hist.get("backfill"),"provenance_notes":hist.get("provenance_notes")}
+    return {"schema_version":2,"generated_at":hist.get("generated_at"),"window_basis":hist.get("window_basis"),"station":hist.get("station"),"thresholds_ft_mllw":hist.get("thresholds_ft_mllw"),"snapshots":snaps,"daily_rollups":[r for r in hist.get("daily_rollups") or [] if r.get("date","")>=cutoff.date().isoformat()],"alert_events":alerts,"event_events":[e for e in hist.get("event_events") or [] if not (hc.parse_iso(e.get("at")) and hc.parse_iso(e.get("at"))<cutoff)],"local_events":events,"source_health":hist.get("source_health"),"backfill":hist.get("backfill"),"historical_library":hist.get("historical_library"),"provenance_notes":hist.get("provenance_notes")}
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument("--history",required=True); ap.add_argument("--model-backfill"); ap.add_argument("--recent-output"); args=ap.parse_args()
     hist=update_history(args.history,args.model_backfill)

@@ -45,6 +45,19 @@
   independent publication, Worker, scheduler, Cloudflare, subscriber or
   operational accounting systems.
 
+## 2026-12-11 — WP3 Historical Coastal Storm Library
+
+- Embedded a compact, validated library in the existing durable
+  `coastal-history.json` publication rather than adding a new delivery asset.
+- Recovered four dossier records with fixed UTC windows and explicit evidence
+  roles. Portland gauge comparisons require station and MLLW identity and are
+  unavailable for dossiers without a matching observation.
+- Added lazy dashboard rendering with a local search field. Existing recent
+  event history, January 2024 reference, camera archive and fixed-window
+  briefing behavior remain unchanged.
+- Marked unretained source hashes and incomplete coverage explicitly; did not
+  copy imagery, reconstruct forecasts or assign beach-specific impacts.
+
 ## Pending decisions
 
 - Whether non-Ferry profiles remain in the first public launch set after physical

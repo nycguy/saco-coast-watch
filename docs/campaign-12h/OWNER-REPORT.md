@@ -12,12 +12,12 @@ preserved for integration.
 
 The source-aware coastal-intelligence package, WP1 Unified Coastal Outlook and
 WP2 upstream Saco River context are integrated and validated on the cumulative
-branch. WP2 adds a bounded USGS Cornish adapter and an optional dashboard
-context panel that preserves provisional status, station-native stage datum,
-freshness and missing-source states. It rejects untrusted pagination,
-conflicting duplicates and the known not-current NWPS sentinel. The next
-active package is the historical storm library. No production changes are
-authorized while operational acceptance is active.
+branch. WP2 adds a bounded USGS Cornish adapter and WP3 adds a seed-backed,
+searchable historical storm library embedded in the existing durable history
+asset. Historical records preserve observed versus report roles, fixed
+windows, source hashes where retained, explicit missing hashes and capture
+completeness. The next active package is forecast archival health. No
+production changes are authorized while operational acceptance is active.
 
 ## Scientific position
 

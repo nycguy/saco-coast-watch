@@ -27,8 +27,10 @@ class CaptureTests(unittest.TestCase):
   self.assertTrue(c.coastal_topic('Camp Ellis road closed after high surf and coastal flooding'))
   self.assertTrue(c.coastal_topic('Old Orchard Beach sees rough seas and gusty winds'))
  def test_compact_history_filters_old(self):
-  hist={'generated_at':'2026-09-27T12:00:00Z','window_basis':'fixed','station':'8418150','thresholds_ft_mllw':{},'snapshots':[{'snapshot_at':'2026-09-10T12:00:00Z'},{'snapshot_at':'2026-09-27T11:00:00Z'}],'daily_rollups':[],'alert_events':[],'local_events':[],'backfill':{},'provenance_notes':{}}
-  self.assertEqual(len(c.compact_history(hist,7)['snapshots']),1)
+  hist={'generated_at':'2026-09-27T12:00:00Z','window_basis':'fixed','station':'8418150','thresholds_ft_mllw':{},'snapshots':[{'snapshot_at':'2026-09-10T12:00:00Z'},{'snapshot_at':'2026-09-27T11:00:00Z'}],'daily_rollups':[],'alert_events':[],'local_events':[],'backfill':{},'historical_library':{'status':'available','events':[{'id':'storm-a'}]},'provenance_notes':{}}
+  compact=c.compact_history(hist,7)
+  self.assertEqual(len(compact['snapshots']),1)
+  self.assertEqual(compact['historical_library']['events'][0]['id'],'storm-a')
  def test_ndbc_parser_retains_sea_state(self):
   raw='''#YY MM DD hh mm WDIR WSPD GST WVHT DPD APD MWD PRES ATMP WTMP DEWP VIS PTDY TIDE
 #yr mo dy hr mn degT m/s m/s m sec sec degT hPa degC degC degC nmi hPa ft

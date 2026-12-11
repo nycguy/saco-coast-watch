@@ -1,22 +1,22 @@
 # SacoCast 12-hour campaign resume
 
-Last checkpoint: WP2 Saco River context validated on the cumulative branch.
+Last checkpoint: WP3 Historical Coastal Storm Library validated on the cumulative branch.
 Branch: `implementation/sacocast-12h-campaign`  
 Baseline: `4919a3a3ba717180393fc8bb52fe6a90dc0936e0`
 
 ## Exact next executable task
 
-Begin WP3 by inventorying retained `data/coastal-history.json`, historical
-event records and the recovered next-generation research dossiers. First add
-deterministic fixtures for evidence role, source hash, date/window,
-completeness, geographic scope, search, empty and malformed records. Then
-implement the smallest sourced historical-storm index/comparison reader while
-preserving the existing event history and fixed-window semantics. Keep observed
-outcomes, archived forecasts, model reconstructions and anecdotal reports
-separate; do not invent impacts or reconstruct missing observations.
+Begin WP4 by inspecting the existing forecast capture and durable-history
+architecture plus the recovered S2B forecast-run design. First add
+deterministic fixtures for missing issuance, station/datum identity, valid
+horizons, duplicates, late or retrospective captures, raw hashes and byte
+caps. Then implement archive-health metadata only; preserve nominal cycle,
+actual issue/publication, first capture, valid times, raw hash and capture
+kind. Do not produce forecast-accuracy scores or treat retrospective captures
+as operational cohorts.
 
-WP2 implementation commit: pending push checkpoint after this state update.
-The preceding WP1 implementation commit was `8662d1e9ec4ef33171b8528d56e8137aea84b8d3`.
+WP3 implementation commit: pending push checkpoint after this state update.
+The preceding WP2 implementation commit was `de63b4997bfde18a9c3b3c00817737bf51994063`.
 
 ## Recovery rules
 

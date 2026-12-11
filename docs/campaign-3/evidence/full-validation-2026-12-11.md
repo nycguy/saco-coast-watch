@@ -2,7 +2,7 @@
 
 ## Deterministic and artifact stages
 
-- `python3 -m unittest discover -s tests -q`: **300 tests passed** after adding
+- `python3 -m unittest discover -s tests -q`: **302 tests passed** after adding
   the source-preserving UNE ingestion, USGS Camp Ellis contract, and shared UNE
   publication-boundary tests. The prescribed pinned-browser stage remains
   unavailable at its missing executable path.
@@ -125,7 +125,7 @@ payload is supplied. `scripts/une_publication.py` provides the shared candidate
 publication boundary: one bounded dataset per station, explicit product-local
 namespace, source-health isolation, SHA-256 manifest verification and a
 whole-bundle tamper check. Its focused synthetic suite now has 10 UNE-focused
-contract tests (5 ingestion, 2 USGS and 3 publication tests).
+contract tests (5 ingestion, 2 USGS, 3 publication and 2 manifest tests).
 These contracts do not imply that USGS or UNE bytes were acquired, licensed or
 published.
 

@@ -91,6 +91,12 @@ Stop the new release workflow, restore the last-known-good immutable application
 
 Read [RESUME.md](RESUME.md) and [CAMPAIGN-STATE.json](CAMPAIGN-STATE.json), verify the branch and clean working tree, and preserve the current development-only state. After `2026-12-13T02:00:52Z`, and only with owner authorization, reconcile with current `main`, perform live read-only validation, and follow the existing guarded publication or rollback procedure. Do not repeat WP00–WP07 or alter production before that gate.
 
+## CONTINUATION CHECKPOINT — GOVERNANCE AND PRODUCT SEPARATION
+
+At `f850243f`, permanent governance was added to `AGENTS.md` and `docs/engineering/`, including instruction precedence, scientific standards, workflow/release rules, environment limitations, security, resource budgets, and recovery protocol. ADR-001 compares five separation strategies and selects a reversible one-repository foundation with separate product configuration and artifacts. `data/products/v1.json` registers SacoCast and the internal working designation Coastal Intelligence Platform; the second product is explicitly development-only with no production target. Validator and policy tests prevent duplicate IDs, reserved names, unprotected production resources, and accidental production targeting.
+
+The full prescribed local validation then passed with 268 Python tests, 256 Node tests, syntax checks, assembled-artifact checks, and pinned Playwright Chromium browser suites at 320, 375, 390, 430, 768, and 1440 pixels. This does not claim physical iPhone/VoiceOver, hosted external HTTPS, or production qualification. The implementation checkpoint was pushed to `implementation/sacocast-12h-campaign-2`; the separate state/evidence checkpoint follows.
+
 ## WHY THE CAMPAIGN HAS NOT CONCLUDED
 
 The platform has not exposed a reliable active-execution counter, and meaningful authorized work remains: release hardening, scientific validation, and durable accounting. The campaign is therefore not declared complete merely because primary work packages were visited. It remains resumable at WP10.

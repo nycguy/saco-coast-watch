@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "campaign_id": "sacocast-12h-2026-12-11-campaign-2",
-  "status": "active",
+  "status": "active_wp03",
   "started_at": "2026-12-11T12:08:46Z",
   "branch": "implementation/sacocast-12h-campaign-2",
   "baseline": {
@@ -11,16 +11,16 @@
     "research_branch": "origin/research/sacocast-next-generation",
     "research_checkpoint": "05e191d6"
   },
-  "latest_checkpoint": "88a41706920bab39c8def122da8410c8434c2045",
-  "latest_pushed_commit": null,
+  "latest_checkpoint": "20ec9ded",
+  "latest_pushed_commit": "20ec9ded",
   "active_execution_seconds": 0,
   "measurement": "Active tool execution time is not exposed as a reliable cumulative counter; elapsed timestamps and command outcomes are recorded instead.",
-  "completed": [],
-  "maturity_summary": {"M0": 0, "M1": 0, "M2": 0, "M3": 0, "M4": 0, "M5": 0, "M6": 0, "M7": 0, "M8": 0},
-  "current_work_package": "WP00",
-  "current_task": "Baseline audit and maturity reclassification",
-  "next_executable_task": "Create the first pushed Campaign II checkpoint, then implement bounded forecast archive acquisition and verification readiness.",
-  "tests": {"baseline": "bash scripts/validate-local.sh reached 241 Python and 33 Node test passes; deterministic artifact checks passed; sandbox prevented local HTTP listener on port 8765."},
+  "completed": ["WP00 baseline audit", "WP01 bounded archive collector and live NWS capture", "WP02 verification pipeline and deterministic tests"],
+  "maturity_summary": {"M0": 0, "M1": 0, "M2": 1, "M3": 2, "M4": 4, "M5": 3, "M6": 3, "M7": 0, "M8": 0},
+  "current_work_package": "WP03",
+  "current_task": "Expand historical storm evidence and fixed-window comparison depth",
+  "next_executable_task": "Inspect recovered NCEI/CO-OPS historical evidence, add only authoritative compact records with explicit coverage, then run historical library and browser regression tests.",
+  "tests": {"baseline": "bash scripts/validate-local.sh reached 241 Python and 33 Node test passes; deterministic artifact checks passed; sandbox prevented local HTTP listener on port 8765.", "campaign_focused": "18 archive/verification tests passed; full deterministic run reached 249 Python tests and 33 Node tests."},
   "scientific_blockers": [
     "No continuous forecast archive exists yet; retrospective model output is not an issued forecast archive.",
     "Forecast accuracy remains unavailable until comparable issued forecasts and observations accumulate.",
@@ -29,5 +29,5 @@
   ],
   "release_restrictions": {"production_allowed": false, "main_merge_allowed": false, "worker_or_d1_changes_allowed": false, "subscriber_changes_allowed": false, "notification_sends_allowed": false, "recurring_cost_target_usd": 0, "acceptance_earliest_completion": "2026-12-13T02:00:52Z"},
   "remaining_stretch_backlog": ["archive acquisition coverage", "forecast verification coverage", "historical observation depth", "populated GIS layers", "wave uncertainty communication", "offline/degraded behavior", "resource measurement", "accessibility regression"],
-  "updated_at": "2026-12-11T12:08:46Z"
+  "updated_at": "2026-12-11T12:15:00Z"
 }

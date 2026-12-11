@@ -6,7 +6,7 @@ Baseline is cumulative commit `88a41706920bab39c8def122da8410c8434c2045`, verifi
 
 ## Exact next task
 
-Run the focused baseline audit and publish this campaign state. Then implement and test a bounded standard-library forecast archive collector/retriever that can capture a real NWS issued grid forecast while preserving issuance, valid times, source, units, geographic identity, hash, capture status, deduplication, retention and byte limits. Do not activate it in production.
+WP01 and WP02 are complete as development implementations. A real NWS GYX/70,49 wave-height response is durably captured in `evidence/forecast-archive.json`; it is structurally valid but late and explicitly ineligible, so it is not misrepresented as continuous archival or accuracy evidence. The next task is WP03: expand the historical event library with authoritative compact records and fixed-window comparisons, preserving roles and limitations.
 
 ## Release restrictions
 

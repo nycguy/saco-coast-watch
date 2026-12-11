@@ -11,6 +11,7 @@ Implementation checkpoint: `f850243ff8e698c5481afae4490e5ed8871954de`
 - Added ADR-001 comparing repository/product separation options and selecting a reversible one-repository, separate-artifact/configuration foundation.
 - Added `data/products/v1.json` as a development-only manifest for established SacoCast and the internal working designation Coastal Intelligence Platform. The second product has no production target.
 - Added a manifest validator and regression tests for duplicate IDs, reserved names, protected production resources, required shared contracts, and non-production release boundaries.
+- Added a validation-only hosted archive workflow with read-only contents permission, pull-request/manual triggers, a bounded NWS capture, and one-day artifact retention; it has no production deployment or notification capability.
 
 ## Validation
 

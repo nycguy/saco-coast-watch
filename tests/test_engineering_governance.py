@@ -40,6 +40,17 @@ class EngineeringGovernanceTests(unittest.TestCase):
         self.assertNotIn("pages: write", health)
         self.assertNotIn("id-token: write", health)
 
+    def test_forecast_archive_workflow_is_validation_only(self):
+        workflow = self.read(".github/workflows/forecast-archive-validation.yml")
+        self.assertIn("pull_request:", workflow)
+        self.assertIn("workflow_dispatch:", workflow)
+        self.assertIn("contents: read", workflow)
+        self.assertIn("actions/upload-artifact@v4.6.2", workflow)
+        self.assertNotIn("schedule:", workflow)
+        self.assertNotIn("pages:", workflow)
+        self.assertNotIn("CLOUDFLARE", workflow)
+        self.assertNotIn("contents: write", workflow)
+
     def test_no_unpinned_action_is_introduced_in_workflows(self):
         workflows = "\n".join(
             p.read_text(encoding="utf-8")

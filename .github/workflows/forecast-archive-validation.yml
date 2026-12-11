@@ -1,0 +1,62 @@
+name: Validate forecast archive acquisition
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/forecast_archive.py'
+      - 'scripts/build_forecast_archive.py'
+      - 'tests/test_forecast_archive.py'
+      - 'tests/test_build_forecast_archive.py'
+      - '.github/workflows/forecast-archive-validation.yml'
+  workflow_dispatch:
+    inputs:
+      grid_url:
+        description: HTTPS NWS grid endpoint to capture
+        required: false
+        type: string
+        default: https://api.weather.gov/gridpoints/GYX/70,49
+
+permissions:
+  contents: read
+
+concurrency:
+  group: forecast-archive-validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v6.0.0
+        with:
+          python-version: '3.12'
+      - name: Run archive and verification tests
+        run: python3 -m unittest tests/test_forecast_archive.py tests/test_build_forecast_archive.py tests/test_forecast_verification.py -v
+      - name: Capture one bounded authoritative NWS run
+        env:
+          GRID_URL: ${{ inputs.grid_url || 'https://api.weather.gov/gridpoints/GYX/70,49' }}
+        run: |
+          set -euo pipefail
+          python3 scripts/forecast_archive.py "$GRID_URL" --output /tmp/forecast-archive.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.build_forecast_archive import validate_run
+
+          archive = json.loads(Path('/tmp/forecast-archive.json').read_text())
+          runs = archive.get('runs') or []
+          if not runs:
+              raise SystemExit('bounded capture produced no retained run')
+          result = validate_run(runs[0])
+          if result.get('status') != 'valid':
+              raise SystemExit(f'capture failed validation: {result}')
+          print(json.dumps({'run_id': result['run_id'], 'points': result['point_count'], 'operational_eligible': result['operational_eligible'], 'raw_sha256': runs[0]['raw_sha256']}, sort_keys=True))
+          PY
+      - name: Upload validation-only capture
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: forecast-archive-validation-${{ github.run_id }}
+          path: /tmp/forecast-archive.json
+          retention-days: 1

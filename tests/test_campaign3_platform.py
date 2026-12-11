@@ -109,6 +109,20 @@ class Campaign3PlatformTests(unittest.TestCase):
         self.assertIn("not a shoreline", result["role"])
         self.assertEqual(MODULE.cape_marine_zone(MODULE.dt.datetime(2026, 12, 11, tzinfo=MODULE.UTC), offline=True)["status"], "unavailable")
 
+    def test_platform_publication_and_notification_namespaces_are_independent(self):
+        app = (ROOT / "platform/app.mjs").read_text(encoding="utf-8")
+        controls = (ROOT / "platform/controls.mjs").read_text(encoding="utf-8")
+        worker = (ROOT / "platform/push-sw.js").read_text(encoding="utf-8")
+        self.assertIn("const PRODUCT = 'coastal-intelligence-platform'", app)
+        self.assertIn("cip:verified-publication:v1", app)
+        self.assertIn("cip:notification-preferences:v1", app)
+        self.assertIn("coastal-intelligence-platform", worker)
+        self.assertIn("resourceStatus", controls)
+        self.assertNotIn("sacocast", app.lower())
+        self.assertIn("verifyCachedBundle", app)
+        self.assertIn("Object.keys(rawDatasets).length !== entries.length", app)
+        self.assertIn("!Object.keys(state.failures).length", app)
+
 
 if __name__ == "__main__":
     unittest.main()

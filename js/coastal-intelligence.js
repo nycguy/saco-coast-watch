@@ -50,7 +50,14 @@ function renderHistoricalLibrary(library) {
     const period = document.createElement('p'); period.textContent = (event.start_at ? dayTime(Date.parse(event.start_at)) : 'Start unavailable') + ' · ' + (event.end_at ? dayTime(Date.parse(event.end_at)) : 'End unavailable'); card.append(period);
     const scope = document.createElement('p'); scope.textContent = 'Locations: ' + (event.locations || []).join(', ') + '. Hazards: ' + (event.hazards || []).join(', ') + '.'; card.append(scope);
     const metric = event.portland_observed_peak; if (metric) { const observed = document.createElement('p'); observed.textContent = 'Portland observed peak: ' + Number(metric.value_ft).toFixed(2) + ' ft MLLW at ' + dayTime(Date.parse(metric.valid_at)) + ' ET. This is a gauge observation, not a Saco beach depth.'; card.append(observed); }
-    const roles = [...new Set((event.evidence || []).map(item => item.role).filter(Boolean))]; const evidence = document.createElement('small'); evidence.textContent = 'Evidence roles: ' + (roles.length ? roles.join(', ') : 'Unavailable') + '. ' + (event.capture_completeness || 'Completeness unavailable.'); card.append(evidence); root.append(card);
+    const roles = [...new Set((event.evidence || []).map(item => item.role).filter(Boolean))]; const evidence = document.createElement('small'); evidence.textContent = 'Evidence roles: ' + (roles.length ? roles.join(', ') : 'Unavailable') + '. ' + (event.capture_completeness || 'Completeness unavailable.'); card.append(evidence);
+    const links = document.createElement('p'); links.className = 'coastal-history-links';
+    for (const item of (event.evidence || []).slice(0, 3)) {
+      if (!/^https:\/\//i.test(String(item?.url || ''))) continue;
+      const link = document.createElement('a'); link.href = item.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = (item.role || 'Source').replaceAll('_', ' ') + ' ↗'; links.append(link, ' ');
+    }
+    if (links.childElementCount) card.append(links);
+    root.append(card);
   }
 }
 

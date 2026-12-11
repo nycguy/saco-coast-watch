@@ -46,7 +46,7 @@ def main():
             page = browser.new_page(viewport={"width": width, "height": 900}, has_touch=width < 500, is_mobile=width < 500)
             install_publication_fixtures(page)
             page.route("**/data/coastal-intelligence.json*", lambda route: route.fulfill(status=200, content_type="application/json", body=json.dumps(fixture())))
-            page.route("**/data/coastal-history.json*", lambda route: route.fulfill(status=200, content_type="application/json", body=json.dumps({"schema_version": 2, "historical_library": {"schema_version": 1, "status": "available", "events": [{"id": "coastal-2022-dec", "name": "December 2022 Coastal Storm", "start_at": "2022-12-23T00:00:00Z", "end_at": "2022-12-26T00:00:00Z", "locations": ["Camp Ellis", "Old Orchard Beach"], "hazards": ["coastal flooding"], "portland_observed_peak": {"value_ft": 13.716, "valid_at": "2022-12-23T15:24:00Z"}, "evidence": [{"role": "observed"}, {"role": "official_report"}], "capture_completeness": "Portland observation and regional report retained."}]}})))
+            page.route("**/data/coastal-history.json*", lambda route: route.fulfill(status=200, content_type="application/json", body=json.dumps({"schema_version": 2, "historical_library": {"schema_version": 1, "status": "available", "events": [{"id": "coastal-2022-dec", "name": "December 2022 Coastal Storm", "start_at": "2022-12-23T00:00:00Z", "end_at": "2022-12-26T00:00:00Z", "locations": ["Camp Ellis", "Old Orchard Beach"], "hazards": ["coastal flooding"], "portland_observed_peak": {"value_ft": 13.716, "valid_at": "2022-12-23T15:24:00Z"}, "evidence": [{"role": "observed", "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter"}, {"role": "official_report", "url": "https://www.ncei.noaa.gov/stormevents/"}], "capture_completeness": "Portland observation and regional report retained."}]}})))
             page.goto(BASE, wait_until="domcontentloaded", timeout=30000)
             # The assembled artifact still performs its normal source checks
             # before the independent coastal publication becomes available.
@@ -74,6 +74,7 @@ def main():
             assert "station gage datum, not MLLW" in panel.inner_text()
             page.locator("#coastalHistoryLibrary > summary").click()
             assert "December 2022 Coastal Storm" in page.locator("#coastalHistoryLibraryCards").inner_text()
+            assert page.locator("#coastalHistoryLibraryCards .coastal-history-links a").count() == 2
             page.locator("#coastalHistoryLibrarySearch").fill("Camp Ellis")
             assert page.locator("#coastalHistoryLibraryCards .coastal-history-library-card").count() == 1
             page.locator(".coastal-intel-locations > summary").click()

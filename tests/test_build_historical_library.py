@@ -26,7 +26,8 @@ class HistoricalLibraryTests(unittest.TestCase):
     def test_seed_loads_and_preserves_roles_and_incomplete_event(self):
         result = MOD.load_events(ROOT / "docs/campaign-12h/historical-library-seed.json")
         self.assertEqual(result["status"], "available")
-        self.assertEqual(len(result["events"]), 4)
+        self.assertEqual(len(result["events"]), 7)
+        self.assertIn("coastal-2024-jan-13", {event["id"] for event in result["events"]})
         self.assertIn("observed", {e["role"] for e in result["events"][0]["evidence"]})
         self.assertIsNone(next(e for e in result["events"] if e["id"] == "coastal-2012-oct").get("portland_observed_peak"))
 

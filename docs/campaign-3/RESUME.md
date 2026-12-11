@@ -69,10 +69,15 @@ authoritative NDBC 44020 wave result, no Cape Cod GIS layer, no compatible
 historical storm cohort and no river context. The platform gates those gaps
 instead of showing Saco Bay data.
 
-Exact next task: execute WP12 stretch regional coverage. Probe bounded NOAA,
-NWS and CO-OPS paths for additional Cape Cod/New Hampshire observations or
-geographic context, integrate only source-identified records, run focused
-tests, update the registers, commit and push; do not stop at this checkpoint.
+WP12 is checkpointed in `c548f3c788afd8cece942109f76b35f329fcf158`. Cape Cod
+also has a separate immutable NWS BOX/91,66 guidance dataset with native wave
+height, period, secondary period and wind-wave lanes. These are model-grid
+fields, not buoy observations or beach transformation.
+
+Exact next task: execute WP13 stretch historical regional context. Probe
+bounded NOAA CO-OPS tide predictions and official Cape Cod marine-zone paths,
+integrate only source-identified records, run focused tests, update the
+registers, commit and push; do not stop at this checkpoint.
 
 The durable WP02 library is `data/historical-storms.json`: four Portland
 8418150 event windows with observed water, hourly astronomical predictions,

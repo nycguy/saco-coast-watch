@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "campaign_id": "coastal-platform-2026-12-11-campaign-3",
-  "status": "active_wp12_stretch_regional_coverage",
+  "status": "active_wp13_stretch_historical_regional_context",
   "started_at": "2026-12-11T18:41:00Z",
   "branch": "implementation/coastal-platform-campaign-3",
   "baseline": {
@@ -22,13 +22,14 @@
     "WP07 isolated local preference controls for categories, quiet hours, sounds, duplicate suppression, camera freshness and resource budgets; no operational delivery",
     "WP08 six-width platform browser validation with keyboard focus and camera-source failure isolation; no deployment",
     "WP10 local independent challenge review with 12 passed checks and corrected release/readiness registers",
-    "WP11 bounded Cape Cod demonstration using NOAA CO-OPS Woods Hole 8447930 with region-specific failure gates"
+    "WP11 bounded Cape Cod demonstration using NOAA CO-OPS Woods Hole 8447930 with region-specific failure gates",
+    "WP12 source-native NWS BOX/91,66 Cape Cod wave guidance with separate immutable dataset and applicability gate"
   ],
-  "current_work_package": "WP12",
-  "current_task": "Investigate additional free authoritative Cape Cod and New Hampshire data paths within bounded resource limits",
+  "current_work_package": "WP13",
+  "current_task": "Acquire bounded Cape Cod tide predictions or official marine-zone context without unsupported transfer",
   "maturity_summary": {"M0": 0, "M1": 1, "M2": 1, "M3": 0, "M4": 2, "M5": 5, "M6": 3, "M7": 0, "M8": 0},
-  "next_executable_task": "Probe authorized NOAA/NWS/CO-OPS regional paths, integrate only source-identified records, run focused tests, and checkpoint the next stretch result.",
-  "implementation_commit": "26b45c299f9101faf2cefa42e4a790637f34a22b",
+  "next_executable_task": "Integrate only bounded source-identified Cape Cod tide or marine-zone records, run focused tests, and checkpoint the next stretch result.",
+  "implementation_commit": "c548f3c788afd8cece942109f76b35f329fcf158",
   "release_restrictions": {
     "production_allowed": false,
     "main_merge_allowed": false,
@@ -50,6 +51,6 @@
     "USGS Cornish acquisition returned HTTP 403; river observations and lag-aware comparisons remain unavailable rather than zero.",
     "Notification and camera controls are local development behavior only; camera sources are link-only with no captured freshness frame and no delivery channel."
   ],
-  "validation": {"focused_campaign3_tests": "34 (29 Python + 5 Node)", "python_tests": 288, "node_tests": 261, "syntax": "passed", "sacocast_artifact": "passed at 6 widths; 14 datasets; 5956b894910aed49", "browser": {"platform_smoke": "passed at 320/375/390/430/768/1440; keyboard focus, map geometry, region wave gate, Cape Cod failure gates and camera failure isolation passed", "known_external_blocks": "OSM/Leaflet tiles and EastCast initialization in managed environment; forecast workflow API unavailable because workflow is not on main"}},
-  "updated_at": "2026-12-11T20:40:00Z"
+  "validation": {"focused_campaign3_tests": "34 (29 Python + 5 Node)", "python_tests": 288, "node_tests": 261, "syntax": "passed", "sacocast_artifact": "passed at 6 widths; 15 datasets; 406876ed7bb027fd", "browser": {"platform_smoke": "passed at 320/375/390/430/768/1440; keyboard focus, map geometry, regional wave guidance, Cape Cod failure gates and camera failure isolation passed", "known_external_blocks": "OSM/Leaflet tiles and EastCast initialization in managed environment; forecast workflow API unavailable because workflow is not on main"}},
+  "updated_at": "2026-12-11T20:50:00Z"
 }

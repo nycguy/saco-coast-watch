@@ -78,6 +78,10 @@ notification was performed.
   observations (station 8447930) for Cape Cod. NDBC 44020 returned HTTP 403,
   and Cape Cod correctly receives no Saco Bay GIS, Portland storm, or Cornish
   river context. No threshold or wave value was transferred.
+- Cape Cod now also consumes an independent NWS BOX/91,66 coastal-grid
+  publication with native height, period, secondary period and wind-wave lanes.
+  It is source-native model guidance, not buoy observation or beach
+  transformation, and remains isolated from the GYX/Saco publication.
 ## Evidence and tests
 
 Focused Campaign III tests: 34 tests passed across 29 Python historical,
@@ -109,8 +113,8 @@ station or fabricated value.
 
 ## Resource and release status
 
-Recurring cost remains $0. The corrected platform publication contains 14
-SHA-256-covered datasets (`5956b894910aed49`). The artifact has no production target and no new
+Recurring cost remains $0. The corrected platform publication contains 15
+SHA-256-covered datasets (`406876ed7bb027fd`). The artifact has no production target and no new
 service, domain, Worker/D1, subscriber, or schedule. The protected acceptance
 cohort remains intact. Campaign III continues with WP08 integrated validation
 and WP09 naming research complete; WP10 independent review has passed its local

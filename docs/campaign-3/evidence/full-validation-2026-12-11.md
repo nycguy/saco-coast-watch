@@ -75,6 +75,9 @@ partial or legacy caches.
 The Cape Cod selector displays the real Woods Hole gauge, while Saco Bay-only
 GIS, storm and river context is unavailable for Cape Cod and no NDBC 44020
 wave value is substituted.
+The Cape Cod wave panel separately displays the source-native NWS BOX/91,66
+height/period/component lanes; it does not reuse the Saco GYX grid or claim a
+beach breaking-wave result.
 The WP08 platform browser check covered all six requested widths, focused the
 Water-level alerts checkbox by keyboard, and injected a 503 camera dataset
 failure. The publication remained usable and only camera freshness degraded.

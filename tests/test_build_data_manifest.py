@@ -23,7 +23,7 @@ class DataManifestTests(unittest.TestCase):
             "data/coastal-alerts.json": {"generatedAt": stamp, "features": []},
             "data/hazards.json": {"schema_version": 1, "active_modes": [], "alerts": [], "marine_alerts": [], "hourly": [], "hourly_full": [], "errors": {}},
             "data/wave-runup.json": {"schema_version": 1, "generated_at": stamp, "source_status": {"status": "unavailable"}, "measurement": {"vertical_datum": "Mean Lower Low Water (MLLW)"}, "series": []},
-            "data/coastal-intelligence.json": {"schema_version": 1, "generated_at": stamp, "locations": [{}] * 10, "forecast_windows": [], "methodology": {}},
+            "data/coastal-intelligence.json": {"schema_version": 1, "generated_at": stamp, "locations": [{}] * 10, "forecast_windows": [], "outlook": {"schema_version": 1, "lanes": [], "horizons": []}, "methodology": {}},
             "data/coastal-briefing.json": {"schema_version": 2, "generated_at": stamp, "current_snapshot": {}},
             "data/coastal-history.json": {"schema_version": 2, "generated_at": stamp, "thresholds_ft_mllw": {"minor": 12.0, "moderate": 13.0, "major": 14.0}, "snapshots": [{"snapshot_at": stamp}]},
             "data/webcams/webcams.json": {"schema_version": 1, "generated_at": stamp, "cameras": {}},

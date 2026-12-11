@@ -83,6 +83,9 @@ def validate_dataset(path: Path, relative: str):
             raise ValueError(f"{relative}: ten qualitative location profiles are required")
         if not isinstance(doc.get("forecast_windows"), list) or not isinstance(doc.get("methodology"), dict):
             raise ValueError(f"{relative}: forecast windows and methodology are required")
+        outlook = doc.get("outlook")
+        if not isinstance(outlook, dict) or outlook.get("schema_version") != 1 or not isinstance(outlook.get("lanes"), list) or not isinstance(outlook.get("horizons"), list):
+            raise ValueError(f"{relative}: native-time outlook contract is invalid")
     if relative == "data/coastal-briefing.json" and not isinstance(doc.get("current_snapshot"), dict):
         raise ValueError(f"{relative}: current_snapshot must be an object")
     if relative == "data/coastal-history.json":

@@ -86,6 +86,33 @@ class CoastalIntelligenceTests(unittest.TestCase):
         self.assertIn("qualitative", MOD.build(Path("/definitely/not/a/data/dir"), AT)["comparison"]["explanation"].lower())
         self.assertIn("Hampton", MOD.build(Path("/definitely/not/a/data/dir"), AT)["comparison"]["hampton_vs_saco_bay"])
 
+    def test_unified_outlook_preserves_native_times_and_gaps(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            values = self.base()
+            for name, value in values.items():
+                write(folder, {"rr9": "wave-runup", "wind": "wind", "hazards": "hazards"}[name] + ".json", value)
+            result = MOD.build(folder, AT)
+        outlook = result["outlook"]
+        rr9 = next(lane for lane in outlook["lanes"] if lane["id"] == "camp_ellis_rr9")
+        surf = next(lane for lane in outlook["lanes"] if lane["id"] == "coastal_york_surf")
+        self.assertEqual([point["valid_at"] for point in rr9["points"]], ["2026-12-11T13:00:00Z", "2026-12-11T15:00:00Z", "2026-12-13T10:00:00Z"])
+        self.assertNotIn("valid_end", rr9["points"][1])
+        self.assertEqual(surf["points"], [])
+        self.assertIn("no timing is invented", surf["limitation"])
+        self.assertEqual([h["id"] for h in outlook["horizons"]], ["next_24h", "next_72h"])
+        self.assertNotIn("score", outlook)
+
+    def test_unified_outlook_missing_inputs_are_unavailable_not_zero(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            write(folder, "wind.json", {"stations": {}})
+            write(folder, "hazards.json", {})
+            write(folder, "wave-runup.json", {"source_status": {"status": "missing"}, "series": []})
+            result = MOD.build(folder, AT)
+        self.assertTrue(all(lane["status"] == "unavailable" for lane in result["outlook"]["lanes"]))
+        self.assertEqual(result["outlook"]["lanes"][0]["points"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

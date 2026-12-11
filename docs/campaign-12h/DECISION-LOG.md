@@ -19,6 +19,17 @@
 - NWS CWF is regional coastal-waters guidance, not a beach forecast.
 - Missing data is unavailable, never zero risk or an all-clear.
 
+## 2026-12-11 — WP1 Unified Coastal Outlook
+
+- Added a display-only outlook over already captured source snapshots rather
+  than adding a new production fetch or changing the delivery architecture.
+- Kept Camp Ellis RR9, NDBC 44007 and regional York surf guidance in separate
+  lanes with native UTC timestamps and explicit source roles.
+- Represented gaps and missing regional timing as unavailable; no values are
+  averaged and no composite risk score is produced.
+- Preserved the classic timeline, chart/table/CSV routes, location/marine
+  panels and existing production acceptance cohort.
+
 ## Pending decisions
 
 - Whether non-Ferry profiles remain in the first public launch set after physical

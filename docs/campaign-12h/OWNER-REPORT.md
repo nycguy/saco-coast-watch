@@ -10,11 +10,12 @@ preserved for integration.
 
 ## Current implementation focus
 
-The local source-aware coastal-intelligence package is now integrated and
-validated on the cumulative branch at
-`2b756126f16bed88075346b6fa96f1923e5d5ea6`. The next active package is a
-display-only Unified Coastal Outlook and coastal-impact timeline. No production
-changes are authorized while operational acceptance is active.
+The source-aware coastal-intelligence package and WP1 Unified Coastal Outlook
+are now integrated and validated on the cumulative branch. WP1 keeps RR9,
+offshore observations and regional guidance in separate native-time lanes and
+does not invent timing or a composite risk score. The next active package is a
+bounded USGS Cornish river-context adapter. No production changes are
+authorized while operational acceptance is active.
 
 ## Scientific position
 

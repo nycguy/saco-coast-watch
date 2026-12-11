@@ -12,7 +12,37 @@ function coastalIntelSourceBadge(source) {
   return span;
 }
 
-const COASTAL_INTELLIGENCE_MARKUP = `<div class="section-head"><div><div class="eyebrow">Wave intelligence · source-aware</div><h3 id="coastalIntelHeading">Waves, Exposure &amp; Impact Windows</h3><p class="sub">Offshore observations, regional surf guidance, Camp Ellis total-water guidance, and qualitative beach context are shown separately.</p></div><span class="coastal-intel-status" id="coastalIntelStatus">Loading source-aware wave intelligence…</span></div><div class="coastal-intel-grid"><article class="coastal-intel-card"><h4>Offshore Observation</h4><div class="coastal-intel-metrics"><div><span>Significant wave height</span><strong id="coastalIntelWaveHeight">Unavailable</strong></div><div><span>Dominant period</span><strong id="coastalIntelDominantPeriod">Unavailable</strong></div><div><span>Average period</span><strong id="coastalIntelAveragePeriod">Unavailable</strong></div><div><span>Incoming direction</span><strong id="coastalIntelDirection">Unavailable</strong></div><div><span>Relative energy proxy</span><strong id="coastalIntelEnergy">Unavailable</strong></div></div><p class="coastal-intel-note" id="coastalIntelObservationNote">NDBC 44007 is measured offshore, not at a beach.</p></article><article class="coastal-intel-card"><h4>Supported Forecast Windows</h4><div class="coastal-intel-windows" id="coastalIntelWindows"><p>Forecast windows are loading.</p></div><p class="coastal-intel-note">Camp Ellis values are NWS RR9 total water in ft MLLW. Regional surf guidance has no beach-specific breaking-wave height or invented timing here.</p></article></div><section class="coastal-intel-timeline-wrap" aria-labelledby="coastalIntelTimelineHeading"><h4 id="coastalIntelTimelineHeading">When Drivers Coincide</h4><p class="coastal-intel-note">These windows identify overlapping available drivers; they are not a composite risk score or a beach-specific hazard rating.</p><div class="coastal-intel-timeline" id="coastalIntelTimeline" aria-live="polite"><p>Impact windows are loading.</p></div></section><details class="coastal-intel-locations"><summary>Compare Beach Settings</summary><div class="coastal-intel-location-controls"><label for="coastalIntelLocationSelect">Location</label><select id="coastalIntelLocationSelect"></select></div><div id="coastalIntelLocationProfile" class="coastal-intel-location-profile"></div><p class="coastal-intel-comparison" id="coastalIntelComparison"></p></details><details class="coastal-intel-limits"><summary>Sources, Method &amp; Limitations</summary><div class="coastal-intel-sources" id="coastalIntelSources"></div><p id="coastalIntelMethodology">Wave-energy interpretation is loading.</p><p>Portland flood thresholds are not applied to Camp Ellis or other beaches. Missing data is unavailable, not zero risk. Use official NWS and NOAA products for decisions.</p></details>`;
+const COASTAL_INTELLIGENCE_MARKUP = `<div class="section-head"><div><div class="eyebrow">Wave intelligence · source-aware</div><h3 id="coastalIntelHeading">Waves, Exposure &amp; Impact Windows</h3><p class="sub">Offshore observations, regional surf guidance, Camp Ellis total-water guidance, and qualitative beach context are shown separately.</p></div><span class="coastal-intel-status" id="coastalIntelStatus">Loading source-aware wave intelligence…</span></div><div class="coastal-intel-grid"><article class="coastal-intel-card"><h4>Offshore Observation</h4><div class="coastal-intel-metrics"><div><span>Significant wave height</span><strong id="coastalIntelWaveHeight">Unavailable</strong></div><div><span>Dominant period</span><strong id="coastalIntelDominantPeriod">Unavailable</strong></div><div><span>Average period</span><strong id="coastalIntelAveragePeriod">Unavailable</strong></div><div><span>Incoming direction</span><strong id="coastalIntelDirection">Unavailable</strong></div><div><span>Relative energy proxy</span><strong id="coastalIntelEnergy">Unavailable</strong></div></div><p class="coastal-intel-note" id="coastalIntelObservationNote">NDBC 44007 is measured offshore, not at a beach.</p></article><article class="coastal-intel-card"><h4>Supported Forecast Windows</h4><div class="coastal-intel-windows" id="coastalIntelWindows"><p>Forecast windows are loading.</p></div><p class="coastal-intel-note">Camp Ellis values are NWS RR9 total water in ft MLLW. Regional surf guidance has no beach-specific breaking-wave height or invented timing here.</p></article></div><details class="coastal-outlook" id="coastalOutlook"><summary>Unified Coastal Outlook</summary><p class="coastal-intel-note" id="coastalOutlookBasis">Native source times remain separate; this is not a composite risk score.</p><div class="coastal-outlook-lanes" id="coastalOutlookLanes" aria-live="polite"><p>Outlook lanes are loading.</p></div></details><section class="coastal-intel-timeline-wrap" aria-labelledby="coastalIntelTimelineHeading"><h4 id="coastalIntelTimelineHeading">When Drivers Coincide</h4><p class="coastal-intel-note">These windows identify overlapping available drivers; they are not a composite risk score or a beach-specific hazard rating.</p><div class="coastal-intel-timeline" id="coastalIntelTimeline" aria-live="polite"><p>Impact windows are loading.</p></div></section><details class="coastal-intel-locations"><summary>Compare Beach Settings</summary><div class="coastal-intel-location-controls"><label for="coastalIntelLocationSelect">Location</label><select id="coastalIntelLocationSelect"></select></div><div id="coastalIntelLocationProfile" class="coastal-intel-location-profile"></div><p class="coastal-intel-comparison" id="coastalIntelComparison"></p></details><details class="coastal-intel-limits"><summary>Sources, Method &amp; Limitations</summary><div class="coastal-intel-sources" id="coastalIntelSources"></div><p id="coastalIntelMethodology">Wave-energy interpretation is loading.</p><p>Portland flood thresholds are not applied to Camp Ellis or other beaches. Missing data is unavailable, not zero risk. Use official NWS and NOAA products for decisions.</p></details>`;
+
+function renderUnifiedCoastalOutlook(outlook) {
+  const laneRoot = $('coastalOutlookLanes');
+  if (!laneRoot) return;
+  laneRoot.replaceChildren();
+  if (!outlook || !Array.isArray(outlook.lanes)) {
+    const empty = document.createElement('p'); empty.textContent = 'Unified outlook unavailable; source lanes remain unknown.'; laneRoot.append(empty); return;
+  }
+  const basis = $('coastalOutlookBasis');
+  if (basis) basis.textContent = (outlook.limitations || 'Native source times remain separate.') + ' No values are averaged or combined into a risk score.';
+  for (const lane of outlook.lanes) {
+    const card = document.createElement('article'); card.className = 'coastal-outlook-lane';
+    const heading = document.createElement('h5'); heading.textContent = lane.label || 'Source lane';
+    const status = document.createElement('span'); status.className = 'coastal-intel-source ' + (lane.status === 'available' ? 'available' : 'unavailable'); status.textContent = lane.status === 'available' ? 'Available' : 'Unavailable';
+    heading.append(' ', status); card.append(heading);
+    const limitation = document.createElement('p'); limitation.className = 'coastal-intel-note'; limitation.textContent = lane.limitation || 'Source limitation unavailable.'; card.append(limitation);
+    const points = Array.isArray(lane.points) ? lane.points : [];
+    if (!points.length) { const empty = document.createElement('p'); empty.textContent = 'No native timestamps in this lane; no timing is invented.'; card.append(empty); }
+    else {
+      const list = document.createElement('ul');
+      for (const point of points.slice(0, 12)) {
+        const item = document.createElement('li');
+        const time = document.createElement('time'); time.dateTime = point.valid_at || ''; const stamp = Date.parse(point.valid_at || ''); time.textContent = Number.isFinite(stamp) ? dayTime(stamp) + ' ET' : 'Time unavailable';
+        item.append(time, ' · ', String(point.value ?? 'Unavailable'), ' ', String(point.unit || '')); list.append(item);
+      }
+      card.append(list);
+    }
+    laneRoot.append(card);
+  }
+}
 
 function renderWaveIntelligence() {
   const root = $('coastalIntelligencePanel');
@@ -33,6 +63,7 @@ function renderWaveIntelligence() {
     $('coastalIntelStatus').className = 'coastal-intel-status unavailable';
     return;
   }
+  renderUnifiedCoastalOutlook(data.outlook);
   $('coastalIntelStatus').textContent = 'Source-aware coastal context · observations, forecasts, and geographic explanations remain separate.';
   $('coastalIntelStatus').className = 'coastal-intel-status available';
   const values = {

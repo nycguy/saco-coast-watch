@@ -26,7 +26,7 @@ class ArtifactTests(unittest.TestCase):
         (self.root / 'data/coastal-alerts.json').write_text(json.dumps({'features': []}))
         (self.root / 'data/hazards.json').write_text(json.dumps({'schema_version': 1, 'active_modes': [], 'alerts': [], 'marine_alerts': [], 'hourly': [], 'hourly_full': [], 'errors': {}}))
         (self.root / 'data/wave-runup.json').write_text(json.dumps({'schema_version': 1, 'source_status': {'status': 'unavailable'}, 'measurement': {'vertical_datum': 'Mean Lower Low Water (MLLW)'}, 'series': []}))
-        (self.root / 'data/coastal-intelligence.json').write_text(json.dumps({'schema_version': 1, 'locations': [{}] * 10, 'forecast_windows': [], 'methodology': {}}))
+        (self.root / 'data/coastal-intelligence.json').write_text(json.dumps({'schema_version': 1, 'locations': [{}] * 10, 'forecast_windows': [], 'outlook': {'schema_version': 1, 'lanes': [], 'horizons': []}, 'methodology': {}}))
         (self.root / 'data/coastal-briefing.json').write_text(json.dumps({'schema_version': 2, 'current_snapshot': {}}))
         history = {'schema_version': 2, 'thresholds_ft_mllw': {'minor': 12.0, 'moderate': 13.0, 'major': 14.0}, 'snapshots': [{'snapshot_at': '2026-10-15T12:00:00Z'}]}
         (self.root / 'data/coastal-history.json').write_text(json.dumps(history))

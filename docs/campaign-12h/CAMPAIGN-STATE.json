@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "campaign_id": "sacocast-12h-2026-12-11",
-  "status": "active_wp1",
+  "status": "active_wp2",
   "branch": "implementation/sacocast-12h-campaign",
   "baseline": {
     "remote_branch": "origin/implementation/sacocast-s2a-location-marine",
@@ -15,11 +15,11 @@
     "status": "unique_validated_package_pending_integration"
   },
   "inherited_completed_packages": ["Sprint 1 discovery and clarity", "Sprint 2A location and marine profiles"],
-  "completed_packages": ["CI-INTEGRATE"],
-  "current_work_package": "WP1",
-  "current_task": "Inspect the existing coastal impact timeline and implement a display-only Unified Coastal Outlook reader over existing source snapshots",
-  "next_work_package": "WP1",
-  "next_task": "Add deterministic native-time interval, DST, gap, conflict, stale/missing and fixed 24/72-hour contract tests before changing the outlook renderer",
+  "completed_packages": ["CI-INTEGRATE", "WP1"],
+  "current_work_package": "WP2",
+  "current_task": "Validate and implement a bounded USGS Cornish river-context adapter with explicit station datum and provisional-data limitations",
+  "next_work_package": "WP2",
+  "next_task": "Add deterministic USGS Cornish fixtures and tests for pagination, datum/provisional fields, empty/stale/invalid/duplicate pages, and no estuary inference before implementing the adapter",
   "deployment": {
     "production_allowed": false,
     "main_merge_allowed": false,
@@ -33,9 +33,9 @@
   },
   "checkpoint": {
     "initialized_at": "2026-12-11T03:54:27Z",
-    "commit": "3b6a265df6e236a21a663024654c991e36929e18",
+    "commit": "84a9395d1ebab43cbfac317cf6eb656270e298ae",
     "pushed": true,
-    "tests": ["198 Python passed", "255 Node/Worker/alert passed", "syntax passed", "artifact passed", "full Chromium browser suite passed", "coastal-intelligence 390/1440 passed", "location/marine six-width suite passed"],
+    "tests": ["198 Python passed", "255 Node/Worker/alert passed", "syntax passed", "artifact passed", "full Chromium browser suite passed", "coastal-intelligence 390/1440 passed", "location/marine six-width suite passed", "WP1 focused 34 tests passed", "WP1 integrated validation passed with coastal outlook smoke"],
     "screenshots": ["/tmp/sacocast-coastal-intelligence/coastal-intelligence-390.png", "/tmp/sacocast-coastal-intelligence/coastal-intelligence-1440.png"],
     "release_ready": false
   }

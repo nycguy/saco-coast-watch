@@ -220,6 +220,77 @@ def timeline(hazards: dict, at: dt.datetime) -> list[dict]:
     return sorted(result, key=lambda item: item["start"])
 
 
+def unified_outlook(wind: dict, hazards: dict, rr9: dict, at: dt.datetime) -> dict:
+    """Create a display-only outlook from native source times.
+
+    The outlook deliberately keeps observation, point forecast and regional
+    guidance in separate lanes.  A missing regional timestamp is represented by
+    an empty lane with a limitation, never by invented hourly surf values.
+    """
+    horizon_end = at + dt.timedelta(hours=72)
+    rr9_points = []
+    raw_points = []
+    for row in rr9.get("series") or []:
+        stamp = parse_time(row.get("time"))
+        value = number(row.get("total_water_ft_mllw"), -20, 40)
+        if stamp and value is not None and at - dt.timedelta(minutes=10) < stamp <= horizon_end:
+            raw_points.append((stamp, value))
+    raw_points.sort(key=lambda item: item[0])
+    for index, (stamp, value) in enumerate(raw_points):
+        next_stamp = raw_points[index + 1][0] if index + 1 < len(raw_points) else None
+        valid_end = next_stamp if next_stamp and next_stamp - stamp <= dt.timedelta(hours=2) else None
+        point = {"valid_at": iso(stamp), "value": round(value, 2), "unit": "ft MLLW", "source_type": "official_forecast"}
+        if valid_end:
+            point["valid_end"] = iso(valid_end)
+        rr9_points.append(point)
+
+    station = (wind.get("stations") or {}).get("44007") or {}
+    observed = parse_time(station.get("wave_observed_at") or station.get("observed_at"))
+    wave_height = number(station.get("wave_height_ft"), 0, 100)
+    observation_points = []
+    if observed and wave_height is not None:
+        observation_points.append({
+            "valid_at": iso(observed), "value": round(wave_height, 1), "unit": "ft significant wave height",
+            "source_type": "offshore_observation", "coverage": "Offshore buoy observation; not a beach breaking-wave measurement.",
+        })
+
+    surf = hazards.get("surf") or {}
+    surf_available = number(surf.get("max_surf_height_ft"), 0, 100) is not None
+    lanes = [
+        {
+            "id": "camp_ellis_rr9", "label": "Camp Ellis RR9 Total Water", "source_type": "official_forecast",
+            "status": "available" if rr9_points and rr9.get("source_status", {}).get("status") == "available" else "unavailable",
+            "unit": "ft MLLW", "points": rr9_points,
+            "limitation": "Point-specific NWS total-water guidance; it is not a beach observation or component decomposition.",
+        },
+        {
+            "id": "ndbc_44007", "label": "NDBC 44007 Offshore Observation", "source_type": "offshore_observation",
+            "status": "available" if observation_points else "unavailable", "unit": "ft significant wave height",
+            "points": observation_points,
+            "limitation": "Offshore observation; not a breaking-wave measurement at an individual beach.",
+        },
+        {
+            "id": "coastal_york_surf", "label": "NWS Coastal York Surf Guidance", "source_type": "regional_guidance",
+            "status": "available" if surf_available else "unavailable", "unit": "regional surf height",
+            "points": [],
+            "limitation": "Regional product has no exposed hourly timing in this parser; no timing is invented.",
+        },
+    ]
+    horizons = []
+    for hours in (24, 72):
+        end = at + dt.timedelta(hours=hours)
+        horizons.append({
+            "id": f"next_{hours}h", "start": iso(at), "end": iso(end),
+            "lane_ids": [lane["id"] for lane in lanes],
+            "basis": "Native source timestamps; lanes are not averaged or combined into a risk score.",
+        })
+    return {
+        "schema_version": 1, "time_basis": "UTC storage; local display may use Eastern Time",
+        "generated_at": iso(at), "horizons": horizons, "lanes": lanes,
+        "limitations": "Gaps remain gaps. Conflicting products remain separate. Missing data is unavailable, not zero risk.",
+    }
+
+
 def build(data_dir: Path = ROOT / "data", at: dt.datetime | None = None) -> dict:
     at = at or dt.datetime.now(UTC).replace(microsecond=0)
     wind, wind_error = read_json(data_dir / "wind.json")
@@ -245,6 +316,7 @@ def build(data_dir: Path = ROOT / "data", at: dt.datetime | None = None) -> dict
         "offshore_observation": offshore,
         "forecast_windows": forecast_windows(hazards, rr9, at),
         "impact_timeline": timeline(hazards, at),
+        "outlook": unified_outlook(wind, hazards, rr9, at),
         "locations": BEACHES,
         "comparison": {
             "headline": "Nearby beaches can respond differently to the same storm.",

@@ -1,0 +1,12 @@
+import math,unittest
+from spectrum_validation import moments
+class SpectralTests(unittest.TestCase):
+ def test_flat_spectrum(self):
+  r=moments([(1,.1),(1,.2),(1,.3)])
+  self.assertAlmostEqual(r['m0'],.2);self.assertAlmostEqual(r['hm0_m'],4*math.sqrt(.2))
+ def test_invalid(self):
+  for p in [[(-1,.1),(1,.2),(1,.3)],[(1,.2),(1,.1),(1,.3)],[(1,0),(1,.1),(1,.2)]]:
+   with self.assertRaises(ValueError):moments(p)
+ def test_zero(self):
+  r=moments([(0,.1),(0,.2),(0,.3)]);self.assertEqual(r['hm0_m'],0);self.assertIsNone(r['energy_period_s'])
+if __name__=='__main__':unittest.main()

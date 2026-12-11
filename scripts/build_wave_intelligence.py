@@ -90,6 +90,43 @@ def valid_polygon(geometry: object) -> bool:
     return all(isinstance(point, list) and len(point) == 2 and number(point[0]) is not None and number(point[1]) is not None for point in rings[0])
 
 
+def native_trend(points: list[dict], unit: str) -> dict:
+    """Describe only the first-to-last native guidance change.
+
+    This is a display aid, not a fitted trend or a prediction.  The tolerances
+    keep tiny representation changes from being presented as meaningful.
+    """
+    if len(points) < 2:
+        return {
+            "status": "insufficient_sample",
+            "direction": "unavailable",
+            "sample_count": len(points),
+            "method": "Requires at least two native intervals; no interpolation or extrapolation.",
+        }
+    first = number(points[0].get("value"))
+    last = number(points[-1].get("value"))
+    if first is None or last is None:
+        return {
+            "status": "unavailable",
+            "direction": "unavailable",
+            "sample_count": len(points),
+            "method": "Native values are incomplete; no trend is inferred.",
+        }
+    epsilon = {"m": 0.05, "s": 0.5, "deg": 10}.get(unit, 0.01)
+    delta = round(last - first, 4)
+    direction = "rising" if delta > epsilon else "falling" if delta < -epsilon else "steady"
+    return {
+        "status": "available",
+        "direction": direction,
+        "sample_count": len(points),
+        "first_value": round(first, 4),
+        "last_value": round(last, 4),
+        "change": delta,
+        "tolerance": epsilon,
+        "method": "First-to-last native guidance interval only; no smoothing, interpolation, or beach transformation.",
+    }
+
+
 def unavailable(reason: str, at: dt.datetime) -> dict:
     return {
         "schema_version": 1,
@@ -130,7 +167,10 @@ def parse_series(field: object, key: str, at: dt.datetime, horizon_hours: int) -
             point["value_ft"] = round(value * 3.280839895, 3)
         points.append(point)
     points.sort(key=lambda item: item["valid_at"])
-    return {"status": "available" if points else "missing", "points": points}, None
+    result = {"status": "available" if points else "missing", "points": points}
+    if points:
+        result["trend"] = native_trend(points, result["points"][0]["unit"])
+    return result, None
 
 
 def parse(document: object, at: dt.datetime | None = None, horizon_hours: int = 72, max_age_hours: int = 12) -> dict:
@@ -159,7 +199,7 @@ def parse(document: object, at: dt.datetime | None = None, horizon_hours: int = 
         if error:
             return unavailable(f"{field_name}: {error}", at)
         if parsed and parsed["status"] == "available":
-            lanes.append({"id": lane_id, "label": label, "source_type": "nws_coastal_grid_guidance", "unit": parsed["points"][0]["unit"], "status": parsed["status"], "points": parsed["points"], "limitation": "Native NWS grid guidance; not a beach breaking-wave measurement."})
+            lanes.append({"id": lane_id, "label": label, "source_type": "nws_coastal_grid_guidance", "unit": parsed["points"][0]["unit"], "status": parsed["status"], "points": parsed["points"], "trend": parsed.get("trend"), "limitation": "Native NWS grid guidance; not a beach breaking-wave measurement."})
         else:
             unsupported.append(lane_id)
     return {

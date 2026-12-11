@@ -104,7 +104,14 @@ function renderCoastalWaveGuidance(forecast) {
   for (const lane of lanes.slice(0, 4)) {
     const article = document.createElement('article');
     article.className = 'coastal-wave-guidance-lane';
-    const heading = document.createElement('h5'); heading.textContent = lane.label || 'NWS wave field'; article.append(heading);
+    const heading = document.createElement('h5'); heading.textContent = lane.label || 'NWS wave field';
+    const trend = lane.trend;
+    if (trend) {
+      const suffix = document.createElement('small');
+      suffix.textContent = trend.status === 'available' ? ` · ${trend.direction} across ${trend.sample_count} native intervals` : ' · trend unavailable: insufficient native intervals';
+      heading.append(suffix);
+    }
+    article.append(heading);
     const list = document.createElement('ul');
     for (const point of (lane.points || []).slice(0, 12)) {
       const item = document.createElement('li');

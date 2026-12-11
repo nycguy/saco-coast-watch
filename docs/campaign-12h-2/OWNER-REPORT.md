@@ -73,7 +73,7 @@ The protected 72-hour operational acceptance cohort remains active until earlies
 ## COMMITS AND LINKS
 
 - Campaign branch: [implementation/sacocast-12h-campaign-2](https://github.com/nycguy/saco-coast-watch/tree/implementation/sacocast-12h-campaign-2)
-- Latest implementation checkpoint: `cdb458a0`
+- Latest implementation checkpoint: `3498377f`
 - Prior durable campaign checkpoint: `d9de428a`
 - [Campaign state](https://github.com/nycguy/saco-coast-watch/blob/implementation/sacocast-12h-campaign-2/docs/campaign-12h-2/CAMPAIGN-STATE.json)
 - [Resume instructions](https://github.com/nycguy/saco-coast-watch/blob/implementation/sacocast-12h-campaign-2/docs/campaign-12h-2/RESUME.md)

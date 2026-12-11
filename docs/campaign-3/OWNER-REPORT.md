@@ -5,7 +5,7 @@
 Campaign III began from `a36af1e2525da2c1089d32bb9549f03c06bd43cc`, the verified
 HEAD of `implementation/sacocast-12h-campaign-2`, and created the isolated branch
 `implementation/coastal-platform-campaign-3`. The first work package is
-implemented in commit `53be60cd386181323aa90ffa7d96efb794d003e1`; no production
+implemented through commit `34a9dc3dbba0e5c9a962de290af8d3ea06e44df7`; no production
 deployment or notification was performed.
 
 ## Actual functionality
@@ -24,6 +24,9 @@ deployment or notification was performed.
 - The platform UI puts current conditions first, renders native wave lanes,
   offers a second-region selector, and stores quiet hours, notification, and
   camera-freshness preferences locally under the new namespace.
+- The selected region now renders the bounded 240-observation NOAA CO-OPS
+  history series as an accessible bar history view; no unavailable wave, wind,
+  pressure, river, or beach history is inferred from it.
 
 ## Evidence and tests
 

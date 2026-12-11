@@ -45,6 +45,10 @@ def review() -> dict:
     region_ids = {item.get("id") for item in regions.get("regions", []) if isinstance(item, dict)}
     region_gate = {"saco-bay", "new-hampshire-seacoast", "cape-cod"}.issubset(region_ids) and "No region-compatible geographic layer is published" in app and "No station-compatible historical storm cohort" in app
     checks.append(check("regional-failure-isolation", region_gate, "Cape Cod uses the real Woods Hole gauge while Saco Bay-only GIS, storm and river context remain unavailable"))
+    tide_path = artifact / "data/region-tides/cape-cod.json"
+    tide = json.loads(tide_path.read_text(encoding="utf-8")) if tide_path.is_file() else {}
+    tide_safe = tide.get("station") == "8447930" and tide.get("datum") == "MLLW" and tide.get("role", "").startswith("astronomical tide prediction") and "data/region-tides/" in app and "data/region-tides/cape-cod.json" in manifest.get("datasets", {})
+    checks.append(check("regional-tide-prediction", tide_safe, "Cape Cod tide predictions retain station, datum and prediction role under a separate immutable dataset"))
     historical = json.loads((ROOT / "data/historical-storms.json").read_text(encoding="utf-8"))
     no_fabrication = all(event.get("wave", {}).get("status") == "unavailable" and event.get("river", {}).get("status") == "unavailable" for event in historical.get("events", []))
     historical_ui = all(token in app for token in ("astronomical_tide_ft_mllw", "departure_ft", "pressure_mb", "wind_gust_knots"))

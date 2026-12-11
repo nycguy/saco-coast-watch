@@ -73,6 +73,37 @@ def coops_snapshot(region: dict, at: dt.datetime, *, offline: bool = False) -> d
         return {"status": "unavailable", "station": station, "source": url, "observations": [], "retrieved_at": iso(at), "reason": type(exc).__name__ + ": " + str(exc)[:160]}
 
 
+def coops_tide_predictions(region: dict, at: dt.datetime, *, offline: bool = False) -> dict:
+    station = region["water_level"]["station"]
+    begin = at.strftime("%Y%m%d")
+    end = (at + dt.timedelta(days=2)).strftime("%Y%m%d")
+    url = (f"{COOPS_BASE}?product=predictions&station={station}&begin_date={begin}&end_date={end}"
+           f"&datum=MLLW&units=english&time_zone=gmt&interval=hilo&format=json"
+           f"&application=coastal-platform-campaign-3")
+    base = {"schema_version": 1, "status": "unavailable", "station": station, "name": region["water_level"]["name"], "datum": "MLLW", "source": url, "predictions": [], "retrieved_at": iso(at), "reason": None, "role": "astronomical tide prediction; not an observation or flood forecast"}
+    if offline:
+        base["reason"] = "offline deterministic build"
+        return base
+    try:
+        document = fetch_json(url)
+        predictions = []
+        for item in document.get("predictions") or []:
+            try:
+                timestamp = dt.datetime.strptime(item["t"], "%Y-%m-%d %H:%M").replace(tzinfo=UTC)
+                value = float(item["v"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if -20 <= value <= 50 and item.get("type") in {"H", "L"}:
+                predictions.append({"valid_at": iso(timestamp), "value_ft_mllw": round(value, 3), "type": item["type"]})
+        base["predictions"] = predictions
+        base["status"] = "available" if predictions else "missing"
+        base["reason"] = None if predictions else "no valid station predictions"
+        return base
+    except Exception as exc:
+        base["reason"] = type(exc).__name__ + ": " + str(exc)[:160]
+        return base
+
+
 def ndbc_snapshot(region: dict, at: dt.datetime, *, offline: bool = False) -> dict:
     station = region["marine"]["station"]
     url = f"{NDBC_BASE}/{station}.txt"
@@ -118,6 +149,7 @@ def build(output: Path, *, offline: bool = False, now: dt.datetime | None = None
     if output.exists():
         shutil.rmtree(output)
     (output / "data/regions").mkdir(parents=True)
+    (output / "data/region-tides").mkdir(parents=True)
     for name in ("index.html", "styles.css", "app.mjs", "controls.mjs", "manifest.webmanifest", "push-sw.js", "coastal-intelligence-platform-icon.svg"):
         shutil.copy2(ROOT / "platform" / name, output / name)
     registry = json.loads((ROOT / "data/regions/v1.json").read_text(encoding="utf-8"))
@@ -200,6 +232,9 @@ def build(output: Path, *, offline: bool = False, now: dt.datetime | None = None
     for region in registry["regions"]:
         snapshot = {"schema_version": 1, "region_id": region["id"], "retrieved_at": iso(now), "water_level": coops_snapshot(region, now, offline=offline), "wave": ndbc_snapshot(region, now, offline=offline), "limitations": region["limitations"]}
         (output / f"data/regions/{region['id']}.json").write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8")
+        if region.get("tide_predictions"):
+            tide = coops_tide_predictions(region, now, offline=offline)
+            (output / f"data/region-tides/{region['id']}.json").write_text(json.dumps(tide, indent=2) + "\n", encoding="utf-8")
     datasets = {}
     for path in sorted((output / "data").rglob("*")):
         if path.suffix.lower() not in {".json", ".geojson"}:

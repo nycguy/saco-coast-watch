@@ -52,8 +52,10 @@ function renderRegion() {
   const snapshot = state.datasets['data/regions/' + region.id + '.json'];
   const water = currentObservation(snapshot?.water_level, region.water_level.station);
   const wave = snapshot?.wave || {};
+  const tide = state.datasets['data/region-tides/' + region.id + '.json'];
   $('regionSelect').value = region.id;
-  $('regionMeta').textContent = region.display_name + ' · ' + region.water_level.name + ' gauge · ' + (snapshot?.retrieved_at ? 'retrieved ' + new Date(snapshot.retrieved_at).toLocaleString() : 'source unavailable');
+  const nextTide = tide?.predictions?.find(item => Date.parse(item.valid_at) >= Date.now());
+  $('regionMeta').textContent = region.display_name + ' · ' + region.water_level.name + ' gauge · ' + (snapshot?.retrieved_at ? 'retrieved ' + new Date(snapshot.retrieved_at).toLocaleString() : 'source unavailable') + (nextTide ? ' · next astronomical tide ' + (nextTide.type === 'H' ? 'high' : 'low') + ' ' + Number(nextTide.value_ft_mllw).toFixed(2) + ' ft MLLW' : '');
   $('waterValue').textContent = format(water?.v, ' ft MLLW'); $('waterMeta').textContent = water ? 'NOAA CO-OPS ' + region.water_level.station + ' · observed ' + water.t : 'NOAA CO-OPS ' + region.water_level.station + ' · unavailable';
   $('waveValue').textContent = format(wave.significant_wave_height_ft, ' ft'); $('waveMeta').textContent = wave.observed_at ? 'NOAA NDBC ' + region.marine.station + ' · observed ' + wave.observed_at : 'NOAA NDBC ' + region.marine.station + ' · unavailable';
   $('directionValue').textContent = numeric(wave.direction_deg) ? Math.round(wave.direction_deg) + '°' : 'Unavailable'; $('directionMeta').textContent = wave.direction_role || 'Native direction only; no shoreline transformation';

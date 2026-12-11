@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Browser smoke for the development-only Coastal Intelligence Platform artifact."""
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+from browser_runtime import launch_configured_browser
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--base-url", default="http://127.0.0.1:8765/")
+    parser.add_argument("--output-dir", type=Path)
+    args = parser.parse_args()
+    if args.output_dir:
+        args.output_dir.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as playwright:
+        browser = launch_configured_browser(playwright, "coastal-intelligence-platform")
+        page = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=1)
+        page.goto(args.base_url, wait_until="networkidle", timeout=45000)
+        assert page.locator("h1").inner_text() == "Coastal Intelligence Platform"
+        assert page.locator("#integrityStatus").inner_text() == "Verified publication"
+        assert page.locator("#historyStatus").inner_text() == "240 observations"
+        assert page.locator("#waveValue").inner_text() == "Unavailable"
+        assert "2 independently failed source dataset(s)" in page.locator("#sourceRegister").inner_text()
+        assert page.locator("#regionSelect option").count() == 2
+        if args.output_dir:
+            page.screenshot(path=str(args.output_dir / "platform-390.png"), full_page=True)
+        page.select_option("#regionSelect", "new-hampshire-seacoast")
+        assert "Seavey Island" in page.locator("#regionMeta").inner_text()
+        if args.output_dir:
+            page.screenshot(path=str(args.output_dir / "platform-new-hampshire-390.png"), full_page=True)
+        page.set_viewport_size({"width": 1440, "height": 1000})
+        page.goto(args.base_url, wait_until="networkidle", timeout=45000)
+        assert page.locator("#historyStatus").inner_text() == "240 observations"
+        if args.output_dir:
+            page.screenshot(path=str(args.output_dir / "platform-1440.png"), full_page=True)
+        print("PASS: platform publication, history, region selector, source isolation, and 390/1440 layouts")
+        browser.close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

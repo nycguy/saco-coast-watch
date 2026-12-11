@@ -15,7 +15,9 @@ M7/M8: hosted independent review, repeated forecast verification,
 physical-device accessibility, and production rollback evidence remain
 outstanding. The historical package is a four-event Portland gauge cohort and
 is not release-ready as a comprehensive archive; missing wave and river records
-are explicit unavailable states.
+are explicit unavailable states. WP04 geographic context is also development
+evidence only: the MGS and ANZ154 layers do not establish current shoreline
+position, bathymetry, wave exposure, structures, runup or inundation.
 
 Before any future owner-authorized release, reconcile with current `main`, run
 the complete prescribed local suite, run the narrow hosted read-only checks,

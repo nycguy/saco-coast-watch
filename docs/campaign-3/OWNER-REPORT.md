@@ -43,6 +43,11 @@ notification was performed.
 - Wave guidance now exposes five linear bulk energy-density intervals derived
   from source-native Hs using `rho*g*Hs²/16`; this is explicitly not beach
   energy flux, transformation, runup, or impact severity.
+- The independent platform now publishes a 7,969-byte geographic context
+  dataset: four MGS historical shoreline features, one real NWS ANZ154 marine
+  zone polygon, coarse Portland/Seavey station references, and ten named beach
+  comparisons. The location-intelligence panel exposes qualitative context only;
+  structures, bathymetry and validated wave exposure remain unavailable.
 
 ## Evidence and tests
 
@@ -75,5 +80,6 @@ station or fabricated value.
 
 Recurring cost remains $0. The artifact has no production target and no new
 service, domain, Worker/D1, subscriber, or schedule. The protected acceptance
-cohort remains intact. Campaign III continues with WP03 source alternatives and
-then WP04 authoritative GIS layers if the alternatives remain unavailable.
+cohort remains intact. Campaign III continues with WP06 river/estuary context;
+WP03 alternative wave paths remain blocked until an authoritative endpoint is
+available.

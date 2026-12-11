@@ -19,10 +19,15 @@ time are compatible. Never call a weak sample accurate. The current archive
 contains one new 16-point NWS GYX/70,49 run (issued 19:06:21Z), and its
 verification status is `collecting` with zero compatible observation pairs.
 
-If the bounded alternative-source probes remain HTTP 403, stop retrying that
-path and advance WP04: authoritative shoreline, stations, structures, marine
-zones, and beach-comparison layers with qualitative sheltering/orientation
-notes only.
+WP04 is now checkpointed in `25ece3ac0770b2fa01cac313c752a3fb074a8c5b`. It
+publishes the MGS historical shoreline subset, NWS ANZ154 polygon, coarse NOAA
+station references, and ten beach comparisons. It deliberately leaves
+structures, bathymetry and validated exposure unavailable.
+
+Exact next task: advance WP06 using the existing USGS Cornish path. Capture only
+station-identified level/discharge records, add hydrologic-lag context only when
+time and geography are compatible, and preserve explicit HTTP 403/unavailable
+states. Do not derive compound flood predictions.
 
 The durable WP02 library is `data/historical-storms.json`: four Portland
 8418150 event windows with observed water, hourly astronomical predictions,

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "campaign_id": "coastal-platform-2026-12-11-campaign-3",
-  "status": "active_wp03_wave_and_forecast_follow_on",
+  "status": "active_wp06_river_estuary_context",
   "started_at": "2026-12-11T18:41:00Z",
   "branch": "implementation/coastal-platform-campaign-3",
   "baseline": {
@@ -9,20 +9,21 @@
     "source_commit": "a36af1e2525da2c1089d32bb9549f03c06bd43cc",
     "production_boundary": "main and production services are unchanged"
   },
-  "latest_checkpoint": "96ddd2f2c39e32d855824886de6bb7e51ae9b1c4",
+  "latest_checkpoint": "25ece3ac0770b2fa01cac313c752a3fb074a8c5b",
   "active_execution_seconds": null,
   "measurement": "Wall-clock timestamps are recorded; a reliable cumulative active-tool counter is not exposed.",
   "completed": [
     "WP00 recovery, branch isolation, and Campaign II maturity/release review",
     "WP01 independent Coastal Intelligence Platform artifact, immutable local publication, two-region NOAA snapshot build, native wave guidance, isolated preferences, and browser evidence",
     "WP02 bounded historical storm library with NOAA CO-OPS water levels, hourly astronomical predictions, departures, pressure, wind where available, documented impacts, raw hashes, and explicit wave/river gaps",
-    "WP03 bounded NWS issued forecast archive with one new 16-point revision, deduplication/retention, explicit collecting verification status, and a source-native linear wave energy-density indicator"
+    "WP03 bounded NWS issued forecast archive with one new 16-point revision, deduplication/retention, explicit collecting verification status, and a source-native linear wave energy-density indicator",
+    "WP04 bounded geographic context with MGS historical shoreline features, NWS ANZ154 marine-zone geometry, coarse station references, ten beach comparisons, and explicit structure/bathymetry/exposure gaps"
   ],
-  "current_work_package": "WP03",
-  "current_task": "Investigate and implement the next safe authoritative wave acquisition path, while retaining the forecast archive compatibility gate",
-  "maturity_summary": {"M0": 0, "M1": 0, "M2": 1, "M3": 1, "M4": 2, "M5": 3, "M6": 2, "M7": 0, "M8": 0},
-  "next_executable_task": "Probe NDBC, NCEI, and NERACOOS alternatives again only through bounded authorized paths; if still blocked, advance WP04 authoritative GIS layers and beach comparison evidence. Continue collecting distinct NWS revisions and compatible observations without claiming accuracy.",
-  "implementation_commit": "96ddd2f2c39e32d855824886de6bb7e51ae9b1c4",
+  "current_work_package": "WP06",
+  "current_task": "Integrate bounded river and estuary context with hydrologic lag evidence, preserving unavailable states and no compound prediction",
+  "maturity_summary": {"M0": 0, "M1": 1, "M2": 1, "M3": 0, "M4": 2, "M5": 5, "M6": 3, "M7": 0, "M8": 0},
+  "next_executable_task": "Run the existing USGS Cornish source through the isolated artifact path; capture only station-identified discharge/level records, add lag-aware contextual comparisons if compatible, and retain explicit HTTP 403/unavailable if acquisition fails.",
+  "implementation_commit": "25ece3ac0770b2fa01cac313c752a3fb074a8c5b",
   "release_restrictions": {
     "production_allowed": false,
     "main_merge_allowed": false,
@@ -39,8 +40,9 @@
     "Portland thresholds remain scoped to station 8418150 and are not used for New Hampshire.",
     "Forecast accuracy and compound flooding remain unqualified until compatible repeated cohorts exist.",
     "The current archive contains one eligible NWS GYX/70,49 wave-height run and zero compatible observations; verification is collecting, not accurate.",
-    "Linear wave energy density is a bulk source-native Hs estimate in J/m², not nearshore energy flux, beach transformation, runup, or impact severity."
+    "Linear wave energy density is a bulk source-native Hs estimate in J/m², not nearshore energy flux, beach transformation, runup, or impact severity.",
+    "Geographic context includes four historical shoreline proxies and one official marine-zone polygon; structures, bathymetry and validated beach exposure remain unavailable."
   ],
-  "validation": {"focused_campaign3_tests": 29, "python_tests": 281, "node_tests": 256, "syntax": "passed", "sacocast_artifact": "passed", "platform_artifact": "passed at 390px and 1440px; 8 datasets; 90defa46c37aa789", "browser": {"platform_smoke": "passed; historical selector, forecast archive status, energy indicator and Portland identity verified", "known_external_blocks": "OSM/Leaflet tiles and EastCast initialization in managed environment"}},
-  "updated_at": "2026-12-11T19:46:57Z"
+  "validation": {"focused_campaign3_tests": 32, "python_tests": 281, "node_tests": 256, "syntax": "passed", "sacocast_artifact": "passed", "platform_artifact": "passed at 390px and 1440px; 9 datasets; f3190ea87734b883", "browser": {"platform_smoke": "passed; historical selector, forecast archive status, energy indicator, GIS context and Portland identity verified", "known_external_blocks": "OSM/Leaflet tiles and EastCast initialization in managed environment"}},
+  "updated_at": "2026-12-11T19:50:47Z"
 }

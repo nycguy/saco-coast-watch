@@ -56,3 +56,6 @@ inferred.
 The subsequent WP03 browser refresh also displayed the retained one-run issued
 forecast archive, `insufficient_sample` verification status, and the linear
 source-native wave energy-density status. No accuracy result was displayed.
+The WP04 refresh additionally displayed `10 beaches` and `4 historical
+shoreline features`; no exposure score, structure layer or bathymetric claim
+was shown.

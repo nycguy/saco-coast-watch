@@ -14,7 +14,7 @@ function updateDeliveryStatus(){
  node.textContent=published&&status.mode==='independent'?prefix+' · published '+published:prefix+(status.error?' · source timestamps remain authoritative':'');
  node.className='sub delivery-status '+(status.mode==='independent'?'delivery-ok':'delivery-degraded');
 }
-function updateNotice(){const missing=[];if(state.errors.observed)missing.push('live gauge');if(state.errors.predicted)missing.push('astronomical tide');if(state.errors.model)missing.push('model forecast');if(state.errors.alerts)missing.push('NWS alerts');if(state.errors.weatherObservation)missing.push('nearby measured weather');if(state.errors.weatherForecast)missing.push('coastal-point weather forecast');const recent=state.obs.at(-1);const age=recent?now()-recent.t:Infinity;const stale=!!recent&&(age>=45*60000||age< -10*60000);const node=$('notice');if(!missing.length&&!stale){node.classList.add('hidden');return;}node.classList.remove('hidden');const lines=[];if(missing.length)lines.push('Some live feeds are unavailable: '+missing.join(', ')+'. A dash means no data, not zero risk.');if(stale)lines.push('The most recent gauge reading is '+relative(recent.t)+'; treat it as stale.');lines.push('Open the official NOAA/NWS links below for current conditions.');$('noticeText').textContent=lines.join(' ');}
+function updateNotice(){const missing=[];if(state.errors.observed)missing.push('live gauge');if(state.errors.predicted)missing.push('astronomical tide');if(state.errors.model)missing.push('model forecast');if(state.errors.alerts)missing.push('NWS alerts');if(state.errors.weatherObservation)missing.push('nearby measured weather');if(state.errors.weatherForecast)missing.push('coastal-point weather forecast');const recent=state.obs.at(-1);const age=recent?now()-recent.t:Infinity;const stale=!!recent&&(age>=45*60000||age< -10*60000);const node=$('notice'),recovery=$('reloadPageBtn');if(!missing.length&&!stale){node.classList.add('hidden');if(recovery)recovery.hidden=true;return;}node.classList.remove('hidden');if(recovery)recovery.hidden=false;const lines=[];if(missing.length)lines.push('Some live feeds are unavailable: '+missing.join(', ')+'. A dash means no data, not zero risk.');if(stale)lines.push('The most recent gauge reading is '+relative(recent.t)+'; treat it as stale.');lines.push('Open the official NOAA/NWS links below for current conditions, or reload the page if this view does not recover.');$('noticeText').textContent=lines.join(' ');}
 function arrangeDashboard(){
  const main=document.querySelector('main.shell'),status=document.querySelector('.panel.status'),metrics=document.querySelector('.metrics'),campEllis=$('campEllisPanel'),chart=document.querySelector('.main-grid'),brief=document.querySelector('.coastal-briefing'),intel=document.querySelector('.coastal-intelligence'),history=$('eventHistoryPanel'),weather=document.querySelector('.weather-panel'),alerts=document.querySelector('.alertpanel'),hub=document.querySelector('.camera-hub'),tools=$('coastalToolsDetails');
  if(!main)return;
@@ -22,7 +22,7 @@ function arrangeDashboard(){
  const intro=document.querySelector('.intro'),notice=$('notice'),focus=$('stormModePanel'),timeline=$('impactTimelinePanel'),winter=$('winterWeatherPanel'),tropical=$('tropicalPanel');
  // Current conditions are the first substantive dashboard content. Keep
  // official alerts prominent, but after users can orient themselves.
- for(const section of [intro,notice,focus,timeline,winter,tropical,status,metrics,campEllis,brief,chart,intel,alerts,hub,weather,history,tools])if(section)main.append(section);
+ for(const section of [intro,notice,focus,timeline,winter,tropical,status,metrics,weather,campEllis,brief,chart,intel,alerts,hub,history,tools])if(section)main.append(section);
  const toolGrid=tools?.querySelector('.coastal-tools-grid');
  const groups=[['tideTools','Tides & Calendar',['.tablepanel','.calendar-panel']],['mapTools','Coastal Alert Map',['.coastal-map-panel']],['comparisonTools','January 2024 Gauge Reference',['.comparison-panel']],['sourceTools','Data Sources',['.sources']]];
  for(const [id,label,selectors] of groups){
@@ -77,7 +77,7 @@ function updateClock(){
  const availability=$('sourceAvailability');if(availability){availability.hidden=!extra.length||missing.length>0;availability.textContent='Some sources are unavailable or delayed. Check Data Sources for individual status.';}
 }
 
-function render(){renderSummary();renderHistoricalComparison();renderMarine();renderWeather();renderTable();renderCalendar();renderCoastalIntelligence();renderAlerts();renderChart();renderBriefing();renderHazards();renderCampEllisForecast();updateNotice();updateDeliveryStatus();updateClock();}
+function render(){renderSummary();renderHistoricalComparison();renderMarine();renderWeather();renderTable();renderCalendar();renderCoastalIntelligence();renderAlerts();renderChart();renderBriefing();renderHazards();renderCampEllisForecast();if(window.SacoCurrentConditions)window.SacoCurrentConditions.renderCurrentConditions();updateNotice();updateDeliveryStatus();updateClock();}
 async function load(){
 if(state.loading)return;state.loading=true;try{const {delivery}=await getPublicationModule();await delivery.refresh();}catch(_){/* Existing publication remains available and reports its age. */}state.lastAttempt=now();updateClock();const t=now(),start=ymd(t-3*86400000),end=ymd(t+4*86400000);
 const calls=[
@@ -96,7 +96,9 @@ $('exportBtn').addEventListener('click',exportCSV);
 $('briefOpen').addEventListener('click',()=>{const d=$('briefingDialog');if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');});
 $('briefClose').addEventListener('click',()=>$('briefingDialog').close());
 $('briefingDialog').addEventListener('click',e=>{if(e.target===$('briefingDialog'))$('briefingDialog').close();});
-$('refreshBtn').addEventListener('click',()=>window.location.reload());
+async function refreshInPlace(){const button=$('refreshBtn');if(state.loading)return;button.disabled=true;button.textContent='Refreshing…';button.setAttribute('aria-busy','true');const status=$('syncTime');if(status)status.textContent='Refreshing verified data';try{await load();}finally{button.disabled=false;button.textContent='↻ Refresh';button.removeAttribute('aria-busy');updateClock();}}
+$('refreshBtn').addEventListener('click',refreshInPlace);
+$('reloadPageBtn').addEventListener('click',()=>window.location.reload());
 document.querySelectorAll('[data-days]').forEach(btn=>btn.addEventListener('click',()=>{state.days=Number(btn.dataset.days);document.querySelectorAll('[data-days]').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn));});render();}));
 $('showFlood').addEventListener('change',e=>{state.showFlood=e.target.checked;renderChart();});$('showModel').addEventListener('change',e=>{state.showModel=e.target.checked;renderChart();});
 arrangeDashboard();

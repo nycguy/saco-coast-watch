@@ -387,7 +387,7 @@ def assert_common(page):
     event_detail=page.locator("#briefFullEvent").text_content() or ""
     assert "Other active hazards: High Surf / Wave Impact" in event_detail
     assert "Coastal Storm: Elevated · Approaching." not in event_detail
-    assert "What Changed Versus ~24 Hours Ago" in dialog.inner_text()
+    assert "Compared With 24 Hours Ago" in dialog.inner_text()
     assert "Next 72 Hours" in dialog.inner_text()
     assert "NDBC 44007 wave observation: no current value" in page.locator("#briefDataAvailability").inner_text()
     assert "does not mean conditions are safe" in page.locator("#briefDataAvailability").inner_text()

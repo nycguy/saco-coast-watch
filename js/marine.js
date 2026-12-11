@@ -41,7 +41,7 @@ function renderMarine(){
   if(id==='44007'){
    const values={marine44007Wave:Number.isFinite(wave)?wave.toFixed(1)+' ft':null,marine44007Period:Number.isFinite(period)?period.toFixed(0)+' s':null,marine44007WaveDirection:Number.isFinite(waveDirection)?windCompass(waveDirection)+' · '+Math.round(waveDirection)+'°':null,marine44007Pressure:Number.isFinite(pressure)?pressure.toFixed(1)+' mb':null,marine44007PressureTrend:Number.isFinite(pressureTrend)?(pressureTrend>=0?'+':'')+pressureTrend.toFixed(1)+' mb / 3h':null,marine44007WaterTemp:Number.isFinite(waterTemp)?waterTemp.toFixed(1)+' °F':null};
    for(const [nodeId,value] of Object.entries(values)){marineText(nodeId,value||'');const node=$(nodeId);if(node?.parentElement)node.parentElement.hidden=!value;}
-   const secondary=$('marine44007Secondary');if(secondary)secondary.hidden=!Object.values(values).some(Boolean);
+   const secondary=$('marine44007Secondary');if(secondary)secondary.hidden=!Number.isFinite(pressure)&&!Number.isFinite(pressureTrend);
   }
  }
  const observations=$('marineObservations'),grid=$('marineWindGrid'),hasMarine=visibleStations>0;

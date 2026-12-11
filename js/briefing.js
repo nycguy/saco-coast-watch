@@ -80,6 +80,7 @@ function renderBriefing(){
  $('briefPast').textContent=b.past_24h?.dashboard_text||b.past_24h?.text||'Past-24-hour summary unavailable.';
  $('briefChange').textContent=b.forecast_change_24h?.dashboard_text||b.forecast_change_24h?.text||'A fixed-window forecast comparison is unavailable.';
  $('briefNext').textContent=b.next_24h?.dashboard_text||b.next_24h?.text||'Next-24-hour guidance unavailable.';
+ $('brief72').textContent=b.next_72h?.dashboard_text||b.next_72h?.text||'Next-72-hour guidance unavailable.';
  $('briefPulse').textContent=b.local_pulse?.dashboard_summary||b.local_pulse?.summary||'No weather-related local reports are available.';
  const generated=Date.parse(b.generated_at||'');
  $('briefUpdated').textContent=Number.isFinite(generated)?'Updated '+dayTime(generated)+' ET':'Updated recently';

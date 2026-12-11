@@ -60,7 +60,7 @@ Seven source-backed event dossiers are searchable. Portland gauge evidence is no
 
 ## TEST RESULTS
 
-Current-head deterministic validation passed 263 Python tests, 33 Node test files, syntax checks and assembled-artifact checks. The sandbox again blocked the local HTTP listener, so the current head did not rerun browser smoke; the preceding interval-checkpoint evidence passed map/tide/briefing/coastal-intelligence/EastCast/alerts/push/location browser smoke at six responsive widths. This is Chromium-managed validation, not physical iPhone Safari or VoiceOver verification.
+Current-head deterministic validation passed 264 Python tests, 33 Node test files, syntax checks and assembled-artifact checks. The final scientific integrity fix also has a passing circular-direction regression. The sandbox again blocked the local HTTP listener, so the current head did not rerun browser smoke; the preceding interval-checkpoint evidence passed map/tide/briefing/coastal-intelligence/EastCast/alerts/push/location browser smoke at six responsive widths. This is Chromium-managed validation, not physical iPhone Safari or VoiceOver verification.
 
 ## RESOURCE SUSTAINABILITY
 

@@ -108,7 +108,7 @@ function renderCoastalWaveGuidance(forecast) {
     const change = lane.endpoint_change;
     if (change) {
       const suffix = document.createElement('small');
-      suffix.textContent = change.status === 'available' ? ` · endpoint change ${change.direction} across ${change.sample_count} native intervals` : ' · endpoint change unavailable: insufficient native intervals';
+      suffix.textContent = change.status === 'available' ? ` · endpoint change ${change.direction} across ${change.sample_count} native intervals` : change.status === 'insufficient_sample' ? ' · endpoint change unavailable: insufficient native intervals' : ' · endpoint change unavailable: direction is circular or native values are incomplete';
       heading.append(suffix);
     }
     article.append(heading);

@@ -96,6 +96,13 @@ def endpoint_change(points: list[dict], unit: str) -> dict:
     This is a display aid, not a fitted trend or a prediction.  The tolerances
     keep tiny representation changes from being presented as meaningful.
     """
+    if unit == "deg":
+        return {
+            "status": "not_applicable",
+            "direction": "unavailable",
+            "sample_count": len(points),
+            "method": "Direction is circular; no linear endpoint change is inferred from degrees.",
+        }
     if len(points) < 2:
         return {
             "status": "insufficient_sample",
@@ -112,7 +119,7 @@ def endpoint_change(points: list[dict], unit: str) -> dict:
             "sample_count": len(points),
             "method": "Native values are incomplete; no trend is inferred.",
         }
-    epsilon = {"m": 0.05, "s": 0.5, "deg": 10}.get(unit, 0.01)
+    epsilon = {"m": 0.05, "s": 0.5}.get(unit, 0.01)
     delta = round(last - first, 4)
     direction = "rising" if delta > epsilon else "falling" if delta < -epsilon else "steady"
     return {

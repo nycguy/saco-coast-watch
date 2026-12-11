@@ -65,6 +65,21 @@ class WaveIntelligenceTests(unittest.TestCase):
         document["properties"]["waveDirection"] = {"uom": "wmoUnit:degree_(angle)", "values": [{"validTime": "2026-12-11T10:00:00Z/PT4H", "value": 361}]}
         self.assertEqual(MOD.parse(document, NOW)["status"], "unavailable")
 
+    def test_direction_is_not_summarized_as_linear_endpoint_change(self):
+        document = grid()
+        document["properties"]["waveDirection"] = {
+            "uom": "wmoUnit:degree_(angle)",
+            "values": [
+                {"validTime": "2026-12-11T10:00:00Z/PT4H", "value": 350},
+                {"validTime": "2026-12-11T14:00:00Z/PT4H", "value": 10},
+            ],
+        }
+        result = MOD.parse(document, NOW)
+        direction = next(lane for lane in result["lanes"] if lane["id"] == "wave_direction")
+        self.assertEqual(direction["endpoint_change"]["status"], "not_applicable")
+        self.assertEqual(direction["endpoint_change"]["direction"], "unavailable")
+        self.assertIn("circular", direction["endpoint_change"]["method"])
+
     def test_missing_directional_and_partition_fields_are_explicit(self):
         document = grid()
         document["properties"].pop("wavePeriod2")

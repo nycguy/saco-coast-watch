@@ -64,6 +64,22 @@ flooding without validated local data and calibration.
 
 ## Cost and release
 
-Target recurring cost remains `$0`. The branch is not release-ready until WP9
-challenge review is complete and all feasible packages are separately
-authorized after operational acceptance.
+Target recurring cost remains `$0`. The development campaign is complete, but
+the branch is not release-ready until the protected operational acceptance
+cohort passes and the owner separately authorizes release.
+
+## What users will notice in the next functional release
+
+- A source-aware Coastal Intelligence area that separates offshore buoy
+  observations, regional wave guidance, Camp Ellis total-water guidance and
+  qualitative beach-setting context.
+- Fixed 24-hour and 72-hour outlook windows with explicit overlapping-driver
+  periods, without inventing a composite risk score.
+- Upstream Saco River context, a searchable sourced storm library and clearer
+  distinctions between observations, forecasts and historical reports.
+- Progressive disclosures, persistent local camera selection, clearer
+  unavailable states and bounded mobile payloads.
+
+The release candidate is not live. These changes become user-visible only
+after the operational acceptance cohort passes and the owner authorizes the
+documented release procedure.

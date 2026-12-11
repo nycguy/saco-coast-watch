@@ -1,19 +1,21 @@
 # SacoCast 12-hour campaign resume
 
-Last checkpoint: WP9 challenge review and stretch resource guard are implemented; final validation is next.
+Last checkpoint: WP9 challenge review, stretch resource guard and final validation are complete on the pushed candidate.
 Branch: `implementation/sacocast-12h-campaign`  
 Baseline: `4919a3a3ba717180393fc8bb52fe6a90dc0936e0`
 
 ## Exact next executable task
 
-Run the complete local suite and assembled-artifact checks after the stretch
-mobile payload guard. Record the final campaign checkpoint and release
-readiness. Do not merge or deploy while the operational acceptance cohort is
-active. If the execution budget remains, review additional bounded resilience
-or documentation improvements without changing production delivery.
+The development campaign is complete and release-blocked. Do not merge or
+deploy while the operational acceptance cohort is active. After
+`2026-12-13T02:00:52Z`, independently verify the cohort, confirm the current
+main baseline, obtain separate owner authorization, reconcile this branch,
+rerun the full suite, and follow the exact procedure in
+`docs/campaign-12h/RELEASE-READINESS.md`.
 
 WP8 evidence: `docs/checkpoints/2026-12-11-uiux-review.md`.
 WP9 and stretch evidence: `docs/checkpoints/2026-12-11-resource-guard.md`.
+Final candidate validation: `/tmp/sacocast-campaign-final.log`.
 
 ## Recovery rules
 

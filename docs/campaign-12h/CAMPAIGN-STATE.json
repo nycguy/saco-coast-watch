@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "campaign_id": "sacocast-12h-2026-12-11",
-  "status": "active_stretch",
+  "status": "complete_development_blocked_release",
   "branch": "implementation/sacocast-12h-campaign",
   "baseline": {
     "remote_branch": "origin/implementation/sacocast-s2a-location-marine",
@@ -15,11 +15,11 @@
     "status": "unique_validated_package_pending_integration"
   },
   "inherited_completed_packages": ["Sprint 1 discovery and clarity", "Sprint 2A location and marine profiles"],
-  "completed_packages": ["CI-INTEGRATE", "WP1", "WP2", "WP3", "WP4", "WP5", "WP6", "WP7", "WP8", "WP9"],
-  "current_work_package": "STRETCH",
-  "current_task": "Rerun complete candidate validation after the mobile payload resource guard and reconcile final release readiness",
-  "next_work_package": "STRETCH",
-  "next_task": "Run full validation, record final checkpoint and preserve exact post-acceptance release procedure; do not merge or deploy during active acceptance",
+  "completed_packages": ["CI-INTEGRATE", "WP1", "WP2", "WP3", "WP4", "WP5", "WP6", "WP7", "WP8", "WP9", "STRETCH"],
+  "current_work_package": "RELEASE-GATE",
+  "current_task": "Await the protected operational acceptance completion and separate owner authorization; no development work remains required for this campaign",
+  "next_work_package": "RELEASE-GATE",
+  "next_task": "After 2026-12-13T02:00:52Z, independently verify the cohort, reconcile with current main, obtain owner authorization, rerun validation, then use the documented release workflow and live verification",
   "deployment": {
     "production_allowed": false,
     "main_merge_allowed": false,
@@ -35,9 +35,11 @@
     "initialized_at": "2026-12-11T03:54:27Z",
     "commit": "52735d61cd2445f42ec2d014efa416469827e682",
     "pushed": true,
-    "tests": ["239 Python passed", "255 Node/Worker/alert passed", "syntax passed", "artifact passed", "full Chromium browser suite passed", "coastal-intelligence 390/1440 passed including optional grid and map-context panels", "location/marine six-width suite passed", "WP4 focused archive-health tests passed", "WP4 integrated validation passed with assembled artifact and all browser suites", "WP5 focused wave-intelligence tests passed", "WP5 integrated validation passed with assembled artifact and all browser suites", "WP6 focused map-layer tests passed", "WP6 integrated validation passed with assembled artifact and all browser suites", "WP7 camera preference persistence passed in desktop/mobile tide smoke", "WP7 integrated validation passed with assembled artifact and all browser suites"],
+    "tests": ["239 Python passed", "255 Node/Worker/alert passed", "syntax passed", "artifact passed", "full Chromium browser suite passed", "coastal-intelligence 390/1440 passed including optional grid and map-context panels", "location/marine six-width suite passed", "WP4 focused archive-health tests passed", "WP4 integrated validation passed with assembled artifact and all browser suites", "WP5 focused wave-intelligence tests passed", "WP5 integrated validation passed with assembled artifact and all browser suites", "WP6 focused map-layer tests passed", "WP6 integrated validation passed with assembled artifact and all browser suites", "WP7 camera preference persistence passed in desktop/mobile tide smoke", "WP7 integrated validation passed with assembled artifact and all browser suites", "WP8 six-width UI/accessibility and rendered screenshot review passed", "WP9 challenge review passed", "STRETCH resource guard focused tests passed", "final b26dbfa2 full validation passed"],
     "screenshots": ["/tmp/sacocast-coastal-intelligence/coastal-intelligence-390.png", "/tmp/sacocast-coastal-intelligence/coastal-intelligence-1440.png"],
     "release_ready": false,
-    "wp8_review": "Passed isolated browser/render review; no evidence-backed code remediation required; physical iPhone Safari/VoiceOver remains outstanding"
+    "wp8_review": "Passed isolated browser/render review; no evidence-backed code remediation required; physical iPhone Safari/VoiceOver remains outstanding",
+    "final_validation_log": "/tmp/sacocast-campaign-final.log",
+    "release_blocker": "Protected 72-hour operational cohort and separate owner authorization; earliest cohort completion is 2026-12-13T02:00:52Z"
   }
 }

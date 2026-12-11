@@ -133,6 +133,11 @@ def build(output: Path, *, offline: bool = False, now: dt.datetime | None = None
     wave_path.write_text(json.dumps(guidance, indent=2) + "\n", encoding="utf-8")
     source_register = {"schema_version": 1, "generated_at": iso(now), "sources": [{"provider": "NOAA CO-OPS", "role": "water-level observation", "url": COOPS_BASE, "datum": "MLLW"}, {"provider": "NOAA NDBC", "role": "offshore spectral/wave observation", "url": NDBC_BASE}, {"provider": "National Weather Service", "role": "native coastal-grid wave guidance", "url": NWS_GRID}], "limitations": ["Observations and model guidance remain separate roles.", "Missing data is unavailable, not zero hazard."]}
     (output / "data/source-register.json").write_text(json.dumps(source_register, indent=2) + "\n", encoding="utf-8")
+    history_source = ROOT / "data/historical-storms.json"
+    if history_source.is_file():
+        shutil.copy2(history_source, output / "data/historical-storms.json")
+    else:
+        (output / "data/historical-storms.json").write_text(json.dumps({"schema_version": 1, "library_id": "coastal-storm-observations-v1", "generated_at": iso(now), "events": [], "status": "unavailable", "limitation": "No bounded historical storm capture has been published."}, indent=2) + "\n", encoding="utf-8")
     for region in registry["regions"]:
         snapshot = {"schema_version": 1, "region_id": region["id"], "retrieved_at": iso(now), "water_level": coops_snapshot(region, now, offline=offline), "wave": ndbc_snapshot(region, now, offline=offline), "limitations": region["limitations"]}
         (output / f"data/regions/{region['id']}.json").write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8")

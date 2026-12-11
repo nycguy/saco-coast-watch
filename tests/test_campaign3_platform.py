@@ -30,7 +30,7 @@ class Campaign3PlatformTests(unittest.TestCase):
             self.assertEqual(manifest["release_boundary"], "development-only; no production target")
             for relative in ("index.html", "manifest.webmanifest", "push-sw.js", "data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/source-register.json"):
                 self.assertTrue((output / relative).is_file(), relative)
-            for relative in ("data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/source-register.json"):
+            for relative in ("data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/source-register.json", "data/historical-storms.json"):
                 self.assertIn(relative, manifest["datasets"], relative)
             saco = json.loads((output / "data/regions/saco-bay.json").read_text(encoding="utf-8"))
             self.assertEqual(saco["water_level"]["status"], "unavailable")
@@ -44,6 +44,18 @@ class Campaign3PlatformTests(unittest.TestCase):
             for relative, metadata in manifest["datasets"].items():
                 actual = hashlib.sha256((output / relative).read_bytes()).hexdigest()
                 self.assertEqual(actual, metadata["sha256"], relative)
+
+    def test_historical_library_keeps_real_events_and_unavailable_roles_separate(self):
+        library = json.loads((ROOT / "data/historical-storms.json").read_text(encoding="utf-8"))
+        self.assertEqual({event["id"] for event in library["events"]}, {"portland-2018-01-coastal-flood", "portland-2022-12-coastal-storm", "portland-2024-01-10-coastal-storm", "portland-2024-01-13-coastal-storm"})
+        for event in library["events"]:
+            self.assertGreater(len(event["water_level"]), 100)
+            self.assertGreater(len(event["astronomical_tide"]), 50)
+            self.assertEqual(len(event["departure"]), len(event["water_level"]))
+            self.assertGreater(len(event["air_pressure"]), 100)
+            self.assertIn(event["wave"]["status"], {"unavailable", "missing"})
+            self.assertIn(event["river"]["status"], {"unavailable", "missing"})
+            self.assertTrue(event["documented_impacts"])
 
     def test_ndbc_parser_preserves_swell_and_direction_roles(self):
         region = {"marine": {"station": "44013"}}

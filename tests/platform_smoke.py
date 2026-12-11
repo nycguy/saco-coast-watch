@@ -24,6 +24,9 @@ def main() -> int:
         assert page.locator("h1").inner_text() == "Coastal Intelligence Platform"
         assert page.locator("#integrityStatus").inner_text() == "Verified publication"
         assert page.locator("#historyStatus").inner_text() == "240 observations"
+        assert page.locator("#stormsStatus").inner_text() == "4 events"
+        assert "January 2018 Coastal Flood" in page.locator("#stormSelect").inner_text()
+        assert "Portland gauge 8418150" in page.locator("#stormSummary").inner_text()
         assert page.locator("#waveValue").inner_text() == "Unavailable"
         assert "2 independently failed source dataset(s)" in page.locator("#sourceRegister").inner_text()
         assert page.locator("#regionSelect option").count() == 2

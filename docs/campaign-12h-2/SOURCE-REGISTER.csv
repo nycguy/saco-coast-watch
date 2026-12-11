@@ -1,0 +1,10 @@
+source_id,provider,endpoint_or_reference,role,observed_status,geography,units_or_datum,limitation,next_validation
+COOPS_PORTLAND,NOAA CO-OPS,https://api.tidesandcurrents.noaa.gov/api/prod/datagetter,observation/prediction,accepted,Portland gauge,ft MLLW,thresholds do not transfer to beaches,WP02 fixed-window pair tests
+NDBC_44007,NOAA NDBC,https://www.ndbc.noaa.gov/station_page.php?station=44007,offshore observation,accepted,offshore buoy,native buoy units,not beach breaking wave,WP05 freshness and trend
+NWS_GYX_GRID,National Weather Service,https://api.weather.gov/gridpoints/GYX/70,49,official model guidance,conditionally accepted,Saco Bay coastal grid,m/s or seconds per field,partial fields and not beach forecast,WP01/05 source recheck
+NWS_RR9,NWS Gray,https://forecast.weather.gov/product.php?issuedby=GYX&product=RR9&site=GYX,official point forecast,accepted conditionally,Camp Ellis,ft MLLW,total water with no decomposition,WP01 capture
+NWS_CWF,NWS Gray,https://api.weather.gov/products/types/CWF/locations/GYX/latest,regional marine text,accepted conditionally,ANZ154,native regional zone not individual beach,WP05
+USGS_CORNISH,USGS OGC,https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items,upstream observation,conditional,Saco River at Cornish,ft3/s and station-gage ft,not estuary or Camp Ellis forecast,WP07 repeated acquisition
+NCEI_STORM_EVENTS,NOAA NCEI,https://www.ncei.noaa.gov/stormevents/,historical official report,conditional,Southern Maine,source-native narrative,regional reports are not local measurements,WP03 event expansion
+MGS_SHORELINE,Maine Geological Survey,https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/MGS_Beach_Mapping/FeatureServer,historical shoreline proxy,conditional,Maine coast,GeoJSON/EPSG:4326 when requested,survey date and terms remain attached,WP04
+USGS_3DEP,USGS National Map,https://tnmaccess.nationalmap.gov/api/v1/products,terrain metadata,conditional,Saco Bay bbox,vertical reference pending,not a flood model,WP04

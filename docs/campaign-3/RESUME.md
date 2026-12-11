@@ -150,8 +150,9 @@ operational, do not publish raw files, and do not apply Portland thresholds to
 Camp Ellis.
 
 WP18 continuation is now checkpointed at `a23870238286f8696ddfa48dfc1c08af5e06435a`.
-The UNE portal and Box remain blocked in the managed runtime and UNE permissions
-remain unverified. A separate approved public web-fetch path reached the USGS
+The UNE portal and Box remain blocked in the managed runtime; official Box share
+variants also returned `empty_content`, and UNE permissions remain unverified.
+A separate approved public web-fetch path reached the USGS
 Camp Ellis page and documented OGC API: station metadata and ten actual
 parameter-00065, statistic-00011, six-minute, `ft`, Provisional observations
 were captured in `data/usgs-camp-ellis.json`. The sample retains coordinates,

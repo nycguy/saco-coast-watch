@@ -38,8 +38,14 @@ retry loop was used. The USGS OGC request was a separate bounded public-web
 retrieval, not a bypass of the managed runtime tunnel.
 
 `UNE-ACQUISITION-MANIFEST.json` is the durable acquisition record. It records
-zero acquired files and does not reinterpret the owner-supplied inventory count
+zero acquired UNE files; the separate bounded USGS partner evidence is counted
+explicitly and is not used to reinterpret the owner-supplied UNE inventory count
 as observations.
+
+The portal-linked official Box variants `https://une.box.com/s/...` and
+`https://app.box.com/s/...` were also checked through the public web-fetch path;
+both returned `empty_content`. No authentication, undocumented download URL,
+or access-control bypass was attempted, and no Box file was acquired.
 
 ## Permissions status
 

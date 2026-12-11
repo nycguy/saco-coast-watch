@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Match issued forecast points with compatible observations.
+
+The result always reports coverage. Metrics are tagged exploratory until a
+predeclared independent-day threshold is met; no statistic is an operational
+accuracy claim by itself.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import math
+from collections import defaultdict
+
+UTC = dt.timezone.utc
+LEAD_BINS = ((0, 6), (6, 12), (12, 24), (24, 48), (48, 72), (72, 10_000))
+
+
+def parse_time(value):
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        value = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return value.astimezone(UTC) if value.tzinfo else None
+
+
+def lead_bin(hours: float) -> str:
+    for lower, upper in LEAD_BINS:
+        if lower <= hours < upper:
+            return f"{lower}-{upper if upper < 10000 else '+'}h"
+    return "unavailable"
+
+
+def compatible(forecast: dict, observation: dict) -> tuple[bool, str]:
+    for field in ("geographic_id", "variable", "unit", "vertical_datum"):
+        if forecast.get(field) != observation.get(field):
+            return False, f"{field}_mismatch"
+    if observation.get("quality_status") in {"bad", "reject", "missing"}:
+        return False, "observation_quality_excluded"
+    return True, "compatible"
+
+
+def _metrics(pairs: list[dict]) -> dict:
+    errors = [pair["forecast_value"] - pair["observation_value"] for pair in pairs]
+    absolute = [abs(error) for error in errors]
+    return {"sample_count": len(pairs), "mae": round(sum(absolute) / len(absolute), 6), "rmse": round(math.sqrt(sum(error * error for error in errors) / len(errors)), 6), "mean_bias": round(sum(errors) / len(errors), 6)} if pairs else {"sample_count": 0, "mae": None, "rmse": None, "mean_bias": None}
+
+
+def verify(forecasts: list[dict], observations: list[dict], *, tolerance_minutes: int = 5, minimum_independent_days: int = 30) -> dict:
+    by_key = defaultdict(list)
+    for observation in observations if isinstance(observations, list) else []:
+        observed_at = parse_time(observation.get("observed_at")) if isinstance(observation, dict) else None
+        if observed_at:
+            by_key[(observation.get("geographic_id"), observation.get("variable"), observation.get("unit"), observation.get("vertical_datum"))].append((observed_at, observation))
+    pairs, rejection_counts = [], defaultdict(int)
+    seen = set()
+    eligible_runs = 0
+    for run in forecasts if isinstance(forecasts, list) else []:
+        issued = parse_time(run.get("issued_at"))
+        if not issued or run.get("capture_kind") != "realtime":
+            rejection_counts["run_not_operationally_eligible"] += 1
+            continue
+        eligible_runs += 1
+        key = (run.get("geographic_id"), run.get("variable"), run.get("unit"), run.get("vertical_datum"))
+        for point in run.get("points") or []:
+            valid_at = parse_time(point.get("valid_at"))
+            forecast_value = point.get("value")
+            if not valid_at or not isinstance(forecast_value, (int, float)) or not math.isfinite(forecast_value):
+                rejection_counts["invalid_forecast_point"] += 1
+                continue
+            candidates = [(at, item) for at, item in by_key.get(key, []) if abs((at - valid_at).total_seconds()) <= tolerance_minutes * 60]
+            if not candidates:
+                rejection_counts["missing_observation"] += 1
+                continue
+            observed_at, observation = min(candidates, key=lambda candidate: abs((candidate[0] - valid_at).total_seconds()))
+            ok, reason = compatible(run, observation)
+            if not ok:
+                rejection_counts[reason] += 1
+                continue
+            pair_key = (run.get("product_id"), run.get("run_id"), valid_at.isoformat(), observation.get("station_id"))
+            if pair_key in seen:
+                rejection_counts["duplicate_pair"] += 1
+                continue
+            seen.add(pair_key)
+            lead_hours = (valid_at - issued).total_seconds() / 3600
+            if lead_hours < 0:
+                rejection_counts["negative_lead"] += 1
+                continue
+            pairs.append({"run_id": run.get("run_id"), "product_id": run.get("product_id"), "issued_at": issued.isoformat().replace("+00:00", "Z"), "valid_at": valid_at.isoformat().replace("+00:00", "Z"), "observed_at": observed_at.isoformat().replace("+00:00", "Z"), "lead_hours": round(lead_hours, 3), "lead_bin": lead_bin(lead_hours), "forecast_value": float(forecast_value), "observation_value": float(observation.get("value")), "station_id": observation.get("station_id")})
+    by_bin = {}
+    for label in sorted({pair["lead_bin"] for pair in pairs}):
+        by_bin[label] = _metrics([pair for pair in pairs if pair["lead_bin"] == label])
+    independent_days = len({pair["valid_at"][:10] for pair in pairs})
+    overall = _metrics(pairs)
+    qualification = "insufficient_sample" if independent_days < minimum_independent_days else "exploratory_review_required"
+    return {"schema_version": 1, "status": "available" if pairs else "collecting", "display_status": qualification, "coverage": {"forecast_run_count": len(forecasts) if isinstance(forecasts, list) else 0, "eligible_run_count": eligible_runs, "observation_count": len(observations) if isinstance(observations, list) else 0, "matched_pair_count": len(pairs), "independent_day_count": independent_days, "rejection_counts": dict(sorted(rejection_counts.items()))}, "metrics": {"overall": overall, "by_lead_bin": by_bin}, "pairs": pairs, "limitations": "Pairs require matching geography, variable, unit, vertical datum and quality. Exploratory metrics are not operational forecast accuracy; serial hourly pairs are not independent samples."}

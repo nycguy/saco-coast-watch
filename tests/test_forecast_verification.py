@@ -1,0 +1,29 @@
+import unittest
+
+from scripts.forecast_verification import verify
+
+
+class ForecastVerificationTests(unittest.TestCase):
+    def setUp(self):
+        self.run = {"product_id": "nws", "run_id": "nws:1", "capture_kind": "realtime", "issued_at": "2026-12-11T00:00:00Z", "geographic_id": "portland", "variable": "water_level", "unit": "ft", "vertical_datum": "MLLW", "points": [{"valid_at": "2026-12-11T06:00:00Z", "value": 12.0}, {"valid_at": "2026-12-11T12:00:00Z", "value": 13.0}]}
+        self.observations = [{"station_id": "8418150", "geographic_id": "portland", "variable": "water_level", "unit": "ft", "vertical_datum": "MLLW", "observed_at": "2026-12-11T06:00:00Z", "value": 11.5, "quality_status": "verified"}, {"station_id": "8418150", "geographic_id": "portland", "variable": "water_level", "unit": "ft", "vertical_datum": "MLLW", "observed_at": "2026-12-11T12:00:00Z", "value": 12.5, "quality_status": "verified"}]
+
+    def test_matches_compatible_pairs_and_reports_weak_sample(self):
+        result = verify([self.run], self.observations, minimum_independent_days=30)
+        self.assertEqual(result["coverage"]["matched_pair_count"], 2)
+        self.assertEqual(result["metrics"]["overall"]["mae"], 0.5)
+        self.assertEqual(result["display_status"], "insufficient_sample")
+
+    def test_datum_and_geography_mismatches_are_not_matched(self):
+        bad = [{**self.observations[0], "vertical_datum": "NAVD88"}, {**self.observations[1], "geographic_id": "camp-ellis"}]
+        result = verify([self.run], bad)
+        self.assertEqual(result["coverage"]["matched_pair_count"], 0)
+        self.assertEqual(result["status"], "collecting")
+
+    def test_non_realtime_runs_are_excluded(self):
+        result = verify([{**self.run, "capture_kind": "retrospective_archive"}], self.observations)
+        self.assertEqual(result["coverage"]["eligible_run_count"], 0)
+        self.assertIn("run_not_operationally_eligible", result["coverage"]["rejection_counts"])
+
+
+if __name__ == "__main__": unittest.main()

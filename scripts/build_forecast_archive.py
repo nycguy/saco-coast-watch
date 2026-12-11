@@ -75,7 +75,7 @@ def validate_run(run, now=None):
     points = run.get("points")
     if not isinstance(points, list) or not points:
         return {"status": "invalid", "reason": "forecast points are missing"}
-    seen = set(); valid_points = 0; first_valid = None; last_valid = None
+    seen = set(); valid_points = 0; first_valid = None; last_valid = None; preissuance_points = 0
     for point in points:
         if not isinstance(point, dict) or not isinstance(point.get("quality_flags"), list):
             return {"status": "invalid", "reason": "point quality flags are invalid"}
@@ -85,6 +85,8 @@ def validate_run(run, now=None):
         if valid_at in seen:
             return {"status": "invalid", "reason": "duplicate valid timestamp in run"}
         seen.add(valid_at); valid_points += 1
+        if valid_at < times["issued_at"]:
+            preissuance_points += 1
         first_valid = valid_at if first_valid is None or valid_at < first_valid else first_valid
         last_valid = valid_at if last_valid is None or valid_at > last_valid else last_valid
     if last_valid < times["issued_at"]:
@@ -94,6 +96,7 @@ def validate_run(run, now=None):
     operational_eligible = not late and not retrospective
     reasons = []
     if late: reasons.append("first capture is after first valid forecast point")
+    if preissuance_points: reasons.append("source response contains points before issuance; retained but not eligible")
     if retrospective: reasons.append("retrospective archive is not an operational cohort")
     return {
         "status": "valid",
@@ -103,6 +106,7 @@ def validate_run(run, now=None):
         "first_valid_at": first_valid.isoformat().replace("+00:00", "Z"),
         "last_valid_at": last_valid.isoformat().replace("+00:00", "Z"),
         "point_count": valid_points,
+        "preissuance_point_count": preissuance_points,
         "bytes": canonical_bytes(run),
         "capture_kind": run["capture_kind"],
         "late": late,

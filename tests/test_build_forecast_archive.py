@@ -50,6 +50,14 @@ class ForecastArchiveTests(unittest.TestCase):
         self.assertFalse(late["operational_eligible"])
         self.assertTrue(late["late"])
 
+    def test_points_before_issuance_are_retained_but_ineligible(self):
+        preissuance = run()
+        preissuance["points"][0]["valid_at"] = "2026-12-10T23:00:00Z"
+        result = MOD.validate_run(preissuance, NOW)
+        self.assertEqual(result["preissuance_point_count"], 1)
+        self.assertFalse(result["operational_eligible"])
+        self.assertIn("before issuance", " ".join(result["eligibility_reasons"]))
+
     def test_invalid_horizon_and_missing_points_fail_closed(self):
         old = run(issued="2026-12-11T03:00:00Z")
         self.assertIn("precede issuance", MOD.validate_run(old, NOW)["reason"])

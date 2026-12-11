@@ -31,7 +31,7 @@ These changes are on the cumulative Campaign II branch only. They are not deploy
 
 ## WHAT STILL REQUIRES ADDITIONAL SCIENTIFIC VALIDATION
 
-Interval-aware forecast verification, explicit revision history, station/source identity matching, uncertainty reporting, independent historical raw-response retention, beach-specific wave transformation, shoreline curvature/orientation validation, river travel-time and tidal-lag analysis, and any quantitative compound-flood relationship.
+Explicit forecast revision history, station/source identity matching, uncertainty reporting, independent historical raw-response retention, a real forecast/observation cohort, beach-specific wave transformation, shoreline curvature/orientation validation, river travel-time and tidal-lag analysis, and any quantitative compound-flood relationship. Native forecast intervals are now preserved and used for in-interval matching.
 
 ## MATURITY MATRIX
 
@@ -73,7 +73,7 @@ The protected 72-hour operational acceptance cohort remains active until earlies
 ## COMMITS AND LINKS
 
 - Campaign branch: [implementation/sacocast-12h-campaign-2](https://github.com/nycguy/saco-coast-watch/tree/implementation/sacocast-12h-campaign-2)
-- Latest implementation checkpoint: `da61ced5`
+- Latest implementation checkpoint: `d5e1b9be`
 - Prior durable campaign checkpoint: `d9de428a`
 - [Campaign state](https://github.com/nycguy/saco-coast-watch/blob/implementation/sacocast-12h-campaign-2/docs/campaign-12h-2/CAMPAIGN-STATE.json)
 - [Resume instructions](https://github.com/nycguy/saco-coast-watch/blob/implementation/sacocast-12h-campaign-2/docs/campaign-12h-2/RESUME.md)

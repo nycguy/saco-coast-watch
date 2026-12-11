@@ -40,6 +40,10 @@ def main() -> int:
         assert page.locator("#waveValue").inner_text() == "Unavailable"
         assert "3 independently failed source dataset(s)" in page.locator("#sourceRegister").inner_text()
         assert page.locator("#regionSelect option").count() == 3
+        page.route("**/data/publication-manifest.json", lambda route: route.fulfill(status=503, body="unavailable"))
+        page.reload(wait_until="networkidle", timeout=45000)
+        assert page.locator("#integrityStatus").inner_text() == "Last known good"
+        assert page.locator("#waterValue").is_visible()
         if args.output_dir:
             page.screenshot(path=str(args.output_dir / "platform-390.png"), full_page=True)
         page.select_option("#regionSelect", "new-hampshire-seacoast")

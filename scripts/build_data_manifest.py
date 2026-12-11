@@ -22,6 +22,7 @@ DATASETS = {
     "data/coastal-alerts.json": {"schema_version": None, "max_age_minutes": 45},
     "data/hazards.json": {"schema_version": 1, "max_age_minutes": 45},
     "data/wave-runup.json": {"schema_version": 1, "max_age_minutes": 4 * 60},
+    "data/coastal-intelligence.json": {"schema_version": 1, "max_age_minutes": 45},
     "data/coastal-briefing.json": {"schema_version": 2, "max_age_minutes": 45},
     "data/coastal-history.json": {"schema_version": 2, "max_age_minutes": 24 * 60},
     "data/webcams/webcams.json": {"schema_version": 1, "max_age_minutes": 45},
@@ -77,6 +78,11 @@ def validate_dataset(path: Path, relative: str):
             raise ValueError(f"{relative}: source status and series are required")
         if doc.get("measurement", {}).get("vertical_datum") != "Mean Lower Low Water (MLLW)":
             raise ValueError(f"{relative}: MLLW datum contract is invalid")
+    if relative == "data/coastal-intelligence.json":
+        if not isinstance(doc.get("locations"), list) or len(doc["locations"]) != 10:
+            raise ValueError(f"{relative}: ten qualitative location profiles are required")
+        if not isinstance(doc.get("forecast_windows"), list) or not isinstance(doc.get("methodology"), dict):
+            raise ValueError(f"{relative}: forecast windows and methodology are required")
     if relative == "data/coastal-briefing.json" and not isinstance(doc.get("current_snapshot"), dict):
         raise ValueError(f"{relative}: current_snapshot must be an object")
     if relative == "data/coastal-history.json":

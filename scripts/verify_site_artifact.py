@@ -63,7 +63,7 @@ def verify(root):
             missing.append('manifest.webmanifest -> display must be standalone for iPhone Web Push')
     if (root / 'index.html').is_file() and 'js/push-ui.mjs' not in (root / 'index.html').read_text(encoding='utf-8'):
         missing.append('index.html -> notification controls script js/push-ui.mjs')
-    data_assets = ('data/wind.json', 'data/coastal-alerts.json', 'data/hazards.json', 'data/wave-runup.json', 'data/coastal-briefing.json', 'data/coastal-history.json', 'data/webcams/webcams.json', 'eastcast/data/snapshot.json')
+    data_assets = ('data/wind.json', 'data/coastal-alerts.json', 'data/hazards.json', 'data/wave-runup.json', 'data/coastal-intelligence.json', 'data/coastal-briefing.json', 'data/coastal-history.json', 'data/webcams/webcams.json', 'eastcast/data/snapshot.json')
     for asset in data_assets:
         if not (root / asset).is_file():
             missing.append(asset)
@@ -99,6 +99,11 @@ def verify(root):
     require(isinstance(camp_ellis.get('source_status'), dict), 'data/wave-runup.json -> source status is required')
     require(isinstance(camp_ellis.get('series'), list), 'data/wave-runup.json -> series must be a list')
     require((camp_ellis.get('measurement') or {}).get('vertical_datum') == 'Mean Lower Low Water (MLLW)', 'data/wave-runup.json -> MLLW datum is required')
+    coastal_intelligence = documents.get('data/coastal-intelligence.json', {})
+    require(coastal_intelligence.get('schema_version') == 1, 'data/coastal-intelligence.json -> unsupported schema version')
+    require(isinstance(coastal_intelligence.get('locations'), list) and len(coastal_intelligence.get('locations', [])) == 10, 'data/coastal-intelligence.json -> ten qualitative location profiles are required')
+    require(isinstance(coastal_intelligence.get('forecast_windows'), list), 'data/coastal-intelligence.json -> forecast windows must be a list')
+    require(isinstance(coastal_intelligence.get('methodology'), dict), 'data/coastal-intelligence.json -> methodology is required')
     briefing = documents.get('data/coastal-briefing.json', {})
     require(briefing.get('schema_version') == 2, 'data/coastal-briefing.json -> unsupported schema version')
     require(isinstance(briefing.get('current_snapshot'), dict), 'data/coastal-briefing.json -> current_snapshot must be an object')

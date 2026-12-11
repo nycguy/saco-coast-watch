@@ -19,10 +19,10 @@ function arrangeDashboard(){
  const main=document.querySelector('main.shell'),status=document.querySelector('.panel.status'),metrics=document.querySelector('.metrics'),campEllis=$('campEllisPanel'),chart=document.querySelector('.main-grid'),brief=document.querySelector('.coastal-briefing'),intel=document.querySelector('.coastal-intelligence'),history=$('eventHistoryPanel'),weather=document.querySelector('.weather-panel'),alerts=document.querySelector('.alertpanel'),hub=document.querySelector('.camera-hub'),tools=$('coastalToolsDetails');
  if(!main)return;
  // Stable document order matches the visual and keyboard reading order.
- const intro=document.querySelector('.intro'),notice=$('notice'),focus=$('stormModePanel'),timeline=$('impactTimelinePanel'),winter=$('winterWeatherPanel'),tropical=$('tropicalPanel');
+ const intro=document.querySelector('.intro'),notice=$('notice'),focus=$('stormModePanel'),timeline=$('impactTimelinePanel'),winter=$('winterWeatherPanel'),tropical=$('tropicalPanel'),coastalIntelligence=$('coastalIntelligencePanel');
  // Current conditions are the first substantive dashboard content. Keep
  // official alerts prominent, but after users can orient themselves.
- for(const section of [intro,notice,focus,timeline,winter,tropical,status,metrics,campEllis,brief,chart,intel,alerts,hub,weather,history,tools])if(section)main.append(section);
+ for(const section of [intro,notice,focus,timeline,winter,tropical,status,metrics,campEllis,coastalIntelligence,brief,chart,intel,alerts,hub,weather,history,tools])if(section)main.append(section);
  const toolGrid=tools?.querySelector('.coastal-tools-grid');
  const groups=[['tideTools','Tides & Calendar',['.tablepanel','.calendar-panel']],['mapTools','Coastal Alert Map',['.coastal-map-panel']],['comparisonTools','January 2024 Gauge Reference',['.comparison-panel']],['sourceTools','Data Sources',['.sources']]];
  for(const [id,label,selectors] of groups){
@@ -77,7 +77,7 @@ function updateClock(){
  const availability=$('sourceAvailability');if(availability){availability.hidden=!extra.length||missing.length>0;availability.textContent='Some sources are unavailable or delayed. Check Data Sources for individual status.';}
 }
 
-function render(){renderSummary();renderHistoricalComparison();renderMarine();renderWeather();renderTable();renderCalendar();renderCoastalIntelligence();renderAlerts();renderChart();renderBriefing();renderHazards();renderCampEllisForecast();updateNotice();updateDeliveryStatus();updateClock();}
+function render(){renderSummary();renderHistoricalComparison();renderMarine();renderWeather();renderTable();renderCalendar();renderCoastalIntelligence();renderWaveIntelligence();renderAlerts();renderChart();renderBriefing();renderHazards();renderCampEllisForecast();updateNotice();updateDeliveryStatus();updateClock();}
 async function load(){
 if(state.loading)return;state.loading=true;try{const {delivery}=await getPublicationModule();await delivery.refresh();}catch(_){/* Existing publication remains available and reports its age. */}state.lastAttempt=now();updateClock();const t=now(),start=ymd(t-3*86400000),end=ymd(t+4*86400000);
 const calls=[
@@ -89,7 +89,7 @@ const calls=[
 ['alerts','https://api.weather.gov/alerts/active?point=43.48,-70.38',data=>{const checked=assessNwsAlertFeed(data,{nowMs:now(),fetchedAtMs:now()});if(checked.status==='unavailable')throw Error(checked.reason||'No valid NWS alert response');state.alerts=data.features;state.alertsActiveCount=checked.alerts.length;},0]
 ];
 for(const [name,url,save,interval] of calls){if(interval&&!shouldFetch(name,interval))continue;try{const data=await getJSON(url);save(data);state.lastFetched[name]=now();delete state.errors[name];if(['observed','predicted','model','alerts'].includes(name))health('health'+name[0].toUpperCase()+name.slice(1),true,name==='alerts'?state.alertsActiveCount+' active':'Connected');state.lastSuccess=now();}catch(err){if(name==='model')state.model=[];state.errors[name]=String(err?.message||err);if(['observed','predicted','model','alerts'].includes(name))health('health'+name[0].toUpperCase()+name.slice(1),false,'Unavailable');console.warn('Saco Coast Watch '+name+':',err);}render();if(name!=='alerts')await new Promise(r=>setTimeout(r,250));}
-await Promise.all([loadWeather(),loadMarine(),loadBriefing(),loadHazards(),loadCampEllisForecast()]);state.loading=false;$('lastUpdated').textContent='Last checked '+fmt(now(),{hour:'numeric',minute:'2-digit',timeZoneName:'short'})+' · 60-second live checks';updateDeliveryStatus();render();
+await Promise.all([loadWeather(),loadMarine(),loadBriefing(),loadHazards(),loadCampEllisForecast(),loadCoastalIntelligence()]);state.loading=false;$('lastUpdated').textContent='Last checked '+fmt(now(),{hour:'numeric',minute:'2-digit',timeZoneName:'short'})+' · 60-second live checks';updateDeliveryStatus();render();
 }
 function exportCSV(){const timestamps=new Set([...state.obs,...state.pred,...state.model].map(x=>x.t));const lines=['utc_time,observed_ft_MLLW,astronomical_tide_ft_MLLW,model_guidance_ft_MLLW'];const obs=new Map(state.obs.map(x=>[x.t,x.v])),pred=new Map(state.pred.map(x=>[x.t,x.v])),model=new Map(state.model.map(x=>[x.t,x.v]));for(const t of [...timestamps].sort((a,b)=>a-b)){lines.push([new Date(t).toISOString(),obs.get(t)??'',pred.get(t)??'',model.get(t)??''].join(','));}const blob=new Blob([lines.join('\n')+'\n'],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='SacoCast-'+ymd(now())+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 $('exportBtn').addEventListener('click',exportCSV);

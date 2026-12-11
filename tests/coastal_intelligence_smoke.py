@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Browser smoke for source labels, beach comparison and mobile layout."""
+import json
+import os
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+from browser_runtime import launch_configured_browser
+from publication_fixtures import install as install_publication_fixtures
+
+BASE = os.environ.get("SACOCAST_SMOKE_URL", "http://127.0.0.1:8765/").rstrip("/") + "/"
+SCREENSHOTS = Path(os.environ.get("SACOCAST_COASTAL_INTELLIGENCE_SCREENSHOT_DIR", "/tmp/sacocast-coastal-intelligence"))
+
+
+def fixture():
+    at = datetime.now(timezone.utc).replace(second=0, microsecond=0)
+    return {
+        "schema_version": 1,
+        "generated_at": at.isoformat().replace("+00:00", "Z"),
+        "sources": [
+            {"name": "NDBC 44007 offshore wave observation", "status": "available", "detail": "Recent observation."},
+            {"name": "NWS Coastal York Surf Zone Forecast", "status": "available", "detail": "Regional guidance."},
+        ],
+        "offshore_observation": {"status": "available", "observed_at": at.isoformat().replace("+00:00", "Z"), "significant_wave_height_ft": 6.0, "dominant_period_sec": 12.0, "average_period_sec": 10.0, "incoming_direction_deg": 115, "relative_energy_proxy_kw_m": 16.4, "coverage": "Offshore observation; not a breaking-wave measurement at any beach."},
+        "forecast_windows": [
+            {"window": "next_24h", "camp_ellis_total_water_peak_ft_mllw": 11.9, "camp_ellis_peak_at": (at + timedelta(hours=12)).isoformat().replace("+00:00", "Z"), "nws_coastal_york_surf_max_ft": 8.0},
+            {"window": "next_72h", "camp_ellis_total_water_peak_ft_mllw": 12.4, "camp_ellis_peak_at": (at + timedelta(hours=48)).isoformat().replace("+00:00", "Z"), "nws_coastal_york_surf_max_ft": 8.0},
+        ],
+        "impact_timeline": [{"start": (at + timedelta(hours=12)).isoformat().replace("+00:00", "Z"), "end": (at + timedelta(hours=15)).isoformat().replace("+00:00", "Z"), "driver_count": 2, "drivers": [{"label": "Astronomical high tide", "value": "11.2 ft MLLW"}, {"label": "Regional surf guidance", "value": "8.0 ft"}], "interpretation": "Multiple forecast drivers overlap; exposure may be greater during this window.", "basis": "Not a composite risk score."}],
+        "locations": [{"id": str(index), "name": name, "setting": "Test setting", "orientation": "Test orientation", "exposure_context": "Test geographic context", "qualifier": "No quantitative rating."} for index, name in enumerate(["Camp Ellis", "Ferry Beach", "Bay View Beach", "Kinney Shores", "Ocean Park", "Old Orchard Beach", "Pine Point", "Scarborough Beach", "Higgins Beach", "Hampton Beach, New Hampshire"])],
+        "comparison": {"hampton_vs_saco_bay": "Hampton and Saco Bay have different coastal settings; this is qualitative context only."},
+        "methodology": {"energy": "Relative offshore proxy; not a nearshore energy flux."},
+    }
+
+
+def main():
+    SCREENSHOTS.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as playwright:
+        browser = launch_configured_browser(playwright, "coastal-intelligence")
+        for width in (390, 1440):
+            page = browser.new_page(viewport={"width": width, "height": 900}, has_touch=width < 500, is_mobile=width < 500)
+            install_publication_fixtures(page)
+            page.route("**/data/coastal-intelligence.json*", lambda route: route.fulfill(status=200, content_type="application/json", body=json.dumps(fixture())))
+            page.goto(BASE, wait_until="domcontentloaded", timeout=30000)
+            page.wait_for_function("document.querySelectorAll('#coastalIntelLocationSelect option').length===10", timeout=20000)
+            panel = page.locator("#coastalIntelligencePanel")
+            assert panel.is_visible()
+            assert "Offshore Observation" in panel.inner_text()
+            assert "not a breaking-wave measurement" in panel.inner_text()
+            assert "Not a composite risk score" in panel.inner_text()
+            assert page.locator("#coastalIntelTimeline").locator(".coastal-intel-timeline-item").count() == 1
+            page.locator(".coastal-intel-locations > summary").click()
+            page.locator("#coastalIntelLocationSelect").select_option(label="Hampton Beach, New Hampshire")
+            assert "different coastal settings" in page.locator("#coastalIntelComparison").inner_text()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), width
+            page.screenshot(path=str(SCREENSHOTS / f"coastal-intelligence-{width}.png"), full_page=True)
+            page.close()
+        browser.close()
+    print("PASS: coastal intelligence source labels, timeline, ten-location comparison and desktop/mobile overflow checks")
+
+
+if __name__ == "__main__":
+    main()

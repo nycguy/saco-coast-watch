@@ -27,8 +27,8 @@ function harness({broken, saved, pointer=revision,archive,staleDataset=false,api
 }
 test('all datasets validate before activation, immutable URLs only after discovery',async()=>{
  const {delivery,calls}=harness();const docs=await Promise.all(PATHS.map(p=>delivery.get(p)));
- assert.equal(docs.length,8);assert.equal(delivery.status.mode,'independent');
- assert.equal(calls.length,10);assert.ok(calls.slice(1).every(u=>u.includes('/'+revision+'/current/')));
+ assert.equal(docs.length,9);assert.equal(delivery.status.mode,'independent');
+ assert.equal(calls.length,11);assert.ok(calls.slice(1).every(u=>u.includes('/'+revision+'/current/')));
 });
 for(const broken of ['mismatch','malformed','missing','network'])test(broken+' never activates partial publication',async()=>{
  const {delivery}=harness({broken});await assert.rejects(delivery.get(PATHS[0]));assert.equal(delivery.status.publicationId,null);
@@ -52,7 +52,7 @@ test('cached stale/mixed service-worker response cannot pass SHA verification',a
 test('overlapping refresh and dataset requests share one complete candidate',async()=>{
  const {delivery,calls}=harness();
  await Promise.all([delivery.refresh(),delivery.refresh(),...PATHS.map(path=>delivery.get(path))]);
- assert.equal(calls.length,10);
+ assert.equal(calls.length,11);
 });
 test('storage quota/unavailability cannot discard the in-memory verified bundle',async()=>{
  const {delivery,storage,setBroken,advance}=harness();
@@ -81,5 +81,5 @@ test('API failure or shared-IP quota falls back to a fully verified pinned raw p
 });
 test('four-minute discovery reuse avoids unauthenticated API quota and redundant bundles',async()=>{
  const {delivery,calls}=harness();await delivery.refresh();await delivery.refresh();
- assert.equal(calls.length,10);
+ assert.equal(calls.length,11);
 });

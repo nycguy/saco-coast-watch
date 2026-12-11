@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "manifest_id": "une-acquisition-campaign-3-v1",
+  "status": "blocked_before_provider_response",
+  "generated_at": "2026-12-11T21:40:12Z",
+  "sources": [
+    {
+      "source_id": "UNE_PORTAL",
+      "url": "https://data.iceandclimate.org/",
+      "retrieval_status": "environment_blocked",
+      "http_status": null,
+      "content_type": null,
+      "retrieved_at": null,
+      "files_acquired": 0,
+      "observations_acquired": null,
+      "reason": "Managed HTTPS tunnel failed with 403 Forbidden before provider response."
+    },
+    {
+      "source_id": "UNE_BOX_ROOT",
+      "url": "https://une.app.box.com/s/6gm2pq078kwrdsxzy94zenltzu4gppmy",
+      "retrieval_status": "environment_blocked",
+      "http_status": null,
+      "content_type": null,
+      "retrieved_at": null,
+      "files_acquired": 0,
+      "observations_acquired": null,
+      "reason": "Managed HTTPS tunnel failed with 403 Forbidden before provider response."
+    },
+    {
+      "source_id": "USGS_CAMP_ELLIS",
+      "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=432742070225401&siteStatus=all",
+      "retrieval_status": "environment_blocked",
+      "http_status": null,
+      "content_type": null,
+      "retrieved_at": null,
+      "files_acquired": 0,
+      "observations_acquired": null,
+      "reason": "Managed HTTPS tunnel failed with 403 Forbidden before provider response."
+    }
+  ],
+  "selection_policy": {
+    "priority": ["Spotter_RamIsland", "Spotter_BiddefordPool", "USGS_CAMP_ELLIS", "Ram_Island", "Radar_RamIsland", "Marsh", "BlueSonde_JordanPoint", "BlueSonde_OOB", "BlueSonde_WoodIsland", "BlueSonde_GRB"],
+    "daily_and_monthly_deduplicated": true,
+    "conditional_requests": "use when supported by an authorized source",
+    "max_file_bytes": 4194304,
+    "raw_sha256_required": true,
+    "partial_downloads_published": false,
+    "redistribution_gate": "permission and attribution status must be verified before repository publication"
+  },
+  "totals": {
+    "files_acquired": 0,
+    "unique_observations": null,
+    "qualified_observations": null,
+    "rejected_observations": null,
+    "bytes_acquired": 0
+  },
+  "limitations": [
+    "The reported 3,082 daily CSV files are an owner-supplied inventory count, not acquired files or observation counts.",
+    "No UNE or Camp Ellis data is published by this manifest.",
+    "A managed tunnel failure does not establish provider unavailability, licensing, or station metadata.",
+    "Synthetic parser and publication tests are not acquisition evidence."
+  ]
+}

@@ -15,6 +15,10 @@ escalated read-only probe, and the authorized browser surface. No TLS
 verification was disabled, no authentication was attempted, and no repeated
 retry loop was used.
 
+`UNE-ACQUISITION-MANIFEST.json` is the durable acquisition record. It records
+zero acquired files and does not reinterpret the owner-supplied inventory count
+as observations.
+
 ## Permissions status
 
 UNE attribution is required. The program contact documented by the supplied

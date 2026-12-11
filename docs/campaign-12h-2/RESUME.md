@@ -6,7 +6,7 @@ Baseline is cumulative commit `88a41706920bab39c8def122da8410c8434c2045`, verifi
 
 ## Exact next task
 
-WP01 and WP02 are complete as development implementations. WP03 expanded the seed to seven source-backed events, including January 2018 and January 2024, with real CO-OPS Portland hashes and source-linked cards. The next task is WP04: populate a compact authoritative GIS shoreline/context subset, validate geometry/CRS/roles/rights/budgets, and preserve the distinction between historical geometry and hazard forecasting.
+WP01 and WP02 are complete as development implementations. WP03 expanded the seed to seven source-backed events, including January 2018 and January 2024, with real CO-OPS Portland hashes and source-linked cards. WP04 now includes a compact MGS-derived shoreline subset with survey metadata, a map toggle, independent loading, and historical-only disclosure; the full qualification suite passed after remediating the frontend shell character budget. The next task is WP05: validate supported wave/swell fields and add bounded trend and uncertainty communication without claiming directional transformation, runup or energy-period equivalence.
 
 ## Release restrictions
 

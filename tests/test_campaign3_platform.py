@@ -39,6 +39,7 @@ class Campaign3PlatformTests(unittest.TestCase):
             self.assertTrue((output / "data/forecast-verification-cape-cod.json").is_file())
             self.assertTrue((output / "data/une-monitoring-registry.json").is_file())
             self.assertTrue((output / "data/usgs-camp-ellis.json").is_file())
+            self.assertTrue((output / "data/usgs-camp-ellis-event-samples.json").is_file())
             for relative in ("data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/forecast-archive.json", "data/forecast-verification.json", "data/geographic-context.json", "data/river-context.json", "data/camera-status.json", "data/source-register.json", "data/historical-storms.json"):
                 self.assertIn(relative, manifest["datasets"], relative)
             for relative in ("data/map-layers/mgs-shoreline-saco-bay.geojson", "data/map-layers/anz154-marine-zone.geojson"):
@@ -72,6 +73,8 @@ class Campaign3PlatformTests(unittest.TestCase):
             self.assertEqual(usgs["status"], "available_bounded")
             self.assertEqual(usgs["observation_count"], 10)
             self.assertFalse(usgs["thresholds"]["portland_thresholds_applied"])
+            event_samples = json.loads((output / "data/usgs-camp-ellis-event-samples.json").read_text(encoding="utf-8"))
+            self.assertEqual({event["event_id"] for event in event_samples["events"]}, {"january-2024", "december-2022"})
             self.assertEqual(json.loads((output / "data/wave-intelligence.json").read_text(encoding="utf-8"))["applicable_region_ids"], ["saco-bay"])
             context = json.loads((output / "data/geographic-context.json").read_text(encoding="utf-8"))
             self.assertEqual(len(context["beach_comparisons"]), 10)

@@ -35,14 +35,17 @@ def main() -> int:
         assert page.locator("#riverStatus").inner_text() == "Unavailable"
         assert "HTTP 403" in page.locator("#riverSummary").inner_text()
         assert "captured frames unavailable" in page.locator("#cameraStatus").inner_text()
-        assert "22 datasets" in page.locator("#resourceStatus").inner_text()
+        assert "23 datasets" in page.locator("#resourceStatus").inner_text()
         assert page.locator("#geoMap path").count() > 0
         assert page.locator("#waveValue").inner_text() == "Unavailable"
         assert "3 independently failed source dataset(s)" in page.locator("#sourceRegister").inner_text()
         assert "UNE Marine & Environmental Monitoring" in page.locator("#sourceRegister").inner_text()
         assert "USGS Camp Ellis" in page.locator("#sourceRegister").inner_text()
         assert "no observations published" in page.locator("#sourceRegister").inner_text()
+        assert "Camp Ellis local gage" in page.locator(".conditions-grid").inner_text()
         assert page.locator("#regionSelect option").count() == 3
+        page.select_option("#stormSelect", "portland-2024-01-10-coastal-storm")
+        assert "USGS Camp Ellis bounded sample" in page.locator("#stormImpacts").inner_text()
         page.route("**/data/publication-manifest.json", lambda route: route.fulfill(status=503, body="unavailable"))
         page.reload(wait_until="networkidle", timeout=45000)
         assert page.locator("#integrityStatus").inner_text() == "Last known good"

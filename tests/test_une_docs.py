@@ -33,6 +33,13 @@ class UneDocumentationTests(unittest.TestCase):
         self.assertEqual(capture["qualified_observation_count"], 0)
         self.assertFalse(capture["thresholds"]["portland_thresholds_applied"])
 
+    def test_usgs_event_samples_are_bounded_and_source_native(self):
+        capture = json.loads((ROOT / "data/usgs-camp-ellis-event-samples.json").read_text(encoding="utf-8"))
+        self.assertEqual({event["event_id"] for event in capture["events"]}, {"january-2024", "december-2022"})
+        self.assertTrue(all(event["approval_status"] == "Approved" and len(event["observations"]) == 10 for event in capture["events"]))
+        self.assertIsNone(capture["measurement"]["measurement_datum"])
+        self.assertTrue(any("not a complete event reconstruction" in limitation for limitation in capture["limitations"]))
+
 
 if __name__ == "__main__":
     unittest.main()

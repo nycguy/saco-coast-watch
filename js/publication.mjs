@@ -1,6 +1,6 @@
 // Each refresh activates a complete verified bundle; readers retain the prior bundle during validation.
 export const BASE='https://raw.githubusercontent.com/nycguy/saco-coast-watch/data-delivery/current';
-export const PATHS=['data/wind.json','data/coastal-alerts.json','data/hazards.json','data/wave-runup.json','data/coastal-briefing.json','data/coastal-history.json','data/webcams/webcams.json','eastcast/data/snapshot.json'];
+export const PATHS=['data/wind.json','data/coastal-alerts.json','data/hazards.json','data/wave-runup.json','data/coastal-intelligence.json','data/coastal-briefing.json','data/coastal-history.json','data/webcams/webcams.json','eastcast/data/snapshot.json'];
 const KEY='sacocast:verified-publication:v1';
 export async function validate(manifest, raw, cryptoImpl=globalThis.crypto){
  if(manifest?.manifest_schema_version!==1||!manifest.publication_id||!Number.isFinite(Date.parse(manifest.published_at)))throw Error('Invalid publication manifest');

@@ -14,6 +14,7 @@ def write_json(path, value):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    from build_coastal_intelligence import BEACHES
     for name in ('index.html', 'manifest.webmanifest', 'favicon.svg', 'favicon-16x16.png', 'favicon-32x32.png', 'apple-touch-icon.png', 'sacocast-app-icon-192.png', 'push-sw.js', 'sacocast-app-icon-512.png', 'sacocast-maskable-192.png', 'sacocast-maskable-512.png', 'alerts-privacy.html', 'alerts-terms.html'):
         shutil.copy2(ROOT / name, OUT / name)
     for folder in ('css', 'js', 'eastcast', 'ui-prototype'):
@@ -24,6 +25,7 @@ def main():
     write_json(OUT / 'data/coastal-alerts.json', {'generatedAt': test_time, 'source': 'test-only unavailable feed', 'features': [], 'error': 'Not collected in a validation artifact'})
     write_json(OUT / 'data/hazards.json', {'schema_version': 1, 'generated_at': test_time, 'active_modes': [], 'severity': {'level': 'unknown', 'label': 'Unavailable', 'rank': 0}, 'event_state': {}, 'alerts': [], 'marine_alerts': [], 'surf': {}, 'winter': {}, 'rain': {}, 'wind': {}, 'cold': {}, 'tropical': {}, 'hourly': [], 'hourly_full': [], 'errors': {'test': 'Not collected in a validation artifact'}})
     write_json(OUT / 'data/wave-runup.json', {'schema_version': 1, 'generated_at': test_time, 'source_status': {'status': 'unavailable', 'detail': 'Not collected in a validation artifact'}, 'source': {}, 'site': {}, 'measurement': {'vertical_datum': 'Mean Lower Low Water (MLLW)'}, 'series': [], 'summary': {'peak_ft_mllw': None, 'peak_at': None, 'forecast_hours': 0}})
+    write_json(OUT / 'data/coastal-intelligence.json', {'schema_version': 1, 'generated_at': test_time, 'sources': [], 'offshore_observation': {'status': 'unavailable'}, 'forecast_windows': [], 'impact_timeline': [], 'locations': BEACHES, 'comparison': {}, 'methodology': {'thresholds': 'Portland thresholds are not applied to other locations.'}})
     write_json(OUT / 'data/coastal-briefing.json', {'schema_version': 2, 'generated_at': test_time, 'status': 'unavailable', 'current_snapshot': {'water': {'latest_observed_ft': None, 'latest_observed_at': None}, 'hazards': {'errors': {'test': 'Not collected in a validation artifact'}}}})
     write_json(OUT / 'data/coastal-history.json', {'schema_version': 2, 'generated_at': test_time, 'window_basis': 'Fixed rolling windows', 'station': '8418150', 'thresholds_ft_mllw': {'minor': 12.0, 'moderate': 13.0, 'major': 14.0}, 'snapshots': [{'snapshot_at': test_time, 'snapshot_kind': 'validation_placeholder'}]})
     write_json(OUT / 'data/webcams/webcams.json', {'schema_version': 1, 'cameras': {'ferry_beach': {'status': 'unavailable'}, 'abellona': {'status': 'live_embed'}}})

@@ -57,7 +57,7 @@ class DeliveryVerificationTests(unittest.TestCase):
 
         with patch("verify_data_delivery.fetch", side_effect=fetch), patch("verify_data_delivery.time.sleep") as sleep:
             self.assertEqual(verify_convergence("https://raw.example/branch/current", self.manifest, attempts=3), self.manifest)
-        self.assertEqual(calls["wind"], 9)
+        self.assertEqual(calls["wind"], 10)
         sleep.assert_called_once_with(5)
 
     def test_persistent_mismatch_fails_after_bounded_checks(self):

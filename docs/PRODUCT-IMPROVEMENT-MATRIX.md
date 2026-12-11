@@ -1,5 +1,21 @@
 # SacoCast comprehensive product improvement matrix
 
+## 2026-12-11 candidate update
+
+The current production baseline and recovered coastal-intelligence research
+were re-reviewed on isolated branch
+`codex/coastal-intelligence-release-candidate`. Existing reliability,
+briefing, fixed-window, accessibility, PWA, camera, history and independent
+delivery work remains implemented as recorded below. The new candidate adds
+source-aware offshore wave observations, qualified regional/point forecast
+windows, a non-scoring driver timeline and qualitative ten-location coastal
+context. It deliberately does not add beach-specific wave heights, numeric
+exposure scores, USGS TWL, NWPS/WW3 or transferred Portland thresholds without
+validated coverage and methodology. See
+`docs/COASTAL-INTELLIGENCE-RELEASE-CANDIDATE.md` for the current traceability
+and release status. Production remains unchanged while the 72-hour cohort is
+active.
+
 Reviewed against `main` at `024ec2c1433a5cdb2fdda38cd289a4405203e77b`, deployed Pages run [38619528612](https://github.com/nycguy/saco-coast-watch/actions/runs/38619528612), Worker release [38619815215](https://github.com/nycguy/saco-coast-watch/actions/runs/38619815215), and the live Pages and Worker endpoints on October 14, 2026. Prior architecture and Worker evidence is listed below.
 
 Status meanings: **Implemented and verified** means covered by production code and a relevant passing automated or live check; **Partially implemented** means the capability exists but part of the requested behavior or verification is missing; **Not implemented** means no sufficient implementation was found; **Blocked** means an external dependency or missing product requirement prevents safe implementation.

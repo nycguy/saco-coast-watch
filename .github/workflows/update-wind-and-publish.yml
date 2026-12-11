@@ -55,6 +55,8 @@ jobs:
         run: python3 scripts/fetch_hazards.py --output data/hazards.json
       - name: Retrieve NWS Camp Ellis total-water forecast
         run: python3 scripts/fetch_wave_runup.py
+      - name: Build source-aware coastal intelligence snapshot
+        run: python3 scripts/build_coastal_intelligence.py
       - name: Test coastal history and briefing logic
         if: github.event_name != 'schedule' && github.event_name != 'repository_dispatch'
         run: python3 -m unittest discover -s tests -v
@@ -98,6 +100,7 @@ jobs:
           cp data/coastal-alerts.json dist/data/coastal-alerts.json
           cp data/hazards.json dist/data/hazards.json
           cp data/wave-runup.json dist/data/wave-runup.json
+          cp data/coastal-intelligence.json dist/data/coastal-intelligence.json
           cp data/coastal-briefing.json dist/data/coastal-briefing.json
           cp data/coastal-history.json dist/data/coastal-history.json
           cp -R eastcast dist/eastcast
@@ -132,6 +135,7 @@ jobs:
           test -s dist/data/coastal-briefing.json
           test -s dist/data/coastal-history.json
           test -s dist/data/wave-runup.json
+          test -s dist/data/coastal-intelligence.json
           test -s dist/data/manifest.json
           test -s dist/css/app.css
           test -s dist/ui-prototype/index.html
@@ -158,6 +162,11 @@ jobs:
           assert ce['schema_version']==1
           assert ce['measurement']['vertical_datum']=='Mean Lower Low Water (MLLW)'
           assert isinstance(ce['series'],list) and isinstance(ce['source_status'],dict)
+          ci=json.load(open('dist/data/coastal-intelligence.json'))
+          assert ci['schema_version']==1
+          assert len(ci['locations'])==10
+          assert isinstance(ci['forecast_windows'],list) and isinstance(ci['impact_timeline'],list)
+          assert ci['methodology']['thresholds'].startswith('Portland')
           w=json.load(open('dist/data/webcams/webcams.json'))
           assert w['schema_version']==1
           assert set(w.get('cameras',{}))=={'ferry_beach','abellona'}
@@ -190,7 +199,7 @@ jobs:
           rm -rf "$publish_dir/current"
           mkdir -p "$publish_dir/current/data/webcams" "$publish_dir/current/eastcast/data"
           cp dist/data/manifest.json "$publish_dir/current/manifest.json"
-          cp dist/data/wind.json dist/data/coastal-alerts.json dist/data/hazards.json dist/data/wave-runup.json dist/data/coastal-briefing.json dist/data/coastal-history.json "$publish_dir/current/data/"
+          cp dist/data/wind.json dist/data/coastal-alerts.json dist/data/hazards.json dist/data/wave-runup.json dist/data/coastal-intelligence.json dist/data/coastal-briefing.json dist/data/coastal-history.json "$publish_dir/current/data/"
           cp dist/data/webcams/webcams.json "$publish_dir/current/data/webcams/webcams.json"
           cp dist/eastcast/data/snapshot.json "$publish_dir/current/eastcast/data/snapshot.json"
           if [ -f "$previous_manifest" ] && python3 - "$previous_manifest" "$publish_dir/current/manifest.json" <<'PY'
@@ -243,6 +252,7 @@ jobs:
           /tmp/saco-map-venv/bin/python tests/tide_outlook_smoke.py
           /tmp/saco-map-venv/bin/python tests/eastcast_smoke.py
           /tmp/saco-map-venv/bin/python tests/camp_ellis_forecast_smoke.py
+          /tmp/saco-map-venv/bin/python tests/coastal_intelligence_smoke.py
           /tmp/saco-map-venv/bin/python tests/push_ui_smoke.py
           /tmp/saco-map-venv/bin/python tests/abellona_player_smoke.py
           /tmp/saco-map-venv/bin/python tests/responsive_accessibility_smoke.py

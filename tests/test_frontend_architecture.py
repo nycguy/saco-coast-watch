@@ -3,7 +3,7 @@ import pathlib, re, unittest
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 INDEX=ROOT/'index.html'
 EXPECTED_JS=[
- 'js/config.js','js/presentation.js','js/location-profiles.js','js/marine-forecast.js','js/marine.js','js/data.js','js/weather.js','js/water-levels.js','js/intelligence.js','js/wave-runup.js','js/coastal-events.js',
+ 'js/config.js','js/presentation.js','js/location-profiles.js','js/marine-forecast.js','js/marine.js','js/data.js','js/weather.js','js/water-levels.js','js/intelligence.js','js/wave-runup.js','js/coastal-intelligence.js','js/coastal-events.js',
  'js/alerts.js','js/chart.js','js/hazards.js','js/briefing.js','js/app.js','js/map.js','js/webcams.js','js/abellona-player.mjs','js/disclosures.js','js/icons.js'
 ]
 
@@ -57,6 +57,7 @@ class FrontendArchitectureTests(unittest.TestCase):
   webcams=(ROOT/'js'/'webcams.js').read_text(encoding='utf-8')
   intelligence=(ROOT/'js'/'intelligence.js').read_text(encoding='utf-8')
   wave_runup=(ROOT/'js'/'wave-runup.js').read_text(encoding='utf-8')
+  coastal_intelligence=(ROOT/'js'/'coastal-intelligence.js').read_text(encoding='utf-8')
   hazards=(ROOT/'js'/'hazards.js').read_text(encoding='utf-8')
   self.assertIn('load();',app)
   self.assertIn('renderCoastalIntelligence()',app)
@@ -75,6 +76,7 @@ class FrontendArchitectureTests(unittest.TestCase):
   self.assertIn('function eventDisplayTitle(',hazards)
   self.assertIn('function renderHazards()',hazards)
   self.assertIn('function renderCampEllisForecast()',wave_runup)
+  self.assertIn('function renderWaveIntelligence()',coastal_intelligence)
   self.assertIn('loadCampEllisForecast()',app)
   self.assertIn('campEllisPanel',html)
   self.assertIn('id="currentConditions"',html)
@@ -85,7 +87,8 @@ class FrontendArchitectureTests(unittest.TestCase):
   self.assertIn('id="marine44007WaterTemp"',html)
   self.assertIn('How source labels work',html)
   self.assertLess(html.index('aria-label="Portland Water-Level Status"'), html.index('id="campEllisPanel"'))
-  self.assertLess(app.index('status,metrics,weather,campEllis,brief'), app.index('brief,chart,intel'))
+  self.assertIn('coastalIntelligencePanel',html)
+  self.assertLess(app.index('status,metrics,weather,campEllis,coastalIntelligence,brief'), app.index('brief,chart,intel'))
   self.assertIn('async function loadHazards()',hazards)
   self.assertIn('eventPeakSummary',html)
   self.assertIn('eventWhyList',html)

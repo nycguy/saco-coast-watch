@@ -24,6 +24,7 @@ curl -fsS http://127.0.0.1:8765/index.html >/dev/null
 "$PYTHON_BIN" tests/responsive_accessibility_smoke.py
 "$PYTHON_BIN" tests/weather_alerts_smoke.py
 "$PYTHON_BIN" tests/camp_ellis_forecast_smoke.py
+"$PYTHON_BIN" tests/coastal_intelligence_smoke.py
 "$PYTHON_BIN" tests/eastcast_smoke.py
 "$PYTHON_BIN" tests/push_ui_smoke.py
 "$PYTHON_BIN" tests/location_marine_smoke.py

@@ -49,3 +49,28 @@ The design retains **$0 recurring operating cost**: existing public standard Git
 External-source limitations remain separately visible, including delayed station observations and intermittent NWS errors. NOAA/NWS observations were not fabricated or re-timestamped. Already-open legacy tabs must load the new application release to adopt the new loader; a one-time reload may be needed, rather than an ongoing manual refresh/deploy procedure. User-device LKG use is visible locally but is not aggregated into new subscriber telemetry; continuous availability on every device and physical iPhone PWA behavior are not claimed. Worker/public configuration and mocked preference tests were verified; production subscribers received no unsolicited test notification.
 
 The [persistent validation record](https://github.com/nycguy/saco-coast-watch/blob/ops-validation/operational-validation.json) updates independently of this session. For large files use GitHub's **Raw** view. Review `assessment`, `workflow_metrics`, `cohort_history`, source limitations and raw entries. After at least 72 actual hours require >=99% expected refresh opportunities and verified integrity, no accepted mixed/corrupt publication, no unexplained staleness, no routine Pages deployment, no historical/subscription loss, and unchanged zero-cost operation. `review_required` after 72 hours is a request to evaluate evidence, not an automatic pass. No routine manual refresh is required.
+
+## Release candidate: coastal intelligence
+
+An isolated branch, `codex/coastal-intelligence-release-candidate`, adds a
+source-aware Waves, Exposure & Impact Windows section, fixed next-24/72-hour
+windows, a non-scoring driver-coincidence timeline and qualitative comparisons
+for ten requested beaches. It preserves the current first-content ordering,
+Camp Ellis RR9 limitations, Portland threshold scope, independent data
+delivery, historical records, cameras, PWA behavior and $0 recurring-cost
+architecture.
+
+Candidate validation passed 198 Python tests, 31 Node/Worker tests, syntax and
+assembled-artifact checks, the candidate 390px/1440px Chromium smoke, and the
+existing Camp Ellis, tide/briefing, weather-alert and
+responsive/accessibility browser regressions. The candidate has not been
+deployed. The active final cohort remains unchanged and must be accepted after
+2026-12-13 02:00:52 UTC before release actions are considered.
+
+The candidate does not claim a beach-specific breaking-wave forecast, numeric
+exposure rating, TWL product, NWPS/WW3 forecast or transferred Portland
+threshold. NDBC 44007 remains offshore observation; NWS Coastal York remains
+regional guidance; NWS RR9 remains point-specific Camp Ellis total-water
+guidance. See `docs/COASTAL-INTELLIGENCE-RELEASE-CANDIDATE.md` for the
+requirements matrix, screenshots, source validation and exact release
+procedure.

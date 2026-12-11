@@ -138,6 +138,17 @@ def build(output: Path, *, offline: bool = False, now: dt.datetime | None = None
         shutil.copy2(history_source, output / "data/historical-storms.json")
     else:
         (output / "data/historical-storms.json").write_text(json.dumps({"schema_version": 1, "library_id": "coastal-storm-observations-v1", "generated_at": iso(now), "events": [], "status": "unavailable", "limitation": "No bounded historical storm capture has been published."}, indent=2) + "\n", encoding="utf-8")
+    geographic_source = ROOT / "data/geographic-context.json"
+    if geographic_source.is_file():
+        shutil.copy2(geographic_source, output / "data/geographic-context.json")
+        map_output = output / "data/map-layers"
+        map_output.mkdir(parents=True, exist_ok=True)
+        for layer_name in ("mgs-shoreline-saco-bay.geojson", "anz154-marine-zone.geojson"):
+            layer_source = ROOT / "data/map-layers" / layer_name
+            if layer_source.is_file():
+                shutil.copy2(layer_source, map_output / layer_name)
+    else:
+        (output / "data/geographic-context.json").write_text(json.dumps({"schema_version": 1, "status": "unavailable", "beach_comparisons": [], "limitations": ["No bounded geographic context has been published."]}, indent=2) + "\n", encoding="utf-8")
     archive_source = ROOT / "data/forecast-archive.json"
     if archive_source.is_file():
         shutil.copy2(archive_source, output / "data/forecast-archive.json")

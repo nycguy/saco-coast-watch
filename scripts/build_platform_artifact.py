@@ -246,6 +246,9 @@ def build(output: Path, *, offline: bool = False, preserve_existing_data: bool =
     usgs_source = ROOT / "data/usgs-camp-ellis.json"
     if usgs_source.is_file():
         shutil.copy2(usgs_source, output / "data/usgs-camp-ellis.json")
+    usgs_events_source = ROOT / "data/usgs-camp-ellis-event-samples.json"
+    if usgs_events_source.is_file():
+        shutil.copy2(usgs_events_source, output / "data/usgs-camp-ellis-event-samples.json")
     archive_source = ROOT / "data/forecast-archive.json"
     if archive_source.is_file():
         shutil.copy2(archive_source, output / "data/forecast-archive.json")

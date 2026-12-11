@@ -7,7 +7,7 @@ This file is the mandatory engineering entry point. Read it, `PROJECT_STATE.json
 ## Branches and production safety
 
 - `main` is the established production application. Keep its URL, branding, users, subscriptions, schedules, data delivery, Worker/D1 services, and history intact.
-- `implementation/sacocast-12h-campaign-2` is the cumulative next-generation development branch. Keep experimental product work there and do not merge or deploy it without explicit owner authorization.
+- `implementation/sacocast-12h-campaign-2` is the inherited cumulative next-generation lineage; Campaign III continues from its verified HEAD on `implementation/coastal-platform-campaign-3`. Keep experimental product work on the active campaign branch and do not merge or deploy it without explicit owner authorization.
 - The protected acceptance cohort (operational-acceptance cohort) is independent evidence; do not reset, shorten, invalidate, or interpret it as passed before its recorded completion and owner review.
 - Treat `research/*`, `ops-validation`, `coastal-history`, and `data-delivery` as evidence or operational stores with their existing procedures.
 - Never reset or discard prior campaign work. Do not change production data, subscriber records, notifications, schedules, D1, or Worker state from a development session.

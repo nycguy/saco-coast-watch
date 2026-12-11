@@ -1,12 +1,17 @@
 {
   "schema_version": 1,
   "review": "Campaign III independent challenge review",
-  "artifact_publication_id": "80564562e843df43",
+  "artifact_publication_id": "e06edf4e2ad7a02a",
   "checks": [
     {
       "name": "immutable-publication-integrity",
       "status": "passed",
-      "detail": "11 datasets match manifest SHA-256, byte size and per-dataset caps"
+      "detail": "13 datasets match manifest SHA-256, byte size and per-dataset caps"
+    },
+    {
+      "name": "whole-publication-lkg",
+      "status": "passed",
+      "detail": "Cached last-known-good data is rehashed as a complete manifest bundle and partial publications are not cached"
     },
     {
       "name": "production-boundary",
@@ -21,12 +26,27 @@
     {
       "name": "accessibility-semantics",
       "status": "passed",
-      "detail": "Current conditions, charts and new control labels have semantic landmarks or labels"
+      "detail": "Current conditions, historical series tables and new control labels have semantic landmarks or labels"
+    },
+    {
+      "name": "forecast-identity-matching",
+      "status": "passed",
+      "detail": "Forecast verification requires source and station identity in addition to geography, units and datum"
+    },
+    {
+      "name": "gis-visualization",
+      "status": "passed",
+      "detail": "Official GeoJSON layers are immutable publication datasets and are rendered in the platform map"
+    },
+    {
+      "name": "region-wave-applicability",
+      "status": "passed",
+      "detail": "Native GYX wave guidance is gated to its declared Saco Bay applicability"
     },
     {
       "name": "scientific-role-separation",
       "status": "passed",
-      "detail": "Historical wave and river gaps remain unavailable; observed/tide/departure roles are separate"
+      "detail": "Historical wave and river gaps remain unavailable; observed/tide/departure/pressure/wind roles are separate and visualized"
     },
     {
       "name": "failure-isolation",

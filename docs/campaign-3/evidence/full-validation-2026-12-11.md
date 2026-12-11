@@ -2,10 +2,10 @@
 
 ## Deterministic and artifact stages
 
-- `python3 -m unittest discover -s tests -v`: 276 tests passed after correcting
+- `python3 -m unittest discover -s tests -v`: 288 tests passed after correcting
   the action-contract allowlist for the existing pinned setup-python and
   upload-artifact versions.
-- `node --test tests/*.mjs alerts/test/*.test.mjs`: 256 tests passed.
+- `node --test tests/*.mjs alerts/test/*.test.mjs`: 261 tests passed.
 - JavaScript syntax checks passed for the existing SacoCast, EastCast, alert,
   and service-worker files.
 - `scripts/build_validation_artifact.py dist` and
@@ -15,10 +15,10 @@
 ## WP02 follow-up validation
 
 After the historical storm library was added, the deterministic rerun recorded
-`python3 -m unittest discover -s tests -q`: **284 tests passed**. The Node suite
+`python3 -m unittest discover -s tests -q`: **287 tests passed**. The Node suite
 recorded **261 passed**, all JavaScript syntax checks passed, and both validation
-artifact commands passed again. The Campaign III focused suite recorded **31
-tests passed** across 26 Python historical/archive/GIS/river/platform tests and
+artifact commands passed again. The Campaign III focused suite recorded **33
+tests passed** across 28 Python historical/archive/GIS/river/platform tests and
 5 Node control tests, including event selection, source isolation, camera
 freshness, quiet hours and resource budgets.
 
@@ -65,6 +65,13 @@ HTTP 403 source reason and no zero-valued observations. The WP07 refresh
 displayed local alert-category, quiet-hour, sound and camera freshness controls
 plus the bounded resource status. Both camera entries were shown as
 captured-frame unavailable; no notification was sent.
+The corrected platform refresh published 13 datasets (`e06edf4e2ad7a02a`), including SHA-256-covered
+MGS shoreline and NWS ANZ154 GeoJSON layers rendered in an inline map. The
+New Hampshire selector correctly suppresses Saco Bay-only GYX wave guidance.
+Historical storms render observed water, astronomical tide, departure, pressure
+and wind series with a screen-reader table for the visible cohort. The LKG
+failure path now revalidates every cached dataset before recovery and rejects
+partial or legacy caches.
 The WP08 platform browser check covered all six requested widths, focused the
 Water-level alerts checkbox by keyboard, and injected a 503 camera dataset
 failure. The publication remained usable and only camera freshness degraded.

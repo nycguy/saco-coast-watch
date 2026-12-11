@@ -8,9 +8,9 @@ are retained per product. The artifact has no visitor-side API fan-out: it
 reads one immutable local bundle and stores only a product-scoped last-known-
 good copy.
 
-The WP02/WP03/WP04/WP06/WP07/WP08 artifact contains eleven JSON datasets and a
-16-character publication identifier (`80564562e843df43`), totaling 724,575
-dataset bytes.
+The corrected WP02/WP03/WP04/WP06/WP07/WP08 artifact contains thirteen
+publication datasets (eleven JSON plus two GeoJSON layers) and a 16-character
+publication identifier (`e06edf4e2ad7a02a`), totaling 782,850 dataset bytes.
 Its historical library is 624,412 bytes: each of four events has
 192 water levels, 96 hourly tide predictions, 192 departures and 192 pressure
 records; wind is present for three events. NDBC/NCEI/NERACOOS and USGS probes
@@ -25,6 +25,8 @@ observations after the USGS 403; it adds no recurring request or visitor fanout.
 The 797-byte camera status is link-only metadata; no image retention, push
 delivery, or recurring camera polling is introduced.
 
-Remaining measurements are hosted workflow duration, repository artifact growth,
-and external-source quota headroom. Passing a local build does not establish
-whole-account sustainability.
+The independent review used bounded local inspection and added no runtime
+dependency. Remaining measurements are hosted workflow duration, repository
+artifact growth, and external-source quota headroom. Naming research used
+bounded public API checks only and adds no runtime dependency. Passing a local
+build does not establish whole-account sustainability.

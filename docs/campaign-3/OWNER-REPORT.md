@@ -57,9 +57,26 @@ notification was performed.
   Two official camera links remain link-only with no captured frames. This is
   not operational notification delivery and no subscriber or Worker/D1 state
   was accessed.
+- The publication now caches only complete verified bundles and revalidates
+  every cached dataset before whole-publication recovery. Forecast verification
+  requires forecast and observation source/station identity in addition to
+  geography, units and datum.
+- The geographic context is now a rendered inline map using two immutable
+  GeoJSON datasets; GYX wave guidance is explicitly gated to Saco Bay, and the
+  New Hampshire view does not display it as locally applicable. Historical
+  event charts include tide, departure, pressure, wind and gust series plus an
+  accessible data table.
+- Bounded naming research ranks CoastSignal, CoastAtlas, ShoreCurrent, ShoreLens
+  and CoastBeacon. CoastIQ and ShoreCast are excluded; no rename or domain
+  purchase was made. The GitHub collision checks are not trademark clearance.
+- The independent WP10 challenge review passed eleven repository checks covering
+  immutable publication integrity, production boundaries, TLS posture,
+  accessibility semantics, scientific role separation, failure isolation and
+  release restrictions. Its explicit limitations remain in
+  `evidence/independent-review.json`.
 ## Evidence and tests
 
-Focused Campaign III tests: 31 tests passed across 26 Python historical,
+Focused Campaign III tests: 34 tests passed across 29 Python historical,
 archive, verification, wave, GIS, river and platform contracts plus 5 Node
 control tests. Platform JavaScript syntax
 checks passed. The live artifact build passed and captured 240 CO-OPS observations
@@ -70,7 +87,7 @@ focus and camera failure isolation; screenshots are retained under
 `docs/campaign-3/evidence/`.
 The reusable command is `tests/platform_smoke.py`.
 
-The complete deterministic and artifact stages are now green: 284 Python tests,
+The complete deterministic and artifact stages are now green: 288 Python tests,
 261 Node tests, syntax, and SacoCast artifact verification. The local browser
 stage passed tide/briefing, responsive/accessibility, alerts, Camp Ellis,
 coastal intelligence, push, and location/marine suites. Map and EastCast remain
@@ -88,9 +105,13 @@ station or fabricated value.
 
 ## Resource and release status
 
-Recurring cost remains $0. The artifact has no production target and no new
+Recurring cost remains $0. The corrected platform publication contains 13
+SHA-256-covered datasets (`e06edf4e2ad7a02a`). The artifact has no production target and no new
 service, domain, Worker/D1, subscriber, or schedule. The protected acceptance
-cohort remains intact. Campaign III continues with WP08 integrated validation,
-then WP09 bounded naming research and WP10 independent review; WP03 wave
-alternatives and WP06 river observations remain blocked until authoritative
-endpoints are available.
+cohort remains intact. Campaign III continues with WP08 integrated validation
+and WP09 naming research complete; WP10 independent review has passed its local
+challenge checks. The safe hosted workflow is blocked because GitHub does not
+install the branch-only workflow on `main`; enabling it would require an
+unauthorized main-branch change. Release-readiness remains development-only;
+WP03 wave alternatives and WP06 river observations remain blocked until
+authoritative endpoints are available.

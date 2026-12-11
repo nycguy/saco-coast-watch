@@ -2,7 +2,7 @@
 
 ## Production boundary
 
-SacoCast remains the established product and is released from `main` through its existing guarded Pages, data-delivery, Worker/D1, and history procedures. The next-generation work is development-only on `implementation/sacocast-12h-campaign-2`; it must produce an independently assembleable local artifact without sharing a production deployment target, subscriber store, notification identity, or mutable production data.
+SacoCast remains the established product and is released from `main` through its existing guarded Pages, data-delivery, Worker/D1, and history procedures. The next-generation work is development-only on the active Campaign III branch `implementation/coastal-platform-campaign-3`, inherited from the verified `implementation/sacocast-12h-campaign-2` HEAD; it must produce an independently assembleable local artifact without sharing a production deployment target, subscriber store, notification identity, or mutable production data.
 
 ## Preferred evolution path
 

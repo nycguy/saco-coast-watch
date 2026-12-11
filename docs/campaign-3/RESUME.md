@@ -44,9 +44,28 @@ WP08 is now checkpointed in `9f0dc600693b35cf0bd8002f5d090f0cef61d951`.
 The platform smoke covers 320, 375, 390, 430, 768 and 1440 pixels, keyboard
 focus for alert controls, and camera-source failure isolation.
 
-Exact next task: complete bounded Coast/Shore naming research and a ranked
-shortlist, explicitly excluding CoastIQ and ShoreCast. Do not rename the
-application or purchase domains; then conduct WP10 independent review.
+WP09 is checkpointed in `5893e6ed4311f12e10329e7a32846e54f5dfc115`. The ranked
+shortlist is in `NAMING-SHORTLIST.md` and the public checks are in
+`evidence/naming-research.json`; CoastIQ and ShoreCast are excluded and the
+application was not renamed.
+
+WP10 local challenge review initially identified LKG recovery, forecast identity,
+GIS visualization, regional wave applicability, historical-series accessibility,
+maturity and register defects. The corrected implementation is checkpointed in
+`3ee998690b412ee98ce2a15eb64780802b87df5d`; the review now records 11 passed
+checks. The platform publication has 13 SHA-256-covered datasets, including
+two rendered GeoJSON layers, and the New Hampshire selector suppresses Saco
+Bay-only GYX wave guidance.
+
+The safe `forecast-archive-validation.yml` workflow was inspected and a
+dispatch was attempted. GitHub returned HTTP 404 because the workflow is not
+installed on `main`; enabling it would require an unauthorized main-branch
+change. Do not alter main to unblock it. Local validation remains authoritative
+for this checkpoint, with the external map/EastCast tile limitation preserved.
+
+Exact next task: finish the durable WP10 state commit, then continue the
+stretch backlog with additional authoritative regional GIS/data acquisition;
+do not stop at this validation checkpoint.
 
 The durable WP02 library is `data/historical-storms.json`: four Portland
 8418150 event windows with observed water, hourly astronomical predictions,

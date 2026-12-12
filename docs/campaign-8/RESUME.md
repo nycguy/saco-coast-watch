@@ -11,6 +11,14 @@ SCI-002 handoff: `71180294d32fba2334d637ac956296ea2e8b0f03`
   non-observational fixture; no private scientific bytes were acquired.
 - Added Campaign VIII build/qualification scripts and regression tests.
 - Preserved legacy root, EastCast and Campaign VII routes.
+- Code checkpoint `cc53af8754cc649e388ed53f57bfe57121222061` built candidate
+  `sacocast-campaign8-cc53af8754cc`; qualification passed with 54 datasets.
+- 359 Python and 272 Node/Worker tests passed; research smoke passed at
+  390/1440 CSS px and inherited Campaign VII shell smoke passed at all six
+  widths.
+- Full validation reached the known legacy remote-tile gate (0/18 loaded,
+  blankFraction 0.9871); the configured HTTPS preview returned
+  `ERR_TUNNEL_CONNECTION_FAILED`.
 
 ## Open gates
 
@@ -20,6 +28,6 @@ NOTIFY-004/005 and any production authorization remain open.
 
 ## Next action
 
-Run deterministic and browser validation, assemble the candidate, start only the
-configured isolated preview if available, record actual HTTPS retrieval, then
-publish code and checkpoint evidence. Do not merge or deploy.
+Owner opens the exact HTTPS candidate when available and completes physical
+Safari/Home Screen/VoiceOver review plus the remaining scientific, QA, OPS and
+notification gates. Do not merge or deploy.

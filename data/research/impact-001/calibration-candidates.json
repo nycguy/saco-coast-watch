@@ -1,0 +1,19 @@
+{
+  "schema_version": "impact-calibration-candidate-1.0",
+  "assignment": "IMPACT-001",
+  "candidates": [
+    {"candidate_id":"CAL-JAN-CAMP-ELLIS-DUNES","priority":1,"event_id":"EVT-JAN-2024-01-13","evidence_record_ids":["IMP-JAN-CAMP-ELLIS-DUNES-001"],"role":"independent_validation","spatial_precision":"named_beach; geometry requires UNE dataset recovery","temporal_precision":"survey_windows","strength":"high","gate":"Recover private UNE reports, orthomosaics/DEMs and processing metadata; verify CRS, control, dates and uncertainty before using as a model target."},
+    {"candidate_id":"CAL-DEC-OOB-NEW-SALT","priority":2,"event_id":"EVT-DEC-2022-12-23","evidence_record_ids":["IMP-DEC23-OOB-NEW-SALT-001"],"role":"asset_validation","spatial_precision":"named_road","temporal_precision":"day","strength":"high","gate":"Obtain or derive a public road segment geometry and the municipal/FEMA damage and closure record; do not infer flood depth."},
+    {"candidate_id":"CAL-JAN-SACO-SHORELINE","priority":3,"event_id":"EVT-JAN-2024-01-09-13","evidence_record_ids":["IMP-JAN-SACO-EROSION-001"],"role":"corridor_validation","spatial_precision":"shoreline_corridor","temporal_precision":"event_pair","strength":"medium","gate":"Recover the Peter Slovinsky survey or transect-level source behind the City of Saco summary; current averages are not point targets."},
+    {"candidate_id":"CAL-JAN-OOB-EVACUATION","priority":4,"event_id":"EVT-JAN-2024-01-13","evidence_record_ids":["IMP-JAN10-OOB-001","IMP-JAN13-OOB-001"],"role":"event_validation","spatial_precision":"municipality_or_neighborhood","temporal_precision":"day_or_hour","strength":"medium","gate":"Recover facility/address and emergency log if publicly available; retain reported depth as non-georeferenced until then."},
+    {"candidate_id":"CAL-JAN-CAMP-ELLIS-ROADS","priority":5,"event_id":"EVT-JAN-2024-01-13","evidence_record_ids":["IMP-JAN13-CAMP-ELLIS-ROAD-001"],"role":"asset_validation","spatial_precision":"named_road_segment","temporal_precision":"day","strength":"medium","gate":"Replace link-only media evidence with municipal road, FEMA or survey records before calibration."},
+    {"candidate_id":"CAL-JAN-BIDDEFORD-ROADS","priority":6,"event_id":"EVT-JAN-2024-01-13","evidence_record_ids":["IMP-JAN13-BIDDEFORD-ROADS-001"],"role":"asset_validation","spatial_precision":"named_intersections","temporal_precision":"morning","strength":"medium","gate":"Recover official closure log or GIS linework; media report is corroboration only."},
+    {"candidate_id":"CAL-DEC-REGIONAL-INUNDATION","priority":7,"event_id":"EVT-DEC-2022-12-23","evidence_record_ids":["IMP-DEC23-STATE-COAST-001"],"role":"event_validation","spatial_precision":"coastal_region","temporal_precision":"day","strength":"low_for_geometry_high_for_event","gate":"Use only to confirm event occurrence and regional severity; never create a local raster from the 1-3 ft range."},
+    {"candidate_id":"CAL-JAN-STATE-ASSESSMENT","priority":8,"event_id":"EVT-JAN-2024-01-09-13","evidence_record_ids":["IMP-JAN-STATE-SCOPE-001"],"role":"event_validation","spatial_precision":"county_region","temporal_precision":"multi_day","strength":"high_for_event_low_for_geometry","gate":"Underlying local assessment forms and facility records are required for spatial calibration."}
+  ],
+  "explicit_non_targets": [
+    "Portland water levels and Camp Ellis native gage heights are forcing/context records from DATA-003, not coastal impact observations.",
+    "A planned road closure is not evidence of observed inundation depth.",
+    "A news photograph or narrative is not a georeferenced flood extent without independent control."
+  ]
+}

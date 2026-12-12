@@ -1,0 +1,37 @@
+# UX-001: Next-generation coastal platform UX research and design strategy
+
+## Assignment
+Use Work for evidence-based design research, information architecture, design system and a prototype-ready specification. This is a design assignment, not a production implementation or deployment. Preserve the independently operated SacoCast product; the next-generation platform has a working designation, not an approved permanent name.
+
+## Baselines
+Read the latest master register and coordination protocol on ops/project-coordination, inspect the actual current Campaign IV code and assembled artifact (baseline 4175725806493806644e5b38c4150eb18bbc7f89), and inspect the earlier prototypes, test evidence and final executive decision report on research/sacocast-next-generation. Review AGENTS.md, PROJECT_STATE.json and engineering framework pin. Retain successful patterns; do not simply redesign from a description or assume all future features exist.
+
+## Research and repository qualification
+Inspect actual current public coastal/weather/hazard products and relevant mobile/map interfaces. Compare representative tasks, information density, accessibility, chart readability, handling uncertainty, source freshness and discoverability. Record URLs, access dates, screenshots where permitted, findings and implications. Examine open-source GitHub resources at pinned revisions, reviewing licenses, maintenance, security, compatibility and actual content before recommending adoption:
+- https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+- https://github.com/anthropics/skills/tree/main/skills/frontend-design
+- https://github.com/Esri/calcite-design-system
+- https://github.com/uswds/uswds
+- https://github.com/microsoft/playwright
+- https://github.com/dequelabs/axe-core
+- https://github.com/maplibre/maplibre-gl-js (compare existing Leaflet/map implementation, not an automatic replacement)
+- https://github.com/nycguy-apps/engineering-framework (respect existing pin and review changes before adopting)
+Find other high-value open-source resources if justified. Distinguish design inspiration, agent skills, component libraries, and test tooling. Prefer compatible standards and patterns over unnecessary runtime dependencies. Do not blindly execute third-party scripts or install skills into production. Record selected/rejected resources and rationale, exact revision/license and safe future activation instructions. No paid assets/APIs/services.
+
+## Design deliverables
+1. Current UX audit across mobile and desktop, including existing successful functionality, actual screen captures where available, usability problems ranked by severity, and preservation matrix.
+2. Task-based information architecture for Current Conditions, Coastal Outlook, Historical Intelligence, Geographic Intelligence, Predictive Intelligence and Personal Monitoring. Evaluate navigation alternatives (including earlier task-view and section-navigation prototypes); define progressive disclosure for complex scientific content.
+3. Define first-release UX scope independently of unqualified dynamic modeling. Include current-first hierarchy, selected location, 24h/72h outlook, actual historical explorer/comparison, geographic context and static research scenario presentation; future model/forecast panels must show actual availability, not simulated operational predictions.
+4. Distinct next-generation visual direction, without final naming approval. Provide two or three meaningfully different coherent visual/interaction concepts, not just color swaps. Specify desktop and iPhone-first screen layouts, navigation, component hierarchy and example states. Preserve legacy SacoCast branding and application unchanged.
+5. Design tokens and component specifications: typography, spacing, colors (light/dark strategy), elevation, icons, charts, tables, map legends, layer controls, scenario controls, forms, buttons, states, motion/reduced motion, safe areas and source/quality badges. Use proper case, strong legibility, touch-friendly controls, and accessible hazard severity cues that do not rely on color alone.
+6. Scientific visualization rules: distinguish actual observation, official forecast, astronomical tide, model guidance, hypothetical scenario, missing/stale data, uncertainty, and research-only product. Preserve station scope, datum, time, units, provenance. Portland 12/13/14 ft MLLW thresholds are gauge-specific. No direct Portland-to-terrain inference, invented runup/impact or road safety predictions. No missing=zero. Show explicit research limitations.
+7. Mobile and desktop interaction specs, chart/table alternatives, map interactions (pan/zoom, tap, selected features, road elevation profiles, layers, legends, scenario slider), loading/offline/degraded states, notification settings, privacy of saved locations. Avoid burying urgent conditions or removing working functionality.
+8. WCAG 2.2 AA target with manual keyboard, focus, text enlargement, contrast, screen-reader and touch tests; mobile widths 320/375/390/430, tablet 768 and desktop 1440. Define screenshot baselines and visual regression, reduced motion, network failure, accessible chart equivalents and PWA safe areas. Distinguish automated evidence from physical iPhone and real user testing.
+9. Build practical design references and low/medium-fidelity interactive or static design artifacts using available tools where possible, with representative actual eligible data; label fixtures clearly. Store compact review assets on isolated UX research branch, keep sensitive/private data in verified private storage. No production app changes. UX-002 will build complete working interactive alternatives using this specification and /goal.
+10. Provide a traceable UX-002 acceptance plan, prioritized implementation backlog, component-to-page mapping, design tokens machine-readable where feasible, asset/license register, test plan, estimated complexity and explicit owner decision points. Specify how approved design gets applied to ENG-005/Campaign V without conflicting parallel commits.
+
+## Required durable records
+Under docs/ux/ publish an owner report, evidence/source and repository qualification register, current UX audit, information architecture, design concept specifications, design tokens, component catalog, scientific visualization rules, mobile/accessibility test plan, prototype-ready handoff, UX-002 acceptance criteria and resume record. Use concise clear names and link them from the owner report. Report actual test results and limitations, not hypothetical passes. Do not claim physical device or participant testing that did not occur.
+
+## Completion
+Inspect latest branch HEADs first. Work autonomously toward the deliverables, subject to actual tool/session limits. Commit only to research/coastal-platform-ux. Verify remote commit and publish task ID UX-001, exact checkpoint, deliverables, evidence, blockers and next task in the master register on ops/project-coordination using current blob SHA and preserving other edits. Do not modify main, Campaign IV, terrain/historical research branches, production URLs, Workers/D1, schedules, subscribers or notifications. No deployment. Maintain zero recurring cost.

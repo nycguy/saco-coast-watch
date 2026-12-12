@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "noaa-ngs-coastal-maine-2022-2023",
+      "role": "nearshore topobathymetric transition",
+      "access": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/NGS_CoastalMaine_Topobathy_2022_10422/index.html",
+      "local_tiles": 4,
+      "resolution_m": 1,
+      "crs": "EPSG:6348",
+      "vertical_reference": "NAVD88 / Geoid18 metadata context",
+      "survey_period": "2022-10-06 to 2023-12-16 reported missions",
+      "limitations": ["multi-mission surface", "water clarity gaps", "not independently datum-reconciled to gauge MLLW"]
+    },
+    {
+      "id": "mgs-nss",
+      "role": "local nearshore sounding observations",
+      "access": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/MGS_NSS_Bathymetric_Elevation/FeatureServer",
+      "local_extracts": ["Camp Ellis", "Saco", "Old Orchard Beach", "Pine Point", "Scarborough Marsh"],
+      "resolution": "approximately 1 point per second; irregular spatial spacing",
+      "crs": "EPSG:26919 service geometry; Elev_m_NAVD attribute",
+      "vertical_reference": "NAVD88 field label",
+      "limitations": ["not continuous coverage", "2,000-record request slices", "survey dates vary"]
+    },
+    {
+      "id": "noaa-ncei-w00587",
+      "role": "offshore boundary context",
+      "access": "https://www.ngdc.noaa.gov/nos/W00001-W02000/W00587.html",
+      "file": "original/bathymetry/W00587_MB_4m_MLLW_1of2.bag",
+      "resolution_m": 4,
+      "crs": "EPSG:32619 with compound MLLW depth",
+      "vertical_reference": "MLLW depth",
+      "survey_period": "2019-05-16 to 2019-08-29",
+      "limitations": ["12 NM east of Saco Bay", "not suitable for direct land-terrain merge", "not for navigation"]
+    },
+    {
+      "id": "noaa-ncei-w00589",
+      "role": "regional offshore context only",
+      "access": "https://www.ngdc.noaa.gov/nos/W00001-W02000/W00589.html",
+      "file": "original/bathymetry/W00589_MB_4m_MLLW_1of2.bag",
+      "resolution_m": 4,
+      "crs": "EPSG:32619 with compound MLLW depth",
+      "vertical_reference": "MLLW depth",
+      "survey_period": "2019-04-17 to 2019-04-30",
+      "limitations": ["verified footprint east of local study area", "excluded from Saco local terrain"]
+    }
+  ],
+  "merge_policy": "No direct merge between MLLW BAG bathymetry and NAVD88 terrain is permitted until a supported local transformation is established."
+}

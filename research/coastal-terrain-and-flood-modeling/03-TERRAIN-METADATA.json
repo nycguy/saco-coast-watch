@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "primary_extent": {
+    "crs": "EPSG:6348",
+    "left": 385000,
+    "bottom": 4810000,
+    "right": 395000,
+    "top": 4820000,
+    "approximate_geographic_description": "Camp Ellis, Saco Bay, Old Orchard Beach and adjacent estuarine/coastal transition"
+  },
+  "raw_surfaces": [
+    {
+      "id": "usgs-south-coastal-2020",
+      "file": "original/maine-dem/USGS_1M_SacoBay_2020_A20_crop.tif",
+      "resolution_m": 1,
+      "crs": "EPSG:26919",
+      "vertical_reference": "NAVD88; project metadata reports Geoid18",
+      "survey_period": "2020-05-17 through 2020-06-10 reported project period",
+      "role": "pre-January-2024 land terrain"
+    },
+    {
+      "id": "noaa-ngs-topobathy-2022-2023",
+      "files": [
+        "original/noaa-usace-2014/2022_385000e_4815000n_dem.tif",
+        "original/noaa-usace-2014/2022_385000e_4820000n_dem.tif",
+        "original/noaa-usace-2014/2022_390000e_4810000n_dem.tif",
+        "original/noaa-usace-2014/2022_390000e_4815000n_dem.tif"
+      ],
+      "resolution_m": 1,
+      "crs": "EPSG:6348",
+      "vertical_reference": "NAVD88; NOAA metadata reports Geoid18",
+      "survey_period": "2022-10-06 through 2023-12-16 reported mission range",
+      "role": "land-water transition and nearshore topobathy"
+    }
+  ],
+  "derived_products": {
+    "resolution_m": 10,
+    "files": [
+      "processed/terrain/terrain_10m_unconditioned.tif",
+      "processed/terrain/terrain_10m_connectivity_surface.tif",
+      "processed/terrain/terrain_source_10m.tif"
+    ],
+    "source_codes": {"0": "NoData", "1": "USGS 2020", "2": "NOAA 2022-2023"},
+    "conditioning": "none",
+    "uncertainty_status": "source and vertical-reference uncertainties remain explicit; no cellwise accuracy surface has been inferred"
+  }
+}

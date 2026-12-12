@@ -879,14 +879,14 @@
       "assignment": "Independent historical flood validation and reconstruction evidence",
       "status": "checkpoint_completed_partial_scope",
       "branch": "research/coastal-independent-flood-validation",
-      "observed_head": "aec538e41ea996618c3e428ad228ef7add3663fe",
-      "evidence": "docs/parallel-campaigns/IMPACT-002-OWNER-REPORT.md",
+      "observed_head": "55ac7eb4797c547a822d908acaad1339fb890671",
+      "evidence": "docs/parallel-campaigns/INTEGRATED-COASTAL-SCIENCE-CAMPAIGN-REPORT.md",
       "depends_on": [
         "IMPACT-001",
         "SCI-001",
         "GIS-004"
       ],
-      "next": "Continue combined scientific campaign; recover actual high-water mark data if accessible, preserve independent event partitions and existing scientific gates.",
+      "next": "Recover actual USGS HWM/STN files if accessible, resolve Camp Ellis datum continuity, and preserve January calibration versus March held-out validation partitions.",
       "results": {
         "published_station_peaks": 4,
         "events": [
@@ -896,6 +896,8 @@
         "datum": "NAVD88",
         "historical_camp_ellis_zero_conversion_ft": 0,
         "tests_reported": 3,
+        "private_raw_handoff_sha256": "ff0e27b235714a0096acf25dbc5a40e47c45ddd811a3b3f7937555073d86aa5b",
+        "integrated_campaign_report": true,
         "production_state_changed": false
       },
       "blockers": [
@@ -908,32 +910,61 @@
       "id": "WAVE-001",
       "owner_environment": "Work",
       "assignment": "Nearshore wave transformation and splashover scientific qualification",
-      "status": "ready_not_dispatched",
+      "status": "checkpoint_completed_partial_scope",
       "branch": "research/coastal-wave-splashover-science",
-      "observed_head": "978657a68f779675346377790419017ea9136ca6",
-      "evidence": "docs/parallel-campaigns/WAVE-001-ASSIGNMENT.md",
+      "observed_head": "81759a430271360545398c77f89f0833d614cc79",
+      "evidence": "docs/parallel-campaigns/WAVE-001-OWNER-REPORT.md",
       "depends_on": [
         "SCI-001",
         "LIVE-001",
         "FCST-001",
         "GIS-004"
       ],
-      "next": "Execute scientific benchmarks and qualify actual representative wave evidence; keep actual-site and operational model gates closed."
+      "results": {
+        "benchmark_tests_passed": 5,
+        "qualified_wave_products": 5,
+        "benchmark_dispersion_residual": -1.1102230246251565e-16,
+        "synthetic_runup_m": 1.6326267737337983,
+        "nomogram_coefficients_recovered": false,
+        "actual_site_dynamic_model_executed": false,
+        "production_state_changed": false
+      },
+      "blockers": [
+        "Local bathymetry, vertical reference, structure geometry and independent splashover observations remain incomplete.",
+        "Historical nomogram coefficients and calibration rows were not available for reproducible reuse.",
+        "UNE redistribution and automated-acquisition permissions remain unresolved."
+      ],
+      "next": "Complete bathymetry and datum gates, recover documented nomogram coefficients if available, then qualify a controlled model benchmark before any actual-site run."
     },
     {
       "id": "EXPOSURE-001",
       "owner_environment": "Work",
       "assignment": "Public coastal infrastructure and protection asset inventory",
-      "status": "ready_not_dispatched",
+      "status": "checkpoint_completed_partial_scope",
       "branch": "research/coastal-infrastructure-exposure",
-      "observed_head": "c80c148163b5593a41a18a59d3693db8b1de5790",
-      "evidence": "docs/parallel-campaigns/EXPOSURE-001-ASSIGNMENT.md",
+      "observed_head": "7551384ab2d9ebd5a1c8ffee1a01d99e090fd3a0",
+      "evidence": "docs/parallel-campaigns/EXPOSURE-001-OWNER-REPORT.md",
       "depends_on": [
         "GIS-005",
         "GIS-004",
         "IMPACT-001"
       ],
-      "next": "Acquire actual public asset GIS data and qualify spatial contracts; avoid duplicated terrain analysis and unsupported impact claims."
+      "results": {
+        "public_assets": 189,
+        "bridges": 73,
+        "large_culverts": 22,
+        "cross_culverts": 94,
+        "public_road_records": 4343,
+        "exact_asset_road_relationships": 328,
+        "protective_feature_geometry_acquired": false,
+        "production_state_changed": false
+      },
+      "blockers": [
+        "Machine-readable geometry and crest elevations for the Saco breakwater, jetties, seawalls, revetments and dunes were not acquired.",
+        "Public drainage, municipal assets and beach-access coverage remains incomplete.",
+        "No asset-level flood exposure, condition, damage, closure or safety inference is supported."
+      ],
+      "next": "Add permission-cleared protective-feature and municipal asset geometry, then join only to qualified terrain, datum and independent event evidence."
     }
   ],
   "last_reconciliation": "2026-12-12",

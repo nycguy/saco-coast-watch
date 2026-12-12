@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "task": "QA-001",
+  "checked_at": "2026-12-12T14:32:41Z",
+  "repository": "nycguy/saco-coast-watch",
+  "branch": "research/coastal-platform-release-qualification",
+  "artifact": "dist",
+  "result": {
+    "total": 19,
+    "counts": {
+      "P0": 0,
+      "P1": 19,
+      "P2": 0,
+      "INFO": 0
+    },
+    "release_blocked": true,
+    "findings": [
+      {
+        "severity": "P1",
+        "category": "security",
+        "code": "QA-SEC-001",
+        "title": "Entry page loads executable code from an external origin",
+        "evidence": "eastcast/index.html -> https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+        "remediation": "Vendor and hash executable dependencies or document an approved exception."
+      },
+      {
+        "severity": "P1",
+        "category": "geography",
+        "code": "QA-GEO-002",
+        "title": "Coastal intelligence profiles do not join the location registry",
+        "evidence": "profile-only=['bay_view_beach', 'camp_ellis', 'ferry_beach', 'hampton_beach', 'higgins_beach', 'kinney_shores', 'ocean_park', 'old_orchard_beach', 'pine_point', 'scarborough_beach']; registry-only=['bay-view', 'camp-ellis', 'ferry-beach-saco', 'kinney-shores', 'oob-central', 'oob-north-end', 'oob-ocean-park', 'pine-point']",
+        "remediation": "Use one versioned location ID contract or provide an explicit, tested mapping."
+      },
+      {
+        "severity": "P1",
+        "category": "offline",
+        "code": "QA-OFFLINE-001",
+        "title": "Main PWA service worker has no offline fetch/cache path",
+        "evidence": "push-sw.js is push-only; no fetch event is registered",
+        "remediation": "Add a bounded, versioned offline shell/data strategy or explicitly remove the offline/PWA release claim."
+      },
+      {
+        "severity": "P1",
+        "category": "security",
+        "code": "QA-CI-001",
+        "title": "Workflow action is not pinned to a commit",
+        "evidence": ".github/workflows/capture-history.yml:33: uses: actions/checkout@v7.0.1",
+        "remediation": "Pin third-party actions to immutable commit SHAs."
+      },
+      {
+        "severity": "P1",
+        "category": "security",
+        "code": "QA-CI-001",
+        "title": "Workflow action is not pinned to a commit",
+        "evidence": ".github/workflows/capture-history.yml:35: uses: actions/checkout@v7.0.1",
+        "remediation": "Pin third-party actions to immutable commit SHAs."
+      },
+      {
+        "severity": "P1",
+        "category": "security",
+        "code": "QA-CI-001",
+        "title": "Workflow action is not pinned to a commit",
+        "evidence": ".github/workflows/data-delivery-health.yml:23: - uses: actions/checkout@v7.0.1",
+        "remediation": "Pin third-party actions to immutable commit SHAs."
+      },
+      {
+        "severity": "P1",
+        "category": "security",
+        "code": "QA-CI-001",
+        "title": "Workflow action is not pinned to a commit",
+        "evidence": ".github/workflows/release-worker.yml:19: - uses: actions/checkout@v7.0.1",
+        "remediation": "Pin third-party actions to immutable commit SHAs."
+      },
+      {
+        "severity": "P1",
+        "category": "security",
+        "code": "QA-CI-001",
+        "title": "Workflow action is not pinned to a commit",
+        "evidence": ".github/workflows/release-worker.yml:20: - uses: actions/setup-node@v7.1.0",
+        "remediation": "Pin third-party actions to immutable commit SHAs."
+      },
+      {
+        "severity": "P1",
+        "category": "security",
+        "code": "QA-CI-001",
+        "title": "Workflow action is not pinned to a commit",
+        "evidence": ".github/workflows/update-wind-and-publish.yml:27: - uses: actions/checkout@v7.0.1",
+        "remediation": "Pin third-party actions to immutable commit SHAs."
+      },
+      {
+        "severity": "P1",
+        "category": "security",
+        "code": "QA-CI-001",
+        "title": "Workflow action is not pinned to a commit",
+        "evidence": ".github/workflows/update-wind-and-publish.yml:44: - uses: actions/checkout@v7.0.1",
+        "remediation": "Pin third-party actions to immutable commit SHAs."
+      },
+      {
+        "severity": "P1",
+        "category": "security",
+        "code": "QA-CI-001",
+        "title": "Workflow action is not pinned to a commit",
+        "evidence": ".github/workflows/update-wind-and-publish.yml:46: uses: actions/checkout@v7.0.1",
+        "remediation": "Pin third-party actions to immutable commit SHAs."
+      },
+      {
+        "severity": "P1",
+        "category": "security",
+        "code": "QA-CI-001",
+        "title": "Workflow action is not pinned to a commit",
+        "evidence": ".github/workflows/update-wind-and-publish.yml:262: uses: actions/upload-artifact@v7.0.2",
+        "remediation": "Pin third-party actions to immutable commit SHAs."
+      },
+      {
+        "severity": "P1",
+        "category": "security",
+        "code": "QA-CI-001",
+        "title": "Workflow action is not pinned to a commit",
+        "evidence": ".github/workflows/update-wind-and-publish.yml:272: - uses: actions/configure-pages@v6.0.0",
+        "remediation": "Pin third-party actions to immutable commit SHAs."
+      },
+      {
+        "severity": "P1",
+        "category": "security",
+        "code": "QA-CI-001",
+        "title": "Workflow action is not pinned to a commit",
+        "evidence": ".github/workflows/update-wind-and-publish.yml:274: - uses: actions/upload-pages-artifact@v5.0.0",
+        "remediation": "Pin third-party actions to immutable commit SHAs."
+      },
+      {
+        "severity": "P1",
+        "category": "security",
+        "code": "QA-CI-001",
+        "title": "Workflow action is not pinned to a commit",
+        "evidence": ".github/workflows/update-wind-and-publish.yml:305: uses: actions/deploy-pages@v5.0.1",
+        "remediation": "Pin third-party actions to immutable commit SHAs."
+      },
+      {
+        "severity": "P1",
+        "category": "security",
+        "code": "QA-CI-001",
+        "title": "Workflow action is not pinned to a commit",
+        "evidence": ".github/workflows/update-wind-and-publish.yml:338: uses: actions/upload-artifact@v7.0.2",
+        "remediation": "Pin third-party actions to immutable commit SHAs."
+      },
+      {
+        "severity": "P1",
+        "category": "security",
+        "code": "QA-CI-001",
+        "title": "Workflow action is not pinned to a commit",
+        "evidence": ".github/workflows/forecast-archive-validation.yml:31: - uses: actions/checkout@v7.0.1",
+        "remediation": "Pin third-party actions to immutable commit SHAs."
+      },
+      {
+        "severity": "P1",
+        "category": "security",
+        "code": "QA-CI-001",
+        "title": "Workflow action is not pinned to a commit",
+        "evidence": ".github/workflows/forecast-archive-validation.yml:32: - uses: actions/setup-python@v6.0.0",
+        "remediation": "Pin third-party actions to immutable commit SHAs."
+      },
+      {
+        "severity": "P1",
+        "category": "security",
+        "code": "QA-CI-001",
+        "title": "Workflow action is not pinned to a commit",
+        "evidence": ".github/workflows/forecast-archive-validation.yml:58: uses: actions/upload-artifact@v4.6.2",
+        "remediation": "Pin third-party actions to immutable commit SHAs."
+      }
+    ]
+  }
+}

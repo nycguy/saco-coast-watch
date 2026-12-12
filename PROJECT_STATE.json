@@ -2,9 +2,9 @@
   "schema_version": 1,
   "framework_version": "1.0.0",
   "repository": "nycguy/saco-coast-watch",
-  "branch": "implementation/coastal-platform-campaign-4",
-  "code_sha": "a0fe0f4dddbef3f291e95e9864f56ee6e7d2a543",
-  "status": "campaign_4_development_only",
+  "branch": "research/coastal-platform-release-qualification",
+  "code_sha": "9ecf901fefd6eff8cb1741c6daacf03086b1d121",
+  "status": "qa_001_release_qualification_blocked",
   "acceptance": [
     "P0 independent delivery verified on exact published revision and browser-facing URL",
     "Keep scheduled health checks without a pre-publish code-push race",
@@ -45,7 +45,8 @@
     "2026-12-10 resume: Fixed false missing-opportunity counts from sample-second jitter by aligning with actual UTC cron targets. Identical preserved observations cover 127/127 expected windows; initial partial windows remain explicit, failed/cancelled/missing later windows still count, original cohort start unchanged. Python 194, Node 248, complete pinned Chromium/artifact/workflow validation and unmocked live desktop/mobile checks passed.",
     "2026-12-10 23:22:54Z: Corrected production assessment persisted 128/128 eligible UTC cron windows at 21.37h, zero failed health samples, original cohort start retained. Accounting-only CI 48671670239 and health 48671773861 passed without Pages deployment.",
     "2026-12-10: Operational Git reads bounded to depth one to avoid repeated delivery-history downloads. Full Python 194, Node 248, syntax/workflow/artifact and pinned desktop/mobile Chromium suite passed; non-force publication protection unchanged.",
-    "2026-12-10: Final bounded-fetch CI 48673244459 passed source acquisition, publication, authoritative integrity, full code/browser checks and skipped Pages. Current production 46 assets and real desktop/mobile dialogs/forecasts/EastCast reverified after 21h; isolated discovery-failure browser validated all eight actual Pages fallback checksums, correctly labelled degraded/older. No production notification was sent."
+    "2026-12-10: Final bounded-fetch CI 48673244459 passed source acquisition, publication, authoritative integrity, full code/browser checks and skipped Pages. Current production 46 assets and real desktop/mobile dialogs/forecasts/EastCast reverified after 21h; isolated discovery-failure browser validated all eight actual Pages fallback checksums, correctly labelled degraded/older. No production notification was sent.",
+    "2026-12-12 QA-001: independent harness unit tests 4 passed; existing Python 315 and Node 261 suites passed; assembled artifact verifier passed; browser gates passed for tide/briefing, responsive/accessibility, weather alerts, Camp Ellis, coastal intelligence, push UI and location/marine, while map tile smoke failed at 0/18 loaded tiles and EastCast failed to initialize Leaflet."
   ],
   "deployment": {
     "status": "verified_pages_data_monitoring_and_resource_controls",
@@ -69,7 +70,11 @@
   "blockers": [
     "Actual automatic skill activation in a fresh Codex Cloud session remains unverified",
     "Physical iPhone PWA safe-area behavior remains unverified",
-    "72-hour operational validation has not yet accumulated 72 hours of actual samples and must not be treated as passed"
+    "72-hour operational validation has not yet accumulated 72 hours of actual samples and must not be treated as passed",
+    "QA-001 release gate is blocked by the coastal-intelligence/location-registry ID mismatch and missing offline fetch/cache behavior",
+    "QA-001 found floating-version GitHub Actions dependencies and an external executable Leaflet dependency",
+    "QA-001 map smoke loaded 0/18 external tiles with 98.71% blank pixels; EastCast Leaflet initialization timed out",
+    "QA-001 has not performed physical iPhone Safari/VoiceOver testing"
   ],
   "next_action": "Automatic refresh, history capture and monitoring continue independently of Codex. At or after 2026-12-13T02:00:52Z inspect ops-validation/operational-validation.json assessment, workflow_metrics, cohort_history and source limitations against all acceptance targets; do not declare success before 72 actual hours or hide any failed/missing/cancelled outcomes. No routine manual refresh or Pages deployment is required. Current source, live application, routine data path and operational corrections are verified; owner report and rollback instructions are committed.",
   "validation": {
@@ -109,6 +114,22 @@
       "physical_iphone": false
     },
     "next_action": "Keep Campaign IV isolated; recover authorized packages, expand qualified coverage, and do not declare M7/M8 or production acceptance."
+  },
+  "qa_001": {
+    "harness_commit": "9ecf901fefd6eff8cb1741c6daacf03086b1d121",
+    "evidence": "docs/qa-001/evidence/release-qualification.json",
+    "status": "release_blocked",
+    "static_findings": 19,
+    "static_p1_findings": 19,
+    "qa_unit_tests": 4,
+    "python_tests": 315,
+    "node_tests": 261,
+    "artifact_verifier": "passed",
+    "browser_passes": ["tide_outlook", "responsive_accessibility", "weather_alerts", "camp_ellis", "coastal_intelligence", "push_ui", "location_marine"],
+    "browser_failures": {"map": "0/18 external tiles; blankFraction 0.9871", "eastcast": "Leaflet initialization timeout"},
+    "production_state_changed": false,
+    "deployment_performed": false,
+    "recurring_cost_added": false
   },
   "results_document": "docs/reliability/OWNER_REPORT.md"
 }

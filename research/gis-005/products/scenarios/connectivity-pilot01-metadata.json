@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "grid": {
+    "resolution_m": 1,
+    "connectivity": "4-neighbor",
+    "bounds": "native terrain collar; results clipped to primary AOI"
+  },
+  "seed_masks": {
+    "ocean_cells": 1602618,
+    "river_cells": 271134,
+    "combined_cells": 1873752
+  },
+  "scenario_count": 15,
+  "scenario_increment_m": 0.1524,
+  "primary_aoi_area_m2": 629685,
+  "road_profile_count": 81,
+  "road_low_point_count": 145,
+  "caveats": [
+    "ocean and river seeds use audited shoreline corridors intersected with NOAA <=0 m candidate water cells",
+    "static connectivity excludes wave runup, overtopping, drainage operation, culverts, rainfall and river discharge",
+    "false and NoData are distinct in published masks: 0 is valid negative, 1 is connected/positive, 255 is outside the primary AOI",
+    "six-inch scenarios are water-level increments, not six-inch terrain accuracy"
+  ]
+}

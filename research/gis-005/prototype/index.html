@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>GIS-005 Saco Pilot technical map</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #17324d; background: #f4f7fa; }
+    body { margin: 0; } main { max-width: 1180px; margin: auto; padding: 12px; }
+    header, section { background: white; border: 1px solid #d7e0e8; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+    h1 { font-size: clamp(1.3rem, 4vw, 2rem); margin: 0 0 5px; } h2 { font-size: 1.05rem; margin: 0 0 10px; }
+    p { line-height: 1.45; } .notice { background: #fff7e8; border-left: 4px solid #c57900; padding: 8px 10px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; } label { font-weight: 600; }
+    .map-wrap { position: relative; } canvas { width: 100%; height: min(58vw, 560px); min-height: 280px; background: #edf5fb; border: 1px solid #c9d7e3; border-radius: 7px; touch-action: manipulation; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .88rem; color: #52677b; padding-top: 7px; } .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 4px; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 10px; } .metric { background: #edf5fb; padding: 9px; border-radius: 7px; } .metric strong { display: block; font-size: 1.08rem; }
+    .status { color: #52677b; font-size: .9rem; } .bad { color: #9d2d20; } .unavailable { background: #f5f5f5; border: 1px dashed #9aa8b5; padding: 8px; border-radius: 7px; }
+    .table-wrap { overflow: auto; max-height: 350px; } table { border-collapse: collapse; width: 100%; font-size: .9rem; } th, td { text-align: left; padding: 6px; border-bottom: 1px solid #d7e0e8; white-space: nowrap; } th { background: #eff3f6; position: sticky; top: 0; }
+    input[type=search] { min-height: 2rem; min-width: 210px; border: 1px solid #9eb2c4; border-radius: 5px; padding: 4px 7px; font: inherit; }
+    button { min-height: 2rem; border: 1px solid #7893a8; background: #f3f7fa; border-radius: 5px; padding: 4px 9px; font: inherit; cursor: pointer; }
+  </style>
+</head>
+<body><main>
+  <header>
+    <h1>GIS-005 · Saco Pilot 01 technical map</h1>
+    <p>Actual compact research products: Phase III terrain-derived elevations and low-point candidates, Phase IV authoritative hydrography, NOAA ENC chart context, infrastructure geometry, and static connected-inundation scenarios.</p>
+    <p class="notice"><strong>Research-only harness.</strong> NAVD88 terrain/elevation labels and native NOAA chart datum are kept separate. Static scenarios are hypothetical connectivity experiments, not forecasts, warnings, road closures, property predictions, or safety advice.</p>
+  </header>
+  <section aria-labelledby="map-title"><h2 id="map-title">Layer contract smoke map</h2>
+    <div class="controls" id="layers" role="group" aria-label="Map layers">
+      <label><input type="checkbox" data-layer="water" checked> 3DHP waterbodies</label>
+      <label><input type="checkbox" data-layer="flow" checked> 3DHP flowlines</label>
+      <label><input type="checkbox" data-layer="chart"> ENC chart context</label>
+      <label><input type="checkbox" data-layer="infra"> ENC coastal infrastructure</label>
+    </div>
+    <div class="map-wrap"><canvas id="map" aria-label="Interactive Saco Pilot 01 technical map; use pointer or touch to inspect coordinates"></canvas></div>
+    <div class="legend"><span><i class="dot" style="background:#1f78b4"></i>water/flow</span><span><i class="dot" style="background:#c0392b"></i>primary AOI</span><span><i class="dot" style="background:#166534"></i>roads</span><span><i class="dot" style="background:#d27b00"></i>low-point candidates</span><span><i class="dot" style="background:#6d3c91"></i>chart context</span></div>
+    <p class="status" id="map-status">Loading compact AOI and road products…</p>
+  </section>
+  <section aria-labelledby="scenario-title"><h2 id="scenario-title">Hypothetical static connected inundation</h2>
+    <label>Water surface: <output id="scenario-label">loading</output><br><input id="scenario" type="range" min="0" max="14" value="0" step="1" aria-label="Hypothetical NAVD88 water surface"></label>
+    <div class="metrics" id="scenario-metrics"></div>
+    <p class="status">Six-inch increments are NAVD88 stage inputs to a static 4-neighbor connectivity experiment. No momentum, rainfall, waves, drainage, discharge, or forecast is modeled.</p>
+  </section>
+  <section aria-labelledby="roads-title"><h2 id="roads-title">Elevation-profile table fallback</h2>
+    <label>Search road <input id="road-search" type="search" placeholder="Camp Ellis, Ferry Road…"></label>
+    <div class="table-wrap"><table><thead><tr><th>Road</th><th>Town</th><th>Minimum (m NAVD88)</th><th>Maximum (m NAVD88)</th><th>Valid samples</th></tr></thead><tbody id="road-table"></tbody></table></div>
+    <p class="status" id="road-status"></p>
+  </section>
+  <section aria-labelledby="limits-title"><h2 id="limits-title">Explicit unavailable states</h2>
+    <div class="unavailable"><strong>Native terrain raster:</strong> unavailable in the compact public package; the 1 m terrain metadata, coverage masks, derived profiles, and source checksums are present. Do not treat NoData as dry land.</div>
+    <div class="unavailable" style="margin-top:8px"><strong>Dynamic flood prediction:</strong> gated. Continuous local bathymetry, a common vertical reference, and independent calibration/validation observations remain incomplete.</div>
+    <p class="status" id="load-status">Loading…</p>
+  </section>
+</main>
+<script>
+const root = '../products/';
+const state = { aoi:null, domain:null, roads:null, roadGeom:null, lows:null, scenarios:null, layers:{}, bounds:null, ready:false };
+const $ = s => document.querySelector(s);
+const ft = 3.280839895;
+const fmt = (v, d=2) => Number.isFinite(Number(v)) ? Number(v).toFixed(d) : 'not available';
+const metric = (label, value) => `<div class="metric"><span>${label}</span><strong>${value}</strong></div>`;
+function walk(value, out=[]) { if (!Array.isArray(value)) return out; if (value.length >= 2 && typeof value[0] === 'number') out.push(value); else value.forEach(v => walk(v, out)); return out; }
+function projectCoord(c, epsg='EPSG:26919') { if (epsg === 'EPSG:4326') { const lon=c[0]*Math.PI/180, lat=c[1]*Math.PI/180, a=6378137, e=0.0818191908426, k=.9996, lon0=-69*Math.PI/180; const n=a/Math.sqrt(1-e*e*Math.sin(lat)**2), t=Math.tan(lat)**2, c0=e*e/(1-e*e)*Math.cos(lat)**2, A=Math.cos(lat)*(lon-lon0); const m=a*((1-e*e/4-3*e**4/64)*lat-(3*e*e/8+3*e**4/32)*Math.sin(2*lat)+(15*e**4/256)*Math.sin(4*lat)); return [500000+k*n*(A+(1-t+c0)*A**3/6), k*(m+n*Math.tan(lat)*(A*A/2+(5-t+9*c0+4*c0*c0)*A**4/24))]; } return c; }
+function allCoords(doc) { return (doc?.features||[]).flatMap(f => walk(f.geometry?.coordinates||[]).map(c => projectCoord(c, doc.crs?.properties?.name))); }
+function updateBounds() { const cs=allCoords(state.domain); const xs=cs.map(c=>c[0]), ys=cs.map(c=>c[1]); const padX=(Math.max(...xs)-Math.min(...xs))*.03, padY=(Math.max(...ys)-Math.min(...ys))*.03; state.bounds={minX:Math.min(...xs)-padX,maxX:Math.max(...xs)+padX,minY:Math.min(...ys)-padY,maxY:Math.max(...ys)+padY}; }
+function drawGeometry(ctx, geometry, project, stroke, fill) { if(!geometry)return; const type=geometry.type, data=geometry.coordinates; const rings=type==='Point'?[[data]]:type==='LineString'?[data]:type==='Polygon'?data:type==='MultiLineString'?data.flat():type==='MultiPolygon'?data.flat(2):[]; if(!rings.length)return; rings.forEach(ring=>{ctx.beginPath();ring.forEach((c,i)=>{const p=project(c);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});if(type==='Polygon'||type==='MultiPolygon'){ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}}ctx.strokeStyle=stroke;ctx.stroke();}); }
+function render() { if(!state.ready)return; const canvas=$('#map'), scale=devicePixelRatio||1, w=canvas.clientWidth||700, h=Math.max(280,Math.round(w*.52)); canvas.width=w*scale;canvas.height=h*scale; const ctx=canvas.getContext('2d');ctx.setTransform(scale,0,0,scale,0,0);ctx.fillStyle='#edf5fb';ctx.fillRect(0,0,w,h);const b=state.bounds, project=c=>{const p=projectCoord(c, state.layers.currentCrs||'EPSG:26919');return [(p[0]-b.minX)/(b.maxX-b.minX)*w,h-(p[1]-b.minY)/(b.maxY-b.minY)*h];};
+  const draw=(key,stroke,fill)=>{const doc=state.layers[key];if(!doc)return;const layerProject=c=>projectCoord(c,doc.crs?.properties?.name);doc.features.forEach(f=>drawGeometry(ctx,f.geometry,layerProject,stroke,fill));};
+  if(state.layers.water)draw('water','#1f78b4','#bfe3f3'); if(state.layers.flow)draw('flow','#1f78b4'); if(state.layers.chart)draw('chart','#6d3c91','#eadcf4'); if(state.layers.infra)draw('infra','#a15c00','#f7d9a7'); draw('aoi','#c0392b'); draw('roads','#166534');
+  if(state.layers.lows){ctx.fillStyle='#d27b00';state.layers.lows.features.forEach(f=>{const p=projectCoord(f.geometry.coordinates,state.lows.crs?.properties?.name);const xy=[(p[0]-b.minX)/(b.maxX-b.minX)*w,h-(p[1]-b.minY)/(b.maxY-b.minY)*h];ctx.beginPath();ctx.arc(xy[0],xy[1],2.2,0,Math.PI*2);ctx.fill();});}
+}
+async function get(path) { const r=await fetch(root+path); if(!r.ok) throw new Error(path+' returned '+r.status); return r.json(); }
+async function optional(key, paths) { try { state.layers[key]=await get(paths); render(); $('#map-status').textContent=key+' layer loaded: '+state.layers[key].features.length.toLocaleString()+' features.'; } catch(e) { $('#map-status').textContent=key+' layer unavailable in this session; other layers remain usable ('+e.message+').'; } }
+function renderScenario(){const row=state.scenarios?.levels[Number($('#scenario').value)];if(!row)return;$('#scenario-label').textContent=fmt(row.water_level_ft_navd88)+' ft NAVD88 ('+fmt(row.water_level_m_navd88,4)+' m)';$('#scenario-metrics').innerHTML=[metric('Ocean-connected',row.ocean_connected_land_cells.toLocaleString()+' cells'),metric('River-connected',row.river_connected_land_cells.toLocaleString()+' cells'),metric('Combined',row.combined_connected_land_cells.toLocaleString()+' cells'),metric('Disconnected low land',row.disconnected_low_land_cells.toLocaleString()+' cells')].join('');}
+function renderTable(){const q=$('#road-search').value.toLowerCase().trim(), rows=(state.roads?.profiles||[]).filter(r=>!q||(`${r.road_name} ${r.town}`).toLowerCase().includes(q));$('#road-table').innerHTML=rows.slice(0,120).map(r=>`<tr><td>${r.road_name||'Unnamed'}</td><td>${r.town||'not specified'}</td><td>${fmt(r.minimum_elevation_m_navd88)}</td><td>${fmt(r.maximum_elevation_m_navd88)}</td><td>${r.valid_sample_count}</td></tr>`).join('');$('#road-status').textContent=rows.length.toLocaleString()+' terrain-profile summaries; table capped at 120 rows. Candidates are not verified depressions or closures.';}
+async function load(){try{[state.aoi,state.domain,state.roads,state.roadGeom,state.lows,state.scenarios]=await Promise.all([get('aoi/primary-aoi.geojson'),get('aoi/computational-domain.geojson'),get('elevation/road-elevation-profiles.json'),get('roads/maine-e911-pilot01-roads.geojson'),get('roads/road-low-points-pilot01-native-1m.geojson'),get('scenarios/scenario-summary-six-inch.json')]);state.layers.aoi=state.aoi;state.layers.roads=state.roadGeom;state.layers.lows=state.lows;updateBounds();state.ready=true;renderScenario();renderTable();render();$('#load-status').textContent='Loaded actual AOI, '+state.roads.profiles.length.toLocaleString()+' profile summaries, '+state.lows.features.length.toLocaleString()+' low-point candidates and '+state.scenarios.levels.length+' scenarios. Loading authoritative water layers…';await optional('water','water/usgs_3dhp_waterbody.geojson');await optional('flow','water/usgs_3dhp_flowline.geojson');$('#load-status').textContent='Base products and authoritative water layers loaded. Chart/infrastructure layers remain on-demand.';}catch(e){$('#load-status').textContent='Base products unavailable: '+e.message;$('#load-status').classList.add('bad');}}
+document.querySelectorAll('#layers input').forEach(input=>input.addEventListener('change',()=>{const key=input.dataset.layer;if(input.checked){const files={water:'water/usgs_3dhp_waterbody.geojson',flow:'water/usgs_3dhp_flowline.geojson',chart:'chart/noaa_enc_harbour_depth_areas.geojson',infra:'chart/noaa_enc_harbour_shoreline_construction_area.geojson'};optional(key,files[key]);}else{delete state.layers[key];render();}}));$('#scenario').addEventListener('input',renderScenario);$('#road-search').addEventListener('input',renderTable);window.addEventListener('resize',render);$('#map').addEventListener('pointerdown',e=>{if(!state.bounds)return;const r=e.currentTarget.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,b=state.bounds;$('#map-status').textContent='Pointer position ≈ '+fmt(b.minX+x/r.width*(b.maxX-b.minX),1)+' E, '+fmt(b.maxY-y/r.height*(b.maxY-b.minY),1)+' N in EPSG:26919.';});load();
+</script></body></html>

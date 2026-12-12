@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "project": "SacoCast",
+  "record_type": "cross_environment_coordination",
+  "status_policy": "Repository evidence is authoritative; refresh referenced branch HEAD and reports before deciding status. A completed session is not necessarily a completed assignment.",
+  "production_protection": "No deployment, main, schedule, subscriber, Worker/D1 or acceptance cohort changes authorized by this register.",
+  "tasks": [
+    {
+      "id": "OPS-001",
+      "owner_environment": "GitHub Actions / Chat",
+      "assignment": "72-hour production reliability acceptance",
+      "status": "collecting_not_accepted",
+      "branch": "ops-validation",
+      "observed_head": "13317f17d4ff8c8bb6c75fb492c39683460cdcb6",
+      "evidence": "operational-validation.json",
+      "earliest_completion_utc": "2026-12-13T02:00:52Z",
+      "next": "Inspect actual completed cohort, all acceptance targets and failed/missing samples; owner review required."
+    },
+    {
+      "id": "ENG-004",
+      "owner_environment": "Codex",
+      "assignment": "Campaign IV bounded historical integration",
+      "status": "checkpoint_completed_partial_scope",
+      "branch": "implementation/coastal-platform-campaign-4",
+      "observed_head": "4175725806493806644e5b38c4150eb18bbc7f89",
+      "evidence": "docs/campaign-4/OWNER-REPORT.md",
+      "results": {
+        "python_tests_reported": 315,
+        "node_tests_reported": 261,
+        "qualified_portland_records": 768,
+        "threshold_episodes": 10,
+        "maturity": "M6 bounded historical functionality"
+      },
+      "blockers": [
+        "Missing historical archives",
+        "Physical iPhone test",
+        "Release qualification incomplete"
+      ],
+      "next": "Resume after qualified historical data products are recovered or reproduced; no deployment."
+    },
+    {
+      "id": "DATA-002",
+      "owner_environment": "Work",
+      "assignment": "UNE historical acquisition Phase II",
+      "status": "research_checkpoint_completed_artifacts_unavailable",
+      "branch": "research/une-data-acquisition",
+      "observed_head": "63ad7ddd8e93f5fdb74df9c8be9ba615fdcef279",
+      "evidence": "docs/research/une-data-acquisition/OWNER-REPORT-PHASE-II.md",
+      "results": {
+        "portland_observations_reported": 937688,
+        "camp_ellis_observations_reported": 932420,
+        "une_csv_rows_reported": 1052460,
+        "threshold_episodes_reported": 98
+      },
+      "blockers": [
+        "Nine original package bytes unavailable",
+        "UNE redistribution terms unresolved"
+      ],
+      "next": "Reacquire or recover priority archives into private Drive with actual provider IDs, hashes and bounded chunks; independently verify results."
+    },
+    {
+      "id": "GIS-003",
+      "owner_environment": "Work",
+      "assignment": "Saco Pilot 01 Phase III",
+      "status": "checkpoint_completed_partial_scope",
+      "branch": "research/coastal-terrain-and-flood-modeling",
+      "observed_head": "5980fc9b71f27ccbc3445e0ad05302d09c27b6d4",
+      "evidence": "research/coastal-terrain-and-flood-modeling/25-PHASE-III-OWNER-REPORT.md",
+      "results": {
+        "land_area_km2": 0.629685,
+        "primary_aoi_km2": 2.446639,
+        "domain_km2": 113.581003,
+        "terrain_coverage_km2": 7.338408,
+        "road_low_point_candidates": 145
+      },
+      "blockers": [
+        "Provisional water AOI",
+        "Continuous bathymetry",
+        "Datum evidence",
+        "Historical impact evidence",
+        "No calibrated dynamic hindcast"
+      ],
+      "next": "Qualify large terrain artifact transfer; continue authoritative water geometry, bathymetry and local forcing."
+    },
+    {
+      "id": "INFRA-001",
+      "owner_environment": "Work and Codex",
+      "assignment": "Private data transfer qualification",
+      "status": "compact_artifact_qualified",
+      "branch": "research/shared-data-infrastructure",
+      "observed_head": "f147702b6c114aea79038c198a01db2affaa2ae2",
+      "evidence": "docs/research/shared-data-infrastructure/05-ACCESS-QUALIFICATION.md",
+      "results": {
+        "independent_retrievals_reported": 2,
+        "bytes": 652548,
+        "sha256": "bd362bc94a23ea54f0ec58c54197f049021d10c4c8bcf07ff3c1c1a86ec12c36",
+        "regular_files": 108,
+        "scenario_count": 5,
+        "materializer_max_mib_reported": 32
+      },
+      "blockers": [
+        "Six-chunk large terrain transfer not yet Codex-qualified",
+        "Drive quota headroom not measured"
+      ],
+      "next": "Qualify existing chunked terrain archive retrieval and reassembly; use bounded chunks for future archive recovery."
+    },
+    {
+      "id": "INFRA-002",
+      "owner_environment": "Codex",
+      "assignment": "Large private research artifact transfer qualification",
+      "status": "ready_not_dispatched",
+      "depends_on": [
+        "INFRA-001"
+      ],
+      "branch": "research/shared-data-infrastructure",
+      "next": "Read current artifact registry, fetch all six terrain chunks via authorized connector, verify each, reassemble and verify full archive, safely extract and process. Record exact results; no public sharing."
+    },
+    {
+      "id": "DATA-003",
+      "owner_environment": "Work",
+      "assignment": "Durable historical archive recovery/reacquisition",
+      "status": "ready_to_prepare_not_dispatched",
+      "depends_on": [
+        "INFRA-002"
+      ],
+      "branch": "research/une-data-acquisition",
+      "next": "Recover or reacquire actual archives into private Drive in verified chunks; write provider identifiers to authorized private registry, publish only non-sensitive manifest metadata and approved compact government-derived products; reproduce historical counts."
+    },
+    {
+      "id": "ENG-005",
+      "owner_environment": "Codex",
+      "assignment": "Complete historical integration and qualify GIS integration",
+      "status": "blocked_not_dispatched",
+      "depends_on": [
+        "DATA-003",
+        "INFRA-002"
+      ],
+      "branch": "implementation/coastal-platform-campaign-4",
+      "next": "Integrate qualified full historical products, then assess actual Pilot 01 layers; maintain independent products and release restrictions."
+    }
+  ]
+}

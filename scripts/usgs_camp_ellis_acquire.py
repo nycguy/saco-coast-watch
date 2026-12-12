@@ -36,6 +36,18 @@ def acquire(start_year: int, end_year: int, out: Path, site: str = SITE, paramet
                 "chunks": [], "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     for year in range(start_year, end_year + 1):
         start, end = f"{year}-01-01T00:00:00", f"{year + 1}-01-01T00:00:00"
+        path = out / f"{year}.json"
+        if path.exists():
+            raw = path.read_bytes()
+            payload = json.loads(raw)
+            features = payload.get("features", [])
+            manifest["chunks"].append({"year": year, "url": None, "path": str(path),
+                                       "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+                                       "number_returned": len(features), "pagination_pages": payload.get("pagination_pages"),
+                                       "first": features[0].get("properties", {}).get("time") if features else None,
+                                       "last": features[-1].get("properties", {}).get("time") if features else None,
+                                       "status": "already_present"})
+            continue
         first, url = request(start, end, site=site, parameter=parameter)
         features = list(first.get("features", []))
         pages = 1
@@ -50,13 +62,13 @@ def acquire(start_year: int, end_year: int, out: Path, site: str = SITE, paramet
         payload["numberReturned"] = len(features)
         payload["pagination_pages"] = pages
         raw = json.dumps(payload, separators=(",", ":")).encode("utf-8")
-        path = out / f"{year}.json"
         path.write_bytes(raw)
         manifest["chunks"].append({"year": year, "url": url, "path": str(path),
                                    "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
                                    "number_returned": len(features), "pagination_pages": pages,
                                    "first": payload.get("features", [{}])[0].get("properties", {}).get("time") if payload.get("features") else None,
-                                   "last": payload.get("features", [{}])[-1].get("properties", {}).get("time") if payload.get("features") else None})
+                                   "last": payload.get("features", [{}])[-1].get("properties", {}).get("time") if payload.get("features") else None,
+                                   "status": "downloaded"})
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     return manifest
 

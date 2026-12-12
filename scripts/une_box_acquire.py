@@ -9,6 +9,7 @@ It is deliberately bounded and resumable.
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import hashlib
 import json
 import random
@@ -117,13 +118,17 @@ def manifest_row(item: Item) -> dict:
     return row
 
 
-def download(item: Item, destination: Path, max_bytes: int, retries: int) -> dict:
+def download(item: Item, destination: Path, max_bytes: int, retries: int, delay: float = 0.15) -> dict:
     destination.parent.mkdir(parents=True, exist_ok=True)
     row = manifest_row(item)
     row.update({"local_path": str(destination), "status": "pending", "sha256": None, "bytes": 0})
     if destination.exists() and destination.stat().st_size == item.size:
+        digest = hashlib.sha256()
+        with destination.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+                digest.update(chunk)
         row.update({"status": "already_present", "bytes": destination.stat().st_size,
-                    "sha256": hashlib.sha256(destination.read_bytes()).hexdigest()})
+                    "sha256": digest.hexdigest()})
         return row
     if item.size > max_bytes:
         row.update({"status": "skipped_size_limit", "reason": f"{item.size} > {max_bytes}"})
@@ -151,9 +156,21 @@ def download(item: Item, destination: Path, max_bytes: int, retries: int) -> dic
             row.update({"status": "downloaded", "bytes": total, "sha256": digest.hexdigest(),
                         "resolved_url_host": urllib.parse.urlparse(response.url).netloc})
             return row
+        except urllib.error.HTTPError as exc:
+            error = f"HTTPError: {exc.code}: {exc.reason}"
+            # A source-side denial or missing file is not transient.  Do not
+            # turn explicit access failures into repeated requests.
+            if exc.code in {401, 403, 404, 410}:
+                row.update({"status": "access_denied" if exc.code in {401, 403} else "not_found",
+                            "reason": error, "http_status": exc.code})
+                return row
+            time.sleep(min(30, 2 ** attempt + random.random()))
         except (OSError, urllib.error.URLError, RuntimeError) as exc:
             error = f"{type(exc).__name__}: {exc}"
-            time.sleep(min(30, 2 ** attempt + random.random()))
+            if attempt < retries:
+                time.sleep(min(30, 2 ** attempt + random.random()))
+    if destination.with_suffix(destination.suffix + ".part").exists():
+        destination.with_suffix(destination.suffix + ".part").unlink()
     row.update({"status": "error", "reason": error})
     return row
 
@@ -161,6 +178,7 @@ def download(item: Item, destination: Path, max_bytes: int, retries: int) -> dic
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, default=Path("research-handoff"))
+    parser.add_argument("--inventory", type=Path, help="Reuse a previously written box-inventory.json")
     parser.add_argument("--inventory-only", action="store_true")
     parser.add_argument("--download", action="store_true")
     parser.add_argument("--station", action="append", default=[], help="Box folder name; repeatable")
@@ -170,9 +188,21 @@ def main() -> int:
     parser.add_argument("--max-files", type=int, default=1000)
     parser.add_argument("--max-bytes-per-file", type=int, default=50 * 1024 * 1024)
     parser.add_argument("--retries", type=int, default=2)
+    parser.add_argument("--workers", type=int, default=1, help="Bounded concurrent downloads; default 1")
+    parser.add_argument("--delay", type=float, default=0.15, help="Minimum per-task delay before a request")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    items, folders = enumerate_tree(args.folder_id or None, max_pages=1 if args.shallow else None)
+    if args.inventory:
+        saved = json.loads(args.inventory.read_text(encoding="utf-8"))
+        items = [Item(
+            id=int(raw["id"]), type=raw["type"], name=raw["name"],
+            size=int(raw.get("size") or 0), parent_folder_id=int(raw["parent_folder_id"]),
+            folder_name=raw["folder_name"], page=int(raw.get("page") or 1),
+            source_page=raw.get("source_page", ""), download_url=raw.get("download_url"),
+        ) for raw in saved.get("files", [])]
+        folders = saved.get("folders", [])
+    else:
+        items, folders = enumerate_tree(args.folder_id or None, max_pages=1 if args.shallow else None)
     files = [item for item in items if item.type == "file"]
     wanted = files
     if args.station:
@@ -190,12 +220,24 @@ def main() -> int:
     if args.inventory_only or not args.download:
         print(json.dumps({k: inventory[k] for k in ("folder_count", "file_count", "total_bytes")}, indent=2))
         return 0
-    rows = []
-    for item in wanted:
+    workers = max(1, min(args.workers, 16))
+
+    def acquire(item: Item) -> dict:
         safe_folder = re.sub(r"[^A-Za-z0-9_.-]+", "_", item.folder_name)
         path = args.out / "original" / safe_folder / item.name
-        rows.append(download(item, path, args.max_bytes_per_file, args.retries))
-        time.sleep(0.15)
+        time.sleep(max(0.0, args.delay) + random.random() * 0.1)
+        return download(item, path, args.max_bytes_per_file, args.retries, args.delay)
+
+    rows = []
+    if workers == 1:
+        for item in wanted:
+            rows.append(acquire(item))
+    else:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = [pool.submit(acquire, item) for item in wanted]
+            for future in concurrent.futures.as_completed(futures):
+                rows.append(future.result())
+    rows.sort(key=lambda row: (row.get("folder_name", ""), row.get("name", "")))
     (args.out / "source-evidence" / "acquisition-results.json").write_text(json.dumps(rows, indent=2) + "\n")
     print(json.dumps({"selected": len(rows), "downloaded": sum(r["status"] in {"downloaded", "already_present"} for r in rows),
                       "bytes": sum(r.get("bytes", 0) for r in rows)}, indent=2))

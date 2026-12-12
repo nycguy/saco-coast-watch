@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.forecast_verification import verify
+from scripts.forecast_verification import peak_metrics, threshold_contingency, verify
 
 
 class ForecastVerificationTests(unittest.TestCase):
@@ -39,6 +39,21 @@ class ForecastVerificationTests(unittest.TestCase):
         result = verify([run], observation)
         self.assertEqual(result["coverage"]["matched_pair_count"], 1)
         self.assertEqual(result["pairs"][0]["valid_end"], "2026-12-11T08:00:00Z")
+
+    def test_threshold_contingency_is_descriptive_and_deterministic(self):
+        pairs = [{"forecast_value": 12, "observation_value": 13}, {"forecast_value": 11, "observation_value": 13}, {"forecast_value": 13, "observation_value": 11}]
+        result = threshold_contingency(pairs, 12)
+        self.assertEqual(result["hits"], 1)
+        self.assertEqual(result["false_alarms"], 1)
+        self.assertEqual(result["misses"], 1)
+        self.assertEqual(result["status"], "descriptive_only")
+
+    def test_peak_metrics_requires_explicit_event_identity(self):
+        self.assertEqual(peak_metrics([{"forecast_value": 1, "observation_value": 1}])["status"], "insufficient_sample")
+        pairs = [{"event_id": "storm-1", "forecast_value": 2, "observation_value": 1, "valid_at": "2026-12-11T06:00:00Z", "observed_at": "2026-12-11T06:30:00Z"}, {"event_id": "storm-1", "forecast_value": 3, "observation_value": 4, "valid_at": "2026-12-11T07:00:00Z", "observed_at": "2026-12-11T07:00:00Z"}]
+        result = peak_metrics(pairs)
+        self.assertEqual(result["event_count"], 1)
+        self.assertEqual(result["events"][0]["peak_magnitude_error"], -1)
 
 
 if __name__ == "__main__": unittest.main()

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "assignment_id": "INFRA-004",
+  "status": "completed_bounded_chunk_transfer_and_scientific_validation",
+  "branch": "research/shared-data-infrastructure",
+  "observed_utc": "2026-12-12T12:18:25Z",
+  "production_impact": "none",
+  "transfer": {
+    "fresh_private_drive_objects_retrieved": 21,
+    "expected_sequence_range": "00..20",
+    "provider_metadata_size_matches": 21,
+    "provider_metadata_sha256_matches": 21,
+    "private_visibility_checks_passed": 21,
+    "retrieved_size_matches": 21,
+    "retrieved_sha256_matches": 21,
+    "chunk_sizes_bytes": {
+      "20": 2724539,
+      "00-19": 20971520
+    },
+    "reassembled_size_bytes": 422154939,
+    "reassembled_sha256": "7d30e329530339e22e6190bb7375610d576a3b8dda87785f2880af7eca1f760c",
+    "expected_sha256_match": true,
+    "zip_integrity": "passed"
+  },
+  "safe_extraction": {
+    "entries": 252,
+    "regular_files": 226,
+    "directories": 26,
+    "unsafe_entries": 0,
+    "uncompressed_bytes": 444098347,
+    "path_traversal_rejected": true,
+    "absolute_paths_rejected": true,
+    "symlink_entries_rejected": true
+  },
+  "scientific_validation": {
+    "required_files_present": true,
+    "json": {
+      "parsed": 19,
+      "total": 19
+    },
+    "xml": {
+      "parsed": 7,
+      "total": 7
+    },
+    "geojson": {
+      "parsed": 17,
+      "total": 17,
+      "features": 15109,
+      "geometry_issues": 0
+    },
+    "csv": {
+      "nonempty": 10,
+      "total": 10
+    },
+    "geotiff": {
+      "gdalinfo_success": 114,
+      "total": 114,
+      "crs_counts": {
+        "EPSG:26919": 85,
+        "EPSG:6318": 6,
+        "EPSG:6348": 23
+      }
+    },
+    "bag": {
+      "gdalinfo_success": 2,
+      "total": 2,
+      "horizontal_crs": "EPSG:32619",
+      "vertical_crs": "EPSG:5866",
+      "warning": "cornerPoints not consistent with resolution given in metadata"
+    },
+    "scenario_levels_m_navd88": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2
+    ],
+    "pilot01_native_shape": {
+      "width": 2541,
+      "height": 2888,
+      "crs": "EPSG:26919"
+    },
+    "terrain_10m_shape": {
+      "width": 1000,
+      "height": 1000,
+      "crs": "EPSG:6348"
+    }
+  },
+  "limitations": [
+    "No local gauge-to-terrain vertical transformation validated",
+    "No dynamic model calibration or independent flood-extent validation",
+    "Five MGS GeoJSON extracts lack a top-level CRS member; source metadata identifies EPSG:26919",
+    "Both BAG files emit a non-fatal GDAL cornerPoints/resolution warning",
+    "Three archive unit tests require unavailable shapely/rasterio dependencies"
+  ],
+  "restrictions_preserved": true,
+  "source_acquisition_repeated": false,
+  "repackaging_repeated": false,
+  "drive_state_changed": false,
+  "production_state_changed": false
+}

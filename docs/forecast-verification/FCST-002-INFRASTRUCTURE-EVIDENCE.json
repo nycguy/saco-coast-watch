@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "task": "FCST-002",
+  "as_of": "2026-12-12",
+  "scope": "pre-provision infrastructure implementation and qualification",
+  "baseline": "3231f7b4d417a2e8df4355511a5ab9669c3759a1",
+  "github": {
+    "repository": "nycguy/saco-coast-watch",
+    "visibility": "public",
+    "default_branch": "main",
+    "viewer_admin": true,
+    "registered_workflow_count": 6,
+    "fcst002_workflow_registration": "404_not_found_on_actions_api",
+    "current_artifact_count": 0,
+    "private_repositories_visible": 8,
+    "dedicated_private_research_repository_exists": false,
+    "account_plan_read": false,
+    "account_plan_observed": null,
+    "actions_settings_read": false,
+    "actions_settings_error": "403_resource_not_accessible_by_integration",
+    "artifact_retention_read": false,
+    "repository_variables_read": false,
+    "repository_secrets_metadata_read": false,
+    "historical_schedule_coverage": {
+      "seven_day_percent": 1.5,
+      "thirty_day_percent": 2.2,
+      "seven_day_median_refresh_minutes": 534.6,
+      "source": "PROJECT_STATE.json and existing FCST-002 environment qualification"
+    },
+    "published_planning_allowance_not_measurement": {
+      "private_actions_minutes_per_month": 2000,
+      "private_artifact_storage_bytes": 524288000
+    }
+  },
+  "cloudflare": {
+    "existing_worker": "saco-coastal-alerts",
+    "existing_worker_is_production": true,
+    "existing_crons": ["*/10 * * * *", "*/15 * * * *"],
+    "existing_d1_binding": true,
+    "health_read_only_verified": true,
+    "research_worker_found": false,
+    "research_storage_binding_found": false,
+    "wrangler_available": false,
+    "cloudflare_credentials_in_environment": false,
+    "account_plan_consumption_headroom_verified": false,
+    "billing_lock_verified": false,
+    "published_planning_limits_not_measurements": {
+      "requests_per_day": 100000,
+      "cpu_ms_per_invocation": 10,
+      "memory_mib": 128,
+      "cron_triggers_per_account": 5,
+      "subrequests_per_request": 50,
+      "simultaneous_outgoing_connections": 6
+    }
+  },
+  "implementation": {
+    "slot_ledger": "scripts/fcst002_operations.py",
+    "compact_bundle": "scripts/fcst002_bundle.py",
+    "private_repository_template": "infra/fcst002-private-repository-template",
+    "dispatcher_template": "infra/fcst002-research-dispatcher",
+    "provisioned": false,
+    "recurring_activation": false,
+    "production_modified": false
+  },
+  "budget": {
+    "opportunities_90d": 360,
+    "primary_workflow_jobs_90d_max": 360,
+    "dispatcher_invocations_90d_max": 360,
+    "dispatcher_attempts_90d_max": 720,
+    "workflow_wall_minutes_max": 5,
+    "planning_runner_minutes_90d_max": 1800,
+    "bundle_bytes_per_run_max": 1048576,
+    "rolling_artifact_bytes_max": 419430400,
+    "planned_artifact_bytes_90d": 377487360,
+    "collector_seconds_max": 120,
+    "source_attempts_max": 8,
+    "retry_per_request_max": 1,
+    "normalized_runs_max": 500,
+    "normalized_bytes_max": 26214400,
+    "recurring_cost_target_usd": 0
+  },
+  "gates": {
+    "actual_github_quota_readback_required": true,
+    "actual_cloudflare_quota_readback_required": true,
+    "specific_owner_provisioning_approval": false,
+    "specific_owner_recurring_activation_approval": false,
+    "next_owner_action": "verify actual account quotas, billing lock, exact private repository/access scope, then approve provisioning and later recurring activation separately"
+  }
+}

@@ -1,0 +1,108 @@
+name: FCST-002 private research capture
+
+# This file is a template for the owner-approved dedicated private repository.
+# It is not active in saco-coast-watch and must not be copied to main.
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  repository_dispatch:
+    types: [fcst-002-slot]
+  workflow_dispatch:
+    inputs:
+      slot_at:
+        description: Optional explicit UTC slot, used only for recovery
+        required: false
+        type: string
+      include_neracoos:
+        description: Attempt the separately qualified LIVE-001 public path
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fcst-002-private-research-slot
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v6.0.0
+        with:
+          python-version: '3.12'
+      - name: Begin deterministic slot
+        id: slot
+        env:
+          EVENT_SLOT: ${{ github.event.client_payload.slot_at || inputs.slot_at }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$EVENT_SLOT" ]]; then
+            slot_at="$EVENT_SLOT"
+          else
+            hour="$(date -u +%H)"
+            slot_hour=$((10#$hour / 6 * 6))
+            slot_at="$(date -u -d "$(date -u +%Y-%m-%d) ${slot_hour}:00:00" +%Y-%m-%dT%H:%M:%SZ)"
+          fi
+          result="$(python3 scripts/fcst002_operations.py begin --state-dir state --slot-at "$slot_at" --trigger "${{ github.event_name }}")"
+          echo "$result"
+          status="$(python3 -c 'import json,sys; print(json.load(sys.stdin)["status"])' <<<"$result")"
+          slot_id="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("slot_id", ""))' <<<"$result")"
+          echo "slot_id=$slot_id" >> "$GITHUB_OUTPUT"
+          if [[ "$status" == duplicate ]]; then echo 'skip=true' >> "$GITHUB_OUTPUT"; fi
+          if [[ "$status" == stopped || "$status" == error ]]; then exit 2; fi
+      - name: Run deterministic tests
+        if: steps.slot.outputs.skip != 'true'
+        run: python3 -m unittest tests/test_prospective_forecast_collection.py tests/test_forecast_archive.py tests/test_forecast_verification.py tests/test_fcst002_operations.py tests/test_fcst002_bundle.py -v
+      - name: Execute one bounded capture
+        if: steps.slot.outputs.skip != 'true'
+        env:
+          INCLUDE_NERACOOS: ${{ inputs.include_neracoos || 'false' }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "$INCLUDE_NERACOOS" == true ]]; then args+=(--include-neracoos); fi
+          python3 scripts/prospective_forecast_collection.py --output-dir /tmp/fcst-002-capture "${args[@]}"
+          python3 scripts/fcst002_bundle.py --source /tmp/fcst-002-capture --output /tmp/fcst-002-bundle.zip
+      - name: Finalize slot and write health
+        if: always() && steps.slot.outputs.skip != 'true'
+        env:
+          SLOT_ID: ${{ steps.slot.outputs.slot_id }}
+        run: |
+          set -euo pipefail
+          manifest=/tmp/fcst-002-capture/collection-manifest.json
+          if [[ -f "$manifest" ]]; then
+            source_status="$(jq -r '.status' "$manifest")"
+            actual="$(jq -r '.actual_capture' "$manifest")"
+            eligible="$(jq -r '.scientific_gate.eligible_pair_count' "$manifest")"
+            rejected="$(jq -r '.pair_inventory.candidate_count - .pair_inventory.eligible_count' "$manifest")"
+            case "$source_status" in completed) status=completed;; degraded) status=degraded;; *) status=failed;; esac
+          else
+            actual=false; eligible=0; rejected=0; status=failed
+          fi
+          if [[ "${{ job.status }}" != success && "$status" == completed ]]; then status=failed; fi
+          artifact_args=()
+          if [[ -f /tmp/fcst-002-bundle.zip ]]; then artifact_args+=(--artifact /tmp/fcst-002-bundle.zip); fi
+          capture_args=()
+          if [[ "$actual" == true ]]; then capture_args+=(--actual-capture); fi
+          python3 scripts/fcst002_operations.py finish --state-dir state --slot-id "$SLOT_ID" --status "$status" --workflow-status "${{ job.status == 'success' && 'success' || 'failure' }}" "${artifact_args[@]}" "${capture_args[@]}" --eligible-pairs "$eligible" --rejected-pairs "$rejected"
+      - name: Upload private compact bundle
+        if: always() && steps.slot.outputs.skip != 'true' && hashFiles('/tmp/fcst-002-bundle.zip') != ''
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: fcst-002-${{ steps.slot.outputs.slot_id }}
+          path: /tmp/fcst-002-bundle.zip
+          retention-days: 90
+      - name: Persist private ledger and health
+        if: always() && steps.slot.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          git config user.name 'FCST-002 research runner'
+          git config user.email 'fcst-002-research@noreply.invalid'
+          git add state/ledger.json state/health.json
+          git diff --cached --quiet || git commit -m "FCST-002: record ${{ steps.slot.outputs.slot_id }}"
+          git push origin HEAD:main

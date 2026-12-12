@@ -1,0 +1,14 @@
+name = "sacocast-research-dispatcher"
+main = "src/index.mjs"
+compatibility_date = "2026-12-12"
+workers_dev = true
+
+# This is an approval-gated template, not an active production configuration.
+[vars]
+RESEARCH_REPOSITORY = "nycguy/sacocast-scientific-research"
+
+[triggers]
+crons = ["0 */6 * * *"]
+
+# GITHUB_DISPATCH_TOKEN must be added only after the owner approves the
+# specific private repository and scoped credential. Never commit it.

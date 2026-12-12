@@ -5,6 +5,10 @@ Canonical register: `docs/coordination/PROJECT-REGISTER.json`.
 
 This is a documentation-only coordination branch. Do not merge it to main or deploy it. Existing task branches retain their own engineering records and evidence. This register indexes them; it does not replace them.
 
+## Repository-first development method
+
+The [software development approach, version 2.0](SOFTWARE-DEVELOPMENT-APPROACH.md) is the governing execution workflow for new and resumed assignments. Publish full requirements in GitHub before dispatch; use short launch prompts and recover from verified branch checkpoints rather than chat history. Consolidate compatible research into Work and engineering into Codex, with distinct branch ownership, incremental handoffs and original task IDs retained. Do not start a second session for the same work. Existing assignments continue under their current scope and gates; apply this method at the next checkpoint or resume.
+
 ## Owner-authorized online-first PWA decision
 
 The requirements in [PRODUCT-REQUIREMENTS-ONLINE-FIRST-PWA.md](PRODUCT-REQUIREMENTS-ONLINE-FIRST-PWA.md) supersede any earlier offline-first interpretation for the next-generation platform. SacoCast is online-first: Home Screen installation, standalone launch and configurable Web Push are required; offline coastal data, offline maps and synchronization are not. The requirements amendment applies to UX-001/UX-002 and later assignments without rewriting their historical reports.
@@ -22,7 +26,7 @@ NOTIFY-001 records the architecture research and recommended zero-recurring-cost
 
 ## Data handoffs
 
-Private scientific archives belong in the owner's private Drive. Use the qualified connector materialization procedure in the shared-data-infrastructure branch. For larger files, use a verified supported larger-file mechanism or bounded chunks below the reported 32 MiB materialization limit, with ordered chunk hashes and full archive hash. Large transfers remain unqualified until independently demonstrated. Do not publish private provider credentials, temporary signed URLs, or restricted data. Keep private identifiers in access-controlled records. Public GitHub may contain only permission-cleared code, manifests without sensitive details, and eligible compact derived products.
+Private scientific archives belong in the owner's private Drive. Use the qualified connector materialization procedure in the shared-data-infrastructure branch. For larger files, use a verified supported larger-file mechanism or verified bounded chunks no larger than 20 MiB (the established INFRA-004 procedure), with ordered chunk hashes and full archive hash. Large transfers remain unqualified until independently demonstrated. Do not publish private provider credentials, temporary signed URLs, or restricted data. Keep private identifiers in access-controlled records. Public GitHub may contain only permission-cleared code, manifests without sensitive details, and eligible compact derived products.
 
 ## Status semantics
 
@@ -39,6 +43,6 @@ Private scientific archives belong in the owner's private Drive. Use the qualifi
 
 This protocol does not provide a platform-level view of all Work/Codex sessions, automatic session launch, or automatic cross-session updates. All environments must read/write the shared records using authorized repository access. The owner should only have to approve decisions and launch a session when the platform requires it, not paste routine completion reports. No recurring job or production workflow is installed by this protocol.
 
-## Launch convention
+## Launch and resume convention
 
-Use a short assignment: "Read the current SacoCast project register on ops/project-coordination and execute task [ID] on its assigned branch. Inspect current evidence and dependencies, preserve production restrictions, publish a tested checkpoint and final report tagged with the task ID." Detailed task-specific scope and acceptance criteria remain in the referenced branch documents. The owner can request a status check in Chat without supplying a report.
+Publish and verify the full assignment first, then register its ID, ref/path, target branch, dependencies, status and next action. Use the same short prompt to start or resume: "Read the latest SacoCast register on ops/project-coordination in nycguy/saco-coast-watch. Execute [TASK-ID] using [assignment ref/path] on [assigned branch]. Recover current checkpoints, complete independently executable scope, test, publish verified results and update the register. Preserve cost and production restrictions." Include any active execution budget in the prompt. A new session is not a new assignment. Do not infer dispatch or execution state from a GitHub commit. The owner can request a status check without providing a report.

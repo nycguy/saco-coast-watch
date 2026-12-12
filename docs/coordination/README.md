@@ -5,6 +5,12 @@ Canonical register: `docs/coordination/PROJECT-REGISTER.json`.
 
 This is a documentation-only coordination branch. Do not merge it to main or deploy it. Existing task branches retain their own engineering records and evidence. This register indexes them; it does not replace them.
 
+## Owner-authorized online-first PWA decision
+
+The requirements in [PRODUCT-REQUIREMENTS-ONLINE-FIRST-PWA.md](PRODUCT-REQUIREMENTS-ONLINE-FIRST-PWA.md) supersede any earlier offline-first interpretation for the next-generation platform. SacoCast is online-first: Home Screen installation, standalone launch and configurable Web Push are required; offline coastal data, offline maps and synchronization are not. The requirements amendment applies to UX-001/UX-002 and later assignments without rewriting their historical reports.
+
+NOTIFY-001 records the architecture research and recommended zero-recurring-cost target. Its implementation and physical-device acceptance assignments remain separately gated. This branch does not authorize production deployment, Worker/D1 mutation, subscriber changes, VAPID changes, schedules or live notifications.
+
 ## Every session
 
 1. Read the latest register by fetching the coordination branch, not a stale local copy. Read the relevant task's branch HEAD, AGENTS.md, PROJECT_STATE.json and exact evidence/report files. Inspect dependencies and production restrictions before acting.

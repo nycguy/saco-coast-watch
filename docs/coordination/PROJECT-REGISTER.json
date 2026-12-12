@@ -4,6 +4,35 @@
   "record_type": "cross_environment_coordination",
   "status_policy": "Repository evidence is authoritative; refresh referenced branch HEAD and reports before deciding status. A completed session is not necessarily a completed assignment.",
   "production_protection": "No deployment, main, schedule, subscriber, Worker/D1 or acceptance cohort changes authorized by this register.",
+  "owner_authorized_decisions": [
+    {
+      "id": "PWA-DECISION-2026-12-12",
+      "decision": "SacoCast is an online-first PWA optimized for iPhone Home Screen installation, standalone launch and configurable Web Push notifications.",
+      "record": "docs/coordination/PRODUCT-REQUIREMENTS-ONLINE-FIRST-PWA.md",
+      "authorized_at": "2026-12-12",
+      "production_change_authorized": false,
+      "supersedes": [
+        "Any earlier next-generation offline-first, offline-map, offline-forecast, offline-history or offline-synchronization requirement."
+      ],
+      "preserves": [
+        "Current scientific provenance and freshness safeguards",
+        "GitHub Pages frontend hosting unless a later decision finds a compelling blocker",
+        "Existing production restrictions and separated Worker/D1 release gates",
+        "Physical iPhone acceptance as a mandatory release gate"
+      ]
+    }
+  ],
+  "requirements_records": {
+    "online_first_pwa": "docs/coordination/PRODUCT-REQUIREMENTS-ONLINE-FIRST-PWA.md",
+    "next_generation_architecture": "docs/coordination/NEXT-GENERATION-ARCHITECTURE-REQUIREMENTS.md",
+    "notify_001_assignment": "docs/coordination/NOTIFY-001-ASSIGNMENT.md",
+    "notify_001_research": "docs/coordination/NOTIFY-001-RESEARCH-REPORT.md",
+    "notify_001_infrastructure": "docs/coordination/NOTIFY-001-INFRASTRUCTURE-EVALUATION.md",
+    "notify_001_adr": "docs/coordination/NOTIFY-001-ARCHITECTURE-DECISION.md",
+    "notify_001_data_model": "docs/coordination/NOTIFY-001-DATA-MODEL.md",
+    "notify_001_acceptance": "docs/coordination/NOTIFY-001-TEST-ACCEPTANCE.md",
+    "notify_001_roadmap": "docs/coordination/NOTIFY-001-ROADMAP.md"
+  },
   "tasks": [
     {
       "id": "OPS-001",
@@ -973,6 +1002,102 @@
         "No asset-level flood exposure, condition, damage, closure or safety inference is supported."
       ],
       "next": "Add permission-cleared protective-feature and municipal asset geometry, then join only to qualified terrain, datum and independent event evidence."
+    },
+    {
+      "id": "NOTIFY-001",
+      "owner_environment": "Work and Codex",
+      "assignment": "PWA installation and coastal intelligence push notification architecture",
+      "status": "completed",
+      "branch": "ops/project-coordination",
+      "observed_head": "edf205bf3326d2759278ccfc1d196e031d0c89c7",
+      "evidence": "docs/coordination/NOTIFY-001-ASSIGNMENT.md",
+      "depends_on": [
+        "UX-001",
+        "UX-002",
+        "UX-004",
+        "LIVE-001"
+      ],
+      "results": {
+        "online_first_pwa_authorized": true,
+        "offline_first_superseded": true,
+        "github_pages_preserved": true,
+        "cloudflare_worker_d1_recommended": true,
+        "github_actions_sole_scheduler_rejected": true,
+        "firebase_and_supabase_evaluated_not_selected": true,
+        "event_and_subscription_model_published": true,
+        "security_and_privacy_requirements_published": true,
+        "physical_iphone_verified": false,
+        "production_state_changed": false,
+        "recurring_cost_added": false
+      },
+      "blockers": [
+        "No physical iPhone Home Screen, locked-device delivery or post-deployment notification acceptance has been performed by this coordination checkpoint.",
+        "Actual owner account free-tier headroom and billing locks must be verified before provisioning or activation.",
+        "Operational notification classes remain gated by their independent scientific qualification records."
+      ],
+      "next": "Launch NOTIFY-002 and NOTIFY-003 independently; then run NOTIFY-004 and obtain explicit owner authorization before NOTIFY-005 production qualification."
+    },
+    {
+      "id": "NOTIFY-002",
+      "owner_environment": "Codex",
+      "assignment": "PWA install and notification UX implementation",
+      "status": "ready_not_dispatched",
+      "branch": "implementation/coastal-platform-notification-ux",
+      "depends_on": [
+        "UX-004",
+        "NOTIFY-001"
+      ],
+      "evidence": "docs/coordination/NOTIFY-001-ROADMAP.md",
+      "next": "Build isolated nonproduction install, permission, preferences, test/delete and deep-link UX with deterministic browser tests. No production subscriber or deployment change."
+    },
+    {
+      "id": "NOTIFY-003",
+      "owner_environment": "Codex",
+      "assignment": "Nonproduction notification backend qualification",
+      "status": "ready_not_dispatched",
+      "branch": "implementation/coastal-platform-notification-backend",
+      "depends_on": [
+        "NOTIFY-001",
+        "LIVE-001",
+        "FCST-002"
+      ],
+      "evidence": "docs/coordination/NOTIFY-001-ROADMAP.md",
+      "next": "Qualify bounded Worker/D1 contracts, event lifecycle, deduplication, retries, source failure isolation, security and free-tier load without production deployment."
+    },
+    {
+      "id": "NOTIFY-004",
+      "owner_environment": "Work and Codex",
+      "assignment": "Integrated PWA/Web Push release qualification",
+      "status": "blocked_not_dispatched",
+      "branch": "research/coastal-platform-release-qualification",
+      "depends_on": [
+        "NOTIFY-002",
+        "NOTIFY-003",
+        "QA-001"
+      ],
+      "evidence": "docs/coordination/NOTIFY-001-TEST-ACCEPTANCE.md",
+      "blockers": [
+        "NOTIFY-002 and NOTIFY-003 checkpoints do not yet exist."
+      ],
+      "next": "After both implementation checkpoints, verify assembled artifacts, browser/security tests and owner-ready physical-device protocol. Do not deploy."
+    },
+    {
+      "id": "NOTIFY-005",
+      "owner_environment": "Owner and Codex",
+      "assignment": "Production notification qualification and physical-device acceptance",
+      "status": "blocked_not_dispatched",
+      "branch": "ops-validation",
+      "depends_on": [
+        "NOTIFY-004",
+        "OPS-001"
+      ],
+      "evidence": "docs/coordination/NOTIFY-001-TEST-ACCEPTANCE.md",
+      "blockers": [
+        "Explicit owner authorization for production rollout is required.",
+        "A named owner-controlled physical iPhone test session is required.",
+        "72-hour reliability acceptance and scientific notification gates remain separate prerequisites."
+      ],
+      "next": "Only after owner authorization, perform guarded live verification including closed/locked delivery, deep links, preferences, deletion and post-deployment test notification."
     }
   ],
   "last_reconciliation": "2026-12-12",

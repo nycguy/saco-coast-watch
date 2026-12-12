@@ -1191,9 +1191,9 @@
         "EXPOSURE-001"
       ],
       "assignment_ref": "ops/project-coordination",
-      "evidence": "sci002_mgs/SCI-002-INCREMENTAL-HANDOFF-2026-12-12-II.md",
-      "next": "Resume extension III: obtain missing authoritative MGS accuracy/rights and Camp Ellis control evidence, targeted bathymetry and independent historical validation, exact compact GIS consumer handoff, and actionable dependency dossier. No repeated acquisition or unsupported gate promotion.",
-      "observed_head": "c15348a97ae20ce9b26c8fe467e16b3ea2401650",
+      "evidence": "sci002_mgs/SCI-002-EXTERNAL-EVIDENCE-EXTENSION-III.md",
+      "next": "Continue only the remaining material gates: direct Camp Ellis sensor-zero/vertical-control evidence, continuous local bathymetry, permission-cleared independent HWM geometry, MGS/UNE rights and an eligible forecast cohort. Do not repeat archived acquisitions or promote descriptive products.",
+      "observed_head": "f02e334bbae8f89fb2efc24770a8b8f9ab0b78e6",
       "published_evidence": [
         "docs/parallel-campaigns/SCI-002-ASSIGNMENT-STATUS.json",
         "docs/parallel-campaigns/SCI-002-SOURCE-INVENTORY.json",
@@ -1212,7 +1212,13 @@
         "sci002_mgs/SCI-002-AOI-LINEAGE-ENG-009.md",
         "sci002_mgs/SCI-002-MGS-SURVEY-QUALIFICATION.json",
         "sci002_mgs/SCI-002-MGS-SURVEY-QUALIFICATION.md",
-        "sci002_mgs/SCI-002-INCREMENTAL-HANDOFF-2026-12-12-II.md"
+        "sci002_mgs/SCI-002-INCREMENTAL-HANDOFF-2026-12-12-II.md",
+        "sci002_mgs/SCI-002-EXTERNAL-EVIDENCE-EXTENSION-III.json",
+        "sci002_mgs/SCI-002-EXTERNAL-EVIDENCE-EXTENSION-III.md",
+        "sci002_mgs/SCI-002-MGS-NSS-THRESHOLD-SENSITIVITY.json",
+        "sci002_mgs/SCI-002-EXTERNAL-DEPENDENCY-REGISTER.md",
+        "sci002_mgs/SCI-002-ENG-009-COMPACT-DERIVATIVE-HANDOFF-III.json",
+        "sci002_mgs/SCI-002-ENG-009-COMPACT-DERIVATIVE-HANDOFF-III.md"
       ],
       "results": {
         "actual_branch_heads_reconciled": true,
@@ -1277,20 +1283,38 @@
           "mgs_archive_hash_count_aoi_regression": "passed_7_checks",
           "existing_connectivity_unit_tests": "passed_3",
           "full_terrain_archive_unittest_discovery": "blocked_by_unavailable_shapely_and_rasterio_dependencies"
-        }
+        },
+        "extension_iii_checkpoint": "f02e334bbae8f89fb2efc24770a8b8f9ab0b78e6",
+        "mgs_external_method_metadata": true,
+        "mgs_conditional_threshold_sensitivity_cells": {
+          "0.10m": 9538,
+          "0.15m": 6005,
+          "0.20m": 4121,
+          "0.30m": 2545
+        },
+        "camp_ellis_station_datum_identity": "supported_native_NAVD88_context",
+        "camp_ellis_sensor_zero_continuity": "unresolved",
+        "camp_ellis_portland_mllw_conversion": "not_performed",
+        "usace_partial_survey_metadata_qualified": true,
+        "continuous_bathymetry_gate": "not_passed",
+        "independent_flood_route": "USGS/FEMA 2018 HWM/sensor/inundation route identified; STN HTTP 403; geometry not materialized",
+        "new_wave_hydrodynamic_model_run": false,
+        "model_prerequisites": "incomplete",
+        "inquiries_sent": 0,
+        "prepared_unsent_inquiries": 5,
+        "one_inquiry_bounced": true,
+        "exact_eng009_compact_handoff_reconfirmed": true,
+        "tests_extension_iii": "passed_structural_JSON_threshold_AOI_manifest_checks"
       },
       "blockers": [
-        "Continuous local bathymetry remains incomplete.",
-        "Camp Ellis direct sensor-zero tie and uncertainty remain unresolved.",
-        "Independent georeferenced flood extent evidence remains unavailable.",
-        "UNE redistribution and automated acquisition permissions remain unresolved.",
-        "No eligible forecast-observation pairs support forecast skill.",
+        "Continuous local bathymetry remains incomplete; USACE 2021 route is partial.",
+        "Camp Ellis current sensor-zero continuity and uncertainty remain unresolved; no Portland MLLW conversion.",
+        "Independent georeferenced HWM/inundation geometry remains unavailable; STN route returned HTTP 403.",
+        "MGS redistribution and derived-product terms, UNE permissions and forecast-skill cohort remain unresolved.",
+        "No scientifically defensible new wave or hydrodynamic run is justified before prerequisite closure.",
         "Protective-feature crest geometry and vertical control remain incomplete.",
         "Physical iPhone and later notification release gates remain open.",
-        "MGS source-specific redistribution terms and survey error budget remain unresolved.",
-        "Continuous local bathymetry, Camp Ellis direct sensor-zero tie and independent spatial validation remain open.",
-        "Descriptive MGS same-cell deltas are not qualified geomorphic change measurements.",
-        "Dynamic model, forecast skill and production scientific release gates remain closed."
+        "Descriptive MGS same-cell deltas, including conditional threshold counts, are not qualified geomorphic change measurements."
       ],
       "assignment_path": "docs/coordination/SCI-002-ASSIGNMENT.md",
       "assignment_commit": "a399adc76180e0c38767494941bc0d56370706eb",

@@ -1,0 +1,10 @@
+test_id,scope,command_or_method,result,evidence,notes
+T-C4-PY-TARGETED,Python campaign tests,python3 -m unittest tests/test_historical_catalog.py tests/test_campaign3_platform.py,12 passed,terminal run,contracts/catalog/artifact checks
+T-C4-PY-FULL,Python repository,python3 -m unittest discover -s tests -p test_*.py,315 passed,terminal run,deterministic repository suite
+T-C4-NODE-FULL,Node repository,bash scripts/validate-local.sh Node stage,261 passed,terminal run,full prescribed validation count
+T-C4-SYNTAX,JavaScript,node --check platform/app.mjs,passed,terminal run,no syntax errors
+T-C4-PLATFORM,Assembled platform,python3 tests/platform_smoke.py,passed,docs/campaign-4/evidence,390 and 1440 layouts; source isolation and LKG
+T-C4-RESPONSIVE,Application,full scripts/validate-local.sh,passed,terminal run,320/375/390/430/768/1440 viewport checks
+T-C4-ARTIFACT,Publication,full scripts/validate-local.sh,passed,terminal run,25 platform datasets and integrity checks
+T-C4-MAP,Existing SacoCast map,full scripts/validate-local.sh,passed,terminal run,18/18 tiles in controlled validation
+T-C4-PROTECTION,Production scope,git branch/state inspection,passed,CAMPAIGN-STATE.json,no main/Worker/D1/deploy/notification changes

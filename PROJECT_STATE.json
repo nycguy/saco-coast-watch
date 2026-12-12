@@ -2,9 +2,9 @@
   "schema_version": 1,
   "framework_version": "1.0.0",
   "repository": "nycguy/saco-coast-watch",
-  "branch": "implementation/coastal-platform-campaign-6",
-  "code_sha": "572475b",
-  "status": "campaign_6_final_engineering_checkpoint_partial_scope",
+  "branch": "implementation/coastal-platform-campaign-7",
+  "code_sha": "b8e1507cf65890dc5f417a15408de54ffb3c73b9",
+  "status": "campaign_7_nonproduction_candidate_qualified_gates_open",
   "acceptance": [
     "P0 independent delivery verified on exact published revision and browser-facing URL",
     "Keep scheduled health checks without a pre-publish code-push race",
@@ -49,7 +49,8 @@
     "2026-12-12 ENG-007: Campaign VI online-first PWA implementation checkpoint passed 349 Python tests, 265 Node tests, 50-dataset offline artifact verification, syntax/diff checks and repository-managed Chromium smoke at 320/375/390/430/768/1440 widths. Physical iPhone and notification backend remain gated; production unchanged.",
     "2026-12-12 ENG-007 resume: Eastern Time display contract pinned human-facing platform and threshold notification times to America/New_York with EST/EDT, covering winter/summer, DST boundaries, date rollover, invalid values and timezone override; raw UTC records unchanged.",
     "2026-12-12 ENG-007 resume: 352 Python and 271 Node tests passed, including bounded NOTIFY-003 metadata eligibility, GIS candidate-resident manifest checks, offline 50-dataset artifact assembly, syntax checks and repository-managed Chromium PWA smoke at 320/375/390/430/768/1440 widths. Production unchanged.",
-    "2026-12-12 ENG-007 final engineering: 354 Python and 271 Node tests passed; immutable Actions references, local EastCast Leaflet assets, Eastern notification-history display, bounded Ferry HLS retry/source isolation, independent 50-dataset artifact qualification, EastCast/browser regression, accessibility and responsive smoke passed. Legacy main-app remote basemap map_smoke remains network-limited; Campaign VI vector-first atlas smoke passed."
+    "2026-12-12 ENG-007 final engineering: 354 Python and 271 Node tests passed; immutable Actions references, local EastCast Leaflet assets, Eastern notification-history display, bounded Ferry HLS retry/source isolation, independent 50-dataset artifact qualification, EastCast/browser regression, accessibility and responsive smoke passed. Legacy main-app remote basemap map_smoke remains network-limited; Campaign VI vector-first atlas smoke passed.",
+    "2026-12-12 ENG-008: 356 Python and 272 Node/Worker tests passed; Campaign VII candidate qualifier passed with 51 hashed datasets; six-view browser smoke passed at 320/375/390/430/768/1440 CSS px with zero permission calls; full validator stopped only at legacy remote-tile map gate with 0/18 loaded tiles and blankFraction 0.9871. HTTPS Cloud preview was configured but tunnel retrieval failed; physical Safari remains open."
   ],
   "deployment": {
     "status": "verified_pages_data_monitoring_and_resource_controls",
@@ -75,9 +76,11 @@
     "Physical iPhone PWA safe-area behavior remains unverified",
     "72-hour operational validation has not yet accumulated 72 hours of actual samples and must not be treated as passed",
     "NOTIFY-003 backend contract is locally qualified but owner/release gated; NOTIFY-004 integrated release qualification remains open",
-    "GIS-005 exact AOI reproducibility, one resident road-profile checksum mismatch, QA-001 independent final qualification and forecast skill remain open"
+    "GIS-005 exact AOI reproducibility, one resident road-profile checksum mismatch, QA-001 independent final qualification and forecast skill remain open",
+    "Campaign VII HTTPS preview is configured but not independently retrievable from the Cloud environment; owner/iPhone access remains unverified",
+    "Physical iPhone Safari/Home Screen/VoiceOver, NOTIFY-004/005 and owner release authorization remain open"
   ],
-  "next_action": "Automatic refresh, history capture and monitoring continue independently of Codex. At or after 2026-12-13T02:00:52Z inspect ops-validation/operational-validation.json assessment, workflow_metrics, cohort_history and source limitations against all acceptance targets; do not declare success before 72 actual hours or hide any failed/missing/cancelled outcomes. No routine manual refresh or Pages deployment is required. Current source, live application, routine data path and operational corrections are verified; owner report and rollback instructions are committed.",
+  "next_action": "Publish the ENG-008 checkpoint, verify remote retrieval, reconcile ops/project-coordination, and ask the owner to open the configured HTTPS candidate from the authorized iPhone/client. Keep production unchanged.",
   "validation": {
     "protocol": "authoritative-ref-v2",
     "status": "collecting_not_accepted",
@@ -134,5 +137,23 @@
     "release_readiness": "not_ready",
     "next_action": "Owner review of the consolidated release-readiness report; independently close QA-001 applicability, exact GIS AOI materialization, OPS-001 and named physical-device gates before any separately authorized release. Do not merge or deploy."
   },
-  "results_document": "docs/campaign-6/OWNER-REPORT.md"
+  "campaign_7": {
+    "baseline": "556ae32721033547d547dafc543a83a532d4c56b",
+    "implementation_checkpoint": "b8e1507cf65890dc5f417a15408de54ffb3c73b9",
+    "python_tests": 356,
+    "node_tests": 272,
+    "candidate_id": "sacocast-campaign7-b8e1507cf658",
+    "artifact_dataset_count": 51,
+    "candidate_qualification": "passed",
+    "browser_smoke": "six views and 320/375/390/430/768/1440 CSS px passed locally; permission calls 0; atlas text fallback passed",
+    "qa_001": "4 unit tests passed; legacy runner retained 3 P0 artifact-contract findings and 1 intentional online-first offline finding",
+    "https_preview": "configured owner preview, ERR_TUNNEL_CONNECTION_FAILED from Cloud retrieval; not independently rendered",
+    "notification_contract": "shared metadata eligibility enforced in email and Web Push threshold paths; fail-closed regression passed",
+    "physical_iphone": false,
+    "production_state_changed": false,
+    "recurring_cost_added": false,
+    "release_readiness": "nonproduction_candidate_qualified_gates_open",
+    "next_action": "Owner opens the exact HTTPS candidate and completes physical acceptance; coordinator reconciles ENG-008 register entry. No merge or production release."
+  },
+  "results_document": "docs/campaign-7/OWNER-REPORT.md"
 }

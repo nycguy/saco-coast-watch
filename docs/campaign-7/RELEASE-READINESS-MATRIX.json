@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "task": "ENG-008",
+  "campaign": "VII",
+  "baseline": "556ae32721033547d547dafc543a83a532d4c56b",
+  "branch": "implementation/coastal-platform-campaign-7",
+  "status": "nonproduction_candidate_qualified_gates_open",
+  "production_authorized": false,
+  "candidate": {
+    "builder": "scripts/build_campaign7_candidate.py",
+    "qualifier": "scripts/qualify_campaign7_release.py",
+    "source_commit": "b8e1507cf65890dc5f417a15408de54ffb3c73b9",
+    "candidate_id": "sacocast-campaign7-b8e1507cf658",
+    "dataset_count": 51,
+    "review_url": "https://e36f42a1352481918fc1485c91b7d4ab--8765--preview.chatgpt.site/",
+    "https_render_verified": false,
+    "https_access_note": "Configured authenticated Cloud preview; server-side and Cloud-browser retrieval returned ERR_TUNNEL_CONNECTION_FAILED. Owner access remains to be verified."
+  },
+  "gates": [
+    {"id": "candidate-artifact", "status": "qualified", "evidence": "Campaign VII qualifier: local closure, 51 hashes, development-only metadata"},
+    {"id": "qa-001", "status": "partial_open", "evidence": "Reusable harness 4/4 tests passed; legacy full-dist compatibility findings reconciled in QA-001-QUALIFICATION.md"},
+    {"id": "notify-002", "status": "engineering-qualified_owner-device-open", "evidence": "controls, lifecycle rehearsal and deep-link tests"},
+    {"id": "notify-003", "status": "engineering-qualified_release-open", "evidence": "shared metadata gate wired into email and push threshold evaluation"},
+    {"id": "notify-004", "status": "open_owner-gated", "evidence": "no live enrollment, push or Worker/D1 mutation"},
+    {"id": "gis-005", "status": "partial_research-only", "evidence": "resident derivatives hash-checked; exact AOI source and stale CSV remain open"},
+    {"id": "sci-002", "status": "partial_research-only", "evidence": "MGS NSS handoff consumed; science gates not promoted"},
+    {"id": "fcst-002", "status": "dry-run_only", "evidence": "templates/contracts may be reviewed; no provisioning or activation"},
+    {"id": "ops-001", "status": "collecting_not_accepted", "evidence": "read-only operational cohort remains separately owned"},
+    {"id": "physical-iphone", "status": "open_owner-assisted", "evidence": "procedure prepared; no physical device evidence"},
+    {"id": "production-release", "status": "blocked_not_authorized", "evidence": "ENG-008 explicitly performs no deployment or production write"}
+  ],
+  "scientific_restrictions": [
+    "Portland-only 12/13/14 ft MLLW thresholds",
+    "No Camp Ellis datum conversion",
+    "No continuous bathymetry or unsupported interpolation",
+    "No forecast skill, wave/runup, flood, road closure, property or protective-feature claim",
+    "Research-only and restricted data remain unpromoted"
+  ],
+  "tests": {
+    "python": "356 passed",
+    "node_worker": "272 passed",
+    "candidate_qualifier": "passed; 51 datasets",
+    "campaign7_browser_smoke": "passed locally at six views and 320/375/390/430/768/1440 CSS px; permission calls 0",
+    "full_validate_local": "stopped at legacy remote-tile map gate: loadedCount 0/18, blankFraction 0.9871; earlier deterministic and Node stages passed",
+    "qa001_unit": "4 passed",
+    "qa001_runner": "3 P0 compatibility preconditions plus 1 intentional online-first offline finding; release_blocked retained"
+  },
+  "next_action": "Publish code and checkpoint commits, verify remote retrieval, reconcile ops/project-coordination, and ask owner to open the HTTPS preview from the iPhone/authorized client."
+}

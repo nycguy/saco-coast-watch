@@ -37,6 +37,8 @@ Artifact: `research-handoff-saco-pilot-01-phase-iii-portable.zip`
 
 The actual Work write, independent Drive retrieval, checksum verification, extraction, and deterministic processing all passed. Codex-side retrieval from the private Drive artifact has not been demonstrated in this Work session. Criterion J therefore remains pending and the architecture is not fully qualified.
 
+The existing Campaign IV branch still provides compact bounded historical products, including the historical catalog, statistics, storm records, and Camp Ellis event samples. Those products are available for selective engineering work, but they do not substitute for the missing UNE packages or Package H.
+
 ## Protected scope
 
 No production files, `main`, Campaign IV, terrain research branch, Workers, D1, subscriber records, notifications, schedules, or deployment artifacts were modified.

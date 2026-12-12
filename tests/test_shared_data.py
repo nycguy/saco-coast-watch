@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.shared_data.qualify_artifact import qualify  # noqa: E402
 from scripts.shared_data.safe_extract import safe_extract  # noqa: E402
+from scripts.shared_data.assemble_chunks import assemble  # noqa: E402
 
 
 class TestSharedData(unittest.TestCase):
@@ -44,6 +45,29 @@ class TestSharedData(unittest.TestCase):
                 zf.writestr("../escape.txt", "bad")
             with self.assertRaises(ValueError):
                 safe_extract(archive, Path(directory) / "out")
+
+    def test_chunk_reassembly_verifies_original_hash(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            parts = root / "parts"
+            parts.mkdir()
+            payload = b"chunked scientific artifact"
+            first, second = payload[:10], payload[10:]
+            (parts / "part.00").write_bytes(first)
+            (parts / "part.01").write_bytes(second)
+            manifest = {
+                "original_size_bytes": len(payload),
+                "original_sha256": hashlib.sha256(payload).hexdigest(),
+                "chunks": [
+                    {"sequence": 0, "file_name": "part.00", "size_bytes": len(first), "sha256": hashlib.sha256(first).hexdigest()},
+                    {"sequence": 1, "file_name": "part.01", "size_bytes": len(second), "sha256": hashlib.sha256(second).hexdigest()},
+                ],
+            }
+            manifest_path = root / "manifest.json"
+            manifest_path.write_text(json.dumps(manifest))
+            output = root / "out.bin"
+            assemble(manifest_path, parts, output)
+            self.assertEqual(output.read_bytes(), payload)
 
 
 if __name__ == "__main__":

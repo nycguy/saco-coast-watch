@@ -8,3 +8,5 @@ Preferred formats are native GeoTIFF or Cloud Optimized GeoTIFF where appropriat
 
 Every future artifact must be registered before handoff. The recipient must verify the package hash before extraction and must not treat hypothetical static scenarios as dynamic forecasts or confirmed property flooding.
 
+The current 422,154,939-byte representative terrain archive is stored as six private Drive chunks because the connector rejects a single upload above 104,857,600 bytes. Use `20-TERRAIN-CHUNK-MANIFEST.json` and `scripts/shared_data/assemble_chunks.py` to verify and reassemble it. The original archive hash is `7d30e329530339e22e6190bb7375610d576a3b8dda87785f2880af7eca1f760c`.
+

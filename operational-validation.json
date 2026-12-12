@@ -91060,16 +91060,229 @@
           }
         }
       }
+    },
+    {
+      "checked_at": "2026-12-12T02:30:46Z",
+      "trigger": "repository_dispatch",
+      "workflow_run_id": "48919603723",
+      "status": "healthy",
+      "manifest": {
+        "publication_id": "69949a3e2b5acc0b",
+        "published_at": "2026-12-12T02:21:25Z",
+        "age_minutes": 9.36
+      },
+      "datasets": {
+        "data/wind.json": {
+          "generated_at": "2026-12-12T02:20:57.056881Z",
+          "age_minutes": 9.83,
+          "max_age_minutes": 45.0
+        },
+        "data/coastal-alerts.json": {
+          "generated_at": "2026-12-12T02:20:57.514929Z",
+          "age_minutes": 9.82,
+          "max_age_minutes": 45.0
+        },
+        "data/hazards.json": {
+          "generated_at": "2026-12-12T02:20:57.992094Z",
+          "age_minutes": 9.81,
+          "max_age_minutes": 45.0
+        },
+        "data/wave-runup.json": {
+          "generated_at": "2026-12-12T02:20:59Z",
+          "age_minutes": 9.8,
+          "max_age_minutes": 240.0
+        },
+        "data/coastal-briefing.json": {
+          "generated_at": "2026-12-12T02:21:00Z",
+          "age_minutes": 9.78,
+          "max_age_minutes": 45.0
+        },
+        "data/coastal-history.json": {
+          "generated_at": "2026-12-12T02:21:00Z",
+          "age_minutes": 9.78,
+          "max_age_minutes": 1440.0
+        },
+        "data/webcams/webcams.json": {
+          "generated_at": "2026-12-12T02:21:21Z",
+          "age_minutes": 9.43,
+          "max_age_minutes": 45.0
+        },
+        "eastcast/data/snapshot.json": {
+          "generated_at": "2026-12-12T02:21:23Z",
+          "age_minutes": 9.4,
+          "max_age_minutes": 90.0
+        }
+      },
+      "source_health": {
+        "data/wind.json": {
+          "status": "published",
+          "generated_at": "2026-12-12T02:20:57.056881Z",
+          "max_age_minutes": 45,
+          "upstream": {
+            "observed_at": {
+              "44007": "2026-12-12T01:50:00Z",
+              "WEXM1": "2026-12-12T01:00:00Z"
+            }
+          }
+        },
+        "data/coastal-alerts.json": {
+          "status": "published",
+          "generated_at": "2026-12-12T02:20:57.514929Z",
+          "max_age_minutes": 45,
+          "upstream": {
+            "error": null
+          }
+        },
+        "data/hazards.json": {
+          "status": "published",
+          "generated_at": "2026-12-12T02:20:57.992094Z",
+          "max_age_minutes": 45,
+          "upstream": {
+            "errors": {
+              "nws_surf_zone": "upstream returned HTTP 500"
+            },
+            "sources": {
+              "nws_point": "https://api.weather.gov/points/43.472,-70.385",
+              "nws_hourly": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",
+              "nws_grid": "https://api.weather.gov/gridpoints/GYX/70,49",
+              "nws_alerts": "https://api.weather.gov/alerts/active?point=43.472,-70.385",
+              "nws_marine_alerts": "https://api.weather.gov/alerts/active?zone=ANZ154",
+              "nws_surf_zone": "https://api.weather.gov/products/types/SRF/locations/GYX/latest",
+              "nhc": "https://www.nhc.noaa.gov/CurrentStorms.json"
+            }
+          }
+        },
+        "data/wave-runup.json": {
+          "status": "published",
+          "generated_at": "2026-12-12T02:20:59Z",
+          "max_age_minutes": 240,
+          "upstream": {
+            "source_status": {
+              "status": "available",
+              "detail": null
+            }
+          }
+        },
+        "data/coastal-briefing.json": {
+          "status": "published",
+          "generated_at": "2026-12-12T02:21:00Z",
+          "max_age_minutes": 45,
+          "upstream": {
+            "sources": {
+              "noaa": "NOAA CO-OPS Portland 8418150 observations, predictions and OFS guidance",
+              "nws": "National Weather Service alerts, hourly forecast, forecast grid, marine alerts and Coastal York Surf Zone Forecast",
+              "nhc": "National Hurricane Center CurrentStorms and GIS products",
+              "ndbc": "NDBC 44007 and WEXM1 observations",
+              "news": "Weather/coastal public news RSS/search retained with source metadata",
+              "reddit": "Public Reddit search; treated as anecdotal community reporting",
+              "facebook": "Not treated as comprehensive when public indexing/access is unavailable."
+            }
+          }
+        },
+        "data/coastal-history.json": {
+          "status": "published",
+          "generated_at": "2026-12-12T02:21:00Z",
+          "max_age_minutes": 1440,
+          "upstream": {}
+        },
+        "data/webcams/webcams.json": {
+          "status": "published",
+          "generated_at": "2026-12-12T02:21:21Z",
+          "max_age_minutes": 45,
+          "upstream": {}
+        },
+        "eastcast/data/snapshot.json": {
+          "status": "published",
+          "generated_at": "2026-12-12T02:21:23Z",
+          "max_age_minutes": 90,
+          "upstream": {
+            "sources": {
+              "nws_alerts": {
+                "ok": true,
+                "errors": {}
+              },
+              "wpc_outlooks": {
+                "ok": true,
+                "errors": {}
+              },
+              "nhc": {
+                "ok": true,
+                "error": null
+              },
+              "ndfd": {
+                "ok": true,
+                "error": null
+              },
+              "coastal_pulse": {
+                "ok": true,
+                "usable": 8,
+                "total": 8
+              }
+            }
+          }
+        }
+      },
+      "violations": [],
+      "recovery_event": null,
+      "check_interval_minutes": 10.06,
+      "publication_interval_minutes": 10.02,
+      "external_source_limitations": {
+        "data/wind.json": {
+          "unavailable_or_delayed_observations": {
+            "WEXM1": 90.78
+          }
+        },
+        "data/hazards.json": {
+          "errors": {
+            "nws_surf_zone": "upstream returned HTTP 500"
+          }
+        }
+      },
+      "upstream_observation_ages_minutes": {
+        "data/wind.json": {
+          "44007": 40.78,
+          "WEXM1": 90.78
+        }
+      },
+      "integrity_verified": true,
+      "protocol": "authoritative-ref-v2",
+      "services": {
+        "application": {
+          "available": true,
+          "release_available": true
+        },
+        "worker": {
+          "available": true,
+          "configuration_ready": true,
+          "cron": {
+            "available": true,
+            "channels": {
+              "email": {
+                "status": "healthy",
+                "lastCompletedAt": "2026-12-12T02:30:36.000Z"
+              },
+              "threshold_push": {
+                "status": "healthy",
+                "lastCompletedAt": "2026-12-12T02:30:37.000Z"
+              },
+              "event_push": {
+                "status": "healthy",
+                "lastCompletedAt": "2026-12-12T02:30:37.000Z"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "assessment": {
     "status": "collecting",
     "started_at": "2026-12-10T02:00:52Z",
-    "elapsed_hours": 48.33,
+    "elapsed_hours": 48.5,
     "slot_basis": "utc_cron_targets_v2",
     "initial_partial_window_samples": 3,
-    "expected_10_minute_opportunities": 290,
-    "verified_healthy_slots": 290,
+    "expected_10_minute_opportunities": 291,
+    "verified_healthy_slots": 291,
     "missing_or_unhealthy_slots": 0,
     "observed_delivery_success_fraction": 1.0,
     "longest_observed_publication_interval_minutes": 18.95,
@@ -91147,21 +91360,28 @@
     "slot_basis": "utc_cron_targets_v2",
     "initial_partial_window_runs": 3,
     "conclusions": {
-      "in_progress": 1,
-      "success": 297
+      "queued": 1,
+      "success": 298
     },
     "events": {
-      "repository_dispatch": 292,
+      "repository_dispatch": 293,
       "schedule": 3,
       "push": 3
     },
-    "observed_slots": 290,
-    "successful_run_slots": 289,
+    "observed_slots": 291,
+    "successful_run_slots": 290,
     "runs": [
+      {
+        "id": 48919603653,
+        "created_at": "2026-12-12T02:30:37Z",
+        "conclusion": "queued",
+        "event": "repository_dispatch",
+        "head_sha": "bd2402c5986ec912743436f06ba32ed026f49992"
+      },
       {
         "id": 48918577825,
         "created_at": "2026-12-12T02:20:37Z",
-        "conclusion": "in_progress",
+        "conclusion": "success",
         "event": "repository_dispatch",
         "head_sha": "bd2402c5986ec912743436f06ba32ed026f49992"
       },

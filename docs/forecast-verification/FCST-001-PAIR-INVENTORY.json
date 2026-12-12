@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "task": "FCST-001",
+  "as_of": "2026-12-12",
+  "forecast_runs": 2,
+  "real_current_issued_runs": 2,
+  "operationally_eligible_runs": 0,
+  "paired_samples": 0,
+  "independent_events": 0,
+  "lead_bands": {"0-6h": 0, "6-12h": 0, "12-24h": 0, "24-48h": 0, "48-72h": 0, "72+h": 0},
+  "forecast_roles": {
+    "nws_gyx_grid_wave": {"runs": 1, "native_points": 12, "eligible": false, "reason": "late_capture_after_first_valid_interval"},
+    "nws_rr9_camp_ellis": {"runs": 1, "native_points": 72, "eligible": false, "reason": "current_capture retained as point-specific evidence; no qualified independent observation pairing"}
+  },
+  "observation_roles": {
+    "portland_coops": {"rows": 367, "station": "8418150", "datum": "MLLW", "variable": "water_level"},
+    "camp_ellis_usgs": {"rows": 0, "reason": "no current paired Camp Ellis observation was acquired in this task"},
+    "ndbc_44007": {"rows": 0, "reason": "source request returned HTTP 403"}
+  },
+  "rejections": {
+    "forecast_grid_vs_portland_water_level": "geographic_id_and_variable_mismatch",
+    "camp_ellis_rr9_vs_usgs_native_gage": "datum_and_measurement_reference_unresolved",
+    "astronomical_prediction": "excluded_by_source_role",
+    "retrospective_or_hindcast": "excluded_by_source_role"
+  },
+  "status": "insufficient_sample",
+  "metrics": null,
+  "reason": "No eligible forecast-observation pairs were established; no accuracy, peak, timing, threshold or uncertainty statistic is reported."
+}

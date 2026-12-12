@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "task": "FCST-001",
+  "as_of": "2026-12-12",
+  "policy": "Only native issued products with an explicit issuance timestamp may enter a forecast cohort. Observations and astronomical predictions remain separate roles.",
+  "sources": [
+    {
+      "id": "NWS-GYX-GRID-70-49-WAVE",
+      "role": "issued_forecast",
+      "provider": "National Weather Service / Gray ME",
+      "url": "https://api.weather.gov/gridpoints/GYX/70,49",
+      "identity": "GYX/70,49 native grid; waveHeight",
+      "issued_at": "2026-12-12T11:19:10Z",
+      "retrieved_at": "2026-12-12T12:47:14Z",
+      "raw_size_bytes": 238659,
+      "raw_sha256": "b955f4aa3d49db640fd72ef7bec27dcbf84238f0b4b53beb1fb4d9ac68bee3ee",
+      "drive_retrieval": {"size_bytes": 238659, "sha256_match": true, "chunk_count": 1, "max_chunk_bytes": 20971520},
+      "qualification": "real_current_capture_not_operationally_eligible",
+      "limitation": "Capture followed the first native valid interval; grid guidance is not a Portland gauge or Camp Ellis beach forecast."
+    },
+    {
+      "id": "NWS-GYX-RR9-CAMP-ELLIS",
+      "role": "issued_forecast",
+      "provider": "National Weather Service / Gray ME",
+      "url": "https://api.weather.gov/products/types/RR9/locations/GYX/latest",
+      "product_id": "8bad2fd4-4ab6-407e-a4b0-bf0c1e08aed7",
+      "identity": "CAMP_ELLIS_SPLASHOVER; official RR9 total-water point",
+      "issued_at": "2026-12-12T12:12:00Z",
+      "retrieved_at": "2026-12-12T12:48:22Z",
+      "raw_size_bytes": 11263,
+      "raw_sha256": "2fcaacfb03e7b3f2cd945d59fc062ba090feaa27356b2815e5a4684f40a1527b",
+      "drive_retrieval": {"size_bytes": 11263, "sha256_match": true, "chunk_count": 1, "max_chunk_bytes": 20971520},
+      "qualification": "real_current_capture_point_specific",
+      "limitation": "RR9 is total water in ft MLLW and does not expose tide, surge, setup or runup components; no Camp Ellis observation pairing is claimed."
+    },
+    {
+      "id": "NOAA-COOPS-8418150-OBS",
+      "role": "observation",
+      "provider": "NOAA CO-OPS",
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter",
+      "identity": "Portland station 8418150, water_level, MLLW",
+      "coverage": "2026-12-11 UTC day requested; 367 returned observations",
+      "raw_size_bytes": 27577,
+      "raw_sha256": "c7d87b5ff36cac27bb3d88867677c299ec31bed2c647270764bda6f664410f2b",
+      "drive_retrieval": {"size_bytes": 27577, "sha256_match": true, "chunk_count": 1, "max_chunk_bytes": 20971520},
+      "qualification": "observation_only",
+      "limitation": "Not an issued forecast. It is not comparable to GYX waveHeight without a justified variable and spatial match."
+    },
+    {
+      "id": "NOAA-COOPS-8418150-PREDICTION",
+      "role": "astronomical_prediction",
+      "provider": "NOAA CO-OPS",
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter",
+      "identity": "Portland station 8418150, predictions, MLLW",
+      "coverage": "2026-12-11 UTC day requested; 480 returned predictions",
+      "raw_size_bytes": 18211,
+      "raw_sha256": "477c0c97f394a9a00f3ddb96960d89b2ea6bf94adb811317a0d939dec174efc9",
+      "drive_retrieval": {"size_bytes": 18211, "sha256_match": true, "chunk_count": 1, "max_chunk_bytes": 20971520},
+      "qualification": "astronomical_prediction_only",
+      "limitation": "Explicitly excluded from issued-forecast skill calculations."
+    },
+    {
+      "id": "NDBC-44007",
+      "role": "offshore_observation",
+      "provider": "NOAA NDBC",
+      "url": "https://www.ndbc.noaa.gov/data/realtime2/44007.txt",
+      "qualification": "not_acquired",
+      "limitation": "Direct request returned HTTP 403 in this execution; no bytes or statistics are claimed."
+    },
+    {
+      "id": "NWS-HISTORICAL-ISSUED-ARCHIVE",
+      "role": "as_issued_archive",
+      "provider": "NWS/NCEI archive investigation",
+      "qualification": "not_qualified",
+      "limitation": "No free authoritative historical as-issued archive with recoverable original issue timestamps was demonstrated. Current latest endpoints are not historical archives; retrospective grids, hindcasts and reanalysis remain excluded."
+    }
+  ]
+}

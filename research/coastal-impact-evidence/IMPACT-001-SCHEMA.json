@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "record_type": "historical_coastal_impact_evidence",
+  "required_event_fields": ["event_id", "name", "start_at", "end_at", "time_precision", "evidence_ids", "limitations"],
+  "required_evidence_fields": ["evidence_id", "event_id", "claim_type", "observation_status", "time", "location", "impact", "provenance", "confidence", "independence_group", "limitations"],
+  "claim_types": ["water_level", "native_gage", "road_closure", "infrastructure_damage", "erosion", "official_context", "wave_observation"],
+  "observation_statuses": ["measured", "reported", "administrative_action", "secondary_context"],
+  "location_precision": ["station", "road_corridor", "named_place", "beach", "regional"],
+  "time_precision": ["minute", "hour", "day", "event_window", "month"],
+  "coordinate_rule": "Coordinates are WGS84 reference coordinates only. A null coordinate is required when a source names a place or corridor without a defensible point; never geocode a road or shoreline from narrative text.",
+  "measurement_rule": "Measured values retain native units and datum. Reported narrative values are never converted into measurements.",
+  "join_rule": "Event membership is a temporal join for research organization, not a causal claim. Independent evidence is identified with independence_group and contradiction_group.",
+  "rights_rule": "Public-domain or government-derived source bytes may be privately preserved. Copyrighted images/articles are link-only and are not republished."
+}

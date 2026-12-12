@@ -841,32 +841,68 @@
       "id": "ENG-006",
       "owner_environment": "Codex",
       "assignment": "Campaign V consolidated coastal intelligence application",
-      "status": "ready_not_dispatched",
+      "status": "checkpoint_completed_partial_scope",
       "branch": "implementation/coastal-platform-campaign-5",
-      "observed_head": "1b4867e3d09e0e11bdef96b25f9587819ebea2ce",
-      "evidence": "docs/campaign-5/ASSIGNMENT.md",
+      "observed_head": "80a76641e1cfbc190c1d14704b51acd1d4478352",
+      "evidence": "docs/campaign-5/ACCEPTANCE-REPORT.md",
       "depends_on": [
         "ENG-005",
         "UX-004",
         "LIVE-001",
         "GIS-005"
       ],
-      "next": "Selectively integrate qualified products on isolated branch; coordinate QA-001 and FCST-002; no deployment."
+      "next": "Consume QA-001 independent harness, reconcile defect register and scientific counts, rerun assembled artifact and browser qualification; preserve production restrictions.",
+      "results": {
+        "python_tests_reported": 345,
+        "node_tests_reported": 261,
+        "campaign_v_integration_tests_reported": 5,
+        "artifact_datasets": 50,
+        "artifact_schema_validation": "reported passed",
+        "browser_desktop_six_views": "reported passed",
+        "mobile_390": "reported passed",
+        "independent_qa_harness_run": false,
+        "operational_refresh_scheduled": false,
+        "production_state_changed": false
+      },
+      "blockers": [
+        "QA-001 independent harness not run against integrated candidate; P1 applicability and resolution remain open.",
+        "Exact GIS-005 AOI source-materialization test unresolved.",
+        "Physical iPhone Safari/VoiceOver and participant acceptance not established; preview link reported but not independently verified.",
+        "Captured operational evidence, no recurring refresh.",
+        "Report calls 937688 observations qualified; ENG-005 evidence distinguishes 937688 unique and 921179 qualified. Reconcile counts and labels.",
+        "Integration commit includes legacy terrain manifest path; review public private-reference exposure without changing permissions or history."
+      ]
     },
     {
       "id": "IMPACT-002",
       "owner_environment": "Work",
       "assignment": "Independent historical flood validation and reconstruction evidence",
-      "status": "ready_not_dispatched",
+      "status": "checkpoint_completed_partial_scope",
       "branch": "research/coastal-independent-flood-validation",
-      "observed_head": "39197f1d68e8c06960ed883ae64827132938c061",
-      "evidence": "docs/parallel-campaigns/IMPACT-002-ASSIGNMENT.md",
+      "observed_head": "aec538e41ea996618c3e428ad228ef7add3663fe",
+      "evidence": "docs/parallel-campaigns/IMPACT-002-OWNER-REPORT.md",
       "depends_on": [
         "IMPACT-001",
         "SCI-001",
         "GIS-004"
       ],
-      "next": "Acquire and qualify independent measured flood-event evidence, prioritizing 2018 USGS records; no dynamic model or production changes."
+      "next": "Continue combined scientific campaign; recover actual high-water mark data if accessible, preserve independent event partitions and existing scientific gates.",
+      "results": {
+        "published_station_peaks": 4,
+        "events": [
+          "2018-01-04",
+          "2018-03-02"
+        ],
+        "datum": "NAVD88",
+        "historical_camp_ellis_zero_conversion_ft": 0,
+        "tests_reported": 3,
+        "production_state_changed": false
+      },
+      "blockers": [
+        "USGS ScienceBase/STN actual HWM endpoints returned HTTP 403; no georeferenced HWM or inundation product qualified.",
+        "Current Camp Ellis sensor-reference continuity and uncertainty unresolved.",
+        "No calibrated dynamic hindcast or forecast skill supported."
+      ]
     },
     {
       "id": "WAVE-001",

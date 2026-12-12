@@ -12,6 +12,8 @@
 8. Extracted contents were inspected.
 9. Deterministic processing produced five scenario records and 7,450,400 extracted bytes.
 
+The package's own checksum manifests were also inspected. They intentionally reference files that belong to the separate representative-data package, including large rasters, charts, source metadata, and original vector acquisitions. Those files are absent from this portable package. The ZIP container passed `unzip -t`, and all portable files needed by the qualification script were present, but the embedded manifests cannot be reported as fully passing for this portable variant. This is a package-scope limitation, not a checksum mismatch of the retrieved ZIP itself.
+
 ## Codex qualification
 
 Status: pending.

@@ -31,6 +31,7 @@ Artifact: `research-handoff-saco-pilot-01-phase-iii-portable.zip`
 - ZIP test: passed
 - Extracted entries: 128 ZIP entries; 108 regular files after extraction
 - Deterministic inspection: scenario summary schema 1, five static scenario records, 7,450,400 extracted bytes
+- Embedded portable-package checksum review: partial by design; manifests reference omitted representative-data files and are not treated as a full archive validation
 
 ## Qualification boundary
 

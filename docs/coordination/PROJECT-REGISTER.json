@@ -508,14 +508,46 @@
       "id": "QA-001",
       "owner_environment": "Codex",
       "assignment": "Independent release qualification and regression infrastructure",
-      "status": "ready_not_dispatched",
+      "status": "checkpoint_completed_partial_scope",
       "branch": "research/coastal-platform-release-qualification",
-      "observed_head": "d6e8fc5e34f404c03a2b7d0737ce63604f7994ff",
-      "evidence": "docs/parallel-campaigns/QA-001-ASSIGNMENT.md",
+      "observed_head": "9d545e8eb5fb57aff2939f3bd84a333a4ddaaabf",
+      "evidence": "docs/qa-001/OWNER-REPORT.md",
       "depends_on": [
         "ENG-004"
       ],
-      "next": "Execute registered independent assignment; publish tested evidence and update register. No production changes."
+      "next": "ENG-006 should consume the reusable QA harness, resolve the P1 findings, rerun the complete qualification matrix and obtain independent review. QA-001 does not authorize merge, deployment or production changes.",
+      "results": {
+        "harness_commit": "9d545e8eb5fb57aff2939f3bd84a333a4ddaaabf",
+        "qa_unit_tests": 4,
+        "python_tests": 315,
+        "node_tests": 261,
+        "artifact_verifier": "passed",
+        "static_findings": 19,
+        "static_p1_findings": 19,
+        "browser_passes": [
+          "tide_outlook",
+          "responsive_accessibility",
+          "weather_alerts",
+          "camp_ellis",
+          "coastal_intelligence",
+          "push_ui",
+          "location_marine"
+        ],
+        "browser_failures": {
+          "map": "0/18 external tiles; blankFraction 0.9871",
+          "eastcast": "Leaflet initialization timeout"
+        },
+        "production_state_changed": false,
+        "deployment_performed": false,
+        "recurring_cost_added": false
+      },
+      "blockers": [
+        "Location profile IDs do not join data/locations/v1.json without an explicit mapping.",
+        "Main PWA service worker has no offline fetch/cache path; last-known-good data does not guarantee offline shell reload.",
+        "EastCast loads executable Leaflet from unpkg and its Leaflet browser smoke timed out.",
+        "GitHub Actions use floating version tags instead of immutable commit SHAs.",
+        "External map tile smoke loaded 0/18 tiles; physical iPhone Safari/VoiceOver and 72-hour operational acceptance remain open."
+      ]
     },
     {
       "id": "IMPACT-001",

@@ -1,9 +1,9 @@
 requirement_id,work_package,requirement,implementation,evidence,maturity,status
-C4-WP00-01,WP00,Recover packages and verify SHA-256,Access limitation recorded; hashes preserved; no package fabricated,DATA-HANDOFF-REGISTER.md,M1,blocked
-C4-WP01-01,WP01,Versioned historical and observation contracts,Compact catalog/statistics plus required provenance and datum fields,scripts/coastal_data_contracts.py; tests/test_historical_catalog.py,M6,complete_bounded
-C4-WP02-01,WP02,Portland threshold episodes,Equality-inclusive 12/13/14 ft detector over qualified retained rows,data/historical-catalog.json; platform explorer,M6,complete_bounded
-C4-WP03-01,WP03,Descriptive flood statistics,Annual/monthly/seasonal counts and departure summary with limitations,data/historical-statistics.json,M6,complete_bounded
-C4-WP04-01,WP04,January 2024 event context,Retained NOAA event records and comparison view; exact research-package maxima not asserted,platform/app.mjs; SCIENTIFIC-VALIDATION.md,M6,partial
+C4-WP00-01,WP00,Recover packages and verify SHA-256,Eligible NOAA/USGS/NDBC chunks and reassembled archives independently matched the DATA-003 manifest; UNE remains private,evidence/ENG-005-FULL-HISTORICAL-VALIDATION.md,M7,complete_eligible_scope
+C4-WP01-01,WP01,Versioned historical and observation contracts,Source-native historical record/export-manifest contracts with explicit role datum quality and provenance,scripts/coastal_data_contracts.py; tests/test_historical_catalog.py,M7,complete
+C4-WP02-01,WP02,Portland threshold episodes,Equality-inclusive 12/13/14 ft detector over 921179 qualified rows produces 98 episodes and 54 descriptive clusters,data/historical-catalog.json; platform explorer,M7,complete
+C4-WP03-01,WP03,Descriptive flood statistics,Annual/monthly/seasonal counts quantiles departure summary and coverage limitations,data/historical-statistics.json,M7,complete
+C4-WP04-01,WP04,January 2024 event context,Independent recovery reproduces Portland Camp Ellis and NDBC January benchmarks,docs/campaign-4/evidence/ENG-005-FULL-HISTORICAL-VALIDATION.md,M7,complete_eligible_scope
 C4-WP05-01,WP05,Compare historical events,Two-event aligned tables using source timestamps and no unsupported interpolation,platform/index.html; platform/app.mjs,M6,complete_bounded
 C4-WP06-01,WP06,Local observation adapters,Existing registry retained; UNE access remains blocked and non-publishing,DATA-HANDOFF-REGISTER.md,M4,fixture_or_blocked
 C4-WP08-01,WP08,Transparent analog methodology,Design dependency documented; no unsupported score shipped, BACKLOG.md,M2,not_started
@@ -13,6 +13,6 @@ C4-WP12-01,WP12,Saco Pilot 01 GIS contracts,Dependency and datum/uncertainty bou
 C4-WP13-01,WP13,Extensible intelligence map,Existing map architecture preserved; future layers remain optional and qualified,RELEASE-READINESS.md,M3,partial
 C4-WP14-01,WP14,Vertical datum safety,Reject unsupported cross-datum operations and unlabeled references,scripts/coastal_data_contracts.py; tests/test_historical_catalog.py,M6,complete
 C4-WP16-01,WP16,Mobile usability,Accessible tables and responsive layouts tested at six repository widths,tests/platform_smoke.py; EVIDENCE-REGISTER.csv,M6,complete_emulated
-C4-WP17-01,WP17,Immutable compact publication,25-dataset assembled artifact with manifest integrity and LKG preservation,scripts/build_platform_artifact.py; artifact manifest,M6,complete_bounded
-C4-WP19-01,WP19,Deterministic validation,Python/Node suites and full local Chromium validation passed,TEST-REGISTER.csv,M6,complete
-C4-WP20-01,WP20,Independent scientific review,Limitations and unverified benchmark distinctions recorded,SCIENTIFIC-VALIDATION.md,M6,complete_bounded
+C4-WP17-01,WP17,Immutable compact publication,27 verified JSON datasets plus a separately downloadable 21.7 MB gzip export with manifest integrity and LKG preservation,scripts/build_platform_artifact.py; artifact manifest,M7,complete
+C4-WP19-01,WP19,Deterministic validation,Python/Node suites artifact checks and Chromium browser/accessibility checks passed,TEST-REGISTER.csv,M7,complete
+C4-WP20-01,WP20,Independent scientific review,Recovered archive benchmarks reproduced with datum coverage and uncertainty boundaries recorded,SCIENTIFIC-VALIDATION.md; evidence/ENG-005-FULL-HISTORICAL-VALIDATION.md,M7,complete_eligible_scope

@@ -5,8 +5,8 @@
 - Portland station is `8418150`; its vertical reference is MLLW.
 - Thresholds are equality-inclusive: minor 12.0 ft, moderate 13.0 ft, major 14.0 ft.
 - The detector uses only qualified source rows, retains observed/predicted role distinctions, uses the nominal 30-minute retained cadence, and terminates an episode at an unsupported gap. It does not interpolate crossings.
-- The bounded retained data contains 768 qualified observations from four event windows and produces 10 distinct threshold episodes.
-- Retained January 10 and January 13 event records have 30-minute captured peaks of 13.624 ft and 14.549 ft MLLW respectively. These are not silently substituted for the Phase II report's finer-resolution benchmark values (13.834 ft and 14.572 ft), which were not independently verifiable from accessible package files during this campaign.
+- The recovered eligible archives contain 937,688 unique Portland observations, 921,179 qualified observations, 942,480 predictions, 932,420 unique Camp Ellis timestamps, 19,983 eligible NDBC wave records, 98 threshold episodes, and 54 descriptive clusters.
+- Independent January 2024 calculations reproduce Portland peaks of 13.834 ft at 13:42 UTC and 14.572 ft at 17:06 UTC; predictions of 9.884 ft and 11.202 ft; Camp Ellis native peaks of 8.53 ft and 9.43 ft; and NDBC significant wave-height maxima of 6.98162 m and 6.64030 m. The complete method and archive hashes are in `evidence/ENG-005-FULL-HISTORICAL-VALIDATION.md`.
 
 ## Datum and role review
 
@@ -18,8 +18,8 @@ Offshore significant wave height is not presented as breaking surf or local runu
 
 ## Limitations and unresolved review items
 
-- Four retained windows are not a complete 2016-present archive and cannot support trend, return-period, or annual-comparison claims.
-- The Phase II 98 episodes and 54 descriptive groups were not independently reproduced from accessible package files.
+- The full recovered NOAA archive supports descriptive temporal analysis but not trend, return-period, or annual-causality claims.
+- NDBC cmanwx coverage is partial; missing months remain unavailable, not zero.
 - UNE redistribution rights remain unresolved; adapters stay fixture/access-blocked.
 - No authoritative Camp Ellis-to-Portland datum relationship was available.
 - Forecast verification requires archived issued forecasts and independent forecast-observation pairs; no accuracy claim is made.

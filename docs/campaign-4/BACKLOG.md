@@ -8,9 +8,9 @@
 - [x] Historical event comparison with aligned non-interpolated samples.
 - [x] Datum-safe record contracts and regression tests.
 - [x] Assembled publication and mobile browser validation.
-- [ ] Independently recover and checksum packages A-I.
-- [ ] Expand from bounded retained event windows to the complete qualified Portland archive.
-- [ ] Independently verify exact January 2024 benchmark values from accessible raw/compact source packages.
+- [x] Independently recover and checksum eligible NOAA, USGS, and NDBC archive chunks; keep UNE restricted.
+- [x] Expand from bounded retained event windows to the complete qualified Portland archive.
+- [x] Independently verify exact January 2024 benchmark values from recovered archives.
 
 ## P1
 

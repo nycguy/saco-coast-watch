@@ -3,7 +3,7 @@
   "campaign": "IV",
   "status": "development_only",
   "branch": "implementation/coastal-platform-campaign-4",
-  "latest_local_checkpoint": "3a98a1a",
+  "latest_local_checkpoint": "pending-ENG-005-implementation-checkpoint",
   "baseline": {
     "campaign_iii_latest": "afef969b6ff329846a3a14a28637159dbfd0845b",
     "campaign_iii_prior_checkpoint": "dbc69f330a44b68503529855c188f99bd562fa1e",
@@ -21,20 +21,26 @@
     "earliest_cohort_completion": "2026-12-13T02:00:52Z"
   },
   "implemented": {
-    "historical_catalog": "bounded_noaa_portland_v1",
-    "qualified_observations": 768,
-    "threshold_episodes": 10,
-    "statistics": "bounded_descriptive_v1",
-    "artifact_dataset_count": 25,
+    "historical_catalog": "portland-full-historical-v2",
+    "qualified_observations": 921179,
+    "unique_portland_observations": 937688,
+    "astronomical_predictions": 942480,
+    "camp_ellis_unique_timestamps": 932420,
+    "ndbc_wave_records": 19983,
+    "threshold_episodes": 98,
+    "descriptive_event_clusters": 54,
+    "statistics": "portland-full-descriptive-v2",
+    "artifact_dataset_count": 27,
+    "historical_export_rows": 2832571,
     "datum_contracts": true,
     "event_comparison": true,
     "une_operational_publication": false,
     "terrain_products": false
   },
   "maturity": {
-    "portland_catalog_and_statistics": "M6",
-    "event_explorer_and_comparison": "M6",
-    "datum_safety": "M6",
+    "portland_catalog_and_statistics": "M7_development_ready",
+    "event_explorer_and_comparison": "M7_development_ready",
+    "datum_safety": "M7",
     "une_adapters": "M4",
     "forecast_verification": "M3",
     "impact_library": "M4",
@@ -44,14 +50,14 @@
   "validation": {
     "python_tests": 315,
     "node_tests": 261,
-    "platform_browser_smoke": "passed_390_and_1440",
-    "full_local_validation": "passed",
+    "platform_browser_smoke": "passed_390_and_1440_system_chromium",
+    "full_local_validation": "passed_except_external_map_tile_network_blocker",
     "physical_iphone": "not_tested"
   },
   "recovery": {
-    "packages_recovered": [],
-    "package_checksums_verified": [],
-    "package_access_limitation": "Raw Phase II package files were not present in the accessible repository or Drive search results; compact bounded repository data was used and the nine recorded hashes are preserved in DATA-HANDOFF-REGISTER.md."
+    "packages_recovered": ["NOAA Portland eligible archive", "USGS Camp Ellis eligible archive", "NDBC 44007 eligible archive"],
+    "package_checksums_verified": ["NOAA reassembled 692bac8b369e1a0853112103bee0d0cbb522e14643f43b8d0c1480e6f26ff69b", "USGS reassembled ee1c70f8f5a2995597a04da3e84785055de6851e84f87662a3c057d8bf3452d7", "NDBC reassembled 49294e65fe3cf1628bfcc3bb85eea9e008ee2f47daa503a3f2b498ee33ba20e8"],
+    "package_access_limitation": "UNE packages remain private and were not read, copied, or published pending reuse authorization. Camp Ellis datum mapping and NDBC missing-month availability remain unresolved."
   },
-  "next_action": "Push only the Campaign IV branch if authorized by repository access, and continue with independently accessible P1 contracts without declaring release qualification."
+  "next_action": "Push the implementation and evidence checkpoints only to implementation/coastal-platform-campaign-4; do not merge, deploy, or alter main."
 }

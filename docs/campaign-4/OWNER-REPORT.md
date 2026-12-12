@@ -2,19 +2,19 @@
 
 ## A. Data recovery
 
-No raw Phase II package was recovered from accessible repository or Drive locations. Package A-I hashes and exact access limitation are in `DATA-HANDOFF-REGISTER.md`. Actual data available to the implementation is the existing bounded NOAA Portland event library, bounded Camp Ellis context, and existing source registries. The newly derived catalog contains 768 qualified observations and 10 episodes.
+The eligible NOAA Portland, USGS Camp Ellis, and NDBC 44007 archive chunks were independently retrieved from the authorized DATA-003 Drive handoff and verified against its manifest. Reassembled archive hashes, chunk hashes, and the independent benchmark calculation are recorded in `evidence/ENG-005-FULL-HISTORICAL-VALIDATION.md`. Raw archives remain outside Git. UNE packages were not read, copied, or published because reuse authorization remains unresolved.
 
 ## B. Application functionality
 
-The next-generation development product now publishes compact Portland historical catalog/statistics products, a threshold explorer, an event comparison view, and accessible tabular alternatives. Existing event records provide bounded January 2024 context. UNE, forecast, impact, and terrain features remain explicitly gated where authoritative data or rights are absent. Existing SacoCast functionality remains unchanged.
+The next-generation development product now publishes full NOAA observations and astronomical predictions, full eligible USGS and NDBC derived products, 98 threshold episodes, 54 descriptive clusters, descriptive/temporal statistics, January 2024 reconstruction context, source provenance, and a 2,832,571-row gzip CSV export. The explorer, comparison view, accessible tables, and export metadata are isolated under the Coastal Intelligence Platform namespace. Existing SacoCast functionality remains unchanged.
 
 ## C. Scientific validation
 
-Threshold equality, quality filtering, gap handling, station scope, time handling, and datum rejection are covered by deterministic tests. The retained January peaks are reported as 30-minute repository observations, not as the finer-resolution research handoff benchmarks. No trend, damage, forecast-skill, flood-probability, or cross-datum claim is made.
+Threshold equality, quality filtering, gap handling, station scope, time handling, datum rejection, source-native roles, export integrity, and UNE exclusion are covered by deterministic tests. The recovered archive independently reproduces the January 10 and January 13 Portland, Camp Ellis, and NDBC benchmark values. No trend, damage, forecast-skill, flood-probability, or cross-datum claim is made.
 
 ## D. Engineering
 
-Added the catalog derivation and data-contract modules, compact products, artifact integration, explorer/comparison UI, tests, and campaign evidence. Full prescribed local validation passed: 315 Python tests, 261 Node tests, syntax/artifact checks, responsive/accessibility checks, and pinned Chromium smoke. Screenshots are in `evidence/`. No production deployment, Worker/D1 write, schedule change, subscriber mutation, or notification occurred.
+Added the reproducible full-archive builder, source-native historical contracts, derived products, export/provenance sidecars, artifact integration, explorer/comparison UI, tests, and campaign evidence. No production deployment, Worker/D1 write, schedule change, subscriber mutation, or notification occurred.
 
 ## E. Product differentiation
 
@@ -26,15 +26,15 @@ Datum-aware AOI, terrain, road-profile, connectivity, scenario, and historical-e
 
 ## G. Release readiness
 
-Bounded historical capability is M6. UNE remains M4, forecast verification M3, impact library M4, and Saco Pilot GIS M3. M7/M8 gates remain open; owner authorization is required for any deployment.
+Eligible historical capability is M7-development-ready for this branch: full archive products, independently reproduced benchmarks, provenance, export, regression coverage, and browser validation are complete. UNE remains M4, forecast verification M3, impact library M4, and Saco Pilot GIS M3. Production M8 is not authorized; owner authorization is required for any deployment.
 
 ## H. GitHub
 
-Starting SHA: `afef969b6ff329846a3a14a28637159dbfd0845b`. Implementation SHA: `a0fe0f4dddbef3f291e95e9864f56ee6e7d2a543`. Latest local checkpoint: `3a98a1a`. Source refs: UNE `63ad7ddd8e93f5fdb74df9c8be9ba615fdcef279`; terrain `ff85378aabd15619322e100f60501bccd0fdfafc`. The Campaign IV branch remains isolated; deployment was not performed.
+Starting SHA: `4175725806493806644e5b38c4150eb18bbc7f89`. Implementation and evidence checkpoint SHAs are recorded after commit. DATA-003 source ref: `1e2e2d588d060c1097cbd69a0604f167ab1f4ec8`. The Campaign IV branch remains isolated; deployment was not performed.
 
 ## I. Continuation
 
-Recover packages A-I through an authorized durable handoff, expand the full qualified archive, verify January benchmarks, then implement cited impacts, fixture-only analogs, and GIS contracts as dependencies become available.
+Resolve UNE reuse authorization, Camp Ellis datum mapping, and NDBC missing-month availability; then continue with cited impact evidence, fixture-only analogs, and GIS contracts as dependencies become available. Do not merge or deploy this branch.
 
 ## J. Execution
 

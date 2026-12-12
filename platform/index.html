@@ -3,134 +3,75 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#09202e">
-  <meta name="description" content="Development-only regional coastal intelligence with source-aware observations and wave guidance.">
-  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#071923">
+  <meta name="description" content="Development-only coastal intelligence with source-aware signals, atlas layers and historical evidence.">
   <link rel="icon" href="coastal-intelligence-platform-icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <title>Coastal Intelligence Platform</title>
+  <title>Coastal Intelligence · Campaign V</title>
 </head>
 <body>
-  <header class="masthead">
-    <div>
-      <p class="eyebrow">Development artifact · Campaign III</p>
-      <h1>Coastal Intelligence Platform</h1>
-      <p class="lede">A regional view of observed conditions, official guidance, and uncertainty.</p>
+  <a class="skip-link" href="#main">Skip to coastal intelligence</a>
+  <div class="app-frame">
+    <header class="topbar">
+      <a class="brand" href="#signal" aria-label="Coastal Intelligence Platform home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span><strong>Coastal Intelligence Platform</strong><small>Saco Bay · Campaign V development candidate</small></span>
+      </a>
+      <div class="topbar-tools">
+        <span id="publicationStatus" class="status-tag status-tag--loading">Loading publication</span>
+        <button class="icon-button" type="button" data-action="open-source" aria-label="Open source and integrity details">?</button>
+      </div>
+    </header>
+
+    <section class="location-bar" aria-label="Selected public location">
+      <div class="location-copy">
+        <span class="section-label">Selected public reference</span>
+        <strong id="locationName">Saco Bay · Maine</strong>
+        <span id="locationMeta" class="muted">Coarse coastal reference · loading source set</span>
+      </div>
+      <div class="location-actions">
+        <span id="freshnessBadge" class="freshness freshness--loading">Checking freshness</span>
+        <button class="button button--quiet" type="button" data-action="open-location">Change location</button>
+      </div>
+    </section>
+
+    <nav id="taskNav" class="task-nav" aria-label="Coastal intelligence tasks">
+      <button type="button" data-view="signal" aria-current="page"><span class="nav-index">01</span>Signal Board</button>
+      <button type="button" data-view="outlook"><span class="nav-index">02</span>Coastal Outlook</button>
+      <button type="button" data-view="atlas"><span class="nav-index">03</span>Coastal Atlas</button>
+      <button type="button" data-view="ledger"><span class="nav-index">04</span>Evidence Ledger</button>
+      <button type="button" data-view="science"><span class="nav-index">05</span>Science</button>
+      <button type="button" data-view="monitor"><span class="nav-index">06</span>Monitor</button>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <div id="viewRoot" aria-live="polite"></div>
+    </main>
+
+    <footer class="app-footer">
+      <span>Campaign V · development-only · no production connection</span>
+      <span>Missing evidence remains unavailable · <button type="button" class="text-button" data-action="open-source">View provenance</button></span>
+    </footer>
+  </div>
+
+  <dialog id="sourceDialog" class="dialog" aria-labelledby="sourceDialogTitle">
+    <div class="dialog-heading">
+      <div><span class="section-label">Evidence boundary</span><h2 id="sourceDialogTitle">Source and integrity register</h2></div>
+      <button class="icon-button" type="button" data-action="close-dialog" aria-label="Close source details">×</button>
     </div>
-    <span class="status-pill" id="integrityStatus">Checking publication</span>
-  </header>
+    <div id="sourceDialogBody"></div>
+  </dialog>
 
-  <main>
-    <section class="control-panel" aria-labelledby="regionHeading">
-      <div>
-        <p class="eyebrow">Current conditions first</p>
-        <h2 id="regionHeading">Choose a region</h2>
-      </div>
-      <label>Region<select id="regionSelect" aria-describedby="regionMeta"></select></label>
-      <p id="regionMeta" class="muted">Loading region registry…</p>
-    </section>
+  <dialog id="locationDialog" class="dialog dialog--small" aria-labelledby="locationDialogTitle">
+    <div class="dialog-heading">
+      <div><span class="section-label">Public profiles only</span><h2 id="locationDialogTitle">Change location</h2></div>
+      <button class="icon-button" type="button" data-action="close-dialog" aria-label="Close location selector">×</button>
+    </div>
+    <p class="muted">Locations are coarse public references. They are not property records and do not create a precise saved address.</p>
+    <div id="locationOptions" class="location-options"></div>
+  </dialog>
 
-    <section class="conditions-grid" aria-labelledby="conditionsHeading">
-      <h2 id="conditionsHeading" class="sr-only">Current conditions</h2>
-      <article class="metric-card"><span>Observed water level</span><strong id="waterValue">Unavailable</strong><small id="waterMeta">NOAA CO-OPS · unavailable</small></article>
-      <article class="metric-card"><span>Camp Ellis local gage</span><strong id="campEllisValue">Unavailable</strong><small id="campEllisMeta">USGS · bounded source-native sample</small></article>
-      <article class="metric-card"><span>Offshore wave</span><strong id="waveValue">Unavailable</strong><small id="waveMeta">NOAA NDBC · unavailable</small></article>
-      <article class="metric-card"><span>Wave direction</span><strong id="directionValue">Unavailable</strong><small id="directionMeta">Native directional field only</small></article>
-      <article class="metric-card"><span>Publication</span><strong id="publicationValue">Checking</strong><small id="publicationMeta">Whole-bundle verification</small></article>
-    </section>
-
-    <section class="panel" aria-labelledby="historyHeading">
-      <div class="section-heading"><div><p class="eyebrow">Observed series</p><h2 id="historyHeading">Recent water-level history</h2></div><span class="badge" id="historyStatus">Unavailable</span></div>
-      <p id="historySummary" class="muted">Loading station observations…</p>
-      <div id="historyChart" class="history-chart" aria-label="Recent observed water levels"></div>
-      <div id="historyAccessibleData" class="sr-only"></div>
-      <p class="limitation">This bounded view is an observed NOAA CO-OPS gauge series in station-native MLLW. Wave, wind, pressure, river, and beach values are not reconstructed from it.</p>
-    </section>
-
-    <section class="panel" aria-labelledby="waveHeading">
-      <div class="section-heading"><div><p class="eyebrow">Native fields, no transformation</p><h2 id="waveHeading">Wave intelligence</h2></div><span class="badge" id="waveStatus">Unavailable</span></div>
-      <div id="waveLanes" class="lane-list"><p class="muted">No wave guidance available.</p></div>
-      <p id="waveEnergyStatus" class="muted">Linear wave energy density: unavailable</p>
-      <p id="forecastArchiveStatus" class="muted">Issued forecast archive: unavailable</p>
-      <p class="limitation">Spectral, swell, direction, height, and period fields are displayed only when the authoritative source supplies them. No beach breaking-wave height, runup, setup, inundation, or exposure score is derived.</p>
-    </section>
-
-    <section class="panel" aria-labelledby="stormsHeading">
-      <div class="section-heading"><div><p class="eyebrow">Observed event library</p><h2 id="stormsHeading">Historical storms</h2></div><span class="badge" id="stormsStatus">Unavailable</span></div>
-      <label>Event<select id="stormSelect"></select></label>
-      <p id="stormSummary" class="muted">Loading historical event library…</p>
-      <div id="stormChart" class="series-list" aria-label="Historical storm observed series"></div>
-      <div id="stormAccessibleData" class="sr-only"></div>
-      <div id="stormImpacts" class="comparison-list"></div>
-      <p class="limitation">Observed water, astronomical predictions, and departures are kept as separate roles. Wave and river series remain unavailable for this capture; documented impacts are source-linked narratives, not local measurements.</p>
-    </section>
-
-    <section class="panel" aria-labelledby="catalogHeading">
-      <div class="section-heading"><div><p class="eyebrow">Portland 8418150 · MLLW</p><h2 id="catalogHeading">Historical threshold explorer</h2></div><span class="badge" id="catalogStatus">Unavailable</span></div>
-      <p id="catalogSummary" class="muted">Loading qualified threshold episodes…</p>
-      <div class="filter-row">
-        <label>Severity<select id="catalogSeverity"><option value="all">All thresholds</option><option value="minor">Minor · ≥12.0 ft</option><option value="moderate">Moderate · ≥13.0 ft</option><option value="major">Major · ≥14.0 ft</option></select></label>
-        <label>Sort<select id="catalogSort"><option value="date-desc">Newest first</option><option value="peak-desc">Highest peak</option><option value="duration-desc">Longest sampled duration</option></select></label>
-      </div>
-      <div id="catalogTable" class="table-wrap"></div>
-      <div id="catalogAccessible" class="sr-only"></div>
-      <div id="clusterTable" class="table-wrap"></div>
-      <p class="limitation">Episodes are distinct threshold exceedance intervals, not storm identities. Sampled durations stop at missing-data gaps and do not interpolate crossings. Counts are descriptive for the retained windows, not a climate trend.</p>
-    </section>
-
-    <section class="panel" aria-labelledby="exportHeading">
-      <div class="section-heading"><div><p class="eyebrow">Reproducible data product</p><h2 id="exportHeading">Historical data export</h2></div><span class="badge" id="historicalExportStatus">Unavailable</span></div>
-      <p id="historicalExportSummary" class="muted">Loading export metadata…</p>
-      <p><a id="historicalExportLink" download="historical-export.csv.gz" href="data/historical-export.csv.gz">Download qualified historical export</a> · <a id="historicalProvenanceLink" href="data/historical-provenance.json">View provenance</a></p>
-      <p id="historicalExportSources" class="limitation">NOAA Portland, USGS Camp Ellis, and eligible NDBC observations are retained with source roles, quality state, units, and vertical references. Restricted UNE records are not included.</p>
-    </section>
-
-    <section class="panel" aria-labelledby="comparisonHeading">
-      <div class="section-heading"><div><p class="eyebrow">Observation-to-observation</p><h2 id="comparisonHeading">Compare historical events</h2></div><span class="badge" id="comparisonStatus">Unavailable</span></div>
-      <div class="filter-row">
-        <label>Event A<select id="compareA"></select></label>
-        <label>Event B<select id="compareB"></select></label>
-      </div>
-      <p id="comparisonSummary" class="muted">Choose two Portland events to compare.</p>
-      <div id="comparisonTable" class="table-wrap"></div>
-      <div id="comparisonAligned" class="table-wrap"></div>
-      <p class="limitation">Aligned rows use each event's observed Portland peak as hour 0 and select the nearest retained sample; they do not interpolate. Camp Ellis native feet are not subtracted from Portland MLLW, and unavailable offshore or river roles remain unavailable.</p>
-    </section>
-
-    <section class="panel" aria-labelledby="geoHeading">
-      <div class="section-heading"><div><p class="eyebrow">Geographic context</p><h2 id="geoHeading">Location intelligence</h2></div><span class="badge" id="geoStatus">Unavailable</span></div>
-      <p id="geoSummary" class="muted">Loading authoritative geographic context…</p>
-      <svg id="geoMap" class="geo-map" viewBox="0 0 400 220" role="img" aria-label="Historical shoreline and official marine-zone geometry"></svg>
-      <div id="beachComparisons" class="comparison-list"></div>
-      <p class="limitation">Shoreline geometry is historical context, not validated wave exposure. Missing structures, bathymetry and local orientation are unavailable; no beach hazard score is derived.</p>
-    </section>
-
-    <section class="panel" aria-labelledby="riverHeading">
-      <div class="section-heading"><div><p class="eyebrow">Upstream context</p><h2 id="riverHeading">River conditions</h2></div><span class="badge" id="riverStatus">Unavailable</span></div>
-      <p id="riverSummary" class="muted">Loading station-identified river context…</p>
-      <p class="limitation">Cornish discharge and stage are upstream context, not estuary water levels. No hydrologic lag, compound flooding, runup, or beach impact is predicted from unavailable records.</p>
-    </section>
-
-    <section class="two-column">
-      <article class="panel"><div class="section-heading"><div><p class="eyebrow">Geographic context</p><h2>Regional comparison</h2></div></div><div id="comparison" class="comparison-list"></div></article>
-      <article class="panel"><div class="section-heading"><div><p class="eyebrow">Personal controls</p><h2>Notifications & cameras</h2></div></div>
-        <label class="check-row"><input id="notifyEnabled" type="checkbox"> Enable platform notifications</label>
-        <label class="check-row"><input id="cameraFreshness" type="checkbox"> Show camera freshness notices</label>
-        <label class="check-row"><input id="alertWaterLevel" type="checkbox"> Water-level alerts</label>
-        <label class="check-row"><input id="alertWaves" type="checkbox"> Wave alerts</label>
-        <label class="check-row"><input id="alertCameras" type="checkbox"> Camera alerts</label>
-        <label class="check-row"><input id="soundEnabled" type="checkbox"> Notification sounds</label>
-        <label class="field-row">Quiet hours start <input id="quietStart" type="time" value="22:00"></label>
-        <label class="field-row">Quiet hours end <input id="quietEnd" type="time" value="07:00"></label>
-        <p id="cameraStatus" class="muted">Camera freshness: checking</p>
-        <p id="resourceStatus" class="muted">Resource budget: checking</p>
-        <p class="muted">Preferences are stored only under this development product’s namespace. No subscriber or Worker/D1 state is connected.</p>
-      </article>
-    </section>
-
-    <section class="panel source-panel" aria-labelledby="sourcesHeading"><div class="section-heading"><div><p class="eyebrow">Provenance</p><h2 id="sourcesHeading">Source and integrity register</h2></div></div><div id="sourceRegister"></div></section>
-    <p class="footnote">Development-only artifact. Missing data is unavailable, not zero hazard. Portland water-level thresholds are not applied to New Hampshire.</p>
-  </main>
+  <script src="vendor/leaflet-1.9.4.js"></script>
   <script type="module" src="app.mjs"></script>
 </body>
 </html>

@@ -1,0 +1,74 @@
+{
+  "assignment_id": "GIS-004",
+  "retrieved_at_utc": "2026-12-12T12:34:18.695476+00:00",
+  "usgs_camp_ellis": {
+    "site_no": "432742070225401",
+    "parameter": "00065",
+    "native_reference_reported_by_usgs": "Feet above NAVD88, radar",
+    "observation_archive": {
+      "path": "original/phase4/vertical/usgs_camp_ellis-instantaneous.json",
+      "bytes": 2451,
+      "sha256": "266d0ba279a8d3b5f20e6591282f5a8c42198fd3ea78943354a7f62c02d252b0"
+    }
+  },
+  "noaa_coops": {
+    "camp_ellis_station": "8418606",
+    "portland_station": "8418150",
+    "datum_and_benchmark_metadata_archived": true
+  },
+  "vdatum_crosswalk": {
+    "sample_count": 6,
+    "target_frame": "MLLW",
+    "modelled_mllw_zero_elevation_in_navd88_m": {
+      "minimum": 1.515,
+      "maximum": 1.522,
+      "mean": 1.5178333333333331
+    },
+    "reported_uncertainty_m": {
+      "minimum": 0.117,
+      "maximum": 0.117
+    },
+    "unavailable_samples": [
+      {
+        "sample": "primary_northwest",
+        "response": {
+          "region": "CONTIGUOUS",
+          "s_h_frame": "NAD83_2011",
+          "s_coor": "geo",
+          "s_h_unit": "",
+          "s_h_zone": "",
+          "s_v_frame": "NAVD88",
+          "s_v_unit": "m",
+          "s_v_elevation": "height",
+          "s_v_geoid": "geoid18",
+          "s_x": "-70.39472708",
+          "s_y": "43.47450766",
+          "s_z": "0.0",
+          "t_h_frame": "NAD83_2011",
+          "t_coor": "geo",
+          "t_h_unit": "",
+          "t_h_zone": "",
+          "t_v_frame": "MLLW",
+          "t_v_unit": "m",
+          "t_v_elevation": "height",
+          "t_v_geoid": "geoid18",
+          "epoch_in": "0.0",
+          "epoch_out": "0.0",
+          "t_x": "-70.39472708",
+          "t_y": "43.47450766",
+          "t_z": "-999999",
+          "uncertainty": ""
+        }
+      }
+    ],
+    "qualification": "Spatially consistent modelled crosswalk evidence; it does not establish the Camp Ellis radar sensor zero tie or justify converting chart depths or USGS observations for production."
+  },
+  "current_forcing": {
+    "nws_gyx_rr9_retrieved": true,
+    "issuance_time": "2026-12-12T12:12:00+00:00",
+    "source": "NWS Gray/Portland RR9 total water level forecast product",
+    "qualification": "Forcing source is available, but dynamic model execution remains gated by continuous local bathymetry, common vertical reference, and validation observations."
+  },
+  "vertical_datum_gate_passed": false,
+  "reason": "Authoritative metadata and modelled crosswalks were acquired, but no direct Camp Ellis sensor benchmark tie was found that supports an operational conversion or calibrated dynamic run."
+}

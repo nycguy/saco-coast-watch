@@ -1,0 +1,54 @@
+{
+  "schema_version": "impact-event-dossier-1.0",
+  "assignment": "IMPACT-001",
+  "events": [
+    {
+      "event_id": "EVT-DEC-2022-12-23",
+      "canonical_name": "Winter Storm Elliott coastal impact period",
+      "event_window_local": {"start": "2022-12-22", "end": "2022-12-24", "precision": "multi_day"},
+      "event_window_utc": null,
+      "primary_locations": ["Saco Bay", "Camp Ellis", "Old Orchard Beach", "adjacent southern Maine coast"],
+      "forcing_join": {"allowed": true, "interpretation": "join to DATA-003/NOAA/NDBC observations as contemporaneous forcing context only", "causality_claim": false},
+      "evidence_record_ids": ["IMP-DEC23-STATE-COAST-001", "IMP-DEC23-OOB-NEW-SALT-001", "IMP-DEC23-CAMP-ELLIS-NORTH-001"],
+      "independent_evidence_count": 2,
+      "assessment": "Strong official regional event evidence and one municipal road-repair record; Camp Ellis road-washout detail remains secondary until independently documented.",
+      "gaps": ["no recovered local high-water mark", "no public georeferenced closure log", "no raw historical imagery retained"]
+    },
+    {
+      "event_id": "EVT-JAN-2024-01-10",
+      "canonical_name": "January 10, 2024 coastal storm",
+      "event_window_local": {"start": "2024-01-10", "end": "2024-01-10", "precision": "day"},
+      "event_window_utc": null,
+      "primary_locations": ["Old Orchard Beach", "Saco Bay", "Camp Ellis", "southern Maine coast"],
+      "forcing_join": {"allowed": true, "interpretation": "join to recovered Portland, Camp Ellis native and NDBC records by explicit event window", "causality_claim": false},
+      "evidence_record_ids": ["IMP-JAN10-OOB-001", "IMP-JAN-STATE-SCOPE-001", "IMP-JAN-DMR-SURVEY-001"],
+      "independent_evidence_count": 2,
+      "assessment": "Official evidence confirms local OOB flooding/evacuation support and state-wide coastal damage assessment; local geometry and independent measured marks remain missing.",
+      "gaps": ["no recovered local high-water mark", "no OOB facility address in source", "DMR survey outputs not attached"]
+    },
+    {
+      "event_id": "EVT-JAN-2024-01-13",
+      "canonical_name": "January 13, 2024 coastal storm",
+      "event_window_local": {"start": "2024-01-13T08:00:00-05:00", "end": "2024-01-13T18:00:00-05:00", "precision": "bounded operational period; local reports extend beyond"},
+      "event_window_utc": null,
+      "primary_locations": ["Camp Ellis", "Old Orchard Beach / Ocean Park", "Biddeford coastal roads"],
+      "forcing_join": {"allowed": true, "interpretation": "join to recovered January 13 forcing observations; do not infer local impacts from water level alone", "causality_claim": false},
+      "evidence_record_ids": ["IMP-JAN13-OOB-001", "IMP-JAN13-OOB-ROAD-001", "IMP-JAN-STATE-SCOPE-001", "IMP-JAN-CAMP-ELLIS-DUNES-001", "IMP-JAN13-CAMP-ELLIS-ROAD-001", "IMP-JAN13-BIDDEFORD-ROADS-001"],
+      "independent_evidence_count": 4,
+      "assessment": "This is the strongest current calibration/validation event candidate because official local response records, planned closures, independent dune surveys and street-level secondary reports converge. The records remain insufficient for a calibrated inundation footprint.",
+      "gaps": ["no recovered exact closure polygons", "no surveyed local flood-depth points", "UNE raw files and processing reports require private preservation and rights review"]
+    },
+    {
+      "event_id": "EVT-JAN-2024-01-09-13",
+      "canonical_name": "January 9-13, 2024 combined disaster-assessment window",
+      "event_window_local": {"start": "2024-01-09", "end": "2024-01-13", "precision": "official incident window"},
+      "event_window_utc": null,
+      "primary_locations": ["York County and seven other Maine coastal counties"],
+      "forcing_join": {"allowed": true, "interpretation": "administrative grouping only; retain January 10 and January 13 as distinct storms", "causality_claim": false},
+      "evidence_record_ids": ["IMP-JAN-STATE-SCOPE-001", "IMP-JAN-SACO-EROSION-001", "IMP-JAN-CAMP-ELLIS-DUNES-001"],
+      "independent_evidence_count": 3,
+      "assessment": "Use as the disaster-assistance and recovery join window, not as a single storm observation.",
+      "gaps": ["storm-specific attribution for survey-derived changes", "source-level crosswalk between state estimates and local features"]
+    }
+  ]
+}

@@ -178,10 +178,19 @@ def build(output: Path, *, offline: bool = False, preserve_existing_data: bool =
         shutil.rmtree(output)
     (output / "data/regions").mkdir(parents=True)
     (output / "data/region-tides").mkdir(parents=True)
-    for name in ("index.html", "styles.css", "app.mjs", "controls.mjs", "manifest.webmanifest", "push-sw.js", "coastal-intelligence-platform-icon.svg"):
+    for name in ("index.html", "styles.css", "app.mjs", "data-contract.mjs", "controls.mjs", "manifest.webmanifest", "push-sw.js", "coastal-intelligence-platform-icon.svg"):
         shutil.copy2(ROOT / "platform" / name, output / name)
+    vendor_source = ROOT / "platform/vendor"
+    if vendor_source.is_dir():
+        shutil.copytree(vendor_source, output / "vendor")
     registry = json.loads((ROOT / "data/regions/v1.json").read_text(encoding="utf-8"))
     shutil.copy2(ROOT / "data/regions/v1.json", output / "data/regions/v1.json")
+    for relative in ("locations/v1.json", "coastal-alerts.json"):
+        source = ROOT / "data" / relative
+        if source.is_file():
+            target = output / "data" / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
     wave_path = output / "data/wave-intelligence.json"
     guidance = {"schema_version": 1, "status": "unavailable", "generated_at": iso(now), "source": {"provider": "National Weather Service", "url": NWS_GRID, "grid_id": "GYX/70,49"}, "applicable_region_ids": ["saco-bay"], "lanes": [], "unsupported_fields": ["wave_height", "wave_period", "wave_direction", "primary_swell_height", "primary_swell_direction", "wind_wave_height", "wind_wave_period", "wind_wave_direction"], "reason": "not captured in this bounded build", "limitations": "Native coastal-grid guidance only; no beach transformation."}
     if not offline:
@@ -294,6 +303,23 @@ def build(output: Path, *, offline: bool = False, preserve_existing_data: bool =
             configuration = region.get("wave_guidance")
             if configuration:
                 (wave_guidance_dir / f"{region['id']}.json").write_text(json.dumps({"schema_version": 1, "status": "unavailable", "generated_at": iso(now), "source": {"provider": configuration["provider"], "url": configuration["url"], "grid_id": configuration["grid_id"]}, "applicable_region_ids": configuration.get("applicable_region_ids", [region["id"]]), "lanes": [], "reason": "offline deterministic build", "limitations": "Native NWS grid guidance only; no beach transformation."}, indent=2) + "\n", encoding="utf-8")
+    # Campaign V qualified inputs are copied as immutable, bounded datasets.
+    # The UI reads these by explicit path; no private UNE material or live
+    # adapter response is silently promoted into the publication.
+    for research_name in ("live-001", "impact-001", "gis-005"):
+        source_root = ROOT / "data/research" / research_name
+        if not source_root.is_dir():
+            continue
+        for source in source_root.rglob("*"):
+            if source.is_file() and source.suffix.lower() in {".json", ".geojson"}:
+                target = output / source.relative_to(ROOT)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source, target)
+    supplemental_impact = ROOT / "research/coastal-impact-evidence/IMPACT-001-EVIDENCE.json"
+    if supplemental_impact.is_file():
+        target = output / "data/research/impact-001/supplemental-evidence.json"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(supplemental_impact, target)
     for region in registry["regions"]:
         snapshot = {"schema_version": 1, "region_id": region["id"], "retrieved_at": iso(now), "water_level": coops_snapshot(region, now, offline=offline), "wave": ndbc_snapshot(region, now, offline=offline), "limitations": region["limitations"]}
         (output / f"data/regions/{region['id']}.json").write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8")

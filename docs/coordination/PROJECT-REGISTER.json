@@ -167,24 +167,36 @@
       "id": "INFRA-003",
       "owner_environment": "Work",
       "assignment": "Repackage existing private terrain archive below materializer size limit",
-      "status": "ready_not_dispatched",
+      "status": "completed",
       "depends_on": [
         "INFRA-001"
       ],
       "branch": "research/shared-data-infrastructure",
-      "evidence": "docs/research/shared-data-infrastructure/21-INFRA-002-COMPLETION-REPORT.md",
-      "next": "Start fresh Work. Recover original 422154939-byte archive or six existing private Drive chunks using authorized supported access. Verify original SHA-256 7d30e329530339e22e6190bb7375610d576a3b8dda87785f2880af7eca1f760c. Split into <=20 MiB chunks, upload privately, independently retrieve and verify all chunk hashes and reassembled original hash; preserve originals. If unavailable, report exact blocker, do not reacquire. Publish evidence and update register."
+      "evidence": "docs/research/shared-data-infrastructure/23-INFRA-002-FINAL-COMPLETION-REPORT.md",
+      "next": "No repeat repackaging. INFRA-004 independently qualifies Codex retrieval and scientific inspection.",
+      "observed_head": "aeb767863b93167e49aa04804f0a9c1ee8c55e4e",
+      "results": {
+        "original_archive_bytes": 422154939,
+        "new_chunks": 21,
+        "max_chunk_bytes": 20971520,
+        "independent_chunk_verifications_reported": 21,
+        "reassembly_sha256_match": true,
+        "zip_integrity_passed": true,
+        "originals_preserved": true
+      }
     },
     {
       "id": "INFRA-004",
       "owner_environment": "Codex",
       "assignment": "Qualify bounded-chunk private archive transfer",
-      "status": "blocked_not_dispatched",
+      "status": "ready_not_dispatched",
       "depends_on": [
         "INFRA-003"
       ],
       "branch": "research/shared-data-infrastructure",
-      "next": "Independently retrieve new chunks via private connector, verify hashes, reassemble, verify full archive SHA-256, safe extract and validate scientific contents. Publish evidence. No repeat of 80 MiB attempts."
+      "next": "Read 22-TERRAIN-20MIB-CHUNK-MANIFEST.json and 23-INFRA-002-FINAL-COMPLETION-REPORT.md. Independently retrieve all 21 bounded private Drive chunks in Codex, verify each size/hash and reassembled 422154939-byte archive hash, test ZIP, safely extract and validate scientific contents including CRS/datum metadata. Record exact results. Do not repeat repackaging or source acquisition.",
+      "observed_head": "aeb767863b93167e49aa04804f0a9c1ee8c55e4e",
+      "evidence": "docs/research/shared-data-infrastructure/24-LARGE-ARTIFACT-HANDOFF-PROCEDURE.md"
     }
   ],
   "last_reconciliation": {

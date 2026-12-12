@@ -697,14 +697,41 @@
       "id": "UX-004",
       "owner_environment": "Codex",
       "assignment": "Unified hybrid coastal intelligence experience",
-      "status": "ready_not_dispatched",
+      "status": "checkpoint_completed_partial_scope",
       "branch": "implementation/coastal-platform-hybrid-ux",
-      "observed_head": "6fbb4f58ff8a858f759a7735ba6d010455293cba",
-      "evidence": "docs/ux-004/ASSIGNMENT.md",
+      "observed_head": "fb475785346726e8f9670aa8dcb3d5f0ed62c630",
+      "evidence": "docs/ux-004/IMPLEMENTATION-REPORT.md",
       "depends_on": [
         "UX-003"
       ],
-      "next": "Build and test isolated unified shell, correct scientific display defects and prepare integration seams. No production changes."
+      "results": {
+        "implementation_commit": "6a9821f1b796791de27bb795fbc8b1fff2310e6e",
+        "checkpoint_commit": "fb475785346726e8f9670aa8dcb3d5f0ed62c630",
+        "surfaces": [
+          "Signal Board",
+          "Coastal Outlook",
+          "Coastal Atlas",
+          "Evidence Ledger",
+          "Science",
+          "Monitor"
+        ],
+        "python_tests": 315,
+        "node_tests": 266,
+        "ux004_unit_tests": 5,
+        "responsive_widths": [320, 375, 390, 430, 768, 1440],
+        "axe_critical_serious_moderate_violations": 0,
+        "screenshots": "docs/ux-004/evidence/",
+        "production_state_changed": false,
+        "deployed": false,
+        "recurring_cost_added": false
+      },
+      "blockers": [
+        "Physical iPhone Safari safe-area and VoiceOver behavior not tested",
+        "Participant comprehension testing not performed",
+        "Public launch geography, camera/archive rights, notification policy and research scenario availability remain owner decisions",
+        "Legacy dist verifier remains blocked by pre-existing dist/data/coastal-intelligence.json and dist/data/locations/v1.json schema mismatch; production/dist was not changed"
+      ],
+      "next": "Owner review of isolated UX-004 artifact and open device/release gates; integrate later data assignments only after their qualified contracts are reviewed. No production changes."
     },
     {
       "id": "FCST-002",

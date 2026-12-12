@@ -10,6 +10,13 @@
 5. Authoritative stormwater, culvert, tide-gate, seawall, bridge and dune
    crest inventory.
 6. Independent terrain-resolution, barrier, seed-mask and vertical-uncertainty
-   sensitivity analysis.
+   sensitivity analysis. Phase II has a first 1/5/10/20 m sensitivity case,
+   but it is not a full error analysis.
 7. Multi-event dynamic model calibration and out-of-sample validation.
-8. Compact vector/raster publication design and isolated browser prototypes.
+8. Compact vector/raster publication design and browser smoke tests. The
+   isolated Pilot 01 viewer now exists, but Chromium was unavailable for live
+   viewport testing.
+9. Cross-check Pilot 01 shoreline selection against current 3DHP waterbody
+   and NOAA ENC harbor coastline/breakwater features.
+10. Acquire and qualify actual Saco mouth jetty/breakwater geometry; the ENC
+    service query was not successfully transferred in this execution.

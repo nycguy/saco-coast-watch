@@ -21,3 +21,15 @@ These results should be read as terrain-connectivity experiments. Intersecting
 a building footprint or road line with a raster would indicate modeled
 terrain exposure only. It would not confirm structure flooding, road closure,
 access loss or a forecasted flood depth.
+
+## Saco Pilot 01 Phase II scenarios
+
+Pilot 01 adds native 1 m ocean-only, river-only and combined connectivity
+outputs. Fifteen exact six-inch water-level increments span 0.0000 through
+2.1336 m NAVD88. The primary-AOI summary is in
+`processed/connectivity-pilot01/scenario-summary-six-inch.csv`.
+
+At 0.0000 m NAVD88, the combined connected land result is 5,011 m². At
+2.1336 m NAVD88, it is 117,261 m², with 17,912 m² of low land remaining
+disconnected in the static terrain test. These values are not a forecast and
+do not represent confirmed road or property impacts.

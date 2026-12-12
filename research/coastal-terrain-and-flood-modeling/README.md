@@ -8,6 +8,11 @@ Start with `01-OWNER-SUMMARY.md`, then review `02-GEOSPATIAL-SOURCE-INVENTORY.cs
 `05-VERTICAL-DATUM-ASSESSMENT.md`, `08-ROAD-ELEVATION-ANALYSIS.md`,
 `09-HYDRAULIC-CONNECTIVITY-METHODOLOGY.md`, and `21-CODEX-HANDOFF.md`.
 
+Phase II Pilot 01 outputs are documented in `24-PHASE-II-PILOT01.md`.
+The reproducible processing sequence is in `23-RESUME.md` and creates the
+authoritative Saco Pilot 01 AOIs, native 1 m terrain collar, native road
+profiles and source-separated six-inch connectivity scenarios.
+
 Raw acquisitions are intentionally excluded from the GitHub checkpoint when
 they are large. `06-GEOSPATIAL-ACQUISITION-MANIFEST.csv` and the SHA-256 files
 identify the exact source URLs, bounded requests, file sizes and checksums.

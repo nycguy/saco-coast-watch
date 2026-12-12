@@ -31,3 +31,15 @@ depth, saddle/spill elevation and a terrain-connected inundation threshold.
 Publish a road exposure state only when the segment geometry, surface
 classification, vertical reference, hydraulic connection and validation gate
 all pass. Otherwise show a research indicator with the unresolved reason.
+
+## Phase II Pilot 01 native-resolution result
+
+The Pilot 01 processor uses the actual 78-feature Maine E911 extract within
+the primary AOI and samples the source-preserving native 1 m terrain collar at
+1 m intervals. It produced 81 intersected profile segments representing 30
+named roads, 7,206 m of centerline length and 145 georeferenced local terrain
+minimum candidates. The profile series and low-point GeoJSON are in
+`processed/roads/`.
+
+The results remain terrain-derived. Road crowns, curbs, pavement, driveways,
+finished floors and accessibility are unresolved.

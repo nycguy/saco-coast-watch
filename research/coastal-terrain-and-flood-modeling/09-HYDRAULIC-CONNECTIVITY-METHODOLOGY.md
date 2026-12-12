@@ -40,3 +40,21 @@ areas, not surveyed flood extents.
 The next research gate is alternative seed masks, four/eight-neighbor and
 resolution sensitivity, explicit barriers, and comparison with at least two
 independent historical events.
+
+## Phase II Pilot 01 native-resolution run
+
+The Pilot 01 implementation processes a native 1 m terrain collar before
+clipping outputs to the primary AOI. It separates candidate Atlantic and Saco
+River seeds using audited shoreline corridors and produces ocean-only,
+river-only and combined connectivity products. The combined product is not a
+simple source-provider union: each source family is evaluated independently
+before union.
+
+Fifteen exact six-inch increments are generated from 0.0000 through 2.1336 m
+NAVD88. Valid mask values are 0 for false and 1 for connected; 255 is outside
+the primary AOI/unknown. This preserves false versus NoData semantics that the
+Phase I uint8 outputs did not preserve.
+
+The native outputs also include first-connected six-inch index rasters and a
+1/5/10/20 m sensitivity table. Coarse sensitivity cases use average
+resampling and are not treated as observations.

@@ -26,6 +26,19 @@ PYTHONPATH=. python -m unittest discover -s tests -p 'test_*.py' -v
 python scripts/run_static_scenarios.py
 ```
 
+For Phase II Pilot 01, continue with:
+
+```bash
+python scripts/build_saco_pilot_aoi.py
+python scripts/build_native_pilot_terrain.py
+python scripts/road_profiles_pilot01_native.py
+python scripts/native_connectivity_pilot01.py
+python -m unittest discover -s tests -p 'test_*.py' -v
+```
+
+The isolated browser prototype is served from the research package root with
+`python -m http.server 8765`, then opened at `/prototype/`.
+
 The acquisition script is bounded and idempotent. It uses the public source
 URLs recorded in the manifest. Large raw files should be kept in a research
 artifact, not committed to the application repository.
@@ -48,3 +61,12 @@ notifications, or present these outputs as property-specific forecasts. Do
 not convert Portland MLLW thresholds into NAVD88 terrain values without a
 supported local datum transformation. Do not treat a low road cell or building
 intersection as a closure or flood confirmation.
+
+## Phase II checkpoint summary
+
+- Primary AOI: approximately 0.630 km².
+- 5 km buffered computational domain: approximately 98.18 km².
+- Native terrain collar: 2,541 × 2,888 cells at 1 m.
+- Native road profiles: 81 segments, 30 named roads, 7,206 m of centerline and 145 low-point candidates.
+- Static connectivity: ocean, river, combined and disconnected masks at 15 exact six-inch NAVD88 increments.
+- Remaining gates: hydrography and ENC cross-check, source-date and vertical uncertainty, drainage/structure inventory, historical validation, dynamic calibration and browser smoke testing.

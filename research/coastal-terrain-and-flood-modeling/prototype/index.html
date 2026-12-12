@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SacoCast Terrain Research Explorer</title>
+  <title>SacoCast Saco Pilot 01 Research Viewer</title>
   <style>
     :root { color-scheme: light; font-family: system-ui, sans-serif; --ink:#17324d; --muted:#52677b; --line:#d9e2ea; --accent:#1167a8; }
     body { margin:0; background:#f4f7fa; color:var(--ink); }
-    main { max-width:1100px; margin:auto; padding:1rem; }
+    main { max-width:1150px; margin:auto; padding:1rem; }
     header, section { background:white; border:1px solid var(--line); border-radius:12px; padding:1rem; margin-bottom:1rem; box-shadow:0 1px 3px #17324d12; }
     h1 { margin:.1rem 0 .35rem; font-size:clamp(1.35rem,4vw,2rem); }
     h2 { font-size:1.1rem; margin:.1rem 0 .7rem; }
@@ -15,14 +15,15 @@
     .notice { border-left:4px solid #d27b00; background:#fff8ea; padding:.65rem .8rem; color:#573900; }
     .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:.7rem; align-items:end; }
     label { display:grid; gap:.3rem; font-weight:650; }
-    input, select, button { min-height:2.7rem; border:1px solid #9eb2c4; border-radius:7px; padding:.45rem .6rem; font:inherit; }
-    button { background:var(--accent); color:white; cursor:pointer; font-weight:700; }
-    button[aria-pressed="true"] { background:#073d68; }
-    .metric-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.65rem; margin-top:.8rem; }
+    input, select { min-height:2.7rem; border:1px solid #9eb2c4; border-radius:7px; padding:.45rem .6rem; font:inherit; }
+    .metric-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:.65rem; margin-top:.8rem; }
     .metric { background:#edf5fb; border-radius:8px; padding:.7rem; }
-    .metric strong { display:block; font-size:1.2rem; }
+    .metric strong { display:block; font-size:1.15rem; }
+    .visual { width:100%; min-height:260px; border:1px solid var(--line); border-radius:8px; background:#edf5fb; display:block; }
+    .legend { display:flex; flex-wrap:wrap; gap:.8rem; color:var(--muted); font-size:.86rem; margin:.55rem 0; }
+    .swatch { display:inline-block; width:.8rem; height:.8rem; border-radius:50%; margin-right:.25rem; vertical-align:-.05rem; }
     .table-wrap { overflow:auto; }
-    table { width:100%; border-collapse:collapse; font-size:.92rem; }
+    table { width:100%; border-collapse:collapse; font-size:.9rem; }
     th, td { padding:.5rem; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; }
     th { background:#f0f4f7; }
     .status { color:var(--muted); font-size:.9rem; }
@@ -32,76 +33,54 @@
 <body>
 <main>
   <header>
-    <h1>SacoCast Terrain Research Explorer</h1>
-    <p>Isolated research prototype using the bounded public road-centerline profiles and hypothetical static connectivity summaries produced in this checkpoint.</p>
-    <p class="notice"><strong>Research only.</strong> Elevations are terrain samples labelled NAVD88. Scenarios are hypothetical static surfaces, not forecasts, warnings, road closures, or property-flooding determinations.</p>
+    <h1>SacoCast Saco Pilot 01 Research Viewer</h1>
+    <p>Actual Maine E911 roads, Phase II native 1 m terrain-derived road profiles, source shoreline geometry, local low points and six-inch hypothetical NAVD88 connectivity scenarios.</p>
+    <p class="notice"><strong>Research only.</strong> This viewer does not issue forecasts, warnings, road closures, property-flooding determinations or finished-floor estimates. Elevations are shown in feet first and explicitly labelled NAVD88.</p>
   </header>
+  <section aria-labelledby="map-heading">
+    <h2 id="map-heading">Saco Pilot 01 geographic viewer</h2>
+    <canvas class="visual" id="map" aria-label="Saco Pilot 01 map showing AOI, public roads and terrain low points"></canvas>
+    <div class="legend"><span><i class="swatch" style="background:#c0392b"></i>Primary AOI</span><span><i class="swatch" style="background:#1167a8"></i>Public road centerlines</span><span><i class="swatch" style="background:#d27b00"></i>Sampled terrain low points</span></div>
+    <p class="status" id="map-status">Loading actual geospatial products…</p>
+  </section>
   <section aria-labelledby="scenario-heading">
-    <h2 id="scenario-heading">Hypothetical NAVD88 scenario</h2>
-    <div class="controls" id="scenario-controls"></div>
+    <h2 id="scenario-heading">Hypothetical connected-inundation scenario</h2>
+    <label>Static water surface: <output id="scenario-label">Loading…</output>
+      <input id="scenario-slider" type="range" min="0" max="14" value="0" step="1" aria-label="Hypothetical NAVD88 water surface scenario">
+    </label>
     <div class="metric-grid" id="scenario-metrics" aria-live="polite"></div>
+    <p class="status">The underlying increment is exactly six inches (0.1524 m). This is a terrain-connectivity experiment, not a dynamic flood prediction.</p>
   </section>
   <section aria-labelledby="road-heading">
-    <h2 id="road-heading">Road elevation explorer</h2>
+    <h2 id="road-heading">Native 1 m road elevation profile</h2>
     <div class="controls">
-      <label>Search road or town <input id="road-search" type="search" placeholder="Camp Ellis, Grand Avenue…"></label>
+      <label>Search road or town <input id="road-search" type="search" placeholder="Camp Ellis, Ferry Road…"></label>
       <label>Road profile <select id="road-select"><option>Loading…</option></select></label>
     </div>
+    <canvas class="visual" id="profile" aria-label="Selected road terrain elevation profile"></canvas>
     <div class="metric-grid" id="road-metrics" aria-live="polite"></div>
     <p class="status" id="road-status"></p>
-    <div class="table-wrap"><table><thead><tr><th>Road</th><th>Town</th><th>Minimum terrain (m NAVD88)</th><th>Range (m)</th><th>Samples</th></tr></thead><tbody id="road-table"></tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>Road</th><th>Town</th><th>Minimum (ft NAVD88)</th><th>Maximum (ft NAVD88)</th><th>Native samples</th></tr></thead><tbody id="road-table"></tbody></table></div>
   </section>
   <p class="status" id="load-status">Loading actual derived research outputs…</p>
 </main>
 <script>
-  const roadSearch = document.querySelector('#road-search');
-  const roadSelect = document.querySelector('#road-select');
-  const roadTable = document.querySelector('#road-table');
-  const roadMetrics = document.querySelector('#road-metrics');
-  const roadStatus = document.querySelector('#road-status');
-  const scenarioControls = document.querySelector('#scenario-controls');
-  const scenarioMetrics = document.querySelector('#scenario-metrics');
-  const loadStatus = document.querySelector('#load-status');
-  let roads = [], scenarios = [];
-  const fmt = (v, digits=2) => Number.isFinite(Number(v)) ? Number(v).toFixed(digits) : 'not available';
-  function metric(label, value) { return `<div class="metric"><span>${label}</span><strong>${value}</strong></div>`; }
-  function renderScenario(row) {
-    scenarioMetrics.innerHTML = [
-      metric('Hypothetical water surface', `${fmt(row.water_level_m_navd88, 1)} m NAVD88`),
-      metric('Connected land area', `${fmt(row.connected_land_area_km2_at_10m_grid, 3)} km²`),
-      metric('Disconnected low cells', row.disconnected_low_land_cell_count.toLocaleString()),
-      metric('Maximum static land depth', `${fmt(row.maximum_static_land_depth_m, 2)} m`)
-    ].join('');
-  }
-  function filteredRoads() {
-    const q = roadSearch.value.trim().toLowerCase();
-    return roads.filter(r => !q || `${r.road_name} ${r.town}`.toLowerCase().includes(q));
-  }
-  function renderRoads() {
-    const filtered = filteredRoads();
-    roadSelect.innerHTML = filtered.length ? filtered.map((r,i) => `<option value="${i}">${r.road_name || 'Unnamed'}${r.town ? `, ${r.town}` : ''}</option>`).join('') : '<option>No matching profiles</option>';
-    roadTable.innerHTML = filtered.slice(0,100).map(r => `<tr><td>${r.road_name || 'Unnamed'}</td><td>${r.town || 'not specified'}</td><td>${fmt(r.minimum_elevation_m_navd88)}</td><td>${fmt(r.elevation_range_m)}</td><td>${r.valid_sample_count}</td></tr>`).join('');
-    roadStatus.textContent = `${filtered.length.toLocaleString()} matching profiles; table limited to 100 rows.`;
-    const selected = filtered[0];
-    roadMetrics.innerHTML = selected ? [metric('Selected minimum', `${fmt(selected.minimum_elevation_m_navd88)} m`), metric('Selected maximum', `${fmt(selected.maximum_elevation_m_navd88)} m`), metric('Local-minimum candidates', selected.local_minimum_sample_indices.length.toLocaleString())].join('') : '';
-  }
-  async function load() {
-    try {
-      const [roadResponse, scenarioResponse] = await Promise.all([
-        fetch('../processed/roads/road_elevation_profiles.json'),
-        fetch('../processed/scenarios/scenario-summary.json')
-      ]);
-      if (!roadResponse.ok || !scenarioResponse.ok) throw new Error('Derived research files could not be loaded');
-      roads = (await roadResponse.json()).profiles || [];
-      scenarios = (await scenarioResponse.json()).scenarios || [];
-      scenarioControls.innerHTML = scenarios.map((row,i) => `<button type="button" data-index="${i}" aria-pressed="${i === 0}">${fmt(row.water_level_m_navd88,1)} m NAVD88</button>`).join('');
-      scenarioControls.querySelectorAll('button').forEach(button => button.addEventListener('click', () => { scenarioControls.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed','false')); button.setAttribute('aria-pressed','true'); renderScenario(scenarios[Number(button.dataset.index)]); }));
-      renderScenario(scenarios[0]); renderRoads(); loadStatus.textContent = `Loaded ${roads.length.toLocaleString()} actual road profiles and ${scenarios.length} derived scenarios.`;
-    } catch (error) { loadStatus.textContent = `Unable to load research outputs: ${error.message}`; }
-  }
-  roadSearch.addEventListener('input', renderRoads);
-  roadSelect.addEventListener('change', () => { const selected = filteredRoads()[Number(roadSelect.value)]; if (selected) roadMetrics.innerHTML = [metric('Selected minimum', `${fmt(selected.minimum_elevation_m_navd88)} m`), metric('Selected maximum', `${fmt(selected.maximum_elevation_m_navd88)} m`), metric('Local-minimum candidates', selected.local_minimum_sample_indices.length.toLocaleString())].join(''); });
-  load();
+  const $ = selector => document.querySelector(selector);
+  const FT = 3.280839895;
+  const state = { roads: [], lowPoints: [], scenarios: [], aoi: null, roadsData: null, ready: false };
+  const fmt = (value, digits=2) => Number.isFinite(Number(value)) ? Number(value).toFixed(digits) : 'not available';
+  const metric = (label, value) => `<div class="metric"><span>${label}</span><strong>${value}</strong></div>`;
+  function resizeCanvas(canvas) { const scale = window.devicePixelRatio || 1; const width = canvas.clientWidth || 600; const height = Math.max(260, Math.round(width * .46)); canvas.width = width * scale; canvas.height = height * scale; return { width, height, scale }; }
+  function coordinates(geometry) { if (!geometry) return []; if (geometry.type === 'LineString') return [geometry.coordinates]; if (geometry.type === 'MultiLineString') return geometry.coordinates; if (geometry.type === 'Polygon') return geometry.coordinates; if (geometry.type === 'MultiPolygon') return geometry.coordinates.flat(); return []; }
+  function bounds() { const all=[]; coordinates(state.aoi.features[0].geometry).forEach(line=>all.push(...line)); state.roads.features.forEach(feature=>coordinates(feature.geometry).forEach(line=>all.push(...line))); state.lowPoints.features.forEach(feature=>all.push(feature.geometry.coordinates)); const xs=all.map(c=>c[0]),ys=all.map(c=>c[1]),padX=(Math.max(...xs)-Math.min(...xs))*.06,padY=(Math.max(...ys)-Math.min(...ys))*.06; return {minX:Math.min(...xs)-padX,maxX:Math.max(...xs)+padX,minY:Math.min(...ys)-padY,maxY:Math.max(...ys)+padY}; }
+  function drawLine(ctx,line,project) { if(!line.length)return; ctx.beginPath(); line.forEach((point,index)=>{const [x,y]=project(point);index?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke(); }
+  function drawMap() { if(!state.ready)return; const canvas=$('#map'),{width,height,scale}=resizeCanvas(canvas),ctx=canvas.getContext('2d');ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,width,height);const b=bounds(),project=c=>[(c[0]-b.minX)/(b.maxX-b.minX)*width,height-(c[1]-b.minY)/(b.maxY-b.minY)*height];ctx.fillStyle='#edf5fb';ctx.fillRect(0,0,width,height);ctx.strokeStyle='#c0392b';ctx.lineWidth=2.5;coordinates(state.aoi.features[0].geometry).forEach(line=>drawLine(ctx,line,project));ctx.strokeStyle='#1167a8';ctx.lineWidth=1.1;state.roads.features.forEach(feature=>coordinates(feature.geometry).forEach(line=>drawLine(ctx,line,project)));ctx.fillStyle='#d27b00';state.lowPoints.features.forEach(feature=>{const [x,y]=project(feature.geometry.coordinates);ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);ctx.fill();});$('#map-status').textContent=`Primary AOI, ${state.roads.features.length} public road features and ${state.lowPoints.features.length} native 1 m terrain low-point candidates. Click the map for an EPSG:26919 coordinate.`;canvas.onclick=event=>{const rect=canvas.getBoundingClientRect(),x=event.clientX-rect.left,y=event.clientY-rect.top;$('#map-status').textContent=`Selected map position: approximately ${(b.minX+x/width*(b.maxX-b.minX)).toFixed(1)} E, ${(b.maxY-y/height*(b.maxY-b.minY)).toFixed(1)} N, EPSG:26919.`;}; }
+  function renderScenario() { const row=state.scenarios[Number($('#scenario-slider').value)]||state.scenarios[0];if(!row)return;$('#scenario-label').textContent=`${fmt(row.water_level_ft_navd88,2)} ft NAVD88 (${fmt(row.water_level_m_navd88,4)} m)`;$('#scenario-metrics').innerHTML=[metric('Ocean-connected land',`${row.ocean_connected_land_cells.toLocaleString()} m²`),metric('River-connected land',`${row.river_connected_land_cells.toLocaleString()} m²`),metric('Combined land',`${row.combined_connected_land_cells.toLocaleString()} m²`),metric('Disconnected low land',`${row.disconnected_low_land_cells.toLocaleString()} m²`)].join(''); }
+  function filteredRoads() { const q=$('#road-search').value.trim().toLowerCase();return state.roadsData.profiles.filter(r=>!q||`${r.road_name} ${r.town}`.toLowerCase().includes(q)); }
+  function drawProfile(row) { const canvas=$('#profile'),{width,height,scale}=resizeCanvas(canvas),ctx=canvas.getContext('2d');ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,width,height);ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);if(!row||!row.profile?.length)return;const values=row.profile.map(p=>p.elevation_m_navd88),min=Math.min(...values),max=Math.max(...values),span=Math.max(.1,max-min),project=p=>[35+p.distance_m/(row.length_m_inside_primary_aoi||1)*(width-50),height-28-(p.elevation_m_navd88-min)/span*(height-50)];ctx.strokeStyle='#d9e2ea';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(35,12);ctx.lineTo(35,height-28);ctx.lineTo(width-15,height-28);ctx.stroke();ctx.strokeStyle='#1167a8';ctx.lineWidth=2;drawLine(ctx,row.profile.map(p=>[p.distance_m,p.elevation_m_navd88]),p=>project({distance_m:p[0],elevation_m_navd88:p[1]}));ctx.fillStyle='#52677b';ctx.font='12px system-ui';ctx.fillText(`${fmt(min*FT)}–${fmt(max*FT)} ft NAVD88`,40,18); }
+  function renderRoads() { const filtered=filteredRoads();$('#road-select').innerHTML=filtered.length?filtered.map((r,i)=>`<option value="${i}">${r.road_name||'Unnamed'}${r.town?`, ${r.town}`:''}</option>`).join(''):'<option>No matching profiles</option>';$('#road-table').innerHTML=filtered.slice(0,100).map(r=>`<tr><td>${r.road_name||'Unnamed'}</td><td>${r.town||'not specified'}</td><td>${fmt(r.minimum_elevation_m_navd88*FT)}</td><td>${fmt(r.maximum_elevation_m_navd88*FT)}</td><td>${r.valid_sample_count.toLocaleString()}</td></tr>`).join('');$('#road-status').textContent=`${filtered.length.toLocaleString()} matching native 1 m profiles; table limited to 100 rows.`;const row=filtered[0];$('#road-metrics').innerHTML=row?[metric('Selected road',row.road_name||'Unnamed'),metric('Minimum',`${fmt(row.minimum_elevation_m_navd88*FT)} ft NAVD88`),metric('Maximum',`${fmt(row.maximum_elevation_m_navd88*FT)} ft NAVD88`),metric('Samples',row.valid_sample_count.toLocaleString())].join(''):'';drawProfile(row); }
+  async function load() { try { const urls=['../processed/aoi/saco-pilot-01-primary-aoi.geojson','../original/saco-pilot-01-roads.geojson','../processed/roads/road-low-points-pilot01-native-1m.geojson','../processed/roads/road-profiles-pilot01-native-1m.json','../processed/connectivity-pilot01/scenario-summary-six-inch.json'];const responses=await Promise.all(urls.map(url=>fetch(url)));if(responses.some(r=>!r.ok))throw new Error('One or more research products could not be loaded');[state.aoi,state.roads,state.lowPoints,state.roadsData,state.scenarios]=await Promise.all(responses.map(r=>r.json()));state.scenarios=state.scenarios.levels;state.ready=true;$('#scenario-slider').max=state.scenarios.length-1;renderScenario();renderRoads();drawMap();$('#load-status').textContent=`Loaded actual AOI, ${state.roadsData.profiles.length.toLocaleString()} road profiles, ${state.lowPoints.features.length.toLocaleString()} low-point candidates and ${state.scenarios.length} scenarios.`;}catch(error){$('#load-status').textContent=`Unable to load research outputs: ${error.message}`;} }
+  $('#scenario-slider').addEventListener('input',renderScenario);$('#road-search').addEventListener('input',renderRoads);$('#road-select').addEventListener('change',()=>{const row=filteredRoads()[Number($('#road-select').value)];drawProfile(row);$('#road-metrics').innerHTML=row?[metric('Selected road',row.road_name||'Unnamed'),metric('Minimum',`${fmt(row.minimum_elevation_m_navd88*FT)} ft NAVD88`),metric('Maximum',`${fmt(row.maximum_elevation_m_navd88*FT)} ft NAVD88`),metric('Samples',row.valid_sample_count.toLocaleString())].join(''):'';});window.addEventListener('resize',()=>{drawMap();drawProfile(filteredRoads()[Number($('#road-select').value)]);});load();
 </script>
 </body>
 </html>

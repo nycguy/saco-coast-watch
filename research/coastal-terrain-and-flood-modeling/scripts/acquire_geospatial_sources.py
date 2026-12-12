@@ -67,6 +67,10 @@ MGS_QUERY = "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/
     "MGS_NSS_Bathymetric_Elevation/FeatureServer/0/query"
 ROADS_QUERY = "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/" \
     "Maine_E911_Roads_Feature/FeatureServer/0/query"
+COASTLINE_QUERY = "https://services1.arcgis.com/0EOqWPtpCmgQr2ay/ArcGIS/rest/services/" \
+    "Maine_Coastline/FeatureServer/1/query"
+HYDROGRAPHY_QUERY = "https://services9.arcgis.com/EGheeB0VDT6EarZv/ArcGIS/rest/services/" \
+    "Maine_Data/FeatureServer/2/query"
 FOCUS_ROAD_NAMES = [
     "Camp Ellis Avenue", "Eastern Avenue", "Ferry Road", "Ferry Lane",
     "Dune Avenue", "Bay Avenue", "West Avenue", "Shore Avenue",
@@ -192,6 +196,74 @@ def run() -> dict[str, object]:
             focus_destination,
         )
 
+    pilot_road_destination = RAW / "saco-pilot-01-roads.geojson"
+    if not pilot_road_destination.exists():
+        query_json(
+            ROADS_QUERY,
+            {
+                "where": "TOWN='Saco'",
+                "geometry": "387450,4813000,388650,4814550",
+                "geometryType": "esriGeometryEnvelope",
+                "inSR": "26919",
+                "spatialRel": "esriSpatialRelIntersects",
+                "outFields": "OBJECTID,ST_FULLNAME,RDNAME,TOWN,DATEUPDATE,SOURCE_OF_DATA",
+                "returnGeometry": "true",
+                "outSR": "26919",
+                "f": "geojson",
+                "resultRecordCount": "2000",
+            },
+            pilot_road_destination,
+        )
+
+    boundary_road_destination = RAW / "saco-pilot-01-boundary-roads.geojson"
+    if not boundary_road_destination.exists():
+        query_json(
+            ROADS_QUERY,
+            {
+                "where": "TOWN='Saco' AND ST_FULLNAME IN ('Pond Avenue','Landing Road','Bay Avenue')",
+                "outFields": "*",
+                "returnGeometry": "true",
+                "outSR": "26919",
+                "f": "geojson",
+                "resultRecordCount": "100",
+            },
+            boundary_road_destination,
+        )
+
+    coastline_destination = RAW / "aoi-coastline.geojson"
+    if not coastline_destination.exists():
+        query_json(
+            COASTLINE_QUERY,
+            {
+                "where": "1=1",
+                "outFields": "*",
+                "returnGeometry": "true",
+                "outSR": "26919",
+                "f": "geojson",
+                "resultRecordCount": "2000",
+            },
+            coastline_destination,
+        )
+
+    hydro_destination = RAW / "maine-hydrography.geojson"
+    if not hydro_destination.exists():
+        query_json(
+            HYDROGRAPHY_QUERY,
+            {
+                "where": "1=1",
+                "geometry": "-70.45,43.40,-70.20,43.55",
+                "geometryType": "esriGeometryEnvelope",
+                "inSR": "4326",
+                "spatialRel": "esriSpatialRelIntersects",
+                "outFields": "*",
+                "returnGeometry": "true",
+                "outSR": "26919",
+                "f": "geojson",
+                "resultRecordCount": "2000",
+            },
+            hydro_destination,
+        )
+
     files = []
     for path in sorted(RAW.rglob("*")):
         if path.is_file():
@@ -210,6 +282,9 @@ def run() -> dict[str, object]:
             "noaa_usace_2014": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/USACE_Maine_DEM_2014_9296/",
             "mgs_nss": MGS_QUERY,
             "maine_e911": ROADS_QUERY,
+            "pilot01_boundary_roads": ROADS_QUERY,
+            "pilot01_coastline": COASTLINE_QUERY,
+            "pilot01_hydrography": HYDROGRAPHY_QUERY,
         },
         "files": files,
     }

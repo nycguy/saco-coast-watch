@@ -65,3 +65,30 @@ multi-event historical validation package with compatible terrain dates and
 georeferenced evidence. Only after that should SFINCS be prototyped for a
 small Camp Ellis or estuary domain. No property-specific warning should be
 released before independent calibration and validation.
+
+## Phase II: Saco Pilot 01
+
+Phase II established a source-referenced Pilot 01 geometry and processed an
+actual native 1 m terrain collar. The primary research mask is approximately
+0.630 km² and follows actual Pond Avenue, Landing Road, Maine coastline and
+Saco River shoreline features, with three explicitly labelled closure
+connectors. The extended computational domain is a 5,000 m metric buffer of
+that mask and is approximately 98.18 km². The buffer is an analysis extent,
+not an impermeable hydraulic wall.
+
+Native processing produced a 2,541 by 2,888 cell 1 m collar with 7,338,408
+valid cells, source provenance, candidate water and land masks, a primary AOI
+mask, and an uncertainty sensitivity layer. NOAA 2022–2023 cells take
+precedence where valid; USGS 2020 fills remaining cells. No edge replication
+is permitted.
+
+The pilot contains 81 intersected public-road centerline segments representing
+30 named roads, 7,206 m of centerline length, and 145 native 1 m local terrain
+low-point candidates. These remain centerline terrain measurements, not
+pavement, curb, driveway, closure or property-floor determinations.
+
+Native 1 m static connectivity was run with separate Atlantic and Saco River
+seed corridors and a combined result. Fifteen exact 0.1524 m water-level
+increments were generated from 0.0000 through 2.1336 m NAVD88. Results are
+hypothetical static terrain connectivity and exclude waves, overtopping,
+drainage, culverts, rainfall and river discharge.

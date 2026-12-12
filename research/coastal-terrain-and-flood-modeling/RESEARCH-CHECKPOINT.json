@@ -2,7 +2,7 @@
   "research_branch": "research/coastal-terrain-and-flood-modeling",
   "baseline_branch": "implementation/coastal-platform-campaign-3",
   "baseline_sha": "afef969b6ff329846a3a14a28637159dbfd0845b",
-  "remote_checkpoint_sha": "cdaec3db67815371377914efb2e17acfbe44957b",
+  "remote_checkpoint_sha": "ff85378aabd15619322e100f60501bccd0fdfafc",
   "local_checkpoint_sha": "1f398bf4214b4cc8274aefae95731c78ef7945e5",
   "scope": "research-only; production, main, Campaign III, UNE acquisition branch, Worker/D1 and operational schedules unchanged",
   "completed": [
@@ -15,10 +15,15 @@
     "road elevation profiles and low-point summaries",
     "static connected-inundation and disconnected-depression prototype",
     "January 2024 evidence and dynamic-model research handoff",
-    "deterministic research tests"
+    "deterministic research tests",
+    "Saco Pilot 01 authoritative primary and computational AOI products",
+    "native 1 m Pilot 01 terrain collar with source and uncertainty layers",
+    "native 1 m public-road profiles and georeferenced low-point candidates",
+    "source-separated ocean, river and combined six-inch static connectivity scenarios",
+    "isolated actual-data geographic browser prototype"
   ],
   "tests": {
-    "research_unit_tests": "6 passed",
+    "research_unit_tests": "10 passed",
     "syntax_and_metadata": "pending final checkpoint validation",
     "repository_validation": "existing Python and Node suites passed; browser stage blocked by missing Playwright executable in the execution environment"
   },
@@ -27,7 +32,10 @@
     "terrain is NAVD88/Geoid18 and is not directly comparable with Portland MLLW gauge thresholds",
     "Camp Ellis native gage-height datum remains unresolved",
     "static connectivity is not a dynamic flood forecast and does not represent wave runup, overtopping, drainage or culvert operation",
-    "historical January 2024 geographic validation remains evidence-limited"
+    "historical January 2024 geographic validation remains evidence-limited",
+    "Pilot 01 AOI geometry is currently processed in EPSG:26919; canonical EPSG:6348 adoption remains an engineering follow-up",
+    "native source-separated seed masks use bounded terrain and shoreline corridors; audited 3DHP/ENC water polygons and infrastructure connectivity are not yet complete",
+    "browser smoke testing is blocked in this execution environment because the Playwright Chromium executable is unavailable"
   ],
-  "next_action": "Codex should reproduce the bounded acquisition, extend validation with qualified historical geospatial evidence, and keep production integration behind scientific release gates"
+  "next_action": "Codex should cross-check Pilot 01 water masks against audited hydrography and infrastructure, resolve the EPSG:6348 analytic-CRS decision, extend historical validation, and keep production integration behind scientific release gates"
 }

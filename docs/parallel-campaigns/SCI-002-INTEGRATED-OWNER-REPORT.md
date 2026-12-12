@@ -46,6 +46,12 @@ GIS-004 qualified 155 USGS 3DHP waterbody polygons, 425 clipped flowlines, 287 N
 
 SCI-001 acquired NOAA NCEI W00449 and H12726 BAG products. W00449 is a 1 m Saco River survey from 2016-05-19 through 2016-05-26 using MLLW depth and NAD83 / UTM 19N. H12726 contributes 4 m combined BAG coverage from 2015-01-06 through 2015-02-05. The reported valid-cell union covers approximately 21.927% of the computational domain, and the local primary AOI remains largely uncovered. Survey-specific uncertainty bands are retained; they are not combined into a false mosaic error budget.
 
+### New MGS nearshore source qualification
+
+SCI-002 found and queried the public Maine Geological Survey Nearshore Survey System ArcGIS FeatureServer. The service returned 1,065,976 point features in EPSG:26919 with an `Elev_m_NAVD` field. Filtered service counts returned 59,319 Camp Ellis points and 320,186 Saco points. The Camp Ellis records span 2016-09-02 through 2025-10-11 in the service, while the Saco records span 2018-08-27 through 2022-08-19. Representative geometries, attributes, query URLs and response hashes are preserved in `SCI-002-MGS-NSS-QUALIFICATION.json`.
+
+The MGS FAQ describes the processed soundings as NAVD88 in a Geoid18B context and describes 10 m natural-neighbor rasters only where point density supports raster creation. This is a material new nearshore evidence source, especially for Camp Ellis and Saco survey-era comparison. It is not treated as a continuous land-to-seabed surface, a complete uncertainty model, a direct Camp Ellis gauge tie or an operational model input without AOI intersection, layer metadata review and independent QC.
+
 The Camp Ellis historical report evidence identifies the station context as NAVD88 with a zero-foot conversion to NAVD88. Current USGS metadata identifies parameter 00065 as feet above NAVD88, radar. Neither item proves a current surveyed sensor-zero tie or a defensible conversion to Portland MLLW. NOAA VDatum samples provide modelled crosswalk evidence with reported uncertainty, not a gauge calibration.
 
 ### Historical impact and validation evidence

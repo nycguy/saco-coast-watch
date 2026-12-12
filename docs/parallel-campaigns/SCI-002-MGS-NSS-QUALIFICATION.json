@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "assignment_id": "SCI-002",
+  "source_assignment": "SCI-001",
+  "acquired_at_utc": "2026-12-12T15:20:00Z",
+  "source": {
+    "organization": "Maine Geological Survey",
+    "program": "Nearshore Survey System",
+    "feature_service_url": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/MGS_NSS_Bathymetric_Elevation/FeatureServer/0",
+    "query_url": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/MGS_NSS_Bathymetric_Elevation/FeatureServer/0/query",
+    "raster_service_url": "https://tiles.arcgis.com/tiles/RbMX0mRVOFNTdLzd/arcgis/rest/services/Saco_Beaches_Fall_2025/MapServer",
+    "documentation_url": "https://www.maine.gov/dacf/mgs/hazards/nss/faq.htm",
+    "metadata_url": "https://maine.maps.arcgis.com/sharing/rest/content/items/4b6bdaf830cc40f7892d95e420211730/info/metadata/metadata.xml?format=default&output=html"
+  },
+  "retrieval": {
+    "metadata_request": "FeatureServer/0?f=json",
+    "count_request": "FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+    "count_response": 1065976,
+    "representative_queries": [
+      {
+        "where": "Beach_Name='Camp Ellis'",
+        "count": 59319,
+        "first_observed_utc": "2016-09-02T18:26:51Z",
+        "last_observed_utc": "2025-10-11T04:58:20.200Z",
+        "sample_query": "outFields=OBJECTID,Point,Beach_Name,Date_Time,Easting,Northing,Elev_m_NAVD,SurveyGroupName&returnGeometry=true&resultRecordCount=5&orderByFields=OBJECTID",
+        "sample_response_sha256": "b6b4ad57d4c92970bb39aa389a0f3b8a7a8e20bd5dbf249b4536b06ffb7f38db"
+      },
+      {
+        "where": "Beach_Name='Saco'",
+        "count": 320186,
+        "first_observed_utc": "2018-08-27T05:05:00Z",
+        "last_observed_utc": "2022-08-19T19:20:46.460Z",
+        "sample_query": "outFields=OBJECTID,Point,Beach_Name,Date_Time,Easting,Northing,Elev_m_NAVD,SurveyGroupName&returnGeometry=true&resultRecordCount=5&orderByFields=OBJECTID",
+        "sample_response_sha256": "f09735182e4e6ce41e4925e3a062a4b59a914a41a3c8814cf38a9e7e4b3d2b61"
+      }
+    ],
+    "query_failures": [],
+    "source_bytes_preserved": false,
+    "reason_source_is_public_queryable_and_retrieval_is_reproducible": true
+  },
+  "schema": {
+    "geometry_type": "Point",
+    "horizontal_crs": "EPSG:26919",
+    "fields": [
+      "OBJECTID",
+      "Point",
+      "Beach_Name",
+      "Date_Time",
+      "Easting",
+      "Northing",
+      "Latitude",
+      "Longitude",
+      "Elev_m_NAVD",
+      "SurveyGroupName"
+    ],
+    "elevation_field": "Elev_m_NAVD",
+    "elevation_unit": "m",
+    "vertical_reference": "NAVD88 as described by MGS FAQ; FAQ identifies Geoid18B processing context",
+    "source_processing": "MGS reports 1 point-per-second soundings; FAQ reports natural-neighbor interpolation to 10 m rasters where point density supports a raster"
+  },
+  "qualification": {
+    "maturity": "structurally_validated_public_source",
+    "scientific_use": [
+      "nearshore point coverage screening",
+      "Camp Ellis and Saco survey-era comparison",
+      "potential datum-compatible terrain and bathymetry evidence after local validation",
+      "independent descriptive sediment or elevation-change context"
+    ],
+    "not_qualified_for": [
+      "continuous land-to-seabed surface",
+      "automatic interpolation across unsurveyed gaps",
+      "direct Camp Ellis gauge sensor-zero tie",
+      "operational wave, runup or overtopping forecast",
+      "calibrated dynamic flood model"
+    ],
+    "uncertainty": "Source-level accuracy and layer-specific metadata must be reviewed before model use; the public feature response alone does not provide a complete error budget.",
+    "rights": "publicly queryable source; redistribution and derived-product terms remain source-specific and require review",
+    "release_eligibility": "research and source-qualification handoff only"
+  },
+  "tests_executed": [
+    "HTTP retrieval returned 200 for layer metadata",
+    "HTTP retrieval returned 200 for count query",
+    "count response parsed as integer 1065976",
+    "representative Camp Ellis query returned 5 geometries and elevation attributes",
+    "representative Saco query returned 5 geometries and elevation attributes",
+    "EPSG:26919 and required elevation field verified from layer metadata",
+    "sample response SHA-256 values recorded"
+  ],
+  "limitations": [
+    "No full source export was stored in the private archive during this checkpoint.",
+    "Feature counts are service query results and may change as MGS revises the service.",
+    "No AOI intersection or completeness calculation was performed in this checkpoint.",
+    "The Saco Beaches Fall 2025 raster service was identified but not downloaded or promoted to a model surface."
+  ]
+}

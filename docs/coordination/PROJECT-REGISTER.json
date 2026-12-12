@@ -516,7 +516,7 @@
         "INFRA-004",
         "GIS-004"
       ],
-      "next": "Consume verified SCI-002 extension II AOI lineage; targeted compact handoff and ENG-009 consumer verification, no repeat bulk recovery.",
+      "next": "Within existing SCI-002/ENG-009 assignments investigate ROAD-ELEVATION-QC-2026-12-12 and publish scientifically qualified consumer handoff. Preserve development order and release gates.",
       "results": {
         "compact_artifacts": 27,
         "artifact_bytes": 25445058,
@@ -547,13 +547,30 @@
           "exact_matches": 19,
           "stale": 1,
           "omissions": 7
-        }
+        },
+        "eng009_consumer_checkpoint": "865bb177a678856a6a070057865033505a869688",
+        "compact_artifacts_hash_verified": 27,
+        "stale_consumer_csv_repaired": true,
+        "road_elevation_accuracy": "owner-disputed; scientific QC open"
       },
       "blockers": [
-        "AOI lineage resolved in Work; downstream exact source materialization and reproducibility remain to be verified.",
-        "Stale road-profile checksum and seven omitted artifacts require exact consumer disposition and verification.",
+        "All 27 compact artifacts hash-verified in ENG-009; exact private consumer reproduction and scientific validity remain separate.",
+        "Owner disputes Eagle Avenue and Island View Avenue terrain candidates; source-specific pavement and datum QC required.",
         "Continuous bathymetry, common vertical reference and independent calibration/validation remain incomplete."
-      ]
+      ],
+      "quality_findings": {
+        "ROAD-ELEVATION-QC-2026-12-12": {
+          "status": "open_owner_reported_discrepancy",
+          "path": "docs/coordination/ROAD-ELEVATION-QC-2026-12-12.md",
+          "commit": "9240ad6badd43d5d314c0978f5ec460c73465307",
+          "scope": "Eagle Avenue and Island View Avenue; composite raster, pavement alignment, endpoints and source-specific vertical references; assess systemic issue before interpreting 145 candidates",
+          "owners": [
+            "SCI-002",
+            "ENG-009"
+          ],
+          "production_eligible": false
+        }
+      }
     },
     {
       "id": "QA-001",
@@ -1319,7 +1336,10 @@
       "assignment_path": "docs/coordination/SCI-002-ASSIGNMENT.md",
       "assignment_commit": "a399adc76180e0c38767494941bc0d56370706eb",
       "parallel_handoff": "SCI-002 owns private source/actual scientific acquisition and upstream reproduction; ENG-009 owns consumer integration and engineering. Early compact AOI/derivative handoff required.",
-      "execution_note": "Owner reports SCI-002 session stopped or ended; verified extension II checkpoint and published evidence. Termination cause unknown. Resume existing assignment using extension III."
+      "execution_note": "Owner reports SCI-002 session stopped or ended; verified extension II checkpoint and published evidence. Termination cause unknown. Resume existing assignment using extension III.",
+      "related_quality_findings": [
+        "docs/coordination/ROAD-ELEVATION-QC-2026-12-12.md"
+      ]
     },
     {
       "id": "ENG-008",
@@ -1418,7 +1438,10 @@
           "owner HTTPS and physical Safari review"
         ]
       },
-      "execution_note": "Coordinator verified targeted continuation checkpoint 865bb17 and owner report. GIS discrepancies are engineering-resolved within the permission-cleared compact package; HTTPS transport and physical-device acceptance remain owner-gated."
+      "execution_note": "Coordinator verified targeted continuation checkpoint 865bb17 and owner report. GIS discrepancies are engineering-resolved within the permission-cleared compact package; HTTPS transport and physical-device acceptance remain owner-gated.",
+      "related_quality_findings": [
+        "docs/coordination/ROAD-ELEVATION-QC-2026-12-12.md"
+      ]
     }
   ],
   "last_reconciliation": "2026-12-12",

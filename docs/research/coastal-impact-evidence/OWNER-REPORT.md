@@ -43,4 +43,4 @@ An `IMPACT-001-private-evidence-package-final.zip` package was created from the 
 
 ## Checkpoint
 
-The verified public checkpoint for the complete package is `7e4c422e655af0cf5142680eaa75e80808cc3cba`. The coordination register is updated in a separate master-register commit after the task checkpoint is remotely verified. The branch remains isolated and no production release is authorized.
+The verified public checkpoint for the complete package is `61e1583b855437b7e15d97c16c58f784c82c6d9f`. The coordination register is updated in a separate master-register commit after the task checkpoint is remotely verified. The branch remains isolated and no production release is authorized.

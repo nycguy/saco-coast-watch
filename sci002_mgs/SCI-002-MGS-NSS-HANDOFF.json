@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "assignment_id": "SCI-002",
+  "checkpoint_type": "incremental_scientific_handoff",
+  "source": {
+    "organization": "Maine Geological Survey",
+    "program": "Nearshore Survey System",
+    "feature_service_url": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/MGS_NSS_Bathymetric_Elevation/FeatureServer/0",
+    "query_url": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/MGS_NSS_Bathymetric_Elevation/FeatureServer/0/query",
+    "horizontal_crs": "EPSG:26919",
+    "vertical_reference": "Elev_m_NAVD; NAVD88/Geoid18B source context per MGS FAQ; no transform"
+  },
+  "acquisition": {
+    "snapshot_started_utc": "2026-12-12T19:34:08.165428Z",
+    "snapshot_finished_utc": "2026-12-12T19:55:24.289573Z",
+    "retrieval": "Independent OBJECTID set queries followed by OBJECTID ASC offset pages at 2,000 records; every page reconciled to its expected ordered ID interval.",
+    "total_features": 417175,
+    "camp_ellis_features": 59319,
+    "saco_features": 320186,
+    "other_domain_features": 37670,
+    "raw_page_count": 210,
+    "unique_objectids": 417175,
+    "duplicate_objectids": 0,
+    "missing_geometry": 0,
+    "missing_elevation": 0,
+    "missing_datetime": 0,
+    "geometry_attribute_mismatches_over_0_01m": 0
+  },
+  "aoi_classification": {
+    "geometry_source": "GIS-005 public compact derivative, EPSG:26919",
+    "primary_aoi_records": 202688,
+    "computational_domain_records": 412677,
+    "interpretation": "Research geometry only; not a legal shoreline or surveyed model boundary."
+  },
+  "visualization": {
+    "artifact": "SCI-002-MGS-NSS-POINT-CLOUD.html",
+    "maturity": "structurally_validated_public_source",
+    "representation": "Deterministic sampled measured point cloud with beach and year filters; no interpolated surface.",
+    "vertical_units": "metres in source Elev_m_NAVD context",
+    "unsurveyed_gaps": "left empty",
+    "production_eligible": false
+  },
+  "seabed_change_screen": {
+    "method": "10 m EPSG:26919 same-cell median comparison, minimum three records per year, Camp Ellis and Saco only",
+    "candidate_cells": 21034,
+    "raw_delta_min_m": -1.97037491,
+    "raw_delta_max_m": 2.7085,
+    "raw_delta_median_m": 0.01799999999999935,
+    "qualification": "Descriptive overlap screen only. No survey-specific error budget or stable-footprint threshold is established, so these are not qualified geomorphic change measurements."
+  },
+  "private_archive": {
+    "archive_name": "mgs-nss-acquisition.tar.gz",
+    "archive_bytes": 35018111,
+    "archive_sha256": "6ce317f99e3376911d77f31c5c07c0d0f404d0e4cca3f4a94e88005b263febee",
+    "chunk_manifest_filename": "PRIVATE-SCI-002-MGS-NSS-DRIVE-MANIFEST.json",
+    "storage": "private SacoCast Research Data Drive",
+    "chunk_limit_bytes": 20971520,
+    "independent_download_reassembly": true,
+    "provider_identifiers": "intentionally omitted from this public GitHub handoff"
+  },
+  "consumer_contract": {
+    "consumer": "ENG-008",
+    "allowed": ["research-only visualization review", "source metadata and coverage contract review", "candidate data-adapter fixture design after rights review"],
+    "not_allowed": ["continuous seabed interpolation", "Camp Ellis gauge datum conversion", "operational wave/runup/overtopping forecast", "calibrated flood model", "production publication of raw MGS records"],
+    "next_action": "ENG-008 may consume this verified checkpoint independently while SCI-002 continues archive and datum science. Source-specific redistribution terms and model error qualification remain open."
+  },
+  "tests": [
+    "python3 -m unittest discover -s sci002_mgs/tests: 4 passed",
+    "raw page count and response JSON parse verified",
+    "object-ID uniqueness and page omission checks passed during acquisition",
+    "independent Drive chunk download, per-chunk SHA-256 and archive reassembly verified"
+  ]
+}

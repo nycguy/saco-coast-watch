@@ -22,6 +22,21 @@ class WebcamSnapshotTests(unittest.TestCase):
    used=w.capture_frame('https://example.test/live.m3u8',dest,runner=runner,which=lambda _name:'/usr/bin/ffmpeg')
    self.assertEqual(used,'https://example.test/live.m3u8')
    self.assertTrue(w.looks_like_jpeg(dest.read_bytes()))
+ def test_capture_frame_retries_same_source_and_removes_partial_output(self):
+  with tempfile.TemporaryDirectory() as td:
+   dest=pathlib.Path(td)/'frame.jpg'
+   calls=[]
+   def runner(cmd,**_kwargs):
+    calls.append(cmd[cmd.index('-i')+1])
+    if len(calls)==1:
+     dest.write_bytes(b'partial')
+     return SimpleNamespace(returncode=1,stderr=b'segment rollover')
+    dest.write_bytes(self.jpeg())
+    return SimpleNamespace(returncode=0,stderr=b'')
+   used=w.capture_frame('https://example.test/live.m3u8',dest,runner=runner,which=lambda _name:'/usr/bin/ffmpeg',retries=1)
+   self.assertEqual(used,'https://example.test/live.m3u8')
+   self.assertEqual(calls,['https://example.test/live.m3u8','https://example.test/live.m3u8'])
+   self.assertTrue(w.looks_like_jpeg(dest.read_bytes()))
  def test_abellona_is_live_embed_not_static_thumbnail(self):
   with tempfile.TemporaryDirectory() as td:
    d=w.build(td)

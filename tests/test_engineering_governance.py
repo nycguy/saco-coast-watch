@@ -45,7 +45,7 @@ class EngineeringGovernanceTests(unittest.TestCase):
         self.assertIn("pull_request:", workflow)
         self.assertIn("workflow_dispatch:", workflow)
         self.assertIn("contents: read", workflow)
-        self.assertIn("actions/upload-artifact@v4.6.2", workflow)
+        self.assertIn("actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2", workflow)
         self.assertNotIn("schedule:", workflow)
         self.assertNotIn("pages:", workflow)
         self.assertNotIn("CLOUDFLARE", workflow)

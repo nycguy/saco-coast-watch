@@ -15,22 +15,30 @@ def now_iso():
 def looks_like_jpeg(data):
     return isinstance(data,(bytes,bytearray)) and len(data)>=4096 and data[:2]==b"\xff\xd8" and data[-2:]==b"\xff\xd9"
 
-def capture_frame(stream_url,dest,runner=subprocess.run,which=shutil.which):
+def capture_frame(stream_url,dest,runner=subprocess.run,which=shutil.which,retries=0):
     executable=which("ffmpeg")
     if not executable:
         raise RuntimeError("ffmpeg is not available")
     cmd=[executable,"-hide_banner","-loglevel","error","-y","-rw_timeout","15000000","-i",stream_url,"-frames:v","1","-q:v","3",str(dest)]
-    result=runner(cmd,capture_output=True,timeout=35)
-    if result.returncode:
-        detail=(result.stderr or b"").decode("utf-8","replace")[-500:]
-        raise RuntimeError(detail or f"ffmpeg exited {result.returncode}")
-    data=dest.read_bytes() if dest.exists() else b""
-    if not looks_like_jpeg(data):
-        raise RuntimeError("ffmpeg did not produce a usable JPEG")
-    return stream_url
+    errors=[]
+    for attempt in range(retries + 1):
+        dest.unlink(missing_ok=True)
+        result=runner(cmd,capture_output=True,timeout=35)
+        if result.returncode == 0:
+            data=dest.read_bytes() if dest.exists() else b""
+            if looks_like_jpeg(data):
+                return stream_url
+            errors.append("ffmpeg did not produce a usable JPEG")
+        else:
+            detail=(result.stderr or b"").decode("utf-8","replace")[-500:]
+            errors.append(detail or f"ffmpeg exited {result.returncode}")
+    raise RuntimeError("; retry exhausted: ".join(errors)[-500:])
 
 def capture_ferry(dest):
-    return capture_frame(FERRY_STREAM,dest)
+    # The HLS endpoint is an isolated source. A single bounded retry handles
+    # segment rollover without substituting a poster, a neighboring camera, or
+    # fabricated imagery. Failure still publishes an explicit unavailable state.
+    return capture_frame(FERRY_STREAM,dest,retries=1)
 
 def camera_entry(name,source,live_url,image_rel,dest,fetch_fn,stamp):
     try:

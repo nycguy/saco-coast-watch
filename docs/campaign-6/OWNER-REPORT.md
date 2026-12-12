@@ -63,3 +63,22 @@ SACOCAST_BROWSER_EXECUTABLE=/workspace/.sacocast-tools/browsers/chromium-1223/ch
 ```
 
 The browser command assumes an HTTP server serving the built artifact. Its output is emulation evidence only.
+
+## Final qualification addendum
+
+The final ENG-007 correction checkpoint adds local EastCast Leaflet assets,
+immutable GitHub Actions references, shared Eastern formatting for notification
+history, bounded retry/source isolation for Ferry HLS capture, a manual-only
+nonproduction review-artifact workflow and owner iPhone acceptance procedure.
+The final local evidence is 354 Python tests, 271 Node tests, an independent
+50-dataset artifact qualification, Campaign VI browser smoke at six widths,
+EastCast browser smoke and the remaining regression/accessibility/browser
+checks. The legacy `map_smoke.py` still cannot fetch remote basemap tiles in
+this environment; the Campaign VI vector-first map passes its own smoke and
+does not depend on those tiles.
+
+The consolidated release readiness report is
+`docs/campaign-6/RELEASE-READINESS-REPORT.md`. Exact private AOI
+materialization, owner QA disposition, physical iPhone/VoiceOver/locked-device
+evidence, OPS-001 and scientific gates remain open. Production remains
+untouched.

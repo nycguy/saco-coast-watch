@@ -24,7 +24,7 @@ jobs:
       refresh: ${{ steps.due.outputs.refresh }}
       deploy: ${{ steps.due.outputs.deploy }}
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: due
         env:
           EVENT: ${{ github.event_name }}
@@ -41,9 +41,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Check out durable coastal history
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: coastal-history
           path: .history-store
@@ -259,7 +259,7 @@ jobs:
           SACOCAST_ALERT_SCREENSHOT_DIR=ui-audit /tmp/saco-map-venv/bin/python tests/weather_alerts_smoke.py
       - name: Save map test screenshot
         if: failure() && github.event_name != 'schedule' && github.event_name != 'repository_dispatch'
-        uses: actions/upload-artifact@v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dashboard-browser-test-images
           retention-days: 1
@@ -269,9 +269,9 @@ jobs:
             eastcast-smoke-*.png
             push-notifications-smoke-*.png
           if-no-files-found: ignore
-      - uses: actions/configure-pages@v6.0.0
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
         if: needs.due.outputs.deploy == 'true'
-      - uses: actions/upload-pages-artifact@v5.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         if: needs.due.outputs.deploy == 'true'
         with:
           path: dist
@@ -302,7 +302,7 @@ jobs:
       - name: Publish GitHub Pages
         if: needs.due.outputs.deploy == 'true'
         id: deployment
-        uses: actions/deploy-pages@v5.0.1
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
       - name: Verify live production after Pages deployment
         if: needs.due.outputs.deploy == 'true'
         env:
@@ -335,7 +335,7 @@ jobs:
         run: /tmp/saco-map-venv/bin/python tests/capture_ui_audit.py --base-url "$SACOCAST_SMOKE_URL" --output-dir ui-audit --prefix after
       - name: Retain before and after UI audit screenshots
         if: needs.due.outputs.deploy == 'true'
-        uses: actions/upload-artifact@v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sacocast-ui-audit-before-after
           retention-days: 1

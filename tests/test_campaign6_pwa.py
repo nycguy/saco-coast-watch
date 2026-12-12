@@ -61,6 +61,17 @@ class Campaign6PwaTests(unittest.TestCase):
         self.assertIn("Valid start (Eastern)", app)
         self.assertNotIn("<td>${esc(row.observed_at)}", app)
         self.assertNotIn("<td>${esc(point.valid_at)}", app)
+        self.assertNotIn("${esc(item.at)} · local review fixture", app)
+        self.assertIn("${esc(date(item.at))} · local review fixture", app)
+
+    def test_current_platform_and_eastcast_do_not_boot_leaflet_from_a_cdn(self):
+        platform = (ROOT / "platform/index.html").read_text(encoding="utf-8")
+        eastcast = (ROOT / "eastcast/index.html").read_text(encoding="utf-8")
+        self.assertIn('src="vendor/leaflet-1.9.4.js"', platform)
+        self.assertIn('href="../js/vendor/leaflet-1.9.4.css"', eastcast)
+        self.assertIn('src="../js/vendor/leaflet-1.9.4.js"', eastcast)
+        self.assertNotIn("unpkg.com/leaflet", eastcast)
+        self.assertNotIn("cdn.jsdelivr.net/npm/leaflet", eastcast)
 
 
 if __name__ == "__main__":

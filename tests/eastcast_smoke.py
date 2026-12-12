@@ -3,10 +3,11 @@ from publication_fixtures import install as install_publication_fixtures
 import sys
 from pathlib import Path
 import json
+import os
 from playwright.sync_api import sync_playwright
 from browser_runtime import launch_configured_browser
 
-BASE="http://127.0.0.1:8765/eastcast/"
+BASE=os.environ.get("SACOCAST_EASTCAST_BASE_URL","http://127.0.0.1:8765/eastcast/")
 # Browser layout fixture only: neutral cards with no invented measurements. The
 # production collector and artifact remain independently validated.
 COASTAL_FIXTURE={

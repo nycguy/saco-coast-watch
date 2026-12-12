@@ -5,24 +5,18 @@ import unittest
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 
 class WorkflowContractTests(unittest.TestCase):
-    def test_actions_use_node_24_compatible_maintained_releases(self):
+    def test_actions_use_immutable_reviewed_references(self):
         workflows='\n'.join(path.read_text(encoding='utf-8') for path in sorted((ROOT/'.github/workflows').glob('*.yml')))
-        refs=re.findall(r'uses:\s*(actions/[\w-]+)@(v?\d+)',workflows)
+        refs=re.findall(r'uses:\s*(actions/[\w-]+)@([^\s#]+)',workflows)
         self.assertTrue(refs)
         expected={
-            'actions/checkout':{'7'},
-            'actions/setup-python':{'6'},
-            'actions/setup-node':{'7'},
-            # The validation-only archive workflow intentionally remains on
-            # upload-artifact v4 while the Pages workflow uses v7.
-            'actions/upload-artifact':{'4', '7'},
-            'actions/configure-pages':{'6'},
-            'actions/upload-pages-artifact':{'5'},
-            'actions/deploy-pages':{'5'},
+            'actions/checkout', 'actions/setup-python', 'actions/setup-node',
+            'actions/upload-artifact', 'actions/configure-pages',
+            'actions/upload-pages-artifact', 'actions/deploy-pages',
         }
-        for action,major in refs:
-            self.assertEqual(action in expected,True,f'unreviewed GitHub action: {action}')
-            self.assertIn(major.lstrip('v'),expected[action],action)
+        for action, reference in refs:
+            self.assertIn(action, expected, f'unreviewed GitHub action: {action}')
+            self.assertRegex(reference, r'^[0-9a-f]{40}$', f'{action} is not pinned')
 
     def test_pages_environment_url_is_a_github_expression(self):
         workflow=(ROOT/'.github/workflows/update-wind-and-publish.yml').read_text(encoding='utf-8')
@@ -52,8 +46,8 @@ class WorkflowContractTests(unittest.TestCase):
         block=pages.split('name: Save map test screenshot',1)[1].split('- uses: actions/configure-pages',1)[0]
         self.assertIn('retention-days: 1',block)
         self.assertIn('if: failure() && github.event_name != \'schedule\'',pages.split('name: Save map test screenshot',1)[1].split('uses: actions/upload-artifact',1)[0])
-        self.assertIn('uses: actions/upload-pages-artifact@v5.0.0',pages)
-        self.assertIn('uses: actions/deploy-pages@v5.0.1',pages)
+        self.assertIn('uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0',pages)
+        self.assertIn('uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1',pages)
 
     def test_existing_workflows_publish_data_health_without_adding_schedules(self):
         pages=(ROOT/'.github/workflows/update-wind-and-publish.yml').read_text(encoding='utf-8')

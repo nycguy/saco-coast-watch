@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "registry_status": "initial_qualification",
-  "generated_utc": "2026-12-12T03:40:00Z",
+  "registry_status": "codex_verified",
+  "generated_utc": "2026-12-12T03:59:01Z",
   "artifacts": [
     {
       "artifact_id": "artifact-phase3-portable-20261212",
@@ -30,15 +30,31 @@
       "sha256": "bd362bc94a23ea54f0ec58c54197f049021d10c4c8bcf07ff3c1c1a86ec12c36",
       "storage_provider": "Google Drive",
       "storage_identifier": "16kBUp0u7AgyLo9CyptLqqVLy3MHO6rrO",
-      "access_method": "authenticated Google Drive connector",
+      "access_method": "authenticated Google Drive connector; raw fetch and private file-reference materialization",
       "retention_policy": "retain until owner-authorized archive policy changes",
       "processing_script": "scripts/shared_data/qualify_artifact.py",
       "processing_version": "1.0.0",
       "dependency_artifacts": [],
       "publication_status": "not_public",
       "scientific_maturity": "research_package",
-      "last_verified_utc": "2026-12-12T03:40:00Z",
-      "cross_environment_status": "codex_pending"
+      "last_verified_utc": "2026-12-12T03:59:01Z",
+      "cross_environment_status": "codex_verified",
+      "repeatability": {
+        "independent_retrievals": 2,
+        "each_size_bytes": 652548,
+        "each_sha256": "bd362bc94a23ea54f0ec58c54197f049021d10c4c8bcf07ff3c1c1a86ec12c36",
+        "deterministic_result": {
+          "regular_file_count": 108,
+          "extracted_bytes": 7450400,
+          "scenario_schema_version": 1,
+          "scenario_count": 5
+        }
+      },
+      "qualification_limitations": [
+        "Portable package excludes large representative-data files referenced by complete manifests.",
+        "Existing six terrain chunks have not been independently reassembled and qualified in Codex.",
+        "Large single-file transfer above the materializer's documented 32 MiB limit was not tested."
+      ]
     }
   ]
 }

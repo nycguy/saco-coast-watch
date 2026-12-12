@@ -374,8 +374,19 @@
       "next": "Owner review the three tested alternatives and choose A, B, C or authorize a hybrid. Complete physical iPhone Safari/VoiceOver and representative participant testing before any integration. Do not select or integrate a final design without approval.",
       "results": {
         "prototype_count": 3,
-        "alternatives": ["Signal Board", "Coastal Atlas", "Evidence Ledger"],
-        "target_widths": [320, 375, 390, 430, 768, 1440],
+        "alternatives": [
+          "Signal Board",
+          "Coastal Atlas",
+          "Evidence Ledger"
+        ],
+        "target_widths": [
+          320,
+          375,
+          390,
+          430,
+          768,
+          1440
+        ],
         "playwright": "passed interaction, screenshot and no-horizontal-overflow checks",
         "axe_core": "zero critical, serious or moderate violations on final initial views",
         "local_load_timing": "under 0.7 seconds per prototype in final run",
@@ -534,14 +545,35 @@
       "id": "UNE-001",
       "owner_environment": "Work",
       "assignment": "UNE local monitoring scientific qualification and reuse readiness",
-      "status": "ready_not_dispatched",
+      "status": "checkpoint_completed_reuse_gated",
       "branch": "research/coastal-une-source-qualification",
-      "observed_head": "03592d7c2f75504d22c74bc7ed2de9384b46fed2",
-      "evidence": "docs/parallel-campaigns/UNE-001-ASSIGNMENT.md",
+      "observed_head": "1b8bb1e406bd363faf42d42df9a066b6e029def4",
+      "evidence": "docs/research/une-data-acquisition/UNE-001-OWNER-REPORT.md",
       "depends_on": [
         "DATA-003"
       ],
-      "next": "Execute registered independent scope; publish tested evidence and verified checkpoint. No production changes."
+      "next": "Use the permission draft for owner review. If authorized, prefer the NERACOOS ERDDAP Spotter path with its displayed license, attribution and disclaimer; otherwise keep all UNE data private and research-only. Resolve the Marsh datum tie before any threshold comparison or model forcing.",
+      "completed_at": "2026-12-12",
+      "results": {
+        "stations_profiled": 9,
+        "csv_files_profiled": 2467,
+        "source_rows_profiled": 1052460,
+        "daily_unique_timestamps": 532624,
+        "daily_monthly_overlap": 518216,
+        "package_hashes_verified": 4,
+        "private_profile_bytes": 14979036,
+        "private_profile_sha256": "91a84543778f904c3c21401449d001f53c5701e061246ebc430561cd2ef8c2a8",
+        "targeted_tests_passed": 2,
+        "restricted_une_data_published": false,
+        "automated_acquisition_authorized": false,
+        "production_state_changed": false
+      },
+      "blockers": [
+        "Written permission remains unresolved for UNE Box exports, Ram Island weather/radar, Marsh and BlueSonde raw or derived reuse.",
+        "Marsh water-level datum and sensor-zero relationship to Camp Ellis/Portland remains unresolved.",
+        "Radar export has no source QC column and remains a calibrated derived product requiring independent validation.",
+        "No production integration, automated schedule or public restricted-data release is authorized."
+      ]
     }
   ],
   "last_reconciliation": {

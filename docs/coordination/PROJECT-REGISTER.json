@@ -32,11 +32,10 @@
         "maturity": "M6 bounded historical functionality"
       },
       "blockers": [
-        "Missing historical archives",
-        "Physical iPhone test",
-        "Release qualification incomplete"
+        "DATA-003 archive recovery is complete; historical integration remains pending",
+        "Physical iPhone test"
       ],
-      "next": "Resume after qualified historical data products are recovered or reproduced; no deployment."
+      "next": "Resume selective historical integration using the DATA-003 qualified products; no deployment."
     },
     {
       "id": "DATA-002",
@@ -143,13 +142,13 @@
       "id": "DATA-003",
       "owner_environment": "Work",
       "assignment": "Durable historical archive recovery/reacquisition",
-      "status": "ready_not_dispatched",
+      "status": "completed",
       "depends_on": [
         "INFRA-004"
       ],
       "branch": "research/une-data-acquisition",
-      "next": "Start new Work session using this registered scope. Transfer prerequisite INFRA-004 passed. No need to find an earlier session.",
-      "observed_head": "63ad7ddd8e93f5fdb74df9c8be9ba615fdcef279",
+      "next": "DATA-003 recovery and reproduction evidence is complete. ENG-005 is now eligible to review and integrate the qualified historical products on its isolated branch; no production integration or deployment is authorized.",
+      "observed_head": "1e2e2d588d060c1097cbd69a0604f167ab1f4ec8",
       "scope": [
         "Inventory existing private Drive archives and registered artifacts before reacquisition; recover actual existing bytes where available.",
         "Use Phase II acquisition scripts and original coverage windows. Prioritize NOAA Portland observations and astronomical predictions, USGS Camp Ellis, NDBC 44007, then UNE selected processed records subject to private access and applicable terms. Do not repeat recovered data or download multi-GB raw backup unnecessarily.",
@@ -158,19 +157,52 @@
         "Publish permission-cleared compact government-derived products with provenance, units, coverage, qualification, methods and hashes; do not publish restricted UNE data.",
         "Run relevant tests; publish actual coverage, durable manifests, verified remote report and blockers. Keep zero recurring cost and all production restrictions."
       ],
-      "evidence": "docs/research/une-data-acquisition/RESUME-PHASE-II.md"
+      "evidence": "docs/research/une-data-acquisition/DATA-003-OWNER-REPORT.md",
+      "completed_at": "2026-12-12",
+      "results": {
+        "recovered_archive_count": 12,
+        "recovered_archive_bytes": 169530694,
+        "private_drive_folder": "SacoCast Research Data",
+        "private_drive_manifest": "DATA-003-DRIVE-MANIFEST.json",
+        "checksum_ledger": "DATA-003-SHA256SUMS.txt",
+        "drive_chunks_uploaded": 17,
+        "drive_max_chunk_bytes": 20971520,
+        "independent_chunk_retrievals": 17,
+        "independent_chunk_sha256_matches": 17,
+        "reassembled_archives": 12,
+        "reassembled_sha256_matches": 12,
+        "zip_tar_integrity_passed": true,
+        "historical_catalog_reproduced_byte_for_byte": true,
+        "portland_unique_observations": 937688,
+        "portland_qualified_observations": 921179,
+        "portland_predictions": 942480,
+        "camp_ellis_raw_features": 932430,
+        "camp_ellis_unique_timestamps": 932420,
+        "portland_threshold_episodes": 98,
+        "portland_72_hour_clusters": 54,
+        "january_2024_benchmark_reproduced": true,
+        "live_reacquisition_required": false,
+        "restricted_une_data_published": false,
+        "production_state_changed": false
+      },
+      "blockers": [
+        "UNE redistribution permissions remain unresolved for public reuse.",
+        "Camp Ellis gauge reference relationship to Portland MLLW remains unresolved; no conversion was applied.",
+        "NDBC cmanwx archive coverage is partial; explicit missing months remain unavailable rather than zero.",
+        "Full all-station UNE backfill and raw Spotter backup remain gated by permissions and scientific-value review."
+      ]
     },
     {
       "id": "ENG-005",
       "owner_environment": "Codex",
       "assignment": "Complete historical integration and qualify GIS integration",
-      "status": "blocked_not_dispatched",
+      "status": "ready_not_dispatched",
       "depends_on": [
         "DATA-003",
         "INFRA-004"
       ],
       "branch": "implementation/coastal-platform-campaign-4",
-      "next": "Integrate qualified full historical products, then assess actual Pilot 01 layers; maintain independent products and release restrictions."
+      "next": "Review DATA-003 owner report and machine-readable reproduction evidence, then integrate qualified historical products on the isolated implementation branch. Maintain independent products, scientific limitations and release restrictions; no production deployment."
     },
     {
       "id": "INFRA-003",
@@ -364,9 +396,9 @@
   ],
   "last_reconciliation": {
     "date": "2026-12-12",
-    "owner_report": "GIS-004 Phase IV owner report and private handoff manifest published; coordination register updated after remote branch verification.",
-    "observations": "GIS-004 acquired authoritative water geometry, charted bathymetry vectors and datum/forcing evidence. Geometry passed, but continuous local bathymetry, direct sensor-zero tie and independent dynamic validation remain blockers. No production state changed.",
-    "checkpoint": "bb0bf59ee67a88d5993dda7b3fc41fdea09beedf"
+    "owner_report": "DATA-003 owner report, machine-readable reproduction evidence and public hash-only manifest published on research/une-data-acquisition; private Drive archive and checksum manifests independently verified.",
+    "observations": "Twelve recovered historical packages totaling 169530694 bytes were preserved as 17 private <=20 MiB Drive chunks. Every chunk was independently retrieved and matched by size and SHA-256; all archives reassembled and passed integrity checks. Historical catalog reproduction matched byte-for-byte and January 2024 benchmark reproduction matched the recovered reconstruction. No production state changed.",
+    "checkpoint": "1e2e2d588d060c1097cbd69a0604f167ab1f4ec8"
   },
   "coordination_mode": {
     "monitor": "Hourly ChatGPT project watch configured; verify actual scheduled runs rather than presume success.",

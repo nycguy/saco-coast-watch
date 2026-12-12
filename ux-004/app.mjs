@@ -1,0 +1,258 @@
+import {
+  PORTLAND_THRESHOLDS,
+  classifyEpisode,
+  contiguousSegments,
+  featureStatus,
+  normalizeHistoricalEvents,
+  separateSeries,
+  sourceState,
+  thresholdScope,
+} from './data-contract.mjs';
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[char]));
+const DATA = {
+  registry: '../artifacts/coastal-intelligence-platform/data/regions/v1.json',
+  locationRegistry: '../data/locations/v1.json',
+  region: '../artifacts/coastal-intelligence-platform/data/regions/saco-bay.json',
+  wave: '../artifacts/coastal-intelligence-platform/data/wave-intelligence.json',
+  forecast: '../artifacts/coastal-intelligence-platform/data/forecast-archive.json',
+  geo: '../artifacts/coastal-intelligence-platform/data/geographic-context.json',
+  shoreline: '../artifacts/coastal-intelligence-platform/data/map-layers/mgs-shoreline-saco-bay.geojson',
+  zone: '../artifacts/coastal-intelligence-platform/data/map-layers/anz154-marine-zone.geojson',
+  alerts: '../data/coastal-alerts.json',
+  catalog: '../data/historical-catalog.json',
+  statistics: '../data/historical-statistics.json',
+  storms: '../data/historical-storms.json',
+  camp: '../artifacts/coastal-intelligence-platform/data/usgs-camp-ellis.json',
+  sourceRegister: '../artifacts/coastal-intelligence-platform/data/source-register.json',
+};
+const state = {
+  data: {}, failures: {}, view: window.location.hash.replace('#', '') || 'signal',
+  selectedLocation: 'ferry-beach-saco', selectedEvent: null, selectedFeature: null,
+  mapFailed: false, layers: { shoreline: true, zone: true, stations: true, grid: true },
+  localMonitor: JSON.parse(localStorage.getItem('ux004:monitor') || '{}'), map: null,
+};
+const VIEWS = new Set(['signal', 'outlook', 'atlas', 'ledger', 'science', 'monitor']);
+
+function number(value, digits = 1) { return Number.isFinite(Number(value)) ? Number(value).toFixed(digits) : 'Unavailable'; }
+function date(value, options = {}) {
+  const stamp = Date.parse(value);
+  if (!Number.isFinite(stamp)) return 'Time unavailable';
+  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short', ...options }).format(stamp);
+}
+function shortDate(value) { return date(value, { year: 'numeric', hour: undefined, minute: undefined, timeZoneName: undefined }); }
+function latest(rows = [], key = 'observed_at') {
+  return rows.filter(row => row && Number.isFinite(Number(row.v ?? row.value ?? row.value_ft_mllw))).sort((a, b) => Date.parse(a[key]) - Date.parse(b[key])).at(-1) || null;
+}
+function region() { return state.data.registry?.regions?.find(item => item.id === 'saco-bay') || state.data.registry?.regions?.[0] || {}; }
+function selectedLocation() { return state.data.locationRegistry?.locations?.find(item => item.id === state.selectedLocation) || state.data.locationRegistry?.locations?.[0] || {}; }
+function waterRows() { return state.data.region?.water_level?.observations || []; }
+function waveLane(id = 'wave_height') { return state.data.wave?.lanes?.find(lane => lane.id === id) || null; }
+function waveRows() { return waveLane()?.points || []; }
+function eventGroups() { return normalizeHistoricalEvents(state.data.catalog || {}); }
+function selectedEvent() { return eventGroups().find(event => event.id === state.selectedEvent) || eventGroups().at(-1) || null; }
+function statusClass(status) { return status === 'available' ? 'available' : status === 'stale' ? 'stale' : status === 'research_only' ? 'research' : 'missing'; }
+function badge(label, kind = 'observed') { return `<span class="badge badge--${kind}"><i aria-hidden="true"></i>${esc(label)}</span>`; }
+function stateBadge(stateName) { return badge(stateName === 'available' ? 'Available' : stateName === 'stale' ? 'Stale' : stateName === 'not_checked' ? 'Not checked' : 'Unavailable', statusClass(stateName)); }
+function sourceRow(label, role, meta, status = 'available', action = '') {
+  const control = action ? ` data-action="open-source"` : '';
+  return `<div class="source-row source-row--${statusClass(status)}"${control}><span class="source-dot" aria-hidden="true"></span><span><strong>${esc(label)}</strong><small>${esc(role)} · ${esc(meta)}</small></span>${stateBadge(status)}</div>`;
+}
+function panelHeading(kicker, title, trailing = '') { return `<div class="panel-heading"><div><span class="section-label">${esc(kicker)}</span><h2>${esc(title)}</h2></div>${trailing}</div>`; }
+
+async function loadData() {
+  const entries = Object.entries(DATA);
+  const results = await Promise.allSettled(entries.map(([, path]) => fetch(path, { cache: 'no-store' }).then(response => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.json(); })));
+  results.forEach((result, index) => { const key = entries[index][0]; if (result.status === 'fulfilled') state.data[key] = result.value; else state.failures[key] = result.reason?.message || 'Unavailable'; });
+}
+
+function setPublicationStatus() {
+  const publication = state.data.registry && state.data.geo ? 'Verified development data' : 'Degraded publication';
+  const el = $('#publicationStatus'); el.textContent = publication; el.className = `status-tag status-tag--${publication.startsWith('Verified') ? 'ok' : 'warn'}`;
+  const retrieved = state.data.region?.retrieved_at;
+  const source = sourceState({ status: state.failures.region ? 'missing' : 'available', retrievedAt: retrieved, maxAgeHours: 48 });
+  const badgeEl = $('#freshnessBadge'); badgeEl.textContent = source === 'available' ? `Captured ${date(retrieved)}` : source === 'stale' ? 'Stale capture' : 'Source unavailable'; badgeEl.className = `freshness freshness--${source === 'available' ? 'ok' : 'warn'}`;
+}
+
+function renderLocationBar() {
+  const r = region(); const loc = selectedLocation();
+  $('#locationName').textContent = loc.display_name || r.display_name || 'Saco Bay · Maine';
+  const ref = loc.reference?.latitude && loc.reference?.longitude ? `${Number(loc.reference.latitude).toFixed(3)}° N · ${Math.abs(Number(loc.reference.longitude)).toFixed(3)}° W` : 'Coordinates intentionally unavailable';
+  $('#locationMeta').textContent = `${ref} · ${loc.reference?.role || 'coarse public reference'} · source set ${state.failures.region ? 'degraded' : 'loaded'}`;
+}
+
+function renderNavigation() {
+  document.querySelectorAll('[data-view]').forEach(button => {
+    const active = button.dataset.view === state.view;
+    button.classList.toggle('is-active', active);
+    if (active) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
+  });
+}
+
+function metricCard(label, value, unit, detail, role = 'Observed', kind = 'observed') {
+  return `<article class="metric-card metric-card--${kind}"><div class="metric-label"><span>${esc(label)}</span>${badge(role, kind)}</div><strong>${esc(value)}<small>${esc(unit)}</small></strong><span class="metric-detail">${esc(detail)}</span></article>`;
+}
+
+function waterChart(rows = waterRows().slice(-48)) {
+  const clean = rows.map(row => ({ ...row, value: Number(row.v) }));
+  const values = clean.filter(row => Number.isFinite(row.value)).map(row => row.value);
+  if (!values.length) return `<div class="empty-chart"><strong>Observed series unavailable</strong><span>The source did not provide a usable Portland water-level series.</span></div>`;
+  const width = 820, height = 250, pad = { left: 48, right: 18, top: 22, bottom: 38 }, min = Math.min(0, ...values), max = Math.max(14.5, ...values), x = index => pad.left + index * (width - pad.left - pad.right) / Math.max(1, clean.length - 1), y = value => height - pad.bottom - (value - min) * (height - pad.top - pad.bottom) / Math.max(1, max - min);
+  const line = segment => segment.map((row, index) => `${x(clean.indexOf(row)).toFixed(1)},${y(row.value).toFixed(1)}`).join(' ');
+  const paths = contiguousSegments(clean, 'value').map(line).map(points => `<polyline class="chart-line chart-line--observed" points="${points}"/>`).join('');
+  const thresholds = Object.entries(PORTLAND_THRESHOLDS).map(([label, value]) => `<line class="threshold threshold--${label}" x1="${pad.left}" x2="${width - pad.right}" y1="${y(value)}" y2="${y(value)}"/><text class="threshold-label threshold-label--${label}" x="${width - pad.right - 2}" y="${y(value) - 5}">${label} ${value.toFixed(1)} ft</text>`).join('');
+  const last = clean.at(-1), first = clean[0];
+  return `<div class="chart-wrap"><svg class="chart" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="waterChartTitle waterChartDesc"><title id="waterChartTitle">Observed Portland water level, station 8418150</title><desc id="waterChartDesc">Solid observed line in feet MLLW. Portland thresholds are shown as labeled horizontal guides; gaps are not interpolated.</desc><g class="chart-grid"><line x1="${pad.left}" x2="${pad.left}" y1="${pad.top}" y2="${height - pad.bottom}"/><line x1="${pad.left}" x2="${width - pad.right}" y1="${height - pad.bottom}" y2="${height - pad.bottom}"/></g>${thresholds}${paths}<circle class="selected-point" cx="${x(clean.length - 1)}" cy="${y(last.value)}" r="5"/><text class="chart-axis" x="${pad.left}" y="${height - 12}">${esc(date(first.observed_at, { hour: 'numeric', minute: undefined, timeZoneName: undefined }))}</text><text class="chart-axis" x="${width - pad.right}" y="${height - 12}" text-anchor="end">${esc(date(last.observed_at, { hour: 'numeric', minute: undefined, timeZoneName: undefined }))}</text></svg><div class="chart-legend"><span>${badge('Observed', 'observed')} NOAA CO-OPS · Portland 8418150 · ft MLLW</span><span class="chart-note">No beach, property or road impact is inferred.</span></div></div>`;
+}
+
+function waveChart(points = waveRows()) {
+  const values = points.filter(point => Number.isFinite(Number(point.value_ft ?? point.value)));
+  if (!values.length) return `<div class="empty-chart"><strong>Official guidance unavailable</strong><span>The captured NWS coastal grid did not provide a usable wave-height series.</span></div>`;
+  const width = 820, height = 230, pad = { left: 48, right: 18, top: 20, bottom: 42 }, max = Math.max(3, ...values.map(point => Number(point.value_ft ?? point.value))), x = index => pad.left + index * (width - pad.left - pad.right) / Math.max(1, values.length - 1), y = value => height - pad.bottom - value * (height - pad.top - pad.bottom) / max;
+  const pointsString = values.map((point, index) => `${x(index)},${y(Number(point.value_ft ?? point.value))}`).join(' ');
+  return `<div class="chart-wrap"><svg class="chart" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="waveChartTitle waveChartDesc"><title id="waveChartTitle">NWS coastal-grid wave-height guidance</title><desc id="waveChartDesc">Dashed official guidance measured in meters and feet. This is a model grid, not a beach breaking-wave forecast.</desc><g class="chart-grid"><line x1="${pad.left}" x2="${pad.left}" y1="${pad.top}" y2="${height - pad.bottom}"/><line x1="${pad.left}" x2="${width - pad.right}" y1="${height - pad.bottom}" y2="${height - pad.bottom}"/></g><polyline class="chart-line chart-line--forecast" points="${pointsString}"/>${values.map((point, index) => `<circle class="forecast-point" cx="${x(index)}" cy="${y(Number(point.value_ft ?? point.value))}" r="3.5"><title>${esc(date(point.valid_at))} · ${number(point.value, 2)} m / ${number(point.value_ft, 1)} ft</title></circle>`).join('')}<text class="chart-axis" x="${pad.left}" y="${height - 14}">${esc(date(values[0].valid_at, { hour: 'numeric', minute: undefined, timeZoneName: undefined }))}</text><text class="chart-axis" x="${width - pad.right}" y="${height - 14}" text-anchor="end">${esc(date(values.at(-1).valid_at, { hour: 'numeric', minute: undefined, timeZoneName: undefined }))}</text></svg><div class="chart-legend"><span>${badge('Official forecast', 'forecast')} NWS GYX/70,49 · native wave height</span><span class="chart-note">The chart does not share a scale with Portland water levels.</span></div></div>`;
+}
+
+function alertBanner() {
+  const alerts = state.data.alerts;
+  if (state.failures.alerts || alerts?.error) return `<div class="notice notice--warn"><span class="notice-icon" aria-hidden="true">!</span><div><strong>Alert retrieval unavailable</strong><span>No active-alert determination is made from this capture. Open the official source when available.</span></div>${badge('Unavailable', 'missing')}</div>`;
+  if (alerts?.features?.length) return `<div class="notice notice--danger"><span class="notice-icon" aria-hidden="true">!</span><div><strong>Active now · official alert feed</strong><span>${alerts.features.length} feature${alerts.features.length === 1 ? '' : 's'} returned. Full text and zone scope remain in the official source.</span></div>${badge('Active alert', 'major')}</div>`;
+  return `<div class="notice notice--quiet"><span class="notice-icon" aria-hidden="true">○</span><div><strong>No active alert returned in this capture</strong><span>This is a retrieval result, not a statement that no hazard exists.</span></div>${badge('Captured', 'available')}</div>`;
+}
+
+function signalView() {
+  const r = region(), water = latest(waterRows()), camp = latest(state.data.camp?.observations || []), wave = waveRows()[0];
+  const operationalState = state.failures.region ? 'missing' : sourceState({ status: 'available', retrievedAt: state.data.region?.retrieved_at, maxAgeHours: 48 });
+  const waterStatus = operationalState === 'available' ? 'observed' : 'missing';
+  return `<section class="view-intro"><div><span class="section-label">01 / current conditions</span><h1>Signal Board</h1><p>Read the current signal first, then follow the evidence to its source and scope.</p></div><div class="intro-actions"><button class="button button--primary" type="button" data-view="outlook">Open coastal outlook <span aria-hidden="true">→</span></button><button class="button button--quiet" type="button" data-action="open-source">Source register</button></div></section>
+    ${alertBanner()}
+    <section class="metric-grid" aria-label="Current coastal metrics">
+      ${metricCard('Portland water level', water ? number(water.v, 2) : 'Unavailable', ' ft MLLW', water ? `${date(water.observed_at)} · station ${r.water_level?.station || '8418150'}` : 'NOAA CO-OPS · missing', 'Observed', waterStatus)}
+      ${metricCard('Camp Ellis gage', camp ? number(camp.value, 2) : 'Unavailable', ' ft native', camp ? `${date(camp.observed_at)} · provisional` : 'USGS · bounded source sample', 'Observed', camp ? 'observed' : 'missing')}
+      ${metricCard('NWS wave height', wave ? number(wave.value_ft, 1) : 'Unavailable', wave ? ' ft' : '', wave ? `Expected later · valid ${date(wave.valid_at)}` : 'Official grid guidance unavailable', 'Official forecast', wave ? 'forecast' : 'missing')}
+      ${metricCard('Publication', state.failures.registry ? 'Partial' : 'Verified', '', `${Object.keys(state.data).length} source records loaded · no production writes`, 'Integrity', state.failures.registry ? 'stale' : 'available')}
+    </section>
+    <div class="content-grid content-grid--signal"><section class="panel panel--wide">${panelHeading('Observed series', 'Portland water level · recent capture', badge('Station-native MLLW', 'observed'))}<p class="panel-lede">One physical variable, one datum, one threshold scope. Portland thresholds are not transferred to beaches or properties.</p>${waterChart()}<div class="data-table"><table><caption>Accessible point table · latest captured rows</caption><thead><tr><th>Time (UTC)</th><th>Value</th><th>Role</th><th>Quality</th></tr></thead><tbody>${waterRows().slice(-6).reverse().map(row => `<tr><td>${esc(row.observed_at)}</td><td>${esc(number(row.v, 3))} ft MLLW</td><td>${badge('Observed', 'observed')}</td><td>${esc(row.sigma ? `σ ${row.sigma} ft` : 'retained')}</td></tr>`).join('')}</tbody></table></div></section><aside class="panel">${panelHeading('Read the status', 'What this capture can say')}
+      <div class="reading-list"><div><span class="reading-number">01</span><p><strong>Portland is a regional gauge.</strong><br><span>Its value is observed in station-native ft MLLW; it is not a beach measurement.</span></p></div><div><span class="reading-number">02</span><p><strong>Camp Ellis is a separate variable.</strong><br><span>USGS gage height is provisional and not mapped to MLLW.</span></p></div><div><span class="reading-number">03</span><p><strong>Wave guidance is future evidence.</strong><br><span>NWS native grid values are not combined with water-level thresholds.</span></p></div></div></aside></div>
+    <section class="panel outlook-teaser">${panelHeading('Next window', 'Outlook at a glance', `<button class="text-button" type="button" data-view="outlook">View full outlook →</button>`)}<div class="outlook-strip">${waveRows().slice(0, 4).map(point => `<div><span>${esc(date(point.valid_at, { month: 'short', day: 'numeric', hour: 'numeric', minute: undefined, timeZoneName: undefined }))}</span><strong>${number(point.value_ft, 1)} <small>ft</small></strong><em>official wave guidance</em></div>`).join('') || '<p class="muted">Official guidance unavailable.</p>'}</div></section>`;
+}
+
+function outlookView() {
+  const wave = waveRows(), archive = state.data.forecast?.runs?.[0], max24 = Math.max(...wave.slice(0, 3).map(item => Number(item.value_ft)).filter(Number.isFinite), 0), max72 = Math.max(...wave.slice(0, 8).map(item => Number(item.value_ft)).filter(Number.isFinite), 0);
+  return `<section class="view-intro"><div><span class="section-label">02 / coastal outlook</span><h1>Outlook</h1><p>Keep time horizon and source role visible. Future guidance is not current observation.</p></div><div class="intro-actions"><button class="button button--quiet" type="button" data-view="signal">← Back to signal</button><button class="button button--quiet" type="button" data-action="open-source">How to read</button></div></section>
+    <div class="window-cards"><article><span>Next 24 hours</span><strong>${max24 ? number(max24, 1) : 'Unavailable'}<small>${max24 ? 'ft max wave height' : ''}</small></strong><em>Official grid guidance</em></article><article><span>Next 72 hours</span><strong>${max72 ? number(max72, 1) : 'Unavailable'}<small>${max72 ? 'ft max wave height' : ''}</small></strong><em>Official grid guidance</em></article><article><span>Forecast archive</span><strong>${archive ? '1' : '—'}<small>${archive ? 'retained issued run' : ''}</small></strong><em>${archive ? esc(archive.geographic_id) : 'Unavailable'}</em></article></div>
+    <section class="panel">${panelHeading('Official forecast', 'NWS coastal-grid wave height', badge('Expected later', 'forecast'))}<p class="panel-lede">The data is a native GYX/70,49 model grid in metres. It is not a beach breaking-wave, runup, inundation or exposure estimate.</p>${waveChart(wave)}<div class="data-table"><table><caption>Forecast intervals · no water-level threshold is plotted on this scale</caption><thead><tr><th>Valid start</th><th>Valid end</th><th>Wave height</th><th>Role</th></tr></thead><tbody>${wave.slice(0, 8).map(point => `<tr><td>${esc(point.valid_at)}</td><td>${esc(point.valid_end || 'not supplied')}</td><td>${number(point.value, 2)} m · ${number(point.value_ft, 1)} ft</td><td>${badge('Official forecast', 'forecast')}</td></tr>`).join('')}</tbody></table></div></section>
+    <div class="content-grid"><section class="panel">${panelHeading('Companion evidence', 'Separate current observations', badge('Observed', 'observed'))}<p>Portland water level remains available in its own station-native view. Camp Ellis gage height remains source-native and provisional.</p><div class="evidence-stack">${sourceRow('NOAA CO-OPS · Portland 8418150', 'Observed water level · MLLW', date(state.data.region?.retrieved_at), state.failures.region ? 'missing' : 'available')}${sourceRow('USGS · Camp Ellis', 'Provisional gage height · native units', 'Datum mapping not published', state.failures.camp ? 'missing' : 'available')}</div></section><section class="panel">${panelHeading('Forecast provenance', 'What is retained')}${sourceRow('National Weather Service', 'GYX/70,49 coastal-grid guidance', archive ? `issued ${date(archive.issued_at)}` : 'not captured', archive ? 'available' : 'missing')}${sourceRow('Forecast verification', 'No skill or threshold performance claim', 'Qualification remains open', 'research_only')}<p class="limitation">The archived run is evidence of what was issued and captured; it does not establish forecast skill.</p></section></div>`;
+}
+
+function renderLayerControl(key, label, description, checked) { return `<label class="layer-toggle"><input type="checkbox" data-layer="${esc(key)}" ${checked ? 'checked' : ''}><span class="layer-swatch layer-swatch--${esc(key)}" aria-hidden="true"></span><span><strong>${esc(label)}</strong><small>${esc(description)}</small></span></label>`; }
+
+function atlasView() {
+  const geo = state.data.geo || {}, layers = geo.layers || {};
+  const features = [
+    ...(layers.monitoring_station_references?.features || []).map(item => ({ ...item, type: 'Station', description: item.role })),
+    ...(geo.layers?.historical_shorelines?.features || []).map(item => ({ ...item, type: 'Historical shoreline', description: `${item.survey_year} survey · geometry-only proxy` })),
+    { id: 'anz154', name: 'ANZ154', type: 'Marine zone', description: 'Official coastal-water zone reference · not a beach forecast' },
+  ];
+  return `<section class="view-intro"><div><span class="section-label">03 / geographic intelligence</span><h1>Coastal Atlas</h1><p>Place the evidence without inventing local geometry, extent or exposure.</p></div><div class="intro-actions"><button class="button button--quiet" type="button" data-action="toggle-map">${state.mapFailed ? 'Restore map' : 'Test map fallback'}</button><button class="button button--quiet" type="button" data-action="open-source">Layer provenance</button></div></section>
+    ${state.mapFailed ? '<div class="notice notice--warn"><span class="notice-icon" aria-hidden="true">!</span><div><strong>Map rendering unavailable</strong><span>Text-first index is active. Coordinates and layer semantics remain available without map interaction.</span></div>'+badge('Fallback', 'stale')+'</div>' : ''}
+    <div class="atlas-layout"><section class="panel map-panel">${panelHeading('Grounded geometry', 'Saco Bay evidence map', badge(state.mapFailed ? 'Text-first fallback' : 'Vector layers', state.mapFailed ? 'stale' : 'available'))}<div id="atlasMap" class="atlas-map${state.mapFailed ? ' atlas-map--hidden' : ''}" role="application" aria-label="Saco Bay map with qualified geographic layers"></div>${state.mapFailed ? '<div class="map-fallback"><strong>Map tiles or renderer are unavailable.</strong><span>The feature index at right is the accessible source of truth for this view.</span></div>' : ''}<p class="map-caption">Qualified layers are shown with source, vintage and semantics. No floodwater, beach exposure or property impact is drawn from a threshold exceedance.</p></section><aside class="panel layer-panel">${panelHeading('Layers', 'What is on the map')}${renderLayerControl('shoreline', 'Historical shoreline proxy', 'MGS survey geometry · 2006–2017', state.layers.shoreline)}${renderLayerControl('zone', 'ANZ154 marine zone', 'NWS official coastal-water reference', state.layers.zone)}${renderLayerControl('stations', 'Monitoring stations', 'Coarse public station references', state.layers.stations)}${renderLayerControl('grid', 'NWS coastal grid', 'GYX/70,49 · not a beach footprint', state.layers.grid)}<div class="legend-note"><span class="layer-swatch layer-swatch--missing" aria-hidden="true"></span><span><strong>Unavailable is explicit</strong><small>Camp Ellis geometry and qualified structures are not published in this package.</small></span></div></aside></div>
+    <section class="panel">${panelHeading('Text-first index', 'Feature register', badge(`${features.length} references`, 'available'))}<div class="feature-list">${features.map((feature, index) => `<button type="button" class="feature-row${state.selectedFeature === feature.id ? ' is-selected' : ''}" data-feature="${esc(feature.id)}"><span class="feature-number">${String(index + 1).padStart(2, '0')}</span><span><strong>${esc(feature.name || feature.properties?.Beach_Name || 'Unnamed feature')}</strong><small>${esc(feature.type)} · ${esc(feature.description || 'Source semantics retained')}</small></span><span aria-hidden="true">→</span></button>`).join('')}</div><div class="atlas-limitations"><strong>Unavailable by design</strong><span>Camp Ellis point geometry, current shoreline, bathymetry, wave transformation, runup, inundation and local exposure are not inferred.</span></div></section>`;
+}
+
+function ledgerChart(event) {
+  const original = state.data.storms?.events?.find(item => item.id === event.id || item.event_id === event.id);
+  const rows = original?.water_level || [];
+  if (!rows.length) return '<div class="empty-chart"><strong>Historical series unavailable</strong><span>No compatible Portland observations are published for this event.</span></div>';
+  return waterChart(rows.map(row => ({ observed_at: row.observed_at, v: row.value_ft_mllw })).slice(-72));
+}
+
+function ledgerView() {
+  const groups = eventGroups(), selected = selectedEvent(), stats = state.data.statistics?.coverage;
+  return `<section class="view-intro"><div><span class="section-label">04 / historical and scientific evidence</span><h1>Evidence Ledger</h1><p>Compare captured events while keeping category, maximum severity, gaps and provenance distinct.</p></div><div class="intro-actions"><button class="button button--quiet" type="button" data-action="open-source">Catalog provenance</button></div></section>
+    <div class="ledger-summary"><div><span>Qualified observations</span><strong>${stats?.qualified_observation_count || 'Unavailable'}</strong><small>Portland 8418150 · ft MLLW</small></div><div><span>Retained event windows</span><strong>${groups.length || 'Unavailable'}</strong><small>${stats ? `${shortDate(stats.start_at)} — ${shortDate(stats.end_at)}` : 'Coverage unavailable'}</small></div><div><span>Interpretation</span><strong>Descriptive</strong><small>Not a trend or return-period estimate</small></div></div>
+    <div class="ledger-layout"><section class="panel event-panel">${panelHeading('Event catalog', 'Select a captured window', badge('Observed evidence', 'observed'))}<div class="event-list">${groups.map(event => { const max = classifyEpisode(event.maximumPeak); return `<button type="button" class="event-row${selected?.id === event.id ? ' is-selected' : ''}" data-event="${esc(event.id)}"><span class="event-year">${esc((event.name || '').slice(0, 4))}</span><span><strong>${esc(event.name)}</strong><small>${event.episodes.length} threshold episode${event.episodes.length === 1 ? '' : 's'} · category and maximum kept separate</small></span><span class="event-peak">${number(event.maximumPeak?.peak_ft_mllw, 3)} ft<br><small>${esc(max.maxSeverity)} max</small></span></button>`; }).join('')}</div></section><section class="panel ledger-detail">${selected ? panelHeading('Selected event', selected.name, badge('Fixed window', 'observed')) : panelHeading('Selected event', 'Unavailable')}${selected ? `<p class="panel-lede">The event catalog records threshold episodes. The highest observed value is a separate maximum-severity summary, not a replacement for episode category.</p><div class="comparison-callout"><div><span>Episode categories</span><strong>${[...new Set(selected.episodes.map(item => item.severity))].join(' · ')}</strong><small>${selected.episodes.map(item => `${item.severity} ≥ ${number(item.threshold_ft_mllw, 1)} ft`).join(' · ')}</small></div><div><span>Highest observed value</span><strong>${number(selected.maximumPeak?.peak_ft_mllw, 3)} ft</strong><small>${esc(classifyEpisode(selected.maximumPeak).maximumSeverity)} threshold band · ${esc(date(selected.maximumPeak?.peak_at))}</small></div></div>${ledgerChart(selected)}<div class="data-table"><table><caption>${esc(selected.name)} · threshold episodes</caption><thead><tr><th>Category</th><th>Peak</th><th>Sampled duration</th><th>Window</th></tr></thead><tbody>${selected.episodes.map(item => `<tr><td>${badge(item.severity[0].toUpperCase() + item.severity.slice(1), item.severity)}<br><small>threshold category</small></td><td>${number(item.peak_ft_mllw, 3)} ft</td><td>${number(item.sampled_duration_hours, 1)} h</td><td>${esc(date(item.start_at))} → ${esc(date(item.end_at))}</td></tr>`).join('')}</tbody></table></div><p class="limitation">Missing observations terminate an episode. No gaps are filled or interpolated; documented impacts remain source-linked narratives rather than local measurements.</p>` : '<div class="empty-state">Historical catalog unavailable.</div>'}</section></div>`;
+}
+
+function scienceView() {
+  return `<section class="view-intro"><div><span class="section-label">05 / scientific reading</span><h1>Science</h1><p>A shared visual language for unlike evidence, with uncertainty visible at the point of use.</p></div><div class="intro-actions"><button class="button button--quiet" type="button" data-action="open-source">Open methodology</button></div></section>
+    <div class="role-grid"><article class="role-card"><span class="role-line role-line--solid" aria-hidden="true"></span><div>${badge('Observed', 'observed')}<h2>What was measured</h2><p>Solid line or filled point. Station, unit, datum and timestamp stay attached to the value.</p></div></article><article class="role-card"><span class="role-line role-line--dashed" aria-hidden="true"></span><div>${badge('Official forecast', 'forecast')}<h2>What was issued</h2><p>Dashed line or open point. Issue, valid period and geographic scope are explicit.</p></div></article><article class="role-card"><span class="role-line role-line--dotted" aria-hidden="true"></span><div>${badge('Astronomical tide', 'tide')}<h2>What was predicted</h2><p>Dotted line. Tide prediction is not the same physical variable as wave height or surge.</p></div></article><article class="role-card"><span class="role-line role-line--pattern" aria-hidden="true"></span><div>${badge('Research only', 'research')}<h2>What remains gated</h2><p>Patterned neutral state. No operational model or hypothetical scenario is published here.</p></div></article></div>
+    <div class="content-grid"><section class="panel">${panelHeading('Method boundary', 'Three rules that prevent false certainty') }<div class="rule-list"><div><strong>01</strong><p><b>Do not blend variables.</b> Portland water level is ft MLLW. NWS wave height is metres/feet of native grid guidance. They do not share a threshold scale.</p></div><div><strong>02</strong><p><b>Do not transfer scope.</b> Portland thresholds are gauge-specific and do not establish beach, property, road or runup conditions.</p></div><div><strong>03</strong><p><b>Do not hide missingness.</b> Stale, unavailable and malformed sources use explicit labels and remain visible in tables and map lists.</p></div></div></section><section class="panel">${panelHeading('Integration seam', 'Ready for later data assignments', badge('Contract defined', 'available'))}<p>The shell consumes source-aware adapters, not component-specific fetches. Concurrent operational, geographic and historical work can supply the same fields without rewriting the visual hierarchy.</p><div class="contract-list"><code>location.publicProfile</code><code>operational.snapshot</code><code>geographic.layers[]</code><code>historical.events[]</code></div><button type="button" class="button button--outline" data-action="open-source">View contract notes</button></section></div>
+    <section class="panel scenario-panel">${panelHeading('Predictive intelligence', 'Research scenarios stay out of the operational view', badge('Not published', 'research'))}<div><p>No calibrated local inundation, runup, exposure or property-impact model is included in this review artifact. The empty state is deliberate until the owner-approved scientific gates are met.</p><span class="research-ribbon">Research-only scenario surface · assumptions, CRS, datum, resolution and validation required</span></div></section>`;
+}
+
+function monitorView() {
+  const pref = state.localMonitor;
+  return `<section class="view-intro"><div><span class="section-label">06 / personal monitoring</span><h1>Monitor</h1><p>Preview a future preference surface locally. This artifact does not enroll devices or deliver notifications.</p></div><div class="intro-actions">${badge('Local only', 'research')}</div></section>
+    <section class="panel monitor-card">${panelHeading('Preference preview', 'Keep watch on a public coastal reference', badge('No delivery', 'unknown'))}<div class="local-warning"><strong>Review-only preference</strong><span>Changes are stored in this browser only. Notification enrollment, subscriber state, Worker/D1 writes and delivery policy remain disconnected.</span></div><div class="monitor-fields"><label class="toggle-field"><input type="checkbox" data-monitor="enabled" ${pref.enabled ? 'checked' : ''}><span><strong>Enable local review reminders</strong><small>No notification permission is requested</small></span></label><label><span>Event category</span><select data-monitor="category"><option ${pref.category === 'alerts' ? 'selected' : ''}>Official alert changes</option><option ${pref.category === 'water' ? 'selected' : ''}>Water-level threshold context</option><option ${pref.category === 'freshness' ? 'selected' : ''}>Source freshness changes</option></select></label><label><span>Quiet hours</span><input type="time" data-monitor="quiet" value="${esc(pref.quiet || '22:00')}"></label></div><div class="threshold-preview"><span class="threshold-shape" aria-hidden="true"></span><div><strong>12.0 ft MLLW · Portland minor threshold</strong><small>Gauge-specific context only · not a beach, property or road threshold.</small></div></div><p id="monitorSaved" class="saved-note">${pref.enabled ? 'Saved locally in this review browser.' : 'Not enabled.'}</p></section>`;
+}
+
+function renderView() {
+  if (!VIEWS.has(state.view)) state.view = 'signal';
+  $('#viewRoot').innerHTML = state.view === 'signal' ? signalView() : state.view === 'outlook' ? outlookView() : state.view === 'atlas' ? atlasView() : state.view === 'ledger' ? ledgerView() : state.view === 'science' ? scienceView() : monitorView();
+  renderNavigation();
+  if (state.view === 'atlas' && !state.mapFailed) requestAnimationFrame(initMap);
+}
+
+function initMap() {
+  if (!window.L || !$('#atlasMap')) return;
+  if (state.map) { state.map.remove(); state.map = null; }
+  const map = L.map('atlasMap', { zoomControl: true, scrollWheelZoom: false, attributionControl: true }).setView([43.4786, -70.3839], 11);
+  state.map = map;
+  // The review artifact is vector-first: no remote basemap or tile dependency
+  // can create a false sense of geographic completeness or break offline use.
+  const geo = state.data;
+  if (state.layers.zone && geo.zone) L.geoJSON(geo.zone, { style: { color: '#f0ad62', weight: 1.5, fillColor: '#f0ad62', fillOpacity: .14 } }).addTo(map);
+  if (state.layers.shoreline && geo.shoreline) L.geoJSON(geo.shoreline, { style: { color: '#54d6c6', weight: 3, opacity: .9 }, onEachFeature: (feature, layer) => layer.bindPopup(`<strong>${esc(feature.properties?.Beach_Name || 'Historical shoreline')}</strong><br>Survey ${esc(feature.properties?.Survey_Year || 'year unavailable')} · geometry-only proxy`) }).addTo(map);
+  if (state.layers.grid && geo.wave?.coverage?.geometry) L.geoJSON({ type: 'Feature', geometry: geo.wave.coverage.geometry }, { style: { color: '#9d8cf5', weight: 2, dashArray: '5 5', fillColor: '#9d8cf5', fillOpacity: .1 } }).addTo(map);
+  if (state.layers.stations) (geo.geo?.layers?.monitoring_station_references?.features || []).forEach(feature => { const [lon, lat] = feature.coordinates || []; if (!Number.isFinite(lat) || !Number.isFinite(lon)) return; L.circleMarker([lat, lon], { radius: 7, color: '#f8f4ea', fillColor: '#f8f4ea', fillOpacity: 1, weight: 2 }).bindPopup(`<strong>${esc(feature.name)}</strong><br>${esc(feature.role)}<br>Station ${esc(feature.station)}`).addTo(map); });
+  const bounds = [];
+  (geo.geo?.layers?.monitoring_station_references?.features || []).forEach(feature => { if (feature.coordinates) bounds.push([feature.coordinates[1], feature.coordinates[0]]); });
+  if (bounds.length) map.fitBounds(bounds, { padding: [24, 24], maxZoom: 11 });
+  setTimeout(() => map.invalidateSize(), 60);
+}
+
+function sourceDialogBody() {
+  const failures = Object.keys(state.failures);
+  const rows = [['NOAA CO-OPS · Portland 8418150', 'Observed water level', state.data.region?.retrieved_at, failures.includes('region') ? 'missing' : 'available'], ['National Weather Service · GYX/70,49', 'Official coastal-grid guidance', state.data.wave?.generated_at, failures.includes('wave') ? 'missing' : 'available'], ['MGS / NWS geographic package', 'Historical shoreline proxy and marine zone', state.data.geo?.generated_at, failures.includes('geo') ? 'missing' : 'available'], ['NOAA CO-OPS historical catalog', 'Observed threshold episodes', state.data.catalog?.generated_at, failures.includes('catalog') ? 'missing' : 'available'], ['USGS · Camp Ellis', 'Provisional source-native gage height', state.data.camp?.retrieved_at, failures.includes('camp') ? 'missing' : 'available']];
+  return `<div class="source-register">${rows.map(row => sourceRow(row[0], row[1], row[2] ? `retrieved ${date(row[2])}` : 'timestamp unavailable', row[3])).join('')}</div><div class="dialog-note"><strong>Integration boundaries</strong><p>All values shown here are loaded from the existing development-only contracts. The shell does not write to production, Workers/D1, schedules, subscribers or notifications. Data adapters accept explicit states: available, stale, missing, malformed, unsupported, not_checked and research_only.</p><p>External links are available from the qualified source register and remain source-owned.</p></div>`;
+}
+
+function openDialog(id, body = '') { const dialog = document.getElementById(id); if (!dialog) return; if (body) $('#sourceDialogBody', dialog).innerHTML = body; if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', ''); }
+function closeDialogs() { document.querySelectorAll('dialog[open]').forEach(dialog => dialog.close ? dialog.close() : dialog.removeAttribute('open')); }
+function persistMonitor() { localStorage.setItem('ux004:monitor', JSON.stringify(state.localMonitor)); }
+
+document.addEventListener('click', event => {
+  const viewButton = event.target.closest('[data-view]');
+  if (viewButton) { event.preventDefault(); state.view = viewButton.dataset.view; history.replaceState(null, '', `#${state.view}`); renderView(); $('#main').focus({ preventScroll: true }); return; }
+  const action = event.target.closest('[data-action]')?.dataset.action;
+  if (action === 'open-source') { openDialog('sourceDialog', sourceDialogBody()); return; }
+  if (action === 'open-location') { const options = state.data.locationRegistry?.locations || []; $('#locationOptions').innerHTML = options.map(item => `<button type="button" class="location-option${item.id === state.selectedLocation ? ' is-selected' : ''}" data-location="${esc(item.id)}"><span><strong>${esc(item.display_name)}</strong><small>${esc(item.group || 'Public reference')} · ${item.reference?.latitude ? 'coarse coordinates available' : 'coordinates unavailable'}</small></span><span aria-hidden="true">${item.id === state.selectedLocation ? '✓' : '→'}</span></button>`).join(''); openDialog('locationDialog'); return; }
+  if (action === 'close-dialog') { closeDialogs(); return; }
+  if (action === 'toggle-map') { state.mapFailed = !state.mapFailed; renderView(); return; }
+  const locationButton = event.target.closest('[data-location]');
+  if (locationButton) { state.selectedLocation = locationButton.dataset.location; closeDialogs(); renderLocationBar(); renderView(); return; }
+  const eventButton = event.target.closest('[data-event]');
+  if (eventButton) { state.selectedEvent = eventButton.dataset.event; renderView(); return; }
+  const featureButton = event.target.closest('[data-feature]');
+  if (featureButton) { state.selectedFeature = featureButton.dataset.feature; renderView(); return; }
+});
+
+document.addEventListener('change', event => {
+  const layer = event.target.closest('[data-layer]');
+  if (layer) { state.layers[layer.dataset.layer] = layer.checked; renderView(); return; }
+  const monitor = event.target.closest('[data-monitor]');
+  if (monitor) { const key = monitor.dataset.monitor; state.localMonitor[key] = monitor.type === 'checkbox' ? monitor.checked : monitor.value; persistMonitor(); const saved = $('#monitorSaved'); if (saved) saved.textContent = state.localMonitor.enabled ? 'Saved locally in this review browser.' : 'Not enabled.'; }
+});
+
+window.addEventListener('hashchange', () => { state.view = window.location.hash.replace('#', '') || 'signal'; renderView(); });
+
+async function boot() {
+  await loadData();
+  renderLocationBar(); setPublicationStatus();
+  state.selectedEvent = eventGroups().at(-1)?.id || null;
+  renderView();
+}
+
+boot().catch(error => { console.error(error); $('#publicationStatus').textContent = 'Unavailable'; $('#publicationStatus').className = 'status-tag status-tag--warn'; $('#viewRoot').innerHTML = `<section class="empty-state empty-state--page"><h1>Publication unavailable</h1><p>${esc(error.message)}</p><button class="button button--primary" onclick="location.reload()">Retry source</button></section>`; });

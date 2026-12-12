@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071923">
+  <meta name="description" content="UX-004 unified hybrid coastal intelligence review artifact.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Coastal Intelligence · UX-004</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to coastal intelligence</a>
+  <div class="app-frame">
+    <header class="topbar">
+      <a class="brand" href="#signal" aria-label="Coastal Intelligence home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span><strong>Coastal Intelligence</strong><small>Saco Bay · unified review artifact</small></span>
+      </a>
+      <div class="topbar-tools">
+        <span id="publicationStatus" class="status-tag status-tag--loading">Loading publication</span>
+        <button class="icon-button" type="button" data-action="open-source" aria-label="Open source and integrity details">?</button>
+      </div>
+    </header>
+
+    <section class="location-bar" aria-label="Selected public location">
+      <div class="location-copy">
+        <span class="section-label">Selected public reference</span>
+        <strong id="locationName">Saco Bay · Maine</strong>
+        <span id="locationMeta" class="muted">Coarse coastal reference · loading source set</span>
+      </div>
+      <div class="location-actions">
+        <span id="freshnessBadge" class="freshness freshness--loading">Checking freshness</span>
+        <button class="button button--quiet" type="button" data-action="open-location">Change location</button>
+      </div>
+    </section>
+
+    <nav id="taskNav" class="task-nav" aria-label="Coastal intelligence tasks">
+      <button type="button" data-view="signal" aria-current="page"><span class="nav-index">01</span>Signal Board</button>
+      <button type="button" data-view="outlook"><span class="nav-index">02</span>Coastal Outlook</button>
+      <button type="button" data-view="atlas"><span class="nav-index">03</span>Coastal Atlas</button>
+      <button type="button" data-view="ledger"><span class="nav-index">04</span>Evidence Ledger</button>
+      <button type="button" data-view="science"><span class="nav-index">05</span>Science</button>
+      <button type="button" data-view="monitor"><span class="nav-index">06</span>Monitor</button>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <div id="viewRoot" aria-live="polite"></div>
+    </main>
+
+    <footer class="app-footer">
+      <span>UX-004 · development-only · no production connection</span>
+      <span>Missing evidence remains unavailable · <button type="button" class="text-button" data-action="open-source">View provenance</button></span>
+    </footer>
+  </div>
+
+  <dialog id="sourceDialog" class="dialog" aria-labelledby="sourceDialogTitle">
+    <div class="dialog-heading">
+      <div><span class="section-label">Evidence boundary</span><h2 id="sourceDialogTitle">Source and integrity register</h2></div>
+      <button class="icon-button" type="button" data-action="close-dialog" aria-label="Close source details">×</button>
+    </div>
+    <div id="sourceDialogBody"></div>
+  </dialog>
+
+  <dialog id="locationDialog" class="dialog dialog--small" aria-labelledby="locationDialogTitle">
+    <div class="dialog-heading">
+      <div><span class="section-label">Public profiles only</span><h2 id="locationDialogTitle">Change location</h2></div>
+      <button class="icon-button" type="button" data-action="close-dialog" aria-label="Close location selector">×</button>
+    </div>
+    <p class="muted">Locations are coarse public references. They are not property records and do not create a precise saved address.</p>
+    <div id="locationOptions" class="location-options"></div>
+  </dialog>
+
+  <script src="../js/vendor/leaflet-1.9.4.js"></script>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

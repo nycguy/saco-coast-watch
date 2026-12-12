@@ -247,13 +247,13 @@
       "id": "GIS-004",
       "owner_environment": "Work",
       "assignment": "Saco Pilot 01 Phase IV: authoritative water geometry, bathymetry and forcing qualification",
-      "status": "ready_not_dispatched",
+      "status": "checkpoint_completed_partial_scope",
       "depends_on": [
         "GIS-003"
       ],
       "branch": "research/coastal-terrain-and-flood-modeling",
-      "observed_head": "5980fc9b71f27ccbc3445e0ad05302d09c27b6d4",
-      "evidence": "research/coastal-terrain-and-flood-modeling/42-PHASE-III-RESUME.md",
+      "observed_head": "bb0bf59ee67a88d5993dda7b3fc41fdea09beedf",
+      "evidence": "research/coastal-terrain-and-flood-modeling/43-PHASE-IV-OWNER-REPORT.md",
       "scope": [
         "Inspect latest terrain branch, Phase III reports, AOI/domain validation, datum and bathymetry evidence, tests, and existing private Drive inventory before acquisition.",
         "Recover existing artifacts where available; do not repeat verified acquisition or mutate the 21 chunks being qualified by INFRA-004. Keep historical archive reacquisition under DATA-003.",
@@ -273,7 +273,17 @@
         "Applicable tests and scientific gating; no unsupported forecast claims",
         "Remote report tagged GIS-004 and coordination register updated"
       ],
-      "next": "Execute independent geographic and scientific research now; do not wait for INFRA-004 except for any task requiring its qualified Codex handoff."
+      "next": "Acquire continuous local bathymetry and direct Camp Ellis datum-tie evidence, qualify independent event observations, then rerun the scientific release gate before any actual-data dynamic model. Keep production integration prohibited.",
+      "private_drive_manifest_file_id": "1h6tfy-1C0M1Nm72kMsQEncZab9ODzzDP",
+      "private_drive_manifest": "GIS-004-20MiB-MANIFEST.json",
+      "completed_at": "2026-12-12",
+      "results": {
+        "authoritative_water_geometry": "USGS 3DHP: 155 waterbody polygons, 425 flowlines, 121.657 km clipped flowline union; geometry gate passed.",
+        "chart_bathymetry": "NOAA ENC: 287 depth areas, 311 depth contours, 1498 soundings; 73.4874% primary / 49.1276% domain depth-area footprint, not continuous local surface.",
+        "vertical_datum": "USGS Camp Ellis native context NAVD88 radar; NOAA CO-OPS metadata and VDatum samples acquired; six usable modelled crosswalks 1.515-1.522 m with 0.117 m reported uncertainty; direct sensor-zero tie not established.",
+        "dynamic_model": "Synthetic benchmark 3/3 passed; actual-data dynamic model gated by incomplete continuous bathymetry, unresolved sensor tie and missing independent calibration/validation.",
+        "handoff": "Private archive 3949376 bytes, SHA-256 43acc9006efcdbd61afb29489685c6e181b6dd4c964d7b81c38eecbb5e4c2ec6; one chunk <=20 MiB; Drive retrieval, reassembly and unzip integrity passed."
+      }
     },
     {
       "id": "UX-001",
@@ -316,9 +326,9 @@
   ],
   "last_reconciliation": {
     "date": "2026-12-12",
-    "owner_report": "INFRA-004 owner report and machine-readable verification published on research/shared-data-infrastructure.",
-    "observations": "Codex independently retrieved all 21 private bounded chunks, matched each manifest size and SHA-256, reassembled the 422154939-byte archive with the expected SHA-256, passed ZIP integrity and safe extraction, and validated the documented scientific contents including CRS/datum metadata. Research-only limitations remain explicit; no source acquisition, repackaging, Drive sharing or production state changed.",
-    "checkpoint": "c144db35f73b17625ef8d015388419fa222beb4a"
+    "owner_report": "GIS-004 Phase IV owner report and private handoff manifest published; coordination register updated after remote branch verification.",
+    "observations": "GIS-004 acquired authoritative water geometry, charted bathymetry vectors and datum/forcing evidence. Geometry passed, but continuous local bathymetry, direct sensor-zero tie and independent dynamic validation remain blockers. No production state changed.",
+    "checkpoint": "bb0bf59ee67a88d5993dda7b3fc41fdea09beedf"
   },
   "coordination_mode": {
     "monitor": "Hourly ChatGPT project watch configured; verify actual scheduled runs rather than presume success.",

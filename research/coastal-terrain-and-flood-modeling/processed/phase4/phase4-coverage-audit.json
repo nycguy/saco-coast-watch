@@ -1,0 +1,49 @@
+{
+  "assignment_id": "GIS-004",
+  "retrieved_at_utc": "2026-12-12T12:24:25.213054+00:00",
+  "study_crs": "EPSG:26919",
+  "aoi_area_m2": 2446638.902,
+  "computational_domain_area_m2": 113581003.393,
+  "authoritative_water_geometry": {
+    "provider": "USGS 3D Hydrography Program (3DHP_all)",
+    "waterbody_polygon_count": 155,
+    "flowline_count": 425,
+    "waterbody_polygon_coverage": {
+      "area_m2": 56413450.608,
+      "primary_fraction": 0.720431,
+      "domain_fraction": 0.49668
+    },
+    "flowline_union_length_km": 121.657,
+    "qualification": "authoritative current hydrography acquired; river/channel geometry is not equivalent to surveyed banklines or a complete ocean waterbody polygon"
+  },
+  "noaa_enc_structure_geometry": {
+    "provider": "NOAA Office of Coast Survey ENC Direct to GIS",
+    "feature_count": 4,
+    "qualification": "chart-derived shoreline construction geometry acquired; feature category, chart scale, source date and horizontal uncertainty remain attached to each feature; not treated as a surveyed jetty crest or legal boundary"
+  },
+  "noaa_enc_bathymetry": {
+    "provider": "NOAA Office of Coast Survey ENC Direct to GIS",
+    "depth_area_polygon_count": 287,
+    "depth_contour_count": 311,
+    "sounding_point_count": 1498,
+    "continuous_depth_area_coverage": {
+      "area_m2": 55799614.536,
+      "primary_fraction": 0.734874,
+      "domain_fraction": 0.491276
+    },
+    "qualification": "actual charted bathymetry vectors acquired; this is not a continuous local elevation raster and ENC depth values remain native chart datum"
+  },
+  "existing_phase_iii_continuous_surface": {
+    "provider": "NOAA NGS Coastal Maine 2022-2023 topobathy",
+    "status": "existing source metadata and four local 1 m tiles are already preserved by Phase III/INFRA handoff; no duplicate reacquisition performed in this task",
+    "vertical_reference": "NAVD88 / Geoid18 metadata context",
+    "coverage_limit": "multi-mission surface with water-clarity gaps; prior Phase III native collar covers 6.461% of the analytical computational domain"
+  },
+  "release_gate": {
+    "authoritative_water_geometry_passed": true,
+    "continuous_local_bathymetry_passed": false,
+    "vertical_datum_gate_passed": false,
+    "dynamic_model_gate_passed": false,
+    "reason": "Geometry is materially improved, but no defensible continuous local bathymetry plus common vertical reference and independent validation are established."
+  }
+}

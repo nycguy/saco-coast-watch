@@ -48,3 +48,18 @@ export function withNotificationMetadata(payload, metadata) {
   if (!normalized) throw new TypeError('notification metadata is incomplete');
   return { ...payload, notificationMetadata: normalized };
 }
+
+// Shared adapter for source readings. Evaluation callers must use this gate;
+// metadata on a reading is not an eligibility decision by itself.
+export function measurementEligibility(reading, { now = Date.now(), maxAgeMinutes = 20, allowedLocations = [] } = {}) {
+  return notificationEligibility({
+    locationId: reading?.locationId,
+    sourceRole: reading?.sourceRole,
+    sourceId: reading?.sourceId,
+    sourceTime: reading?.sourceTime || reading?.time,
+    validFrom: reading?.validFrom || reading?.time,
+    validTo: reading?.validTo || null,
+    freshness: reading?.freshness,
+    maturity: reading?.maturity,
+  }, { now, maxAgeMinutes, allowedLocations });
+}

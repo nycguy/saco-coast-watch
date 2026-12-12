@@ -3,13 +3,17 @@ import { THRESHOLD_SPECS, normalizeThresholdPreferences } from './threshold-pref
 import { decideAlert } from './threshold-state.mjs';
 import { thresholdNotificationUrl } from './push-destinations.mjs';
 import { formatEastern } from '../../time-format.mjs';
+import { measurementEligibility } from './notification-contract.mjs';
 
 const SPEC_BY_ID = new Map(THRESHOLD_SPECS.map(spec => [spec.id, spec]));
 function normalizedMeasurement(measurements, metric) {
   const reading = measurements?.[metric];
-  return reading && Number.isFinite(reading.value) && typeof reading.time === 'string' && typeof reading.source === 'string'
-    ? reading
-    : null;
+  if (!reading || !Number.isFinite(reading.value) || typeof reading.time !== 'string' || typeof reading.source !== 'string') return null;
+  const eligibility = measurementEligibility(reading, {
+    now: Date.now(),
+    maxAgeMinutes: Number.isFinite(reading.maxAgeMinutes) ? reading.maxAgeMinutes : 20,
+  });
+  return eligibility.eligible ? reading : null;
 }
 
 export function formatThresholdPushBody(spec, reading, threshold) {

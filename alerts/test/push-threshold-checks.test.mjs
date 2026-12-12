@@ -38,7 +38,8 @@ async function vapidPair() {
   const jwk = await webcrypto.subtle.exportKey('jwk', pair.privateKey);
   return { VAPID_PUBLIC_KEY: Buffer.from(await webcrypto.subtle.exportKey('raw', pair.publicKey)).toString('base64url'), VAPID_PRIVATE_KEY: jwk.d, SUPPORT_EMAIL: 'alerts@example.org' };
 }
-const water = { waterObserved: { value: 12, time: '2026-10-14T12:00:00.000Z', source: 'NOAA Portland station 8418150; ft MLLW', kind: 'observation' } };
+const eligible = (value, time = new Date().toISOString()) => ({ value, time, source: 'NOAA Portland station 8418150; ft MLLW', kind: 'observation', sourceTime: time, locationId: 'portland-8418150', sourceRole: 'observation', sourceId: 'NOAA-COOPS-8418150', freshness: 'current', maturity: 'scientifically_qualified_observation', maxAgeMinutes: 120 });
+const water = { waterObserved: eligible(12) };
 
 test('scheduled threshold push sends for app-only preference and stores crossing state', async () => {
   const DB = fakeDb(), env = { ...await vapidPair(), DB }, before = globalThis.fetch;
@@ -90,12 +91,20 @@ test('email-only or invalid preferences never cause an app push', async () => {
   assert.equal(DB.calls.some(call => call.sql.includes('INSERT INTO alert_state')), false);
 });
 
+test('threshold evaluation fails closed for missing, stale, future, or research-only metadata', async () => {
+  const DB = fakeDb(), base = eligible(12), now = Math.floor(Date.now() / 1000);
+  assert.equal((await evaluatePushThresholds({ DB }, { waterObserved: { ...base, sourceRole: 'research_only' } }, now)).attempted, 0);
+  assert.equal((await evaluatePushThresholds({ DB }, { waterObserved: { ...base, freshness: 'stale' } }, now)).attempted, 0);
+  assert.equal((await evaluatePushThresholds({ DB }, { waterObserved: { ...base, sourceTime: new Date(Date.now() + 3600000).toISOString() } }, now)).attempted, 0);
+  assert.equal((await evaluatePushThresholds({ DB }, { waterObserved: { ...base, sourceId: '' } }, now)).attempted, 0);
+});
+
 test('a downward temperature threshold uses the inclusive boundary', async () => {
   const DB = fakeDb([{ id: ID, endpoint: validSubscription.endpoint, p256dh: validSubscription.keys.p256dh, auth: validSubscription.keys.auth, prefs_json: prefs({ metrics: ['tempLow'] }) }]);
   const before = globalThis.fetch; let calls = 0;
   globalThis.fetch = async () => { calls++; return new Response(null, { status: 201 }); };
   try {
-    const result = await evaluatePushThresholds({ ...await vapidPair(), DB }, { tempLow: { value: 32, time: '2026-10-14T12:00:00.000Z', source: 'NWS KPWM; °F', kind: 'observation' } }, 1_800_000_000);
+    const result = await evaluatePushThresholds({ ...await vapidPair(), DB }, { tempLow: { ...eligible(32), source: 'NWS KPWM; °F', locationId: 'portland-kpwm', sourceId: 'NWS-KPWM' } }, Math.floor(Date.now() / 1000));
     assert.equal(result.sent, 1);
     assert.equal(calls, 1);
   } finally { globalThis.fetch = before; }

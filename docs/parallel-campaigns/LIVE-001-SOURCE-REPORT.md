@@ -83,9 +83,9 @@ in [`neracoos-nomogram-and-une-licensing-2026-12-12.md`](evidence/neracoos-nomog
 Private Drive copies of the newly acquired archives (each under 20 MiB) were
 verified on upload:
 
-- [catalog archive](https://drive.google.com/file/d/1Oz3Ol2Q-v7wv1sgaaH2Xpl3cHaMXRc_4/view)
-- [qualification archive](https://drive.google.com/file/d/1EmkbGAO9RQZJi4DSApKZDWS7in-AZiod/view)
-- [nomogram and UNE licensing record](https://docs.google.com/document/d/18lGRVV_9OyTm4CwfztCk1dmviuNkT0ba/edit)
+- catalog archive: private access-controlled research record (provider URL intentionally omitted)
+- qualification archive: private access-controlled research record (provider URL intentionally omitted)
+- nomogram and UNE licensing record: private access-controlled research record (provider URL intentionally omitted)
 
 ## Implemented reusable handoff
 

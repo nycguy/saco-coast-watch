@@ -2,6 +2,7 @@ import { handlePushApi, pushConfiguration } from './push-http.mjs';
 import { readCronStatus, recordCron } from './cron-health.mjs';
 import { processCoastalPushEvents } from './coastal-push-events.mjs';
 import { evaluatePushThresholds } from './push-threshold-checks.mjs';
+import { measurementEligibility } from './notification-contract.mjs';
 import { decideAlert } from './threshold-state.mjs';
 import { THRESHOLD_SPECS, normalizeThresholdPreferences } from './threshold-preferences.mjs';
 import { linkDeviceThresholdSubscriber } from './push-device-store.mjs';
@@ -106,8 +107,9 @@ function utcObservation(ts) {
   // NOAA CO-OPS data requests use GMT; NOAA's JSON timestamps have no timezone suffix.
   return Date.parse(ts.replace(" ","T").replace(/(?:Z|\+\d\d:\d\d)?$/,"Z"));
 }
-function sourceValue(metric,value,timeMs,source,kind="observation") {
-  return {metric,value,time:new Date(timeMs).toISOString(),ageMinutes:Math.round((Date.now()-timeMs)/60000),source,kind};
+function sourceValue(metric,value,timeMs,source,kind="observation",metadata={}) {
+  const sourceTimeMs=metadata.sourceTimeMs??Date.now();
+  return {metric,value,time:new Date(timeMs).toISOString(),sourceTime:new Date(sourceTimeMs).toISOString(),ageMinutes:Math.round((Date.now()-timeMs)/60000),source,kind,locationId:metadata.locationId||null,sourceRole:metadata.sourceRole||null,sourceId:metadata.sourceId||null,freshness:"current",maturity:metadata.maturity||"unknown",maxAgeMinutes:metadata.maxAgeMinutes??20};
 }
 async function sourceObservedWater() {
   const p=new URLSearchParams({station:"8418150",product:"water_level",date:"recent",datum:"MLLW",units:"english",time_zone:"gmt",format:"json",application:"saco-coast-watch"});
@@ -120,7 +122,7 @@ async function sourceObservedWater() {
   if(!points.length)throw Error("No valid water observations");
   const latest=points[0];
   if(Math.abs(Date.now()-latest.timeMs)>45*60000)throw Error("Latest water observation is stale");
-  return sourceValue("waterObserved",latest.value,latest.timeMs,"NOAA Portland station 8418150; ft MLLW");
+  return sourceValue("waterObserved",latest.value,latest.timeMs,"NOAA Portland station 8418150; ft MLLW","observation",{locationId:"portland-8418150",sourceRole:"observation",sourceId:"NOAA-COOPS-8418150",maturity:"scientifically_qualified_observation",maxAgeMinutes:45});
 }
 async function sourceForecastWater() {
   const day=ms=>new Date(ms).toISOString().slice(0,10).replaceAll("-","");
@@ -134,7 +136,7 @@ async function sourceForecastWater() {
   const upcoming=rows.map(r=>({timeMs:utcObservation(r.t||r.time),value:Number(r.v??r.value)})).filter(r=>Number.isFinite(r.timeMs)&&r.timeMs>=start&&r.timeMs<=end&&Number.isFinite(r.value)&&r.value>=-20&&r.value<=35).sort((a,b)=>b.value-a.value);
   if(!upcoming.length)throw Error("No usable 72-hour model guidance (not a tide prediction)");
   const peak=upcoming[0];
-  return sourceValue("waterForecastPeak72h",peak.value,peak.timeMs,"NOAA Portland station 8418150; ft MLLW","model forecast peak, next 72 hours");
+  return sourceValue("waterForecastPeak72h",peak.value,peak.timeMs,"NOAA Portland station 8418150; ft MLLW","model forecast peak, next 72 hours",{locationId:"portland-8418150",sourceRole:"official_forecast",sourceId:"NOAA-COOPS-8418150-OFS",maturity:"official_operational_forecast",maxAgeMinutes:120});
 }
 async function sourceBuoy() {
   const res=await dataFetch("https://www.ndbc.noaa.gov/data/realtime2/44007.txt");
@@ -153,8 +155,8 @@ async function sourceBuoy() {
     if(!Number.isFinite(timeMs)||Math.abs(Date.now()-timeMs)>90*60000)continue;
     const wspd=Number(record.WSPD),gust=Number(record.GST);
     const mph=ms=>Math.round(ms*2.2369362921*10)/10;
-    if(wspd>=0&&wspd<90)results.push(sourceValue("wind",mph(wspd),timeMs,"NOAA/NDBC buoy 44007; mph"));
-    if(gust>=0&&gust<90)results.push(sourceValue("gust",mph(gust),timeMs,"NOAA/NDBC buoy 44007; mph"));
+    if(wspd>=0&&wspd<90)results.push(sourceValue("wind",mph(wspd),timeMs,"NOAA/NDBC buoy 44007; mph","observation",{locationId:"offshore-44007",sourceRole:"observation",sourceId:"NOAA-NDBC-44007",maturity:"scientifically_qualified_observation",maxAgeMinutes:90}));
+    if(gust>=0&&gust<90)results.push(sourceValue("gust",mph(gust),timeMs,"NOAA/NDBC buoy 44007; mph","observation",{locationId:"offshore-44007",sourceRole:"observation",sourceId:"NOAA-NDBC-44007",maturity:"scientifically_qualified_observation",maxAgeMinutes:90}));
     if(results.length)return results;
   }
   throw Error("No fresh valid buoy wind observations");
@@ -165,7 +167,14 @@ async function sourceAirTemp() {
   const p=(await res.json()).properties||{};
   const timeMs=Date.parse(p.timestamp),c=p.temperature?.value;
   if(!Number.isFinite(timeMs)||Math.abs(Date.now()-timeMs)>90*60000||typeof c!=="number"||!Number.isFinite(c))throw Error("Latest airport air temperature is missing or stale");
-  return sourceValue("airTemp",Math.round((c*9/5+32)*10)/10,timeMs,"NWS Portland Jetport KPWM; °F (not beach temperature)");
+  return sourceValue("airTemp",Math.round((c*9/5+32)*10)/10,timeMs,"NWS Portland Jetport KPWM; °F (not beach temperature)","observation",{locationId:"portland-kpwm",sourceRole:"observation",sourceId:"NWS-KPWM",maturity:"scientifically_qualified_observation",maxAgeMinutes:90});
+}
+
+function eligibleMeasurement(reading, now=Date.now()) {
+  return measurementEligibility(reading, {
+    now,
+    maxAgeMinutes: Number.isFinite(reading?.maxAgeMinutes) ? reading.maxAgeMinutes : 20,
+  }).eligible;
 }
 async function pilotData() {
   // Read-only diagnostic; never sends email or activates a coastal alert.
@@ -564,7 +573,7 @@ async function runLiveEmailChecks(e,loadMeasurements){
     for(const [metric,label,unit] of ALERTS){
      if(sent>=8||daily>=60)break;
      const requested=preferences.metrics?.[metric],m=measurements[metric];
-     if(!requested?.enabled||!m||!Number.isFinite(m.value))continue;
+     if(!requested?.enabled||!m||!Number.isFinite(m.value)||!eligibleMeasurement(m, t*1000))continue;
      const old=await e.DB.prepare("SELECT active,last_sent FROM alert_state WHERE subscriber_id=? AND channel='email' AND metric=?").bind(sub.id,metric).first();
      const previous=old?{active:old.active,lastSent:old.last_sent}:null;
      const decision=decideAlert(previous,m.value,requested.threshold,metric,stamp());

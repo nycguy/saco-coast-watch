@@ -1,4 +1,4 @@
-/* SacoCast Campaign VI push boundary for the coastal-intelligence-platform namespace.
+/* SacoCast Campaign VII push boundary for the coastal-intelligence-platform namespace.
  * No offline coastal-data cache is used. */
 'use strict';
 

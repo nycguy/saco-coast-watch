@@ -18,7 +18,7 @@ class Campaign6PwaTests(unittest.TestCase):
         self.assertIn('apple-touch-icon', html)
         self.assertEqual(manifest["id"], "./")
         self.assertEqual(manifest["display"], "standalone")
-        self.assertEqual(manifest["short_name"], "SacoCast")
+        self.assertEqual(manifest["short_name"], "SacoCast Review")
         self.assertEqual({icon["sizes"] for icon in manifest["icons"]}, {"192x192", "512x512"})
         self.assertTrue(any(icon["purpose"] == "maskable" for icon in manifest["icons"]))
 

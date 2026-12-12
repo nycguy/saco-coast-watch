@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SacoCast Terrain Research Explorer</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; --ink:#17324d; --muted:#52677b; --line:#d9e2ea; --accent:#1167a8; }
+    body { margin:0; background:#f4f7fa; color:var(--ink); }
+    main { max-width:1100px; margin:auto; padding:1rem; }
+    header, section { background:white; border:1px solid var(--line); border-radius:12px; padding:1rem; margin-bottom:1rem; box-shadow:0 1px 3px #17324d12; }
+    h1 { margin:.1rem 0 .35rem; font-size:clamp(1.35rem,4vw,2rem); }
+    h2 { font-size:1.1rem; margin:.1rem 0 .7rem; }
+    p { line-height:1.45; }
+    .notice { border-left:4px solid #d27b00; background:#fff8ea; padding:.65rem .8rem; color:#573900; }
+    .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:.7rem; align-items:end; }
+    label { display:grid; gap:.3rem; font-weight:650; }
+    input, select, button { min-height:2.7rem; border:1px solid #9eb2c4; border-radius:7px; padding:.45rem .6rem; font:inherit; }
+    button { background:var(--accent); color:white; cursor:pointer; font-weight:700; }
+    button[aria-pressed="true"] { background:#073d68; }
+    .metric-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.65rem; margin-top:.8rem; }
+    .metric { background:#edf5fb; border-radius:8px; padding:.7rem; }
+    .metric strong { display:block; font-size:1.2rem; }
+    .table-wrap { overflow:auto; }
+    table { width:100%; border-collapse:collapse; font-size:.92rem; }
+    th, td { padding:.5rem; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; }
+    th { background:#f0f4f7; }
+    .status { color:var(--muted); font-size:.9rem; }
+    @media (max-width:480px) { main { padding:.6rem; } header, section { padding:.8rem; } th, td { padding:.4rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>SacoCast Terrain Research Explorer</h1>
+    <p>Isolated research prototype using the bounded public road-centerline profiles and hypothetical static connectivity summaries produced in this checkpoint.</p>
+    <p class="notice"><strong>Research only.</strong> Elevations are terrain samples labelled NAVD88. Scenarios are hypothetical static surfaces, not forecasts, warnings, road closures, or property-flooding determinations.</p>
+  </header>
+  <section aria-labelledby="scenario-heading">
+    <h2 id="scenario-heading">Hypothetical NAVD88 scenario</h2>
+    <div class="controls" id="scenario-controls"></div>
+    <div class="metric-grid" id="scenario-metrics" aria-live="polite"></div>
+  </section>
+  <section aria-labelledby="road-heading">
+    <h2 id="road-heading">Road elevation explorer</h2>
+    <div class="controls">
+      <label>Search road or town <input id="road-search" type="search" placeholder="Camp Ellis, Grand Avenue…"></label>
+      <label>Road profile <select id="road-select"><option>Loading…</option></select></label>
+    </div>
+    <div class="metric-grid" id="road-metrics" aria-live="polite"></div>
+    <p class="status" id="road-status"></p>
+    <div class="table-wrap"><table><thead><tr><th>Road</th><th>Town</th><th>Minimum terrain (m NAVD88)</th><th>Range (m)</th><th>Samples</th></tr></thead><tbody id="road-table"></tbody></table></div>
+  </section>
+  <p class="status" id="load-status">Loading actual derived research outputs…</p>
+</main>
+<script>
+  const roadSearch = document.querySelector('#road-search');
+  const roadSelect = document.querySelector('#road-select');
+  const roadTable = document.querySelector('#road-table');
+  const roadMetrics = document.querySelector('#road-metrics');
+  const roadStatus = document.querySelector('#road-status');
+  const scenarioControls = document.querySelector('#scenario-controls');
+  const scenarioMetrics = document.querySelector('#scenario-metrics');
+  const loadStatus = document.querySelector('#load-status');
+  let roads = [], scenarios = [];
+  const fmt = (v, digits=2) => Number.isFinite(Number(v)) ? Number(v).toFixed(digits) : 'not available';
+  function metric(label, value) { return `<div class="metric"><span>${label}</span><strong>${value}</strong></div>`; }
+  function renderScenario(row) {
+    scenarioMetrics.innerHTML = [
+      metric('Hypothetical water surface', `${fmt(row.water_level_m_navd88, 1)} m NAVD88`),
+      metric('Connected land area', `${fmt(row.connected_land_area_km2_at_10m_grid, 3)} km²`),
+      metric('Disconnected low cells', row.disconnected_low_land_cell_count.toLocaleString()),
+      metric('Maximum static land depth', `${fmt(row.maximum_static_land_depth_m, 2)} m`)
+    ].join('');
+  }
+  function filteredRoads() {
+    const q = roadSearch.value.trim().toLowerCase();
+    return roads.filter(r => !q || `${r.road_name} ${r.town}`.toLowerCase().includes(q));
+  }
+  function renderRoads() {
+    const filtered = filteredRoads();
+    roadSelect.innerHTML = filtered.length ? filtered.map((r,i) => `<option value="${i}">${r.road_name || 'Unnamed'}${r.town ? `, ${r.town}` : ''}</option>`).join('') : '<option>No matching profiles</option>';
+    roadTable.innerHTML = filtered.slice(0,100).map(r => `<tr><td>${r.road_name || 'Unnamed'}</td><td>${r.town || 'not specified'}</td><td>${fmt(r.minimum_elevation_m_navd88)}</td><td>${fmt(r.elevation_range_m)}</td><td>${r.valid_sample_count}</td></tr>`).join('');
+    roadStatus.textContent = `${filtered.length.toLocaleString()} matching profiles; table limited to 100 rows.`;
+    const selected = filtered[0];
+    roadMetrics.innerHTML = selected ? [metric('Selected minimum', `${fmt(selected.minimum_elevation_m_navd88)} m`), metric('Selected maximum', `${fmt(selected.maximum_elevation_m_navd88)} m`), metric('Local-minimum candidates', selected.local_minimum_sample_indices.length.toLocaleString())].join('') : '';
+  }
+  async function load() {
+    try {
+      const [roadResponse, scenarioResponse] = await Promise.all([
+        fetch('../processed/roads/road_elevation_profiles.json'),
+        fetch('../processed/scenarios/scenario-summary.json')
+      ]);
+      if (!roadResponse.ok || !scenarioResponse.ok) throw new Error('Derived research files could not be loaded');
+      roads = (await roadResponse.json()).profiles || [];
+      scenarios = (await scenarioResponse.json()).scenarios || [];
+      scenarioControls.innerHTML = scenarios.map((row,i) => `<button type="button" data-index="${i}" aria-pressed="${i === 0}">${fmt(row.water_level_m_navd88,1)} m NAVD88</button>`).join('');
+      scenarioControls.querySelectorAll('button').forEach(button => button.addEventListener('click', () => { scenarioControls.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed','false')); button.setAttribute('aria-pressed','true'); renderScenario(scenarios[Number(button.dataset.index)]); }));
+      renderScenario(scenarios[0]); renderRoads(); loadStatus.textContent = `Loaded ${roads.length.toLocaleString()} actual road profiles and ${scenarios.length} derived scenarios.`;
+    } catch (error) { loadStatus.textContent = `Unable to load research outputs: ${error.message}`; }
+  }
+  roadSearch.addEventListener('input', renderRoads);
+  roadSelect.addEventListener('change', () => { const selected = filteredRoads()[Number(roadSelect.value)]; if (selected) roadMetrics.innerHTML = [metric('Selected minimum', `${fmt(selected.minimum_elevation_m_navd88)} m`), metric('Selected maximum', `${fmt(selected.maximum_elevation_m_navd88)} m`), metric('Local-minimum candidates', selected.local_minimum_sample_indices.length.toLocaleString())].join(''); });
+  load();
+</script>
+</body>
+</html>

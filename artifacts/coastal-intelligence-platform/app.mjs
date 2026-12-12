@@ -113,7 +113,8 @@ function renderHistoricalExport() {
   const manifest = state.datasets['data/historical-export-manifest.json']; const exportMeta = manifest?.export;
   const available = Boolean(exportMeta && state.datasets['data/historical-provenance.json']);
   $('historicalExportStatus').textContent = available ? 'Available' : 'Unavailable'; $('historicalExportStatus').className = 'badge ' + (available ? 'ok' : 'unavailable');
-  $('historicalExportSummary').textContent = available ? exportMeta.row_count.toLocaleString() + ' rows · ' + Math.round(exportMeta.bytes / 1024 / 1024) + ' MiB compressed · gzip CSV · SHA-256 ' + exportMeta.sha256.slice(0, 16) + '…' : 'No verified export metadata is published.';
+  const stats = state.datasets['data/historical-statistics.json']; const coverage = state.datasets['data/historical-catalog.json']?.coverage;
+  $('historicalExportSummary').textContent = available ? exportMeta.row_count.toLocaleString() + ' rows · ' + Math.round(exportMeta.bytes / 1024 / 1024) + ' MiB compressed · gzip CSV · Portland ' + Number(coverage?.qualified_observation_count || 0).toLocaleString() + ' qualified · Camp Ellis ' + Number(stats?.camp_ellis?.unique_timestamp_count || 0).toLocaleString() + ' unique · NDBC ' + Number(stats?.ndbc?.valid_wave_record_count || 0).toLocaleString() + ' wave records · SHA-256 ' + exportMeta.sha256.slice(0, 16) + '…' : 'No verified export metadata is published.';
   $('historicalExportLink').hidden = !available; $('historicalProvenanceLink').hidden = !available;
   $('historicalExportSources').textContent = available && manifest.restricted_une_included === false ? 'NOAA Portland, USGS Camp Ellis, and eligible NDBC observations are retained with source roles, quality state, units, and vertical references. Restricted UNE records are not included pending reuse authorization.' : 'Export provenance is unavailable; restricted UNE records are never published by this product.';
 }

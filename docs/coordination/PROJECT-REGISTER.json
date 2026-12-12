@@ -751,15 +751,40 @@
       "id": "FCST-002",
       "owner_environment": "Codex",
       "assignment": "Authorized bounded prospective forecast collection",
-      "status": "ready_not_dispatched",
+      "status": "checkpoint_completed_partial_scope",
       "branch": "research/coastal-prospective-capture",
-      "observed_head": "f2068a4befe93a0ba1c47f06830f70c99ba73cce",
-      "evidence": "docs/forecast-verification/FCST-002-ASSIGNMENT.md",
+      "observed_head": "5c8e3fbc4032f04f9196ca49f7dfd03d306e12a9",
+      "evidence": "docs/forecast-verification/FCST-002-OWNER-REPORT.md",
       "depends_on": [
         "FCST-001",
         "INFRA-004"
       ],
-      "next": "Execute actual bounded capture and qualify isolated zero-cost research scheduling; do not change production. Owner approval recorded."
+      "next": "Recurring six-hour execution remains blocked by GitHub branch-only workflow registration. Retain the verified manual/local path; obtain a separate owner-approved free/private runner decision before any recurring schedule. No production changes.",
+      "results": {
+        "actual_capture": true,
+        "collection_id": "fcst-002-20261212T135720Z",
+        "issued_forecast_runs": 2,
+        "observations": 139,
+        "candidate_pairs": 278,
+        "eligible_pairs": 0,
+        "raw_bytes": 260403,
+        "normalized_bytes": 207898,
+        "private_bundle_bytes": 33725,
+        "private_bundle_sha256": "d72d824958a969a8eaff2dc676c1c2183e528e1524106d2c0cb20311c31e6880",
+        "private_retrieval_checksum_verified": true,
+        "private_storage_owner_only": true,
+        "focused_tests_passed": 17,
+        "python_regression_tests_passed": 325,
+        "remote_workflow_dispatch": "404_not_registered_from_default_branch",
+        "recurring_cost_added": false,
+        "production_state_changed": false,
+        "accuracy_claim": false
+      },
+      "blockers": [
+        "GitHub Actions manual dispatch of the branch-only workflow returned 404 because workflow registration is sourced from the default branch.",
+        "No recurring six-hour schedule was activated; adding one to main or changing production schedules is prohibited.",
+        "No compatible Camp Ellis/GYX forecast and independent observation pair exists in this initial capture; no forecast skill claim is supported."
+      ]
     }
   ],
   "last_reconciliation": "2026-12-12",

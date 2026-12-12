@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "assignment_id": "SCI-001",
+  "status": "checkpoint_completed_partial_scope",
+  "study_area": {
+    "crs": "EPSG:26919",
+    "primary_aoi_area_m2": 2446638.902,
+    "computational_domain_area_m2": 113581003.393
+  },
+  "sources": [
+    {
+      "id": "NOAA-NCEI-W00449",
+      "provider": "NOAA NCEI NOS Hydrographic Survey",
+      "survey_url": "https://www.ngdc.noaa.gov/nos/W00001-W02000/W00449.html",
+      "data_url": "https://data.ngdc.noaa.gov/platforms/ocean/nos/coast/W00001-W02000/W00449/BAG/W00449_MB_1m_MLLW_1of1.bag",
+      "sublocality": "Saco River",
+      "survey_start": "2016-05-19",
+      "survey_end": "2016-05-26",
+      "native_resolution_m": 1,
+      "horizontal_reference": "NAD83 / UTM 19N",
+      "vertical_reference": "MLLW depth",
+      "survey_tide_station": "8418150 Portland, Maine",
+      "source_qualification": "actual surveyed BAG; partial local coverage",
+      "raw_file": "W00449_MB_1m_MLLW_1of1.bag",
+      "raw_sha256": "88afea489b707f29df330b000acbc4db96abccde4aad02e610d8d8238f155fbd"
+    },
+    {
+      "id": "NOAA-NCEI-H12726",
+      "provider": "NOAA NCEI NOS Hydrographic Survey",
+      "survey_url": "https://www.ngdc.noaa.gov/nos/H12001-H14000/H12726.html",
+      "data_url": "https://data.ngdc.noaa.gov/platforms/ocean/nos/coast/H12001-H14000/H12726/BAG/H12726_MB_4m_MLLW_combined.bag",
+      "sublocality": "Taylor Reef to Woody Island, Gulf of Maine",
+      "survey_start": "2015-01-06",
+      "survey_end": "2015-02-05",
+      "native_resolution_m": 4,
+      "horizontal_reference": "NAD83 / UTM 19",
+      "vertical_reference": "MLLW",
+      "survey_tide_station": "8418150 Portland, Maine",
+      "source_qualification": "actual surveyed BAG; offshore partial coverage",
+      "raw_file": "H12726_MB_4m_MLLW_combined.bag",
+      "raw_sha256": "463e3508aabd411f879f6dd26627f05b128f430614d2f1280afea49015b9a0fe"
+    },
+    {
+      "id": "USACE-ME-60-SAC-20210721-CS-032",
+      "provider": "USACE New England District",
+      "source_url": "https://www.nae.usace.army.mil/Portals/74/docs/Navigation/ME/SAC/ME_60_SAC_20210721_CS_032.PDF",
+      "survey_date": "2021-07",
+      "native_vertical_reference": "MLLW",
+      "native_horizontal_reference": "Maine West, NAD83",
+      "observed_method": "RTK GPS tides and multibeam",
+      "qualification": "authoritative candidate river-navigation survey; raw XYZ and control metadata not retrieved in this execution",
+      "blocker": "NAE page HTTP 403 and eHydro spatial service timeout/503 prevented reproducible raw-file retrieval"
+    },
+    {
+      "id": "USGS-CAMP-ELLIS-432742070225401",
+      "provider": "USGS NWIS",
+      "source_url": "https://waterdata.usgs.gov/monitoring-location/USGS-432742070225401",
+      "parameter": "00065",
+      "native_reference": "Feet above NAVD88, radar",
+      "qualification": "native observation context; sensor-zero tie unresolved"
+    },
+    {
+      "id": "NOAA-COOPS-8418606",
+      "provider": "NOAA CO-OPS",
+      "source_url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8418606.json?expand=datums,benchmarks,products",
+      "qualification": "Camp Ellis tidal datum and benchmark context; published benchmark elevations absent in current response"
+    },
+    {
+      "id": "NOAA-NCEI-BAG-IMAGE-SERVICE",
+      "provider": "NOAA NCEI",
+      "source_url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/bag_bathymetry/ImageServer",
+      "qualification": "catalog and screening source only; service export is not promoted to surveyed coverage"
+    }
+  ],
+  "release_gates": {
+    "continuous_local_bathymetry": false,
+    "common_vertical_reference": false,
+    "independent_dynamic_validation": false,
+    "actual_dynamic_model_run_authorized": false
+  }
+}

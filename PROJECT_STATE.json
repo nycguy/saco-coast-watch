@@ -3,8 +3,8 @@
   "framework_version": "1.0.0",
   "repository": "nycguy/saco-coast-watch",
   "branch": "implementation/coastal-platform-campaign-6",
-  "code_sha": "789f654",
-  "status": "campaign_6_checkpoint_completed_partial_scope",
+  "code_sha": "572475b",
+  "status": "campaign_6_final_engineering_checkpoint_partial_scope",
   "acceptance": [
     "P0 independent delivery verified on exact published revision and browser-facing URL",
     "Keep scheduled health checks without a pre-publish code-push race",
@@ -48,7 +48,8 @@
     "2026-12-10: Final bounded-fetch CI 48673244459 passed source acquisition, publication, authoritative integrity, full code/browser checks and skipped Pages. Current production 46 assets and real desktop/mobile dialogs/forecasts/EastCast reverified after 21h; isolated discovery-failure browser validated all eight actual Pages fallback checksums, correctly labelled degraded/older. No production notification was sent.",
     "2026-12-12 ENG-007: Campaign VI online-first PWA implementation checkpoint passed 349 Python tests, 265 Node tests, 50-dataset offline artifact verification, syntax/diff checks and repository-managed Chromium smoke at 320/375/390/430/768/1440 widths. Physical iPhone and notification backend remain gated; production unchanged.",
     "2026-12-12 ENG-007 resume: Eastern Time display contract pinned human-facing platform and threshold notification times to America/New_York with EST/EDT, covering winter/summer, DST boundaries, date rollover, invalid values and timezone override; raw UTC records unchanged.",
-    "2026-12-12 ENG-007 resume: 352 Python and 271 Node tests passed, including bounded NOTIFY-003 metadata eligibility, GIS candidate-resident manifest checks, offline 50-dataset artifact assembly, syntax checks and repository-managed Chromium PWA smoke at 320/375/390/430/768/1440 widths. Production unchanged."
+    "2026-12-12 ENG-007 resume: 352 Python and 271 Node tests passed, including bounded NOTIFY-003 metadata eligibility, GIS candidate-resident manifest checks, offline 50-dataset artifact assembly, syntax checks and repository-managed Chromium PWA smoke at 320/375/390/430/768/1440 widths. Production unchanged.",
+    "2026-12-12 ENG-007 final engineering: 354 Python and 271 Node tests passed; immutable Actions references, local EastCast Leaflet assets, Eastern notification-history display, bounded Ferry HLS retry/source isolation, independent 50-dataset artifact qualification, EastCast/browser regression, accessibility and responsive smoke passed. Legacy main-app remote basemap map_smoke remains network-limited; Campaign VI vector-first atlas smoke passed."
   ],
   "deployment": {
     "status": "verified_pages_data_monitoring_and_resource_controls",
@@ -117,21 +118,21 @@
   },
   "campaign_6": {
     "base_checkpoint": "80a76641e1cfbc190c1d14704b51acd1d4478352",
-    "implementation_checkpoint": "789f654",
-    "owner_report_commit": "5eed62b",
-    "python_tests": 352,
+    "implementation_checkpoint": "572475b",
+    "owner_report_commit": "572475b",
+    "python_tests": 354,
     "node_tests": 271,
     "artifact_dataset_count": 50,
-    "browser_smoke": "passed_with_explicit_repository_managed_chromium_emulation_only; Eastern Time display contract covered by unit tests",
+    "browser_smoke": "Campaign VI PWA and EastCast plus responsive/accessibility, weather, tide, Camp Ellis, coastal intelligence, push UI and location/marine checks passed with explicit repository-managed Chromium; legacy main-app remote tile smoke is network-limited",
     "eastern_time_display": "qualified America/New_York with EST/EDT labels; raw UTC preserved",
     "notification_backend": "NOTIFY-003 bounded metadata/freshness/maturity contract qualified locally; no enrollment, secret, D1, Worker or push mutation",
-    "gis_reproducibility": "candidate-resident products checked; one road-profile checksum mismatch, seven branch-resident artifacts absent, exact private AOI source materialization blocked",
-    "independent_qa": "QA-001 consumed at 885340b1a93e35599d052283d6334b180b29f1e7; release_blocked findings preserved",
+    "gis_reproducibility": "candidate-resident products checked; 19 exact matches, one road-profile checksum mismatch, seven branch-resident artifacts absent, exact private AOI source materialization blocked by signed-storage network transport",
+    "independent_qa": "QA-001 original report consumed at 885340b1a93e35599d052283d6334b180b29f1e7 with release_blocked findings preserved; Campaign VI applicability reconciliation and artifact qualification added",
     "physical_iphone": false,
     "production_state_changed": false,
     "recurring_cost_added": false,
     "release_readiness": "not_ready",
-    "next_action": "Owner review of the integrated handoff; independently close QA-001, exact GIS AOI materialization, OPS-001 and named physical-device gates before any separately authorized release. Do not merge or deploy."
+    "next_action": "Owner review of the consolidated release-readiness report; independently close QA-001 applicability, exact GIS AOI materialization, OPS-001 and named physical-device gates before any separately authorized release. Do not merge or deploy."
   },
   "results_document": "docs/campaign-6/OWNER-REPORT.md"
 }

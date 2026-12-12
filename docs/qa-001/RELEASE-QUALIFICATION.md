@@ -4,7 +4,7 @@ QA-001 is an independent, executable release-quality gate for the next-generatio
 
 ## Baseline and reviewed inputs
 
-The qualification branch is `research/coastal-platform-release-qualification` with harness commit `885340b1a93e35599d052283d6334b180b29f1e7` and final remote checkpoint `9d545e8eb5fb57aff2939f3bd84a333a4ddaaabf`. The session refreshed the coordination register on `ops/project-coordination`, read the QA-001 and ENG-006 assignments, and reviewed these actual branch heads:
+The qualification branch is `research/coastal-platform-release-qualification` with harness commit `885340b1a93e35599d052283d6334b180b29f1e7` and final state checkpoint `315864ff4f0930b9118bf7e591fffe7eb6abd556`. The session refreshed the coordination register on `ops/project-coordination`, read the QA-001 and ENG-006 assignments, and reviewed these actual branch heads:
 
 | Input | Branch | Observed head | Qualification conclusion |
 | --- | --- | --- | --- |

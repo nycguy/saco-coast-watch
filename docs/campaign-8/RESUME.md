@@ -3,6 +3,7 @@
 Branch: `implementation/coastal-platform-campaign-8`  
 Baseline: `bc9aafd6f2209559595533931f728120e2d6bc1c`  
 SCI-002 handoff: `71180294d32fba2334d637ac956296ea2e8b0f03`
+SCI-002 Extension II: `c15348a97ae20ce9b26c8fe467e16b3ea2401650`
 
 ## Completed in this checkpoint
 
@@ -19,12 +20,20 @@ SCI-002 handoff: `71180294d32fba2334d637ac956296ea2e8b0f03`
 - Full validation reached the known legacy remote-tile gate (0/18 loaded,
   blankFraction 0.9871); the configured HTTPS preview returned
   `ERR_TUNNEL_CONNECTION_FAILED`.
+- Targeted continuation materialized the exact 27-entry GIS-005 compact
+  package from `b86a0fd89142a7ca03838d08fc97792d49741586`; all hashes and the
+  upstream 3-test suite passed, and the stale road CSV was corrected.
+- Code checkpoint `ed746c153f3d93b8594730ff8cc6f755a7936b3f` built and qualified
+  candidate `sacocast-campaign8-ed746c153f3d`; 361 Python tests passed and the
+  exact-candidate research smoke passed at 390/1440 CSS px.
 
 ## Open gates
 
 HTTPS preview rendering, owner review, physical iPhone Safari/Home Screen/
-VoiceOver, QA applicability acceptance, SCI-002 scientific maturity, OPS-001,
-NOTIFY-004/005 and any production authorization remain open.
+VoiceOver, SCI-002 scientific maturity, OPS-001, NOTIFY-004/005 and any
+production authorization remain open. The hosting decision is recorded in
+`docs/campaign-8/HOSTING-DECISION.md`; no repeated tunnel attempts are planned
+without changed runtime evidence.
 
 ## Next action
 

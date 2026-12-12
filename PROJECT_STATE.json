@@ -2,9 +2,9 @@
   "schema_version": 1,
   "framework_version": "1.0.0",
   "repository": "nycguy/saco-coast-watch",
-  "branch": "implementation/coastal-platform-campaign-4",
-  "code_sha": "a0fe0f4dddbef3f291e95e9864f56ee6e7d2a543",
-  "status": "campaign_4_development_only",
+  "branch": "research/coastal-prospective-capture",
+  "code_sha": "601b4a7",
+  "status": "fcst_002_checkpoint_completed_partial_scope",
   "acceptance": [
     "P0 independent delivery verified on exact published revision and browser-facing URL",
     "Keep scheduled health checks without a pre-publish code-push race",
@@ -45,7 +45,10 @@
     "2026-12-10 resume: Fixed false missing-opportunity counts from sample-second jitter by aligning with actual UTC cron targets. Identical preserved observations cover 127/127 expected windows; initial partial windows remain explicit, failed/cancelled/missing later windows still count, original cohort start unchanged. Python 194, Node 248, complete pinned Chromium/artifact/workflow validation and unmocked live desktop/mobile checks passed.",
     "2026-12-10 23:22:54Z: Corrected production assessment persisted 128/128 eligible UTC cron windows at 21.37h, zero failed health samples, original cohort start retained. Accounting-only CI 48671670239 and health 48671773861 passed without Pages deployment.",
     "2026-12-10: Operational Git reads bounded to depth one to avoid repeated delivery-history downloads. Full Python 194, Node 248, syntax/workflow/artifact and pinned desktop/mobile Chromium suite passed; non-force publication protection unchanged.",
-    "2026-12-10: Final bounded-fetch CI 48673244459 passed source acquisition, publication, authoritative integrity, full code/browser checks and skipped Pages. Current production 46 assets and real desktop/mobile dialogs/forecasts/EastCast reverified after 21h; isolated discovery-failure browser validated all eight actual Pages fallback checksums, correctly labelled degraded/older. No production notification was sent."
+    "2026-12-10: Final bounded-fetch CI 48673244459 passed source acquisition, publication, authoritative integrity, full code/browser checks and skipped Pages. Current production 46 assets and real desktop/mobile dialogs/forecasts/EastCast reverified after 21h; isolated discovery-failure browser validated all eight actual Pages fallback checksums, correctly labelled degraded/older. No production notification was sent.",
+    "2026-12-12 FCST-002: bounded runner implemented with 6-hour contract, 90-day/500-run/25 MiB normalized and 20 MiB raw caps, one retry, atomic persistence, deduplication, checksum ledger, failure stop and no-accuracy gate.",
+    "2026-12-12 FCST-002 actual capture: two NWS issued products and 139 NOAA CO-OPS observations acquired; normalized evidence checksum-verified; 278 candidate pairs explicitly rejected for incompatibility and zero eligible pairs claimed.",
+    "2026-12-12 FCST-002 private raw bundle independently retrieved and SHA-256 verified in owner-only Drive storage; no private provider identifiers published."
   ],
   "deployment": {
     "status": "verified_pages_data_monitoring_and_resource_controls",
@@ -69,9 +72,10 @@
   "blockers": [
     "Actual automatic skill activation in a fresh Codex Cloud session remains unverified",
     "Physical iPhone PWA safe-area behavior remains unverified",
-    "72-hour operational validation has not yet accumulated 72 hours of actual samples and must not be treated as passed"
+    "72-hour operational validation has not yet accumulated 72 hours of actual samples and must not be treated as passed",
+    "FCST-002 recurring six-hour schedule is not activated: GitHub scheduled workflows run from the default branch, and changing main or production schedules is prohibited; the isolated research workflow is manual-only pending a separate free/private runner decision"
   ],
-  "next_action": "Automatic refresh, history capture and monitoring continue independently of Codex. At or after 2026-12-13T02:00:52Z inspect ops-validation/operational-validation.json assessment, workflow_metrics, cohort_history and source limitations against all acceptance targets; do not declare success before 72 actual hours or hide any failed/missing/cancelled outcomes. No routine manual refresh or Pages deployment is required. Current source, live application, routine data path and operational corrections are verified; owner report and rollback instructions are committed.",
+  "next_action": "For FCST-002, retain the manual-only research path and await an owner-approved isolated free/private runner if recurring six-hour execution is required. Do not add a schedule to main or alter production. Continue OPS-001 independently and do not declare its 72-hour acceptance early.",
   "validation": {
     "protocol": "authoritative-ref-v2",
     "status": "collecting_not_accepted",
@@ -110,5 +114,5 @@
     },
     "next_action": "Keep Campaign IV isolated; recover authorized packages, expand qualified coverage, and do not declare M7/M8 or production acceptance."
   },
-  "results_document": "docs/reliability/OWNER_REPORT.md"
+  "results_document": "docs/forecast-verification/FCST-002-OWNER-REPORT.md"
 }

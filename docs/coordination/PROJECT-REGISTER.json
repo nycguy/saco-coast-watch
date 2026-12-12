@@ -108,13 +108,36 @@
       "id": "INFRA-002",
       "owner_environment": "Codex",
       "assignment": "Large private research artifact transfer qualification",
-      "status": "completion_unverified",
+      "status": "checkpoint_completed_partial_scope",
       "depends_on": [
         "INFRA-001"
       ],
       "branch": "research/shared-data-infrastructure",
-      "next": "Recover and publish the existing session's actual qualification evidence before any repeat transfer. If none exists, document exact failure or execute only missing acceptance checks.",
-      "observed_head": "6c9a561ab7cf899469931bf743b32c178a55a7ff"
+      "next": "Provide a supported >32 MiB private-file materializer or approve the narrow restricted-egress path, then execute only the missing chunk-hash, reassembly, archive-integrity, safe-extraction and scientific-validation gates.",
+      "observed_head": "b4ca808637aee74ca625c1616354595e27db47a1",
+      "evidence": "docs/research/shared-data-infrastructure/21-INFRA-002-COMPLETION-REPORT.md",
+      "results": {
+        "metadata_objects_grounded": 6,
+        "archive_expected_size_bytes": 422154939,
+        "archive_expected_sha256": "7d30e329530339e22e6190bb7375610d576a3b8dda87785f2880af7eca1f760c",
+        "chunk_metadata_sizes_bytes": [
+          83886080,
+          83886080,
+          83886080,
+          83886080,
+          83886080,
+          2724539
+        ],
+        "byte_level_chunk_verification": false,
+        "reassembly_verified": false,
+        "scientific_contents_validated": false
+      },
+      "blockers": [
+        "80 MiB chunks exceed the supported 32 MiB executor materializer limit",
+        "Direct signed-reference materialization failed through the managed proxy and escalated path",
+        "Inline 80 MiB connector fetch closed its transport",
+        "Narrow restricted-egress change was not applied because confirmation did not complete"
+      ]
     },
     {
       "id": "DATA-003",
@@ -143,7 +166,7 @@
   ],
   "last_reconciliation": {
     "date": "2026-12-12",
-    "owner_report": "Both Work and Codex sessions ended; exact session task identities not independently observable.",
-    "observations": "Checked coordination, infrastructure, historical research, terrain and Campaign IV branch heads, private Drive metadata and relevant folder/search results. No new task-specific completion evidence located. Existing compact artifact metadata matches recorded size and SHA-256. Do not interpret missing evidence as failure."
+    "owner_report": "INFRA-002 actual assignment report published on the assigned research branch.",
+    "observations": "Six private Drive objects were metadata-grounded with durable identifiers, expected sizes and manifest checksums. The report explicitly records that byte-level chunk verification, archive reassembly, extraction and scientific validation remain incomplete; no production systems were changed."
   }
 }

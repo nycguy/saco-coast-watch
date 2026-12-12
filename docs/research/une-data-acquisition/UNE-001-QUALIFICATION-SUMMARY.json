@@ -1,0 +1,2019 @@
+{
+  "schema_version": 1,
+  "task_id": "UNE-001",
+  "generated_utc": "2026-12-12T13:18:33Z",
+  "status": "research_only_not_production_ready",
+  "archive_retrieval": {
+    "source": "DATA-003 private Drive archive",
+    "archives": [
+      {
+        "name": "package-a-une-metadata.zip",
+        "bytes": 243214,
+        "sha256": "71390085968d3c4045d9d37dfc8e28bcea9cb0debe7670b2e67050f38c736d6e",
+        "chunks": 1
+      },
+      {
+        "name": "package-b-une-wave.zip",
+        "bytes": 6912397,
+        "sha256": "b3e8bc73f0c08cf7ac32ed2ea67d3d3fab58d05f69be95dc2d42ee3275fe3113",
+        "chunks": 1
+      },
+      {
+        "name": "package-c-une-weather-radar.zip",
+        "bytes": 12096656,
+        "sha256": "2de0cd82a49c74ef00f27989c0955f3f98d86197dc4d9988cb0719ac458eeafd",
+        "chunks": 1
+      },
+      {
+        "name": "package-d-une-marsh-bluesonde.zip",
+        "bytes": 25831738,
+        "sha256": "093c11f630c7ec117f552df79505e2c41eedea271a24fe8245f957f2da6d471b",
+        "chunks": 2
+      }
+    ],
+    "all_archive_hashes_verified": true,
+    "max_chunk_bytes": 20971520,
+    "restricted_raw_data_published": false
+  },
+  "stations": {
+    "BlueSonde_GRB": {
+      "name": "Goose Rocks Beach water quality buoy",
+      "coordinates": {
+        "latitude": 43.39707,
+        "longitude": -70.40263,
+        "crs": "WGS84"
+      },
+      "deployment_location": "Off Goose Rocks Beach, Kennebunkport",
+      "instrument": "BlueSonde water quality buoy (BB1.48): temperature, conductivity/salinity, dissolved oxygen, turbidity and tryptophan",
+      "source": {
+        "kind": "bluesonde",
+        "device": "9d2d4b83-2642-4fe8-b877-289bd668ec83"
+      },
+      "coverage": {
+        "daily_files": 108,
+        "daily_rows": 10369,
+        "daily_unique_timestamps": 10369,
+        "monthly_files": 4,
+        "monthly_rows": 9409,
+        "monthly_unique_timestamps": 9409,
+        "daily_monthly_overlap": 9409,
+        "daily_only_timestamps": 960,
+        "start_utc": "2026-08-25T10:46:54Z",
+        "end_utc": "2026-12-11T04:45:21Z",
+        "median_daily_interval_seconds": 900.0,
+        "daily_gap_count_gt_1_5x_median": 3,
+        "largest_daily_gap_seconds": 1805.0
+      },
+      "variables": {
+        "bluesonde_actual_conductivity_uscm": {
+          "units": "µS/cm",
+          "description": "Actual conductivity (not corrected to 25 °C)",
+          "source": "BlueSonde 'actual conductivity'",
+          "files": 108,
+          "rows": 10369,
+          "nonmissing": 10369,
+          "missing": 0,
+          "numeric": 10369,
+          "non_numeric": 0,
+          "qc": {
+            "not_checked": 10369
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_conductivity_uscm": {
+          "units": "µS/cm",
+          "description": "Specific conductivity",
+          "source": "BlueSonde 'specific conductivity'",
+          "files": 108,
+          "rows": 10369,
+          "nonmissing": 10369,
+          "missing": 0,
+          "numeric": 10369,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 50,
+            "good": 10319
+          },
+          "qualified_flag_1": 10319,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_do_mgl": {
+          "units": "mg/L",
+          "description": "Dissolved oxygen",
+          "source": "BlueSonde 'dissolved oxygen'",
+          "files": 108,
+          "rows": 10369,
+          "nonmissing": 10369,
+          "missing": 0,
+          "numeric": 10369,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 50,
+            "good": 10319
+          },
+          "qualified_flag_1": 10319,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_do_saturation_pct": {
+          "units": "%",
+          "description": "Oxygen saturation",
+          "source": "BlueSonde 'dissolved oxygen saturation'",
+          "files": 108,
+          "rows": 10369,
+          "nonmissing": 10369,
+          "missing": 0,
+          "numeric": 10369,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 50,
+            "good": 10319
+          },
+          "qualified_flag_1": 10319,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_salinity_psu": {
+          "units": "PSU",
+          "description": "Salinity",
+          "source": "BlueSonde 'salinity'",
+          "files": 108,
+          "rows": 10369,
+          "nonmissing": 10369,
+          "missing": 0,
+          "numeric": 10369,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 50,
+            "good": 10319
+          },
+          "qualified_flag_1": 10319,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_tds_ppt": {
+          "units": "ppt (g/L)",
+          "description": "Total dissolved solids",
+          "source": "BlueSonde 'total dissolved solids'",
+          "files": 108,
+          "rows": 10369,
+          "nonmissing": 10369,
+          "missing": 0,
+          "numeric": 10369,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 50,
+            "good": 10319
+          },
+          "qualified_flag_1": 10319,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_temperature_c": {
+          "units": "°C",
+          "description": "Water temperature",
+          "source": "BlueSonde 'water temperature'",
+          "files": 108,
+          "rows": 10369,
+          "nonmissing": 10369,
+          "missing": 0,
+          "numeric": 10369,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 50,
+            "good": 10319
+          },
+          "qualified_flag_1": 10319,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_tryptophan_ppb": {
+          "units": "ppb",
+          "description": "Tryptophan",
+          "source": "BlueSonde 'tryptophan'",
+          "files": 108,
+          "rows": 10369,
+          "nonmissing": 10369,
+          "missing": 0,
+          "numeric": 10369,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 50,
+            "good": 10319
+          },
+          "qualified_flag_1": 10319,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_turbidity_ntu": {
+          "units": "NTU",
+          "description": "Turbidity (cloudiness)",
+          "source": "BlueSonde 'turbidity'",
+          "files": 108,
+          "rows": 10369,
+          "nonmissing": 10369,
+          "missing": 0,
+          "numeric": 10369,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 50,
+            "good": 10319
+          },
+          "qualified_flag_1": 10319,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "latitude": {
+          "units": "decimal degrees",
+          "description": "Buoy position, latitude (GPS)",
+          "source": "buoy GPS",
+          "files": 108,
+          "rows": 10369,
+          "nonmissing": 10369,
+          "missing": 0,
+          "numeric": 10369,
+          "non_numeric": 0,
+          "qc": {
+            "not_checked": 10369
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "longitude": {
+          "units": "decimal degrees",
+          "description": "Buoy position, longitude (GPS)",
+          "source": "buoy GPS",
+          "files": 108,
+          "rows": 10369,
+          "nonmissing": 10369,
+          "missing": 0,
+          "numeric": 10369,
+          "non_numeric": 0,
+          "qc": {
+            "not_checked": 10369
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        }
+      },
+      "preferred_file_family": "daily",
+      "value_policy": "No measurement values are included. Daily files are the QC-bearing representation when present; monthly exports are retained as duplicate delivery evidence and are not counted as independent observations."
+    },
+    "BlueSonde_JordanPoint": {
+      "name": "Saco River water quality buoy (Jordan Point)",
+      "coordinates": {
+        "latitude": 43.46103,
+        "longitude": -70.3898,
+        "crs": "WGS84"
+      },
+      "deployment_location": "Saco River estuary at Jordan Point",
+      "instrument": "BlueSonde water quality buoy (BB1.12): temperature, conductivity/salinity, dissolved oxygen, turbidity and chlorophyll",
+      "source": {
+        "kind": "bluesonde",
+        "device": "90816b5b-abf2-4439-bdad-0cd7241d67ab"
+      },
+      "coverage": {
+        "daily_files": 233,
+        "daily_rows": 21895,
+        "daily_unique_timestamps": 21895,
+        "monthly_files": 8,
+        "monthly_rows": 20935,
+        "monthly_unique_timestamps": 20935,
+        "daily_monthly_overlap": 20935,
+        "daily_only_timestamps": 960,
+        "start_utc": "2026-04-22T16:05:34Z",
+        "end_utc": "2026-12-11T04:45:24Z",
+        "median_daily_interval_seconds": 900.0,
+        "daily_gap_count_gt_1_5x_median": 34,
+        "largest_daily_gap_seconds": 73688.0
+      },
+      "variables": {
+        "bluesonde_actual_conductivity_uscm": {
+          "units": "µS/cm",
+          "description": "Actual conductivity (not corrected to 25 °C)",
+          "source": "BlueSonde 'actual conductivity'",
+          "files": 233,
+          "rows": 21895,
+          "nonmissing": 21895,
+          "missing": 0,
+          "numeric": 21895,
+          "non_numeric": 0,
+          "qc": {
+            "not_checked": 21895
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_chlorophyll_ugl": {
+          "units": "µg/L",
+          "description": "Chlorophyll",
+          "source": "BlueSonde 'chlorophyll'",
+          "files": 233,
+          "rows": 21895,
+          "nonmissing": 21895,
+          "missing": 0,
+          "numeric": 21895,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 215,
+            "good": 21680
+          },
+          "qualified_flag_1": 21680,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_conductivity_uscm": {
+          "units": "µS/cm",
+          "description": "Specific conductivity",
+          "source": "BlueSonde 'specific conductivity'",
+          "files": 233,
+          "rows": 21895,
+          "nonmissing": 21895,
+          "missing": 0,
+          "numeric": 21895,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 215,
+            "good": 21680
+          },
+          "qualified_flag_1": 21680,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_do_mgl": {
+          "units": "mg/L",
+          "description": "Dissolved oxygen",
+          "source": "BlueSonde 'dissolved oxygen'",
+          "files": 233,
+          "rows": 21895,
+          "nonmissing": 21895,
+          "missing": 0,
+          "numeric": 21895,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 215,
+            "good": 21680
+          },
+          "qualified_flag_1": 21680,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_do_saturation_pct": {
+          "units": "%",
+          "description": "Oxygen saturation",
+          "source": "BlueSonde 'dissolved oxygen saturation'",
+          "files": 233,
+          "rows": 21895,
+          "nonmissing": 21895,
+          "missing": 0,
+          "numeric": 21895,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 215,
+            "good": 21680
+          },
+          "qualified_flag_1": 21680,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_salinity_psu": {
+          "units": "PSU",
+          "description": "Salinity",
+          "source": "BlueSonde 'salinity'",
+          "files": 233,
+          "rows": 21895,
+          "nonmissing": 21895,
+          "missing": 0,
+          "numeric": 21895,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 215,
+            "good": 21680
+          },
+          "qualified_flag_1": 21680,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_tds_ppt": {
+          "units": "ppt (g/L)",
+          "description": "Total dissolved solids",
+          "source": "BlueSonde 'total dissolved solids'",
+          "files": 233,
+          "rows": 21895,
+          "nonmissing": 21895,
+          "missing": 0,
+          "numeric": 21895,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 215,
+            "good": 21680
+          },
+          "qualified_flag_1": 21680,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_temperature_c": {
+          "units": "°C",
+          "description": "Water temperature",
+          "source": "BlueSonde 'water temperature'",
+          "files": 233,
+          "rows": 21895,
+          "nonmissing": 21895,
+          "missing": 0,
+          "numeric": 21895,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 215,
+            "good": 21680
+          },
+          "qualified_flag_1": 21680,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_turbidity_ntu": {
+          "units": "NTU",
+          "description": "Turbidity (cloudiness)",
+          "source": "BlueSonde 'turbidity'",
+          "files": 233,
+          "rows": 21895,
+          "nonmissing": 21895,
+          "missing": 0,
+          "numeric": 21895,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 215,
+            "good": 21680
+          },
+          "qualified_flag_1": 21680,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "latitude": {
+          "units": "decimal degrees",
+          "description": "Buoy position, latitude (GPS)",
+          "source": "buoy GPS",
+          "files": 233,
+          "rows": 21895,
+          "nonmissing": 21895,
+          "missing": 0,
+          "numeric": 21895,
+          "non_numeric": 0,
+          "qc": {
+            "not_checked": 21895
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "longitude": {
+          "units": "decimal degrees",
+          "description": "Buoy position, longitude (GPS)",
+          "source": "buoy GPS",
+          "files": 233,
+          "rows": 21895,
+          "nonmissing": 21895,
+          "missing": 0,
+          "numeric": 21895,
+          "non_numeric": 0,
+          "qc": {
+            "not_checked": 21895
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        }
+      },
+      "preferred_file_family": "daily",
+      "value_policy": "No measurement values are included. Daily files are the QC-bearing representation when present; monthly exports are retained as duplicate delivery evidence and are not counted as independent observations."
+    },
+    "BlueSonde_OOB": {
+      "name": "Old Orchard Beach water quality buoy",
+      "coordinates": {
+        "latitude": 43.49674,
+        "longitude": -70.37697,
+        "crs": "WGS84"
+      },
+      "deployment_location": "Off Old Orchard Beach",
+      "instrument": "BlueSonde water quality buoy (BB1.47): temperature, conductivity/salinity, dissolved oxygen, turbidity and tryptophan",
+      "source": {
+        "kind": "bluesonde",
+        "device": "b4ce2d2f-f6dd-4752-890e-4cfccbc7e557"
+      },
+      "coverage": {
+        "daily_files": 119,
+        "daily_rows": 11371,
+        "daily_unique_timestamps": 11371,
+        "monthly_files": 4,
+        "monthly_rows": 10412,
+        "monthly_unique_timestamps": 10412,
+        "daily_monthly_overlap": 10412,
+        "daily_only_timestamps": 959,
+        "start_utc": "2026-08-14T17:01:50Z",
+        "end_utc": "2026-12-11T04:45:19Z",
+        "median_daily_interval_seconds": 900.0,
+        "daily_gap_count_gt_1_5x_median": 5,
+        "largest_daily_gap_seconds": 1802.0
+      },
+      "variables": {
+        "bluesonde_actual_conductivity_uscm": {
+          "units": "µS/cm",
+          "description": "Actual conductivity (not corrected to 25 °C)",
+          "source": "BlueSonde 'actual conductivity'",
+          "files": 119,
+          "rows": 11371,
+          "nonmissing": 11371,
+          "missing": 0,
+          "numeric": 11371,
+          "non_numeric": 0,
+          "qc": {
+            "not_checked": 11371
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_conductivity_uscm": {
+          "units": "µS/cm",
+          "description": "Specific conductivity",
+          "source": "BlueSonde 'specific conductivity'",
+          "files": 119,
+          "rows": 11371,
+          "nonmissing": 11371,
+          "missing": 0,
+          "numeric": 11371,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 382,
+            "good": 10989
+          },
+          "qualified_flag_1": 10989,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_do_mgl": {
+          "units": "mg/L",
+          "description": "Dissolved oxygen",
+          "source": "BlueSonde 'dissolved oxygen'",
+          "files": 119,
+          "rows": 11371,
+          "nonmissing": 11371,
+          "missing": 0,
+          "numeric": 11371,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 382,
+            "good": 10989
+          },
+          "qualified_flag_1": 10989,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_do_saturation_pct": {
+          "units": "%",
+          "description": "Oxygen saturation",
+          "source": "BlueSonde 'dissolved oxygen saturation'",
+          "files": 119,
+          "rows": 11371,
+          "nonmissing": 11371,
+          "missing": 0,
+          "numeric": 11371,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 382,
+            "good": 10989
+          },
+          "qualified_flag_1": 10989,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_salinity_psu": {
+          "units": "PSU",
+          "description": "Salinity",
+          "source": "BlueSonde 'salinity'",
+          "files": 119,
+          "rows": 11371,
+          "nonmissing": 11371,
+          "missing": 0,
+          "numeric": 11371,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 382,
+            "good": 10989
+          },
+          "qualified_flag_1": 10989,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_tds_ppt": {
+          "units": "ppt (g/L)",
+          "description": "Total dissolved solids",
+          "source": "BlueSonde 'total dissolved solids'",
+          "files": 119,
+          "rows": 11371,
+          "nonmissing": 11371,
+          "missing": 0,
+          "numeric": 11371,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 382,
+            "good": 10989
+          },
+          "qualified_flag_1": 10989,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_temperature_c": {
+          "units": "°C",
+          "description": "Water temperature",
+          "source": "BlueSonde 'water temperature'",
+          "files": 119,
+          "rows": 11371,
+          "nonmissing": 11371,
+          "missing": 0,
+          "numeric": 11371,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 382,
+            "good": 10989
+          },
+          "qualified_flag_1": 10989,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_tryptophan_ppb": {
+          "units": "ppb",
+          "description": "Tryptophan",
+          "source": "BlueSonde 'tryptophan'",
+          "files": 119,
+          "rows": 11371,
+          "nonmissing": 11371,
+          "missing": 0,
+          "numeric": 11371,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 382,
+            "good": 10989
+          },
+          "qualified_flag_1": 10989,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_turbidity_ntu": {
+          "units": "NTU",
+          "description": "Turbidity (cloudiness)",
+          "source": "BlueSonde 'turbidity'",
+          "files": 119,
+          "rows": 11371,
+          "nonmissing": 11371,
+          "missing": 0,
+          "numeric": 11371,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 382,
+            "good": 10989
+          },
+          "qualified_flag_1": 10989,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "latitude": {
+          "units": "decimal degrees",
+          "description": "Buoy position, latitude (GPS)",
+          "source": "buoy GPS",
+          "files": 119,
+          "rows": 11371,
+          "nonmissing": 11371,
+          "missing": 0,
+          "numeric": 11371,
+          "non_numeric": 0,
+          "qc": {
+            "not_checked": 11371
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "longitude": {
+          "units": "decimal degrees",
+          "description": "Buoy position, longitude (GPS)",
+          "source": "buoy GPS",
+          "files": 119,
+          "rows": 11371,
+          "nonmissing": 11371,
+          "missing": 0,
+          "numeric": 11371,
+          "non_numeric": 0,
+          "qc": {
+            "not_checked": 11371
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        }
+      },
+      "preferred_file_family": "daily",
+      "value_policy": "No measurement values are included. Daily files are the QC-bearing representation when present; monthly exports are retained as duplicate delivery evidence and are not counted as independent observations."
+    },
+    "BlueSonde_WoodIsland": {
+      "name": "Wood Island water quality buoy",
+      "coordinates": {
+        "latitude": 43.45583,
+        "longitude": -70.3177,
+        "crs": "WGS84"
+      },
+      "deployment_location": "About half a mile east of Wood Island, off Biddeford Pool",
+      "instrument": "BlueSonde water quality buoy: temperature, conductivity/salinity, dissolved oxygen, turbidity and chlorophyll",
+      "source": {
+        "kind": "bluesonde",
+        "device": "a8d3c851-f539-486d-9284-a492d2345c85"
+      },
+      "coverage": {
+        "daily_files": 182,
+        "daily_rows": 17011,
+        "daily_unique_timestamps": 17011,
+        "monthly_files": 6,
+        "monthly_rows": 16042,
+        "monthly_unique_timestamps": 16042,
+        "daily_monthly_overlap": 16042,
+        "daily_only_timestamps": 969,
+        "start_utc": "2026-06-08T12:49:22Z",
+        "end_utc": "2026-12-11T04:45:21Z",
+        "median_daily_interval_seconds": 900.0,
+        "daily_gap_count_gt_1_5x_median": 34,
+        "largest_daily_gap_seconds": 424808.0
+      },
+      "variables": {
+        "bluesonde_actual_conductivity_uscm": {
+          "units": "µS/cm",
+          "description": "Actual conductivity (not corrected to 25 °C)",
+          "source": "BlueSonde 'actual conductivity'",
+          "files": 182,
+          "rows": 17011,
+          "nonmissing": 17011,
+          "missing": 0,
+          "numeric": 17011,
+          "non_numeric": 0,
+          "qc": {
+            "not_checked": 17011
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_chlorophyll_ugl": {
+          "units": "µg/L",
+          "description": "Chlorophyll",
+          "source": "BlueSonde 'chlorophyll'",
+          "files": 182,
+          "rows": 17011,
+          "nonmissing": 17011,
+          "missing": 0,
+          "numeric": 17011,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 1495,
+            "good": 15516
+          },
+          "qualified_flag_1": 15516,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_conductivity_uscm": {
+          "units": "µS/cm",
+          "description": "Specific conductivity",
+          "source": "BlueSonde 'specific conductivity'",
+          "files": 182,
+          "rows": 17011,
+          "nonmissing": 17011,
+          "missing": 0,
+          "numeric": 17011,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 1495,
+            "good": 15516
+          },
+          "qualified_flag_1": 15516,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_do_mgl": {
+          "units": "mg/L",
+          "description": "Dissolved oxygen",
+          "source": "BlueSonde 'dissolved oxygen'",
+          "files": 182,
+          "rows": 17011,
+          "nonmissing": 17011,
+          "missing": 0,
+          "numeric": 17011,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 1495,
+            "good": 15516
+          },
+          "qualified_flag_1": 15516,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_do_saturation_pct": {
+          "units": "%",
+          "description": "Oxygen saturation",
+          "source": "BlueSonde 'dissolved oxygen saturation'",
+          "files": 182,
+          "rows": 17011,
+          "nonmissing": 17011,
+          "missing": 0,
+          "numeric": 17011,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 1495,
+            "good": 15516
+          },
+          "qualified_flag_1": 15516,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_salinity_psu": {
+          "units": "PSU",
+          "description": "Salinity",
+          "source": "BlueSonde 'salinity'",
+          "files": 182,
+          "rows": 17011,
+          "nonmissing": 17011,
+          "missing": 0,
+          "numeric": 17011,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 1495,
+            "good": 15516
+          },
+          "qualified_flag_1": 15516,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_tds_ppt": {
+          "units": "ppt (g/L)",
+          "description": "Total dissolved solids",
+          "source": "BlueSonde 'total dissolved solids'",
+          "files": 182,
+          "rows": 17011,
+          "nonmissing": 17011,
+          "missing": 0,
+          "numeric": 17011,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 1495,
+            "good": 15516
+          },
+          "qualified_flag_1": 15516,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_temperature_c": {
+          "units": "°C",
+          "description": "Water temperature",
+          "source": "BlueSonde 'water temperature'",
+          "files": 182,
+          "rows": 17011,
+          "nonmissing": 17011,
+          "missing": 0,
+          "numeric": 17011,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 1495,
+            "good": 15516
+          },
+          "qualified_flag_1": 15516,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "bluesonde_turbidity_ntu": {
+          "units": "NTU",
+          "description": "Turbidity (cloudiness)",
+          "source": "BlueSonde 'turbidity'",
+          "files": 182,
+          "rows": 17011,
+          "nonmissing": 17011,
+          "missing": 0,
+          "numeric": 17011,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 1495,
+            "good": 15516
+          },
+          "qualified_flag_1": 15516,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "latitude": {
+          "units": "decimal degrees",
+          "description": "Buoy position, latitude (GPS)",
+          "source": "buoy GPS",
+          "files": 182,
+          "rows": 17011,
+          "nonmissing": 17011,
+          "missing": 0,
+          "numeric": 17011,
+          "non_numeric": 0,
+          "qc": {
+            "not_checked": 17011
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "longitude": {
+          "units": "decimal degrees",
+          "description": "Buoy position, longitude (GPS)",
+          "source": "buoy GPS",
+          "files": 182,
+          "rows": 17011,
+          "nonmissing": 17011,
+          "missing": 0,
+          "numeric": 17011,
+          "non_numeric": 0,
+          "qc": {
+            "not_checked": 17011
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        }
+      },
+      "preferred_file_family": "daily",
+      "value_policy": "No measurement values are included. Daily files are the QC-bearing representation when present; monthly exports are retained as duplicate delivery evidence and are not counted as independent observations."
+    },
+    "Marsh": {
+      "name": "Biddeford Pool marsh tide gauge",
+      "coordinates": {
+        "latitude": 43.45348,
+        "longitude": -70.37285,
+        "crs": "WGS84"
+      },
+      "deployment_location": "Biddeford Pool marsh",
+      "instrument": "Onset HOBO RX2104 water-level station with a submerged water-level logger, barometer and air temperature/humidity sensor",
+      "source": {
+        "kind": "licor",
+        "device": "21983136"
+      },
+      "coverage": {
+        "daily_files": 576,
+        "daily_rows": 272732,
+        "daily_unique_timestamps": 272732,
+        "monthly_files": 19,
+        "monthly_rows": 266989,
+        "monthly_unique_timestamps": 266972,
+        "daily_monthly_overlap": 266972,
+        "daily_only_timestamps": 5760,
+        "start_utc": "2025-05-01T04:00:00Z",
+        "end_utc": "2026-12-11T05:00:00Z",
+        "median_daily_interval_seconds": 180.0,
+        "daily_gap_count_gt_1_5x_median": 58267,
+        "largest_daily_gap_seconds": 1243800.0
+      },
+      "variables": {
+        "marsh_water_temperature": {
+          "units": "°C",
+          "description": "Water temperature, sensor is out of the water at low tide",
+          "source": "21878836-3",
+          "files": 576,
+          "rows": 272732,
+          "nonmissing": 165488,
+          "missing": 107244,
+          "numeric": 165488,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 982,
+            "good": 164506,
+            "missing": 107244
+          },
+          "qualified_flag_1": 164506,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "marsh_water_level": {
+          "units": "m",
+          "description": "Water level (lined up with Camp Ellis at high tide)",
+          "source": "21878836-4",
+          "files": 576,
+          "rows": 272732,
+          "nonmissing": 165455,
+          "missing": 107277,
+          "numeric": 165455,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 288,
+            "good": 165167,
+            "missing": 107277
+          },
+          "qualified_flag_1": 165167,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "marsh_atmospheric_pressure": {
+          "units": "kPa",
+          "description": "Air pressure",
+          "source": "21983136-1",
+          "files": 576,
+          "rows": 272732,
+          "nonmissing": 165488,
+          "missing": 107244,
+          "numeric": 165488,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 288,
+            "good": 165200,
+            "missing": 107244
+          },
+          "qualified_flag_1": 165200,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "marsh_temperature": {
+          "units": "°C",
+          "description": "Air temperature",
+          "source": "22256078-1",
+          "files": 576,
+          "rows": 272732,
+          "nonmissing": 165483,
+          "missing": 107249,
+          "numeric": 165483,
+          "non_numeric": 0,
+          "qc": {
+            "missing": 107249,
+            "bad": 287,
+            "good": 165196
+          },
+          "qualified_flag_1": 165196,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "marsh_relative_humidity": {
+          "units": "%",
+          "description": "Relative humidity",
+          "source": "22256078-2",
+          "files": 576,
+          "rows": 272732,
+          "nonmissing": 165483,
+          "missing": 107249,
+          "numeric": 165483,
+          "non_numeric": 0,
+          "qc": {
+            "missing": 107249,
+            "bad": 287,
+            "good": 165196
+          },
+          "qualified_flag_1": 165196,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "marsh_dew_point": {
+          "units": "°C",
+          "description": "Dew point",
+          "source": "22256078-3",
+          "files": 576,
+          "rows": 272732,
+          "nonmissing": 165483,
+          "missing": 107249,
+          "numeric": 165483,
+          "non_numeric": 0,
+          "qc": {
+            "missing": 107249,
+            "bad": 287,
+            "good": 165196
+          },
+          "qualified_flag_1": 165196,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "marsh_battery_v": {
+          "units": "V",
+          "description": "Station battery",
+          "source": "21983136-S",
+          "files": 576,
+          "rows": 272732,
+          "nonmissing": 107232,
+          "missing": 165500,
+          "numeric": 107232,
+          "non_numeric": 0,
+          "qc": {
+            "missing": 165500,
+            "good": 107232
+          },
+          "qualified_flag_1": 107232,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        }
+      },
+      "preferred_file_family": "daily",
+      "value_policy": "No measurement values are included. Daily files are the QC-bearing representation when present; monthly exports are retained as duplicate delivery evidence and are not counted as independent observations."
+    },
+    "Radar_RamIsland": {
+      "name": "Ram Island wave radar",
+      "coordinates": {
+        "latitude": 43.467049,
+        "longitude": -70.356469,
+        "crs": "WGS84"
+      },
+      "deployment_location": "Ram Island, Saco Bay",
+      "instrument": "SeaSignal Technologies X-band wave radar",
+      "source": {
+        "kind": "link"
+      },
+      "coverage": {
+        "daily_files": 0,
+        "daily_rows": 0,
+        "daily_unique_timestamps": 0,
+        "monthly_files": 0,
+        "monthly_rows": 0,
+        "monthly_unique_timestamps": 0,
+        "daily_monthly_overlap": 0,
+        "daily_only_timestamps": 0,
+        "start_utc": null,
+        "end_utc": null,
+        "median_daily_interval_seconds": null,
+        "daily_gap_count_gt_1_5x_median": 0,
+        "largest_daily_gap_seconds": null
+      },
+      "variables": {
+        "wave_height_m": {
+          "units": "m",
+          "description": "Radar-estimated significant wave height",
+          "source": "SeaSignal radar_waves export",
+          "files": 5,
+          "rows": 1603,
+          "nonmissing": 1603,
+          "missing": 0,
+          "numeric": 1603,
+          "non_numeric": 0,
+          "qc": {
+            "missing_flag": 1603
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "peak_period_s": {
+          "units": "s",
+          "description": "Radar-estimated peak wave period",
+          "source": "SeaSignal radar_waves export",
+          "files": 5,
+          "rows": 1603,
+          "nonmissing": 1603,
+          "missing": 0,
+          "numeric": 1603,
+          "non_numeric": 0,
+          "qc": {
+            "missing_flag": 1603
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "wave_direction_deg": {
+          "units": "degrees",
+          "description": "Radar-estimated mean direction of strongest waves",
+          "source": "SeaSignal radar_waves export",
+          "files": 5,
+          "rows": 1603,
+          "nonmissing": 1603,
+          "missing": 0,
+          "numeric": 1603,
+          "non_numeric": 0,
+          "qc": {
+            "missing_flag": 1603
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "wind_ok": {
+          "units": "boolean indicator",
+          "description": "Wind sufficiency indicator",
+          "source": "SeaSignal radar_waves export",
+          "files": 5,
+          "rows": 1603,
+          "nonmissing": 1603,
+          "missing": 0,
+          "numeric": 1603,
+          "non_numeric": 0,
+          "qc": {
+            "missing_flag": 1603
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "rain_ok": {
+          "units": "boolean indicator",
+          "description": "Rain sufficiency indicator",
+          "source": "SeaSignal radar_waves export",
+          "files": 5,
+          "rows": 1603,
+          "nonmissing": 1603,
+          "missing": 0,
+          "numeric": 1603,
+          "non_numeric": 0,
+          "qc": {
+            "missing_flag": 1603
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        }
+      },
+      "preferred_file_family": "other",
+      "value_policy": "No measurement values are included. Daily files are the QC-bearing representation when present; monthly exports are retained as duplicate delivery evidence and are not counted as independent observations."
+    },
+    "Ram_Island": {
+      "name": "Ram Island weather station",
+      "coordinates": {
+        "latitude": 43.467109,
+        "longitude": -70.356361,
+        "crs": "WGS84"
+      },
+      "deployment_location": "Ram Island, Saco Bay",
+      "instrument": "Onset HOBO RX2100 station: anemometer, temperature/humidity sensor in a radiation shield, pyranometer, PAR sensor and tipping-bucket rain gauge",
+      "source": {
+        "kind": "licor",
+        "device": "22409083"
+      },
+      "coverage": {
+        "daily_files": 460,
+        "daily_rows": 132117,
+        "daily_unique_timestamps": 132117,
+        "monthly_files": 15,
+        "monthly_rows": 129237,
+        "monthly_unique_timestamps": 129237,
+        "daily_monthly_overlap": 129237,
+        "daily_only_timestamps": 2880,
+        "start_utc": "2025-09-02T20:05:00Z",
+        "end_utc": "2026-12-11T04:55:00Z",
+        "median_daily_interval_seconds": 300.0,
+        "daily_gap_count_gt_1_5x_median": 2,
+        "largest_daily_gap_seconds": 486600.0
+      },
+      "variables": {
+        "ram_temperature": {
+          "units": "°C",
+          "description": "Air temperature",
+          "source": "22397137-1",
+          "files": 460,
+          "rows": 132117,
+          "nonmissing": 132117,
+          "missing": 0,
+          "numeric": 132117,
+          "non_numeric": 0,
+          "qc": {
+            "good": 132117
+          },
+          "qualified_flag_1": 132117,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "ram_wind_speed": {
+          "units": "m/s",
+          "description": "Wind speed",
+          "source": "22391590-1",
+          "files": 460,
+          "rows": 132117,
+          "nonmissing": 132117,
+          "missing": 0,
+          "numeric": 132117,
+          "non_numeric": 0,
+          "qc": {
+            "good": 132117
+          },
+          "qualified_flag_1": 132117,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "ram_wind_gust": {
+          "units": "m/s",
+          "description": "Wind gust",
+          "source": "22391590-2",
+          "files": 460,
+          "rows": 132117,
+          "nonmissing": 132117,
+          "missing": 0,
+          "numeric": 132117,
+          "non_numeric": 0,
+          "qc": {
+            "good": 132117
+          },
+          "qualified_flag_1": 132117,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "ram_wind_direction": {
+          "units": "degrees",
+          "description": "Wind direction",
+          "source": "22391590-3",
+          "files": 460,
+          "rows": 132117,
+          "nonmissing": 132117,
+          "missing": 0,
+          "numeric": 132117,
+          "non_numeric": 0,
+          "qc": {
+            "good": 132117
+          },
+          "qualified_flag_1": 132117,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "ram_total_solar": {
+          "units": "W/m²",
+          "description": "Sunlight (solar radiation)",
+          "source": "22382280-1",
+          "files": 460,
+          "rows": 132117,
+          "nonmissing": 132117,
+          "missing": 0,
+          "numeric": 132117,
+          "non_numeric": 0,
+          "qc": {
+            "good": 126933,
+            "bad": 5184
+          },
+          "qualified_flag_1": 126933,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "ram_par": {
+          "units": "µmol/m²/s",
+          "description": "Plant-usable light (PAR)",
+          "source": "22394787-1",
+          "files": 460,
+          "rows": 132117,
+          "nonmissing": 132117,
+          "missing": 0,
+          "numeric": 132117,
+          "non_numeric": 0,
+          "qc": {
+            "good": 126933,
+            "bad": 5184
+          },
+          "qualified_flag_1": 126933,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "ram_rain_mm": {
+          "units": "mm",
+          "description": "Rain",
+          "source": "22398311-1",
+          "files": 460,
+          "rows": 132117,
+          "nonmissing": 132117,
+          "missing": 0,
+          "numeric": 132117,
+          "non_numeric": 0,
+          "qc": {
+            "good": 94510,
+            "bad": 37607
+          },
+          "qualified_flag_1": 94510,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "ram_dew_point": {
+          "units": "°C",
+          "description": "Dew point",
+          "source": "22397137-3",
+          "files": 460,
+          "rows": 132117,
+          "nonmissing": 132069,
+          "missing": 48,
+          "numeric": 132069,
+          "non_numeric": 0,
+          "qc": {
+            "good": 132069,
+            "missing": 48
+          },
+          "qualified_flag_1": 132069,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "ram_relative_humidity": {
+          "units": "%",
+          "description": "Relative humidity",
+          "source": "22397137-2",
+          "files": 460,
+          "rows": 132117,
+          "nonmissing": 132117,
+          "missing": 0,
+          "numeric": 132117,
+          "non_numeric": 0,
+          "qc": {
+            "good": 132117
+          },
+          "qualified_flag_1": 132117,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "ram_battery_v": {
+          "units": "V",
+          "description": "Station battery",
+          "source": "22409083-S",
+          "files": 460,
+          "rows": 132117,
+          "nonmissing": 107231,
+          "missing": 24886,
+          "numeric": 107231,
+          "non_numeric": 0,
+          "qc": {
+            "missing": 24886,
+            "good": 107231
+          },
+          "qualified_flag_1": 107231,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        }
+      },
+      "preferred_file_family": "daily",
+      "value_policy": "No measurement values are included. Daily files are the QC-bearing representation when present; monthly exports are retained as duplicate delivery evidence and are not counted as independent observations."
+    },
+    "Spotter_BiddefordPool": {
+      "name": "Biddeford Pool wave buoy",
+      "coordinates": {
+        "latitude": 43.43769,
+        "longitude": -70.3493,
+        "crs": "WGS84"
+      },
+      "deployment_location": "Off Biddeford Pool",
+      "instrument": "Sofar Spotter wave buoy (SPOT-32905C) on a Smart Mooring with temperature sensors and an Aanderaa current meter about 15 ft down",
+      "source": {
+        "kind": "sofar",
+        "spotter": "SPOT-32905C"
+      },
+      "coverage": {
+        "daily_files": 307,
+        "daily_rows": 29242,
+        "daily_unique_timestamps": 29242,
+        "monthly_files": 10,
+        "monthly_rows": 28282,
+        "monthly_unique_timestamps": 28282,
+        "daily_monthly_overlap": 28282,
+        "daily_only_timestamps": 960,
+        "start_utc": "2026-02-04T20:30:00Z",
+        "end_utc": "2026-12-11T04:45:00Z",
+        "median_daily_interval_seconds": 900.0,
+        "daily_gap_count_gt_1_5x_median": 29,
+        "largest_daily_gap_seconds": 348300.0
+      },
+      "variables": {
+        "spotter_BiddefordPool_significantWaveHeight": {
+          "units": "m",
+          "description": "Wave height",
+          "source": "wave-data significantWaveHeight",
+          "files": 307,
+          "rows": 29242,
+          "nonmissing": 29242,
+          "missing": 0,
+          "numeric": 29242,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 25,
+            "good": 29204,
+            "suspect": 13
+          },
+          "qualified_flag_1": 29204,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_BiddefordPool_peakPeriod": {
+          "units": "s",
+          "description": "Wave period",
+          "source": "wave-data peakPeriod",
+          "files": 307,
+          "rows": 29242,
+          "nonmissing": 29242,
+          "missing": 0,
+          "numeric": 29242,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 94,
+            "good": 29000,
+            "suspect": 148
+          },
+          "qualified_flag_1": 29000,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_BiddefordPool_meanPeriod": {
+          "units": "s",
+          "description": "Mean wave period",
+          "source": "wave-data meanPeriod",
+          "files": 307,
+          "rows": 29242,
+          "nonmissing": 29242,
+          "missing": 0,
+          "numeric": 29242,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 25,
+            "good": 29217
+          },
+          "qualified_flag_1": 29217,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_BiddefordPool_peakDirection": {
+          "units": "degrees (from)",
+          "description": "Peak wave direction (where the waves come from)",
+          "source": "wave-data peakDirection",
+          "files": 307,
+          "rows": 29242,
+          "nonmissing": 29242,
+          "missing": 0,
+          "numeric": 29242,
+          "non_numeric": 0,
+          "qc": {
+            "not_checked": 29242
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_BiddefordPool_peakDirectionalSpread": {
+          "units": "degrees",
+          "description": "Directional spread of the peak waves",
+          "source": "wave-data peakDirectionalSpread",
+          "files": 307,
+          "rows": 29242,
+          "nonmissing": 29242,
+          "missing": 0,
+          "numeric": 29242,
+          "non_numeric": 0,
+          "qc": {
+            "not_checked": 29242
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_BiddefordPool_meanDirection": {
+          "units": "degrees (from)",
+          "description": "Wave direction",
+          "source": "wave-data meanDirection",
+          "files": 307,
+          "rows": 29242,
+          "nonmissing": 29242,
+          "missing": 0,
+          "numeric": 29242,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 25,
+            "good": 29217
+          },
+          "qualified_flag_1": 29217,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_BiddefordPool_meanDirectionalSpread": {
+          "units": "degrees",
+          "description": "Directional spread, mean",
+          "source": "wave-data meanDirectionalSpread",
+          "files": 307,
+          "rows": 29242,
+          "nonmissing": 29242,
+          "missing": 0,
+          "numeric": 29242,
+          "non_numeric": 0,
+          "qc": {
+            "not_checked": 29242
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_BiddefordPool_latitude": {
+          "units": "decimal degrees",
+          "description": "Buoy position, latitude (GPS)",
+          "source": "wave-data latitude",
+          "files": 307,
+          "rows": 29242,
+          "nonmissing": 29242,
+          "missing": 0,
+          "numeric": 29242,
+          "non_numeric": 0,
+          "qc": {
+            "not_checked": 29242
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_BiddefordPool_longitude": {
+          "units": "decimal degrees",
+          "description": "Buoy position, longitude (GPS)",
+          "source": "wave-data longitude",
+          "files": 307,
+          "rows": 29242,
+          "nonmissing": 29242,
+          "missing": 0,
+          "numeric": 29242,
+          "non_numeric": 0,
+          "qc": {
+            "not_checked": 29242
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_BiddefordPool_current_direction_15ft_deg": {
+          "units": "degrees (toward)",
+          "description": "Current direction, ~15 ft deep",
+          "source": "sensor-data aanderaa_direction_circ_mean_13bits (position 2)",
+          "files": 307,
+          "rows": 29242,
+          "nonmissing": 14566,
+          "missing": 14676,
+          "numeric": 14566,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 16,
+            "missing": 14676,
+            "good": 14550
+          },
+          "qualified_flag_1": 14550,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_BiddefordPool_current_speed_15ft_cms": {
+          "units": "cm/s",
+          "description": "Current speed, ~15 ft deep",
+          "source": "sensor-data aanderaa_abs_speed_mean_15bits (position 2)",
+          "files": 307,
+          "rows": 29242,
+          "nonmissing": 14560,
+          "missing": 14682,
+          "numeric": 14560,
+          "non_numeric": 0,
+          "qc": {
+            "missing": 14682,
+            "bad": 10,
+            "good": 14550
+          },
+          "qualified_flag_1": 14550,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_BiddefordPool_water_temperature_15ft_c": {
+          "units": "°C",
+          "description": "Water temperature, ~15 ft deep",
+          "source": "sensor-data aanderaa_temperature_mean_13bits (position 2)",
+          "files": 307,
+          "rows": 29242,
+          "nonmissing": 14566,
+          "missing": 14676,
+          "numeric": 14566,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 16,
+            "missing": 14676,
+            "good": 14550
+          },
+          "qualified_flag_1": 14550,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_BiddefordPool_water_temperature_surface_c": {
+          "units": "°C",
+          "description": "Water temperature, surface",
+          "source": "sensor-data bm_soft_temperature_mean_13bits (position 1)",
+          "files": 307,
+          "rows": 29242,
+          "nonmissing": 14569,
+          "missing": 14673,
+          "numeric": 14569,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 14,
+            "missing": 14673,
+            "good": 14555
+          },
+          "qualified_flag_1": 14555,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_BiddefordPool_air_pressure_hpa": {
+          "units": "hPa",
+          "description": "Air pressure",
+          "source": "barometerData",
+          "files": 307,
+          "rows": 29242,
+          "nonmissing": 29242,
+          "missing": 0,
+          "numeric": 29242,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 25,
+            "good": 29217
+          },
+          "qualified_flag_1": 29217,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        }
+      },
+      "preferred_file_family": "daily",
+      "value_policy": "No measurement values are included. Daily files are the QC-bearing representation when present; monthly exports are retained as duplicate delivery evidence and are not counted as independent observations."
+    },
+    "Spotter_RamIsland": {
+      "name": "Camp Ellis wave buoy",
+      "coordinates": {
+        "latitude": 43.47372,
+        "longitude": -70.3606,
+        "crs": "WGS84"
+      },
+      "deployment_location": "Saco Bay, off Camp Ellis near Ram Island",
+      "instrument": "Sofar Spotter wave buoy (SPOT-32787C) on a Smart Mooring with temperature sensors near the surface and about 15 ft down, an Aanderaa current meter, and a dissolved oxygen and temperature sensor near the bottom, about 33 ft (10 m) down",
+      "source": {
+        "kind": "sofar",
+        "spotter": "SPOT-32787C"
+      },
+      "coverage": {
+        "daily_files": 398,
+        "daily_rows": 37887,
+        "daily_unique_timestamps": 37887,
+        "monthly_files": 13,
+        "monthly_rows": 36927,
+        "monthly_unique_timestamps": 36927,
+        "daily_monthly_overlap": 36927,
+        "daily_only_timestamps": 960,
+        "start_utc": "2025-11-01T15:30:00Z",
+        "end_utc": "2026-12-11T04:45:00Z",
+        "median_daily_interval_seconds": 900.0,
+        "daily_gap_count_gt_1_5x_median": 144,
+        "largest_daily_gap_seconds": 704700.0
+      },
+      "variables": {
+        "spotter_ramisland_significantWaveHeight": {
+          "units": "m",
+          "description": "Wave height",
+          "source": "wave-data significantWaveHeight",
+          "files": 398,
+          "rows": 37887,
+          "nonmissing": 37887,
+          "missing": 0,
+          "numeric": 37887,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 364,
+            "good": 37430,
+            "suspect": 93
+          },
+          "qualified_flag_1": 37430,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_ramisland_peakPeriod": {
+          "units": "s",
+          "description": "Wave period",
+          "source": "wave-data peakPeriod",
+          "files": 398,
+          "rows": 37887,
+          "nonmissing": 37887,
+          "missing": 0,
+          "numeric": 37887,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 1493,
+            "good": 35047,
+            "suspect": 1347
+          },
+          "qualified_flag_1": 35047,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_ramisland_meanPeriod": {
+          "units": "s",
+          "description": "Mean wave period",
+          "source": "wave-data meanPeriod",
+          "files": 398,
+          "rows": 37887,
+          "nonmissing": 37887,
+          "missing": 0,
+          "numeric": 37887,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 364,
+            "good": 37523
+          },
+          "qualified_flag_1": 37523,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_ramisland_peakDirection": {
+          "units": "degrees (from)",
+          "description": "Peak wave direction (where the waves come from)",
+          "source": "wave-data peakDirection",
+          "files": 398,
+          "rows": 37887,
+          "nonmissing": 37887,
+          "missing": 0,
+          "numeric": 37887,
+          "non_numeric": 0,
+          "qc": {
+            "not_checked": 37887
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_ramisland_peakDirectionalSpread": {
+          "units": "degrees",
+          "description": "Directional spread of the peak waves",
+          "source": "wave-data peakDirectionalSpread",
+          "files": 398,
+          "rows": 37887,
+          "nonmissing": 37887,
+          "missing": 0,
+          "numeric": 37887,
+          "non_numeric": 0,
+          "qc": {
+            "not_checked": 37887
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_ramisland_meanDirection": {
+          "units": "degrees (from)",
+          "description": "Wave direction",
+          "source": "wave-data meanDirection",
+          "files": 398,
+          "rows": 37887,
+          "nonmissing": 37887,
+          "missing": 0,
+          "numeric": 37887,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 364,
+            "good": 37523
+          },
+          "qualified_flag_1": 37523,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_ramisland_meanDirectionalSpread": {
+          "units": "degrees",
+          "description": "Directional spread, mean",
+          "source": "wave-data meanDirectionalSpread",
+          "files": 398,
+          "rows": 37887,
+          "nonmissing": 37887,
+          "missing": 0,
+          "numeric": 37887,
+          "non_numeric": 0,
+          "qc": {
+            "not_checked": 37887
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_ramisland_latitude": {
+          "units": "decimal degrees",
+          "description": "Buoy position, latitude (GPS)",
+          "source": "wave-data latitude",
+          "files": 398,
+          "rows": 37887,
+          "nonmissing": 37887,
+          "missing": 0,
+          "numeric": 37887,
+          "non_numeric": 0,
+          "qc": {
+            "not_checked": 37887
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_ramisland_longitude": {
+          "units": "decimal degrees",
+          "description": "Buoy position, longitude (GPS)",
+          "source": "wave-data longitude",
+          "files": 398,
+          "rows": 37887,
+          "nonmissing": 37887,
+          "missing": 0,
+          "numeric": 37887,
+          "non_numeric": 0,
+          "qc": {
+            "not_checked": 37887
+          },
+          "qualified_flag_1": 0,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_ramisland_current_direction_15ft_deg": {
+          "units": "degrees (toward)",
+          "description": "Current direction, ~15 ft deep",
+          "source": "sensor-data aanderaa_direction_circ_mean_13bits (position 2)",
+          "files": 398,
+          "rows": 37887,
+          "nonmissing": 18825,
+          "missing": 19062,
+          "numeric": 18825,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 189,
+            "missing": 19062,
+            "good": 18636
+          },
+          "qualified_flag_1": 18636,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_ramisland_current_speed_15ft_cms": {
+          "units": "cm/s",
+          "description": "Current speed, ~15 ft deep",
+          "source": "sensor-data aanderaa_abs_speed_mean_15bits (position 2)",
+          "files": 398,
+          "rows": 37887,
+          "nonmissing": 18819,
+          "missing": 19068,
+          "numeric": 18819,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 184,
+            "missing": 19068,
+            "good": 18635
+          },
+          "qualified_flag_1": 18635,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_ramisland_dissolved_oxygen_bottom_mgl": {
+          "units": "mg/L",
+          "description": "Dissolved oxygen, near bottom (~33 ft deep)",
+          "source": "sensor-data bm_do_mg_per_l_mean_17bits (position 3)",
+          "files": 398,
+          "rows": 37887,
+          "nonmissing": 18641,
+          "missing": 19246,
+          "numeric": 18641,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 183,
+            "missing": 19246,
+            "good": 18458
+          },
+          "qualified_flag_1": 18458,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_ramisland_oxygen_saturation_bottom_pct": {
+          "units": "%",
+          "description": "Oxygen saturation, near bottom (~33 ft deep)",
+          "source": "sensor-data bm_do_saturation_pct_mean_18bits (position 3)",
+          "files": 398,
+          "rows": 37887,
+          "nonmissing": 18563,
+          "missing": 19324,
+          "numeric": 18563,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 182,
+            "missing": 19324,
+            "good": 18381
+          },
+          "qualified_flag_1": 18381,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_ramisland_water_temperature_15ft_c": {
+          "units": "°C",
+          "description": "Water temperature, ~15 ft deep",
+          "source": "sensor-data aanderaa_temperature_mean_13bits (position 2)",
+          "files": 398,
+          "rows": 37887,
+          "nonmissing": 18825,
+          "missing": 19062,
+          "numeric": 18825,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 188,
+            "missing": 19062,
+            "good": 18637
+          },
+          "qualified_flag_1": 18637,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_ramisland_water_temperature_bottom_c": {
+          "units": "°C",
+          "description": "Water temperature, near bottom (~33 ft deep)",
+          "source": "sensor-data bm_do_temperature_mean_16bits (position 3)",
+          "files": 398,
+          "rows": 37887,
+          "nonmissing": 18641,
+          "missing": 19246,
+          "numeric": 18641,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 183,
+            "missing": 19246,
+            "good": 18458
+          },
+          "qualified_flag_1": 18458,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_ramisland_water_temperature_surface_c": {
+          "units": "°C",
+          "description": "Water temperature, surface",
+          "source": "sensor-data bm_soft_temperature_mean_13bits (position 1)",
+          "files": 398,
+          "rows": 37887,
+          "nonmissing": 18899,
+          "missing": 18988,
+          "numeric": 18899,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 189,
+            "missing": 18988,
+            "good": 18710
+          },
+          "qualified_flag_1": 18710,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        },
+        "spotter_ramisland_air_pressure_hpa": {
+          "units": "hPa",
+          "description": "Air pressure",
+          "source": "barometerData",
+          "files": 398,
+          "rows": 37887,
+          "nonmissing": 37887,
+          "missing": 0,
+          "numeric": 37887,
+          "non_numeric": 0,
+          "qc": {
+            "bad": 364,
+            "good": 37523
+          },
+          "qualified_flag_1": 37523,
+          "qualification_rule": "numeric value with source QC flag 1; no unit conversion or calibration applied"
+        }
+      },
+      "preferred_file_family": "daily",
+      "value_policy": "No measurement values are included. Daily files are the QC-bearing representation when present; monthly exports are retained as duplicate delivery evidence and are not counted as independent observations."
+    }
+  },
+  "rights_matrix": [
+    {
+      "source_group": "UNE Box exports: Spotter, Ram Island weather/radar, Marsh and BlueSonde",
+      "status": "restricted_pending_written_permission",
+      "public_raw_or_derived_release": "blocked",
+      "automated_acquisition": "blocked_pending_written_permission",
+      "required_attribution": "University of New England Marine and Environmental Monitoring program; Dr. Will Kochtitzky",
+      "evidence": "Recovered package README files and station metadata document attribution but do not grant a machine-readable redistribution license.",
+      "source_url": "https://data.iceandclimate.org/"
+    },
+    {
+      "source_group": "NERACOOS ERDDAP UNE Spotter datasets",
+      "status": "public_metadata_and_data_license_observed",
+      "public_raw_or_derived_release": "eligible_with_license_text_and_attribution",
+      "automated_acquisition": "eligible_with_rate_limit_and_health_checks",
+      "required_attribution": "University of New England, Will Kochtitzky and NERACOOS; retain the ERDDAP disclaimer.",
+      "evidence": "ERDDAP global license attribute states data may be used and redistributed for free, with accuracy and legal-use disclaimers.",
+      "source_url": "https://data.neracoos.org/erddap/"
+    },
+    {
+      "source_group": "Sofar Spotter service/API",
+      "status": "service_terms_require_care",
+      "public_raw_or_derived_release": "do_not_assume_from_public_dashboard",
+      "automated_acquisition": "do_not_use_for_SacoCast_without_owner_and_source_confirmation",
+      "required_attribution": "Sofar Ocean terms and the applicable data owner terms.",
+      "evidence": "Sofar terms restrict reproduction/distribution of service materials while separately addressing Spotter Data; the public API documentation also limits access for shared, unregistered Spotters.",
+      "source_url": "https://www.sofarocean.com/legal/terms-of-use"
+    }
+  ],
+  "integration_contract": {
+    "timestamp": "Require offset-bearing ISO-8601 input; normalize to UTC while retaining original offset.",
+    "duplicates": "Prefer daily QC-bearing files; deduplicate monthly overlap by UTC timestamp and reject conflicting duplicates.",
+    "quality": "Promote only numeric values with source QC flag 1. Retain flags 2/3/4/9 as provenance, never as good observations.",
+    "units": "Use documented native units; do not infer conversions.",
+    "location": "Use station metadata and row GPS as separate provenance fields; do not treat row GPS as a datum or sensor-zero reference.",
+    "failure": "A failed or permission-blocked station remains unavailable and must not be replaced with zero or stale synthetic values.",
+    "release_gate": "No operational SacoCast integration until source permission, attribution, refresh eligibility, rate limits, and station-specific calibration/validation are documented."
+  },
+  "limitations": [
+    "QC counts are source flags, not an independent accuracy assessment.",
+    "Known bad periods are documented by UNE but were not silently removed from the private profile.",
+    "Marsh water level has no established relationship to the Camp Ellis or Portland tidal datum in this task.",
+    "No sensor calibration, cross-station bias correction, datum conversion, or flood threshold transfer was performed.",
+    "The public-safe summary contains aggregate evidence only; restricted raw and value-level derivatives remain private."
+  ]
+}

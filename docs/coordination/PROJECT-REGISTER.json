@@ -364,14 +364,14 @@
       "id": "UX-002",
       "owner_environment": "Codex",
       "assignment": "Interactive next-generation UX design alternatives",
-      "status": "checkpoint_completed_partial_scope",
+      "status": "checkpoint_completed_owner_direction_selected",
       "observed_head": "0de66f5cdd6ca6734ab556f0a18aed20fc6a271a",
       "evidence": "docs/ux-002/OWNER-REPORT.md",
       "depends_on": [
         "UX-001"
       ],
       "branch": "research/coastal-platform-ux",
-      "next": "Owner review the three tested alternatives and choose A, B, C or authorize a hybrid. Complete physical iPhone Safari/VoiceOver and representative participant testing before any integration. Do not select or integrate a final design without approval.",
+      "next": "Hybrid direction approved in UX-003. Build isolated unified shell in UX-004; physical device and participant acceptance, scientific corrections and final release gates remain open.",
       "results": {
         "prototype_count": 3,
         "alternatives": [
@@ -393,12 +393,12 @@
         "screenshots": "docs/ux-002/evidence/",
         "review_package": "docs/ux-002/COMPARATIVE-EVALUATION.md",
         "production_state_changed": false,
-        "maturity": "M6 tested prototype alternatives; owner decision pending"
+        "maturity": "M6 prototype alternatives; hybrid direction approved",
+        "owner_direction": "hybrid: Signal Board + Coastal Atlas + Evidence Ledger"
       },
       "blockers": [
         "Physical iPhone Safari safe-area and VoiceOver behavior not tested",
         "Representative participant comprehension testing not performed",
-        "Owner has not selected a direction or authorized a hybrid",
         "Research-only scenarios, camera/archive rights and initial public location profiles remain owner decisions"
       ]
     },
@@ -574,6 +574,37 @@
         "Radar export has no source QC column and remains a calibrated derived product requiring independent validation.",
         "No production integration, automated schedule or public restricted-data release is authorized."
       ]
+    },
+    {
+      "id": "UX-003",
+      "owner_environment": "Owner",
+      "assignment": "Final design direction selection",
+      "status": "completed",
+      "branch": "ops/project-coordination",
+      "observed_head": "01ce614514d0b5fc7d6e99b91605f12db22ce105",
+      "evidence": "docs/coordination/UX-003-OWNER-DIRECTION.md",
+      "depends_on": [
+        "UX-002"
+      ],
+      "results": {
+        "direction": "hybrid",
+        "decision": "Combine all 3 is my final decision",
+        "production_authorized": false
+      },
+      "next": "UX-004 implement approved hybrid direction; all other owner/release gates preserved."
+    },
+    {
+      "id": "UX-004",
+      "owner_environment": "Codex",
+      "assignment": "Unified hybrid coastal intelligence experience",
+      "status": "ready_not_dispatched",
+      "branch": "implementation/coastal-platform-hybrid-ux",
+      "observed_head": "6fbb4f58ff8a858f759a7735ba6d010455293cba",
+      "evidence": "docs/ux-004/ASSIGNMENT.md",
+      "depends_on": [
+        "UX-003"
+      ],
+      "next": "Build and test isolated unified shell, correct scientific display defects and prepare integration seams. No production changes."
     }
   ],
   "last_reconciliation": {

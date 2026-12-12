@@ -1231,7 +1231,7 @@
       "id": "ENG-008",
       "owner_environment": "Codex",
       "assignment": "Campaign VII independent qualification, review delivery and production-readiness closure",
-      "status": "ready_not_dispatched",
+      "status": "checkpoint_completed_partial_scope",
       "branch": "implementation/coastal-platform-campaign-7",
       "assignment_ref": "ops/project-coordination",
       "assignment_path": "docs/coordination/ENG-008-ASSIGNMENT.md",
@@ -1249,9 +1249,31 @@
         "OPS-001"
       ],
       "baseline_commit": "556ae32721033547d547dafc543a83a532d4c56b",
+      "observed_head": "bc9aafd6f2209559595533931f728120e2d6bc1c",
       "evidence": "docs/campaign-7/OWNER-REPORT.md",
       "scope": "Close independently executable candidate qualification, review delivery, notification lifecycle, GIS consumer integration, source resilience, prospective capture engineering, optional research visualization integration; preserve original task IDs and separate scientific/owner gates.",
-      "next": "Owner launches one substantial Codex session after prior ENG-007 session ends. Fetch latest assignment; create assigned branch from verified final Campaign VI checkpoint if absent, consume incremental SCI-002 handoffs; publish tested verified checkpoints and release matrix. No production release authorization."
+      "results": {
+        "code_checkpoint": "b8e1507cf65890dc5f417a15408de54ffb3c73b9",
+        "checkpoint_commit": "bc9aafd6f2209559595533931f728120e2d6bc1c",
+        "python_tests": 356,
+        "node_tests": 272,
+        "candidate_dataset_count": 51,
+        "candidate_qualification": "passed",
+        "browser_smoke": "six views and 320/375/390/430/768/1440 CSS px passed locally; permission calls 0; atlas fallback passed",
+        "qa_001": "4 unit tests passed; legacy runner retained 3 P0 artifact-contract findings and 1 intentional online-first offline finding",
+        "https_review": "configured Cloud owner preview; ERR_TUNNEL_CONNECTION_FAILED from Cloud retrieval; owner access not independently verified",
+        "notification_contract": "eligibility gate wired into email and Web Push threshold evaluation; fail-closed tests passed",
+        "production_state_changed": false,
+        "recurring_cost_added": false
+      },
+      "blockers": [
+        "Owner HTTPS preview retrieval and physical iPhone Safari/Home Screen/VoiceOver acceptance",
+        "QA-001 applicability acceptance remains independent and owner-reviewed",
+        "NOTIFY-004/005 real delivery and owner release gates remain open",
+        "GIS-005 exact AOI source materialization and stale road-profile CSV remain open",
+        "SCI-002 scientific gates, forecast skill and OPS-001 72-hour acceptance remain separate"
+      ],
+      "next": "Owner opens the exact HTTPS candidate and completes independent device review; coordinator verifies this branch and release matrix. No merge, deployment or production release authorization."
     }
   ],
   "last_reconciliation": "2026-12-12",

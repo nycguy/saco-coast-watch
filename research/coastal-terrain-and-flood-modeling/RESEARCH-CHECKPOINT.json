@@ -3,7 +3,7 @@
   "baseline_branch": "implementation/coastal-platform-campaign-3",
   "baseline_sha": "afef969b6ff329846a3a14a28637159dbfd0845b",
   "remote_checkpoint_sha": "ff85378aabd15619322e100f60501bccd0fdfafc",
-  "local_checkpoint_sha": "1f398bf4214b4cc8274aefae95731c78ef7945e5",
+  "local_checkpoint_sha": "5980fc9b71f27ccbc3445e0ad05302d09c27b6d4",
   "scope": "research-only; production, main, Campaign III, UNE acquisition branch, Worker/D1 and operational schedules unchanged",
   "completed": [
     "authoritative source discovery and metadata capture",
@@ -20,12 +20,18 @@
     "native 1 m Pilot 01 terrain collar with source and uncertainty layers",
     "native 1 m public-road profiles and georeferenced low-point candidates",
     "source-separated ocean, river and combined six-inch static connectivity scenarios",
-    "isolated actual-data geographic browser prototype"
+    "isolated actual-data geographic browser prototype",
+    "GIS-004 authoritative USGS 3DHP water geometry acquisition",
+    "GIS-004 NOAA ENC depth areas, contours, soundings and structure geometry acquisition",
+    "GIS-004 NOAA CO-OPS, USGS NWIS, VDatum and NWS RR9 vertical/forcing evidence acquisition",
+    "GIS-004 private evidence archive with independently verified <=20 MiB chunk handoff",
+    "GIS-004 dynamic-model prerequisite gate and regression tests"
   ],
   "tests": {
-    "research_unit_tests": "10 passed",
-    "syntax_and_metadata": "pending final checkpoint validation",
-    "repository_validation": "existing Python and Node suites passed; browser stage blocked by missing Playwright executable in the execution environment"
+    "research_unit_tests": "GIS-004 suite 5 passed; existing suite 14 passed with 1 source-materialization error",
+    "synthetic_dynamic_benchmark": "3 of 3 cases passed; synthetic benchmark only",
+    "private_handoff": "archive and manifest retrieval, SHA-256, reassembly and unzip integrity passed",
+    "repository_validation": "geographic smoke blocked by intentionally non-materialized Phase III terrain TIFF; no dynamic-model release gate claimed"
   },
   "known_limitations": [
     "raw raster and BAG files are intentionally excluded from Git history; acquisition scripts, metadata, checksums and bounded source instructions are retained",
@@ -36,6 +42,12 @@
     "Pilot 01 AOI geometry is currently processed in EPSG:26919; canonical EPSG:6348 adoption remains an engineering follow-up",
     "native source-separated seed masks use bounded terrain and shoreline corridors; audited 3DHP/ENC water polygons and infrastructure connectivity are not yet complete",
     "browser smoke testing is blocked in this execution environment because the Playwright Chromium executable is unavailable"
+    ,"GIS-004 authoritative geometry gate passed, but continuous local bathymetry remains incomplete"
+    ,"GIS-004 VDatum crosswalk evidence is modelled and does not establish Camp Ellis radar sensor zero"
+    ,"GIS-004 independent dynamic calibration and validation observations remain unqualified"
   ],
-  "next_action": "Codex should cross-check Pilot 01 water masks against audited hydrography and infrastructure, resolve the EPSG:6348 analytic-CRS decision, extend historical validation, and keep production integration behind scientific release gates"
+  "next_action": "Acquire continuous local bathymetry and direct Camp Ellis datum-tie evidence, then qualify independent event observations before any actual-data dynamic run; keep production integration behind scientific release gates",
+  "gis004_private_drive_manifest_file_id": "1h6tfy-1C0M1Nm72kMsQEncZab9ODzzDP",
+  "gis004_private_drive_manifest": "GIS-004-20MiB-MANIFEST.json",
+  "gis004_status": "checkpoint_completed_partial_scope"
 }

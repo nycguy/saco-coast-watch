@@ -1,3 +1,23 @@
-IMPACT-001-private-evidence-package-v1.zip  20611  1828d6facc66c641e16041d21473c052c58506f09684bb4d19fd40b746a0cd81
-IMPACT-001-private-evidence-package-v2.zip  21138  063152ddc15a443350eb4f9cef5c74b5985cdeb5dbd8af602947b713b0ed61a6
-IMPACT-001-private-evidence-package-final.zip  18434  70950c20b7b15a8119a147fb1a8153599180df062ad2481a5df9e6446310850f
+# IMPACT-001: Historical Coastal Impact Evidence Library
+
+This research-only package catalogs sourced impact evidence for Saco Bay and adjacent southern Maine communities. The current priority windows are December 23, 2022 and January 10 and 13, 2024.
+
+The package deliberately distinguishes:
+
+- direct official or municipal reports;
+- planned protective road restrictions;
+- retrospective engineering records;
+- independent survey-derived dune change;
+- regional administrative assessments; and
+- copyrighted local reporting retained as link-only leads.
+
+No impact footprint, closure polygon, flood depth surface or damage estimate is inferred from a tide level, forecast, model output or photograph. Missing evidence remains missing.
+
+Machine-readable files are under `data/research/impact-001/`. Run:
+
+```bash
+python scripts/validate_impact_evidence.py
+python tests/test_impact_evidence.py
+```
+
+The private archive package contains compact source captures and provenance material. Private Drive identifiers are intentionally excluded from this public branch.

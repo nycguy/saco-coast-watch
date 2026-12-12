@@ -1,101 +1,46 @@
-#!/usr/bin/env python3
-"""Deterministic validation for the IMPACT-001 evidence library."""
+# IMPACT-001 Owner Report
 
-from __future__ import annotations
+Date: 2026-12-12  
+Branch: `research/coastal-impact-evidence`  
+Baseline: `049e4235d4dceb6f6c2ce65e7efc75be4da8bf39`  
+Scope: research only; no production, `main`, Worker/D1, schedule, subscriber, notification or deployment changes.
 
-import json
-from pathlib import Path
+## Result
 
+IMPACT-001 produced a compact, source-linked historical coastal impact library covering the December 23, 2022 Winter Storm Elliott impact period and the January 10 and January 13, 2024 coastal storms. The current package contains 12 evidence records, 4 event dossiers, 8 calibration/validation candidates and 17 provenance-registered sources.
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data" / "research" / "impact-001"
+The strongest independent calibration candidate is the UNE Camp Ellis dune survey metadata and derived change record. It reports survey-derived dune-area and dune-volume change across pre-storm, post-storm and recovery windows. The underlying orthomosaics, DEMs and processing reports remain rights-gated and were not copied to the public repository.
 
+The strongest local asset record is the municipal New Salt Road reconstruction record in Old Orchard Beach for December 2022. The strongest January local response records are the official Old Orchard Beach road-closure notice and state declaration material describing the Ocean Park evacuation response. The City of Saco shoreline summary is useful corridor evidence, but its underlying transects and uncertainty are not attached.
 
-def load(name: str):
-    with (DATA / name).open(encoding="utf-8") as handle:
-        return json.load(handle)
+## Evidence and limits
 
+The package preserves geographic and temporal precision honestly. Most official reports identify a municipality, neighborhood or named road rather than a survey point. Geometry is therefore null unless the source itself provides usable spatial coordinates. Reported three-foot water and one-to-three-foot regional inundation ranges remain source-qualified reports, not mapped depths. Planned road restrictions remain labeled as protective actions, not observed flooding.
 
-def validate() -> list[str]:
-    records_doc = load("evidence-records.json")
-    sources_doc = load("source-register.json")
-    events_doc = load("event-dossiers.json")
-    candidates_doc = load("calibration-candidates.json")
-    manifest = load("evidence-manifest.json")
+Copyrighted Press Herald and Spectrum reports are included only as link-only secondary leads. No article text or photograph was republished. UNE raw research files and imagery are not redistributed. Official and municipal source excerpts are retained in the private archive package as provenance aids, while the public branch contains derived summaries and source links.
 
-    errors: list[str] = []
-    records = records_doc["records"]
-    sources = sources_doc["sources"]
-    events = events_doc["events"]
-    source_ids = {item["source_id"] for item in sources}
-    event_ids = {item["event_id"] for item in events}
+## Private archive handoff
 
-    if len({item["record_id"] for item in records}) != len(records):
-        errors.append("record_id values are not unique")
-    if len(source_ids) != len(sources):
-        errors.append("source_id values are not unique")
-    if len(event_ids) != len(events):
-        errors.append("event_id values are not unique")
+An `IMPACT-001-private-evidence-package-final.zip` package was created from the machine-readable records, source register, source captures, validation script and permitted text excerpts. It is stored in the private `SacoCast Research Data/10_HISTORICAL_EVIDENCE` folder as one verified chunk under the 20 MiB limit. The package is 18,434 bytes and its SHA-256 is `70950c20b7b15a8119a147fb1a8153599180df062ad2481a5df9e6446310850f`. The uploaded object was independently fetched from Drive and matched both byte count and SHA-256. Earlier package versions were preserved. The public repository records the archive name, chunk limit and SHA-256, but not private Drive identifiers.
 
-    required_record_keys = {
-        "record_id", "event_id", "source_ids", "place_name", "location_precision",
-        "geometry", "event_date_start", "event_date_end", "time_precision", "timezone",
-        "impact_type", "claim_class", "observation_status", "fact", "uncertainty",
-        "confidence", "calibration_relevance", "rights_status",
-    }
-    for record in records:
-        missing = required_record_keys - record.keys()
-        if missing:
-            errors.append(f"{record.get('record_id', '<unknown>')} missing {sorted(missing)}")
-        if record["event_id"] not in event_ids:
-            errors.append(f"{record['record_id']} references unknown event")
-        unknown_sources = set(record["source_ids"]) - source_ids
-        if unknown_sources:
-            errors.append(f"{record['record_id']} references unknown sources {sorted(unknown_sources)}")
-        if record["geometry"] is not None and not record["location_precision"]:
-            errors.append(f"{record['record_id']} has geometry without location precision")
-        if record["measurement"] is not None and not record["measurement"].get("unit"):
-            errors.append(f"{record['record_id']} measurement has no unit")
-        if "water level" in record["fact"].lower() and record["claim_class"] not in {
-            "official_assessment_scope", "official_state_assessment"
-        }:
-            errors.append(f"{record['record_id']} may be using water level as impact evidence")
-        if record["claim_class"] == "official_protective_action" and record["observation_status"] not in {
-            "planned_or_announced", "reported_same_day"
-        }:
-            errors.append(f"{record['record_id']} protective action lacks planned/announced status")
+## Validation
 
-    for event in events:
-        for record_id in event["evidence_record_ids"]:
-            if record_id not in {item["record_id"] for item in records}:
-                errors.append(f"{event['event_id']} references unknown record {record_id}")
-        if event["forcing_join"]["causality_claim"]:
-            errors.append(f"{event['event_id']} enables an impermissible causality claim")
+- `python scripts/validate_impact_evidence.py`: passed.
+- `python tests/test_impact_evidence.py`: passed, 3 tests.
+- `pytest`: unavailable in the execution environment; the equivalent standard-library test entry point was used.
+- JSON parsing for all five machine-readable files: passed.
+- Provenance, event join, rights and no-inferred-footprint gates: passed.
+- Private archive chunk size: below 20 MiB.
+- Private Drive retrieval: 18,434 bytes and SHA-256 match passed.
 
-    candidate_ids = [item["candidate_id"] for item in candidates_doc["candidates"]]
-    if len(candidate_ids) != len(set(candidate_ids)):
-        errors.append("candidate_id values are not unique")
-    for candidate in candidates_doc["candidates"]:
-        if candidate["event_id"] not in event_ids:
-            errors.append(f"{candidate['candidate_id']} references unknown event")
+## Remaining blockers
 
-    if manifest["coverage"]["evidence_records"] != len(records):
-        errors.append("manifest evidence record count does not match data")
-    if manifest["coverage"]["sources"] != len(sources):
-        errors.append("manifest source count does not match source register")
-    if manifest["private_archive"]["chunk_limit_bytes"] > 20 * 1024 * 1024:
-        errors.append("private archive chunk limit exceeds 20 MiB")
-    if manifest["quality_gates"]["impact_inferred_from_water_level"]:
-        errors.append("manifest permits impact inference from water level")
-    if manifest["quality_gates"]["copyrighted_raw_media_republished"]:
-        errors.append("manifest permits copyrighted raw media republication")
-    return errors
+1. Recover the exact UNE reports, orthomosaics, DEMs and processing metadata under a confirmed redistribution or private-research basis.
+2. Recover the Peter Slovinsky/MGS transect or survey product behind the City of Saco 13-foot erosion and 96-foot overwash summary.
+3. Obtain official local closure logs, road linework and high-water marks for Camp Ellis, Ocean Park, Biddeford Pool and New Salt Road.
+4. Obtain georeferenced DMR/MGS post-storm imagery or a public metadata index for the January 2024 aerial surveys.
+5. Do not run a calibrated dynamic hindcast until at least one spatially independent impact dataset and a Camp Ellis datum tie are qualified.
 
+## Checkpoint
 
-if __name__ == "__main__":
-    failures = validate()
-    if failures:
-        for failure in failures:
-            print(f"FAIL: {failure}")
-        raise SystemExit(1)
-    print("IMPACT-001 validation passed: records, provenance, event joins, rights gates and archive limits are consistent.")
+The final public checkpoint is the commit that adds this report, the machine-readable catalog and deterministic validation. The coordination register is updated in a separate master-register commit after the task checkpoint is remotely verified. The branch remains isolated and no production release is authorized.

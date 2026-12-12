@@ -30,7 +30,7 @@ Bounded historical capability is M6. UNE remains M4, forecast verification M3, i
 
 ## H. GitHub
 
-Starting SHA: `afef969b6ff329846a3a14a28637159dbfd0845b`. Source refs: UNE `63ad7ddd8e93f5fdb74df9c8be9ba615fdcef279`; terrain `ff85378aabd15619322e100f60501bccd0fdfafc`. The Campaign IV branch is local pending the final checkpoint and branch-push result. Final SHA will be recorded in `CAMPAIGN-STATE.json` and `PROJECT_STATE.json` after commit.
+Starting SHA: `afef969b6ff329846a3a14a28637159dbfd0845b`. Implementation SHA: `a0fe0f4dddbef3f291e95e9864f56ee6e7d2a543`. Latest local checkpoint: `3a98a1a`. Source refs: UNE `63ad7ddd8e93f5fdb74df9c8be9ba615fdcef279`; terrain `ff85378aabd15619322e100f60501bccd0fdfafc`. The Campaign IV branch remains isolated; deployment was not performed.
 
 ## I. Continuation
 

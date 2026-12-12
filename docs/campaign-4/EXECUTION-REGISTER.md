@@ -10,6 +10,7 @@
 | 6 | Integrated explorer, comparison, artifact, and mobile tables | Completed | platform files and assembled manifest |
 | 7 | Ran repository and browser validation | Passed | TEST-REGISTER.csv and evidence screenshots |
 | 8 | Prepared durable campaign records | Completed | docs/campaign-4 |
-| 9 | Commit/push | Pending final local commit | PROJECT_STATE.json and CAMPAIGN-STATE.json |
+| 9 | Commit | Implementation `a0fe0f4dddbef3f291e95e9864f56ee6e7d2a543` and durable checkpoint `3a98a1a` completed | git history; PROJECT_STATE.json |
+| 10 | Push | Pending transport check; no deployment | branch status and final report |
 
 Elapsed/active execution duration was not measured by an independent timer and is intentionally not fabricated.

@@ -414,7 +414,7 @@
         "ENG-004",
         "INFRA-004"
       ],
-      "next": "Obtain separate approval for bounded prospective capture, collect before-first-valid-interval runs and compatible Camp Ellis/Portland observations, then reassess event-level qualification. Do not enable schedules or production paths.",
+      "next": "Owner authorized bounded research collection; execute FCST-002, verify isolated zero-cost runner and durable storage before enabling schedule. No production paths.",
       "results": {
         "real_current_issued_runs": 2,
         "operationally_eligible_runs": 0,
@@ -434,7 +434,8 @@
           "docs/forecast-verification/SOURCE-ACCESS-REGISTER.json",
           "docs/forecast-verification/FORECAST-ARCHIVE-MANIFEST.json",
           "docs/forecast-verification/ELIGIBLE-PAIR-INVENTORY.json"
-        ]
+        ],
+        "prospective_research_collection_approved": true
       },
       "blockers": [
         "No demonstrated free historical as-issued archive with original issue timestamps",
@@ -559,7 +560,7 @@
         "GIS-004",
         "INFRA-004"
       ],
-      "next": "Obtain and qualify the USACE Saco River survey XYZ/control metadata and a direct Camp Ellis sensor-zero or benchmark tie. Do not run the dynamic model until continuous bathymetry, a common vertical reference and independent validation gates pass.",
+      "next": "Agency inquiries submitted; await public survey/control and gauge datum documentation, verify any received evidence before conversion or modeling.",
       "completed_at": "2026-12-12",
       "results": {
         "newly_acquired_noaa_surveys": [
@@ -582,13 +583,14 @@
         "common_vertical_reference_gate": "not_passed",
         "independent_validation_gate": "not_passed",
         "production_state_changed": false,
-        "external_correspondence_sent": false
+        "external_correspondence_sent": true,
+        "owner_inquiry_approved": true,
+        "response_pending": true
       },
       "blockers": [
         "Continuous local bathymetry remains incomplete.",
         "Camp Ellis USGS radar sensor-zero tie remains unresolved.",
-        "USACE Saco River survey XYZ and vertical-control retrieval was blocked by HTTP 403/503 in this execution environment.",
-        "The agency inquiry draft requires owner approval before any correspondence."
+        "USACE Saco River survey XYZ and vertical-control retrieval was blocked by HTTP 403/503 in this execution environment."
       ]
     },
     {
@@ -602,7 +604,7 @@
       "depends_on": [
         "DATA-003"
       ],
-      "next": "Use the permission draft for owner review. If authorized, prefer the NERACOOS ERDDAP Spotter path with its displayed license, attribution and disclaimer; otherwise keep all UNE data private and research-only. Resolve the Marsh datum tie before any threshold comparison or model forcing.",
+      "next": "UNE permission inquiry submitted; await written station-family permissions. NERACOOS public Spotter candidate subject to source-specific qualification; no restricted public release.",
       "completed_at": "2026-12-12",
       "results": {
         "stations_profiled": 9,
@@ -616,7 +618,10 @@
         "targeted_tests_passed": 2,
         "restricted_une_data_published": false,
         "automated_acquisition_authorized": false,
-        "production_state_changed": false
+        "production_state_changed": false,
+        "external_correspondence_sent": true,
+        "owner_inquiry_approved": true,
+        "response_pending": true
       },
       "blockers": [
         "Written permission remains unresolved for UNE Box exports, Ram Island weather/radar, Marsh and BlueSonde raw or derived reuse.",
@@ -655,6 +660,20 @@
         "UX-003"
       ],
       "next": "Build and test isolated unified shell, correct scientific display defects and prepare integration seams. No production changes."
+    },
+    {
+      "id": "FCST-002",
+      "owner_environment": "Codex",
+      "assignment": "Authorized bounded prospective forecast collection",
+      "status": "ready_not_dispatched",
+      "branch": "research/coastal-prospective-capture",
+      "observed_head": "f2068a4befe93a0ba1c47f06830f70c99ba73cce",
+      "evidence": "docs/forecast-verification/FCST-002-ASSIGNMENT.md",
+      "depends_on": [
+        "FCST-001",
+        "INFRA-004"
+      ],
+      "next": "Execute actual bounded capture and qualify isolated zero-cost research scheduling; do not change production. Owner approval recorded."
     }
   ],
   "last_reconciliation": "2026-12-12",

@@ -3,7 +3,7 @@
 Date: 2026-12-12 UTC
 Branch: `implementation/coastal-platform-campaign-6`
 Base: `80a76641e1cfbc190c1d14704b51acd1d4478352` (ENG-006 Campaign V)
-Implementation checkpoint: `a29b7f69ccd397ee84defcf49ab771e8362df9d6`
+Implementation checkpoint: `789f654` (`ENG-007 qualify Eastern Time and notification contracts`)
 Boundary: isolated nonproduction development candidate; zero recurring cost
 
 ## Outcome
@@ -18,6 +18,7 @@ The implementation does not enroll a subscriber, contact the Worker/D1, expose V
 - SCI-002 remains an independent research campaign. Its static source, provenance and limitation contracts are consumed where already qualified; dynamic bathymetry, datum conversion, calibrated inundation, wave/runup, exposure and forecast-skill claims remain gated.
 - DATA-003 / ENG-005 counts remain preserved in the candidate: 937,688 unique Portland observations, 921,179 qualified observations, 942,480 astronomical predictions, 932,420 Camp Ellis timestamps, 98 threshold episodes, 54 descriptive clusters and 12 recovered archives.
 - QA-001 is consumed as a partial checkpoint. This report does not relabel developer browser evidence as independent QA qualification.
+- The SCI-002 MGS NSS handoff at `172fad9c74b16c3dac95e55b0ddb2a7f3f728c74` is consumed as a research-only, structurally validated public-source contract. No datum conversion, dynamic model or operational claim is added.
 
 ## Implemented scope
 
@@ -31,20 +32,24 @@ The implementation does not enroll a subscriber, contact the Worker/D1, expose V
 | Lifecycle rehearsal | Deterministic local test fixture, local disable and local state deletion; no OS notification or backend request |
 | Current-data truth | Existing no-store publication fetch, SHA-256 manifest verification and whole-publication LKG behavior retained; click payload marks `freshDataRequired` |
 | Resource boundary | Artifact build remains offline-capable and bounded; 50 JSON/GeoJSON datasets are hashed; no new service, paid API or recurring schedule |
+| Eastern Time display | Shared `time-format.mjs` pins human-facing platform tables, charts, history, forecasts and threshold notification text to `America/New_York` with explicit EST/EDT; raw UTC records remain unchanged |
+| NOTIFY-003 contract | Existing Worker/D1 implementation and tests retained; bounded location/source-role/freshness/maturity metadata rejects research, stale, malformed and wrong-location candidates; no subscriber or live push touched |
+| GIS-005 reproducibility | Candidate-resident derivatives are rehashed against the GIS manifest; the older road-profile CSV, missing branch-resident artifacts and exact private AOI source materialization remain explicit blockers |
+| Integrated qualification | Durable handoff in `INTEGRATED-QUALIFICATION.md`; QA-001 remains independent and `release_blocked` with its map/EastCast findings preserved |
 
 ## Verification evidence
 
-- Python: `python3 -m unittest discover -s tests` — **349 passed**.
-- Node/Worker: `node --test tests/*.mjs alerts/test/*.test.mjs` — **265 passed**.
-- JavaScript syntax: `platform/app.mjs`, `platform/controls.mjs`, `platform/data-contract.mjs`, `platform/push-sw.js` — **passed**.
-- Offline artifact: `python3 scripts/build_platform_artifact.py --output /tmp/campaign6-artifact --offline` — **50 datasets**, manifest hashes and referenced assets verified by Campaign VI tests.
-- Campaign VI contract/artifact tests: **4 Python tests passed**; notification controls: **9 Node tests passed**.
+- Python: `python3 -m unittest discover -s tests` — **352 passed**.
+- Node/Worker: `node --test tests/*.mjs alerts/test/*.test.mjs` — **271 passed**.
+- JavaScript syntax: platform, shared time, notification-contract and threshold modules — **passed**.
+- Offline artifact: `python3 scripts/build_platform_artifact.py --output /tmp/campaign6-artifact-resume --offline` — **50 datasets**, manifest hashes and referenced assets verified by Campaign VI tests.
+- Campaign VI additions: **7 Python tests passed** across PWA, Eastern Time and reproducibility checks; **6 Node tests** cover DST, metadata eligibility and Eastern threshold text.
 - Browser smoke: `tests/campaign6_pwa_smoke.py` passed at 320, 375, 390, 430, 768 and 1440 CSS pixels for Monitor, install education, no initial permission request, local test fixture, deep-link Outlook route and horizontal-overflow checks. It used the repository-managed Chromium executable `/workspace/.sacocast-tools/browsers/chromium-1223/chrome-linux64/chrome`, version `148.0.7778.96`, via the explicit launcher override because the environment's default pinned Playwright path was absent.
 - Physical iPhone, Safari Home Screen, locked-device delivery, VoiceOver and Notification Center were **not tested** and remain owner-assisted gates.
 
 ## Qualification and release boundary
 
-This is a verified isolated development checkpoint, not a release-ready or production-approved build. NOTIFY-003 backend qualification, NOTIFY-004 integrated release qualification, OPS-001 72-hour acceptance, physical iPhone evidence, GIS-005 exact AOI reproducibility, and scientific forecast/impact gates remain open. No merge to `main`, Pages deployment, Worker/D1 mutation, subscriber change, VAPID change, schedule activation or live push was performed.
+This is a verified isolated development checkpoint, not a release-ready or production-approved build. NOTIFY-003 is contract-qualified locally but remains owner/release gated; NOTIFY-004 integrated release qualification, OPS-001 72-hour acceptance, physical iPhone evidence, GIS-005 exact AOI reproducibility, independent QA closure and scientific forecast/impact gates remain open. No merge to `main`, Pages deployment, Worker/D1 mutation, subscriber change, VAPID change, schedule activation or live push was performed.
 
 ## Reproducibility
 

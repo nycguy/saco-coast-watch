@@ -41,11 +41,7 @@ coefficients were implemented.
 
 ## Coordination and scope
 
-Private Drive archive copies were uploaded and verified:
-
-- `https://drive.google.com/file/d/1Oz3Ol2Q-v7wv1sgaaH2Xpl3cHaMXRc_4/view`
-- `https://drive.google.com/file/d/1EmkbGAO9RQZJi4DSApKZDWS7in-AZiod/view`
-- `https://docs.google.com/document/d/18lGRVV_9OyTm4CwfztCk1dmviuNkT0ba/edit`
+Private Drive archive copies were reported uploaded and verified. Use the authorized research Drive to locate the archives by the SHA-256 hashes above; direct private object references are intentionally omitted.
 
 No production data, schedule, Worker/D1 resource, notification, frontend,
 merge or deployment was changed. The master `ops/project-coordination` register

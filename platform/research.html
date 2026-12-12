@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071a27">
+  <meta name="description" content="SacoCast Campaign VIII research-only GIS and MGS handoff review.">
+  <link rel="stylesheet" href="research.css">
+  <title>SacoCast · Campaign VIII Research Lab</title>
+</head>
+<body>
+  <main class="research-shell">
+    <header class="research-header">
+      <div>
+        <p class="eyebrow">SacoCast · ENG-009 · Campaign VIII</p>
+        <h1>Scientific GIS Research Lab</h1>
+        <p class="lede">A review-only consumer of the verified SCI-002 handoff. The viewer exercises real interaction and provenance boundaries without publishing restricted records or inventing a surface.</p>
+      </div>
+      <a class="back-link" href="index.html#science">← Coastal Intelligence</a>
+    </header>
+
+    <section class="warning" aria-label="Research boundary">
+      <strong>Research only · no operational decision</strong>
+      <span>Measured MGS records and the private terrain archive are not redistributed here. The cloud is an explicit renderer fixture; empty areas are not zero elevation, coverage or risk.</span>
+    </section>
+
+    <section class="controls" aria-label="Research viewer controls">
+      <label>Survey-year fixture<select id="yearFilter"><option value="all">All review years</option><option value="2016">2016 fixture</option><option value="2022">2022 fixture</option></select></label>
+      <label>Review group<select id="groupFilter"><option value="all">All groups</option><option value="Camp Ellis">Camp Ellis fixture</option><option value="Saco">Saco fixture</option></select></label>
+      <label>Vertical emphasis<input id="exaggeration" type="range" min="1" max="8" value="3"><output id="exaggerationValue">3×</output></label>
+      <button class="button" id="resetView" type="button">Reset view</button>
+    </section>
+
+    <section class="viewer-grid">
+      <div class="viewer-panel">
+        <div class="panel-heading"><div><p class="eyebrow">Interactive point-cloud component</p><h2>Rotate · pan · zoom</h2></div><span class="badge">Fixture, not observations</span></div>
+        <canvas id="pointCloudCanvas" role="img" aria-label="Interactive three-dimensional review fixture point cloud"></canvas>
+        <p id="pointCloudReadout" class="readout" role="status" aria-live="polite">Loading review fixture…</p>
+        <p class="hint">Pointer drag rotates. Shift + drag pans. Wheel or pinch changes scale. Keyboard users can use the filters and the accessible summary below.</p>
+      </div>
+      <aside class="side-panel">
+        <section><p class="eyebrow">Verified upstream contract</p><h2>SCI-002 MGS NSS</h2><dl id="handoffSummary"><dt>Source</dt><dd>Loading…</dd></dl></section>
+        <section><p class="eyebrow">AOI lineage</p><div id="aoiLineage" class="lineage">Loading…</div></section>
+        <section><p class="eyebrow">What remains gated</p><ul id="gateList" class="gate-list"><li>Loading…</li></ul></section>
+      </aside>
+    </section>
+
+    <section class="panel accessible-panel"><div class="panel-heading"><div><p class="eyebrow">Accessible review record</p><h2>Coverage and source semantics</h2></div><span class="badge badge--quiet">Eastern dates · UTC machine records</span></div><div id="accessibleSummary"></div></section>
+    <footer><span>Candidate boundary: development-only · no production connection · no Worker/D1 write</span><span>SCI-002 checkpoint: <code>71180294d32f…</code></span></footer>
+  </main>
+  <script type="module" src="research.mjs"></script>
+</body>
+</html>

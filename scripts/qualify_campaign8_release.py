@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Independent qualification of the Campaign VIII static review candidate."""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+try:
+    from scripts.qualify_campaign6_release import qualify as qualify_campaign6
+except ModuleNotFoundError:
+    from qualify_campaign6_release import qualify as qualify_campaign6
+
+
+def qualify(root: Path, review_url: str | None = None) -> dict:
+    base = qualify_campaign6(root)
+    failures = list(base.get("failures", []))
+    candidate_path = root / "data/review-candidate.json"
+    candidate = json.loads(candidate_path.read_text(encoding="utf-8")) if candidate_path.is_file() else {}
+    publication = json.loads((root / "data/publication-manifest.json").read_text(encoding="utf-8")) if (root / "data/publication-manifest.json").is_file() else {}
+    required = ("research.html", "research.css", "research.mjs", "data/research/sci-002/sci-002-integration.json", "data/research/sci-002/sci-002-point-cloud-fixture.json", "data/research/gis-005/aoi-lineage.json")
+    for relative in required:
+        if not (root / relative).is_file(): failures.append(f"missing Campaign VIII artifact: {relative}")
+    if candidate.get("task") != "ENG-009" or candidate.get("campaign") != "VIII": failures.append("candidate task/campaign identity is not ENG-009/Campaign VIII")
+    if not re.fullmatch(r"[0-9a-f]{40}", str(candidate.get("source_commit", ""))): failures.append("candidate source_commit is not an immutable 40-character Git SHA")
+    if candidate.get("upstream_science_checkpoint") != "71180294d32fba2334d637ac956296ea2e8b0f03": failures.append("SCI-002 checkpoint is not pinned to the verified handoff")
+    if publication.get("campaign") != "VIII": failures.append("publication manifest is not marked Campaign VIII")
+    if review_url is not None and not review_url.startswith("https://"): failures.append("review URL is not HTTPS")
+    integration = root / "data/research/sci-002/sci-002-integration.json"
+    if integration.is_file():
+        handoff = json.loads(integration.read_text(encoding="utf-8"))
+        if handoff.get("visualization", {}).get("fixture_is_observation_data") is not False: failures.append("research fixture is not explicitly non-observational")
+        if handoff.get("private_archive", {}).get("redistributed") is not False: failures.append("private SCI-002 archive is marked as redistributed")
+    legacy = candidate.get("legacy_routes_preserved", [])
+    if "../index.html" not in legacy or "../eastcast/index.html" not in legacy: failures.append("legacy root and EastCast routes are not recorded as preserved")
+    emitted = "\n".join(path.read_text(encoding="utf-8", errors="ignore") for path in root.rglob("*") if path.is_file() and path.suffix.lower() in {".html", ".js", ".mjs", ".json", ".css"})
+    for forbidden in ("saco-coastal-alerts.mikewiley-nyc.workers.dev", "nycguy.github.io/saco-coast-watch", "drive.google.com", "drive.usercontent.google.com"):
+        if forbidden in emitted: failures.append(f"restricted or production endpoint leaked into candidate: {forbidden}")
+    base.update({"status": "qualified" if not failures else "failed", "failures": failures, "campaign": "VIII", "candidate_id": candidate.get("candidate_id"), "source_commit": candidate.get("source_commit")})
+    return base
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("artifact", type=Path)
+    parser.add_argument("--review-url")
+    args = parser.parse_args()
+    result = qualify(args.artifact, args.review_url)
+    print(json.dumps(result, indent=2, sort_keys=True))
+    return 0 if result["status"] == "qualified" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

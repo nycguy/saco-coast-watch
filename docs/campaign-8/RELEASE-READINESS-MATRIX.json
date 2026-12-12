@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "task": "ENG-009",
+  "campaign": "VIII",
+  "baseline": "bc9aafd6f2209559595533931f728120e2d6bc1c",
+  "science_handoff": "71180294d32fba2334d637ac956296ea2e8b0f03",
+  "status": "engineering_candidate_qualified_gates_open",
+  "production_authorized": false,
+  "candidate": {"builder": "scripts/build_campaign8_candidate.py", "qualifier": "scripts/qualify_campaign8_release.py", "https_render_verified": false, "physical_safari_verified": false},
+  "gates": [
+    {"id": "gis-reproducibility", "status": "qualified_partial", "evidence": "AOI hashes, lineage and resident manifest reconciliation"},
+    {"id": "sci-002-consumer", "status": "metadata-and-fixture-qualified", "evidence": "Exact checkpoint consumed; raw archive not redistributed"},
+    {"id": "research-3d", "status": "engineering-qualified_research-only", "evidence": "Interactive canvas, filters, rotate/pan/zoom and accessible summary"},
+    {"id": "legacy-compatibility", "status": "qualified", "evidence": "Root, EastCast and Campaign VII paths retained"},
+    {"id": "qa-001", "status": "version-aware_partial", "evidence": "Independent candidate qualifier; historical legacy findings retained"},
+    {"id": "https-safari-review", "status": "owner-gated", "evidence": "Candidate requires exact HTTPS rendering and physical iPhone Safari"},
+    {"id": "production-release", "status": "blocked_not_authorized", "evidence": "No main, Pages, Worker/D1, schedule, subscriber or notification writes"}
+  ],
+  "scientific_restrictions": ["No datum transformation", "No continuous bathymetry", "No interpolation", "No flood, road, property, runup or forecast-skill claim", "Portland-only 12/13/14 ft MLLW thresholds remain unchanged"]
+}

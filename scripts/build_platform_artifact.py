@@ -178,7 +178,7 @@ def build(output: Path, *, offline: bool = False, preserve_existing_data: bool =
         shutil.rmtree(output)
     (output / "data/regions").mkdir(parents=True)
     (output / "data/region-tides").mkdir(parents=True)
-    for name in ("index.html", "styles.css", "app.mjs", "data-contract.mjs", "controls.mjs", "../time-format.mjs", "manifest.webmanifest", "push-sw.js", "coastal-intelligence-platform-icon.svg"):
+    for name in ("index.html", "styles.css", "app.mjs", "data-contract.mjs", "controls.mjs", "../time-format.mjs", "manifest.webmanifest", "push-sw.js", "coastal-intelligence-platform-icon.svg", "research.html", "research.css", "research.mjs"):
         source = (ROOT / "platform" / name).resolve()
         shutil.copy2(source, output / source.name)
     for name in ("apple-touch-icon.png", "sacocast-app-icon-192.png", "sacocast-app-icon-512.png", "sacocast-maskable-192.png", "sacocast-maskable-512.png"):
@@ -309,7 +309,7 @@ def build(output: Path, *, offline: bool = False, preserve_existing_data: bool =
     # Campaign V qualified inputs are copied as immutable, bounded datasets.
     # The UI reads these by explicit path; no private UNE material or live
     # adapter response is silently promoted into the publication.
-    for research_name in ("live-001", "impact-001", "gis-005"):
+    for research_name in ("live-001", "impact-001", "gis-005", "sci-002"):
         source_root = ROOT / "data/research" / research_name
         if not source_root.is_dir():
             continue

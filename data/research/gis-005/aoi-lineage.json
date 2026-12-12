@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "task": "ENG-009",
+  "gis005_manifest": {
+    "branch": "research/coastal-gis-integration",
+    "observed_head": "5a840741a1871c13e6b83cd55ff0d60efa442992",
+    "declared_artifact_count": 27,
+    "declared_total_bytes": 25445058,
+    "study_crs": "EPSG:26919"
+  },
+  "sci002_archive": {
+    "checkpoint": "71180294d32fba2334d637ac956296ea2e8b0f03",
+    "archive_bytes": 422154939,
+    "archive_sha256": "7d30e329530339e22e6190bb7375610d576a3b8dda87785f2880af7eca1f760c",
+    "aoi_source_bytes": 6213550,
+    "aoi_source_sha256": "588d12234147a679ef75bc4889a14a90cb8f4e7b031684c3dc19e9b401ca8ac0",
+    "aoi_source_materialized_in_candidate": false,
+    "reproduction_tests_passed": 4,
+    "archived_land_area_m2": 629684.9141028867
+  },
+  "resident_versions": [
+    {
+      "id": "phase3-primary-land-water",
+      "path": "data/research/gis-005/primary-aoi.geojson",
+      "sha256": "d2c9560b003c27bba6ef8add48675bce23454dcbb2e4f8ea704a7d6002f0fb1a",
+      "area_m2": 2446638.9018347287,
+      "meaning": "land plus bounded research water geometry; not a legal shoreline or flood mask"
+    },
+    {
+      "id": "phase3-land-exposure",
+      "path": "data/research/gis-005/land-exposure-area.geojson",
+      "area_m2": 629684.9141028867,
+      "meaning": "land exposure geometry only"
+    },
+    {
+      "id": "phase3-computational-domain",
+      "path": "data/research/gis-005/computational-domain.geojson",
+      "area_m2": 113581003.39302531,
+      "meaning": "bounded computational envelope"
+    }
+  ],
+  "reconciliation": {
+    "area_values_are_distinct": true,
+    "do_not_equate_land_area_with_primary_land_water_area": true,
+    "mgs_counts_are_not_reclassified_between_aoi_versions": true,
+    "resident_manifest_missing_branch_only_artifacts": 7,
+    "resident_road_csv_status": "stale_checksum; matching resident JSON retained",
+    "production_eligible": false
+  }
+}

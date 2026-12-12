@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task": "ENG-009",
+  "candidate": "sacocast-campaign8",
+  "decision": "Retain legacy routes alongside the isolated Campaign VIII research gallery.",
+  "routes": [
+    {"path": "/", "contract": "legacy SacoCast production shell", "disposition": "preserved; not replaced"},
+    {"path": "/eastcast/", "contract": "legacy EastCast application", "disposition": "preserved; local Leaflet assets retained"},
+    {"path": "/platform/", "contract": "Campaign VII development platform shell", "disposition": "preserved; regression-tested"},
+    {"path": "/platform/research.html", "contract": "Campaign VIII research-only GIS gallery", "disposition": "additive isolated route"}
+  ],
+  "contracts": [
+    "legacy data and root links remain outside the candidate route",
+    "online-first PWA remains; no offline data/map cache is added",
+    "production Worker/D1, alerts, subscribers and schedules remain disconnected",
+    "research-only data cannot enter operational notifications"
+  ],
+  "review_status": "engineering-qualified; owner and physical iPhone gates open"
+}

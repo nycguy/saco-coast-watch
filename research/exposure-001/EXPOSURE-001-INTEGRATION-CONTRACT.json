@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "assignment_id": "EXPOSURE-001",
+  "consumer": "ENG-006",
+  "asset_key": "asset_id",
+  "required_fields": ["asset_id", "source_id", "source_record_id", "asset_category", "record_role", "geometry"],
+  "horizontal_crs": "EPSG:4326",
+  "geometry_policy": "Source geometry is retained; no precision increase or inferred crest/centerline geometry is added.",
+  "relationship_policy": [
+    "Exact source link-ID joins are relationships between inventory records, not observed flood impacts.",
+    "GIS-005 road low points remain a separate terrain-derived context product.",
+    "An asset present in the inventory is not evidence of current condition, closure, safety, damage, ownership or flood exposure.",
+    "Historical impact joins require event-specific evidence from IMPACT-002 or later validated records."
+  ],
+  "mobile_layer_policy": {
+    "public_coastal_assets.geojson": "compact bridges and culverts layer; 189 features",
+    "public_roads_context.geojson": "source-derived road context; 4,343 features; load on demand in future UI",
+    "simplification": "none in this checkpoint; geometry remains source-native"
+  },
+  "missing_geometry_needed_for_wave_001": [
+    "surveyed crest elevations and cross-sections for jetties, breakwater, seawalls and revetments",
+    "beach/dune crest and toe profiles tied to the same vertical datum as bathymetry",
+    "structure roughness, slope, berm and permeability classifications",
+    "current source/version date and change history for protective features"
+  ],
+  "current_readiness": "public inventory and exact record-link context ready; exposure/risk inference and wave-structure modeling blocked"
+}

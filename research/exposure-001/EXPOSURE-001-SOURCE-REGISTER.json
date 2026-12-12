@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "assignment_id": "EXPOSURE-001",
+  "generated_at": "2026-12-12T15:00:00Z",
+  "sources": [
+    {
+      "source_id": "SRC-MAINEDOT-BRIDGES",
+      "issuer": "MaineDOT",
+      "url": "https://gis.maine.gov/mapservices/rest/services/dot/MaineDOT_OpenData/MapServer/0",
+      "license": "MaineDOT public open-data service; retain attribution and source date",
+      "records_acquired": 73,
+      "raw_sha256": "34592075b3440ae6451d05858f3ef33e6546bf1b69726a19ce65585b099c1017",
+      "role": "public bridge inventory"
+    },
+    {
+      "source_id": "SRC-MAINEDOT-LARGE-CULVERTS",
+      "issuer": "MaineDOT",
+      "url": "https://gis.maine.gov/mapservices/rest/services/dot/MaineDOT_OpenData/MapServer/1",
+      "license": "MaineDOT public open-data service; retain attribution and source date",
+      "records_acquired": 22,
+      "raw_sha256": "6725363c50d97363cd9e321fc318c581294d1accebb237c34af7cb51d5e97d7",
+      "role": "public large-culvert inventory"
+    },
+    {
+      "source_id": "SRC-MAINEDOT-CROSS-CULVERTS",
+      "issuer": "MaineDOT",
+      "url": "https://gis.maine.gov/mapservices/rest/services/dot/MaineDOT_OpenData/MapServer/54",
+      "license": "MaineDOT public open-data service; retain attribution and source date",
+      "records_acquired": 94,
+      "raw_sha256": "cc1383d7b281dc71bbbb901b2dd78d2c8115fb3a16a79a6c7056152cc3741be3",
+      "role": "public cross-culvert inventory"
+    },
+    {
+      "source_id": "SRC-MAINEDOT-PUBLIC-ROADS",
+      "issuer": "MaineDOT",
+      "url": "https://gis.maine.gov/mapservices/rest/services/dot/MaineDOT_OpenData/MapServer/52",
+      "license": "MaineDOT public open-data service; retain attribution and source date",
+      "records_acquired": 4343,
+      "raw_sha256": "see EXPOSURE-001-COVERAGE-AUDIT.json per-page hashes",
+      "role": "public road context"
+    },
+    {
+      "source_id": "SRC-GIS-005-CONTEXT",
+      "issuer": "SacoCast GIS-005",
+      "url": "https://github.com/nycguy/saco-coast-watch/tree/research/coastal-gis-integration/research/gis-005",
+      "license": "SacoCast research derivative with upstream attribution",
+      "role": "reuse-only context: terrain, elevation profiles and 145 road low-point candidates",
+      "reuse_policy": "No terrain reprocessing or unsupported low-point exposure claim was performed in EXPOSURE-001."
+    },
+    {
+      "source_id": "SRC-USACE-SACO-RIVER",
+      "issuer": "U.S. Army Corps of Engineers New England District",
+      "url": "https://www.nae.usace.army.mil/Missions/Civil-Works/Navigation/Maine/Saco-River/",
+      "license": "Official public information; link-only in this checkpoint",
+      "role": "protective-feature and navigation context",
+      "findings": ["The official page describes the Saco River navigation project, three small stone jetties and a 6,600-foot entrance breakwater."],
+      "limitations": ["No permission-cleared GIS geometry or crest elevation was acquired in this pass.", "The described structures are not added to the asset catalog as measured geometries."]
+    }
+  ],
+  "selection_extent": {"west": -70.50, "south": 43.40, "east": -70.25, "north": 43.60, "crs": "EPSG:4326", "selection_method": "ArcGIS envelope intersection against each MaineDOT layer"}
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "task": "FCST-002",
+  "as_of": "2026-12-12",
+  "scope": "read-only environment qualification; no provisioning or activation",
+  "branch_head": "5c8e3fbc4032f04f9196ca49f7dfd03d306e12a9",
+  "github": {
+    "repository": "nycguy/saco-coast-watch",
+    "visibility": "public",
+    "default_branch": "main",
+    "viewer_admin": true,
+    "registered_workflow_count": 6,
+    "fcst002_workflow_registration": "404_not_found_on_github_actions_api",
+    "current_artifact_count": 0,
+    "private_repositories_visible_to_owner": 8,
+    "dedicated_fcst002_private_repository": false,
+    "actions_settings_read": false,
+    "actions_settings_error": "403_resource_not_accessible_by_integration",
+    "account_plan_or_billing_read": false,
+    "schedule_reliability": "best_effort; prior repository evidence records large gaps and failures",
+    "published_planning_limits": {
+      "private_actions_minutes_per_month": 2000,
+      "private_artifact_storage_bytes": 524288000,
+      "status": "published_assumption_not_account_measurement"
+    }
+  },
+  "cloudflare": {
+    "existing_worker": "saco-coastal-alerts",
+    "existing_worker_is_production": true,
+    "existing_cron_count": 2,
+    "existing_crons": ["*/10 * * * *", "*/15 * * * *"],
+    "existing_d1_binding": true,
+    "live_health_read_only_verified": true,
+    "research_worker_found": false,
+    "research_storage_binding_found": false,
+    "cloud_credentials_in_selected_environment": false,
+    "account_plan_quota_billing_verified": false,
+    "published_planning_limits": {
+      "requests_per_day": 100000,
+      "cpu_ms_per_invocation": 10,
+      "memory_mib": 128,
+      "cron_triggers_per_account": 5,
+      "subrequests_per_request": 50,
+      "simultaneous_outgoing_connections": 6,
+      "status": "published_assumption_not_account_measurement"
+    }
+  },
+  "storage": {
+    "recommended_private_layer": "GitHub Actions artifacts in dedicated private repository",
+    "retention_days": 90,
+    "per_run_bundle_cap_bytes": 1048576,
+    "ninety_day_budget_bytes": 377487360,
+    "planning_quota_headroom_bytes": 146800640,
+    "stop_threshold_bytes": 419430400,
+    "existing_fcst002_bundle_bytes": 33725,
+    "existing_fcst002_bundle_sha256": "d72d824958a969a8eaff2dc676c1c2183e528e1524106d2c0cb20311c31e6880"
+  },
+  "decision": {
+    "recommended": "dedicated_private_github_repository_plus_one_isolated_cloudflare_worker_dispatcher",
+    "activation_authorized": false,
+    "external_infrastructure_created": false,
+    "production_modified": false,
+    "next_gate": "owner verifies account quotas, billing lock, repository name/access and isolated secret scope"
+  }
+}

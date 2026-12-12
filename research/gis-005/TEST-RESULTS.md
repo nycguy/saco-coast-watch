@@ -2,7 +2,7 @@
 
 | Check | Command or method | Result |
 |---|---|---|
-| Artifact generation and checksums | `python3 research/gis-005/scripts/build_products.py` | Passed: 28 artifacts, 26,045,120 bytes; largest artifact below 20 MiB |
+| Artifact generation and checksums | `python3 research/gis-005/scripts/build_products.py` | Passed: 27 artifacts, 25,445,058 bytes; largest artifact below 20 MiB |
 | Product regression suite | `python3 -m unittest discover -s research/gis-005/tests -p 'test_*.py'` | Passed: 3 tests |
 | Desktop browser smoke | Chromium 1223, 1200×900; local HTTP server | Passed: base products, water/flow layers, scenario slider, road search, no page errors |
 | Mobile browser smoke | Chromium 1223, 430×900 | Passed: map width 378 px, height 282 px; touch/pointer handler present |

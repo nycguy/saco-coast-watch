@@ -5,7 +5,7 @@ Campaign V review. No production or operational integration was performed.
 
 ## Delivered
 
-- A deterministic validation/build script for 28 compact, permission-cleared
+- A deterministic validation/build script for 27 compact, permission-cleared
   artifacts under `products/`, with SHA-256 artifact manifest output.
 - Actual Phase III terrain-derived Pilot 01 metadata, coverage masks, road
   elevation-profile summaries and 145 native 1 m terrain-minimum candidates.

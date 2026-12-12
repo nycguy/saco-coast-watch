@@ -753,13 +753,13 @@
       "assignment": "Authorized bounded prospective forecast collection",
       "status": "checkpoint_completed_partial_scope",
       "branch": "research/coastal-prospective-capture",
-      "observed_head": "5c8e3fbc4032f04f9196ca49f7dfd03d306e12a9",
-      "evidence": "docs/forecast-verification/FCST-002-OWNER-REPORT.md",
+      "observed_head": "3231f7b4d417a2e8df4355511a5ab9669c3759a1",
+      "evidence": "docs/forecast-verification/FCST-002-EXECUTION-ENVIRONMENT-DECISION.md",
       "depends_on": [
         "FCST-001",
         "INFRA-004"
       ],
-      "next": "Recurring six-hour execution remains blocked by GitHub branch-only workflow registration. Retain the verified manual/local path; obtain a separate owner-approved free/private runner decision before any recurring schedule. No production changes.",
+      "next": "Owner review and approval of the specific private repository, isolated Worker dispatcher, account quota/headroom, billing lock and secret scope. Do not provision or activate recurring execution before approval; retain the verified manual/local path.",
       "results": {
         "actual_capture": true,
         "collection_id": "fcst-002-20261212T135720Z",
@@ -775,15 +775,32 @@
         "private_storage_owner_only": true,
         "focused_tests_passed": 17,
         "python_regression_tests_passed": 325,
+        "environment_investigation_complete": true,
+        "registered_workflow_count": 6,
+        "github_branch_workflow_404": true,
+        "github_private_repositories_visible_to_owner": 8,
+        "github_actions_artifacts_current": 0,
+        "github_account_quota_verified": false,
+        "cloudflare_existing_production_worker_health_verified": true,
+        "cloudflare_research_worker_found": false,
+        "cloudflare_account_quota_verified": false,
+        "recommended_environment": "dedicated_private_github_repository_plus_one_isolated_cloudflare_worker_dispatcher",
+        "activation_authorized": false,
+        "external_infrastructure_created": false,
+        "production_state_changed": false,
+        "resource_budget_90d_runs": 360,
+        "resource_budget_90d_artifact_bytes": 377487360,
+        "private_bundle_cap_bytes": 1048576,
+        "zero_recurring_cost_target": true,
         "remote_workflow_dispatch": "404_not_registered_from_default_branch",
         "recurring_cost_added": false,
-        "production_state_changed": false,
         "accuracy_claim": false
       },
       "blockers": [
-        "GitHub Actions manual dispatch of the branch-only workflow returned 404 because workflow registration is sourced from the default branch.",
-        "No recurring six-hour schedule was activated; adding one to main or changing production schedules is prohibited.",
-        "No compatible Camp Ellis/GYX forecast and independent observation pair exists in this initial capture; no forecast skill claim is supported."
+        "Owner account verification of GitHub private Actions minutes/artifact quota and Cloudflare Free plan/headroom/billing lock is pending; published limits are planning assumptions, not account measurements.",
+        "The dedicated private repository and isolated Worker dispatcher are not authorized or created.",
+        "Native GitHub schedule remains best-effort and must not be the sole six-hour scheduler.",
+        "No compatible Camp Ellis/GYX forecast and independent observation pair exists in the initial capture; no forecast skill claim is supported."
       ]
     },
     {

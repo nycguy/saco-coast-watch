@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "campaign_id": "SCI-002",
+  "as_of_utc": "2026-12-12T15:00:00Z",
+  "release_policy": "Only the maturity supported by executed evidence may be used. Synthetic success does not qualify an operational product.",
+  "gates": [
+    {
+      "id": "GATE-BATHYMETRY-CONTINUITY",
+      "subject": "continuous local bathymetry",
+      "status": "not_passed",
+      "evidence": ["NOAA ENC depth areas, contours and soundings", "USGS 3DHP geometry", "NOAA W00449", "NOAA H12726"],
+      "supported_maturity": "coverage-qualified source evidence",
+      "not_supported": ["continuous model-ready seabed", "unsupported interpolation", "operational wave transformation"],
+      "blocker": "primary local AOI and river-mouth coverage remain incomplete"
+    },
+    {
+      "id": "GATE-CAMP-ELLIS-VERTICAL",
+      "subject": "Camp Ellis vertical-reference continuity",
+      "status": "not_passed",
+      "evidence": ["USGS current parameter metadata", "USGS SIR 2020-5048 station table", "NOAA VDatum modelled samples"],
+      "supported_maturity": "documented native NAVD88 context and modelled crosswalk evidence",
+      "not_supported": ["survey-backed current sensor-zero tie", "Camp Ellis to Portland MLLW conversion", "Camp Ellis Portland threshold alerts"],
+      "blocker": "instrument continuity and direct sensor-zero control remain unresolved"
+    },
+    {
+      "id": "GATE-HISTORICAL-SPATIAL-VALIDATION",
+      "subject": "independent spatial flood validation",
+      "status": "not_passed",
+      "evidence": ["IMPACT-001 source-linked impact records", "IMPACT-002 2018 station-event peaks"],
+      "supported_maturity": "descriptive historical evidence and station-event benchmark",
+      "not_supported": ["georeferenced inundation extent", "calibrated flood depth", "independent spatial model validation"],
+      "blocker": "qualified HWM, inundation, survey or equivalent direct spatial evidence is missing"
+    },
+    {
+      "id": "GATE-WAVE-SPLASHOVER",
+      "subject": "nearshore wave, runup and splashover",
+      "status": "not_passed",
+      "evidence": ["qualified representative wave observations", "five analytical benchmark tests", "reviewed NOAA/NWS nomogram publication"],
+      "supported_maturity": "scientific benchmark and descriptive observation",
+      "not_supported": ["local operational wave forecast", "splashover warning", "overtopping prediction", "recovered official nomogram coefficients"],
+      "blocker": "bathymetry, datum, structure geometry and independent impact observations are incomplete"
+    },
+    {
+      "id": "GATE-DYNAMIC-MODEL",
+      "subject": "actual-site dynamic flood model",
+      "status": "not_passed",
+      "evidence": ["terrain research package", "GIS-004 geometry and forcing evidence", "synthetic numerical benchmarks"],
+      "supported_maturity": "synthetic benchmark and research readiness assessment",
+      "not_supported": ["calibrated hindcast", "independently validated model", "operational inundation forecast"],
+      "blocker": "continuous bathymetry, common vertical control, structures and independent validation gates are open"
+    },
+    {
+      "id": "GATE-INFRASTRUCTURE-IMPACT",
+      "subject": "infrastructure exposure and impact",
+      "status": "not_passed",
+      "evidence": ["189 MaineDOT assets", "4,343 road records", "328 exact source relationships"],
+      "supported_maturity": "public inventory intelligence",
+      "not_supported": ["condition", "damage", "closure", "flood exposure", "public safety conclusion"],
+      "blocker": "protective-feature geometry, crest elevations and qualified event joins are incomplete"
+    },
+    {
+      "id": "GATE-UNE-REUSE",
+      "subject": "UNE monitoring reuse",
+      "status": "not_passed",
+      "evidence": ["nine station profile", "2,467 CSV files", "1,052,460 source rows", "private qualification profile"],
+      "supported_maturity": "private research qualification",
+      "not_supported": ["public redistribution", "automated production acquisition", "operational public notification source"],
+      "blocker": "written station-family permission and datum/QC questions remain unresolved"
+    },
+    {
+      "id": "GATE-FORECAST-SKILL",
+      "subject": "forecast verification",
+      "status": "not_passed",
+      "evidence": ["two actual issued forecast captures", "139 observations", "278 candidate pairs"],
+      "supported_maturity": "verification method and bounded capture",
+      "not_supported": ["forecast accuracy", "bias claim", "threshold detection skill", "event warning skill"],
+      "blocker": "zero eligible forecast-observation pairs and no verified historical as-issued archive"
+    },
+    {
+      "id": "GATE-NOTIFY-ARCHITECTURE",
+      "subject": "online-first PWA and Web Push architecture",
+      "status": "research_passed_implementation_open",
+      "evidence": ["NOTIFY-001 research report", "ADR", "data model", "test acceptance", "owner-authorized online-first requirements"],
+      "supported_maturity": "architecture research and implementation contract",
+      "not_supported": ["production rollout", "physical iPhone acceptance", "scientific qualification of all notification classes"],
+      "blocker": "NOTIFY-002/003/004 and owner-authorized NOTIFY-005 remain open"
+    }
+  ]
+}

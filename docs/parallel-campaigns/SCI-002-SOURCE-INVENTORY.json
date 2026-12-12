@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "campaign_id": "SCI-002",
+  "as_of_utc": "2026-12-12T15:00:00Z",
+  "privacy": {
+    "private_storage": "SacoCast Research Data Google Drive",
+    "private_provider_identifiers_in_public_record": false,
+    "restricted_une_raw_data_published": false,
+    "sharing_permissions_changed": false
+  },
+  "qualification_vocabulary": [
+    "raw_source_data",
+    "structurally_validated",
+    "scientifically_qualified_observation",
+    "descriptive_historical_evidence",
+    "synthetic_numerical_benchmark",
+    "hypothetical_research_scenario",
+    "actual_site_research_simulation",
+    "calibrated_model",
+    "independently_validated_model",
+    "operationally_qualified_product"
+  ],
+  "datasets": [
+    {
+      "id": "data-003-noaa-portland",
+      "assignment": "DATA-003",
+      "source": "NOAA CO-OPS station 8418150",
+      "role": ["observation", "astronomical_prediction"],
+      "coverage": {
+        "time_start": "2016-04-01",
+        "time_end": "2026-12-12",
+        "geography": "Portland, Maine station 8418150"
+      },
+      "crs": "station coordinates; source-native tabular product",
+      "vertical_reference": "MLLW for station-scoped total water and tide products",
+      "units": "ft MLLW",
+      "quality": "scientifically_qualified_observation for the registered filtered subset",
+      "rights": "government-derived archive retained privately; permission-cleared derived counts and methods only",
+      "limitations": ["Portland thresholds do not transfer to Camp Ellis or other locations by default."],
+      "private_manifest": "DATA-003-DRIVE-MANIFEST.json"
+    },
+    {
+      "id": "data-003-usgs-camp-ellis-00065",
+      "assignment": "DATA-003",
+      "source": "USGS NWIS station 432742070225401, parameter 00065",
+      "role": ["observation"],
+      "coverage": {
+        "time_start": "2016-04-21",
+        "time_end": "2026-12-12",
+        "geography": "Camp Ellis, Maine"
+      },
+      "crs": "station coordinates; source-native tabular product",
+      "vertical_reference": "feet above NAVD88, radar, native USGS context",
+      "units": "ft",
+      "quality": "structurally_validated native observation; local datum tie unresolved",
+      "rights": "government-derived archive retained privately; public report contains derived evidence only",
+      "limitations": ["No conversion to Portland MLLW was applied.", "Station metadata is not a survey-backed sensor-zero tie."],
+      "private_manifest": "DATA-003-DRIVE-MANIFEST.json"
+    },
+    {
+      "id": "sci-001-w00449",
+      "assignment": "SCI-001",
+      "source": "NOAA NCEI NOS survey W00449",
+      "role": ["bathymetry"],
+      "coverage": {
+        "survey_start": "2016-05-19",
+        "survey_end": "2016-05-26",
+        "geography": "Saco River survey; local footprint only"
+      },
+      "crs": "NAD83 / UTM zone 19N",
+      "vertical_reference": "MLLW depth",
+      "resolution": "1 m BAG",
+      "uncertainty": "source-reported approximately 0.250 to 0.814 m within the audited domain",
+      "quality": "raw_source_data plus coverage-qualified survey evidence",
+      "rights": "NOAA source; raw archive retained privately",
+      "coverage_fraction": {
+        "primary_aoi": 0.02696066,
+        "computational_domain": 0.005336
+      },
+      "private_manifest": "SCI-001-DRIVE-MANIFEST.json"
+    },
+    {
+      "id": "sci-001-h12726",
+      "assignment": "SCI-001",
+      "source": "NOAA NCEI NOS survey H12726",
+      "role": ["bathymetry"],
+      "coverage": {
+        "survey_start": "2015-01-06",
+        "survey_end": "2015-02-05",
+        "geography": "Taylor Reef to Woody Island; offshore and boundary coverage"
+      },
+      "crs": "NAD83 / UTM zone 19",
+      "vertical_reference": "MLLW depth",
+      "resolution": "4 m combined BAG",
+      "uncertainty": "source-reported approximately 0.234 to 0.782 m within the audited domain",
+      "quality": "raw_source_data plus coverage-qualified survey evidence",
+      "rights": "NOAA source; raw archive retained privately",
+      "coverage_fraction": {
+        "primary_aoi": 0,
+        "computational_domain": 0.21393
+      },
+      "private_manifest": "SCI-001-DRIVE-MANIFEST.json"
+    },
+    {
+      "id": "gis-004-enc-and-3dhp",
+      "assignment": "GIS-004",
+      "source": "NOAA ENC Direct to GIS and USGS 3DHP",
+      "role": ["charted_water_geometry", "charted_depth_evidence", "flowline_geometry"],
+      "coverage": {
+        "geography": "Saco Bay, Saco River and computational envelope",
+        "features": {
+          "waterbody_polygons": 155,
+          "flowlines": 425,
+          "enc_depth_areas": 287,
+          "enc_depth_contours": 311,
+          "enc_soundings": 1498
+        }
+      },
+      "crs": "source-native GIS products; clipped research outputs documented by GIS-004",
+      "vertical_reference": "ENC chart datum and source-specific metadata; not a common NAVD88 surface",
+      "quality": "structurally and source qualified geometry; not continuous bathymetry",
+      "rights": "public source evidence with source-specific reuse review",
+      "limitations": ["ENC depth areas, contours and soundings are not promoted to a continuous raster or model-ready seabed."],
+      "private_manifest": "GIS-004-20MiB-MANIFEST.json"
+    },
+    {
+      "id": "impact-001-evidence-library",
+      "assignment": "IMPACT-001",
+      "source": "official, municipal and qualified secondary historical records",
+      "role": ["descriptive_historical_evidence"],
+      "coverage": {
+        "events": ["2022-12-23", "2024-01-10", "2024-01-13"],
+        "records": 12,
+        "event_dossiers": 4
+      },
+      "crs": "null where source does not provide defensible geometry",
+      "vertical_reference": "source-specific; reported elevations retain qualifiers",
+      "quality": "descriptive historical evidence",
+      "rights": "official summaries and links; restricted UNE raw files and copyrighted material not redistributed",
+      "limitations": ["No flood polygon is inferred from narrative, photograph or isolated impact report."],
+      "private_manifest": "IMPACT-001-private-evidence-package-final.zip"
+    },
+    {
+      "id": "impact-002-station-event-peaks",
+      "assignment": "IMPACT-002",
+      "source": "USGS SIR 2020-5048 station-event evidence",
+      "role": ["historical_station_validation"],
+      "coverage": {
+        "events": ["2018-01-04", "2018-03-02"],
+        "published_station_peaks": 4
+      },
+      "crs": "station coordinates",
+      "vertical_reference": "NAVD88",
+      "quality": "descriptive station-event evidence; calibration and held-out partition design",
+      "rights": "public report and derived table",
+      "limitations": ["No georeferenced HWM or inundation extent qualified.", "No dynamic model was calibrated from these peaks alone."],
+      "private_manifest": "IMPACT-002-WAVE-001-EXPOSURE-RAW-20261212.SHA256"
+    },
+    {
+      "id": "wave-001-observation-set",
+      "assignment": "WAVE-001",
+      "source": "NERACOOS B01, UNE Spotters and NDBC 44007",
+      "role": ["wave_observation", "meteorological_observation"],
+      "coverage": {
+        "records": {
+          "b01_waves": 1000,
+          "b01_meteorology": 5990,
+          "une_spotter_32787c": 3790,
+          "une_spotter_32905c": 3730,
+          "ndbc_44007_realtime": 6428
+        },
+        "time_window": "primarily 2026-11-01 through 2026-12-12 for live representative captures"
+      },
+      "crs": "station or buoy coordinates",
+      "vertical_reference": "source-specific; B01 depth field not used as bathymetry",
+      "quality": "qualified representative observations; not local runup or overtopping validation",
+      "rights": "NERACOOS public source; UNE Spotter reuse remains permission-gated",
+      "limitations": ["Offshore and local observations are not interchangeable with beach runup or structure overtopping measurements."],
+      "private_manifest": "IMPACT-002-WAVE-001-EXPOSURE-RAW-20261212.SHA256"
+    },
+    {
+      "id": "exposure-001-public-assets",
+      "assignment": "EXPOSURE-001",
+      "source": "MaineDOT public asset and road inventories",
+      "role": ["infrastructure_inventory"],
+      "coverage": {
+        "bbox": [-70.5, 43.4, -70.25, 43.6],
+        "assets": 189,
+        "roads": 4343,
+        "exact_source_relationships": 328
+      },
+      "crs": "EPSG:4326 output",
+      "vertical_reference": "not supplied as a common surveyed structure datum",
+      "quality": "source-based inventory intelligence",
+      "rights": "public source; source identifiers retained in research product",
+      "limitations": ["No condition, damage, closure, ownership, flood status or safety conclusion is inferred."],
+      "private_manifest": "IMPACT-002-WAVE-001-EXPOSURE-RAW-20261212.tar.gz"
+    },
+    {
+      "id": "live-001-neracoos-catalog",
+      "assignment": "LIVE-001",
+      "source": "NERACOOS ERDDAP and qualified NOAA/NWS/USGS adapters",
+      "role": ["operational_candidate_source"],
+      "coverage": {
+        "active_datasets_catalogued": 285,
+        "representative_retrievals": ["UNE Spotters", "B01 waves and meteorology", "Hohonu Scarborough", "Hohonu Adams Point", "Hohonu Squamscott Mouth"]
+      },
+      "crs": "source and station specific",
+      "vertical_reference": "source-specific and required in adapter contract",
+      "quality": "partial operational source qualification",
+      "rights": "source-specific; restricted data not published",
+      "limitations": ["USGS_tide_Saco_ME requested endpoint returned HTTP 404 in the recorded checkpoint.", "One successful request is not ongoing operational qualification."],
+      "private_manifest": "LIVE-001 qualification archive named in branch checkpoint"
+    },
+    {
+      "id": "fcst-001-002-captures",
+      "assignment": "FCST-001/FCST-002",
+      "source": "NWS GYX wave grid, Gray RR9 Camp Ellis product, NOAA CO-OPS Portland observations and predictions",
+      "role": ["issued_forecast_capture", "observation", "astronomical_prediction"],
+      "coverage": {
+        "issued_forecast_runs": 2,
+        "observations": 139,
+        "candidate_pairs": 278,
+        "eligible_pairs": 0
+      },
+      "crs": "source and station specific",
+      "vertical_reference": "source-specific; Camp Ellis forecast and available observation did not form a qualified cross-datum pair",
+      "quality": "actual capture and verification foundation",
+      "rights": "raw captures private; no public forecast archive claim",
+      "limitations": ["No forecast skill or threshold performance claim is supported.", "Recurring capture remains approval-gated."],
+      "private_manifest": "FCST-002-capture-2026-12-12T135720Z.zip"
+    }
+  ]
+}

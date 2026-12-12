@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "campaign_id": "SCI-002",
+  "as_of_utc": "2026-12-12T15:00:00Z",
+  "repository": "nycguy/saco-coast-watch",
+  "umbrella_branch": "research/coastal-science-campaign-2",
+  "production_state_changed": false,
+  "main_modified": false,
+  "assignments": [
+    {
+      "id": "DATA-002",
+      "status": "partial_reuse_gated",
+      "branch": "research/une-data-acquisition",
+      "head": "1e2e2d588d060c1097cbd69a0604f167ab1f4ec8",
+      "evidence": "docs/research/une-data-acquisition/OWNER-REPORT-PHASE-II.md",
+      "qualification": "actual acquisition and historical analysis checkpoint",
+      "remaining_gate": "UNE redistribution and automated acquisition permission",
+      "next_action": "Retain the historical record and use DATA-003 durable recovery; do not repeat bulk acquisition."
+    },
+    {
+      "id": "DATA-003",
+      "status": "complete_registered_scope",
+      "branch": "research/une-data-acquisition",
+      "head": "1e2e2d588d060c1097cbd69a0604f167ab1f4ec8",
+      "evidence": "docs/research/une-data-acquisition/DATA-003-OWNER-REPORT.md",
+      "qualification": "durable private archive recovery and reproducible historical catalog",
+      "results": {
+        "archives": 12,
+        "archive_bytes": 169530694,
+        "private_chunks": 17,
+        "chunk_sha256_matches": 17,
+        "archive_reassemblies": 12,
+        "historical_catalog_byte_for_byte": true
+      },
+      "remaining_gate": "UNE public reuse, Camp Ellis datum relationship, partial NDBC archive coverage",
+      "next_action": "Downstream integration may consume the permission-cleared derived products under separate release gates."
+    },
+    {
+      "id": "UNE-001",
+      "status": "partial_reuse_gated",
+      "branch": "research/coastal-une-source-qualification",
+      "head": "1b8bb1e406bd363faf42d42df9a066b6e029def4",
+      "evidence": "docs/research/une-data-acquisition/UNE-001-OWNER-REPORT.md",
+      "qualification": "private monitoring profile and source qualification",
+      "results": {
+        "stations": 9,
+        "csv_files": 2467,
+        "source_rows": 1052460,
+        "private_profile_sha256": "91a84543778f904c3c21401449d001f53c5701e061246ebc430561cd2ef8c2a8"
+      },
+      "remaining_gate": "written station-family permissions and local sensor datum qualification",
+      "next_action": "Await approved written terms; use NERACOOS public alternatives where source-specific qualification passes."
+    },
+    {
+      "id": "GIS-003",
+      "status": "partial_scientific_checkpoint",
+      "branch": "research/coastal-terrain-and-flood-modeling",
+      "head": "bb0bf59ee67a88d5993dda7b3fc41fdea09beedf",
+      "evidence": "research/coastal-terrain-and-flood-modeling/25-PHASE-III-OWNER-REPORT.md",
+      "qualification": "terrain and flood-modeling research package",
+      "remaining_gate": "continuous bathymetry, datum evidence, historical impact evidence and calibrated dynamic validation",
+      "next_action": "Reuse verified terrain transfer and continue water geometry, bathymetry and forcing qualification."
+    },
+    {
+      "id": "GIS-004",
+      "status": "partial_scientific_checkpoint",
+      "branch": "research/coastal-terrain-and-flood-modeling",
+      "head": "bb0bf59ee67a88d5993dda7b3fc41fdea09beedf",
+      "evidence": "research/coastal-terrain-and-flood-modeling/43-PHASE-IV-OWNER-REPORT.md",
+      "qualification": "authoritative water geometry and chart bathymetry evidence",
+      "results": {
+        "waterbody_polygons": 155,
+        "flowlines": 425,
+        "enc_depth_areas": 287,
+        "enc_depth_contours": 311,
+        "enc_soundings": 1498,
+        "modelled_vdatum_samples": 6
+      },
+      "remaining_gate": "continuous local bathymetry, direct sensor tie and independent calibration/validation",
+      "next_action": "Consume SCI-001 coverage and continue direct datum and spatial validation evidence."
+    },
+    {
+      "id": "SCI-001",
+      "status": "partial_scientific_checkpoint",
+      "branch": "research/coastal-bathymetry-datum-resolution",
+      "head": "a8e2345252fe96b6a2469fe9498349ce797b34b8",
+      "evidence": "research/coastal-bathymetry-datum-resolution/01-OWNER-REPORT.md",
+      "qualification": "actual NOAA BAG acquisition with bounded coverage audit",
+      "results": {
+        "surveys": ["W00449", "H12726"],
+        "archive_bytes": 120053760,
+        "archive_sha256": "1e71c6bb2616ee2f79353fba3688aaab352109aa11297b6d923329f8cccd0aa4",
+        "private_chunks": 6,
+        "chunk_sha256_matches": 6,
+        "approximate_domain_valid_union_fraction": 0.2192651
+      },
+      "remaining_gate": "continuous local bathymetry, Camp Ellis sensor-zero tie and independent validation",
+      "next_action": "Pursue authoritative alternate survey and point-store routes; do not fabricate a continuous surface."
+    },
+    {
+      "id": "IMPACT-001",
+      "status": "partial_descriptive_evidence",
+      "branch": "research/coastal-impact-evidence",
+      "head": "3749afea02f56819cd75f890bf2fb4296f2f1044",
+      "evidence": "docs/research/coastal-impact-evidence/OWNER-REPORT.md",
+      "qualification": "source-linked historical impact records and dossiers",
+      "results": {
+        "evidence_records": 12,
+        "event_dossiers": 4,
+        "calibration_validation_candidates": 8
+      },
+      "remaining_gate": "direct spatial observations and rights-cleared underlying geometry",
+      "next_action": "Acquire or qualify original HWM, survey, closure and imagery datasets; keep narrative records descriptive."
+    },
+    {
+      "id": "IMPACT-002",
+      "status": "partial_station_validation",
+      "branch": "research/coastal-independent-flood-validation",
+      "head": "55ac7eb4797c547a822d908acaad1339fb890671",
+      "evidence": "docs/parallel-campaigns/INTEGRATED-COASTAL-SCIENCE-CAMPAIGN-REPORT.md",
+      "qualification": "station-event benchmark and held-out validation design",
+      "results": {
+        "published_station_peaks": 4,
+        "events": ["2018-01-04", "2018-03-02"],
+        "datum": "NAVD88"
+      },
+      "remaining_gate": "georeferenced high-water marks or inundation products and sensor continuity",
+      "next_action": "Pursue alternate public USGS routes and retain January versus March partitioning."
+    },
+    {
+      "id": "WAVE-001",
+      "status": "partial_synthetic_and_observation_checkpoint",
+      "branch": "research/coastal-wave-splashover-science",
+      "head": "81759a430271360545398c77f89f0833d614cc79",
+      "evidence": "docs/parallel-campaigns/WAVE-001-OWNER-REPORT.md",
+      "qualification": "actual representative wave records plus synthetic numerical benchmarks",
+      "results": {
+        "benchmark_tests": 5,
+        "qualified_wave_products": 5,
+        "synthetic_runup_m": 1.6326267737337983,
+        "nomogram_coefficients_recovered": false
+      },
+      "remaining_gate": "local bathymetry, vertical reference, structure geometry, independent splashover observations and permissions",
+      "next_action": "Benchmark a controlled numerical model only after input gates improve."
+    },
+    {
+      "id": "EXPOSURE-001",
+      "status": "partial_inventory_checkpoint",
+      "branch": "research/coastal-infrastructure-exposure",
+      "head": "7551384ab2d9ebd5a1c8ffee1a01d99e090fd3a0",
+      "evidence": "docs/parallel-campaigns/EXPOSURE-001-OWNER-REPORT.md",
+      "qualification": "source-based public asset and road inventory",
+      "results": {
+        "public_assets": 189,
+        "bridges": 73,
+        "large_culverts": 22,
+        "cross_culverts": 94,
+        "road_segments": 4343,
+        "exact_asset_road_relationships": 328
+      },
+      "remaining_gate": "protective-feature geometry, crest elevations and independent impact evidence",
+      "next_action": "Acquire permission-cleared geometry and surveyed elevations; do not infer exposure or damage."
+    },
+    {
+      "id": "LIVE-001",
+      "status": "partial_operational_source_checkpoint",
+      "branch": "research/coastal-operational-sources",
+      "head": "1b0647a56e20bff3ce4401f27e23333ed1209efe",
+      "evidence": "docs/parallel-campaigns/LIVE-001-CHECKPOINT-2026-12-12.md",
+      "qualification": "source catalog, representative retrieval and adapter contracts",
+      "results": {
+        "neracoos_active_datasets": 285,
+        "python_tests": 329,
+        "targeted_tests": 14,
+        "node_tests": 261
+      },
+      "remaining_gate": "ongoing reliability, rights and source-specific operational acceptance",
+      "next_action": "Use the source contracts and freshness thresholds; do not qualify a source from one successful request."
+    },
+    {
+      "id": "FCST-001",
+      "status": "partial_verification_foundation",
+      "branch": "research/coastal-forecast-verification",
+      "head": "478c914c070ac5619ce72ed41be3cdb62127b6d4",
+      "evidence": "docs/forecast-verification/FCST-001-OWNER-REPORT.md",
+      "qualification": "bounded actual capture and verification methods",
+      "results": {
+        "real_issued_runs": 2,
+        "eligible_pairs": 0,
+        "focused_tests": 26,
+        "python_regression_tests": 320,
+        "node_tests": 142
+      },
+      "remaining_gate": "free historical as-issued archive or approved prospective cohort",
+      "next_action": "Preserve issue and valid identities and collect only eligible pairs."
+    },
+    {
+      "id": "FCST-002",
+      "status": "partial_approval_gated_infrastructure",
+      "branch": "research/coastal-prospective-capture",
+      "head": "9cdb8837e952670be04d80053111deba7fab2b63",
+      "evidence": "docs/forecast-verification/FCST-002-INFRASTRUCTURE-OWNER-REPORT.md",
+      "qualification": "approval-gated private capture templates and actual initial capture",
+      "results": {
+        "issued_forecast_runs": 2,
+        "observations": 139,
+        "candidate_pairs": 278,
+        "eligible_pairs": 0,
+        "private_bundle_bytes": 33725,
+        "focused_tests": 29,
+        "python_regression_tests": 341,
+        "node_tests": 261
+      },
+      "remaining_gate": "owner account quota readback, private repository and dispatcher approval, then separate activation approval",
+      "next_action": "Keep templates inactive and do not create external infrastructure."
+    },
+    {
+      "id": "NOTIFY-001",
+      "status": "complete_architecture_research_only",
+      "branch": "ops/project-coordination",
+      "head": "1f81b5af7f4fc116a99c945167b23e5604312a98",
+      "evidence": "docs/coordination/NOTIFY-001-RESEARCH-REPORT.md",
+      "qualification": "online-first PWA and Web Push architecture research",
+      "remaining_gate": "NOTIFY-002/003/004 and owner-authorized physical iPhone release qualification",
+      "next_action": "Consume the scientific event contracts here and preserve existing Worker/D1 separation."
+    },
+    {
+      "id": "UX-001",
+      "status": "complete_research_checkpoint",
+      "branch": "research/coastal-platform-ux",
+      "head": "dba25d90f3b5c77e75d1f131654427f4781348ef",
+      "evidence": "docs/ux/OWNER-REPORT.md",
+      "qualification": "research and prototype-ready UX handoff",
+      "remaining_gate": "physical iPhone, participant testing and scientific model integration"
+    },
+    {
+      "id": "UX-002",
+      "status": "owner_direction_selected",
+      "branch": "research/coastal-platform-ux",
+      "head": "0de66f5cdd6ca6734ab556f0a18aed20fc6a271a",
+      "evidence": "docs/ux-002/OWNER-REPORT.md",
+      "qualification": "three prototype alternatives and approved hybrid direction",
+      "remaining_gate": "UX-004 review, physical device and participant acceptance"
+    },
+    {
+      "id": "UX-004",
+      "status": "partial_isolated_implementation",
+      "branch": "implementation/coastal-platform-hybrid-ux",
+      "head": "fb475785346726e8f9670aa8dcb3d5f0ed62c630",
+      "evidence": "docs/ux-004/IMPLEMENTATION-REPORT.md",
+      "qualification": "isolated hybrid shell with reported responsive and accessibility checks",
+      "remaining_gate": "owner review, device acceptance, scientific data integration and legacy dist verifier correction"
+    }
+  ]
+}

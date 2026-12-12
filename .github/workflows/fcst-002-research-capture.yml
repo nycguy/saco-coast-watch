@@ -1,0 +1,51 @@
+name: FCST-002 bounded research capture
+
+# This workflow is intentionally manual-only. GitHub evaluates schedules from
+# the default branch; adding a cron here would either not run on this research
+# branch or require a production-branch change, which FCST-002 forbids.
+on:
+  workflow_dispatch:
+    inputs:
+      include_neracoos:
+        description: Attempt the LIVE-001 NERACOOS B01 source path; preserve an explicit failure if unavailable
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fcst-002-research-capture-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v6.0.0
+        with:
+          python-version: '3.12'
+      - name: Run deterministic FCST-002 tests
+        run: python3 -m unittest tests/test_prospective_forecast_collection.py tests/test_forecast_archive.py tests/test_forecast_verification.py -v
+      - name: Execute one bounded research capture
+        env:
+          INCLUDE_NERACOOS: ${{ inputs.include_neracoos }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "$INCLUDE_NERACOOS" == "true" ]]; then args+=(--include-neracoos); fi
+          python3 scripts/prospective_forecast_collection.py --output-dir /tmp/fcst-002-capture "${args[@]}" --evidence-file /tmp/fcst-002-evidence.json
+      - name: Upload compact research evidence only
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: fcst-002-research-evidence-${{ github.run_id }}
+          path: |
+            /tmp/fcst-002-evidence.json
+            /tmp/fcst-002-capture/collection-manifest.json
+            /tmp/fcst-002-capture/verification.json
+          retention-days: 7

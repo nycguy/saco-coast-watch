@@ -531,15 +531,45 @@
       "id": "SCI-001",
       "owner_environment": "Work",
       "assignment": "Targeted continuous bathymetry and local vertical-reference resolution",
-      "status": "ready_not_dispatched",
+      "status": "checkpoint_completed_partial_scope",
       "branch": "research/coastal-bathymetry-datum-resolution",
-      "observed_head": "f717224c64e2ce2084aaa780eedea2c5dd4e6e56",
-      "evidence": "docs/parallel-campaigns/SCI-001-ASSIGNMENT.md",
+      "observed_head": "a8e2345252fe96b6a2469fe9498349ce797b34b8",
+      "evidence": "research/coastal-bathymetry-datum-resolution/01-OWNER-REPORT.md",
       "depends_on": [
         "GIS-004",
         "INFRA-004"
       ],
-      "next": "Execute registered independent scope; publish tested evidence and verified checkpoint. No production changes."
+      "next": "Obtain and qualify the USACE Saco River survey XYZ/control metadata and a direct Camp Ellis sensor-zero or benchmark tie. Do not run the dynamic model until continuous bathymetry, a common vertical reference and independent validation gates pass.",
+      "completed_at": "2026-12-12",
+      "results": {
+        "newly_acquired_noaa_surveys": [
+          "W00449",
+          "H12726"
+        ],
+        "raw_bathymetry_archive_bytes": 120053760,
+        "raw_bathymetry_archive_sha256": "1e71c6bb2616ee2f79353fba3688aaab352109aa11297b6d923329f8cccd0aa4",
+        "private_manifest": "SCI-001-DRIVE-MANIFEST.json",
+        "private_chunk_count": 6,
+        "maximum_chunk_bytes": 20971520,
+        "independent_chunk_retrievals": 6,
+        "chunk_checksum_matches": 6,
+        "reassembled_archive_checksum_matches": true,
+        "tar_integrity_passed": true,
+        "w00449_primary_coverage_fraction": 0.02696066,
+        "h12726_primary_coverage_fraction": 0,
+        "approximate_domain_union_fraction": 0.2192651,
+        "continuous_local_bathymetry_gate": "not_passed",
+        "common_vertical_reference_gate": "not_passed",
+        "independent_validation_gate": "not_passed",
+        "production_state_changed": false,
+        "external_correspondence_sent": false
+      },
+      "blockers": [
+        "Continuous local bathymetry remains incomplete.",
+        "Camp Ellis USGS radar sensor-zero tie remains unresolved.",
+        "USACE Saco River survey XYZ and vertical-control retrieval was blocked by HTTP 403/503 in this execution environment.",
+        "The agency inquiry draft requires owner approval before any correspondence."
+      ]
     },
     {
       "id": "UNE-001",
@@ -607,12 +637,7 @@
       "next": "Build and test isolated unified shell, correct scientific display defects and prepare integration seams. No production changes."
     }
   ],
-  "last_reconciliation": {
-    "date": "2026-12-12",
-    "owner_report": "UX-002 tested three isolated interactive alternatives on research/coastal-platform-ux with actual qualified development data, state rehearsal, browser/accessibility/responsive/performance evidence and owner decision records. Physical iPhone/VoiceOver and participant gates remain explicit; no production state changed. FCST-001 owner report and source/access evidence remain published on research/coastal-forecast-verification.",
-    "observations": "UX-002 branch checkpoint 0de66f5cdd6ca6734ab556f0a18aed20fc6a271a is remotely retrievable. Three alternatives passed the registered Playwright/axe-core run at six widths with screenshots. No direction was selected or integrated.",
-    "checkpoint": "0de66f5cdd6ca6734ab556f0a18aed20fc6a271a"
-  },
+  "last_reconciliation": "2026-12-12",
   "coordination_mode": {
     "monitor": "Hourly ChatGPT project watch configured; verify actual scheduled runs rather than presume success.",
     "policy": "Notify owner only for new verified milestone, cleared dependency, concrete decision or actionable assignment. No manual status relay; missing session history is not proof of failure. Fresh sessions recover assignments from register. Coordinator does not automatically launch Work or Codex."

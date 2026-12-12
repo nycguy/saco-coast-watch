@@ -20,6 +20,13 @@
         "Existing production restrictions and separated Worker/D1 release gates",
         "Physical iPhone acceptance as a mandatory release gate"
       ]
+    },
+    {
+      "id": "TIME-DISPLAY-2026-12-12",
+      "decision": "All human-facing data times use Eastern Time (America/New_York; EST/EDT as applicable). Preserve UTC source and machine records.",
+      "record": "docs/coordination/TIME-DISPLAY-REQUIREMENTS.md",
+      "authorized_at": "2026-12-12",
+      "production_change_authorized": false
     }
   ],
   "requirements_records": {
@@ -31,7 +38,8 @@
     "notify_001_adr": "docs/coordination/NOTIFY-001-ARCHITECTURE-DECISION.md",
     "notify_001_data_model": "docs/coordination/NOTIFY-001-DATA-MODEL.md",
     "notify_001_acceptance": "docs/coordination/NOTIFY-001-TEST-ACCEPTANCE.md",
-    "notify_001_roadmap": "docs/coordination/NOTIFY-001-ROADMAP.md"
+    "notify_001_roadmap": "docs/coordination/NOTIFY-001-ROADMAP.md",
+    "time_display": "docs/coordination/TIME-DISPLAY-REQUIREMENTS.md"
   },
   "tasks": [
     {
@@ -1144,7 +1152,7 @@
         "OPS-001 72-hour production reliability acceptance remains collecting/not accepted.",
         "Forecast skill and research-only wave/flood/infrastructure notification classes remain scientifically gated."
       ],
-      "next": "When Codex access is restored, resume ENG-007 from current verified branch HEAD, PROJECT_STATE.json and docs/campaign-6/OWNER-REPORT.md using original assignment docs/coordination/ENG-007-ASSIGNMENT.md on ops/project-coordination. Continue remaining independent engineering scope, including NOTIFY-003/004 where prerequisites permit, GIS-005 and QA-001; retain original task IDs and existing production and physical-device gates. Do not restart from Campaign V or separately dispatch overlapping assignments.",
+      "next": "When Codex access is restored, resume ENG-007 from current verified branch HEAD, PROJECT_STATE.json and docs/campaign-6/OWNER-REPORT.md using original assignment docs/coordination/ENG-007-ASSIGNMENT.md on ops/project-coordination. Continue remaining independent engineering scope, including NOTIFY-003/004 where prerequisites permit, GIS-005 and QA-001; retain original task IDs and existing production and physical-device gates. Do not restart from Campaign V or separately dispatch overlapping assignments. Apply and test the owner-authorized Eastern Time display standard before release; see docs/coordination/TIME-DISPLAY-REQUIREMENTS.md.",
       "execution_note": "Owner confirmed Codex ENG-007 launched and interrupted by exhaustion of Codex credits on 2026-12-12. Remote implementation and owner report verified; subsequent PROJECT_STATE.json recovery checkpoint at d0b28c44d2c1985b19fddd2fd2ac5f0af148acbd. Unpushed local work unknown. Preserve partial assignment status; do not dispatch duplicate sessions."
     },
     {

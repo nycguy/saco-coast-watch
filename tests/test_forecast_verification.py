@@ -40,5 +40,14 @@ class ForecastVerificationTests(unittest.TestCase):
         self.assertEqual(result["coverage"]["matched_pair_count"], 1)
         self.assertEqual(result["pairs"][0]["valid_end"], "2026-12-11T08:00:00Z")
 
+    def test_event_peak_threshold_and_uncertainty_are_descriptive(self):
+        result = verify([self.run], self.observations, minimum_independent_days=30, threshold=12.5)
+        event = result["metrics"]["event"]
+        self.assertEqual(event["event_count"], 1)
+        self.assertEqual(event["peak_magnitude_mae"], 0.5)
+        self.assertEqual(event["contingency"], {"threshold": 12.5, "hits": 1, "false_alarms": 0, "misses": 0, "correct_negatives": 1})
+        self.assertIsNotNone(result["metrics"]["uncertainty"]["mean_error_95ci"])
+        self.assertEqual(result["metrics"]["uncertainty"]["status"], "insufficient_sample")
+
 
 if __name__ == "__main__": unittest.main()

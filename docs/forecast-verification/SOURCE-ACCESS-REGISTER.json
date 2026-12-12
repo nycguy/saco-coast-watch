@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "task": "FCST-001",
+  "captured_at": "2026-12-12T12:12:00Z",
+  "sources": [
+    {
+      "id": "NWS-GYX-GRID-70-49",
+      "provider": "National Weather Service",
+      "url": "https://api.weather.gov/gridpoints/GYX/70,49",
+      "role": "official operational model guidance",
+      "eligibility": "issued realtime capture; grid guidance, not a beach or gauge forecast",
+      "identity": "properties.updateTime plus native validTime intervals",
+      "actual_capture": true,
+      "raw_bytes": 238659,
+      "raw_sha256": "b955f4aa3d49db640fd72ef7bec27dcbf84238f0b4b53beb1fb4d9ac68bee3ee",
+      "fields_used": ["waveHeight"],
+      "units": "metres",
+      "limitations": "GYX/70,49 is a model grid point; it is not spatially interchangeable with Portland 8418150 or Camp Ellis."
+    },
+    {
+      "id": "NWS-GYX-RR9-20261212T1212Z",
+      "provider": "National Weather Service Gray",
+      "url": "https://api.weather.gov/products/8bad2fd4-4ab6-407e-a4b0-bf0c1e08aed7",
+      "role": "official as-issued total-water-level guidance",
+      "eligibility": "as-issued product retained; Camp Ellis and Portland tables are source-specific forecast evidence",
+      "issue_time": "2026-12-12T12:12:00Z",
+      "actual_capture": true,
+      "raw_bytes": 11263,
+      "raw_sha256": "2fcaacfb03e7b3f2cd945d59fc062ba090feaa27356b2815e5a4684f40a1527b",
+      "units": "feet above MLLW",
+      "limitations": "RR9 provides total water guidance and explicitly warns that Camp Ellis wave-runup impacts are not valid for long-period swell; no component decomposition or beach transfer is inferred."
+    },
+    {
+      "id": "NOAA-COOPS-8418150-PREDICTIONS",
+      "provider": "NOAA CO-OPS",
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter",
+      "role": "astronomical tide prediction",
+      "eligibility": "excluded from issued-forecast archive; permitted only as a named baseline",
+      "actual_capture": false,
+      "reason": "prediction is not an issued meteorological or total-water forecast and must not be relabeled as one"
+    },
+    {
+      "id": "GOM-OFS-HINDCAST",
+      "provider": "NOAA/NOS operational model archive",
+      "role": "retrospective model output",
+      "eligibility": "excluded from issued-run skill cohort",
+      "actual_capture": false,
+      "reason": "hindcast/retrospective output does not preserve an original issuance and capture event"
+    },
+    {
+      "id": "USGS-CAMP-ELLIS",
+      "provider": "USGS",
+      "role": "observation/reference context",
+      "eligibility": "observation only; not a forecast",
+      "actual_capture": false,
+      "reason": "FCST-001 uses existing qualified observation handoffs and does not repeat DATA-003 bulk recovery"
+    }
+  ]
+}

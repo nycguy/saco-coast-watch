@@ -57,7 +57,50 @@ def _metrics(pairs: list[dict]) -> dict:
     return {"sample_count": len(pairs), "mae": round(sum(absolute) / len(absolute), 6), "rmse": round(math.sqrt(sum(error * error for error in errors) / len(errors)), 6), "mean_bias": round(sum(errors) / len(errors), 6)} if pairs else {"sample_count": 0, "mae": None, "rmse": None, "mean_bias": None}
 
 
-def verify(forecasts: list[dict], observations: list[dict], *, tolerance_minutes: int = 5, minimum_independent_days: int = 30) -> dict:
+def _normal_interval(values: list[float]) -> list[float] | None:
+    """Deterministic descriptive 95% interval; never a population claim."""
+    if len(values) < 2:
+        return None
+    mean = sum(values) / len(values)
+    variance = sum((value - mean) ** 2 for value in values) / (len(values) - 1)
+    half_width = 1.96 * math.sqrt(variance / len(values))
+    return [round(mean - half_width, 6), round(mean + half_width, 6)]
+
+
+def _event_metrics(pairs: list[dict], threshold: float | None = None) -> dict:
+    """Summarize run-level peaks and optional threshold contingency counts."""
+    by_run = defaultdict(list)
+    for pair in pairs:
+        by_run[(pair.get("run_id"), pair.get("valid_at", "")[:10])].append(pair)
+    events = []
+    for (run_id, date), members in sorted(by_run.items()):
+        forecast_peak = max(members, key=lambda item: item["forecast_value"])
+        observed_peak = max(members, key=lambda item: item["observation_value"])
+        events.append({
+            "run_id": run_id, "date": date,
+            "forecast_peak": forecast_peak["forecast_value"],
+            "observation_peak": observed_peak["observation_value"],
+            "peak_error": round(forecast_peak["forecast_value"] - observed_peak["observation_value"], 6),
+            "peak_timing_error_hours": round((parse_time(forecast_peak["valid_at"]) - parse_time(observed_peak["observed_at"])).total_seconds() / 3600, 6),
+        })
+    result = {"event_count": len(events), "events": events, "peak_magnitude_mae": None, "peak_timing_mae_hours": None, "contingency": None}
+    if events:
+        result["peak_magnitude_mae"] = round(sum(abs(event["peak_error"]) for event in events) / len(events), 6)
+        result["peak_timing_mae_hours"] = round(sum(abs(event["peak_timing_error_hours"]) for event in events) / len(events), 6)
+    if threshold is not None:
+        hits = false_alarms = misses = correct_negatives = 0
+        for pair in pairs:
+            forecast_event = pair["forecast_value"] >= threshold
+            observed_event = pair["observation_value"] >= threshold
+            if forecast_event and observed_event: hits += 1
+            elif forecast_event: false_alarms += 1
+            elif observed_event: misses += 1
+            else: correct_negatives += 1
+        result["contingency"] = {"threshold": threshold, "hits": hits, "false_alarms": false_alarms, "misses": misses, "correct_negatives": correct_negatives}
+    return result
+
+
+def verify(forecasts: list[dict], observations: list[dict], *, tolerance_minutes: int = 5, minimum_independent_days: int = 30, threshold: float | None = None) -> dict:
     by_key = defaultdict(list)
     for observation in observations if isinstance(observations, list) else []:
         observed_at = parse_time(observation.get("observed_at")) if isinstance(observation, dict) else None
@@ -105,4 +148,5 @@ def verify(forecasts: list[dict], observations: list[dict], *, tolerance_minutes
     independent_days = len({pair["valid_at"][:10] for pair in pairs})
     overall = _metrics(pairs)
     qualification = "insufficient_sample" if independent_days < minimum_independent_days else "exploratory_review_required"
-    return {"schema_version": 1, "status": "available" if pairs else "collecting", "display_status": qualification, "coverage": {"forecast_run_count": len(forecasts) if isinstance(forecasts, list) else 0, "eligible_run_count": eligible_runs, "observation_count": len(observations) if isinstance(observations, list) else 0, "matched_pair_count": len(pairs), "independent_day_count": independent_days, "rejection_counts": dict(sorted(rejection_counts.items()))}, "metrics": {"overall": overall, "by_lead_bin": by_bin}, "pairs": pairs, "limitations": "Pairs require source identity, station identity, geography, variable, unit, vertical datum and quality. Exploratory metrics are not operational forecast accuracy; serial hourly pairs are not independent samples."}
+    errors = [pair["forecast_value"] - pair["observation_value"] for pair in pairs]
+    return {"schema_version": 1, "status": "available" if pairs else "collecting", "display_status": qualification, "coverage": {"forecast_run_count": len(forecasts) if isinstance(forecasts, list) else 0, "eligible_run_count": eligible_runs, "observation_count": len(observations) if isinstance(observations, list) else 0, "matched_pair_count": len(pairs), "independent_day_count": independent_days, "rejection_counts": dict(sorted(rejection_counts.items()))}, "metrics": {"overall": overall, "by_lead_bin": by_bin, "event": _event_metrics(pairs, threshold), "uncertainty": {"mean_error_95ci": _normal_interval(errors), "method": "normal approximation over paired rows; descriptive only", "status": qualification}}, "pairs": pairs, "limitations": "Pairs require source identity, station identity, geography, variable, unit, vertical datum and quality. Exploratory metrics are not operational forecast accuracy; serial hourly pairs are not independent samples. Event peaks and threshold counts remain descriptive until the independent-day and out-of-sample gates are met."}

@@ -178,8 +178,9 @@ def build(output: Path, *, offline: bool = False, preserve_existing_data: bool =
         shutil.rmtree(output)
     (output / "data/regions").mkdir(parents=True)
     (output / "data/region-tides").mkdir(parents=True)
-    for name in ("index.html", "styles.css", "app.mjs", "data-contract.mjs", "controls.mjs", "manifest.webmanifest", "push-sw.js", "coastal-intelligence-platform-icon.svg"):
-        shutil.copy2(ROOT / "platform" / name, output / name)
+    for name in ("index.html", "styles.css", "app.mjs", "data-contract.mjs", "controls.mjs", "../time-format.mjs", "manifest.webmanifest", "push-sw.js", "coastal-intelligence-platform-icon.svg"):
+        source = (ROOT / "platform" / name).resolve()
+        shutil.copy2(source, output / source.name)
     for name in ("apple-touch-icon.png", "sacocast-app-icon-192.png", "sacocast-app-icon-512.png", "sacocast-maskable-192.png", "sacocast-maskable-512.png"):
         shutil.copy2(ROOT / name, output / name)
     vendor_source = ROOT / "platform/vendor"

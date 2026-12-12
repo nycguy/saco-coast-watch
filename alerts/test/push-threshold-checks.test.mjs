@@ -107,5 +107,6 @@ test('model-water threshold notification identifies guidance separately from obs
   }, 12);
   assert.match(body, /NOAA model guidance/);
   assert.doesNotMatch(body, /Observation/);
-  assert.match(body, /2026-10-14T12:00:00\.000Z UTC/);
+  assert.match(body, /Oct 14, 8:00 AM EDT/);
+  assert.doesNotMatch(body, /UTC/);
 });

@@ -2,6 +2,7 @@ import { sendThresholdPush } from './push-delivery.mjs';
 import { THRESHOLD_SPECS, normalizeThresholdPreferences } from './threshold-preferences.mjs';
 import { decideAlert } from './threshold-state.mjs';
 import { thresholdNotificationUrl } from './push-destinations.mjs';
+import { formatEastern } from '../../time-format.mjs';
 
 const SPEC_BY_ID = new Map(THRESHOLD_SPECS.map(spec => [spec.id, spec]));
 function normalizedMeasurement(measurements, metric) {
@@ -13,7 +14,7 @@ function normalizedMeasurement(measurements, metric) {
 
 export function formatThresholdPushBody(spec, reading, threshold) {
   const modeled = reading.kind === 'model forecast peak, next 72 hours';
-  return `${spec.label}: ${reading.value} ${spec.unit}; your threshold is ${threshold} ${spec.unit}. ${modeled ? 'NOAA model guidance' : 'Observation'} at ${reading.time} UTC. Source: ${reading.source}.`;
+  return `${spec.label}: ${reading.value} ${spec.unit}; your threshold is ${threshold} ${spec.unit}. ${modeled ? 'NOAA model guidance' : 'Observation'} at ${formatEastern(reading.time)}. Source: ${reading.source}.`;
 }
 
 async function saveState(db, deviceId, metric, decision) {

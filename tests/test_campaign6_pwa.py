@@ -31,6 +31,7 @@ class Campaign6PwaTests(unittest.TestCase):
                 self.assertTrue((artifact / icon["src"]).is_file(), icon["src"])
             self.assertTrue((artifact / "apple-touch-icon.png").is_file())
             self.assertTrue((artifact / "push-sw.js").is_file())
+            self.assertTrue((artifact / "time-format.mjs").is_file())
             html = (artifact / "index.html").read_text(encoding="utf-8")
             for asset in re.findall(r'(?:href|src)="([^"]+)"', html):
                 if asset.startswith(("http", "#")):
@@ -52,6 +53,14 @@ class Campaign6PwaTests(unittest.TestCase):
         self.assertNotIn("Notification.requestPermission()", app.split("async function boot()", 1)[1])
         self.assertIn("registerNotificationWorker", app)
         self.assertIn("freshness", app)
+
+    def test_eastern_display_contract_replaces_raw_human_timestamps(self):
+        app = (ROOT / "platform/app.mjs").read_text(encoding="utf-8")
+        self.assertIn("formatEastern", app)
+        self.assertIn("Time (Eastern)", app)
+        self.assertIn("Valid start (Eastern)", app)
+        self.assertNotIn("<td>${esc(row.observed_at)}", app)
+        self.assertNotIn("<td>${esc(point.valid_at)}", app)
 
 
 if __name__ == "__main__":

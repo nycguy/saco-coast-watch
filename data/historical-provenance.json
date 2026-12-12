@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "product_id": "coastal-intelligence-platform",
+  "generated_at": "2026-12-12T00:00:00Z",
+  "sources": [
+    {
+      "provider": "NOAA CO-OPS",
+      "station_id": "8418150",
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter",
+      "archive_sha256": "692bac8b369e1a0853112103bee0d0cbb522e14643f43b8d0c1480e6f26ff69b",
+      "role": "Portland observations and astronomical predictions in MLLW"
+    },
+    {
+      "provider": "USGS",
+      "station_id": "432742070225401",
+      "url": "https://waterdata.usgs.gov/monitoring-location/USGS-432742070225401",
+      "archive_sha256": "ee1c70f8f5a2995597a04da3e84785055de6851e84f87662a3c057d8bf3452d7",
+      "role": "Camp Ellis source-native gage height"
+    },
+    {
+      "provider": "NDBC/NCEI",
+      "station_id": "44007",
+      "url": "https://www.ndbc.noaa.gov/",
+      "archive_sha256": "49294e65fe3cf1628bfcc3bb85eea9e008ee2f47daa503a3f2b498ee33ba20e8",
+      "role": "eligible offshore wave observations"
+    }
+  ],
+  "private_inputs": {
+    "une": "not read, not copied, not published; reuse authorization unresolved"
+  },
+  "export": {
+    "path": "historical-export.csv.gz",
+    "bytes": 21656963,
+    "sha256": "8f5bc85ab258e5efb79b5a975c2659e0fe868729559ab85bf057dc9a512d8612",
+    "row_count": 2832571,
+    "compression": "gzip",
+    "columns": [
+      "source",
+      "station_id",
+      "observed_at",
+      "value",
+      "predicted_value",
+      "departure",
+      "unit",
+      "vertical_reference",
+      "quality_state",
+      "data_role",
+      "source_file",
+      "peak_period_s",
+      "mean_period_s",
+      "direction_deg",
+      "qc"
+    ]
+  },
+  "uncertainty": [
+    "Thresholds are project-specific Portland station benchmarks, not universal NOAA flood categories.",
+    "Episodes and clusters are descriptive and do not establish storm identity, climate trend, return period or local beach impact.",
+    "Camp Ellis remains native USGS gage height and is never numerically compared to Portland MLLW.",
+    "NDBC coverage is partial to available NCEI cmanwx files; missing months are unavailable, not zero observations."
+  ]
+}

@@ -35,8 +35,11 @@ def main() -> int:
         assert page.locator("#riverStatus").inner_text() == "Unavailable"
         assert "HTTP 403" in page.locator("#riverSummary").inner_text()
         assert "captured frames unavailable" in page.locator("#cameraStatus").inner_text()
-        assert "25 datasets" in page.locator("#resourceStatus").inner_text()
-        assert page.locator("#catalogStatus").inner_text() == "10 episodes"
+        assert "27 datasets" in page.locator("#resourceStatus").inner_text()
+        assert page.locator("#catalogStatus").inner_text() == "98 episodes"
+        assert "54 descriptive event clusters" in page.locator("#catalogSummary").inner_text()
+        assert page.locator("#historicalExportStatus").inner_text() == "Available"
+        assert "2,832,571 rows" in page.locator("#historicalExportSummary").inner_text()
         assert "Historical threshold explorer" in page.locator("#catalogHeading").inner_text()
         assert page.locator("#comparisonStatus").inner_text() == "4 events"
         assert page.locator("#geoMap path").count() > 0

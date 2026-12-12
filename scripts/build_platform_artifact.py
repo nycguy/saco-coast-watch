@@ -225,6 +225,14 @@ def build(output: Path, *, offline: bool = False, preserve_existing_data: bool =
             shutil.copy2(source, target)
         else:
             target.write_text(json.dumps(fallback, indent=2) + "\n", encoding="utf-8")
+    for filename in ("historical-provenance.json", "historical-export-manifest.json"):
+        source = ROOT / "data" / filename
+        target = output / "data" / filename
+        if source.is_file():
+            shutil.copy2(source, target)
+    export_source = ROOT / "data/historical-export.csv.gz"
+    if export_source.is_file():
+        shutil.copy2(export_source, output / "data/historical-export.csv.gz")
     cape_history_source = ROOT / "data/historical-storms-cape-cod.json"
     if cape_history_source.is_file():
         shutil.copy2(cape_history_source, output / "data/historical-storms-cape-cod.json")
@@ -293,8 +301,16 @@ def build(output: Path, *, offline: bool = False, preserve_existing_data: bool =
             tide = coops_tide_predictions(region, now, offline=offline)
             (output / f"data/region-tides/{region['id']}.json").write_text(json.dumps(tide, indent=2) + "\n", encoding="utf-8")
     if preserve_existing_data:
+        preserve_exclude = {
+            "data/historical-catalog.json",
+            "data/historical-statistics.json",
+            "data/historical-provenance.json",
+            "data/historical-export-manifest.json",
+        }
         for relative, raw in preserved_data.items():
             target = output / relative
+            if relative in preserve_exclude:
+                continue
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(raw)
     datasets = {}

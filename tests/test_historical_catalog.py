@@ -54,6 +54,21 @@ class HistoricalCatalogTests(unittest.TestCase):
         self.assertTrue(any("trend" in item for item in stats["limitations"]))
         self.assertEqual(stats["source"]["datum"], "MLLW")
 
+    def test_public_historical_contract_preserves_source_native_roles(self):
+        noaa = {"source": "NOAA CO-OPS", "station_id": "8418150", "observed_at": "2024-01-10T13:42:00Z", "value": 13.834, "unit": "ft", "vertical_reference": "MLLW", "quality_state": "qualified", "data_role": "measured_observation", "source_file": "2024/01/water_level.json"}
+        camp = {**noaa, "source": "USGS", "station_id": "432742070225401", "vertical_reference": "USGS native gage height; feet above NAVD88, radar label"}
+        wave = {**noaa, "source": "NDBC/NCEI", "station_id": "44007", "unit": "m", "vertical_reference": "offshore surface wave observation"}
+        for record in (noaa, camp, wave):
+            self.contracts.require_historical_record(record)
+        with self.assertRaisesRegex(self.contracts.ContractError, "MLLW"):
+            self.contracts.require_historical_record({**noaa, "vertical_reference": "NAVD88"})
+
+    def test_export_manifest_requires_une_exclusion(self):
+        manifest = json.loads((ROOT / "data/historical-export-manifest.json").read_text(encoding="utf-8"))
+        self.contracts.require_historical_export_manifest(manifest)
+        with self.assertRaisesRegex(self.contracts.ContractError, "UNE"):
+            self.contracts.require_historical_export_manifest({**manifest, "restricted_une_included": True})
+
 
 if __name__ == "__main__":
     unittest.main()

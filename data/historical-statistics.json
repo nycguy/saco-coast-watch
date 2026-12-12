@@ -1,91 +1,163 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "product_id": "coastal-intelligence-platform",
-  "statistics_id": "portland-historical-descriptive-v1",
+  "statistics_id": "portland-full-descriptive-v2",
   "source": {
     "provider": "NOAA CO-OPS",
     "station_id": "8418150",
     "datum": "MLLW",
-    "role": "observed water-level event catalog",
-    "library_id": "coastal-storm-observations-v1"
+    "role": "qualified historical observed water levels and astronomical predictions",
+    "archive_sha256": "692bac8b369e1a0853112103bee0d0cbb522e14643f43b8d0c1480e6f26ff69b"
   },
   "observation_period": {
-    "start_at": "2018-01-03T00:00:00Z",
-    "end_at": "2024-01-15T23:30:00Z"
+    "start_at": "2016-04-01T00:00:00Z",
+    "end_at": "2026-12-12T00:42:00Z"
   },
   "coverage": {
-    "event_count": 4,
-    "qualified_observation_count": 768,
-    "start_at": "2018-01-03T00:00:00Z",
-    "end_at": "2024-01-15T23:30:00Z",
-    "nominal_sample_interval_seconds": 1800,
-    "quality_rule": "Only source rows with quality v/verified/approved enter the detector."
+    "raw_observation_count": 937688,
+    "unique_observation_count": 937688,
+    "qualified_observation_count": 921179,
+    "prediction_count": 942480,
+    "start_at": "2016-04-01T00:00:00Z",
+    "end_at": "2026-12-12T00:42:00Z",
+    "nominal_sample_interval_seconds": 360,
+    "threshold_episode_count": 98,
+    "descriptive_cluster_count": 54,
+    "quality_rule": "NOAA q=v and all source data flags zero; duplicates, preliminary and flagged rows remain retained but do not enter the detector."
   },
   "annual": {
+    "2016": {
+      "observation_count": 66000,
+      "qualified_observation_count": 63894,
+      "maximum_observed_ft_mllw": 12.722,
+      "threshold_episode_count": 10,
+      "cluster_count": 6
+    },
+    "2017": {
+      "observation_count": 87600,
+      "qualified_observation_count": 85878,
+      "maximum_observed_ft_mllw": 12.961,
+      "threshold_episode_count": 10,
+      "cluster_count": 4
+    },
     "2018": {
+      "observation_count": 87600,
+      "qualified_observation_count": 85828,
       "maximum_observed_ft_mllw": 13.683,
-      "qualified_observation_count": 192,
-      "threshold_episode_counts": {
-        "minor": 1,
-        "moderate": 1,
-        "major": 0
-      },
-      "sampled_duration_hours": {
-        "minor": 2.5,
-        "moderate": 1.5,
-        "major": 0
-      }
+      "threshold_episode_count": 18,
+      "cluster_count": 7
+    },
+    "2019": {
+      "observation_count": 87600,
+      "qualified_observation_count": 86629,
+      "maximum_observed_ft_mllw": 12.617,
+      "threshold_episode_count": 7,
+      "cluster_count": 6
+    },
+    "2020": {
+      "observation_count": 87840,
+      "qualified_observation_count": 87824,
+      "maximum_observed_ft_mllw": 12.466,
+      "threshold_episode_count": 9,
+      "cluster_count": 5
+    },
+    "2021": {
+      "observation_count": 87600,
+      "qualified_observation_count": 87593,
+      "maximum_observed_ft_mllw": 12.315,
+      "threshold_episode_count": 3,
+      "cluster_count": 3
     },
     "2022": {
-      "maximum_observed_ft_mllw": 13.601,
-      "qualified_observation_count": 192,
-      "threshold_episode_counts": {
-        "minor": 1,
-        "moderate": 1,
-        "major": 0
-      },
-      "sampled_duration_hours": {
-        "minor": 3.5,
-        "moderate": 2.0,
-        "major": 0
-      }
+      "observation_count": 87600,
+      "qualified_observation_count": 87587,
+      "maximum_observed_ft_mllw": 13.716,
+      "threshold_episode_count": 10,
+      "cluster_count": 6
+    },
+    "2023": {
+      "observation_count": 87600,
+      "qualified_observation_count": 87594,
+      "maximum_observed_ft_mllw": 12.64,
+      "threshold_episode_count": 5,
+      "cluster_count": 4
     },
     "2024": {
-      "maximum_observed_ft_mllw": 14.549,
-      "qualified_observation_count": 384,
-      "threshold_episode_counts": {
-        "minor": 3,
-        "moderate": 2,
-        "major": 1
-      },
-      "sampled_duration_hours": {
-        "minor": 7.0,
-        "moderate": 4.5,
-        "major": 1.5
-      }
+      "observation_count": 87840,
+      "qualified_observation_count": 87832,
+      "maximum_observed_ft_mllw": 14.572,
+      "threshold_episode_count": 18,
+      "cluster_count": 9
+    },
+    "2025": {
+      "observation_count": 87600,
+      "qualified_observation_count": 87583,
+      "maximum_observed_ft_mllw": 12.023,
+      "threshold_episode_count": 1,
+      "cluster_count": 1
+    },
+    "2026": {
+      "observation_count": 82808,
+      "qualified_observation_count": 72937,
+      "maximum_observed_ft_mllw": 12.367,
+      "threshold_episode_count": 7,
+      "cluster_count": 3
     }
   },
-  "monthly_sample_counts": {
-    "1": 576,
-    "12": 192
+  "monthly_qualified_sample_counts": {
+    "1": 74369,
+    "2": 67653,
+    "3": 74327,
+    "4": 78374,
+    "5": 80907,
+    "6": 78115,
+    "7": 80262,
+    "8": 80699,
+    "9": 78892,
+    "10": 81764,
+    "11": 71443,
+    "12": 74374
   },
-  "seasonal_sample_counts": {
-    "winter": 768
+  "seasonal_qualified_sample_counts": {
+    "fall": 232099,
+    "spring": 233608,
+    "summer": 239076,
+    "winter": 216396
+  },
+  "quantiles_ft_mllw": {
+    "minimum": -2.567,
+    "p05": 0.284,
+    "median": 5.281,
+    "p95": 10.176,
+    "maximum": 14.572
   },
   "departure_summary_ft": {
-    "sample_count": 768,
-    "minimum": -2.976,
-    "maximum": 4.699,
-    "mean": 0.646
+    "sample_count": 937688,
+    "minimum": -2.25,
+    "maximum": 4.023,
+    "mean": 0.3079611160641919,
+    "median": 0.29400000000000004
   },
-  "thresholds_ft_mllw": {
-    "minor": 12.0,
-    "moderate": 13.0,
-    "major": 14.0
+  "camp_ellis": {
+    "raw_feature_count": 932430,
+    "unique_timestamp_count": 932420,
+    "qualified_unique_timestamp_count": 916855,
+    "duplicate_timestamp_count": 10,
+    "maximum_native_ft": 9.43,
+    "measurement_reference": "USGS source-native gage height; feet above NAVD88, radar label; exact gage-to-MLLW relationship unresolved"
+  },
+  "ndbc": {
+    "station": "44007",
+    "valid_wave_record_count": 19983,
+    "file_count": 43,
+    "maximum_significant_wave_height_m": 8.30018,
+    "coverage_role": "offshore observation; not a beach breaking-wave measurement"
   },
   "limitations": [
-    "Descriptive statistics over bounded retained event windows; not a long-term trend or return-period estimate.",
-    "Annual counts are not comparable without complete annual coverage.",
-    "Sampled durations retain missing-data gaps and do not interpolate threshold crossings."
+    "Thresholds are project-specific Portland station benchmarks, not universal NOAA flood categories.",
+    "Episodes and clusters are descriptive and do not establish storm identity, climate trend, return period or local beach impact.",
+    "Camp Ellis remains native USGS gage height and is never numerically compared to Portland MLLW.",
+    "NDBC coverage is partial to available NCEI cmanwx files; missing months are unavailable, not zero observations.",
+    "Descriptive statistics do not imply a long-term trend or forecast skill."
   ]
 }

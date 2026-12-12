@@ -29,7 +29,7 @@ class Campaign3PlatformTests(unittest.TestCase):
             manifest = MODULE.build(output, offline=True, now=MODULE.dt.datetime(2026, 12, 11, tzinfo=MODULE.UTC))
             self.assertEqual(manifest["product_id"], "coastal-intelligence-platform")
             self.assertEqual(manifest["release_boundary"], "development-only; no production target")
-            for relative in ("index.html", "manifest.webmanifest", "push-sw.js", "controls.mjs", "data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/forecast-archive.json", "data/forecast-verification.json", "data/geographic-context.json", "data/river-context.json", "data/camera-status.json", "data/source-register.json", "data/historical-catalog.json", "data/historical-statistics.json"):
+            for relative in ("index.html", "manifest.webmanifest", "push-sw.js", "controls.mjs", "data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/forecast-archive.json", "data/forecast-verification.json", "data/geographic-context.json", "data/river-context.json", "data/camera-status.json", "data/source-register.json", "data/historical-catalog.json", "data/historical-statistics.json", "data/historical-provenance.json", "data/historical-export-manifest.json", "data/historical-export.csv.gz"):
                 self.assertTrue((output / relative).is_file(), relative)
             self.assertTrue((output / "data/wave-guidance/cape-cod.json").is_file())
             self.assertTrue((output / "data/historical-storms-cape-cod.json").is_file())
@@ -40,7 +40,7 @@ class Campaign3PlatformTests(unittest.TestCase):
             self.assertTrue((output / "data/une-monitoring-registry.json").is_file())
             self.assertTrue((output / "data/usgs-camp-ellis.json").is_file())
             self.assertTrue((output / "data/usgs-camp-ellis-event-samples.json").is_file())
-            for relative in ("data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/forecast-archive.json", "data/forecast-verification.json", "data/geographic-context.json", "data/river-context.json", "data/camera-status.json", "data/source-register.json", "data/historical-storms.json", "data/historical-catalog.json", "data/historical-statistics.json"):
+            for relative in ("data/regions/v1.json", "data/regions/saco-bay.json", "data/regions/new-hampshire-seacoast.json", "data/wave-intelligence.json", "data/forecast-archive.json", "data/forecast-verification.json", "data/geographic-context.json", "data/river-context.json", "data/camera-status.json", "data/source-register.json", "data/historical-storms.json", "data/historical-catalog.json", "data/historical-statistics.json", "data/historical-provenance.json", "data/historical-export-manifest.json"):
                 self.assertIn(relative, manifest["datasets"], relative)
             for relative in ("data/map-layers/mgs-shoreline-saco-bay.geojson", "data/map-layers/anz154-marine-zone.geojson"):
                 self.assertIn(relative, manifest["datasets"], relative)
@@ -51,6 +51,7 @@ class Campaign3PlatformTests(unittest.TestCase):
             self.assertIn("data/forecast-archive-cape-cod.json", manifest["datasets"])
             self.assertIn("data/forecast-verification-cape-cod.json", manifest["datasets"])
             self.assertIn("data/une-monitoring-registry.json", manifest["datasets"])
+            self.assertIn("data/historical-export-manifest.json", manifest["datasets"])
             tide = json.loads((output / "data/region-tides/cape-cod.json").read_text(encoding="utf-8"))
             self.assertEqual(tide["station"], "8447930")
             self.assertIn(tide["status"], {"available", "unavailable"})
@@ -114,6 +115,22 @@ class Campaign3PlatformTests(unittest.TestCase):
         self.assertGreater(len(catalog["episodes"]), 0)
         self.assertIn("annual", statistics)
         self.assertTrue(any("trend" in item for item in statistics["limitations"]))
+
+    def test_full_historical_counts_benchmarks_and_export_contract(self):
+        catalog = json.loads((ROOT / "data/historical-catalog.json").read_text(encoding="utf-8"))
+        statistics = json.loads((ROOT / "data/historical-statistics.json").read_text(encoding="utf-8"))
+        provenance = json.loads((ROOT / "data/historical-provenance.json").read_text(encoding="utf-8"))
+        export_manifest = json.loads((ROOT / "data/historical-export-manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(catalog["coverage"]["unique_observation_count"], 937688)
+        self.assertEqual(catalog["coverage"]["qualified_observation_count"], 921179)
+        self.assertEqual(catalog["coverage"]["prediction_count"], 942480)
+        self.assertEqual(catalog["coverage"]["threshold_episode_count"], 98)
+        self.assertEqual(catalog["coverage"]["descriptive_cluster_count"], 54)
+        self.assertEqual(statistics["camp_ellis"]["unique_timestamp_count"], 932420)
+        self.assertEqual(statistics["ndbc"]["valid_wave_record_count"], 19983)
+        self.assertFalse(export_manifest["restricted_une_included"])
+        self.assertEqual(provenance["private_inputs"]["une"], "not read, not copied, not published; reuse authorization unresolved")
+        self.assertTrue((ROOT / "data/historical-export.csv.gz").is_file())
 
     def test_ndbc_parser_preserves_swell_and_direction_roles(self):
         region = {"marine": {"station": "44013"}}

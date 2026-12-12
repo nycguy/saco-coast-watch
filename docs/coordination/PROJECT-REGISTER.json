@@ -479,7 +479,7 @@
         "INFRA-004",
         "GIS-004"
       ],
-      "next": "Review compact contracts for later integration; resolve archive provenance and source-materialization test before accepting full raw-derived reproducibility. No dynamic model or production changes.",
+      "next": "Consume verified handoff addendum on GIS-005 branch; materialize original archive and resolve upstream AOI test in consolidation. No dynamic model or production changes.",
       "results": {
         "compact_artifacts": 27,
         "artifact_bytes": 25445058,
@@ -493,12 +493,15 @@
         "chromium_desktop_mobile": "passed reported technical harness checks",
         "gis004_archive_verified": true,
         "dynamic_model_gate": false,
-        "production_state_changed": false
+        "production_state_changed": false,
+        "terrain_archive_metadata_verified_21_of_21": true,
+        "terrain_archive_currently_not_shared": true,
+        "handoff_addendum": "research/gis-005/ARCHIVE-HANDOFF-ADDENDUM.md"
       },
       "blockers": [
-        "Raw Phase III archive was not retrieved in GIS-005; INFRA-004 separately qualified the 422154939-byte terrain archive using 22-TERRAIN-20MIB-CHUNK-MANIFEST.json on research/shared-data-infrastructure. Locate the access-controlled manifest and reverify retrieval when required.",
         "Upstream AOI rebuild blocked by original/aoi-coastline.geojson not materialized.",
-        "Continuous bathymetry, common vertical reference and independent calibration/validation remain incomplete."
+        "Continuous bathymetry, common vertical reference and independent calibration/validation remain incomplete.",
+        "Archive location and metadata verified; actual GIS-005 raw archive retrieval/reassembly and blocked AOI rebuild still require execution."
       ]
     },
     {
@@ -568,7 +571,7 @@
       "depends_on": [
         "ENG-004"
       ],
-      "next": "Review actual adapter contracts for consolidation; complete browser gate and source-specific freshness/QC/rights review. No production changes.",
+      "next": "Consume qualified adapters in consolidation; complete browser gate and source-specific freshness/QC/rights review. Do not repeat private identifiers.",
       "results": {
         "erddap_catalog_active_datasets": 285,
         "actual_retrievals": [
@@ -581,13 +584,15 @@
         "node_tests_reported": 261,
         "artifact_assembly": "passed reported checks",
         "private_archives_reported_verified": true,
-        "production_state_changed": false
+        "production_state_changed": false,
+        "private_link_report_redaction_verified": true,
+        "three_linked_files_owner_only": true
       },
       "blockers": [
         "Managed Chromium missing; full validate-local browser gate not passed.",
         "USGS_tide_Saco_ME data endpoint returned HTTP 404.",
         "Nomogram fitted coefficients and machine-readable calibration data unavailable.",
-        "Published checkpoint contains private Drive reference URLs; do not repeat them publicly. Review access and public metadata exposure without changing permissions or rewriting history absent authorization."
+        "Current report direct Drive links removed and all three files verified owner-only. Prior commits and other legacy manifests may still contain private identifiers; no history rewrite or permission change authorized."
       ]
     },
     {
@@ -602,7 +607,7 @@
         "GIS-004",
         "INFRA-004"
       ],
-      "next": "USACE and NOAA requests submitted; no replies verified. Initial USGS email bounced; reroute using official New England Water Science Center contact. Review USGS SIR 2020-5048 Table 1 historical NAVD88 evidence against current station metadata and instrument/datum continuity; do not silently lift gate.",
+      "next": "Await replies to replacement USGS inquiry and USACE/NOAA inquiries. Historical report Table 1 cited in prior review; PDF reopen failed in current web environment. Qualify exact row and instrument continuity/uncertainty before lifting datum gate. Investigate USGS 2018 nor'easter high-water-mark and inundation data (https://pubs.usgs.gov/publication/sir20205048) for independent spatial validation, not as a substitute for 2024 observations.",
       "completed_at": "2026-12-12",
       "results": {
         "newly_acquired_noaa_surveys": [
@@ -628,9 +633,11 @@
         "external_correspondence_sent": true,
         "owner_inquiry_approved": true,
         "response_pending": true,
-        "usgs_initial_inquiry_delivery": "bounced recipient not found; alternate official contact identified; resend pending",
+        "usgs_initial_inquiry_delivery": "bounced; replacement sent to Maine Monitoring Section Chief, delivery unconfirmed",
         "additional_datum_evidence": "USGS SIR 2020-5048 Table 1 identifies station 432742070225401 datum NAVD88 and conversion to NAVD88 0.00 ft; historical published evidence, not a current sensor survey or epoch/continuity verification",
-        "additional_datum_evidence_url": "https://pubs.usgs.gov/sir/2020/5048/sir20205048.pdf#page=25"
+        "additional_datum_evidence_url": "https://pubs.usgs.gov/sir/2020/5048/sir20205048.pdf#page=25",
+        "current_usgs_metadata": "Parameter 00065 published as feet above NAVD88, radar; site DEM altitude accuracy 4.3 ft is not gauge survey uncertainty",
+        "current_usgs_metadata_url": "https://waterdata.usgs.gov/nwis/uv?legacy=1&site_no=432742070225401"
       },
       "blockers": [
         "Continuous local bathymetry remains incomplete.",
@@ -718,7 +725,14 @@
         "python_tests": 315,
         "node_tests": 266,
         "ux004_unit_tests": 5,
-        "responsive_widths": [320, 375, 390, 430, 768, 1440],
+        "responsive_widths": [
+          320,
+          375,
+          390,
+          430,
+          768,
+          1440
+        ],
         "axe_critical_serious_moderate_violations": 0,
         "screenshots": "docs/ux-004/evidence/",
         "production_state_changed": false,

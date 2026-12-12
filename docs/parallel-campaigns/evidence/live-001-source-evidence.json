@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "qualification_id": "LIVE-001",
+  "checked_at": "2026-12-12T13:20:37Z",
+  "read_only": true,
+  "production_changed": false,
+  "sources": [
+    {
+      "adapter": "noaa-coops-water-level",
+      "requested_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&application=sacocast-live-001&begin_date=20261212&end_date=20261213&datum=MLLW&station=8418150&units=english&time_zone=gmt&format=json",
+      "result": {
+        "adapter": "noaa-coops-water-level",
+        "requested_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&application=sacocast-live-001&begin_date=20261212&end_date=20261213&datum=MLLW&station=8418150&units=english&time_zone=gmt&format=json",
+        "checked_at": "2026-12-12T13:20:37Z",
+        "source": {
+          "id": "noaa-coops-water-level",
+          "provider": "NOAA CO-OPS",
+          "product": "water_level",
+          "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter",
+          "station_id": "8418150",
+          "datum": "MLLW",
+          "role": "measured"
+        },
+        "geography": {
+          "station_id": "8418150",
+          "region_ids": [
+            "saco-bay"
+          ],
+          "applicability": "Portland reference gauge; thresholds are scoped to this station only."
+        },
+        "source_status": {
+          "status": "available",
+          "detail": null
+        },
+        "freshness": {
+          "status": "fresh",
+          "observed_at": "2026-12-12T13:12:00Z",
+          "age_seconds": 517.0,
+          "max_age_seconds": 3600
+        },
+        "quality": {
+          "status": "qualified",
+          "checks": [
+            {
+              "name": "station",
+              "status": "pass",
+              "detail": "station metadata must match the requested gauge"
+            },
+            {
+              "name": "vertical_datum",
+              "status": "pass",
+              "detail": "Portland thresholds are only valid in MLLW"
+            },
+            {
+              "name": "unit",
+              "status": "pass"
+            }
+          ]
+        },
+        "record_count": 133,
+        "representative_records": [
+          {
+            "source_id": "noaa-coops-water-level",
+            "station_id": "8418150",
+            "observation_time_utc": "2026-12-12T00:00:00Z",
+            "value": 1.97,
+            "unit": "ft",
+            "vertical_reference": "MLLW",
+            "quality_state": "provisional"
+          },
+          {
+            "source_id": "noaa-coops-water-level",
+            "station_id": "8418150",
+            "observation_time_utc": "2026-12-12T13:12:00Z",
+            "value": 3.161,
+            "unit": "ft",
+            "vertical_reference": "MLLW",
+            "quality_state": "provisional"
+          }
+        ]
+      }
+    },
+    {
+      "adapter": "noaa-coops-tide-predictions",
+      "requested_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=sacocast-live-001&begin_date=20261212&end_date=20261213&datum=MLLW&station=8418150&units=english&time_zone=gmt&format=json&interval=hilo",
+      "result": {
+        "adapter": "noaa-coops-tide-predictions",
+        "requested_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=sacocast-live-001&begin_date=20261212&end_date=20261213&datum=MLLW&station=8418150&units=english&time_zone=gmt&format=json&interval=hilo",
+        "checked_at": "2026-12-12T13:20:37Z",
+        "source": {
+          "id": "noaa-coops-tide-predictions",
+          "provider": "NOAA CO-OPS",
+          "product": "predictions",
+          "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter",
+          "station_id": "8418150",
+          "datum": "MLLW",
+          "role": "predicted"
+        },
+        "geography": {
+          "station_id": "8418150",
+          "region_ids": [
+            "saco-bay"
+          ],
+          "applicability": "Portland astronomical tide reference; not a beach observation."
+        },
+        "source_status": {
+          "status": "available",
+          "detail": null
+        },
+        "freshness": {
+          "status": "observed",
+          "observed_at": "2026-12-12T13:20:37Z",
+          "age_seconds": 0.0,
+          "max_age_seconds": null
+        },
+        "quality": {
+          "status": "qualified",
+          "checks": [
+            {
+              "name": "vertical_datum",
+              "status": "pass",
+              "detail": "Portland thresholds are only valid in MLLW"
+            },
+            {
+              "name": "prediction_type",
+              "status": "pass"
+            }
+          ]
+        },
+        "record_count": 7,
+        "representative_records": [
+          {
+            "source_id": "noaa-coops-tide-predictions",
+            "station_id": "8418150",
+            "observation_time_utc": "2026-12-12T05:57:00Z",
+            "value": 8.301,
+            "unit": "ft",
+            "vertical_reference": "MLLW",
+            "quality_state": "official_prediction",
+            "prediction_type": "H"
+          },
+          {
+            "source_id": "noaa-coops-tide-predictions",
+            "station_id": "8418150",
+            "observation_time_utc": "2026-12-13T18:31:00Z",
+            "value": 9.238,
+            "unit": "ft",
+            "vertical_reference": "MLLW",
+            "quality_state": "official_prediction",
+            "prediction_type": "H"
+          }
+        ]
+      }
+    },
+    {
+      "adapter": "nws-gyx-coastal-grid",
+      "requested_url": "https://api.weather.gov/gridpoints/GYX/70,49",
+      "result": {
+        "adapter": "nws-gyx-coastal-grid",
+        "requested_url": "https://api.weather.gov/gridpoints/GYX/70,49",
+        "checked_at": "2026-12-12T13:20:37Z",
+        "source": {
+          "id": "nws-gyx-coastal-grid",
+          "provider": "National Weather Service",
+          "product": "native forecast grid",
+          "url": "https://api.weather.gov/gridpoints/GYX/70,49",
+          "grid_id": "GYX/70,49",
+          "role": "modeled"
+        },
+        "geography": {
+          "region_ids": [
+            "saco-bay"
+          ],
+          "applicability": "NWS GYX coastal grid cell; not a beach footprint."
+        },
+        "source_status": {
+          "status": "available",
+          "detail": null
+        },
+        "freshness": {
+          "status": "fresh",
+          "observed_at": "2026-12-12T11:19:10Z",
+          "age_seconds": 7287.0,
+          "max_age_seconds": 43200
+        },
+        "quality": {
+          "status": "qualified",
+          "checks": [
+            {
+              "name": "grid_identity",
+              "status": "pass"
+            },
+            {
+              "name": "native_intervals",
+              "status": "pass",
+              "detail": "validTime intervals must parse without interpolation"
+            }
+          ]
+        },
+        "record_count": 78,
+        "representative_records": [
+          {
+            "source_id": "nws-gyx-coastal-grid",
+            "station_id": "GYX/70,49",
+            "observation_time_utc": "2026-12-12T05:00:00Z",
+            "valid_end_utc": "2026-12-12T13:00:00Z",
+            "value": 0.6096,
+            "unit": "wmoUnit:m",
+            "vertical_reference": "not_applicable",
+            "quality_state": "official_guidance",
+            "variable": "wave_height"
+          },
+          {
+            "source_id": "nws-gyx-coastal-grid",
+            "station_id": "GYX/70,49",
+            "observation_time_utc": "2026-12-15T06:00:00Z",
+            "valid_end_utc": "2026-12-15T12:00:00Z",
+            "value": 8.128,
+            "unit": "wmoUnit:mm",
+            "vertical_reference": "not_applicable",
+            "quality_state": "official_guidance",
+            "variable": "precipitation"
+          }
+        ]
+      }
+    },
+    {
+      "adapter": "nws-gyx-marine-zone",
+      "requested_url": "https://api.weather.gov/zones/marine/ANZ154",
+      "result": {
+        "adapter": "nws-gyx-marine-zone",
+        "requested_url": "https://api.weather.gov/zones/marine/ANZ154",
+        "checked_at": "2026-12-12T13:20:37Z",
+        "source": {
+          "id": "nws-gyx-marine-zone",
+          "provider": "National Weather Service",
+          "product": "marine zone and active alerts",
+          "url": "https://api.weather.gov/zones/forecast/ANZ154",
+          "zone_id": "ANZ154",
+          "role": "reported"
+        },
+        "geography": {
+          "zone_id": "ANZ154",
+          "region_ids": [
+            "saco-bay"
+          ],
+          "applicability": "Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM"
+        },
+        "source_status": {
+          "status": "available",
+          "detail": null
+        },
+        "freshness": {
+          "status": "fresh",
+          "observed_at": "2026-12-12T13:20:37Z",
+          "age_seconds": 0.0,
+          "max_age_seconds": 21600
+        },
+        "quality": {
+          "status": "qualified",
+          "checks": [
+            {
+              "name": "zone_identity",
+              "status": "pass"
+            },
+            {
+              "name": "alert_shape",
+              "status": "pass"
+            }
+          ]
+        },
+        "record_count": 2,
+        "representative_records": [
+          {
+            "source_id": "nws-gyx-marine-zone",
+            "station_id": "ANZ154",
+            "observation_time_utc": "2026-12-12T13:20:37Z",
+            "value": 1,
+            "unit": "zone",
+            "vertical_reference": "not_applicable",
+            "quality_state": "official_zone",
+            "zone_name": "Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM"
+          },
+          {
+            "source_id": "nws-gyx-marine-alerts",
+            "station_id": "ANZ154",
+            "observation_time_utc": "2026-12-12T07:24:00Z",
+            "value": 1,
+            "unit": "alert",
+            "vertical_reference": "not_applicable",
+            "quality_state": "official_alert",
+            "event": "Small Craft Advisory",
+            "severity": "Minor"
+          }
+        ]
+      }
+    },
+    {
+      "adapter": "noaa-ndbc-realtime",
+      "requested_url": "https://www.ndbc.noaa.gov/data/realtime2/44007.txt",
+      "result": {
+        "adapter": "noaa-ndbc-realtime",
+        "requested_url": "https://www.ndbc.noaa.gov/data/realtime2/44007.txt",
+        "source_status": {
+          "status": "unavailable",
+          "detail": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden>"
+        },
+        "checked_at": "2026-12-12T13:20:37Z",
+        "record_count": 0,
+        "records": []
+      }
+    },
+    {
+      "adapter": "usgs-continuous",
+      "requested_url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&limit=10&monitoring_location_id=USGS-432742070225401&parameter_code=00065&time=2026-12-11T13%3A20%3A37Z%2F2026-12-12T13%3A20%3A37Z",
+      "result": {
+        "adapter": "usgs-continuous",
+        "requested_url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&limit=10&monitoring_location_id=USGS-432742070225401&parameter_code=00065&time=2026-12-11T13%3A20%3A37Z%2F2026-12-12T13%3A20%3A37Z",
+        "source_status": {
+          "status": "unavailable",
+          "detail": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden>"
+        },
+        "checked_at": "2026-12-12T13:20:37Z",
+        "record_count": 0,
+        "records": []
+      }
+    },
+    {
+      "adapter": "neracoos-erddap",
+      "requested_url": "https://data.neracoos.org/erddap/tabledap/M01_met.json",
+      "result": {
+        "adapter": "neracoos-erddap",
+        "requested_url": "https://data.neracoos.org/erddap/tabledap/M01_met.json",
+        "source_status": {
+          "status": "unavailable",
+          "detail": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden>"
+        },
+        "checked_at": "2026-12-12T13:20:37Z",
+        "record_count": 0,
+        "records": []
+      }
+    }
+  ],
+  "limitations": [
+    "Normalized evidence is not a raw-response archive and is not a release claim.",
+    "Portland 12/13/14 ft thresholds remain scoped to NOAA CO-OPS station 8418150 in MLLW.",
+    "Offshore, river, zone, and modeled records are not substituted for local beach measurements."
+  ]
+}

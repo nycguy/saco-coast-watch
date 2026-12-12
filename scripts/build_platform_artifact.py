@@ -218,6 +218,13 @@ def build(output: Path, *, offline: bool = False, preserve_existing_data: bool =
         shutil.copy2(history_source, output / "data/historical-storms.json")
     else:
         (output / "data/historical-storms.json").write_text(json.dumps({"schema_version": 1, "library_id": "coastal-storm-observations-v1", "generated_at": iso(now), "events": [], "status": "unavailable", "limitation": "No bounded historical storm capture has been published."}, indent=2) + "\n", encoding="utf-8")
+    for filename, fallback in (("historical-catalog.json", {"schema_version": 1, "catalog_id": "portland-threshold-episodes-v1", "status": "unavailable", "episodes": []}), ("historical-statistics.json", {"schema_version": 1, "statistics_id": "portland-historical-descriptive-v1", "status": "unavailable"})):
+        source = ROOT / "data" / filename
+        target = output / "data" / filename
+        if source.is_file():
+            shutil.copy2(source, target)
+        else:
+            target.write_text(json.dumps(fallback, indent=2) + "\n", encoding="utf-8")
     cape_history_source = ROOT / "data/historical-storms-cape-cod.json"
     if cape_history_source.is_file():
         shutil.copy2(cape_history_source, output / "data/historical-storms-cape-cod.json")

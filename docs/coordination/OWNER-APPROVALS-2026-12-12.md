@@ -1,0 +1,9 @@
+# Owner approvals, 2026-12-12
+
+Owner approved bounded prospective forecast collection, UNE permission inquiry, and government scientific data requests. Maintain zero recurring cost and all existing production restrictions.
+
+Four narrowly scoped inquiries were sent through the owner's authorized email account on 2026-12-12: UNE monitoring reuse permissions and scientific metadata; USACE eHydro survey ME_60_SAC_20210721_CS_032 and newer survey/control records; USGS Camp Ellis 432742070225401 sensor-zero/benchmark documentation; NOAA CO-OPS 8418606 benchmark/datum documentation. Delivery submission confirmed by mail service; replies and any third-party permission remain pending. No personal mailbox addresses, message identifiers, correspondence bodies, private data or attachments published here. No financial commitments.
+
+Prospective forecast capture is authorized only as an isolated, bounded research collection, not a production schedule or publication change. Establish safe zero-cost execution and verified durable private storage before enabling; preserve the existing OPS-001 acceptance cohort and all production paths. No forecast skill claim until eligible paired samples and independent event requirements pass. Proposed bounds from FCST-001: 6-hourly capture, 90-day rolling retention, max 500 normalized runs and 25 MiB normalized archive, bounded request size and one retry; add explicit byte/storage/execution caps, stop conditions and retention for raw responses. No billing activation, paid resources, production changes, public release of restricted data or unsupported datum conversions. If a safe nonproduction schedule cannot be established, document the blocker and collect a bounded manual initial sample where possible.
+
+Authorization to request permissions is not permission from UNE or agencies. All reuse, datum, dynamic model and release gates remain in force.

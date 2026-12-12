@@ -99,44 +99,44 @@
         "materializer_max_mib_reported": 32
       },
       "blockers": [
-        "Six-chunk large terrain transfer not yet Codex-qualified",
-        "Drive quota headroom not measured"
+        "General large-artifact handoff procedure qualification remains pending"
       ],
-      "next": "Qualify existing chunked terrain archive retrieval and reassembly; use bounded chunks for future archive recovery."
+      "next": "Use the INFRA-002 bounded-chunk procedure for future private large-artifact qualification."
     },
     {
       "id": "INFRA-002",
       "owner_environment": "Codex",
       "assignment": "Large private research artifact transfer qualification",
-      "status": "checkpoint_completed_partial_scope",
+      "status": "completed_transfer_qualification",
       "depends_on": [
         "INFRA-001"
       ],
       "branch": "research/shared-data-infrastructure",
-      "next": "INFRA-003 Work: recover existing archive without relying on lost session; repackage to <=20 MiB chunks, then INFRA-004 Codex byte-level qualification.",
-      "observed_head": "b4ca808637aee74ca625c1616354595e27db47a1",
-      "evidence": "docs/research/shared-data-infrastructure/21-INFRA-002-COMPLETION-REPORT.md",
+      "next": "Retain the private Drive objects and use the proposed 20 MiB procedure for future large artifacts; broad Codex qualification remains pending.",
+      "observed_head": "e3d06a504c49e57c5237bf14cc2fdf6070afe338",
+      "evidence": "docs/research/shared-data-infrastructure/23-INFRA-002-FINAL-COMPLETION-REPORT.md",
       "results": {
         "metadata_objects_grounded": 6,
+        "original_source_chunks_retrieved": 6,
+        "original_source_chunks_byte_and_sha256_verified": true,
         "archive_expected_size_bytes": 422154939,
         "archive_expected_sha256": "7d30e329530339e22e6190bb7375610d576a3b8dda87785f2880af7eca1f760c",
-        "chunk_metadata_sizes_bytes": [
-          83886080,
-          83886080,
-          83886080,
-          83886080,
-          83886080,
-          2724539
-        ],
-        "byte_level_chunk_verification": false,
-        "reassembly_verified": false,
-        "scientific_contents_validated": false
+        "new_drive_chunks_uploaded": 21,
+        "new_drive_chunks_independently_retrieved": 21,
+        "new_chunk_max_size_bytes": 20971520,
+        "new_chunk_byte_and_sha256_verification": true,
+        "reassembly_verified": true,
+        "reassembled_size_bytes": 422154939,
+        "reassembled_sha256": "7d30e329530339e22e6190bb7375610d576a3b8dda87785f2880af7eca1f760c",
+        "zip_integrity_verified": true,
+        "original_drive_objects_preserved": true,
+        "scientific_contents_validated": false,
+        "general_procedure_codex_qualification": "pending"
       },
       "blockers": [
-        "80 MiB chunks exceed the supported 32 MiB executor materializer limit",
-        "Direct signed-reference materialization failed through the managed proxy and escalated path",
-        "Inline 80 MiB connector fetch closed its transport",
-        "Narrow restricted-egress change was not applied because confirmation did not complete"
+        "General Codex qualification of the proposed large-artifact procedure remains pending",
+        "Scientific-content and CRS/datum validation were outside this transfer assignment",
+        "Drive quota headroom remains unmeasured"
       ]
     },
     {
@@ -189,8 +189,8 @@
   ],
   "last_reconciliation": {
     "date": "2026-12-12",
-    "owner_report": "INFRA-002 actual assignment report published on the assigned research branch.",
-    "observations": "Six private Drive objects were metadata-grounded with durable identifiers, expected sizes and manifest checksums. The report explicitly records that byte-level chunk verification, archive reassembly, extraction and scientific validation remain incomplete; no production systems were changed."
+    "owner_report": "INFRA-002 final transfer qualification report published on research/shared-data-infrastructure.",
+    "observations": "The documented 32 MiB materialization limit was resolved for the existing terrain archive by adding 21 private Drive chunks no larger than 20 MiB. Every new chunk was independently retrieved and SHA-256 verified; ordered reassembly matched the original 422154939-byte archive SHA-256 and passed ZIP integrity testing. Original six source objects were preserved. The bounded handoff procedure is proposed as a standard pending general Codex qualification."
   },
   "coordination_mode": {
     "monitor": "Hourly ChatGPT project watch configured; verify actual scheduled runs rather than presume success.",

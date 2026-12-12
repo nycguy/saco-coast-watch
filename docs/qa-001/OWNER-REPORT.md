@@ -5,7 +5,8 @@ QA-001 delivered an independent executable qualification harness and ran it agai
 ## Completion summary
 
 - Branch: `research/coastal-platform-release-qualification`
-- Harness commit: `9ecf901` (full SHA recorded in the project state and remote checkpoint)
+- Harness commit: `885340b1a93e35599d052283d6334b180b29f1e7`
+- Final remote checkpoint: `9d545e8eb5fb57aff2939f3bd84a333a4ddaaabf`
 - Baseline: Campaign IV `4175725806493806644e5b38c4150eb18bbc7f89`
 - QA unit tests: 4 passed
 - Existing suites: Python 315 passed; Node/Worker 261 passed

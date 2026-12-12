@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "campaign": "IMPACT-002-WAVE-001-EXPOSURE-001",
+  "time_standard": "UTC",
+  "horizontal_crs": "EPSG:4326",
+  "primary_keys": {
+    "storm_event": "event_id",
+    "measurement": "observation_id",
+    "station": "station_id",
+    "infrastructure": "asset_id",
+    "road_snapshot": "road_record_id"
+  },
+  "entities": [
+    {"name":"historical_storm_event", "required":["event_id","start_time","end_time","partition"]},
+    {"name":"water_level_observation", "required":["observation_id","event_id","station_id","observed_at","value","units","vertical_datum","quality","validation_eligible"]},
+    {"name":"wave_observation", "required":["observation_id","station_id","observed_at","significant_wave_height","units","quality","source_id"]},
+    {"name":"infrastructure_asset", "required":["asset_id","asset_type","geometry","source_id","source_record_id","snapshot_date"]},
+    {"name":"terrain_or_bathymetry_context", "required":["source_id","horizontal_crs","vertical_datum","coverage_status","uncertainty"]}
+  ],
+  "relationships": [
+    {"from":"historical_storm_event","to":"water_level_observation","key":"event_id","rule":"same event identifier and compatible station datum"},
+    {"from":"historical_storm_event","to":"wave_observation","key":"event_id","rule":"time-window association only; never implies local wave measurement"},
+    {"from":"water_level_observation","to":"infrastructure_asset","key":"none","rule":"spatial relationship requires explicit geometry, tolerance and evidence class; station proximity is not impact"},
+    {"from":"terrain_or_bathymetry_context","to":"infrastructure_asset","key":"none","rule":"spatial context only until CRS, vertical reference and coverage gates pass"}
+  ],
+  "rejection_rules": [
+    "Reject NAVD88-to-MLLW comparisons without a qualified, time-appropriate transformation.",
+    "Reject null or unknown uncertainty as zero.",
+    "Reject use of modeled water levels, news or anecdotal reports as measured observations.",
+    "Reject proximity joins presented as observed flood impact.",
+    "Reject dynamic local modeling when continuous bathymetry or vertical-reference gates remain open.",
+    "Keep calibration-candidate and held-out-validation events separate."
+  ],
+  "current_evidence": {
+    "event_station_peaks": 4,
+    "wave_source_products": 5,
+    "public_assets": 189,
+    "public_road_records": 4343,
+    "exact_asset_road_relationships": 328,
+    "spatial_hwm_records_in_saco_aoi": null,
+    "localized_dynamic_model_skill": null
+  }
+}

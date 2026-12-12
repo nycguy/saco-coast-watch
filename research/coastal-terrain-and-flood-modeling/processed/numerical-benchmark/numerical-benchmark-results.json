@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "model_class": "prescribed-stage four-neighbor wetting/drying benchmark",
+  "scientific_status": "synthetic numerical benchmark only",
+  "not_a_forecast": true,
+  "cases": [
+    {
+      "name": "still_water_equilibrium",
+      "expected_wet_cells": 20,
+      "actual_wet_cells": 20,
+      "passed": true
+    },
+    {
+      "name": "barrier_and_saddle",
+      "expected_below_saddle_interior": 0,
+      "actual_below_saddle_interior": 0,
+      "expected_at_saddle_interior": 17,
+      "actual_at_saddle_interior": 17,
+      "passed": true
+    },
+    {
+      "name": "stage_ramp_monotonicity",
+      "stages": [
+        0.0,
+        0.2,
+        0.8,
+        1.0
+      ],
+      "wet_cell_counts": [
+        4,
+        15,
+        18,
+        20
+      ],
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "limitations": [
+    "No momentum equation, friction, wave forcing, drainage, or mass-conserving volume solver is implemented.",
+    "The benchmark verifies deterministic wet/dry and barrier behavior only.",
+    "It does not represent Saco Bay or any observed historical event."
+  ]
+}

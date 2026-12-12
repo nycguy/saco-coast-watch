@@ -40,6 +40,29 @@ class Pilot01Tests(unittest.TestCase):
         self.assertEqual(metadata["source_code" if "source_code" in metadata else "source_precedence"]["2"], "NOAA 2022-2023 topobathy")
         self.assertTrue(metadata["no_edge_replication"])
 
+    def test_phase3_domain_contract_separates_land_and_water(self):
+        metadata = json.loads(Path("processed/aoi/saco-pilot-01-aoi-metadata.json").read_text())
+        self.assertGreater(metadata["primary_land_water"]["area_m2"], metadata["land_exposure"]["area_m2"])
+        self.assertGreater(metadata["computational_domain"]["area_m2"], metadata["primary_land_water"]["area_m2"])
+        self.assertLess(metadata["coverage"]["terrain_collar"]["coverage_fraction_of_computational_domain"], 0.1)
+
+    def test_independent_connectivity_is_monotonic(self):
+        review = json.loads(Path("processed/connectivity-pilot01/independent-connectivity-review.json").read_text())
+        self.assertTrue(review["reproduction"]["monotonic_combined"])
+        self.assertTrue(review["reproduction"]["monotonic_ocean"])
+        self.assertTrue(review["reproduction"]["monotonic_river"])
+
+    def test_connectivity_convergence_is_not_source_attribution(self):
+        review = json.loads(Path("processed/connectivity-pilot01/independent-connectivity-review.json").read_text())
+        converged = [row for row in review["reproduction"]["levels"] if row["ocean_equals_river_land"]]
+        self.assertTrue(converged)
+        self.assertIn("not independent forcing attribution", review["source_convergence_interpretation"])
+
+    def test_synthetic_numerical_benchmark_passed(self):
+        result = json.loads(Path("processed/numerical-benchmark/numerical-benchmark-results.json").read_text())
+        self.assertTrue(result["all_passed"])
+        self.assertTrue(result["not_a_forecast"])
+
 
 if __name__ == "__main__":
     unittest.main()

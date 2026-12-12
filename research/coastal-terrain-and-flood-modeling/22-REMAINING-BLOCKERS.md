@@ -20,3 +20,13 @@
    and NOAA ENC harbor coastline/breakwater features.
 10. Acquire and qualify actual Saco mouth jetty/breakwater geometry; the ENC
     service query was not successfully transferred in this execution.
+11. Replace provisional offshore translation and river buffer with authoritative
+   waterbody polygons, both-bank channel geometry and explicit forcing boundaries.
+12. Acquire a continuous local bathymetric surface that intersects Pilot 01;
+   the existing BAG files do not.
+13. The Camp Ellis radar record needs a direct documented sensor-reference tie
+   before it can force a terrain model as a calibrated local water surface.
+14. Complete a georeferenced Pilot 01 impact library for January 2024 and at
+   least one independent validation event.
+15. Install and validate an actual dynamic model environment. The current
+   synthetic benchmark is not a SFINCS or other hydrodynamic execution.

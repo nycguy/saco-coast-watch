@@ -5,6 +5,11 @@ checkpoint. First inspect `git status`, the branch SHA, `PROJECT_STATE.json`,
 and this directory's acquisition manifest. Do not assume raw files are still
 present in the workspace.
 
+Phase III added `25-PHASE-III-OWNER-REPORT.md` through
+`42-PHASE-III-RESUME.md`, three explicit domain products, the independent
+connectivity review and a synthetic numerical benchmark. Read those records
+before repeating Phase II work.
+
 Phase II completed the Pilot 01 AOI, native 1 m terrain collar, native road
 profiles, source-separated static connectivity, six-inch scenario products,
 resolution sensitivity case and isolated geographic viewer. Re-run the
@@ -34,6 +39,7 @@ Next executable work:
    ENC features, including jetties and breakwaters.
 9. Implement a bounded SFINCS fixture only after datum and forcing contracts
    are explicit.
+10. Do not treat the current 5 km buffer as a qualified dynamic model domain.
 
 Before any release-sized checkpoint, run the research tests and the repository's
 required validation command. Keep all outputs isolated from production.

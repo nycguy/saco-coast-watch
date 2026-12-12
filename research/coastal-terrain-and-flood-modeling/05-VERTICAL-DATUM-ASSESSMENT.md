@@ -39,3 +39,14 @@ The key unresolved scientific dependency is the local relationship between
 Portland MLLW, Camp Ellis native gage height, local tidal surfaces and NAVD88
 terrain. The research prototype does not force a conversion. This is the
 correct result, not an incomplete unit conversion.
+
+## Phase III evidence conclusion
+
+The USGS station parameter label is `Feet above NAVD88, radar`. The station
+site-altitude and DEM-accuracy fields are separate metadata and do not
+establish the radar sensor-zero tie. NOAA 8418606 provides historical local
+tidal-datum context, and a VDatum query provides an uncertainty-labeled
+cross-check, but neither independently proves that the USGS measurement
+reference can be transformed directly into a terrain-model water surface.
+Preserve the reported Camp Ellis reference and keep terrain scenarios
+hypothetical NAVD88 values until direct control evidence is acquired.

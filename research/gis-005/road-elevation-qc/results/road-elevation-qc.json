@@ -1,0 +1,373 @@
+{
+  "analysis": "SCI-002 / GIS-005 roadway elevation QC",
+  "candidate_audit": {
+    "candidate_count": 145,
+    "exact_value_matches_at_1e-5_m": 145,
+    "max_abs_difference_m": 0.0,
+    "missing_composite_samples": 0,
+    "source_code_counts": {
+      "2": 145
+    }
+  },
+  "lidar_source": {
+    "analysis_crs": "EPSG:26919",
+    "classification_used": 2,
+    "dataset": "USGS Lidar South Coastal Maine 2020 QL2",
+    "ept_metadata": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/ME_SouthCoastal_1_2020/ept.json",
+    "stored_point_crs": "EPSG:3857"
+  },
+  "sampling": {
+    "lidar_classes": [
+      2
+    ],
+    "nodata_policy": "preserve missing; never convert to zero or bridge gaps",
+    "raster_method": "native-grid nearest neighbor",
+    "source_precedence": {
+      "0": "NoData",
+      "1": "USGS 2020",
+      "2": "NOAA 2022-2023"
+    }
+  },
+  "schema_version": 1,
+  "sources": [
+    {
+      "area_or_point": "Area",
+      "bounds": [
+        381000.00026687136,
+        4809999.999601827,
+        390006.00026687136,
+        4819999.999601827
+      ],
+      "crs": "EPSG:26919",
+      "dtype": "float32",
+      "expected_crs": "EPSG:26919",
+      "name": "USGS_2020",
+      "nodata": -999999.0,
+      "path_basename": "USGS_1M_SacoBay_2020_A20_crop.tif",
+      "period": "2020-05-17 to 2020-06-10",
+      "precedence": 1,
+      "resolution_m": [
+        1.0,
+        1.0
+      ],
+      "source_code": 1,
+      "vertical_reference": "NAVD88; research metadata identifies Geoid18"
+    },
+    {
+      "area_or_point": "Point",
+      "bounds": [
+        385000.0,
+        4810000.0,
+        390000.0,
+        4815000.0
+      ],
+      "crs": "EPSG:6348",
+      "dtype": "float32",
+      "expected_crs": "EPSG:6348",
+      "name": "NOAA_2022_23",
+      "nodata": -999999.0,
+      "path_basename": "2022_385000e_4815000n_dem.tif",
+      "period": "2022-10-06 to 2023-12-16",
+      "precedence": 2,
+      "resolution_m": [
+        1.0,
+        1.0
+      ],
+      "source_code": 2,
+      "vertical_reference": "NAVD88; source metadata must be retained with its stated geoid realization"
+    },
+    {
+      "area_or_point": "Area",
+      "bounds": [
+        386746.0,
+        4812317.0,
+        389287.0,
+        4815205.0
+      ],
+      "crs": "EPSG:26919",
+      "dtype": "float32",
+      "expected_crs": "EPSG:26919",
+      "name": "COMPOSITE",
+      "nodata": -999999.0,
+      "path_basename": "saco-pilot-01-terrain-1m-collar.tif",
+      "period": "derived",
+      "precedence": 3,
+      "resolution_m": [
+        1.0,
+        1.0
+      ],
+      "source_code": null,
+      "vertical_reference": "NAVD88 research composite"
+    }
+  ],
+  "targets": {
+    "Eagle Avenue": {
+      "candidate_geometry_exactly_on_centerline": true,
+      "candidate_x": 387913.0127587847,
+      "candidate_y": 4813920.525149897,
+      "classified_lidar_2020_ground_class_2": {
+        "ground_point_count": 416,
+        "nearest_ground_point": {
+          "classification": 2,
+          "distance_m": 0.5757779679950126,
+          "file": "10-310-298-506.laz",
+          "x": 387912.79317578016,
+          "y": 4813921.057412588,
+          "z_m": 2.6499999999998636
+        },
+        "radii": {
+          "0.5": {
+            "count": 0
+          },
+          "1": {
+            "count": 1,
+            "max_m": 2.6499999999998636,
+            "mean_m": 2.6499999999998636,
+            "median_ft_navd88": 8.694225721784328,
+            "median_m": 2.6499999999998636,
+            "min_m": 2.6499999999998636,
+            "p05_m": 2.6499999999998636,
+            "p95_m": 2.6499999999998636
+          },
+          "10": {
+            "count": 202,
+            "max_m": 3.5299999999999727,
+            "mean_m": 2.901188118811873,
+            "median_ft_navd88": 9.153543307086494,
+            "median_m": 2.7899999999999636,
+            "min_m": 2.6499999999998636,
+            "p05_m": 2.6705000000000725,
+            "p95_m": 3.439500000000055
+          },
+          "15": {
+            "count": 416,
+            "max_m": 4.660000000000082,
+            "mean_m": 3.0252163461538335,
+            "median_ft_navd88": 9.153543307086494,
+            "median_m": 2.7899999999999636,
+            "min_m": 2.0799999999999272,
+            "p05_m": 2.589999999999918,
+            "p95_m": 3.9975000000000023
+          },
+          "2": {
+            "count": 9,
+            "max_m": 2.75,
+            "mean_m": 2.69555555555558,
+            "median_ft_navd88": 8.82545931758548,
+            "median_m": 2.6900000000000546,
+            "min_m": 2.6499999999998636,
+            "p05_m": 2.653999999999951,
+            "p95_m": 2.742000000000007
+          },
+          "3": {
+            "count": 17,
+            "max_m": 2.7999999999999545,
+            "mean_m": 2.709411764705906,
+            "median_ft_navd88": 8.891076115485683,
+            "median_m": 2.7100000000000364,
+            "min_m": 2.6499999999998636,
+            "p05_m": 2.658000000000038,
+            "p95_m": 2.759999999999991
+          },
+          "5": {
+            "count": 50,
+            "max_m": 2.990000000000009,
+            "mean_m": 2.753800000000006,
+            "median_ft_navd88": 8.989501312335987,
+            "median_m": 2.740000000000009,
+            "min_m": 2.6499999999998636,
+            "p05_m": 2.6700000000000728,
+            "p95_m": 2.900999999999988
+          }
+        },
+        "radius_m": 15
+      },
+      "distance_from_end_m": 164.87101170164493,
+      "distance_from_start_m": 4.996091263715556,
+      "interpretation": "terrain cell / classified-ground evidence at an E911 centerline coordinate; not a pavement survey",
+      "nearest_adjacent_roads": [
+        {
+          "distance_m": 4.977256427595723,
+          "objectid": 107285,
+          "road": "Seaside Avenue"
+        },
+        {
+          "distance_m": 4.996091263715555,
+          "objectid": 107019,
+          "road": "Seaside Avenue"
+        }
+      ],
+      "objectid": 103722,
+      "reported_ft": 8.792651137654861,
+      "reported_m": 2.680000066757202,
+      "road_length_m": 169.8671029653605,
+      "source_code_at_candidate": 2,
+      "source_samples": {
+        "COMPOSITE": {
+          "col": 1167,
+          "offset_to_cell_center_m": 0.48788986379957167,
+          "row": 1284,
+          "sample_x": 387913.5,
+          "sample_y": 4813920.5,
+          "value_m": 2.680000066757202
+        },
+        "NOAA_2022_23": {
+          "col": 2913,
+          "offset_to_cell_center_m": 0.48788986379957167,
+          "row": 1079,
+          "sample_x": 387913.5,
+          "sample_y": 4813920.5,
+          "value_m": 2.680000066757202
+        },
+        "USGS_2020": {
+          "col": 6913,
+          "offset_to_cell_center_m": 0.48817705643387344,
+          "row": 6079,
+          "sample_x": 387913.50026687136,
+          "sample_y": 4813920.499601827,
+          "value_m": 2.6687450408935547
+        }
+      }
+    },
+    "Island View Avenue": {
+      "candidate_geometry_exactly_on_centerline": true,
+      "candidate_x": 387901.18186419754,
+      "candidate_y": 4813993.332975308,
+      "classified_lidar_2020_ground_class_2": {
+        "ground_point_count": 495,
+        "nearest_ground_point": {
+          "classification": 2,
+          "distance_m": 0.41105600112343865,
+          "file": "10-310-298-506.laz",
+          "x": 387901.5629848355,
+          "y": 4813993.4869691245,
+          "z_m": 2.8899999999998727
+        },
+        "radii": {
+          "0.5": {
+            "count": 1,
+            "max_m": 2.8899999999998727,
+            "mean_m": 2.8899999999998727,
+            "median_ft_navd88": 9.481627296587508,
+            "median_m": 2.8899999999998727,
+            "min_m": 2.8899999999998727,
+            "p05_m": 2.8899999999998727,
+            "p95_m": 2.8899999999998727
+          },
+          "1": {
+            "count": 2,
+            "max_m": 2.8999999999998636,
+            "mean_m": 2.894999999999868,
+            "median_ft_navd88": 9.49803149606256,
+            "median_m": 2.894999999999868,
+            "min_m": 2.8899999999998727,
+            "p05_m": 2.8904999999998724,
+            "p95_m": 2.899499999999864
+          },
+          "10": {
+            "count": 194,
+            "max_m": 3.1800000000000637,
+            "mean_m": 2.9679381443298944,
+            "median_ft_navd88": 9.744094488189065,
+            "median_m": 2.9700000000000273,
+            "min_m": 2.7899999999999636,
+            "p05_m": 2.8599999999999,
+            "p95_m": 3.0799999999999272
+          },
+          "15": {
+            "count": 495,
+            "max_m": 4.099999999999909,
+            "mean_m": 2.8428888888888713,
+            "median_ft_navd88": 9.711286089238964,
+            "median_m": 2.9600000000000364,
+            "min_m": 1.9700000000000273,
+            "p05_m": 2.0399999999999636,
+            "p95_m": 3.1900000000000546
+          },
+          "2": {
+            "count": 8,
+            "max_m": 2.9400000000000546,
+            "mean_m": 2.907499999999942,
+            "median_ft_navd88": 9.49803149606256,
+            "median_m": 2.894999999999868,
+            "min_m": 2.8799999999998818,
+            "p05_m": 2.8834999999998785,
+            "p95_m": 2.9400000000000546
+          },
+          "3": {
+            "count": 19,
+            "max_m": 2.980000000000018,
+            "mean_m": 2.9163157894736527,
+            "median_ft_navd88": 9.547244094488457,
+            "median_m": 2.910000000000082,
+            "min_m": 2.869999999999891,
+            "p05_m": 2.8789999999998828,
+            "p95_m": 2.980000000000018
+          },
+          "5": {
+            "count": 50,
+            "max_m": 3.0399999999999636,
+            "mean_m": 2.9321999999999933,
+            "median_ft_navd88": 9.612860892388658,
+            "median_m": 2.9300000000000637,
+            "min_m": 2.839999999999918,
+            "p05_m": 2.854499999999905,
+            "p95_m": 3.009999999999991
+          }
+        },
+        "radius_m": 15
+      },
+      "distance_from_end_m": 157.64178223192133,
+      "distance_from_start_m": 3.990931195762709,
+      "interpretation": "terrain cell / classified-ground evidence at an E911 centerline coordinate; not a pavement survey",
+      "nearest_adjacent_roads": [
+        {
+          "distance_m": 3.9739373025536118,
+          "objectid": 107019,
+          "road": "Seaside Avenue"
+        },
+        {
+          "distance_m": 3.990931195762709,
+          "objectid": 107153,
+          "road": "Seaside Avenue"
+        }
+      ],
+      "objectid": 104666,
+      "reported_ft": 9.514436008423331,
+      "reported_m": 2.9000000953674316,
+      "road_length_m": 161.63271342768402,
+      "source_code_at_candidate": 2,
+      "source_samples": {
+        "COMPOSITE": {
+          "col": 1155,
+          "offset_to_cell_center_m": 0.35931551094681363,
+          "row": 1211,
+          "sample_x": 387901.5,
+          "sample_y": 4813993.5,
+          "value_m": 2.9000000953674316
+        },
+        "NOAA_2022_23": {
+          "col": 2901,
+          "offset_to_cell_center_m": 0.35931551094681363,
+          "row": 1006,
+          "sample_x": 387901.5,
+          "sample_y": 4813993.5,
+          "value_m": 2.9000000953674316
+        },
+        "USGS_2020": {
+          "col": 6901,
+          "offset_to_cell_center_m": 0.35936702602150916,
+          "row": 6006,
+          "sample_x": 387901.50026687136,
+          "sample_y": 4813993.499601827,
+          "value_m": 2.8956828117370605
+        }
+      }
+    }
+  },
+  "units": {
+    "conversion": "1 m = 3.280839895013123 ft",
+    "horizontal": "metres EPSG:26919",
+    "vertical": "metres NAVD88 unless noted"
+  }
+}

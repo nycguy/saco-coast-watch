@@ -49,13 +49,13 @@
         "portland_observations_reported": 937688,
         "camp_ellis_observations_reported": 932420,
         "une_csv_rows_reported": 1052460,
-        "threshold_episodes_reported": 98
+        "threshold_episodes_reported": 98,
+        "priority_artifact_recovery": "resolved by DATA-003"
       },
       "blockers": [
-        "Nine original package bytes unavailable",
         "UNE redistribution terms unresolved"
       ],
-      "next": "Reacquire or recover priority archives into private Drive with actual provider IDs, hashes and bounded chunks; independently verify results."
+      "next": "Superseded artifact recovery by DATA-003; retain historical research record, no repeat acquisition."
     },
     {
       "id": "GIS-003",
@@ -111,7 +111,7 @@
         "INFRA-001"
       ],
       "branch": "research/shared-data-infrastructure",
-      "next": "Retain the private Drive objects and use the proposed 20 MiB procedure for future large artifacts; broad Codex qualification remains pending.",
+      "next": "Bounded terrain handoff independently qualified in INFRA-004; retain original objects and verified procedure. General storage headroom still unmeasured.",
       "observed_head": "6b3e84de8f16abff011f466cc27f207401083bd8",
       "evidence": "docs/research/shared-data-infrastructure/23-INFRA-002-FINAL-COMPLETION-REPORT.md",
       "results": {
@@ -202,7 +202,7 @@
         "INFRA-004"
       ],
       "branch": "implementation/coastal-platform-campaign-4",
-      "observed_head": "40dde58",
+      "observed_head": "40dde58646bcc3aadbbc8ba2d283206133e24004",
       "evidence": "docs/campaign-4/evidence/ENG-005-FULL-HISTORICAL-VALIDATION.md",
       "next": "Retain the isolated development checkpoint. Do not merge or deploy. Resolve UNE reuse authorization, Camp Ellis datum mapping, and NDBC missing-month availability before any broader qualification.",
       "results": {
@@ -561,14 +561,34 @@
       "id": "LIVE-001",
       "owner_environment": "Codex",
       "assignment": "Operational coastal source qualification and reusable adapters",
-      "status": "ready_not_dispatched",
+      "status": "checkpoint_completed_partial_scope",
       "branch": "research/coastal-operational-sources",
-      "observed_head": "a42aa47148e4b3459dd16d6277be40e8a0eb8c36",
-      "evidence": "docs/parallel-campaigns/LIVE-001-ASSIGNMENT.md",
+      "observed_head": "2aa846933f1ae83bace3e64412877ba34b61050a",
+      "evidence": "docs/parallel-campaigns/LIVE-001-CHECKPOINT-2026-12-12.md",
       "depends_on": [
         "ENG-004"
       ],
-      "next": "Execute registered independent scope; publish tested evidence and verified checkpoint. No production changes."
+      "next": "Review actual adapter contracts for consolidation; complete browser gate and source-specific freshness/QC/rights review. No production changes.",
+      "results": {
+        "erddap_catalog_active_datasets": 285,
+        "actual_retrievals": [
+          "two UNE Spotters",
+          "B01 waves/meteorology/surface currents",
+          "Hohonu Scarborough/Adams Point/Squamscott Mouth"
+        ],
+        "python_tests_reported": 329,
+        "targeted_tests_reported": 14,
+        "node_tests_reported": 261,
+        "artifact_assembly": "passed reported checks",
+        "private_archives_reported_verified": true,
+        "production_state_changed": false
+      },
+      "blockers": [
+        "Managed Chromium missing; full validate-local browser gate not passed.",
+        "USGS_tide_Saco_ME data endpoint returned HTTP 404.",
+        "Nomogram fitted coefficients and machine-readable calibration data unavailable.",
+        "Published checkpoint contains private Drive reference URLs; do not repeat them publicly. Review access and public metadata exposure without changing permissions or rewriting history absent authorization."
+      ]
     },
     {
       "id": "SCI-001",
@@ -582,7 +602,7 @@
         "GIS-004",
         "INFRA-004"
       ],
-      "next": "Agency inquiries submitted; await public survey/control and gauge datum documentation, verify any received evidence before conversion or modeling.",
+      "next": "USACE and NOAA requests submitted; no replies verified. Initial USGS email bounced; reroute using official New England Water Science Center contact. Review USGS SIR 2020-5048 Table 1 historical NAVD88 evidence against current station metadata and instrument/datum continuity; do not silently lift gate.",
       "completed_at": "2026-12-12",
       "results": {
         "newly_acquired_noaa_surveys": [
@@ -607,7 +627,10 @@
         "production_state_changed": false,
         "external_correspondence_sent": true,
         "owner_inquiry_approved": true,
-        "response_pending": true
+        "response_pending": true,
+        "usgs_initial_inquiry_delivery": "bounced recipient not found; alternate official contact identified; resend pending",
+        "additional_datum_evidence": "USGS SIR 2020-5048 Table 1 identifies station 432742070225401 datum NAVD88 and conversion to NAVD88 0.00 ft; historical published evidence, not a current sensor survey or epoch/continuity verification",
+        "additional_datum_evidence_url": "https://pubs.usgs.gov/sir/2020/5048/sir20205048.pdf#page=25"
       },
       "blockers": [
         "Continuous local bathymetry remains incomplete.",

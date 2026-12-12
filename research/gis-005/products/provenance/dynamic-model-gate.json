@@ -1,0 +1,32 @@
+{
+  "assignment_id": "GIS-004",
+  "evaluated_at_utc": "2026-12-12T12:36:51.106718+00:00",
+  "scientific_status": "prerequisite qualification complete; actual dynamic model execution gated",
+  "input_evidence": {
+    "coverage_audit": "processed/phase4/phase4-coverage-audit.json",
+    "vertical_datum_audit": "processed/phase4/vertical-datum-audit.json",
+    "synthetic_benchmark": "processed/numerical-benchmark/numerical-benchmark-results.json"
+  },
+  "prerequisite_gates": {
+    "authoritative_water_geometry": true,
+    "continuous_local_bathymetry": false,
+    "common_vertical_reference": false,
+    "independent_dynamic_validation": false
+  },
+  "deterministic_benchmark": {
+    "executed": true,
+    "all_passed": true,
+    "scientific_status": "synthetic numerical benchmark only"
+  },
+  "actual_data_dynamic_model": {
+    "executed": false,
+    "reason": "Execution is prohibited until continuous local bathymetry, a defensible common vertical reference, and independent observations for calibration/validation are established.",
+    "not_a_forecast": true
+  },
+  "release_gate_passed": false,
+  "remaining_blockers": [
+    "Continuous local bathymetry/elevation coverage across the computational domain is not established.",
+    "The Camp Ellis radar native reference is identified as NAVD88, but a direct sensor-zero benchmark tie is not established.",
+    "No independent observed historical event dataset has been qualified for dynamic calibration and validation."
+  ]
+}

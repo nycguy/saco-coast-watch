@@ -9,5 +9,12 @@ python3 scripts/qualify_campaign8_release.py work/campaign8-review --review-url 
 
 The review route is `research.html` inside the assembled artifact. It is
 development-only, has no production endpoint, and uses an explicit non-
-observational fixture. A working HTTPS URL must be independently rendered and
-recorded with the exact candidate SHA before Safari readiness can be claimed.
+observational fixture. The candidate also records the verified 27-artifact
+GIS-005 compact package and SCI-002 Extension II checkpoint, without copying
+the private archives.
+
+A working HTTPS URL must be independently rendered and recorded with the exact
+candidate SHA before Safari readiness can be claimed. The configured Cloud
+portal remains unavailable from the permitted browser
+(`ERR_TUNNEL_CONNECTION_FAILED`). The local browser smoke and screenshots are
+review evidence only, not hosted or physical-device acceptance.

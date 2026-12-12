@@ -24,8 +24,8 @@ class Campaign6ReproducibilityTests(unittest.TestCase):
             if path.stat().st_size != item['bytes'] or hashlib.sha256(path.read_bytes()).hexdigest() != item['sha256']:
                 mismatches.append(item['path'])
             self.assertLessEqual(path.stat().st_size, 20 * 1024 * 1024, item['path'])
-        self.assertEqual(present, 20)
-        self.assertEqual(mismatches, ['products/elevation/road-elevation-profiles.csv'])
+        self.assertEqual(present, 27)
+        self.assertEqual(mismatches, [])
 
     def test_gis_and_sci_gates_are_not_promoted_by_static_presence(self):
         checkpoint = json.loads((GIS / 'CHECKPOINT.json').read_text(encoding='utf-8'))

@@ -11,3 +11,9 @@ legacy artifact contract and are not silently relabelled as candidate-green.
 The online-first PWA decision keeps offline-data caching non-applicable. The
 legacy root and EastCast routes remain intact and are tested separately from
 the isolated candidate.
+
+Targeted continuation QA added the upstream GIS-005 product suite (3 tests),
+all 27 manifest hash checks, exact AOI-version assertions, and the Extension II
+scientific gate assertions. The repaired road CSV now matches its manifest.
+This closes the engineering reproducibility discrepancy; it does not close
+physical-device, HTTPS-owner, scientific maturity, or production gates.

@@ -26,6 +26,9 @@ def qualify(root: Path, review_url: str | None = None) -> dict:
     if candidate.get("task") != "ENG-009" or candidate.get("campaign") != "VIII": failures.append("candidate task/campaign identity is not ENG-009/Campaign VIII")
     if not re.fullmatch(r"[0-9a-f]{40}", str(candidate.get("source_commit", ""))): failures.append("candidate source_commit is not an immutable 40-character Git SHA")
     if candidate.get("upstream_science_checkpoint") != "71180294d32fba2334d637ac956296ea2e8b0f03": failures.append("SCI-002 checkpoint is not pinned to the verified handoff")
+    if candidate.get("science_extension_checkpoint") != "c15348a97ae20ce9b26c8fe467e16b3ea2401650": failures.append("SCI-002 Extension II checkpoint is not pinned")
+    gis_manifest = candidate.get("gis_manifest") or {}
+    if gis_manifest.get("artifact_count") != 27 or gis_manifest.get("total_bytes") != 25445058 or gis_manifest.get("status") != "verified_compact_research_derivatives": failures.append("GIS-005 compact manifest is not qualified")
     if publication.get("campaign") != "VIII": failures.append("publication manifest is not marked Campaign VIII")
     if review_url is not None and not review_url.startswith("https://"): failures.append("review URL is not HTTPS")
     integration = root / "data/research/sci-002/sci-002-integration.json"

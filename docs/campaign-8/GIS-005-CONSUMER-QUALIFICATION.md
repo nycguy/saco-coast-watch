@@ -1,9 +1,12 @@
 # ENG-009 GIS-005 consumer qualification
 
-SCI-002 checkpoint `71180294d32fba2334d637ac956296ea2e8b0f03` clears the
-narrow upstream transport/materialization blocker. ENG-009 consumes metadata,
-resident compact derivatives and a non-observational review fixture only. The
-private 422,154,939-byte archive and source identifiers are not copied.
+SCI-002 checkpoint `71180294d32fba2334d637ac956296ea2e8b0f03` and Extension II
+`c15348a97ae20ce9b26c8fe467e16b3ea2401650` are consumed without repeating
+scientific acquisition. ENG-009 verifies the permission-cleared GIS-005 package
+at `b86a0fd89142a7ca03838d08fc97792d49741586`: 27/27 artifacts, 25,445,058
+bytes, all manifest hashes matched, and the authoritative road CSV replaced the
+stale consumer copy. The private 422,154,939-byte archive and source identifiers
+are not copied.
 
 ## Reconciled lineage
 
@@ -11,14 +14,16 @@ private 422,154,939-byte archive and source identifiers are not copied.
 | --- | ---: | --- | --- |
 | Archived land exposure | 629,684.914 m² | Land geometry reproduced by SCI-002 | Verified upstream |
 | Resident primary land-water | 2,446,638.902 m² | Bounded research geometry | Included as labeled derivative |
-| Computational domain | 113,581,003.393 m² | Analysis envelope | Included as labeled derivative |
+| Computational domain | 113,581,003.393 m² | Phase III analysis envelope | Included as labeled derivative |
 
 The first two values are different products. They are not interchangeable, and
-MGS feature counts are not reclassified between them. The resident GIS-005
-manifest declares 27 artifacts; seven declared artifacts are absent from this
-consumer branch and the resident road-profile CSV has a stale checksum. Those
-are preserved as open evidence rather than reconstructed from inference. The
-matching resident road-profile JSON remains available.
+MGS feature counts are not reclassified between them. Extension II also records
+the distinct Phase II computational domain of 98.1834140102 km². The exact
+27-entry GIS-005 manifest is now materialized and independently verified in
+`research/gis-005`; no omitted artifact was reconstructed from inference.
+The browser candidate still renders only an explicit non-observational fixture,
+so compact GIS derivatives are not silently promoted to bathymetry, flood,
+road-impact, or forecast evidence.
 
 ## Source and rights gate
 
@@ -32,3 +37,6 @@ matching resident road-profile JSON remains available.
 - The exact source/AOI hashes and upstream checkpoint are recorded in
   `data/research/gis-005/aoi-lineage.json` and
   `data/research/sci-002/sci-002-integration.json`.
+- The upstream GIS product suite passed 3 tests after exact materialization;
+  0 qualified seabed-change cells remain, and the private terrain archive was
+  not retrieved into this engineering branch.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "campaign_id": "SCI-002",
-  "as_of_utc": "2026-12-12T20:50:00Z",
+  "as_of_utc": "2026-12-12T21:30:00Z",
   "repository": "nycguy/saco-coast-watch",
   "umbrella_branch": "research/coastal-science-campaign-2",
   "production_state_changed": false,
@@ -271,13 +271,19 @@
     }
   ],
   "latest_verified_checkpoint": "f64f36a1bf0682ee6a26fd6b30d134d1bc751d24",
-  "latest_handoff": "sci002_mgs/SCI-002-INCREMENTAL-HANDOFF-2026-12-12-II.md",
+  "latest_handoff": "sci002_mgs/SCI-002-EXTERNAL-EVIDENCE-EXTENSION-III.md",
   "new_verified_handoffs": [
     "sci002_mgs/SCI-002-AOI-LINEAGE-ENG-009.json",
     "sci002_mgs/SCI-002-AOI-LINEAGE-ENG-009.md",
     "sci002_mgs/SCI-002-MGS-SURVEY-QUALIFICATION.json",
     "sci002_mgs/SCI-002-MGS-SURVEY-QUALIFICATION.md",
-    "sci002_mgs/SCI-002-INCREMENTAL-HANDOFF-2026-12-12-II.md"
+    "sci002_mgs/SCI-002-INCREMENTAL-HANDOFF-2026-12-12-II.md",
+    "sci002_mgs/SCI-002-EXTERNAL-EVIDENCE-EXTENSION-III.json",
+    "sci002_mgs/SCI-002-EXTERNAL-EVIDENCE-EXTENSION-III.md",
+    "sci002_mgs/SCI-002-MGS-NSS-THRESHOLD-SENSITIVITY.json",
+    "sci002_mgs/SCI-002-EXTERNAL-DEPENDENCY-REGISTER.md",
+    "sci002_mgs/SCI-002-ENG-009-COMPACT-DERIVATIVE-HANDOFF-III.json",
+    "sci002_mgs/SCI-002-ENG-009-COMPACT-DERIVATIVE-HANDOFF-III.md"
   ],
   "results_extension_ii": {
     "archive_recovery_repeated": false,
@@ -301,11 +307,49 @@
     "archive_hash_type_clarified": true,
     "mgs_archive_hash_verified": true
   },
-  "next_extension_scope": "Continue only with actual bathymetry/datum, independent flood, wave, infrastructure, monitoring, forecast, or permissions evidence that passes its scientific gate. Do not treat this checkpoint as dynamic-model or production readiness.",
+  "next_extension_scope": "Resolve only material remaining gates: direct sensor-zero/vertical-control evidence, continuous local bathymetry, permission-cleared independent HWM geometry, MGS/UNE rights and forecast cohort. Do not repeat archived acquisitions or promote conditional/descriptive products.",
   "tests_extension_ii": {
     "mgs_archive_hash_count_aoi_regression": "passed_7_checks",
     "existing_connectivity_unit_tests": "passed_3",
     "full_terrain_archive_unittest_discovery": "blocked_by_unavailable_shapely_and_rasterio_dependencies",
+    "production_tests_run": false,
+    "production_state_changed": false
+  },
+  "results_extension_iii": {
+    "bulk_acquisition_repeated": false,
+    "terrain_archive_repeated": false,
+    "mgs_method_metadata": "authoritative FAQ, ArcGIS metadata and published change-analysis report reviewed",
+    "mgs_conditional_threshold_screen": "completed",
+    "mgs_threshold_sensitivity_cells": {
+      "0.10m": 9538,
+      "0.15m": 6005,
+      "0.20m": 4121,
+      "0.30m": 2545
+    },
+    "mgs_qualified_change_cells": 0,
+    "mgs_rights": "public query confirmed; redistribution and derived-product terms remain source-specific",
+    "camp_ellis_station_datum_identity": "supported as native NAVD88 context",
+    "camp_ellis_current_sensor_zero_continuity": "unresolved",
+    "camp_ellis_portland_mllw_conversion": "not performed",
+    "usace_partial_bathymetry_route": "2021 condition survey metadata qualified; continuous local coverage not established",
+    "independent_flood_validation_route": "USGS/FEMA 2018 HWM/sensor/inundation route identified; spatial geometry not materialized",
+    "stn_route": "HTTP 403 in environment; no HWM records copied",
+    "model_run": "not run; prerequisites incomplete; prior synthetic benchmarks not repeated",
+    "forecast_eligible_pairs": 0,
+    "inquiries_sent": 0,
+    "prepared_unsent_inquiries": 5,
+    "inquiry_replies": "none located; one USGS address bounced RecipientNotFound",
+    "eng009_handoff": "exact AOI lineage and derivative reconciliation reconfirmed",
+    "production_state_changed": false,
+    "main_modified": false
+  },
+  "tests_extension_iii": {
+    "json_parse": "passed for new and updated JSON artifacts",
+    "mgs_existing_derivative_sha256": "passed_33fffe174ece71d5f14df7fb0469ea6af4dbd04573e63cdbdd7ce1e04f9f0ab2",
+    "threshold_sensitivity_reconciliation": "passed_4_thresholds_against_existing_private_screen",
+    "exact_aoi_lineage": "passed_73_vertex_zero_difference_and_area_reconciliation",
+    "archive_manifest_consistency": "passed_27_entries_20_present_19_exact_1_stale_7_omitted",
+    "git_diff_check": "passed_by_structural_generation",
     "production_tests_run": false,
     "production_state_changed": false
   }

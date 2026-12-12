@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "assignment_id": "SCI-002",
+  "extension": "III",
+  "as_of_utc": "2026-12-12T21:30:00Z",
+  "input": {
+    "drive_derived_file": "SCI-002-MGS-NSS-SEABED-CHANGE-SCREEN.json",
+    "bytes": 7828641,
+    "sha256": "33fffe174ece71d5f14df7fb0469ea6af4dbd04573e63cdbdd7ce1e04f9f0ab2",
+    "status": "existing_private_derivative_reused_not_reacquired"
+  },
+  "method": "10 m EPSG:26919 same-cell annual median comparison with at least three records per year; conditional threshold counts only",
+  "published_method_context": {
+    "source": "https://www11.maine.gov/dmr/sites/maine.gov.dmr/files/docs/Slovinsky%202020%20Beach%20Assessment%20Change%20Analysis.pdf",
+    "threshold_m": 0.1,
+    "applicability": "MGS published gridded-surface change analysis only; not a point-level error specification"
+  },
+  "thresholds": [
+    {
+      "absolute_delta_m": 0.1,
+      "cells": 9538,
+      "camp_ellis": 1885,
+      "saco": 7653,
+      "negative": 4481,
+      "positive": 5057
+    },
+    {
+      "absolute_delta_m": 0.15,
+      "cells": 6005,
+      "camp_ellis": 1793,
+      "saco": 4212,
+      "negative": 3358,
+      "positive": 2647
+    },
+    {
+      "absolute_delta_m": 0.2,
+      "cells": 4121,
+      "camp_ellis": 1708,
+      "saco": 2413,
+      "negative": 2753,
+      "positive": 1368
+    },
+    {
+      "absolute_delta_m": 0.3,
+      "cells": 2545,
+      "camp_ellis": 1450,
+      "saco": 1095,
+      "negative": 1982,
+      "positive": 563
+    }
+  ],
+  "baseline": {
+    "candidate_cells": 21034,
+    "raw_delta_min_m": -1.97037491,
+    "raw_delta_max_m": 2.7085,
+    "raw_delta_median_m": 0.018
+  },
+  "disposition": {
+    "qualified_change_cells": 0,
+    "release_status": "descriptive_conditional_screen_only",
+    "reason": [
+      "No complete point-level MGS error budget was available.",
+      "Stable footprint and survey support consistency were not established for each cell.",
+      "Published ±0.10 m threshold is for gridded surfaces and cannot be silently transferred to point medians.",
+      "No redistribution or production display of a change surface is authorized."
+    ]
+  }
+}

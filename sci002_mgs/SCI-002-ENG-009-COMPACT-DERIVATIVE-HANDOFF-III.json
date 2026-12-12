@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "assignment_id": "SCI-002",
+  "extension": "III",
+  "consumer": "ENG-009",
+  "as_of_utc": "2026-12-12T21:30:00Z",
+  "status": "exact_compact_handoff_reconfirmed_with_external_evidence_annotations",
+  "lineage_source": "sci002_mgs/SCI-002-AOI-LINEAGE-ENG-009.json",
+  "authoritative_archive": {
+    "name": "research-handoff-coastal-terrain-representative-data.zip",
+    "bytes": 422154939,
+    "sha256": "7d30e329530339e22e6190bb7375610d576a3b8dda87785f2880af7eca1f760c",
+    "private": true
+  },
+  "exact_geometry": {
+    "crs": "EPSG:26919",
+    "land_exposure_vertex_count": 73,
+    "land_exposure_area_km2": 0.6296849141028867,
+    "primary_land_water_area_km2": 2.4466389018347288,
+    "phase2_vs_phase3_land_max_coordinate_difference_m": 0,
+    "phase2_vs_phase3_land_exact_match": true
+  },
+  "manifest_reconciliation": {
+    "entries": 27,
+    "candidate_present": 20,
+    "exact_hash_matches": 19,
+    "stale_present": 1,
+    "branch_only_omissions": 7,
+    "stale_path": "products/elevation/road-elevation-profiles.csv",
+    "required_action": "do not consume stale CSV; use exact JSON or refresh from source; do not infer seven omitted artifacts"
+  },
+  "derivative_policy": {
+    "mgs_points": "research-only, permission and uncertainty review required",
+    "mgs_change_screen": "descriptive conditional screen, qualified_change_cells=0",
+    "continuous_bathymetry": "not provided",
+    "camp_ellis_datum": "native NAVD88 context only; no Portland MLLW conversion",
+    "production_integration": false
+  },
+  "consumer_tests": [
+    "Reassemble private archive with verified <=20 MiB chunks.",
+    "Verify archive SHA-256 and each derivative hash before consumption.",
+    "Run AOI geometry/CRS/area regression tests.",
+    "Treat omitted/stale artifacts as absent until exact hashes are present.",
+    "Keep research-only products behind scientific and permission gates."
+  ]
+}

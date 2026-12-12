@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "assignment_id": "SCI-002",
+  "extension": "Execution Extension III",
+  "as_of_utc": "2026-12-12T21:30:00Z",
+  "purpose": "Targeted external evidence and scientific gate closure; no repeated bulk acquisition and no production change.",
+  "sources": [
+    {
+      "id": "MGS-NSS-METHOD",
+      "authority": "Maine Geological Survey",
+      "urls": [
+        "https://www1.maine.gov/dacf/mgs/hazards/nss/faq.htm",
+        "https://maine.maps.arcgis.com/sharing/rest/content/items/4b6bdaf830cc40f7892d95e420211730/info/metadata/metadata.xml?format=default&output=html",
+        "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/MGS_NSS_Bathymetric_Elevation/FeatureServer"
+      ],
+      "facts": [
+        "Leica GS14/CS15 RTK-GPS positioning and Hydromagic processing are documented.",
+        "Through-hull shallow-water transducer data are multiplexed with RTK GPS; transects are approximately 20 m apart.",
+        "Processed points are reported in NAD83 UTM Zone 19N with Geoid18B/NAVD88 context; 10 m natural-neighbor rasters are made only where point distribution supports them.",
+        "ArcGIS item metadata states access constraints none and disclaims a warranty of accuracy or reliability."
+      ],
+      "disposition": "Method/rights evidence materially improves qualification, but it does not provide a complete point-level error budget or clear derived-product redistribution permission."
+    },
+    {
+      "id": "MGS-PUBLISHED-CHANGE",
+      "authority": "Maine Geological Survey",
+      "urls": [
+        "https://www11.maine.gov/dmr/sites/maine.gov.dmr/files/docs/Slovinsky%202020%20Beach%20Assessment%20Change%20Analysis.pdf"
+      ],
+      "facts": [
+        "Published Saco NSS gridded comparisons used a ±0.10 m detectable-change threshold to account for gridded-surface uncertainty.",
+        "Published Saco tables report survey-specific detectable percentages, volumes and uncertainty ranges; survey timing and overlap limitations are documented."
+      ],
+      "disposition": "Used only for conditional sensitivity. Existing point-median candidate cells remain unqualified."
+    },
+    {
+      "id": "NOAA-8418606",
+      "authority": "NOAA CO-OPS",
+      "urls": [
+        "https://tidesandcurrents.noaa.gov/benchmarks/8418606.html"
+      ],
+      "facts": [
+        "Camp Ellis station 8418606 benchmark sheet lists marks 8606 A-E and WALL and relates tidal datums to control station 8418150 Portland.",
+        "Tidal datums are tied to the 1983-2001 epoch and the sheet notes the NAVD88 relationship is an average of marks."
+      ],
+      "disposition": "Benchmark/reference evidence acquired; current radar sensor-zero continuity and uncertainty remain open."
+    },
+    {
+      "id": "USGS-432742070225401",
+      "authority": "USGS",
+      "urls": [
+        "https://waterdata.usgs.gov/me/nwis/uv/?site_no=432742070225401",
+        "https://pubs.usgs.gov/sir/2020/5048/sir20205048.pdf"
+      ],
+      "facts": [
+        "Current station metadata identifies parameter 00065 gage height in feet above NAVD88 and radar instrumentation.",
+        "SIR 2020-5048 station table identifies the gage datum as NAVD88 with conversion to NAVD88 0.00 ft."
+      ],
+      "disposition": "Native station datum identity supported. No conversion to Portland MLLW and no threshold transfer authorized."
+    },
+    {
+      "id": "USACE-ME-60-SAC-2021",
+      "authority": "USACE",
+      "urls": [
+        "https://www.nae.usace.army.mil/Portals/74/docs/Navigation/ME/SAC/ME_60_SAC_20210721_CS_032.PDF"
+      ],
+      "facts": [
+        "The 2021 condition survey uses NAD83 Maine West horizontal control and MLLW depths.",
+        "The report identifies multibeam/RTK survey equipment and a 5.37 ft MLLW-to-NAVD88 correction, but states the federal project was not surveyed in its entirety."
+      ],
+      "disposition": "Actual partial channel survey route and metadata added to the bathymetry dependency plan; it is not continuous local coverage."
+    },
+    {
+      "id": "USGS-FEV-2018",
+      "authority": "USGS/FEMA",
+      "urls": [
+        "https://pubs.usgs.gov/publication/sir20205048",
+        "https://data.usgs.gov/datacatalog/data/USGS%3A60100f99d34e162231fecfa8",
+        "https://services.arcgis.com/v01gqwM5QqNysAAi/ArcGIS/rest/services/FEMA21_Web_Layers/FeatureServer"
+      ],
+      "facts": [
+        "The January/March 2018 Flood Event Viewer and ScienceBase products include high-water marks, storm sensors and derived inundation layers in NAVD88 context.",
+        "Published Camp Ellis event values include approximately 8.10 ft on 2018-01-04 and 7.81 ft on 2018-03-02."
+      ],
+      "disposition": "Independent spatial-validation route identified. STN service returned HTTP 403 in this environment, so no HWM geometry was copied or promoted."
+    }
+  ],
+  "computation_ref": "sci002_mgs/SCI-002-MGS-NSS-THRESHOLD-SENSITIVITY.json",
+  "camp_ellis_gate": {
+    "station_datum_identity": "supported",
+    "benchmark_reference": "published NOAA sheet reviewed",
+    "current_sensor_zero_tie": "unresolved",
+    "portland_mllw_conversion": "not_performed"
+  },
+  "bathymetry_gate": {
+    "continuous_local_coverage": "not established",
+    "new_partial_route": "USACE 2021 Saco condition survey",
+    "coverage_gap": "report is partial and not a continuous AOI surface"
+  },
+  "historical_validation_gate": {
+    "independent_route": "USGS/FEMA 2018 HWM/storm-sensor/inundation products",
+    "materialized_geometry": false,
+    "blocked_route": "STN endpoint HTTP 403",
+    "qualified_spatial_validation": false
+  },
+  "wave_and_hydrodynamic_modeling": {
+    "new_model_run": false,
+    "reason": "No new run was scientifically justified without continuous bathymetry, common vertical control, structure geometry and independent spatial observations; prior synthetic benchmarks were not repeated.",
+    "status": "prerequisites_incomplete"
+  },
+  "rights": {
+    "mgs_public_query": "yes",
+    "mgs_redistribution_and_derivatives": "source-specific review required",
+    "usgs_noaa_usace": "public government sources, product-level terms retained",
+    "une": "written permission still pending"
+  }
+}

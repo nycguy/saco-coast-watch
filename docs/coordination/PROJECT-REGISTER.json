@@ -196,13 +196,35 @@
       "id": "ENG-005",
       "owner_environment": "Codex",
       "assignment": "Complete historical integration and qualify GIS integration",
-      "status": "ready_not_dispatched",
+      "status": "completed_eligible_scope",
       "depends_on": [
         "DATA-003",
         "INFRA-004"
       ],
       "branch": "implementation/coastal-platform-campaign-4",
-      "next": "Review DATA-003 owner report and machine-readable reproduction evidence, then integrate qualified historical products on the isolated implementation branch. Maintain independent products, scientific limitations and release restrictions; no production deployment."
+      "observed_head": "4f379b7",
+      "evidence": "docs/campaign-4/evidence/ENG-005-FULL-HISTORICAL-VALIDATION.md",
+      "next": "Retain the isolated development checkpoint. Do not merge or deploy. Resolve UNE reuse authorization, Camp Ellis datum mapping, and NDBC missing-month availability before any broader qualification.",
+      "results": {
+        "implementation_commit": "cd98522",
+        "evidence_commit": "4f379b7",
+        "portland_unique_observations": 937688,
+        "portland_qualified_observations": 921179,
+        "portland_astronomical_predictions": 942480,
+        "camp_ellis_unique_timestamps": 932420,
+        "ndbc_eligible_wave_records": 19983,
+        "portland_threshold_episodes": 98,
+        "descriptive_event_clusters": 54,
+        "historical_export_rows": 2832571,
+        "artifact_json_dataset_count": 27,
+        "zero_recurring_cost": true,
+        "production_deployment": false,
+        "main_modified": false,
+        "une_publication": "not read, not copied, not published; reuse authorization unresolved",
+        "camp_ellis_datum": "native USGS gage height retained; conversion to Portland MLLW unresolved",
+        "ndbc_coverage": "eligible available cmanwx files integrated; missing months unavailable, not zero",
+        "browser_validation": "platform smoke passed with system Chromium; external map-tile smokes blocked by loadedCount=0/Leaflet timeout"
+      }
     },
     {
       "id": "INFRA-003",

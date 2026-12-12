@@ -7,6 +7,25 @@ export const DEFAULT_PREFERENCES = Object.freeze({
   cameraFreshness: true,
 });
 
+export const NOTIFICATION_CATEGORIES = Object.freeze([
+  'official_alert',
+  'water_observed',
+  'water_forecast',
+]);
+
+export const NOTIFICATION_SEVERITIES = Object.freeze(['minor', 'moderate', 'major']);
+
+export const DEFAULT_NOTIFICATION_PREFERENCES = Object.freeze({
+  enabled: false,
+  locations: Object.freeze(['ferry-beach-saco']),
+  categories: Object.freeze(['official_alert', 'water_observed']),
+  minimumSeverity: 'moderate',
+  leadTimesMinutes: Object.freeze([60, 1440]),
+  quietHours: Object.freeze({ enabled: true, start: '22:00', end: '07:00', timezone: 'America/New_York' }),
+  criticalHazardsOverrideQuietHours: false,
+  sound: true,
+});
+
 const TIME = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
 export function normalizePreferences(raw = {}) {
@@ -24,6 +43,66 @@ export function normalizePreferences(raw = {}) {
     },
     cameraFreshness: value.cameraFreshness !== false,
   };
+}
+
+function validTimezone(value) {
+  if (typeof value !== 'string' || !value.trim()) return false;
+  try { new Intl.DateTimeFormat('en-US', { timeZone: value }).format(); return true; } catch { return false; }
+}
+
+export function normalizeNotificationPreferences(raw = {}, allowedLocations = DEFAULT_NOTIFICATION_PREFERENCES.locations) {
+  const value = raw && typeof raw === 'object' ? raw : {};
+  const allowed = Array.isArray(allowedLocations) && allowedLocations.length ? allowedLocations.map(String) : [...DEFAULT_NOTIFICATION_PREFERENCES.locations];
+  const locations = Array.isArray(value.locations) ? value.locations.map(String).filter(id => allowed.includes(id)) : [];
+  const categories = Array.isArray(value.categories) ? value.categories.filter(category => NOTIFICATION_CATEGORIES.includes(category)) : [];
+  const leadTimes = Array.isArray(value.leadTimesMinutes) ? value.leadTimesMinutes.map(Number).filter(minutes => Number.isInteger(minutes) && [60, 360, 1440].includes(minutes)) : [];
+  const quiet = value.quietHours && typeof value.quietHours === 'object' ? value.quietHours : {};
+  return {
+    enabled: value.enabled === true,
+    locations: [...new Set(locations.length ? locations : [allowed[0]])],
+    categories: [...new Set(categories.length ? categories : [...DEFAULT_NOTIFICATION_PREFERENCES.categories])],
+    minimumSeverity: NOTIFICATION_SEVERITIES.includes(value.minimumSeverity) ? value.minimumSeverity : DEFAULT_NOTIFICATION_PREFERENCES.minimumSeverity,
+    leadTimesMinutes: [...new Set(leadTimes.length ? leadTimes : [...DEFAULT_NOTIFICATION_PREFERENCES.leadTimesMinutes])].sort((a, b) => a - b),
+    quietHours: {
+      enabled: quiet.enabled !== false,
+      start: TIME.test(quiet.start) ? quiet.start : DEFAULT_NOTIFICATION_PREFERENCES.quietHours.start,
+      end: TIME.test(quiet.end) ? quiet.end : DEFAULT_NOTIFICATION_PREFERENCES.quietHours.end,
+      timezone: validTimezone(quiet.timezone) ? quiet.timezone : DEFAULT_NOTIFICATION_PREFERENCES.quietHours.timezone,
+    },
+    criticalHazardsOverrideQuietHours: value.criticalHazardsOverrideQuietHours === true,
+    sound: value.sound !== false,
+  };
+}
+
+export function permissionState({ permission = 'default', hasServiceWorker = false, secureContext = true } = {}) {
+  if (!secureContext) return { state: 'unsupported', detail: 'Notifications require a secure context.' };
+  if (!hasServiceWorker) return { state: 'unsupported', detail: 'This browser cannot register the notification service worker.' };
+  if (permission === 'granted') return { state: 'granted', detail: 'Browser permission is granted.' };
+  if (permission === 'denied') return { state: 'denied', detail: 'Notifications are blocked in browser or operating-system settings.' };
+  return { state: 'not_requested', detail: 'Permission has not been requested.' };
+}
+
+export function safeDeepLink(value, base = 'https://example.invalid/sacocast/') {
+  try {
+    const origin = new URL(base).origin;
+    const root = new URL(base);
+    const candidate = new URL(typeof value === 'string' && value ? value : root.href, root);
+    if (candidate.origin !== origin || !candidate.pathname.startsWith(root.pathname)) return null;
+    if (candidate.protocol !== 'https:' && candidate.protocol !== 'http:') return null;
+    return candidate;
+  } catch { return null; }
+}
+
+export function notificationEventStatus(event, allowedLocations = DEFAULT_NOTIFICATION_PREFERENCES.locations) {
+  const value = event && typeof event === 'object' ? event : {};
+  const allowedRoles = ['official_alert', 'observation', 'official_forecast', 'sacocast_forecast', 'qualified_model_prediction', 'research_only', 'unavailable'];
+  const validLocation = allowedLocations.map(String).includes(String(value.location_id));
+  const validRole = allowedRoles.includes(value.source_role);
+  const validSeverity = NOTIFICATION_SEVERITIES.includes(value.severity);
+  const validTimes = Number.isFinite(Date.parse(value.issued_at)) && Number.isFinite(Date.parse(value.valid_from));
+  if (!validLocation || !validRole || !validSeverity || !validTimes || value.source_role === 'research_only' || value.source_role === 'unavailable') return { state: 'unavailable', reason: 'Event is missing a qualified location, role, severity or timestamp.' };
+  if (value.quality?.state !== 'qualified' || value.quality?.stale === true) return { state: 'unavailable', reason: 'Event source is not currently qualified and fresh.' };
+  return { state: 'eligible', reason: null };
 }
 
 function minutes(value) {

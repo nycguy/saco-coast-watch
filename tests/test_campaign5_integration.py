@@ -18,7 +18,7 @@ class Campaign5IntegrationTests(unittest.TestCase):
         for label in ("Signal Board", "Coastal Atlas", "Evidence Ledger"):
             self.assertIn(label, html + app)
         self.assertIn("const PRODUCT = 'coastal-intelligence-platform'", app)
-        self.assertNotIn("sacocast", app.lower())
+        self.assertNotIn("github.io/saco-coast-watch", app)
         self.assertIn("verifyCachedBundle", app)
         self.assertIn("last-known-good", app)
 

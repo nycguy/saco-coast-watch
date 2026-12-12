@@ -8,6 +8,11 @@ import {
   sourceState,
   thresholdScope,
 } from './data-contract.mjs';
+import {
+  DEFAULT_NOTIFICATION_PREFERENCES,
+  normalizeNotificationPreferences,
+  permissionState,
+} from './controls.mjs';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[char]));
@@ -49,14 +54,32 @@ const DATA = {
 const PRODUCT = 'coastal-intelligence-platform';
 const STORAGE = 'cip:verified-publication:v1';
 const PREFERENCES = 'cip:notification-preferences:v1';
+const NOTIFICATION_HISTORY = 'cip:notification-history:v1';
 const state = {
   data: {}, failures: {}, view: window.location.hash.replace('#', '') || 'signal',
   selectedLocation: 'ferry-beach-saco', selectedEvent: null, selectedFeature: null,
   mapFailed: false, layers: { shoreline: true, zone: true, stations: true, grid: true },
-  localMonitor: JSON.parse(localStorage.getItem(PREFERENCES) || localStorage.getItem('ux004:monitor') || '{}'), map: null,
+  localMonitor: {}, map: null,
+  notification: { permission: 'default', serviceWorker: 'not_registered', install: 'manual', message: '' },
+  notificationHistory: [],
   lkgKeys: [],
 };
 const VIEWS = new Set(['signal', 'outlook', 'atlas', 'ledger', 'science', 'monitor']);
+
+function readStoredJson(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key) || 'null') || fallback; } catch { return fallback; }
+}
+
+function routeState() {
+  const query = new URLSearchParams(window.location.search);
+  return {
+    view: query.get('view') || window.location.hash.replace('#', '') || 'signal',
+    location: query.get('location') || null,
+    event: query.get('event') || null,
+  };
+}
+
+function allowedLocationIds() { return (state.data.locationRegistry?.locations || []).map(item => item.id); }
 
 function number(value, digits = 1) { return Number.isFinite(Number(value)) ? Number(value).toFixed(digits) : 'Unavailable'; }
 function date(value, options = {}) {
@@ -120,6 +143,52 @@ function cacheLastKnownGood(rawDatasets, manifest) {
 
 function restoreLastKnownGood() {
   try { return JSON.parse(localStorage.getItem(STORAGE) || 'null'); } catch { return null; }
+}
+
+function refreshNotificationPermission() {
+  const permission = typeof Notification === 'undefined' ? 'default' : Notification.permission;
+  const hasServiceWorker = 'serviceWorker' in navigator && state.notification.serviceWorker === 'registered';
+  state.notification.permission = permissionState({ permission, hasServiceWorker, secureContext: window.isSecureContext || location.hostname === '127.0.0.1' || location.hostname === 'localhost' });
+}
+
+async function registerNotificationWorker() {
+  if (!('serviceWorker' in navigator)) {
+    state.notification.serviceWorker = 'unsupported';
+    refreshNotificationPermission();
+    return;
+  }
+  try {
+    await navigator.serviceWorker.register('./push-sw.js', { scope: './' });
+    state.notification.serviceWorker = 'registered';
+  } catch (error) {
+    state.notification.serviceWorker = 'error';
+    state.notification.message = error?.message || 'Service worker registration failed.';
+  }
+  refreshNotificationPermission();
+}
+
+function persistMonitor() { localStorage.setItem(PREFERENCES, JSON.stringify(state.localMonitor)); }
+function persistNotificationHistory() { localStorage.setItem(NOTIFICATION_HISTORY, JSON.stringify(state.notificationHistory.slice(-10))); }
+
+function installMode() {
+  if (window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true) return 'standalone';
+  return 'browser';
+}
+
+function monitorLocationOptions() {
+  return (state.data.locationRegistry?.locations || []).map(item => {
+    const checked = state.localMonitor.locations.includes(item.id);
+    return `<label class="preference-option"><input type="checkbox" data-monitor-location="${esc(item.id)}" ${checked ? 'checked' : ''}><span><strong>${esc(item.display_name)}</strong><small>${esc(item.group || 'Public reference')} · coarse location only</small></span></label>`;
+  }).join('');
+}
+
+function monitorCategoryOptions() {
+  const categories = [
+    ['official_alert', 'Official alert changes', 'NWS/official alert lifecycle only'],
+    ['water_observed', 'Observed Portland water', 'Portland 8418150 · ft MLLW'],
+    ['water_forecast', 'Forecast water threshold', 'Requires qualified forecast pairing'],
+  ];
+  return categories.map(([id, label, detail]) => `<label class="preference-option"><input type="checkbox" data-monitor-category="${id}" ${state.localMonitor.categories.includes(id) ? 'checked' : ''}><span><strong>${label}</strong><small>${detail}</small></span></label>`).join('');
 }
 
 async function loadData() {
@@ -264,8 +333,16 @@ function scienceView() {
 
 function monitorView() {
   const pref = state.localMonitor;
-  return `<section class="view-intro"><div><span class="section-label">06 / personal monitoring</span><h1>Monitor</h1><p>Preview a future preference surface locally. This artifact does not enroll devices or deliver notifications.</p></div><div class="intro-actions">${badge('Local only', 'research')}</div></section>
-    <section class="panel monitor-card">${panelHeading('Preference preview', 'Keep watch on a public coastal reference', badge('No delivery', 'unknown'))}<div class="local-warning"><strong>Review-only preference</strong><span>Changes are stored in this browser only. Notification enrollment, subscriber state, Worker/D1 writes and delivery policy remain disconnected.</span></div><div class="monitor-fields"><label class="toggle-field"><input type="checkbox" data-monitor="enabled" ${pref.enabled ? 'checked' : ''}><span><strong>Enable local review reminders</strong><small>No notification permission is requested</small></span></label><label><span>Event category</span><select data-monitor="category"><option ${pref.category === 'alerts' ? 'selected' : ''}>Official alert changes</option><option ${pref.category === 'water' ? 'selected' : ''}>Water-level threshold context</option><option ${pref.category === 'freshness' ? 'selected' : ''}>Source freshness changes</option></select></label><label><span>Quiet hours</span><input type="time" data-monitor="quiet" value="${esc(pref.quiet || '22:00')}"></label></div><div class="threshold-preview"><span class="threshold-shape" aria-hidden="true"></span><div><strong>12.0 ft MLLW · Portland minor threshold</strong><small>Gauge-specific context only · not a beach, property or road threshold.</small></div></div><p id="monitorSaved" class="saved-note">${pref.enabled ? 'Saved locally in this review browser.' : 'Not enabled.'}</p></section>`;
+  const permission = state.notification.permission;
+  const permissionLabel = permission.state === 'granted' ? 'Permission granted' : permission.state === 'denied' ? 'Permission blocked' : permission.state === 'unsupported' ? 'Unavailable here' : 'Not requested';
+  const installLabel = state.notification.install === 'standalone' ? 'Installed standalone' : state.notification.install === 'prompt' ? 'Install available' : 'Install from Safari / browser menu';
+  const history = state.notificationHistory.length
+    ? state.notificationHistory.map(item => `<li><strong>${esc(item.title)}</strong><small>${esc(item.at)} · local review fixture</small></li>`).join('')
+    : '<li><strong>No notification history</strong><small>Delivery history will appear here only after a qualified backend is connected.</small></li>';
+  return `<section class="view-intro"><div><span class="section-label">06 / personal monitoring</span><h1>Monitor</h1><p>Configure an online-first notification experience for public coastal references. This development candidate never enrolls a live subscriber or sends a real alert.</p></div><div class="intro-actions">${badge('Nonproduction', 'research')}</div></section>
+    <section class="panel monitor-card">${panelHeading('Install and permission', 'Use this platform as an installed web app', badge(installLabel, 'available'))}<div class="local-warning"><strong>Development boundary</strong><span>Preferences are stored in this browser only. The notification backend, VAPID keys, Worker/D1, subscriber records and delivery queue remain disconnected.</span></div><div class="monitor-status-grid"><div><span class="section-label">Install</span><strong>${esc(installLabel)}</strong><small>On iPhone: open in Safari, use Share, then Add to Home Screen. Physical Home Screen and Lock Screen behavior remain owner-assisted gates.</small><button class="button button--outline" type="button" data-action="install-help">Show install steps</button></div><div><span class="section-label">Browser permission</span><strong id="notificationPermission">${esc(permissionLabel)}</strong><small>${esc(permission.detail)}</small>${permission.state === 'not_requested' ? '<button class="button button--primary" type="button" data-action="request-notification-permission">Enable notifications</button>' : permission.state === 'denied' ? '<button class="button button--outline" type="button" data-action="permission-help">View permission help</button>' : ''}</div><div><span class="section-label">Service worker</span><strong>${esc(state.notification.serviceWorker)}</strong><small>Push receipt and click routing only; no coastal data cache is maintained.</small></div></div><div id="monitorFeedback" class="saved-note" role="status" aria-live="polite">${esc(state.notification.message)}</div></section>
+    <section class="panel monitor-card">${panelHeading('Notification preferences', 'Choose what the backend may evaluate', badge('Local review', 'unknown'))}<div class="monitor-fields monitor-fields--wide"><label class="toggle-field"><input type="checkbox" data-monitor="enabled" ${pref.enabled ? 'checked' : ''}><span><strong>Enable configured preferences</strong><small>Does not enroll a device in this candidate</small></span></label><label><span>Minimum severity</span><select data-monitor="minimumSeverity"><option value="minor" ${pref.minimumSeverity === 'minor' ? 'selected' : ''}>Minor and above</option><option value="moderate" ${pref.minimumSeverity === 'moderate' ? 'selected' : ''}>Moderate and above</option><option value="major" ${pref.minimumSeverity === 'major' ? 'selected' : ''}>Major only</option></select></label><label><span>Quiet hours start</span><input type="time" data-monitor="quietStart" value="${esc(pref.quietHours.start)}"></label><label><span>Quiet hours end</span><input type="time" data-monitor="quietEnd" value="${esc(pref.quietHours.end)}"></label></div><fieldset class="preference-fieldset"><legend>Public locations</legend><div class="preference-options">${monitorLocationOptions()}</div><small class="field-note">Locations are coarse public references; no address or device location is stored.</small></fieldset><fieldset class="preference-fieldset"><legend>Qualified categories only</legend><div class="preference-options">${monitorCategoryOptions()}</div><small class="field-note">Research-only wave, flood, splashover, road and property scenarios are excluded from notifications.</small></fieldset><div class="threshold-preview"><span class="threshold-shape" aria-hidden="true"></span><div><strong>Portland 8418150 · 12.0 / 13.0 / 14.0 ft MLLW</strong><small>Gauge-specific thresholds only. They are not beach, property, road or Camp Ellis thresholds.</small></div></div><p id="monitorSaved" class="saved-note">${pref.enabled ? 'Saved locally in this review browser.' : 'Not enabled.'}</p></section>
+    <section class="panel monitor-card">${panelHeading('Lifecycle rehearsal', 'Review safe test and deletion paths', badge('No delivery', 'unknown'))}<div class="monitor-actions"><button class="button button--outline" type="button" data-action="test-notification">Prepare test notification</button><button class="button button--quiet" type="button" data-action="disable-notifications">Disable locally</button><button class="button button--quiet" type="button" data-action="delete-subscription">Delete local review state</button></div><p class="field-note">The test is a deterministic fixture. It does not call a backend, display an OS notification, alter a subscriber, or send a real push.</p><ul class="notification-history">${history}</ul></section>`;
 }
 
 function renderView() {
@@ -301,8 +378,6 @@ function sourceDialogBody() {
 
 function openDialog(id, body = '') { const dialog = document.getElementById(id); if (!dialog) return; if (body) $('#sourceDialogBody', dialog).innerHTML = body; if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', ''); }
 function closeDialogs() { document.querySelectorAll('dialog[open]').forEach(dialog => dialog.close ? dialog.close() : dialog.removeAttribute('open')); }
-function persistMonitor() { localStorage.setItem(PREFERENCES, JSON.stringify(state.localMonitor)); }
-
 document.addEventListener('click', event => {
   const viewButton = event.target.closest('[data-view]');
   if (viewButton) { event.preventDefault(); state.view = viewButton.dataset.view; history.replaceState(null, '', `#${state.view}`); renderView(); $('#main').focus({ preventScroll: true }); return; }
@@ -310,6 +385,20 @@ document.addEventListener('click', event => {
   if (action === 'open-source') { openDialog('sourceDialog', sourceDialogBody()); return; }
   if (action === 'open-location') { const options = state.data.locationRegistry?.locations || []; $('#locationOptions').innerHTML = options.map(item => `<button type="button" class="location-option${item.id === state.selectedLocation ? ' is-selected' : ''}" data-location="${esc(item.id)}"><span><strong>${esc(item.display_name)}</strong><small>${esc(item.group || 'Public reference')} · ${item.reference?.latitude ? 'coarse coordinates available' : 'coordinates unavailable'}</small></span><span aria-hidden="true">${item.id === state.selectedLocation ? '✓' : '→'}</span></button>`).join(''); openDialog('locationDialog'); return; }
   if (action === 'close-dialog') { closeDialogs(); return; }
+  if (action === 'install-help') {
+    if (state.notification.install === 'prompt' && state.notification.installPrompt) state.notification.installPrompt.prompt().catch(() => {});
+    state.notification.message = 'Install: use your browser menu. On iPhone Safari, choose Share → Add to Home Screen. This candidate does not prompt on initial load.';
+    renderView(); return;
+  }
+  if (action === 'permission-help') { state.notification.message = 'Notifications are blocked by the browser or operating system. Re-enable them in site settings, then return here; no live subscription is connected in this candidate.'; renderView(); return; }
+  if (action === 'request-notification-permission') {
+    if (typeof Notification === 'undefined' || !('Notification' in window)) state.notification.message = 'Notifications are not supported in this browser.';
+    else Notification.requestPermission().then(result => { state.notification.message = result === 'granted' ? 'Browser permission granted. Backend enrollment remains disconnected in this candidate.' : `Browser permission ${result}.`; refreshNotificationPermission(); renderView(); }).catch(() => { state.notification.message = 'Browser permission request could not be completed.'; renderView(); });
+    return;
+  }
+  if (action === 'test-notification') { state.notificationHistory.push({ title: 'Test notification fixture', at: new Date().toISOString() }); state.notification.message = 'Test fixture prepared locally; no OS notification or backend request was made.'; persistNotificationHistory(); renderView(); return; }
+  if (action === 'disable-notifications') { state.localMonitor.enabled = false; persistMonitor(); state.notification.message = 'Local preferences disabled. No subscriber was changed.'; renderView(); return; }
+  if (action === 'delete-subscription') { localStorage.removeItem(PREFERENCES); localStorage.removeItem(NOTIFICATION_HISTORY); state.localMonitor = normalizeNotificationPreferences({}, allowedLocationIds()); state.notificationHistory = []; state.notification.message = 'Local review state deleted. No backend subscription was present.'; renderView(); return; }
   if (action === 'toggle-map') { state.mapFailed = !state.mapFailed; renderView(); return; }
   const locationButton = event.target.closest('[data-location]');
   if (locationButton) { state.selectedLocation = locationButton.dataset.location; closeDialogs(); renderLocationBar(); renderView(); return; }
@@ -323,15 +412,35 @@ document.addEventListener('change', event => {
   const layer = event.target.closest('[data-layer]');
   if (layer) { state.layers[layer.dataset.layer] = layer.checked; renderView(); return; }
   const monitor = event.target.closest('[data-monitor]');
-  if (monitor) { const key = monitor.dataset.monitor; state.localMonitor[key] = monitor.type === 'checkbox' ? monitor.checked : monitor.value; persistMonitor(); const saved = $('#monitorSaved'); if (saved) saved.textContent = state.localMonitor.enabled ? 'Saved locally in this review browser.' : 'Not enabled.'; }
+  if (monitor) {
+    const key = monitor.dataset.monitor;
+    if (key === 'enabled') state.localMonitor.enabled = monitor.checked;
+    else if (key === 'minimumSeverity') state.localMonitor.minimumSeverity = monitor.value;
+    else if (key === 'quietStart') state.localMonitor.quietHours.start = monitor.value;
+    else if (key === 'quietEnd') state.localMonitor.quietHours.end = monitor.value;
+    persistMonitor();
+    const saved = $('#monitorSaved'); if (saved) saved.textContent = state.localMonitor.enabled ? 'Saved locally in this review browser.' : 'Not enabled.';
+  }
+  const location = event.target.closest('[data-monitor-location]');
+  if (location) { const id = location.dataset.monitorLocation; state.localMonitor.locations = location.checked ? [...new Set([...state.localMonitor.locations, id])] : state.localMonitor.locations.filter(item => item !== id); persistMonitor(); }
+  const category = event.target.closest('[data-monitor-category]');
+  if (category) { const id = category.dataset.monitorCategory; state.localMonitor.categories = category.checked ? [...new Set([...state.localMonitor.categories, id])] : state.localMonitor.categories.filter(item => item !== id); persistMonitor(); }
 });
 
-window.addEventListener('hashchange', () => { state.view = window.location.hash.replace('#', '') || 'signal'; renderView(); });
+window.addEventListener('hashchange', () => { state.view = routeState().view; renderView(); });
 
 async function boot() {
   await loadData();
+  const route = routeState();
+  if (VIEWS.has(route.view)) state.view = route.view;
+  if (route.location && state.data.locationRegistry?.locations?.some(item => item.id === route.location)) state.selectedLocation = route.location;
+  state.localMonitor = normalizeNotificationPreferences(readStoredJson(PREFERENCES, DEFAULT_NOTIFICATION_PREFERENCES), allowedLocationIds());
+  state.notificationHistory = readStoredJson(NOTIFICATION_HISTORY, []).filter(item => item && item.title && item.at).slice(-10);
+  state.notification.install = installMode();
+  window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); state.notification.install = 'prompt'; state.notification.installPrompt = event; });
+  await registerNotificationWorker();
   renderLocationBar(); setPublicationStatus();
-  state.selectedEvent = eventGroups().at(-1)?.id || null;
+  state.selectedEvent = route.event || eventGroups().at(-1)?.id || null;
   renderView();
 }
 

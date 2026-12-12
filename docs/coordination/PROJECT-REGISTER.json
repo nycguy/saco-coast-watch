@@ -364,12 +364,32 @@
       "id": "UX-002",
       "owner_environment": "Codex",
       "assignment": "Interactive next-generation UX design alternatives",
-      "status": "ready_not_dispatched",
+      "status": "checkpoint_completed_partial_scope",
+      "observed_head": "0de66f5cdd6ca6734ab556f0a18aed20fc6a271a",
+      "evidence": "docs/ux-002/OWNER-REPORT.md",
       "depends_on": [
         "UX-001"
       ],
       "branch": "research/coastal-platform-ux",
-      "next": "UX-001 is complete at dba25d90f3b5c77e75d1f131654427f4781348ef. Build two or three isolated interactive alternatives from the verified handoff with actual eligible representative data and labeled fixtures; test and publish evidence for owner review. Do not select or integrate a final design without approval."
+      "next": "Owner review the three tested alternatives and choose A, B, C or authorize a hybrid. Complete physical iPhone Safari/VoiceOver and representative participant testing before any integration. Do not select or integrate a final design without approval.",
+      "results": {
+        "prototype_count": 3,
+        "alternatives": ["Signal Board", "Coastal Atlas", "Evidence Ledger"],
+        "target_widths": [320, 375, 390, 430, 768, 1440],
+        "playwright": "passed interaction, screenshot and no-horizontal-overflow checks",
+        "axe_core": "zero critical, serious or moderate violations on final initial views",
+        "local_load_timing": "under 0.7 seconds per prototype in final run",
+        "screenshots": "docs/ux-002/evidence/",
+        "review_package": "docs/ux-002/COMPARATIVE-EVALUATION.md",
+        "production_state_changed": false,
+        "maturity": "M6 tested prototype alternatives; owner decision pending"
+      },
+      "blockers": [
+        "Physical iPhone Safari safe-area and VoiceOver behavior not tested",
+        "Representative participant comprehension testing not performed",
+        "Owner has not selected a direction or authorized a hybrid",
+        "Research-only scenarios, camera/archive rights and initial public location profiles remain owner decisions"
+      ]
     },
     {
       "id": "FCST-001",
@@ -526,9 +546,9 @@
   ],
   "last_reconciliation": {
     "date": "2026-12-12",
-    "owner_report": "FCST-001 owner report, source/access register, private Drive manifest, eligible-pair inventory, capture plan and deterministic test register are published on research/coastal-forecast-verification. Actual NWS issued products and observation/prediction source bytes remain privately preserved with size/hash verification; no forecast skill claim is made.",
-    "observations": "Two real current NWS issued products were captured: GYX native wave guidance and Gray RR9 Camp Ellis total-water guidance. Portland CO-OPS observations and astronomical predictions were separately captured; no incompatible or astronomical values entered forecast pairs. Production state and schedules were unchanged.",
-    "checkpoint": "478c914c070ac5619ce72ed41be3cdb62127b6d4"
+    "owner_report": "UX-002 tested three isolated interactive alternatives on research/coastal-platform-ux with actual qualified development data, state rehearsal, browser/accessibility/responsive/performance evidence and owner decision records. Physical iPhone/VoiceOver and participant gates remain explicit; no production state changed. FCST-001 owner report and source/access evidence remain published on research/coastal-forecast-verification.",
+    "observations": "UX-002 branch checkpoint 0de66f5cdd6ca6734ab556f0a18aed20fc6a271a is remotely retrievable. Three alternatives passed the registered Playwright/axe-core run at six widths with screenshots. No direction was selected or integrated.",
+    "checkpoint": "0de66f5cdd6ca6734ab556f0a18aed20fc6a271a"
   },
   "coordination_mode": {
     "monitor": "Hourly ChatGPT project watch configured; verify actual scheduled runs rather than presume success.",

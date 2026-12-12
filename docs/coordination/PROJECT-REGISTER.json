@@ -143,13 +143,22 @@
       "id": "DATA-003",
       "owner_environment": "Work",
       "assignment": "Durable historical archive recovery/reacquisition",
-      "status": "completion_unverified",
+      "status": "ready_not_dispatched",
       "depends_on": [
         "INFRA-004"
       ],
       "branch": "research/une-data-acquisition",
-      "next": "No separate completed Work report located. Do not require owner to find lost session. Inventory durable artifacts first; after INFRA-004, recover existing or perform bounded missing-source reacquisition into private Drive; do not repeat recovered acquisitions.",
-      "observed_head": "63ad7ddd8e93f5fdb74df9c8be9ba615fdcef279"
+      "next": "Start new Work session using this registered scope. Transfer prerequisite INFRA-004 passed. No need to find an earlier session.",
+      "observed_head": "63ad7ddd8e93f5fdb74df9c8be9ba615fdcef279",
+      "scope": [
+        "Inventory existing private Drive archives and registered artifacts before reacquisition; recover actual existing bytes where available.",
+        "Use Phase II acquisition scripts and original coverage windows. Prioritize NOAA Portland observations and astronomical predictions, USGS Camp Ellis, NDBC 44007, then UNE selected processed records subject to private access and applicable terms. Do not repeat recovered data or download multi-GB raw backup unnecessarily.",
+        "Immediately preserve actual source files in private Drive in <=20 MiB ordered chunks, with full archive hash, per-chunk SHA-256, sizes and access-controlled provider IDs. Independently retrieve and verify each batch before proceeding; do not rely on ephemeral Library or scratch storage.",
+        "Reproduce reported historical counts, threshold episodes, 72h event grouping and January 2024 benchmarks with actual data; explain differences in source revision, quality, missingness or threshold conventions. Preserve native Camp Ellis datum and UNE QC limitations.",
+        "Publish permission-cleared compact government-derived products with provenance, units, coverage, qualification, methods and hashes; do not publish restricted UNE data.",
+        "Run relevant tests; publish actual coverage, durable manifests, verified remote report and blockers. Keep zero recurring cost and all production restrictions."
+      ],
+      "evidence": "docs/research/une-data-acquisition/RESUME-PHASE-II.md"
     },
     {
       "id": "ENG-005",
@@ -198,7 +207,7 @@
       "next": "Retain the private archive and published evidence. Downstream DATA-003 and ENG-005 may use the verified handoff under their own research and release gates; no production integration or deployment is authorized by this completion.",
       "observed_head": "c144db35f73b17625ef8d015388419fa222beb4a",
       "evidence": "docs/research/shared-data-infrastructure/25-INFRA-004-OWNER-REPORT.md",
-      "execution_note": "Owner reports new Codex session running; remote completion evidence pending.",
+      "execution_note": "Remote completion evidence verified; no owner status report required.",
       "results": {
         "fresh_private_drive_objects_retrieved": 21,
         "provider_metadata_size_and_sha256_verified": true,

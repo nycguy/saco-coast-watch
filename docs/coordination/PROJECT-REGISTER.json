@@ -516,7 +516,7 @@
         "INFRA-004",
         "GIS-004"
       ],
-      "next": "Consume verified handoff addendum on GIS-005 branch; materialize original archive and resolve upstream AOI test in consolidation. No dynamic model or production changes.",
+      "next": "Consume SCI-002 exact archive handoff and verify distinct AOI versions; SCI-002 owns compact authorized source handoff, ENG-009 owns downstream integration and tests. Keep scientific release gates open.",
       "results": {
         "compact_artifacts": 27,
         "artifact_bytes": 25445058,
@@ -533,12 +533,17 @@
         "production_state_changed": false,
         "terrain_archive_metadata_verified_21_of_21": true,
         "terrain_archive_currently_not_shared": true,
-        "handoff_addendum": "research/gis-005/ARCHIVE-HANDOFF-ADDENDUM.md"
+        "handoff_addendum": "research/gis-005/ARCHIVE-HANDOFF-ADDENDUM.md",
+        "science_upstream_recovery_checkpoint": "71180294d32fba2334d637ac956296ea2e8b0f03",
+        "archive_recovered_in_work": true,
+        "archived_aoi_source_materialized": true,
+        "archived_aoi_tests_passed": 4,
+        "archived_aoi_exact_geometry_reproduced": true
       },
       "blockers": [
-        "Upstream AOI rebuild blocked by original/aoi-coastline.geojson not materialized.",
-        "Continuous bathymetry, common vertical reference and independent calibration/validation remain incomplete.",
-        "Archive location and metadata verified; actual GIS-005 raw archive retrieval/reassembly and blocked AOI rebuild still require execution."
+        "Archived AOI source recovered and reproduced in Work; downstream Codex materialization and later GIS-005 AOI lineage remain unverified.",
+        "Candidate stale road-profile checksum and seven branch-only artifacts require exact disposition and verification.",
+        "Continuous bathymetry, common vertical reference and independent calibration/validation remain incomplete."
       ]
     },
     {
@@ -1178,7 +1183,7 @@
       ],
       "assignment_ref": "ops/project-coordination",
       "evidence": "sci002_mgs/SCI-002-INCREMENTAL-HANDOFF-2026-12-12.md",
-      "next": "Continue SCI-001 continuous bathymetry and Camp Ellis datum continuity, then advance IMPACT-001/002, WAVE-001, EXPOSURE-001, UNE-001 and forecast verification. ENG-008 may consume both verified SCI-002 handoffs independently; do not promote them to production.",
+      "next": "Resume execution extension II: verify AOI lineage and deliver exact authorized compact handoff; qualify MGS survey uncertainty/rights and continue bathymetry, datum, independent historical validation, wave and infrastructure evidence. No repeated bulk recovery or production gate promotion.",
       "observed_head": "71180294d32fba2334d637ac956296ea2e8b0f03",
       "published_evidence": [
         "docs/parallel-campaigns/SCI-002-ASSIGNMENT-STATUS.json",
@@ -1254,9 +1259,9 @@
         "Dynamic model, forecast skill and production scientific release gates remain closed."
       ],
       "assignment_path": "docs/coordination/SCI-002-ASSIGNMENT.md",
-      "assignment_commit": "2d0059d3de69f292348a48c8e50479b0cbe2e89e",
-      "parallel_handoff": "ENG-008 owns candidate engineering and consumer integration; SCI-002 owns private source retrieval, upstream scientific reproduction and acquisition, research-only products.",
-      "execution_note": "Owner confirmed SCI-002 Work session active on 2026-12-12. Preserve existing assignment and branch; do not dispatch duplicate Work. Latest verified published checkpoint at time of owner update remains 172fad9c74b16c3dac95e55b0ddb2a7f3f728c74; unpublished work unknown."
+      "assignment_commit": "4e2b5903ca7fb028a0dbb379770726494b3c3745",
+      "parallel_handoff": "SCI-002 owns private source/actual scientific acquisition and upstream reproduction; ENG-009 owns consumer integration and engineering. Early compact AOI/derivative handoff required.",
+      "execution_note": "Owner reported prior Work session finished. Coordinator retrieved SCI-002 remote checkpoint 71180294d32fba2334d637ac956296ea2e8b0f03 and actual published handoff reports. Resume existing SCI-002 with execution extension II; not a duplicate session. Private bytes not independently downloaded by coordinator."
     },
     {
       "id": "ENG-008",
@@ -1304,8 +1309,33 @@
         "GIS-005 exact AOI source materialization and stale road-profile CSV remain open",
         "SCI-002 scientific gates, forecast skill and OPS-001 72-hour acceptance remain separate"
       ],
-      "next": "Owner opens the exact HTTPS candidate and completes independent device review; coordinator verifies this branch and release matrix. No merge, deployment or production release authorization.",
+      "next": "Preserve Campaign VII checkpoint. ENG-009 owns follow-on scientific GIS integration and independent qualification; do not rerun ENG-008. Owner review and release gates remain separate.",
       "execution_note": "Owner reported Codex ENG-008 session finished on 2026-12-12. Coordinator retrieved matching remote head bc9aafd6f2209559595533931f728120e2d6bc1c, owner report and release-readiness matrix; preserve partial qualification status, no duplicate dispatch."
+    },
+    {
+      "id": "ENG-009",
+      "owner_environment": "Codex",
+      "assignment": "Campaign VIII scientific GIS integration and independently qualified release candidate",
+      "status": "ready_not_dispatched",
+      "branch": "implementation/coastal-platform-campaign-8",
+      "assignment_ref": "ops/project-coordination",
+      "assignment_path": "docs/coordination/ENG-009-ASSIGNMENT.md",
+      "assignment_commit": "c3e89fd651dacd8dbe6b529b355fa42c1479f0e3",
+      "depends_on": [
+        "ENG-008"
+      ],
+      "conditional_dependencies": [
+        "SCI-002",
+        "GIS-005",
+        "QA-001",
+        "NOTIFY-004",
+        "OPS-001"
+      ],
+      "baseline_commit": "bc9aafd6f2209559595533931f728120e2d6bc1c",
+      "science_handoff_commit": "71180294d32fba2334d637ac956296ea2e8b0f03",
+      "evidence": "docs/campaign-8/OWNER-REPORT.md",
+      "scope": "Consume recovered GIS and MGS handoff; reconcile AOI lineage and checksums, integrate only permission-qualified research products, preserve legacy production functionality, qualify version-aware QA and review candidate; no production release.",
+      "next": "Owner launches one Codex session from registered baseline and latest assignment. Preserve earlier results; consume incremental SCI-002 evidence, test and publish remote checkpoints."
     }
   ],
   "last_reconciliation": "2026-12-12",
@@ -1317,12 +1347,11 @@
     "dispatch": "Publish and verify detailed assignment in GitHub; launch or resume with short task ID/ref/path prompt; consolidate compatible Work and Codex campaigns without duplicate sessions.",
     "handoff": "Incremental verified task-specific checkpoints; preserve original IDs, branch ownership, scientific and production gates.",
     "current_parallel_campaigns": {
-      "codex": "ENG-008",
+      "codex": "ENG-009",
       "work": "SCI-002",
-      "rule": "One session per campaign; finish any preceding overlapping engineering session; resume existing Work assignment, not a duplicate. Original task IDs and branch ownership preserved.",
-      "codex_session": "owner_reported_finished_checkpoint_verified",
-      "work_session": "owner_reported_active",
-      "next": "Await incremental SCI-002 GIS/AOI and MGS data handoff; owner review preview access and QA gates. No duplicate sessions or implicit production authorization."
+      "codex_session": "ready_not_dispatched",
+      "work_session": "owner_reported_previous_session_finished_resume_ready",
+      "rule": "One session per campaign; preserve original task IDs, branch ownership and gates; incremental verified handoffs; no duplicate sessions or implicit production release."
     }
   }
 }

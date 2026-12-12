@@ -1,13 +1,16 @@
 test_id,area,description,status,evidence
 T001,registry,Registry JSON parses and validates required artifact fields,passed,tests/test_shared_data.py
 T002,identity,Artifact identifier and SHA-256 format validation,passed,tests/test_shared_data.py
-T003,checksum,Known-good artifact hash verification,passed,qualification run
+T003,checksum,Known-good artifact hash verification,passed,Codex qualification run 2026-12-12
 T004,checksum,Corrupt artifact rejection,passed,tests/test_shared_data.py
-T005,archive,ZIP integrity validation,passed,qualification run
-T006,archive,Path traversal rejection,passed,tests/test_shared_data.py
-T007,archive,Absolute path rejection,passed,tests/test_shared_data.py
+T005,archive,ZIP integrity validation,passed,Codex qualification run 2026-12-12
+T006,archive,Path traversal rejection,passed,Codex safe-extraction run 2026-12-12
+T007,archive,Absolute path rejection,passed,Codex safe-extraction run 2026-12-12
 T008,availability,Missing artifact error,passed,tests/test_shared_data.py
 T009,registration,Duplicate artifact registration rejection,passed,tests/test_shared_data.py
-T010,reproducibility,Deterministic Phase III scenario summary output,passed,qualification run
-T011,cross_environment,Codex independently retrieves private Drive artifact,pending,14-CODEX-QUALIFICATION-PROMPT.md
+T010,reproducibility,Deterministic Phase III scenario summary output,passed,Codex qualification run 2026-12-12
+T011,cross_environment,Codex independently retrieves private Drive artifact,passed,Codex Google Drive connector qualification run 2026-12-12
 T012,publication,Private-only artifact not eligible for public publication,passed,registry classification rule
+T013,reproducibility,Independent second Drive retrieval reproduces size hash and deterministic output,passed,Codex repeat retrieval run 2026-12-12
+T014,security,Drive permission state remains private and credentials are absent from durable records,passed,Drive metadata and repository review 2026-12-12
+T015,scope,Portable package qualification is not treated as complete terrain archive qualification,passed,registry limitation record

@@ -190,15 +190,49 @@
       "id": "INFRA-004",
       "owner_environment": "Codex",
       "assignment": "Qualify bounded-chunk private archive transfer",
-      "status": "running_owner_reported",
+      "status": "completed",
       "depends_on": [
         "INFRA-003"
       ],
       "branch": "research/shared-data-infrastructure",
-      "next": "Read 22-TERRAIN-20MIB-CHUNK-MANIFEST.json and 23-INFRA-002-FINAL-COMPLETION-REPORT.md. Independently retrieve all 21 bounded private Drive chunks in Codex, verify each size/hash and reassembled 422154939-byte archive hash, test ZIP, safely extract and validate scientific contents including CRS/datum metadata. Record exact results. Do not repeat repackaging or source acquisition.",
-      "observed_head": "6b3e84de8f16abff011f466cc27f207401083bd8",
-      "evidence": "docs/research/shared-data-infrastructure/24-LARGE-ARTIFACT-HANDOFF-PROCEDURE.md",
-      "execution_note": "Owner reports new Codex session running; remote completion evidence pending."
+      "next": "Retain the private archive and published evidence. Downstream DATA-003 and ENG-005 may use the verified handoff under their own research and release gates; no production integration or deployment is authorized by this completion.",
+      "observed_head": "c144db35f73b17625ef8d015388419fa222beb4a",
+      "evidence": "docs/research/shared-data-infrastructure/25-INFRA-004-OWNER-REPORT.md",
+      "execution_note": "Owner reports new Codex session running; remote completion evidence pending.",
+      "results": {
+        "fresh_private_drive_objects_retrieved": 21,
+        "provider_metadata_size_and_sha256_verified": true,
+        "retrieved_size_and_sha256_verified": true,
+        "chunk_sequence_range": "00..20",
+        "reassembled_size_bytes": 422154939,
+        "reassembled_sha256": "7d30e329530339e22e6190bb7375610d576a3b8dda87785f2880af7eca1f760c",
+        "reassembly_matches_original": true,
+        "zip_integrity_verified": true,
+        "safe_extraction_verified": true,
+        "extracted_entries": 252,
+        "unsafe_entries": 0,
+        "scientific_content_validation": "bounded_structural_and_crs_datum_validation_passed_with_explicit_limitations",
+        "geotiff_gdalinfo_success": "114/114",
+        "bag_gdalinfo_success": "2/2",
+        "structured_content": "19 JSON, 7 XML, 17 GeoJSON/15109 features, 10 non-empty CSV",
+        "scenario_levels_m_navd88": [
+          0,
+          0.5,
+          1,
+          1.5,
+          2
+        ],
+        "original_objects_preserved": true,
+        "drive_sharing_changed": false,
+        "production_state_changed": false
+      },
+      "blockers": [
+        "Archive remains research-only and not production release-qualified.",
+        "No local gauge-to-terrain vertical transformation or dynamic model calibration was established.",
+        "Both BAG files emit a non-fatal GDAL cornerPoints/resolution metadata warning.",
+        "Five MGS GeoJSON extracts lack a top-level CRS member; source metadata identifies EPSG:26919.",
+        "Three included tests require unavailable shapely/rasterio dependencies in the execution environment."
+      ]
     },
     {
       "id": "GIS-004",
@@ -235,8 +269,9 @@
   ],
   "last_reconciliation": {
     "date": "2026-12-12",
-    "owner_report": "INFRA-003 completion report published on research/shared-data-infrastructure; existing INFRA-002 final report and proposed handoff procedure retained.",
-    "observations": "INFRA-003 recovered the existing six private source chunks without reacquisition, independently reassembled the 422154939-byte archive, matched SHA-256 7d30e329530339e22e6190bb7375610d576a3b8dda87785f2880af7eca1f760c, created 21 new private chunks no larger than 20 MiB, independently retrieved and verified all 21, and preserved the original objects. The ordered manifest with actual Drive identifiers is stored privately in Drive as 1DJGcmHOp7WE_IjQm6H_6rZNoM8qFVtrz. Research branch checkpoint: 6b3e84de8f16abff011f466cc27f207401083bd8. INFRA-004 remains the next task for Codex scientific-content and general handoff qualification."
+    "owner_report": "INFRA-004 owner report and machine-readable verification published on research/shared-data-infrastructure.",
+    "observations": "Codex independently retrieved all 21 private bounded chunks, matched each manifest size and SHA-256, reassembled the 422154939-byte archive with the expected SHA-256, passed ZIP integrity and safe extraction, and validated the documented scientific contents including CRS/datum metadata. Research-only limitations remain explicit; no source acquisition, repackaging, Drive sharing or production state changed.",
+    "checkpoint": "c144db35f73b17625ef8d015388419fa222beb4a"
   },
   "coordination_mode": {
     "monitor": "Hourly ChatGPT project watch configured; verify actual scheduled runs rather than presume success.",

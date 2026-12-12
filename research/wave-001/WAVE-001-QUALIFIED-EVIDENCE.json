@@ -1,0 +1,73 @@
+{
+  "qualification_id": "WAVE-001",
+  "quality_policy": [
+    "Preserve nulls as missing; do not coerce them to zero.",
+    "Use source-native units and timestamps; no datum conversion applies to wave height.",
+    "B01 depth metadata is zero/unusable in the retrieved table and is not treated as bathymetry.",
+    "UNE Spotter records are public ERDDAP observations with source-specific licensing and are not released as a public SacoCast operational dataset by this checkpoint.",
+    "NDBC 44007 is an offshore reference record; it is not a Camp Ellis nearshore observation."
+  ],
+  "retrieved_at": "2026-12-12T14:45:37Z",
+  "schema_version": 1,
+  "sources": [
+    {
+      "file": "B01_waves.json",
+      "missing_value_rows": 0,
+      "rows": 1000,
+      "sha256": "a51ead2ce30b4fecde4b070fc3b3ddee9b97cb5e1a70df80fc389df002217071",
+      "time_end_utc": "2026-12-12T14:00:00Z",
+      "time_start_utc": "2026-11-01T00:00:00Z",
+      "valid_value_rows": 1000,
+      "value_field": "significant_wave_height",
+      "value_max": 4.772,
+      "value_min": 0.1077
+    },
+    {
+      "file": "B01_met.json",
+      "missing_value_rows": 0,
+      "rows": 5990,
+      "sha256": "240cd7c05bd4ac754080b4ffaffc32a471dfc3876b6e4de7ab95bce996e6f835",
+      "time_end_utc": "2026-12-12T14:00:00Z",
+      "time_start_utc": "2026-11-01T00:00:00Z",
+      "valid_value_rows": 5990,
+      "value_field": "wind_speed",
+      "value_max": 15.9,
+      "value_min": 0.001
+    },
+    {
+      "file": "UNE_SPOT_32787C.json",
+      "missing_value_rows": 1899,
+      "rows": 3790,
+      "sha256": "3b5c6e365d5778c86c3630c26f2fdeb0120f96423f953ef70b106c009d61ad00",
+      "time_end_utc": "2026-12-12T13:35:10Z",
+      "time_start_utc": "2026-11-01T00:05:00Z",
+      "valid_value_rows": 1891,
+      "value_field": "significantWaveHeight",
+      "value_max": 2.76,
+      "value_min": 0.07
+    },
+    {
+      "file": "UNE_SPOT_32905C.json",
+      "missing_value_rows": 1868,
+      "rows": 3730,
+      "sha256": "2f5d125d7ab18affaf88fdc74a690f21d1833f233778be6250447b71537b449d",
+      "time_end_utc": "2026-12-12T13:20:00Z",
+      "time_start_utc": "2026-11-01T00:05:30Z",
+      "valid_value_rows": 1862,
+      "value_field": "significantWaveHeight",
+      "value_max": 3.65,
+      "value_min": 0.12
+    },
+    {
+      "file": "ndbc-44007.txt",
+      "missing_wave_height_rows": 3340,
+      "rows": 6428,
+      "sha256": "b14c0c96bf08a3e24f31bc13b39b36ecdccd1758447f2ecf646e67930c60cd3b",
+      "valid_wave_height_rows": 3088,
+      "value_max_m": 4.2,
+      "value_min_m": 0.1,
+      "wave_height_field": "WVHT"
+    }
+  ],
+  "status": "actual_representative_records_qualified"
+}

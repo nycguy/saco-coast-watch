@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "assignment_id": "WAVE-001",
+  "generated_at": "2026-12-12T15:00:00Z",
+  "sources": [
+    {
+      "source_id": "SRC-NOAA-NOMOGRAM-2009",
+      "title": "The development of a coastal flood nomogram for southwest coastal Maine and the seacoast of New Hampshire",
+      "url": "https://repository.library.noaa.gov/view/noaa/6631",
+      "download_url": "https://repository.library.noaa.gov/view/noaa/6631/noaa_6631_DS1.pdf",
+      "license": "Public domain",
+      "raw_sha256": "73fb40149e49de2825157a158098675e735a9d0b60c2d89cfa517ca64a572610",
+      "qualification": "acquired_and_reviewed",
+      "findings": [
+        "The historical product combined forecast water level and nearshore waves in one diagram.",
+        "It used East Atlantic Water Level Forecast/ADCIRC guidance and Wave Watch III guidance.",
+        "The exact fitted splashover coefficients and machine-readable calibration rows are not provided in the accessible publication."
+      ],
+      "do_not_reconstruct": "No coefficients or warning line were digitized from the figure."
+    },
+    {
+      "source_id": "SRC-NERACOOS-ERDDAP",
+      "title": "NERACOOS ERDDAP representative wave and meteorological observations",
+      "url": "https://data.neracoos.org/erddap/",
+      "datasets": ["B01_waves", "B01_met", "UNE_SPOT_32787C", "UNE_SPOT_32905C"],
+      "qualification": "actual_records_retrieved",
+      "raw_artifact": "private_drive:WAVE-001-raw-20261212.tar.gz",
+      "limitations": ["UNE reuse and redistribution remains permission-gated by UNE-001.", "B01 depth field was zero/unusable in the retrieved table and was not used as bathymetry."]
+    },
+    {
+      "source_id": "SRC-NDBC-44007",
+      "title": "NDBC buoy 44007 realtime standard meteorological/wave record",
+      "url": "https://www.ndbc.noaa.gov/station_page.php?station=44007",
+      "raw_artifact": "private_drive:WAVE-001-raw-20261212.tar.gz",
+      "qualification": "actual_records_retrieved",
+      "limitations": ["Realtime file is a moving window and contains missing wave fields.", "Offshore buoy conditions are not a nearshore Camp Ellis observation."]
+    },
+    {
+      "source_id": "SRC-SWAN",
+      "title": "SWAN 41.51",
+      "url": "https://swanmodel.sourceforge.io/home.htm",
+      "version": "41.51",
+      "license": "GNU GPL",
+      "applicability": "Recommended future offshore-to-nearshore spectral transformation candidate after bathymetry, boundary and validation gates pass.",
+      "dependencies": ["Fortran compiler or official binary/container", "qualified bathymetry and boundary spectra", "wind/current and water-level forcing as applicable"]
+    },
+    {
+      "source_id": "SRC-XBEACH",
+      "title": "XBeach v1.24.6057 reference release",
+      "url": "https://github.com/openearth/xbeach",
+      "version": "1.24.6057 Halloween beta reference; pin exact executable before use",
+      "license": "Repository source license is LGPL-2.1; verify exact release packaging and dependencies before adoption",
+      "applicability": "Future surf-zone, overwash, setup and morphodynamic sensitivity candidate for sandy beach sections, not yet Saco-qualified.",
+      "dependencies": ["compiler/build toolchain or pinned executable", "high-resolution beach/dune geometry", "wave and water-level boundary conditions"]
+    },
+    {
+      "source_id": "SRC-SFINCS",
+      "title": "SFINCS 2.1.1 reference",
+      "url": "https://github.com/Deltares/SFINCS",
+      "version": "2.1.1 Dollerup release reference",
+      "license": "GNU GPL-3.0 source; precompiled distributions have separate Deltares freeware conditions",
+      "applicability": "Future compound flood/inundation routing candidate; not a substitute for nearshore wave transformation.",
+      "dependencies": ["pinned executable or build", "bathymetry/terrain", "tide/surge/runoff/wave setup boundary treatment"]
+    },
+    {
+      "source_id": "SRC-EUROTOP-2018",
+      "title": "EurOtop Manual on wave overtopping of sea defences and related structures, second edition",
+      "url": "https://www.overtopping-manual.com/eurotop/downloads/",
+      "version": "2018 second edition",
+      "license": "Free manual download; respect source terms and citation",
+      "applicability": "Structure-specific overtopping only after crest, slope, roughness, berm, freeboard, wave spectrum and water-level inputs are measured/qualified.",
+      "limitations": ["No structure geometry or crest elevation was assumed in WAVE-001.", "No overtopping discharge was computed."]
+    }
+  ]
+}

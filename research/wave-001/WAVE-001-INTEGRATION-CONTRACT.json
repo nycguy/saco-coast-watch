@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "assignment_id": "WAVE-001",
+  "consumer": "ENG-006",
+  "observations": {
+    "required_fields": ["source_id", "station_id", "observation_time_utc", "latitude", "longitude", "significant_wave_height_m", "peak_period_s", "direction_from_deg", "quality_state"],
+    "time_standard": "UTC",
+    "horizontal_crs": "EPSG:4326",
+    "vertical_reference": "not_applicable_to_wave_height; water-level datum must be carried separately",
+    "missing_policy": "null means missing or not reported; never zero-fill"
+  },
+  "future_model_inputs": [
+    "qualified bathymetry with native vertical datum and uncertainty",
+    "shoreline and structure geometry",
+    "offshore wave spectrum or partitioned wave boundary",
+    "wind/current forcing where model requires it",
+    "compatible water-level boundary in an explicitly documented datum",
+    "independent nearshore/runup/overtopping observations for held-out validation"
+  ],
+  "release_gates": [
+    "continuous local bathymetry and vertical reference qualified by SCI-001",
+    "site geometry and structure crest elevations qualified by EXPOSURE-001",
+    "independent event observations available from IMPACT-002 and later campaigns",
+    "pinned model version, test case and reproducible environment recorded"
+  ],
+  "current_readiness": "analytical benchmark and representative source qualification ready; actual-site dynamic modeling blocked"
+}

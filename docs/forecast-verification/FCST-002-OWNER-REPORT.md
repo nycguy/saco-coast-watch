@@ -61,6 +61,13 @@ recurring trigger here would not be a reliable research schedule, while
 adding one to `main` would violate FCST-002. A separate research-only runner or
 repository would require a further owner-approved isolation/quota decision.
 
+The attempted remote activation was verified with `gh workflow run
+fcst-002-research-capture.yml --ref research/coastal-prospective-capture`; the
+GitHub API returned `404 Not Found` because this branch-only workflow is not
+registered from the default branch. This is a platform registration blocker,
+not a capture failure. The local execution above is the actual collection run;
+no remote scheduled run is claimed.
+
 No production schedule, `main`, Worker/D1, Pages deployment, subscriber,
 notification or OPS-001 acceptance-monitoring state changed.
 

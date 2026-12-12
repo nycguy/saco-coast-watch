@@ -54,3 +54,21 @@ archives are not in GitHub.
 5. Keep future application work on the active implementation branch and make
    selective changes only after review.
 
+
+
+## DATA-003 durable recovery checkpoint
+
+Checkpoint date: 2026-12-12 UTC.
+
+- Task status: completed for registered recovery, durable transfer, archive verification and historical reproduction scope.
+- Twelve recovered packages totaling 169,530,694 bytes were preserved in private SacoCast Research Data Drive storage.
+- Seventeen ordered Drive chunks were independently retrieved and verified. Maximum chunk size was 20,971,520 bytes.
+- All 12 reassembled archive SHA-256 values matched the recovered package values and all ZIP/TAR integrity tests passed.
+- Private manifest: `DATA-003-DRIVE-MANIFEST.json`; checksum ledger: `DATA-003-SHA256SUMS.txt`.
+- Public report: `DATA-003-OWNER-REPORT.md`; machine evidence: `DATA-003-REPRODUCTION.json`; hash-only manifest: `DATA-003-PUBLIC-MANIFEST.json`.
+- The registered historical analysis reproduced the catalog byte-for-byte: 937,688 Portland unique observations, 921,179 qualified observations, 942,480 predictions, 932,430 Camp Ellis raw features, 932,420 unique Camp Ellis timestamps, 98 Portland threshold episodes and 54 descriptive 72-hour clusters.
+- The January 2024 benchmark was recomputed directly from raw NOAA, USGS and NDBC files and matched the recovered reconstruction, including the January 10 and January 13 Portland/Camp Ellis peaks and NDBC wave maxima.
+- No live reacquisition was necessary after recovery. No production, main, deployment, Worker/D1, subscriber, notification, schedule or acceptance-cohort state changed.
+- Remaining blockers are unchanged: UNE redistribution permissions, Camp Ellis datum tie to Portland MLLW, partial NDBC archive-family coverage, and broader local-impact evidence.
+
+Next task: ENG-005 may integrate the qualified historical products after reviewing DATA-003 evidence. No production integration is authorized by this checkpoint.

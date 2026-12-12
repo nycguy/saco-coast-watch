@@ -113,7 +113,7 @@
         "INFRA-001"
       ],
       "branch": "research/shared-data-infrastructure",
-      "next": "Provide a supported >32 MiB private-file materializer or approve the narrow restricted-egress path, then execute only the missing chunk-hash, reassembly, archive-integrity, safe-extraction and scientific-validation gates.",
+      "next": "INFRA-003 Work: recover existing archive without relying on lost session; repackage to <=20 MiB chunks, then INFRA-004 Codex byte-level qualification.",
       "observed_head": "b4ca808637aee74ca625c1616354595e27db47a1",
       "evidence": "docs/research/shared-data-infrastructure/21-INFRA-002-COMPLETION-REPORT.md",
       "results": {
@@ -145,10 +145,10 @@
       "assignment": "Durable historical archive recovery/reacquisition",
       "status": "completion_unverified",
       "depends_on": [
-        "INFRA-002"
+        "INFRA-004"
       ],
       "branch": "research/une-data-acquisition",
-      "next": "Identify actual completed Work assignment and recover/publish its existing evidence and durable artifact inventory. Do not repeat acquisition solely because a report is missing. Verify private Drive identifiers and checksums before clearing ENG-005.",
+      "next": "No separate completed Work report located. Do not require owner to find lost session. Inventory durable artifacts first; after INFRA-004, recover existing or perform bounded missing-source reacquisition into private Drive; do not repeat recovered acquisitions.",
       "observed_head": "63ad7ddd8e93f5fdb74df9c8be9ba615fdcef279"
     },
     {
@@ -158,15 +158,42 @@
       "status": "blocked_not_dispatched",
       "depends_on": [
         "DATA-003",
-        "INFRA-002"
+        "INFRA-004"
       ],
       "branch": "implementation/coastal-platform-campaign-4",
       "next": "Integrate qualified full historical products, then assess actual Pilot 01 layers; maintain independent products and release restrictions."
+    },
+    {
+      "id": "INFRA-003",
+      "owner_environment": "Work",
+      "assignment": "Repackage existing private terrain archive below materializer size limit",
+      "status": "ready_not_dispatched",
+      "depends_on": [
+        "INFRA-001"
+      ],
+      "branch": "research/shared-data-infrastructure",
+      "evidence": "docs/research/shared-data-infrastructure/21-INFRA-002-COMPLETION-REPORT.md",
+      "next": "Start fresh Work. Recover original 422154939-byte archive or six existing private Drive chunks using authorized supported access. Verify original SHA-256 7d30e329530339e22e6190bb7375610d576a3b8dda87785f2880af7eca1f760c. Split into <=20 MiB chunks, upload privately, independently retrieve and verify all chunk hashes and reassembled original hash; preserve originals. If unavailable, report exact blocker, do not reacquire. Publish evidence and update register."
+    },
+    {
+      "id": "INFRA-004",
+      "owner_environment": "Codex",
+      "assignment": "Qualify bounded-chunk private archive transfer",
+      "status": "blocked_not_dispatched",
+      "depends_on": [
+        "INFRA-003"
+      ],
+      "branch": "research/shared-data-infrastructure",
+      "next": "Independently retrieve new chunks via private connector, verify hashes, reassemble, verify full archive SHA-256, safe extract and validate scientific contents. Publish evidence. No repeat of 80 MiB attempts."
     }
   ],
   "last_reconciliation": {
     "date": "2026-12-12",
     "owner_report": "INFRA-002 actual assignment report published on the assigned research branch.",
     "observations": "Six private Drive objects were metadata-grounded with durable identifiers, expected sizes and manifest checksums. The report explicitly records that byte-level chunk verification, archive reassembly, extraction and scientific validation remain incomplete; no production systems were changed."
+  },
+  "coordination_mode": {
+    "monitor": "Hourly ChatGPT project watch configured; verify actual scheduled runs rather than presume success.",
+    "policy": "Notify owner only for new verified milestone, cleared dependency, concrete decision or actionable assignment. No manual status relay; missing session history is not proof of failure. Fresh sessions recover assignments from register. Coordinator does not automatically launch Work or Codex."
   }
 }

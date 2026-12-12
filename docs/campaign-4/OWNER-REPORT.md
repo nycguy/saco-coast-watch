@@ -30,7 +30,7 @@ Eligible historical capability is M7-development-ready for this branch: full arc
 
 ## H. GitHub
 
-Starting SHA: `4175725806493806644e5b38c4150eb18bbc7f89`. Implementation and evidence checkpoint SHAs are recorded after commit. DATA-003 source ref: `1e2e2d588d060c1097cbd69a0604f167ab1f4ec8`. The Campaign IV branch remains isolated; deployment was not performed.
+Starting SHA: `4175725806493806644e5b38c4150eb18bbc7f89`. Implementation checkpoint: `cd98522f49aac859d42371d54af90bd1722eb0c6`; evidence checkpoint: `4f379b726cc6ea40fb1d7cde0be8670c7ae584df`; final branch head: `8a585864b55af207711d03a11a9c4a5fa7e62740` (coverage-label polish). DATA-003 source ref: `1e2e2d588d060c1097cbd69a0604f167ab1f4ec8`. The Campaign IV branch remains isolated; deployment was not performed.
 
 ## I. Continuation
 

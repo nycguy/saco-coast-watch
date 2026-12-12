@@ -189,14 +189,47 @@
       "id": "INFRA-004",
       "owner_environment": "Codex",
       "assignment": "Qualify bounded-chunk private archive transfer",
-      "status": "ready_not_dispatched",
+      "status": "running_owner_reported",
       "depends_on": [
         "INFRA-003"
       ],
       "branch": "research/shared-data-infrastructure",
       "next": "Read 22-TERRAIN-20MIB-CHUNK-MANIFEST.json and 23-INFRA-002-FINAL-COMPLETION-REPORT.md. Independently retrieve all 21 bounded private Drive chunks in Codex, verify each size/hash and reassembled 422154939-byte archive hash, test ZIP, safely extract and validate scientific contents including CRS/datum metadata. Record exact results. Do not repeat repackaging or source acquisition.",
       "observed_head": "aeb767863b93167e49aa04804f0a9c1ee8c55e4e",
-      "evidence": "docs/research/shared-data-infrastructure/24-LARGE-ARTIFACT-HANDOFF-PROCEDURE.md"
+      "evidence": "docs/research/shared-data-infrastructure/24-LARGE-ARTIFACT-HANDOFF-PROCEDURE.md",
+      "execution_note": "Owner reports new Codex session running; remote completion evidence pending."
+    },
+    {
+      "id": "GIS-004",
+      "owner_environment": "Work",
+      "assignment": "Saco Pilot 01 Phase IV: authoritative water geometry, bathymetry and forcing qualification",
+      "status": "ready_not_dispatched",
+      "depends_on": [
+        "GIS-003"
+      ],
+      "branch": "research/coastal-terrain-and-flood-modeling",
+      "observed_head": "5980fc9b71f27ccbc3445e0ad05302d09c27b6d4",
+      "evidence": "research/coastal-terrain-and-flood-modeling/42-PHASE-III-RESUME.md",
+      "scope": [
+        "Inspect latest terrain branch, Phase III reports, AOI/domain validation, datum and bathymetry evidence, tests, and existing private Drive inventory before acquisition.",
+        "Recover existing artifacts where available; do not repeat verified acquisition or mutate the 21 chunks being qualified by INFRA-004. Keep historical archive reacquisition under DATA-003.",
+        "Acquire actual authoritative waterbody polygons, both riverbanks, jetty/breakwater geometry and defensible boundary locations. Replace provisional water geometry only with evidence; preserve prior land polygon and version prior geometry.",
+        "Acquire actual continuous local bathymetry where available, including authoritative NOAA/USACE/USGS/Maine sources; quantify coverage, survey dates, resolution, native CRS and vertical references, seams and uncertainty. Do not extrapolate a local seabed from nonintersecting offshore BAGs; distinguish unresolved gaps.",
+        "Investigate authoritative Camp Ellis gauge measurement reference and datum tie, NOAA tidal benchmarks and VDatum applicability; no unsupported transformation or Portland MLLW threshold application to terrain.",
+        "Acquire defensible georeferenced January 2024 impact evidence and local forcing metadata where available, avoiding invented inundation extents. No external correspondence without authorization.",
+        "Run existing synthetic benchmark and deterministic unit tests; only if coverage and datum gates pass, execute bounded actual-data dynamic smoke test under hypothetical explicitly specified local NAVD88 forcing. No historical hindcast or operational forecast claim without calibration and independent validation.",
+        "Preserve acquired data immediately in private SacoCast Research Data Drive in new versioned <=20 MiB chunks with ordered hashes and complete archive SHA-256; independently retrieve and verify. Record provider identifiers in access-controlled manifest, not new public records. Do not claim Codex large-file qualification before INFRA-004 evidence.",
+        "Publish task-specific owner report, data/coverage manifests, uncertainty and test evidence, exact remote checkpoint, blockers and next executable work; verify push. Maintain $0 recurring costs and all production restrictions."
+      ],
+      "acceptance": [
+        "Actual source acquisitions or explicit source-specific failure evidence",
+        "Versioned water geometry and coverage masks with provenance and datum/CRS review",
+        "Quantified bathymetric and terrain coverage, limitations and uncertainty",
+        "Durably stored private artifacts with checksum and retrieval evidence",
+        "Applicable tests and scientific gating; no unsupported forecast claims",
+        "Remote report tagged GIS-004 and coordination register updated"
+      ],
+      "next": "Execute independent geographic and scientific research now; do not wait for INFRA-004 except for any task requiring its qualified Codex handoff."
     }
   ],
   "last_reconciliation": {

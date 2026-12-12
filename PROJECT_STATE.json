@@ -2,9 +2,9 @@
   "schema_version": 1,
   "framework_version": "1.0.0",
   "repository": "nycguy/saco-coast-watch",
-  "branch": "implementation/coastal-platform-campaign-4",
-  "code_sha": "a0fe0f4dddbef3f291e95e9864f56ee6e7d2a543",
-  "status": "campaign_4_development_only",
+  "branch": "implementation/coastal-platform-campaign-6",
+  "code_sha": "73c60020a1d1463b4cae2175a1f87070ca18e0ea",
+  "status": "campaign_6_checkpoint_completed_partial_scope",
   "acceptance": [
     "P0 independent delivery verified on exact published revision and browser-facing URL",
     "Keep scheduled health checks without a pre-publish code-push race",
@@ -45,7 +45,8 @@
     "2026-12-10 resume: Fixed false missing-opportunity counts from sample-second jitter by aligning with actual UTC cron targets. Identical preserved observations cover 127/127 expected windows; initial partial windows remain explicit, failed/cancelled/missing later windows still count, original cohort start unchanged. Python 194, Node 248, complete pinned Chromium/artifact/workflow validation and unmocked live desktop/mobile checks passed.",
     "2026-12-10 23:22:54Z: Corrected production assessment persisted 128/128 eligible UTC cron windows at 21.37h, zero failed health samples, original cohort start retained. Accounting-only CI 48671670239 and health 48671773861 passed without Pages deployment.",
     "2026-12-10: Operational Git reads bounded to depth one to avoid repeated delivery-history downloads. Full Python 194, Node 248, syntax/workflow/artifact and pinned desktop/mobile Chromium suite passed; non-force publication protection unchanged.",
-    "2026-12-10: Final bounded-fetch CI 48673244459 passed source acquisition, publication, authoritative integrity, full code/browser checks and skipped Pages. Current production 46 assets and real desktop/mobile dialogs/forecasts/EastCast reverified after 21h; isolated discovery-failure browser validated all eight actual Pages fallback checksums, correctly labelled degraded/older. No production notification was sent."
+    "2026-12-10: Final bounded-fetch CI 48673244459 passed source acquisition, publication, authoritative integrity, full code/browser checks and skipped Pages. Current production 46 assets and real desktop/mobile dialogs/forecasts/EastCast reverified after 21h; isolated discovery-failure browser validated all eight actual Pages fallback checksums, correctly labelled degraded/older. No production notification was sent.",
+    "2026-12-12 ENG-007: Campaign VI online-first PWA implementation checkpoint passed 349 Python tests, 265 Node tests, 50-dataset offline artifact verification, syntax/diff checks and repository-managed Chromium smoke at 320/375/390/430/768/1440 widths. Physical iPhone and notification backend remain gated; production unchanged."
   ],
   "deployment": {
     "status": "verified_pages_data_monitoring_and_resource_controls",
@@ -69,7 +70,9 @@
   "blockers": [
     "Actual automatic skill activation in a fresh Codex Cloud session remains unverified",
     "Physical iPhone PWA safe-area behavior remains unverified",
-    "72-hour operational validation has not yet accumulated 72 hours of actual samples and must not be treated as passed"
+    "72-hour operational validation has not yet accumulated 72 hours of actual samples and must not be treated as passed",
+    "NOTIFY-003/004 backend and integrated release qualification checkpoints remain separately gated",
+    "GIS-005 exact AOI reproducibility, QA-001 independent final qualification and forecast skill remain open"
   ],
   "next_action": "Automatic refresh, history capture and monitoring continue independently of Codex. At or after 2026-12-13T02:00:52Z inspect ops-validation/operational-validation.json assessment, workflow_metrics, cohort_history and source limitations against all acceptance targets; do not declare success before 72 actual hours or hide any failed/missing/cancelled outcomes. No routine manual refresh or Pages deployment is required. Current source, live application, routine data path and operational corrections are verified; owner report and rollback instructions are committed.",
   "validation": {
@@ -110,5 +113,19 @@
     },
     "next_action": "Keep Campaign IV isolated; recover authorized packages, expand qualified coverage, and do not declare M7/M8 or production acceptance."
   },
-  "results_document": "docs/reliability/OWNER_REPORT.md"
+  "campaign_6": {
+    "base_checkpoint": "80a76641e1cfbc190c1d14704b51acd1d4478352",
+    "implementation_checkpoint": "a29b7f69ccd397ee84defcf49ab771e8362df9d6",
+    "owner_report_commit": "73c60020a1d1463b4cae2175a1f87070ca18e0ea",
+    "python_tests": 349,
+    "node_tests": 265,
+    "artifact_dataset_count": 50,
+    "browser_smoke": "passed_with_explicit_repository_managed_chromium_emulation_only",
+    "physical_iphone": false,
+    "production_state_changed": false,
+    "recurring_cost_added": false,
+    "release_readiness": "not_ready",
+    "next_action": "Owner review and separately gated NOTIFY-002/003/004 or named physical-device acceptance; do not merge or deploy."
+  },
+  "results_document": "docs/campaign-6/OWNER-REPORT.md"
 }

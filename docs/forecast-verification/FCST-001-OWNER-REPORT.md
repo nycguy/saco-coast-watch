@@ -79,7 +79,7 @@ claim.
 
 ## Validation
 
-Targeted FCST-001 tests: **15 passed**. They cover raw capture/chunk hashes,
+Targeted FCST-001 tests: **26 passed**. They cover raw capture/chunk hashes,
 atomic writes, byte caps, issue/valid ordering, duplicate and retrospective
 runs, late/pre-issuance rejection, source identity/datum mismatch, native
 interval matching, insufficient samples, descriptive threshold counts and

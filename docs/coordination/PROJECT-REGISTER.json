@@ -516,7 +516,7 @@
         "INFRA-004",
         "GIS-004"
       ],
-      "next": "Consume SCI-002 exact archive handoff and verify distinct AOI versions; SCI-002 owns compact authorized source handoff, ENG-009 owns downstream integration and tests. Keep scientific release gates open.",
+      "next": "Consume verified SCI-002 extension II AOI lineage; targeted compact handoff and ENG-009 consumer verification, no repeat bulk recovery.",
       "results": {
         "compact_artifacts": 27,
         "artifact_bytes": 25445058,
@@ -538,11 +538,20 @@
         "archive_recovered_in_work": true,
         "archived_aoi_source_materialized": true,
         "archived_aoi_tests_passed": 4,
-        "archived_aoi_exact_geometry_reproduced": true
+        "archived_aoi_exact_geometry_reproduced": true,
+        "aoi_lineage_checkpoint": "c15348a97ae20ce9b26c8fe467e16b3ea2401650",
+        "phase_ii_iii_land_geometry_exact": true,
+        "phase_iii_land_water_aoi_km2": 2.4466389018,
+        "phase_iii_land_aoi_km2": 0.6296849141,
+        "manifest_disposition": {
+          "exact_matches": 19,
+          "stale": 1,
+          "omissions": 7
+        }
       },
       "blockers": [
-        "Archived AOI source recovered and reproduced in Work; downstream Codex materialization and later GIS-005 AOI lineage remain unverified.",
-        "Candidate stale road-profile checksum and seven branch-only artifacts require exact disposition and verification.",
+        "AOI lineage resolved in Work; downstream exact source materialization and reproducibility remain to be verified.",
+        "Stale road-profile checksum and seven omitted artifacts require exact consumer disposition and verification.",
         "Continuous bathymetry, common vertical reference and independent calibration/validation remain incomplete."
       ]
     },
@@ -1183,7 +1192,7 @@
       ],
       "assignment_ref": "ops/project-coordination",
       "evidence": "sci002_mgs/SCI-002-INCREMENTAL-HANDOFF-2026-12-12-II.md",
-      "next": "Continue remaining extension II gates with actual evidence only: continuous bathymetry and Camp Ellis datum tie, independent historical flood validation, permitted wave/infrastructure data, monitoring/forecast qualification, and rights. Keep dynamic, forecast-skill and production gates closed.",
+      "next": "Resume extension III: obtain missing authoritative MGS accuracy/rights and Camp Ellis control evidence, targeted bathymetry and independent historical validation, exact compact GIS consumer handoff, and actionable dependency dossier. No repeated acquisition or unsupported gate promotion.",
       "observed_head": "c15348a97ae20ce9b26c8fe467e16b3ea2401650",
       "published_evidence": [
         "docs/parallel-campaigns/SCI-002-ASSIGNMENT-STATUS.json",
@@ -1284,9 +1293,9 @@
         "Dynamic model, forecast skill and production scientific release gates remain closed."
       ],
       "assignment_path": "docs/coordination/SCI-002-ASSIGNMENT.md",
-      "assignment_commit": "4e2b5903ca7fb028a0dbb379770726494b3c3745",
+      "assignment_commit": "a399adc76180e0c38767494941bc0d56370706eb",
       "parallel_handoff": "SCI-002 owns private source/actual scientific acquisition and upstream reproduction; ENG-009 owns consumer integration and engineering. Early compact AOI/derivative handoff required.",
-      "execution_note": "Execution extension II checkpoint completed. Existing private archives and prior acquisitions were reused, not repeated. AOI lineage and exact consumer disposition are published for ENG-009; MGS survey segmentation and uncertainty qualification are published. Archive/hash regression checks passed; full terrain discovery was dependency-blocked only for shapely and rasterio. No engineering branch, main branch, production artifact, Worker or D1 state changed."
+      "execution_note": "Owner reports SCI-002 session stopped or ended; verified extension II checkpoint and published evidence. Termination cause unknown. Resume existing assignment using extension III."
     },
     {
       "id": "ENG-008",
@@ -1345,7 +1354,7 @@
       "branch": "implementation/coastal-platform-campaign-8",
       "assignment_ref": "ops/project-coordination",
       "assignment_path": "docs/coordination/ENG-009-ASSIGNMENT.md",
-      "assignment_commit": "c3e89fd651dacd8dbe6b529b355fa42c1479f0e3",
+      "assignment_commit": "6f6ea4b5218408c3b50e1cc8f27499b64a7ff995",
       "depends_on": [
         "ENG-008"
       ],
@@ -1361,7 +1370,7 @@
       "observed_head": "7cb6891c89a83552ab45aec9c925aace3be5d81c",
       "evidence": "docs/campaign-8/OWNER-REPORT.md",
       "scope": "Consume recovered GIS and MGS handoff; reconcile AOI lineage and checksums, integrate only permission-qualified research products, preserve legacy production functionality, qualify version-aware QA and review candidate; no production release.",
-      "next": "Owner opens the exact HTTPS candidate and completes physical Safari/Home Screen/VoiceOver plus remaining scientific, QA, OPS and notification gates. No merge or production release.",
+      "next": "Resume targeted continuation: diagnose owner-accessible HTTPS review or prepare exact hosting decision; resolve actual GIS derivative discrepancies from SCI-002 extension II handoff and independently qualify remaining release gates. Stop on genuine external/owner dependencies, no duplicate campaign or production release.",
       "results": {
         "implementation_checkpoint": "cc53af8754cc649e388ed53f57bfe57121222061",
         "candidate_id": "sacocast-campaign8-cc53af8754cc",
@@ -1382,7 +1391,8 @@
           "QA applicability, OPS-001 and NOTIFY-004/005",
           "owner HTTPS and physical Safari review"
         ]
-      }
+      },
+      "execution_note": "Owner reports ENG-009 session stopped or ended. Coordinator verified remote checkpoint and owner report. Session termination cause unknown; resume existing assignment without repeating work."
     }
   ],
   "last_reconciliation": "2026-12-12",
@@ -1396,9 +1406,9 @@
     "current_parallel_campaigns": {
       "codex": "ENG-009",
       "work": "SCI-002",
-      "codex_session": "ready_not_dispatched",
-      "work_session": "owner_reported_previous_session_finished_resume_ready",
-      "rule": "One session per campaign; preserve original task IDs, branch ownership and gates; incremental verified handoffs; no duplicate sessions or implicit production release."
+      "codex_session": "owner_reported_stopped_or_ended_resume_ready",
+      "work_session": "owner_reported_stopped_or_ended_resume_ready",
+      "rule": "Resume one session per existing campaign. Focus on new evidence and actual remaining dependencies. Preserve original IDs, gates and production restrictions."
     }
   }
 }

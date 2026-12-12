@@ -448,15 +448,35 @@
       "id": "GIS-005",
       "owner_environment": "Codex",
       "assignment": "Static geographic intelligence data pipeline",
-      "status": "ready_not_dispatched",
+      "status": "checkpoint_completed_partial_scope",
       "branch": "research/coastal-gis-integration",
-      "observed_head": "757b38c951ff65bed042cccef242116c849bea73",
-      "evidence": "docs/parallel-campaigns/GIS-005-ASSIGNMENT.md",
+      "observed_head": "5a840741a1871c13e6b83cd55ff0d60efa442992",
+      "evidence": "research/gis-005/OWNER-REPORT.md",
       "depends_on": [
         "INFRA-004",
         "GIS-004"
       ],
-      "next": "Execute registered independent assignment; publish tested evidence and update register. No production changes."
+      "next": "Review compact contracts for later integration; resolve archive provenance and source-materialization test before accepting full raw-derived reproducibility. No dynamic model or production changes.",
+      "results": {
+        "compact_artifacts": 27,
+        "artifact_bytes": 25445058,
+        "road_low_point_candidates": 145,
+        "hypothetical_static_scenarios": 15,
+        "waterbody_polygons": 155,
+        "flowlines": 425,
+        "product_tests_passed": 3,
+        "upstream_tests_passed": 19,
+        "upstream_tests_blocked": 1,
+        "chromium_desktop_mobile": "passed reported technical harness checks",
+        "gis004_archive_verified": true,
+        "dynamic_model_gate": false,
+        "production_state_changed": false
+      },
+      "blockers": [
+        "Raw Phase III archive was not retrieved in GIS-005; INFRA-004 separately qualified the 422154939-byte terrain archive using 22-TERRAIN-20MIB-CHUNK-MANIFEST.json on research/shared-data-infrastructure. Locate the access-controlled manifest and reverify retrieval when required.",
+        "Upstream AOI rebuild blocked by original/aoi-coastline.geojson not materialized.",
+        "Continuous bathymetry, common vertical reference and independent calibration/validation remain incomplete."
+      ]
     },
     {
       "id": "QA-001",

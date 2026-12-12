@@ -9,6 +9,7 @@
 - Corrected component bounding-box calculation in the independent review script.
 - Recorded the Camp Ellis datum conclusion: preserve the reported NAVD88 radar reference, but do not claim a direct sensor-zero tie.
 - Added a deterministic synthetic wetting/drying benchmark.
+- Added a bounded 20 m actual-geography prescribed-stage smoke experiment with a maximum-depth GeoTIFF and monotonicity/NoData checks.
 - Added Phase III evidence, qualification, uncertainty and handoff records.
 
 ## Highest-value next engineering assignment
@@ -30,6 +31,7 @@ cd research/coastal-terrain-and-flood-modeling
 python scripts/build_phase3_domains.py
 python scripts/independent_connectivity_review.py
 python scripts/run_numerical_benchmark.py
+python scripts/run_geographic_stage_experiment.py
 PYTHONPATH=. python -m unittest discover -s tests -p 'test_*.py'
 ```
 

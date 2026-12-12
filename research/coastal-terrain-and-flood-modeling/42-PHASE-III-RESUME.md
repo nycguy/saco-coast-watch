@@ -4,6 +4,8 @@
 
 The branch contains Phase III AOI/domain products, an independent connectivity review, datum evidence, terrain and bathymetry qualification, historical evidence status, a synthetic numerical benchmark and updated handoff records. No production files or application branches were changed.
 
+It also contains a 20 m actual-geography prescribed-stage smoke experiment. Treat its output as a test harness, not as dynamic hydrodynamic prediction.
+
 ## Resume order
 
 1. Inspect the latest terrain research branch and verify the Phase III checkpoint SHA.

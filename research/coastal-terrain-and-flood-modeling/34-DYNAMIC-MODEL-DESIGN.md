@@ -8,7 +8,7 @@ The current official references reviewed were the [Deltares SFINCS repository](h
 
 ## Actual status
 
-The branch contains an executable synthetic wetting/drying benchmark, not a Saco Bay SFINCS run. The benchmark verifies still-water behavior, a barrier and saddle transition, and monotonic response to a prescribed stage ramp. It intentionally omits momentum, friction, wave setup, overtopping, drainage, river discharge and mass-conserving volume transport.
+The branch contains an executable synthetic wetting/drying benchmark and a bounded 20 m actual-geography prescribed-stage smoke experiment, not a Saco Bay SFINCS run. The benchmark verifies still-water behavior, a barrier and saddle transition, and monotonic response to a prescribed stage ramp. The geographic smoke test verifies recovered Pilot 01 terrain and masks without wetting NoData. Both intentionally omit momentum, friction, wave setup, overtopping, drainage, river discharge and mass-conserving volume transport.
 
 The actual-geography model is blocked from scientific execution by the combination of incomplete local bathymetry, incomplete computational-domain terrain coverage, unresolved Camp Ellis sensor datum tie, and missing georeferenced event observations. These blockers are documented rather than filled with invented forcing.
 

@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "model_class": "actual-geography prescribed-stage wetting/drying smoke experiment",
+  "scientific_status": "hypothetical geographic experiment, not a forecast or hindcast",
+  "not_a_forecast": true,
+  "grid_resolution_m": 20,
+  "source_terrain": "processed/native/saco-pilot-01-terrain-1m-collar.tif",
+  "source_masks": [
+    "processed/native/saco-pilot-01-water-candidate-1m-collar.tif",
+    "processed/native/saco-pilot-01-land-candidate-1m-collar.tif",
+    "processed/native/saco-pilot-01-primary-mask-1m.tif"
+  ],
+  "stages": [
+    {
+      "step": 0,
+      "stage_m_navd88": 0.0,
+      "stage_ft_navd88": 0.0,
+      "connected_land_cells": 147,
+      "connected_land_area_m2": 58800,
+      "maximum_static_depth_m": 2.234999895095825,
+      "source_mask": "combined ocean and river research seeds"
+    },
+    {
+      "step": 1,
+      "stage_m_navd88": 0.5,
+      "stage_ft_navd88": 1.6404199475,
+      "connected_land_cells": 181,
+      "connected_land_area_m2": 72400,
+      "maximum_static_depth_m": 2.734999895095825,
+      "source_mask": "combined ocean and river research seeds"
+    },
+    {
+      "step": 2,
+      "stage_m_navd88": 1.0,
+      "stage_ft_navd88": 3.280839895,
+      "connected_land_cells": 233,
+      "connected_land_area_m2": 93200,
+      "maximum_static_depth_m": 3.234999895095825,
+      "source_mask": "combined ocean and river research seeds"
+    },
+    {
+      "step": 3,
+      "stage_m_navd88": 1.5,
+      "stage_ft_navd88": 4.9212598425000005,
+      "connected_land_cells": 329,
+      "connected_land_area_m2": 131600,
+      "maximum_static_depth_m": 3.734999895095825,
+      "source_mask": "combined ocean and river research seeds"
+    },
+    {
+      "step": 4,
+      "stage_m_navd88": 2.0,
+      "stage_ft_navd88": 6.56167979,
+      "connected_land_cells": 456,
+      "connected_land_area_m2": 182400,
+      "maximum_static_depth_m": 4.234999656677246,
+      "source_mask": "combined ocean and river research seeds"
+    },
+    {
+      "step": 5,
+      "stage_m_navd88": 1.5,
+      "stage_ft_navd88": 4.9212598425000005,
+      "connected_land_cells": 329,
+      "connected_land_area_m2": 131600,
+      "maximum_static_depth_m": 3.734999895095825,
+      "source_mask": "combined ocean and river research seeds"
+    },
+    {
+      "step": 6,
+      "stage_m_navd88": 1.0,
+      "stage_ft_navd88": 3.280839895,
+      "connected_land_cells": 233,
+      "connected_land_area_m2": 93200,
+      "maximum_static_depth_m": 3.234999895095825,
+      "source_mask": "combined ocean and river research seeds"
+    },
+    {
+      "step": 7,
+      "stage_m_navd88": 0.5,
+      "stage_ft_navd88": 1.6404199475,
+      "connected_land_cells": 181,
+      "connected_land_area_m2": 72400,
+      "maximum_static_depth_m": 2.734999895095825,
+      "source_mask": "combined ocean and river research seeds"
+    },
+    {
+      "step": 8,
+      "stage_m_navd88": 0.0,
+      "stage_ft_navd88": 0.0,
+      "connected_land_cells": 147,
+      "connected_land_area_m2": 58800,
+      "maximum_static_depth_m": 2.234999895095825,
+      "source_mask": "combined ocean and river research seeds"
+    }
+  ],
+  "checks": {
+    "rising_stage_monotone": true,
+    "has_recession_steps": true,
+    "nodata_not_wet": true,
+    "boundary_condition": "combined static seed masks; no dynamic ocean or river forcing"
+  },
+  "limitations": [
+    "Prescribes water-surface stages and does not solve momentum, continuity, friction, waves, drainage or discharge.",
+    "The 20 m terrain is an average reduction of the native collar and cannot resolve road crowns, narrow barriers or culverts.",
+    "The source masks and primary water geometry remain research products."
+  ]
+}

@@ -63,6 +63,12 @@ class Pilot01Tests(unittest.TestCase):
         self.assertTrue(result["all_passed"])
         self.assertTrue(result["not_a_forecast"])
 
+    def test_geographic_stage_experiment_contract(self):
+        result = json.loads(Path("processed/geographic-stage-experiment/hypothetical-geographic-stage-experiment.json").read_text())
+        self.assertTrue(result["checks"]["rising_stage_monotone"])
+        self.assertTrue(result["checks"]["nodata_not_wet"])
+        self.assertTrue(result["not_a_forecast"])
+
 
 if __name__ == "__main__":
     unittest.main()

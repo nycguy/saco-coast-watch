@@ -43,7 +43,7 @@ The UNE Phase II branch provides actual January 10 and January 13 station and of
 
 ## G. Dynamic modeling
 
-SFINCS remains the preferred first candidate for future bounded dynamic research, with a separate wave-model workflow such as SWAN when local bathymetry and validation data are available. Phase III produced a synthetic wetting/drying benchmark with passed still-water, barrier/saddle and stage-monotonicity cases. It is a fixture, not a Saco model. No Saco dynamic run, historical hindcast or calibrated forecast was completed.
+SFINCS remains the preferred first candidate for future bounded dynamic research, with a separate wave-model workflow such as SWAN when local bathymetry and validation data are available. Phase III produced a synthetic wetting/drying benchmark with passed still-water, barrier/saddle and stage-monotonicity cases. It also produced a bounded 20 m actual-geography prescribed-stage smoke experiment using Pilot 01 terrain and masks. Both are research tests, not a Saco hydrodynamic model. No calibrated forecast or historical hindcast was completed.
 
 ## H. Prototype and engineering
 

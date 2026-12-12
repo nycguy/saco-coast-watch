@@ -6,7 +6,13 @@
 - Baseline branch: `implementation/coastal-platform-campaign-3`
 - Baseline SHA: `afef969b6ff329846a3a14a28637159dbfd0845b`
 - Research branch: `research/coastal-terrain-and-flood-modeling`
+- Durable GitHub checkpoint: `cdaec3db67815371377914efb2e17acfbe44957b`
 - Production and active implementation branches were not modified.
+
+The checkpoint contains the handoff documents, source metadata, bounded vector
+extracts, derived tabular summaries, processing scripts, tests and checksums.
+Large raw rasters, BAGs and derived GeoTIFFs remain outside Git history by
+design; the acquisition script and exact source manifest reproduce them.
 
 ## Reproduce
 

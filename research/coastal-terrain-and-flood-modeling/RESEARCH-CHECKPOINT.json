@@ -1,0 +1,33 @@
+{
+  "research_branch": "research/coastal-terrain-and-flood-modeling",
+  "baseline_branch": "implementation/coastal-platform-campaign-3",
+  "baseline_sha": "afef969b6ff329846a3a14a28637159dbfd0845b",
+  "remote_checkpoint_sha": "cdaec3db67815371377914efb2e17acfbe44957b",
+  "local_checkpoint_sha": "1f398bf4214b4cc8274aefae95731c78ef7945e5",
+  "scope": "research-only; production, main, Campaign III, UNE acquisition branch, Worker/D1 and operational schedules unchanged",
+  "completed": [
+    "authoritative source discovery and metadata capture",
+    "bounded USGS 2020 1 m terrain acquisition for Saco Bay",
+    "NOAA 2022-2023 and 2014 coastal topobathymetry acquisition",
+    "NOAA BAG bathymetry acquisition with footprint qualification",
+    "Maine E911 road and MGS nearshore survey extracts",
+    "10 m source-preserving terrain mosaic",
+    "road elevation profiles and low-point summaries",
+    "static connected-inundation and disconnected-depression prototype",
+    "January 2024 evidence and dynamic-model research handoff",
+    "deterministic research tests"
+  ],
+  "tests": {
+    "research_unit_tests": "6 passed",
+    "syntax_and_metadata": "pending final checkpoint validation",
+    "repository_validation": "existing Python and Node suites passed; browser stage blocked by missing Playwright executable in the execution environment"
+  },
+  "known_limitations": [
+    "raw raster and BAG files are intentionally excluded from Git history; acquisition scripts, metadata, checksums and bounded source instructions are retained",
+    "terrain is NAVD88/Geoid18 and is not directly comparable with Portland MLLW gauge thresholds",
+    "Camp Ellis native gage-height datum remains unresolved",
+    "static connectivity is not a dynamic flood forecast and does not represent wave runup, overtopping, drainage or culvert operation",
+    "historical January 2024 geographic validation remains evidence-limited"
+  ],
+  "next_action": "Codex should reproduce the bounded acquisition, extend validation with qualified historical geospatial evidence, and keep production integration behind scientific release gates"
+}

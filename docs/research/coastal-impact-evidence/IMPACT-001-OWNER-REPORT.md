@@ -3,7 +3,7 @@
 Date: 2026-12-12 UTC  
 Repository: `nycguy/saco-coast-watch`  
 Branch: `research/coastal-impact-evidence`  
-Checkpoint: pending final commit
+Checkpoint: `f0eac004355a48a9447b2cd1f64d8f2a115a1d44` (research deliverables; final checkpoint commit follows)
 
 ## Result
 

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "assignment_id": "IMPACT-002",
+  "status": "protocol_executed_on_synthetic_outputs_only",
+  "partitions": {
+    "calibration_candidate": ["impact-2018-01-04"],
+    "held_out_validation_candidate": ["impact-2018-03-02"],
+    "external_validation_candidate": ["impact-2022-12-23", "impact-2024-01-10", "impact-2024-01-13"]
+  },
+  "no_leakage_rules": [
+    "Do not use any held-out event observations to select bathymetry, roughness, datum offsets, wave coefficients or thresholds.",
+    "Keep Portland station and Camp Ellis station as distinct series; do not use a station's paired peak to create local inundation depth.",
+    "Do not convert NAVD88 to MLLW without an explicit, time-appropriate vertical-control relationship.",
+    "Municipal actions and damage reports are categorical impact evidence, not continuous elevation observations."
+  ],
+  "metrics": [
+    {"name":"peak_absolute_error_ft","formula":"abs(model_peak_ft - observed_peak_ft)","eligibility":"compatible station, event and vertical datum"},
+    {"name":"peak_bias_ft","formula":"model_peak_ft - observed_peak_ft","eligibility":"same as peak_absolute_error_ft"},
+    {"name":"timing_error_minutes","formula":"abs(model_peak_time - observed_peak_time)","eligibility":"model and observation timestamps in UTC"},
+    {"name":"event_detection_precision_recall","formula":"binary event threshold comparison","eligibility":"threshold is pre-registered and station-scoped"}
+  ],
+  "synthetic_test_cases": [
+    {"case_id":"perfect_peak","observed_ft":8.1,"model_ft":8.1,"expected_abs_error_ft":0.0},
+    {"case_id":"known_error","observed_ft":8.1,"model_ft":8.6,"expected_abs_error_ft":0.5},
+    {"case_id":"datum_mismatch_rejected","observed_ft":8.1,"model_ft":8.6,"model_vertical_datum":"MLLW","observation_vertical_datum":"NAVD88","expected":"reject"}
+  ]
+}

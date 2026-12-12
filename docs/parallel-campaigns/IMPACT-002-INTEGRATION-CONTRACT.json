@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "assignment_id": "IMPACT-002",
+  "consumer": "ENG-006",
+  "event_key": "event_id",
+  "observation_key": "observation_id",
+  "required_fields": ["event_id", "station_id", "observed_at", "latitude", "longitude", "value", "units", "vertical_datum", "quality", "validation_eligible"],
+  "measurement_semantics": "highest_total_water_level station observation; not flood depth, inundation extent, runup or splashover",
+  "time_standard": "UTC",
+  "horizontal_crs": "EPSG:4326",
+  "vertical_policy": "NAVD88 observations remain NAVD88. Reject joins across MLLW/NAVD88 unless a qualified transformation is present.",
+  "join_rules": [
+    "Join model output by event_id, station_id and compatible vertical_datum.",
+    "Use station coordinates for geographic context only; do not treat station points as a shoreline flood polygon.",
+    "Respect calibration_candidate versus held_out_validation_candidate partition labels.",
+    "Propagate null uncertainty as unknown; never replace it with zero."
+  ],
+  "current_readiness": "station-event benchmark ready; spatial HWM validation not ready"
+}

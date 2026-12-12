@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nycguy/saco-coast-watch/blob/research/shared-data-infrastructure/docs/research/shared-data-infrastructure/07-ARTIFACT-REGISTRY-SCHEMA.json",
+  "title": "SacoCast Scientific Artifact Registry",
+  "type": "object",
+  "required": ["schema_version", "registry_status", "generated_utc", "artifacts"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "registry_status": {"type": "string"},
+    "generated_utc": {"type": "string", "format": "date-time"},
+    "artifacts": {"type": "array", "items": {"$ref": "#/$defs/artifact"}}
+  },
+  "$defs": {
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact_id", "dataset_id", "dataset_name", "version", "data_classification", "file_name", "file_format", "file_size_bytes", "sha256", "storage_provider", "storage_identifier", "access_method", "quality_state", "redistribution_status", "last_verified_utc"],
+      "properties": {
+        "artifact_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]+$"},
+        "dataset_id": {"type": "string"},
+        "dataset_name": {"type": "string"},
+        "version": {"type": "string"},
+        "data_classification": {"enum": ["CLASS_A", "CLASS_B", "CLASS_C", "CLASS_D", "CLASS_E"]},
+        "source_organization": {"type": ["string", "null"]},
+        "source_url": {"type": ["string", "null"], "format": "uri"},
+        "source_station": {"type": ["string", "null"]},
+        "acquisition_time_utc": {"type": ["string", "null"], "format": "date-time"},
+        "observation_start_utc": {"type": ["string", "null"], "format": "date-time"},
+        "observation_end_utc": {"type": ["string", "null"], "format": "date-time"},
+        "survey_start": {"type": ["string", "null"]},
+        "survey_end": {"type": ["string", "null"]},
+        "spatial_extent": {"type": ["string", "null"]},
+        "horizontal_crs": {"type": ["string", "null"]},
+        "vertical_datum": {"type": ["string", "null"]},
+        "units": {"type": ["string", "null"]},
+        "quality_state": {"type": "string"},
+        "licensing_status": {"type": ["string", "null"]},
+        "redistribution_status": {"type": "string"},
+        "file_name": {"type": "string"},
+        "file_format": {"type": "string"},
+        "file_size_bytes": {"type": "integer", "minimum": 0},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "storage_provider": {"type": "string"},
+        "storage_identifier": {"type": "string"},
+        "access_method": {"type": "string"},
+        "retention_policy": {"type": ["string", "null"]},
+        "processing_script": {"type": ["string", "null"]},
+        "processing_version": {"type": ["string", "null"]},
+        "dependency_artifacts": {"type": "array", "items": {"type": "string"}},
+        "publication_status": {"type": "string"},
+        "scientific_maturity": {"type": ["string", "null"]},
+        "last_verified_utc": {"type": "string", "format": "date-time"},
+        "cross_environment_status": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

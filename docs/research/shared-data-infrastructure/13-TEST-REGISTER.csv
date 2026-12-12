@@ -1,0 +1,13 @@
+test_id,area,description,status,evidence
+T001,registry,Registry JSON parses and validates required artifact fields,passed,tests/test_shared_data.py
+T002,identity,Artifact identifier and SHA-256 format validation,passed,tests/test_shared_data.py
+T003,checksum,Known-good artifact hash verification,passed,qualification run
+T004,checksum,Corrupt artifact rejection,passed,tests/test_shared_data.py
+T005,archive,ZIP integrity validation,passed,qualification run
+T006,archive,Path traversal rejection,passed,tests/test_shared_data.py
+T007,archive,Absolute path rejection,passed,tests/test_shared_data.py
+T008,availability,Missing artifact error,passed,tests/test_shared_data.py
+T009,registration,Duplicate artifact registration rejection,passed,tests/test_shared_data.py
+T010,reproducibility,Deterministic Phase III scenario summary output,passed,qualification run
+T011,cross_environment,Codex independently retrieves private Drive artifact,pending,14-CODEX-QUALIFICATION-PROMPT.md
+T012,publication,Private-only artifact not eligible for public publication,passed,registry classification rule

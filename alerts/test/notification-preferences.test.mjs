@@ -5,6 +5,7 @@ import { isWithinQuietHours, normalizeNotificationPreferences, notificationSuppr
 import { enqueuePushTransition, sendThresholdPush } from '../src/push-delivery.mjs';
 import { validSubscription } from './fixtures.mjs';
 import { handlePushApi } from '../src/push-http.mjs';
+import { getDevicePreferences, registerDevice, setDevicePreferences } from '../src/push-device-store.mjs';
 
 const ID = '11111111-1111-4111-8111-111111111111';
 const quiet = { starts: true, ends: true, changes: true, sound: true, quietHours: { enabled: true, start: '22:00', end: '07:00', timezone: 'America/New_York' }, criticalHazardOverride: true };
@@ -102,6 +103,26 @@ test('API persists and reads back the typed quiet-hours contract under device ow
   assert.equal(readResponse.status, 200);
   assert.deepEqual((await readResponse.json()).preferences, { starts: true, ends: false, changes: true, sound: true, quietHours: preferences.quietHours, criticalHazardOverride: false });
   assert.match(calls.find(call => call.sql.startsWith('UPDATE push_devices SET')).sql, /quiet_hours_timezone/);
+});
+
+test('legacy pre-0007 schema keeps the JSON contract usable until the additive migration is applied', async () => {
+  const calls = [];
+  const DB = { prepare(sql) {
+    calls.push(sql);
+    return { bind(...args) { this.args = args; return this; }, async first() {
+      if (sql.includes('quiet_hours_enabled')) throw new Error('no such column: quiet_hours_enabled');
+      return { event_prefs_json: JSON.stringify({ starts: true, ends: true, changes: true, quietHours: quiet.quietHours }) };
+    }, async run() {
+      if (sql.includes('quiet_hours_enabled')) throw new Error('no such column: quiet_hours_enabled');
+      return { meta: { changes: 1 } };
+    } };
+  } };
+  const saved = await registerDevice(DB, validSubscription, quiet, 100, { id: ID, tokenHash: 'c'.repeat(64) });
+  assert.equal(saved.id, ID);
+  assert.equal(await setDevicePreferences(DB, ID, 'c'.repeat(64), quiet, 101), true);
+  assert.equal((await getDevicePreferences(DB, ID, 'c'.repeat(64))).quietHours.enabled, true);
+  assert.ok(calls.some(sql => sql.startsWith('INSERT INTO push_devices(id,endpoint,p256dh,auth,token_hash,event_prefs_json,enabled')));
+  assert.ok(calls.some(sql => sql.startsWith('UPDATE push_devices SET event_prefs_json=?,updated_at')));
 });
 
 test('queued event remains retryable during quiet hours and is not sent to the provider', async () => {

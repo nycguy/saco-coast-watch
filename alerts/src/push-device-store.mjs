@@ -5,6 +5,10 @@ function validCredential(id, tokenHash) {
   return typeof id === 'string' && /^[0-9a-f-]{36}$/i.test(id) && typeof tokenHash === 'string' && /^[0-9a-f]{64}$/.test(tokenHash);
 }
 
+function missingPreferenceColumns(error) {
+  return /no such column|unknown column|has no column named/i.test(String(error?.message || error));
+}
+
 export async function registerDevice(db, subscriptionData, preferenceData, now, credential) {
   const subscription = validatePushSubscription(subscriptionData);
   const preferences = validateEventPreferences(preferenceData);
@@ -12,8 +16,18 @@ export async function registerDevice(db, subscriptionData, preferenceData, now, 
   if (typeof credential !== 'object' || !credential) return null;
   const { id, tokenHash } = credential;
   if (!validCredential(id, tokenHash)) return null;
-  const result = await db.prepare('INSERT INTO push_devices(id,endpoint,p256dh,auth,token_hash,event_prefs_json,quiet_hours_enabled,quiet_hours_start,quiet_hours_end,quiet_hours_timezone,critical_hazard_override,enabled,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,1,?,?) ON CONFLICT(endpoint) DO NOTHING')
-    .bind(id, subscription.endpoint, subscription.p256dh, subscription.auth, tokenHash, JSON.stringify(preferences), preferences.quietHours.enabled ? 1 : 0, preferences.quietHours.start, preferences.quietHours.end, preferences.quietHours.timezone, preferences.criticalHazardOverride ? 1 : 0, now, now).run();
+  let result;
+  try {
+    result = await db.prepare('INSERT INTO push_devices(id,endpoint,p256dh,auth,token_hash,event_prefs_json,quiet_hours_enabled,quiet_hours_start,quiet_hours_end,quiet_hours_timezone,critical_hazard_override,enabled,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,1,?,?) ON CONFLICT(endpoint) DO NOTHING')
+      .bind(id, subscription.endpoint, subscription.p256dh, subscription.auth, tokenHash, JSON.stringify(preferences), preferences.quietHours.enabled ? 1 : 0, preferences.quietHours.start, preferences.quietHours.end, preferences.quietHours.timezone, preferences.criticalHazardOverride ? 1 : 0, now, now).run();
+  } catch (error) {
+    // A reviewed Worker can be staged before the additive D1 migration. The
+    // JSON envelope still preserves the contract and avoids breaking legacy
+    // enrollment; typed columns become active once 0007 is applied.
+    if (!missingPreferenceColumns(error)) throw error;
+    result = await db.prepare('INSERT INTO push_devices(id,endpoint,p256dh,auth,token_hash,event_prefs_json,enabled,created_at,updated_at) VALUES(?,?,?,?,?,?,1,?,?) ON CONFLICT(endpoint) DO NOTHING')
+      .bind(id, subscription.endpoint, subscription.p256dh, subscription.auth, tokenHash, JSON.stringify(preferences), now, now).run();
+  }
   if (result.meta?.changes !== 1) return { conflict: true };
   return { id, preferences };
 }
@@ -21,14 +35,27 @@ export async function registerDevice(db, subscriptionData, preferenceData, now, 
 export async function setDevicePreferences(db, id, tokenHash, preferencesData, now) {
   const preferences = validateEventPreferences(preferencesData);
   if (!preferences || !Number.isSafeInteger(now) || !validCredential(id, tokenHash)) return false;
-  const result = await db.prepare('UPDATE push_devices SET event_prefs_json=?,quiet_hours_enabled=?,quiet_hours_start=?,quiet_hours_end=?,quiet_hours_timezone=?,critical_hazard_override=?,updated_at=? WHERE id=? AND token_hash=? AND enabled=1')
-    .bind(JSON.stringify(preferences), preferences.quietHours.enabled ? 1 : 0, preferences.quietHours.start, preferences.quietHours.end, preferences.quietHours.timezone, preferences.criticalHazardOverride ? 1 : 0, now, id, tokenHash).run();
+  let result;
+  try {
+    result = await db.prepare('UPDATE push_devices SET event_prefs_json=?,quiet_hours_enabled=?,quiet_hours_start=?,quiet_hours_end=?,quiet_hours_timezone=?,critical_hazard_override=?,updated_at=? WHERE id=? AND token_hash=? AND enabled=1')
+      .bind(JSON.stringify(preferences), preferences.quietHours.enabled ? 1 : 0, preferences.quietHours.start, preferences.quietHours.end, preferences.quietHours.timezone, preferences.criticalHazardOverride ? 1 : 0, now, id, tokenHash).run();
+  } catch (error) {
+    if (!missingPreferenceColumns(error)) throw error;
+    result = await db.prepare('UPDATE push_devices SET event_prefs_json=?,updated_at=? WHERE id=? AND token_hash=? AND enabled=1')
+      .bind(JSON.stringify(preferences), now, id, tokenHash).run();
+  }
   return result.meta?.changes === 1;
 }
 
 export async function getDevicePreferences(db, id, tokenHash) {
   if (!validCredential(id, tokenHash)) return null;
-  const row = await db.prepare('SELECT event_prefs_json,quiet_hours_enabled,quiet_hours_start,quiet_hours_end,quiet_hours_timezone,critical_hazard_override FROM push_devices WHERE id=? AND token_hash=? AND enabled=1').bind(id, tokenHash).first();
+  let row;
+  try {
+    row = await db.prepare('SELECT event_prefs_json,quiet_hours_enabled,quiet_hours_start,quiet_hours_end,quiet_hours_timezone,critical_hazard_override FROM push_devices WHERE id=? AND token_hash=? AND enabled=1').bind(id, tokenHash).first();
+  } catch (error) {
+    if (!missingPreferenceColumns(error)) throw error;
+    row = await db.prepare('SELECT event_prefs_json FROM push_devices WHERE id=? AND token_hash=? AND enabled=1').bind(id, tokenHash).first();
+  }
   if (!row) return null;
   try {
     const legacy = validateEventPreferences(JSON.parse(row.event_prefs_json));

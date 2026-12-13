@@ -18,7 +18,7 @@ def main() -> int:
     with sync_playwright() as playwright:
         browser = launch_configured_browser(playwright, "campaign-8-extension-v-vi")
         page = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=1)
-        page.goto(args.base_url + "platform/?view=science", wait_until="networkidle", timeout=45000)
+        page.goto(args.base_url + "?view=science", wait_until="networkidle", timeout=45000)
         body = page.locator("body").inner_text()
         assert "Integrated coastal evidence" in body
         assert "Mean Low Water" in body

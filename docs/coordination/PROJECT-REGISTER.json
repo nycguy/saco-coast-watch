@@ -1267,9 +1267,9 @@
         "EXPOSURE-001"
       ],
       "assignment_ref": "ops/project-coordination",
-      "evidence": "research/sci-002-extension-vii/SCI-002-EXTENSION-VII-REPORT.md",
-      "next": "Resume Extension VIII: archive-wide event catalogue, station/quality relationships, network/terrain sensitivity, authorized building geometry and targeted evidence/owner decisions; publish incremental tested derivatives.",
-      "observed_head": "53de6e622415fa63e7f90763d70ce465719b86b5",
+      "evidence": "research/sci-002-extension-viii/SCI-002-EXTENSION-VIII-REPORT.md",
+      "next": "ENG-009 may review the immutable Extension VIII compact products on its isolated branch. Remaining work requires owner-approved or newly accessible evidence for sensor zero, spatial HWM geometry, continuous bathymetry, permissions, protective crests, forecast identity, and pavement qualification; no production promotion.",
+      "observed_head": "7406a92a184c76f938e70476ee16dcbd0541d2be",
       "published_evidence": [
         "docs/parallel-campaigns/SCI-002-ASSIGNMENT-STATUS.json",
         "docs/parallel-campaigns/SCI-002-SOURCE-INVENTORY.json",
@@ -1301,7 +1301,6 @@
         "research/gis-005/road-elevation-qc/results/figures/eagle-avenue-profile.png",
         "research/gis-005/road-elevation-qc/results/figures/island-view-avenue-profile.png",
         "research/gis-005/road-elevation-qc/results/profiles/target-longitudinal-profiles.csv",
-        "research/gis-005/road-elevation-qc/SCI-002-GIS-005-ROAD-ELEVATION-QC-REPORT.md",
         "research/gis-005/road-elevation-qc/run_road_elevation_qc.py",
         "research/gis-005/road-elevation-qc/test_road_elevation_qc.py",
         "research/sci-002-extension-iv/SCI-002-EXTENSION-IV-REPORT.md",
@@ -1335,7 +1334,21 @@
         "research/sci-002-extension-vii/scripts/event_atlas.py",
         "research/sci-002-extension-vii/scripts/monitoring_qualification.py",
         "research/sci-002-extension-vii/scripts/aoi_network_sensitivity.py",
-        "research/sci-002-extension-vii/tests/test_extension_vii.py"
+        "research/sci-002-extension-vii/tests/test_extension_vii.py",
+        "research/sci-002-extension-viii/README.md",
+        "research/sci-002-extension-viii/SCI-002-EXTENSION-VIII-REPORT.md",
+        "research/sci-002-extension-viii/ENG-009-HANDOFF.md",
+        "research/sci-002-extension-viii/results/archive-wide-event-atlas.json",
+        "research/sci-002-extension-viii/results/archive-wide-event-catalog.csv",
+        "research/sci-002-extension-viii/results/cross-station-wave-qualification.json",
+        "research/sci-002-extension-viii/results/road-terrain-network-qualification.json",
+        "research/sci-002-extension-viii/results/building-and-protective-infrastructure.json",
+        "research/sci-002-extension-viii/results/scientific-gate-matrix.json",
+        "research/sci-002-extension-viii/results/source-manifest.json",
+        "research/sci-002-extension-viii/scripts/archive_wide_analysis.py",
+        "research/sci-002-extension-viii/scripts/plot_archive_wide.py",
+        "research/sci-002-extension-viii/tests/test_archive_wide_analysis.py",
+        "research/sci-002-extension-viii/figures/archive-wide-event-atlas.png"
       ],
       "results": {
         "actual_branch_heads_reconciled": true,
@@ -1699,6 +1712,89 @@
             "Do not infer flood extent, closure, damage, pavement elevation, forecast skill or operational safety",
             "Do not modify production, deployment order, notifications or recurring services"
           ]
+        },
+        "extension_viii": {
+          "status": "checkpoint_completed_partial_scope",
+          "checkpoint": "7406a92a184c76f938e70476ee16dcbd0541d2be",
+          "report": "research/sci-002-extension-viii/SCI-002-EXTENSION-VIII-REPORT.md",
+          "handoff": "research/sci-002-extension-viii/ENG-009-HANDOFF.md",
+          "workstreams": {
+            "A": {
+              "status": "archive_wide_quantitative_atlas_reproduced",
+              "portland_observation_rows": 937688,
+              "portland_prediction_rows": 942480,
+              "qualified_observation_rows": 921179,
+              "threshold_episodes": 98,
+              "descriptive_72h_clusters": 54,
+              "episodes_at_or_above_13ft": 7,
+              "episodes_at_or_above_14ft": 1,
+              "development_episodes_2016_2023": 72,
+              "holdout_episodes_2024_2026": 26,
+              "production_eligible": false
+            },
+            "B": {
+              "status": "cross_station_and_offshore_qualification",
+              "camp_ellis_unique_timestamps": 932420,
+              "camp_ellis_grid_coverage_fraction": 0.99966979,
+              "exact_pairs": 932420,
+              "centered_level_pearson": 0.998362178,
+              "portland_departure_anomaly_pearson": 0.125854812,
+              "month_slot_anomaly_pairs": 921205,
+              "month_slot_anomaly_pearson": 0.129302,
+              "rolling_24h_median_anomaly_pearson": 0.017228,
+              "ndbc_january_wave_records": 1485,
+              "production_eligible": false
+            },
+            "C": {
+              "status": "road_network_and_terrain_sensitivity_qualified_research_only",
+              "source_features": 78,
+              "clipped_segments": 76,
+              "noded_nodes": 224,
+              "noded_edges": 238,
+              "road_length_m": 7231.825,
+              "eagle_minimum_ft_navd88": 8.793,
+              "island_view_minimum_ft_navd88": 9.514,
+              "production_eligible": false
+            },
+            "D": {
+              "status": "exact_building_unions_and_protective_geometry_inventory",
+              "envelope_features": 446,
+              "exact_aoi_features": 361,
+              "hat_buildings": 2,
+              "hat_plus_1_6_buildings": 16,
+              "hat_plus_3_9_buildings": 112,
+              "protective_features": 4,
+              "protective_vertical_fields_qualified": false,
+              "production_eligible": false
+            },
+            "E": {
+              "status": "evidence_and_gate_reconciliation_no_correspondence",
+              "new_usace_xyz_route": "identified_but_http_403_not_acquired",
+              "inquiries_sent": 0,
+              "production_eligible": false
+            }
+          },
+          "tests": "6 pytest tests passed including 3 inherited Extension VII tests; Python compilation, JSON validation, deterministic archive rerun/cmp passed",
+          "zero_recurring_cost": true,
+          "production_state_changed": false,
+          "external_correspondence_sent": 0,
+          "source_rights": "Raw and source-specific restricted archives remain private; compact derivatives only.",
+          "open_gates": [
+            "Pavement crown/cross-section qualification remains open; Eagle and Island View values are raster centerline ground observations.",
+            "Continuous local bathymetry and common vertical control",
+            "Camp Ellis sensor-zero continuity",
+            "Independent spatial HWM/closure validation",
+            "Protective-structure crest and vertical control",
+            "Forecast skill cohort and source permissions",
+            "MGS/UNE/NOAA/USACE redistribution permissions",
+            "Wave/runup validation and dynamic modeling"
+          ],
+          "consumer_restrictions": [
+            "Research-only handoff; do not modify production thresholds, alerts, road status, flood claims or forecast wording.",
+            "Keep Portland 12/13/14 ft MLLW and Camp Ellis native NAVD88 separate.",
+            "Do not interpret descriptive counts as return periods, trends, closure or safety decisions.",
+            "Preserve established development and deployment order."
+          ]
         }
       },
       "blockers": [
@@ -1746,7 +1842,8 @@
         "baseline": "53de6e622415fa63e7f90763d70ce465719b86b5",
         "total_active_execution_hours_max": 12,
         "priority": "Actual archive-wide calculations and independent quality checks; no duplicate acquisition"
-      }
+      },
+      "handoff": "research/sci-002-extension-viii/ENG-009-HANDOFF.md"
     },
     {
       "id": "ENG-008",
@@ -1972,8 +2069,15 @@
       "codex": "ENG-009",
       "work": "SCI-002",
       "codex_session": "owner_reported_done_verified_new_vii_integration_ready",
-      "work_session": "owner_reported_done_verified_extension_viii_ready",
+      "work_session": "owner_reported_done_verified_extension_viii_checkpoint_published",
       "rule": "One Work and one Codex session; parallel compatible workstreams within each if supported, no duplicate session or conflicting writes; incremental qualified handoffs; no deployment order or gate change."
     }
+  },
+  "continuation_dispatch": {
+    "status": "ready_for_owner_review",
+    "extension": "VIII",
+    "baseline": "7406a92a184c76f938e70476ee16dcbd0541d2be",
+    "total_active_execution_hours_max": 12,
+    "priority": "Review immutable archive-wide quantitative evidence and remaining owner-gated dependencies; no duplicate acquisition"
   }
 }

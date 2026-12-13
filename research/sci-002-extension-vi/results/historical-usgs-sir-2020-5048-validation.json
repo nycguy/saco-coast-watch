@@ -1,0 +1,57 @@
+{
+  "assignment": "SCI-002",
+  "extension": "VI",
+  "workstream": "IMPACT-002 independent historical flood validation",
+  "maturity": "research_only_independent_official_summary",
+  "source": {
+    "agency": "USGS",
+    "publication": "Total water level data from the January and March 2018 nor’easters for coastal areas of New England",
+    "report_number": "Scientific Investigations Report 2020-5048",
+    "publication_url": "https://pubs.usgs.gov/publication/sir20205048",
+    "pdf_url": "https://pubs.usgs.gov/sir/2020/5048/sir20205048.pdf",
+    "doi": "10.3133/sir20205048",
+    "data_release_catalog_url": "https://data.usgs.gov/datacatalog/data/USGS:60100f99d34e162231fecfa8",
+    "scope": "USGS total water levels from high-water marks and continuous water-level sensors, referenced to NAVD88"
+  },
+  "station_evidence": {
+    "site_name": "Saco River at Camp Ellis near Saco, Maine",
+    "site_number": "432742070225401",
+    "records": [
+      {
+        "event": "January 4, 2018 nor’easter",
+        "peak_time_local_as_reported": "2018-01-04 12:36",
+        "peak_total_water_level_ft_navd88": 8.10
+      },
+      {
+        "event": "March 2, 2018 nor’easter",
+        "peak_time_local_as_reported": "2018-03-02 11:30",
+        "peak_total_water_level_ft_navd88": 7.81
+      }
+    ],
+    "measurement_type": "official report table summary",
+    "vertical_reference": "NAVD88",
+    "uncertainty": "The table values are station/event summary evidence, not newly materialized HWM point geometry."
+  },
+  "data_release_access": {
+    "catalog_discovered": true,
+    "direct_programmatic_data_release_retrieval": "blocked_in_this_environment",
+    "observed_http_status": 403,
+    "raw_hwm_or_sensor_archive_published": false,
+    "reason": "Do not bypass access controls or redistribute source data without permission."
+  },
+  "validation_use": {
+    "eligible": [
+      "Independent event-level Camp Ellis timing and total-water-level anchor",
+      "Historical model calibration/holdout candidate after raw records and spatial controls are available",
+      "Cross-check against existing private historical catalog without changing native datum"
+    ],
+    "not_eligible": [
+      "Road closure or pavement flooding proof",
+      "Continuous time-series reconstruction from two peak values",
+      "Spatial flood extent or HWM placement",
+      "Conversion to Portland MLLW thresholds"
+    ],
+    "production_eligible": false
+  },
+  "open_gate": "Retrieve and permission-qualify the underlying official HWM/sensor data release before using spatial records for independent validation."
+}

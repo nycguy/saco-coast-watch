@@ -1,0 +1,81 @@
+{
+  "assignment": "SCI-002",
+  "extension": "VI",
+  "workstream": "LIVE-001 / UNE-001 operational monitoring qualification",
+  "maturity": "research_only_compact_source_qualified",
+  "acquired_at_utc": "2026-12-13T01:48:00Z",
+  "source": {
+    "agency": "USGS",
+    "site_number": "432742070225401",
+    "site_name": "Saco River at Camp Ellis near Saco, Maine",
+    "location": {
+      "latitude": 43.46162778,
+      "longitude": -70.3817,
+      "crs": "EPSG:4326"
+    },
+    "service": "USGS Water Services NWIS Instantaneous Values",
+    "parameter": "00065",
+    "parameter_name": "Gage height, ft",
+    "method": "Feet above NAVD88, radar",
+    "native_units": "ft",
+    "native_vertical_reference": "NAVD88",
+    "source_terms": "Public USGS service; retain source attribution and native provisional status."
+  },
+  "retrievals": [
+    {
+      "format": "json",
+      "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=432742070225401&parameterCd=00065&siteStatus=all",
+      "http_status": 200,
+      "bytes": 2451,
+      "sha256": "e2fb297ce351bdf5d7b3a6a6e3ac3598d680b3a28fc7269cb1ad95dda4c4b53d",
+      "role": "machine-readable observation and method metadata"
+    },
+    {
+      "format": "rdb",
+      "url": "https://waterservices.usgs.gov/nwis/iv/?format=rdb&sites=432742070225401&parameterCd=00065&siteStatus=all",
+      "http_status": 200,
+      "bytes": 1511,
+      "sha256": "eaf2555730fabc11f64bb14b0bb647a211bffb607b2aa04d2b189bfe7c095492",
+      "role": "plain-text independent format confirmation"
+    }
+  ],
+  "observations": {
+    "record_count": 1,
+    "records": [
+      {
+        "observed_at": "2026-12-12T20:48:00-05:00",
+        "value": -3.68,
+        "units": "ft",
+        "vertical_reference": "NAVD88",
+        "sensor_method": "radar",
+        "qualifier": "P",
+        "qualifier_meaning": "Provisional data subject to revision"
+      }
+    ],
+    "no_data_value": -999999.0
+  },
+  "qualification": {
+    "acquisition_status": "success_with_explicit_parameter",
+    "independent_format_check": true,
+    "datum_and_units_status": "qualified_from_USGS_method_metadata",
+    "timestamp_status": "qualified_with_USGS_site_timezone_and_offset",
+    "coverage_status": "single_live_snapshot_only",
+    "operational_use": "not_authorized",
+    "limitations": [
+      "This result is one live provisional sample, not a continuous historical series or forecast.",
+      "No conversion to Portland MLLW was applied; Camp Ellis remains native NAVD88.",
+      "The value is not an observed flood impact, threshold exceedance or road condition claim.",
+      "Longitudinal monitoring qualification still requires a bounded time-series acquisition and source-specific retention review."
+    ]
+  },
+  "prior_failure_reconciliation": {
+    "previous_bounded_query": "A prior Extension V bounded JSON retrieval without an explicit parameter code returned HTTP 503.",
+    "corrective_method": "The same USGS service was queried with parameterCd=00065 and siteStatus=all; JSON and RDB responses both returned HTTP 200.",
+    "interpretation": "The previous 503 is an acquisition-contract issue, not evidence that the USGS station is unavailable."
+  },
+  "eng009_handoff": {
+    "adapter_fields": ["site_number", "observed_at", "value", "units", "vertical_reference", "sensor_method", "qualifier"],
+    "required_ui_state": "show provisional, native NAVD88 and snapshot coverage explicitly",
+    "production_eligible": false
+  }
+}

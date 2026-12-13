@@ -1303,9 +1303,9 @@
         "EXPOSURE-001"
       ],
       "assignment_ref": "ops/project-coordination",
-      "evidence": "research/sci-002-full-backlog/CONTINUATION-HANDOFF.md",
-      "next": "Target exact Island View Street derivative coordinates and selection algorithm; distinct from Avenue; other science only with materially new inputs. See appended registered assignment; no automatic dispatch or production authorization.",
-      "observed_head": "36c268fe7f52c8b484ed7a73f936db455f106057",
+      "evidence": "research/sci-002-full-backlog/results/continuation/roads/ROAD-DERIVATIVE-IDENTITY-HANDOFF.md",
+      "next": "Pavement-specific qualification remains open because the recovered source is a bare-earth terrain derivative without classified LiDAR point cloud or pavement/curb orthophoto extraction. Continue only with materially new pavement evidence, LiDAR point access, independent spatial validation, bathymetry/datum closure, forecast-skill evidence or source permissions.",
+      "observed_head": "b95f740b63cbdf5e4b7edc4b936528bb2a4426aa",
       "published_evidence": [
         "docs/parallel-campaigns/SCI-002-ASSIGNMENT-STATUS.json",
         "docs/parallel-campaigns/SCI-002-SOURCE-INVENTORY.json",
@@ -1392,7 +1392,14 @@
         "research/sci-002-full-backlog/results/continuation/ndbc/verification.json",
         "research/sci-002-full-backlog/results/continuation/buildings/geometry-audit.json",
         "research/sci-002-full-backlog/results/continuation/roads/alignment-audit.json",
-        "research/sci-002-full-backlog/results/continuation/gates/qualification.json"
+        "research/sci-002-full-backlog/results/continuation/gates/qualification.json",
+        "research/sci-002-full-backlog/results/continuation/roads/island-view-street-derivative-identity.json",
+        "research/sci-002-full-backlog/results/continuation/roads/island-view-street-longitudinal-profile.csv",
+        "research/sci-002-full-backlog/results/continuation/roads/island-view-street-verified-locations-map.png",
+        "research/sci-002-full-backlog/results/continuation/roads/island-view-street-longitudinal-profile.png",
+        "research/sci-002-full-backlog/results/continuation/roads/ROAD-DERIVATIVE-IDENTITY-HANDOFF.md",
+        "research/sci-002-full-backlog/scripts/continuation/roads/build_island_view_street_derivative.py",
+        "research/sci-002-full-backlog/tests/continuation/roads/test_island_view_street_derivative.py"
       ],
       "results": {
         "actual_branch_heads_reconciled": true,
@@ -1842,7 +1849,7 @@
         },
         "full_backlog": {
           "status": "continuation_evidence_published_scientific_gates_open",
-          "checkpoint_commit": "36c268fe7f52c8b484ed7a73f936db455f106057",
+          "checkpoint_commit": "b95f740b63cbdf5e4b7edc4b936528bb2a4426aa",
           "baseline_checkpoint": "7406a92a184c76f938e70476ee16dcbd0541d2be",
           "work_packages": {
             "S0": "complete_recovery_and_hash_ledger",
@@ -1889,8 +1896,48 @@
             "package_root": "research/sci-002-full-backlog/",
             "tests": "23 deterministic package unittest tests plus 8 continuation unittest tests; Python compilation; JSON validation; privacy scan",
             "privacy": "research/sci-002-full-backlog/results/privacy-remediation.json",
-            "continuation_handoff": "research/sci-002-full-backlog/CONTINUATION-HANDOFF.md",
-            "continuation_manifest": "research/sci-002-full-backlog/results/continuation/manifest.json"
+            "continuation_handoff": "research/sci-002-full-backlog/results/continuation/roads/ROAD-DERIVATIVE-IDENTITY-HANDOFF.md",
+            "continuation_manifest": "research/sci-002-full-backlog/results/continuation/manifest.json",
+            "continuation_identity": {
+              "status": "completed_research_only_identity_reconciled",
+              "baseline_checkpoint": "36c268fe7f52c8b484ed7a73f936db455f106057",
+              "checkpoint": "b95f740b63cbdf5e4b7edc4b936528bb2a4426aa",
+              "workstream": "Road derivative identity and remaining new evidence",
+              "road": "Island View Street OBJECTID 103539",
+              "alignment_length_m": 113.47293492850878,
+              "crs": "EPSG:26919",
+              "vertical_reference": "NAVD88 with project Geoid18 context; no datum conversion",
+              "native_raster_minimum": {
+                "elevation_m_navd88": 3.5399999618530273,
+                "profile_chainage_from_northwest_m": 2.986129866539705,
+                "source_raster_cell_center_epsg26919": [
+                  388091.5,
+                  4813504.5
+                ],
+                "sample_to_cell_center_offset_m": 0.1769265784735297,
+                "source_code": 2,
+                "source": "NOAA_2022_2023"
+              },
+              "published_derivative": {
+                "elevation_m_navd88": 3.7100000381469727,
+                "profile_chainage_from_northwest_m": 110.48680506196908,
+                "chainage_from_southeast_m": 2.9861298665396987,
+                "coordinate_epsg26919": [
+                  388197.71476400265,
+                  4813490.222684416
+                ],
+                "source_code": 2,
+                "source": "NOAA_2022_2023"
+              },
+              "identity_finding": "The apparent discrepancy is a direction reversal plus distinct end-adjacent samples on the same E911 road feature; it is not a duplicate Island View Street road.",
+              "profile_samples": 115,
+              "archive_sha256": "7d30e329530339e22e6190bb7375610d576a3b8dda87785f2880af7eca1f760c",
+              "pavement_gate": "open",
+              "production_eligible": false,
+              "external_correspondence_sent": 0,
+              "private_storage_identifiers_published": false,
+              "tests": "Python compilation, deterministic identity test, 115-row profile check, PNG regeneration and visual inspection passed"
+            }
           },
           "gates_open": [
             "Camp Ellis sensor-zero continuity",
@@ -1903,7 +1950,7 @@
             "pavement-specific elevation survey",
             "orthophoto alignment",
             "exact building polygon-union recomputation",
-            "Island View Street 0.17 m public-versus-ledger discrepancy"
+            "pavement-specific LiDAR/orthophoto alignment qualification"
           ],
           "production_state_changed": false,
           "external_correspondence": false,
@@ -1941,7 +1988,14 @@
             "noaa_native_soundings": 1498,
             "usgs_3dhp_primary_waterbody_fraction": 0.7204312,
             "usgs_3dhp_domain_flowline_km": 121.657,
-            "independent_spatial_validation_geometry_qualified": false
+            "independent_spatial_validation_geometry_qualified": false,
+            "island_view_street_identity_reconciled": true,
+            "island_view_street_native_raster_min_m_navd88": 3.5399999618530273,
+            "island_view_street_published_derivative_m_navd88": 3.7100000381469727,
+            "island_view_street_alignment_length_m": 113.47293492850878,
+            "island_view_street_verified_profile_samples": 115,
+            "island_view_street_chainage_direction_resolved": true,
+            "island_view_street_source_archive_sha256": "7d30e329530339e22e6190bb7375610d576a3b8dda87785f2880af7eca1f760c"
           },
           "authorized_inquiry_review": {
             "substantive_replies_available": false,
@@ -2021,7 +2075,47 @@
         "reasoning": "High",
         "owner_reported_prior_session_ended": true
       },
-      "handoff": "research/sci-002-full-backlog/ENG-009-HANDOFF.md"
+      "handoff": "research/sci-002-full-backlog/ENG-009-HANDOFF.md",
+      "targeted_continuation_ix": {
+        "status": "completed_research_only_identity_reconciled",
+        "baseline_checkpoint": "36c268fe7f52c8b484ed7a73f936db455f106057",
+        "checkpoint": "b95f740b63cbdf5e4b7edc4b936528bb2a4426aa",
+        "workstream": "Road derivative identity and remaining new evidence",
+        "road": "Island View Street OBJECTID 103539",
+        "alignment_length_m": 113.47293492850878,
+        "crs": "EPSG:26919",
+        "vertical_reference": "NAVD88 with project Geoid18 context; no datum conversion",
+        "native_raster_minimum": {
+          "elevation_m_navd88": 3.5399999618530273,
+          "profile_chainage_from_northwest_m": 2.986129866539705,
+          "source_raster_cell_center_epsg26919": [
+            388091.5,
+            4813504.5
+          ],
+          "sample_to_cell_center_offset_m": 0.1769265784735297,
+          "source_code": 2,
+          "source": "NOAA_2022_2023"
+        },
+        "published_derivative": {
+          "elevation_m_navd88": 3.7100000381469727,
+          "profile_chainage_from_northwest_m": 110.48680506196908,
+          "chainage_from_southeast_m": 2.9861298665396987,
+          "coordinate_epsg26919": [
+            388197.71476400265,
+            4813490.222684416
+          ],
+          "source_code": 2,
+          "source": "NOAA_2022_2023"
+        },
+        "identity_finding": "The apparent discrepancy is a direction reversal plus distinct end-adjacent samples on the same E911 road feature; it is not a duplicate Island View Street road.",
+        "profile_samples": 115,
+        "archive_sha256": "7d30e329530339e22e6190bb7375610d576a3b8dda87785f2880af7eca1f760c",
+        "pavement_gate": "open",
+        "production_eligible": false,
+        "external_correspondence_sent": 0,
+        "private_storage_identifiers_published": false,
+        "tests": "Python compilation, deterministic identity test, 115-row profile check, PNG regeneration and visual inspection passed"
+      }
     },
     {
       "id": "ENG-008",
@@ -2327,7 +2421,24 @@
       }
     }
   ],
-  "last_reconciliation": "2026-12-13",
+  "last_reconciliation": {
+    "0": "2",
+    "1": "0",
+    "2": "2",
+    "3": "6",
+    "4": "-",
+    "5": "1",
+    "6": "2",
+    "7": "-",
+    "8": "1",
+    "9": "3",
+    "reconciled_at_utc": "2026-12-13T13:30:00Z",
+    "source_branch": "research/coastal-science-campaign-2",
+    "source_checkpoint": "b95f740b63cbdf5e4b7edc4b936528bb2a4426aa",
+    "production_state_changed": false,
+    "external_correspondence_sent": 0,
+    "note": "Island View Street road-derivative identity and chainage-direction discrepancy reconciled from the private source-preserving 1 m terrain archive and authoritative Maine E911 geometry. Pavement gate remains open."
+  },
   "coordination_mode": {
     "monitor": "Hourly ChatGPT project watch configured; verify actual scheduled runs rather than presume success.",
     "policy": "Notify owner only for new verified milestone, cleared dependency, concrete decision or actionable assignment. No manual status relay; missing session history is not proof of failure. Fresh sessions recover assignments from register. Coordinator does not automatically launch Work or Codex.",

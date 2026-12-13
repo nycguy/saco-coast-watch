@@ -516,7 +516,7 @@
         "INFRA-004",
         "GIS-004"
       ],
-      "next": "SCI-002 Extension IV qualifies actual pavement alignment and independent municipal comparison, ENG-009 consumes completed terrain QC; preserve all 145 original research-only candidates and release gates.",
+      "next": "SCI-002 Extension IV pavement and municipal-comparison handoff is published at 318b589c62c6e2aaa3e3c335b9d3117ba1d17d40; ENG-009 consumes the new research-only evidence while preserving all 145 original candidates and release gates.",
       "results": {
         "compact_artifacts": 27,
         "artifact_bytes": 25445058,
@@ -1233,9 +1233,9 @@
         "EXPOSURE-001"
       ],
       "assignment_ref": "ops/project-coordination",
-      "evidence": "sci002_mgs/SCI-002-EXTERNAL-EVIDENCE-EXTENSION-III.md",
-      "next": "Resume Extension IV: qualify pavement-specific geometry and elevation metrics, match owner screenshot only with defensible evidence, investigate original municipal/SMPDC/GEI GIS comparison; remaining science gates only with new evidence.",
-      "observed_head": "f02e334bbae8f89fb2efc24770a8b8f9ab0b78e6",
+      "evidence": "research/sci-002-extension-iv/SCI-002-EXTENSION-IV-REPORT.md",
+      "next": "Owner metadata requests remain open for the disputed LiDAR screenshot and unpublished CAAP/SMPDC Phase 2 GIS. Continue only with newly obtainable evidence; do not alter the 145 terrain candidates or start dynamic modeling before the registered prerequisites close.",
+      "observed_head": "318b589c62c6e2aaa3e3c335b9d3117ba1d17d40",
       "published_evidence": [
         "docs/parallel-campaigns/SCI-002-ASSIGNMENT-STATUS.json",
         "docs/parallel-campaigns/SCI-002-SOURCE-INVENTORY.json",
@@ -1269,7 +1269,16 @@
         "research/gis-005/road-elevation-qc/results/profiles/target-longitudinal-profiles.csv",
         "research/gis-005/road-elevation-qc/SCI-002-GIS-005-ROAD-ELEVATION-QC-REPORT.md",
         "research/gis-005/road-elevation-qc/run_road_elevation_qc.py",
-        "research/gis-005/road-elevation-qc/test_road_elevation_qc.py"
+        "research/gis-005/road-elevation-qc/test_road_elevation_qc.py",
+        "research/sci-002-extension-iv/SCI-002-EXTENSION-IV-REPORT.md",
+        "research/sci-002-extension-iv/README.md",
+        "research/sci-002-extension-iv/qualify_pavement_elevation.py",
+        "research/sci-002-extension-iv/results/pavement-profile.csv",
+        "research/sci-002-extension-iv/results/pavement-metrics.json",
+        "research/sci-002-extension-iv/results/municipal-comparison.json",
+        "research/sci-002-extension-iv/results/pavement-stations-map.png",
+        "research/sci-002-extension-iv/results/source-manifest.json",
+        "research/sci-002-extension-iv/test_qualify_pavement_elevation.py"
       ],
       "results": {
         "actual_branch_heads_reconciled": true,
@@ -1368,6 +1377,27 @@
           "root_cause": "location_semantics_at_intersection_endpoint; no raster/unit/systemic correction",
           "production_state_changed": false,
           "eng009_handoff_ready": true
+        },
+        "extension_iv": {
+          "status": "completed_research_only_partial_scope",
+          "checkpoint": "318b589c62c6e2aaa3e3c335b9d3117ba1d17d40",
+          "orthophoto_supported_stations": {
+            "Eagle Avenue": "55/57",
+            "Island View Avenue": "46/54"
+          },
+          "access_window_m": "0-15",
+          "eagle_access_ground_returns": 64,
+          "island_view_access_ground_returns": 74,
+          "eagle_access_median_m": 2.8,
+          "island_view_access_median_m": 2.94,
+          "existing_candidate_values_unchanged": true,
+          "municipal_plan_source": "City of Saco Climate Adaptation & Action Plan Final, Table 7, citing unpublished SMPDC 2022 Phase 2",
+          "municipal_public_comparison": "SMPDC Climate Ready Coast HAT/HAT+1.6/HAT+3.9 services qualified as scenario-incompatible context; HAT+3.9 exact line intersections 32.8 ft Eagle and 54.3 ft Island View",
+          "owner_screenshot_metadata": "not available; exact unsent request recorded",
+          "caap_underlying_gis": "not publicly materialized; exact unsent request recorded",
+          "remaining_science_gates_changed": false,
+          "production_state_changed": false,
+          "tests": "4 extension unit tests, Python compile, JSON/artifact checks passed; application deterministic suite passed; browser smoke blocked by missing pinned Chromium executable"
         }
       },
       "blockers": [

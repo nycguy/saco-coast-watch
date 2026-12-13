@@ -1288,7 +1288,7 @@
       "id": "SCI-002",
       "owner_environment": "Work",
       "assignment": "Integrated coastal science, data intelligence and research",
-      "status": "checkpoint_completed_full_backlog_scientific_gates_open",
+      "status": "privacy_remediated_remaining_science_in_progress",
       "branch": "research/coastal-science-campaign-2",
       "depends_on": [
         "DATA-003",
@@ -1299,9 +1299,9 @@
         "EXPOSURE-001"
       ],
       "assignment_ref": "ops/project-coordination",
-      "evidence": "research/sci-002-full-backlog/SCI-002-FULL-BACKLOG-REPORT.md",
-      "next": "Resume privacy remediation first, then targeted independent raw NDBC, building geometry and roadway discrepancy/terrain verification where authorized inputs accessible. Check already-authorized replies; no repeat or new correspondence. Stop at actual owner dependencies.",
-      "observed_head": "68d683ce810b4828d82942caa10f7c523ffc58bf",
+      "evidence": "research/sci-002-full-backlog/results/privacy-remediation.json",
+      "next": "Continue independent NDBC, building, roadway/LiDAR, terrain visualization, bathymetry/datum and spatial-validation workstreams. Publish sanitized ENG-009 handoffs. Do not repeat unchanged blocked routes or send correspondence.",
+      "observed_head": "c0e33c5be0d0a6e197ed8c9e0843193e3b7118dc",
       "published_evidence": [
         "docs/parallel-campaigns/SCI-002-ASSIGNMENT-STATUS.json",
         "docs/parallel-campaigns/SCI-002-SOURCE-INVENTORY.json",
@@ -1877,7 +1877,8 @@
             "report": "research/sci-002-full-backlog/SCI-002-FULL-BACKLOG-REPORT.md",
             "handoff": "research/sci-002-full-backlog/ENG-009-HANDOFF.md",
             "package_root": "research/sci-002-full-backlog/",
-            "tests": "21 deterministic unittest tests; Python compilation; JSON validation; hash and privacy assertions"
+            "tests": "21 deterministic unittest tests; Python compilation; JSON validation; hash and privacy assertions",
+            "privacy": "research/sci-002-full-backlog/results/privacy-remediation.json"
           },
           "gates_open": [
             "Camp Ellis sensor-zero continuity",
@@ -1896,10 +1897,20 @@
           "external_correspondence": false,
           "recurring_cost_added": false,
           "privacy_followup": {
-            "status": "open_priority",
-            "finding": "Private storage identifiers are present in the current recovery ledger despite reported privacy assertions. Do not reproduce identifiers or incorporate ledger in public consumer. Sanitize current tree, reverify manifests and review owner-controlled sharing; historical commits retain prior content absent separately authorized remediation.",
-            "history_rewrite_authorized": false
-          }
+            "status": "remediated_current_tree",
+            "current_tree_checkpoint": "c0e33c5be0d0a6e197ed8c9e0843193e3b7118dc",
+            "affected_current_tree_files": 2,
+            "provider_identifiers_in_current_tree": false,
+            "signed_provider_urls_in_current_tree": false,
+            "credentials_in_current_tree": false,
+            "whole_package_text_files_scanned": 52,
+            "regression_test": "research/sci-002-full-backlog/tests/test_privacy_sanitization.py",
+            "archive_size_and_sha256_preserved": true,
+            "history_rewrite_authorized": false,
+            "owner_storage_permission_review_required": true,
+            "prior_history_note": "Historical commits retain prior content; no history rewrite or ref deletion performed."
+          },
+          "tests": "23 deterministic unittest tests; Python compilation; JSON validation; whole-package privacy scan"
         }
       },
       "blockers": [
@@ -2249,9 +2260,9 @@
     }
   },
   "continuation_dispatch": {
-    "status": "checkpoint_published_scientific_gate_queue_open",
+    "status": "privacy_remediated_scientific_workstreams_active",
     "extension": "owner-directed full-backlog S0-S8",
-    "baseline": "68d683ce810b4828d82942caa10f7c523ffc58bf",
+    "baseline": "c0e33c5be0d0a6e197ed8c9e0843193e3b7118dc",
     "total_active_execution_hours_max": 14,
     "priority": "Owner decision queue only for newly qualified evidence; no repeat acquisition, no production, no deployment"
   }

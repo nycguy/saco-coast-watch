@@ -108,3 +108,24 @@ notification gates. Do not merge or deploy.
   compatibility surface; the new Campaign VIII evidence is isolated in the
   candidate's integrated research panel. OPS successor evidence is review-only
   and not accepted.
+
+## Extension VII advanced intelligence checkpoint
+
+- Code/test checkpoint `9f1e77041e4cbff886953a52755dbb81a52563a3`; candidate
+  `sacocast-campaign8-9f1e77041e4c` qualified with 65 datasets.
+- Consumed SCI-002 Extension VII source `53de6e622415fa63e7f90763d70ce465719b86b5`
+  and producer basis `1878e165295329eb4cfe5d2567b1bd14fd0f0889`. Six compact
+  artifacts are exact byte/hash verified; source rights and research maturity
+  remain visible.
+- Added the selectable mobile-first historical atlas, offshore NDBC QC and
+  forecast-pair gate, hypothetical roadway network sensitivity, exact-AOI
+  building attribute summary and terrain uncertainty/validation panel. All
+  outputs remain research-only and fail closed for operational use.
+- 390 Python and 273 Node/Worker tests passed; Extension VII, V/VI, roadway and
+  research Chromium smokes passed at 390/1440 CSS px. Extension VIII has no
+  qualified published handoff in the latest register and was not integrated.
+
+Remaining owner/external gates are unchanged: exact authorized HTTPS transport,
+physical Safari/Home Screen/VoiceOver, OPS-001 acceptance, notification gates,
+scientific maturity/rights and separate release authorization. The known real
+map-tile result remains 18 requested/0 loaded, blankFraction 0.9871.

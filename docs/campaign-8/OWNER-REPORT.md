@@ -96,3 +96,13 @@ verified scope; no merge or production release is authorized by this checkpoint.
   the cohort does not qualify the isolated candidate. HTTPS transport,
   physical Safari/Home Screen/VoiceOver and production authorization remain
   owner-controlled gates.
+
+## Extension VII advanced coastal intelligence checkpoint
+
+- Implementation/test checkpoint: `9f1e77041e4cbff886953a52755dbb81a52563a3`; candidate `sacocast-campaign8-9f1e77041e4c` qualified with 65 datasets. The source tree remained clean and the assembled artifact includes the Extension VII consumer plus five exact producer result files and the source manifest.
+- Candidate publication id is `49fa6cd3b22f16a1`; `data/publication-manifest.json` is 19,406 bytes with SHA-256 `33fc999961e336e6fe648424015608b85238ec4ca9a6be899e723acd6db083ed`; review metadata is 2,389 bytes with SHA-256 `d45cbe00fb907d1781d04dcb3102f7620ce324b9c2596d05946c5dace07d424e`.
+- SCI-002 Extension VII is consumed from `53de6e622415fa63e7f90763d70ce465719b86b5`, with producer basis `1878e165295329eb4cfe5d2567b1bd14fd0f0889`. Local consumer hashes and byte counts match the published compact files; raw NOAA, USGS, NDBC, NWS, MGS and restricted ArcGIS responses remain private or source-restricted.
+- The Science view now provides a mobile-first selectable six-window atlas. Portland remains station-scoped MLLW with 12/13/14 ft thresholds, same-timestamp departures and explicit coverage/gap fields; Camp Ellis remains native NAVD88 and is never converted. The reconciled prior inventory remains 98 episodes and 54 clusters, not 98 independently validated impacts.
+- The panel adds offshore NDBC 44007 wave context with QC code counts, a zero-eligible forecast-pair gate, hypothetical 238-piece/224-node roadway network sensitivity, 361 exact-AOI building attributes and terrain structural/uncertainty controls. None is a closure, route, flood, damage, safety, runup or forecast-skill claim; null minimum-detectable-change remains null.
+- Deterministic qualification passed 390 Python and 273 Node/Worker tests. Extension VII, Extension V/VI, roadway-QC and research browser smoke passed at 390/1440 CSS px on managed Chromium. Extension VIII has no qualified published handoff in the latest register and was not fabricated.
+- The known legacy external map-tile limitation remains separate: 18 requested, 0 loaded, blank fraction 0.9871. HTTPS owner transport still returns `ERR_TUNNEL_CONNECTION_FAILED`; physical Safari/Home Screen/VoiceOver and release authorization remain open.

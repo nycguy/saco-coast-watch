@@ -132,3 +132,12 @@ The local evidence screenshots are under
 passed for the integrated Extension V/VI panel, research gallery and roadway
 consumer at 390/1440 CSS px. This does not change `https_render_verified:
 false` or establish physical Safari acceptance.
+
+## Extension VII review identity
+
+The current exact review artifact is `sacocast-campaign8-9f1e77041e4c`, source
+commit `9f1e77041e4cbff886953a52755dbb81a52563a3`, with 65 datasets and the
+qualified Extension VII consumer. Local Chromium review is evidence of the
+assembled route only. The authorized HTTPS portal remains
+`ERR_TUNNEL_CONNECTION_FAILED`; no new host, account, upload or production
+Pages change was created. Safari/Home Screen/VoiceOver remains owner-gated.

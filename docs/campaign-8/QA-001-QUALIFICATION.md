@@ -25,3 +25,11 @@ PWA contract, roadway consumer and qualified Extension V/VI consumer scopes;
 it does not close physical-device, HTTPS-owner, scientific maturity, OPS-001,
 NOTIFY-004/005 or production gates. Optional webcam dependency isolation is
 covered by focused collector, history-continuity and workflow-contract tests.
+
+The Extension VII continuation added exact compact-artifact hash/byte checks,
+historical station-role and coverage regressions, NDBC QC and zero-pair
+forecast-gate checks, hypothetical network semantics, exact-AOI building
+unknown/absence controls and terrain uncertainty null-field controls. The full
+deterministic suite passed 390 Python and 273 Node/Worker tests. Extension VII,
+V/VI, roadway-QC and research browser smoke passed at 390/1440 CSS px. No
+Extension VIII handoff was qualified or silently substituted.

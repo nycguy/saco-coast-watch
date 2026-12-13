@@ -55,3 +55,41 @@ anchors, H08258's native Mean Low Water wording, 361 exact-AOI building
 footprints, source-score metadata, Ferry Rd MCP 297, and an empty critical-
 building query as unknown rather than absence. All V/VI output remains
 research-only and cannot feed operations, alerts, forecasts or closures.
+
+## Extension VII: historical, monitoring, network and terrain evidence
+
+Extension VII is consumed from immutable source checkpoint
+`53de6e622415fa63e7f90763d70ce465719b86b5`, with producer basis
+`1878e165295329eb4cfe5d2567b1bd14fd0f0889`. The six compact consumer files
+are byte/hash bound in `data/research/sci-002-extension-vii/consumer.json`;
+their source manifest retains archive sizes, hashes, native references, rights
+and coverage. No raw restricted archive was copied into the candidate.
+
+The historical atlas recomputes six fixed station-scoped windows. Portland
+values are native ft MLLW with 12/13/14 ft gauge-specific thresholds, same-
+timestamp astronomical predictions, coverage fractions, missing/nonqualified
+rows and >12-minute gaps. Camp Ellis values remain native USGS NAVD88 gage
+heights. The prior 98 Portland threshold episodes and 54 72-hour clusters are
+reconciled inventory, not independently validated impacts. A null prediction or
+missing row remains unavailable, never zero.
+
+Monitoring evidence keeps NDBC 44007 offshore wave observations separate from
+shoreline conditions and exposes significant-wave-height QC codes, including
+suspect code 3. The forecast qualification remains blocked at 278 candidate
+pairs and zero eligible pairs because of geographic identity mismatch; no
+forecast skill is claimed.
+
+The roadway derivative records 238 noded pieces, 224 nodes and two base
+components in native EPSG:26919. HAT, HAT+1.6 and HAT+3.9 removal sensitivities
+are hypothetical graph tests only, not closures, access, travel-time, safe
+route or flood predictions. Building evidence is an exact-AOI 361-footprint,
+52,084.82 m² attribute/area summary; restricted source polygon unions remain
+gated and a zero critical query is not proof of absence.
+
+Terrain evidence preserves native EPSG:26919 / Elev_m_NAVD / NAVD88-Geoid18B
+context, structural MGS QC, resolution sensitivity and descriptive same-cell
+screening. Source accuracy, controlled repeat-survey error and minimum
+detectable change remain unknown; placeholder source-class values are not
+measured accuracy. The numeric-raster and dynamic-model gates remain closed or
+blocked as documented by SCI-002. Extension VII remains research-only and is
+excluded from operational alerts, notifications, forecasts and deployment.

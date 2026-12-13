@@ -33,3 +33,21 @@ unknown/absence controls and terrain uncertainty null-field controls. The full
 deterministic suite passed 390 Python and 273 Node/Worker tests. Extension VII,
 V/VI, roadway-QC and research browser smoke passed at 390/1440 CSS px. No
 Extension VIII handoff was qualified or silently substituted.
+
+## Full-backlog continuation qualification
+
+Extension VIII is now a qualified source handoff at
+`7406a92a184c76f938e70476ee16dcbd0541d2be`, not a fabricated or assumed
+extension. Its consumer tests verify exact compact-product hashes, native
+datum/QC boundaries, null protective vertical fields, 98 catalogue rows and
+explicit research-only restrictions. The independent candidate qualifier also
+verifies those assets inside the assembled candidate.
+
+The final run passed 394 Python tests and 273 combined Node/Worker/platform
+tests. Extension V/VI/VII/VIII, roadway-QC and research browser smokes passed
+at 390/1440 CSS px; resource measurements showed 390px no-overflow and
+1,859 DOM nodes for the searchable 98-row ledger. The prescribed validator
+passed deterministic, syntax, resource and accessible fallback stages. It
+correctly remains failed at the genuine external map gate: 18 requested tiles,
+0 loaded, `blankFraction 0.9871`. The configured HTTPS tunnel still fails, and
+physical Safari/Home Screen/VoiceOver was not performed.

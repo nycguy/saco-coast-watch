@@ -47,3 +47,21 @@ candidate SHA before Safari readiness can be claimed. The configured Cloud
 portal remains unavailable from the permitted browser
 (`ERR_TUNNEL_CONNECTION_FAILED`). The local browser smoke and screenshots are
 review evidence only, not hosted or physical-device acceptance.
+
+## Current E0–E8 candidate
+
+The superseding candidate is `sacocast-campaign8-ba6a26de2781`, built from
+`ba6a26de278126bd8967a25dd12c7cd727b95844`, with 73 hashed datasets. Its
+publication manifest is 27,167,483 assembled bytes with SHA-256
+`e1b7a14758985e18a658aa29b7e2f964ce138223ed897542c4538bd71d6fb0de`.
+
+SCI-002 Extension VIII is pinned at
+`7406a92a184c76f938e70476ee16dcbd0541d2be`; the candidate includes the
+hash-bound archive atlas, CSV event catalogue, cross-station qualification,
+road topology, building/protective inventory, scientific gate matrix and source
+manifest. The independent qualifier verifies every declared byte/hash and the
+98-row catalogue. Evidence Ledger search/filter/detail and Science spatial
+controls passed at 390/1440 CSS px.
+
+The configured HTTPS portal remains unavailable and no physical iPhone claim
+is made. Do not merge or deploy this candidate.

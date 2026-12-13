@@ -148,6 +148,18 @@ rewrite or shorten the cohort. The Campaign VIII candidate rollback remains
 preview expiry/stop plus the existing production last-known-good procedure;
 no new production state is introduced here.
 
+## Latest OPS-001 register refresh
+
+The latest read-only `ops-validation` handoff is
+`44835535681797d1a97552c19180452cfd569145`, with 74.16 elapsed hours, 445
+expected and 445 verified healthy delivery slots, zero missing or unhealthy
+slots, and a 1.0 observed delivery fraction. Workflow conclusions are 452
+successful, 2 failed and 1 queued, with 442 successful-run slots. The two
+failures remain isolated to optional webcam dependency installation
+(`packages.microsoft.com` HTTP 403). The register status remains
+`review_required_not_accepted`; no automatic acceptance or production change
+is inferred.
+
 ## Open owner dependencies
 
 1. Review and accept OPS-001 only after the `2026-12-13T02:00:52Z` boundary,

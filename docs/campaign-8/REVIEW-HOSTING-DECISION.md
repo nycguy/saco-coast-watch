@@ -141,3 +141,12 @@ qualified Extension VII consumer. Local Chromium review is evidence of the
 assembled route only. The authorized HTTPS portal remains
 `ERR_TUNNEL_CONNECTION_FAILED`; no new host, account, upload or production
 Pages change was created. Safari/Home Screen/VoiceOver remains owner-gated.
+
+## Current owner-review identity
+
+The exact current candidate is `sacocast-campaign8-ba6a26de2781`, built from
+`ba6a26de278126bd8967a25dd12c7cd727b95844` with 73 datasets. Local Chromium
+rendering and responsive screenshots are evidence of the assembled artifact
+only. The configured HTTPS transport remains unavailable; no alternate host,
+account, upload or deployment was created. Physical iPhone acceptance and
+owner release authorization remain open.

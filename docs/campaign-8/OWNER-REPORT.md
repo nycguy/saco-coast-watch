@@ -106,3 +106,47 @@ verified scope; no merge or production release is authorized by this checkpoint.
 - The panel adds offshore NDBC 44007 wave context with QC code counts, a zero-eligible forecast-pair gate, hypothetical 238-piece/224-node roadway network sensitivity, 361 exact-AOI building attributes and terrain structural/uncertainty controls. None is a closure, route, flood, damage, safety, runup or forecast-skill claim; null minimum-detectable-change remains null.
 - Deterministic qualification passed 390 Python and 273 Node/Worker tests. Extension VII, Extension V/VI, roadway-QC and research browser smoke passed at 390/1440 CSS px on managed Chromium. Extension VIII has no qualified published handoff in the latest register and was not fabricated.
 - The known legacy external map-tile limitation remains separate: 18 requested, 0 loaded, blank fraction 0.9871. HTTPS owner transport still returns `ERR_TUNNEL_CONNECTION_FAILED`; physical Safari/Home Screen/VoiceOver and release authorization remain open.
+
+## Owner-directed full-backlog E0–E8 checkpoint
+
+- Implementation checkpoint `ba6a26de278126bd8967a25dd12c7cd727b95844` is
+  published on `implementation/coastal-platform-campaign-8`. The clean
+  candidate is `sacocast-campaign8-ba6a26de2781`, with 73 manifest datasets,
+  assembled artifact size 27,167,483 bytes and publication-manifest SHA-256
+  `e1b7a14758985e18a658aa29b7e2f964ce138223ed897542c4538bd71d6fb0de`.
+- SCI-002 Extension VIII is consumed from immutable source checkpoint
+  `7406a92a184c76f938e70476ee16dcbd0541d2be`. The candidate carries exact
+  byte/SHA-256 metadata for the archive atlas, 98-row event CSV, cross-station
+  qualification, road topology, building/protective inventory, gate matrix and
+  source manifest. The Evidence Ledger provides searchable date/value/category
+  filtering and episode detail; Science provides native-datum, topology and
+  exact-geometry controls. All outputs remain research-only.
+- Independent candidate qualification now verifies Extension VIII checkpoint,
+  every declared product byte/hash, the 98-row catalogue, research-only status
+  and the explicit no-flood/closure/damage/safety restriction. It passed with
+  zero failures. The prior qualifier omission was fixed before this candidate.
+- Focused Extension VIII tests passed, full Python discovery passed 394 tests,
+  combined Node/Worker/platform test command passed 273 tests, and Extension
+  V/VI/VII/VIII, roadway-QC and research browser smokes passed at 390/1440 CSS
+  px. Responsive performance evidence recorded 390px no-overflow, 1,859 DOM
+  nodes for the 98-row ledger, 4,860,012 transferred resource bytes and
+  27,167,483 assembled artifact bytes; these are measurements, not release
+  targets.
+- The prescribed validator passed deterministic tests, syntax, artifact checks
+  and accessible map fallback, then reached the genuine provider limitation:
+  `map_smoke` requested 18 tiles and loaded 0 with `blankFraction 0.9871`.
+  This remains a QA applicability/review gate, not a fabricated pass.
+- E4/E5 notification implementation was independently requalified through the
+  existing 273-test contract suite: origin and credential isolation, bounded
+  payloads, idempotent lifecycle, retries/expiry, quiet-hour/DST controls,
+  migration safety and research/stale fail-closed gates passed. No live
+  Worker/D1, credential, subscriber or push state was changed. E8 remains a
+  reserve only until a concrete new defect is identified.
+- OPS-001 remains review-only on the latest register: 74.16 hours, 445/445
+  healthy slots, zero missing/unhealthy, 452 successful workflows, 2 failures,
+  1 queued and 442 successful-run slots. Both failures remain the diagnosed
+  optional webcam apt HTTP 403; no automatic acceptance occurred.
+
+The exact HTTPS owner preview remains unavailable (`ERR_TUNNEL_CONNECTION_FAILED`)
+and physical Safari/Home Screen/VoiceOver acceptance remains open. No merge,
+deployment, production mutation or release authorization was performed.

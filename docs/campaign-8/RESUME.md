@@ -129,3 +129,28 @@ Remaining owner/external gates are unchanged: exact authorized HTTPS transport,
 physical Safari/Home Screen/VoiceOver, OPS-001 acceptance, notification gates,
 scientific maturity/rights and separate release authorization. The known real
 map-tile result remains 18 requested/0 loaded, blankFraction 0.9871.
+
+## Owner-directed full-backlog E0–E8 continuation
+
+The durable queue is `docs/campaign-8/LONG-RUN-QUEUE.md`. E0 recovery and E1
+Extension VIII integration are tested; E2 GIS/data-contract, E3 core/PWA
+compatibility, E4 notification UX, E5 notification backend, E6 independent
+qualification and E7 candidate preparation are independently executable or
+qualified at this checkpoint. E8 is held as reserve because no new actionable
+defect remains after the full regression and artifact checks.
+
+The current exact branch checkpoint is `ba6a26de278126bd8967a25dd12c7cd727b95844`.
+Candidate `sacocast-campaign8-ba6a26de2781` has 73 datasets and passed the
+independent qualifier. Extension VIII source checkpoint
+`7406a92a184c76f938e70476ee16dcbd0541d2be` is hash-bound; the 98-event
+catalogue and spatial controls are integrated research-only. Full Python
+discovery passed 394 tests, combined Node/Worker/platform tests passed 273,
+and all Extension V/VI/VII/VIII, roadway and research browser smokes passed at
+390/1440 CSS px. The prescribed validator passed deterministic and fallback
+stages before the genuine 18-request/0-loaded remote tile gate.
+
+Restart by fetching the assigned branch, reading the queue, and skipping the
+verified packages. The remaining executable next action is owner review of the
+exact HTTPS candidate and physical Safari protocol; production, merge,
+notification delivery, OPS acceptance and scientific maturity gates remain
+separate.

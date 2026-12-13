@@ -5,13 +5,13 @@ Updated 2026-12-13 UTC during owner-directed E0–E8 campaign. This queue is the
 | ID | Status | Evidence / files | Next action |
 |---|---|---|---|
 | E0 | tested | Recovered `fa9a216`; plan `b39c987`; branch and production protections verified. | Continue package closure without resetting prior work. |
-| E1 | tested | SCI-002 Extension VIII pinned at `7406a92`; consumer and compact products added; searchable 98-event catalogue and integrated science controls implemented. Focused tests green. | Commit implementation, assemble candidate, run browser smoke. |
-| E2 | in_progress | Existing GIS-005/V–VII consumers remain qualified; VIII road topology and exact building scenario data now available to the science surface. | Add deterministic resource/hash and interactive regression coverage; retain blocked live tiles separately. |
-| E3 | not_started | Existing Signal Board, Outlook, legacy routes and PWA shell recovered from `fa9a216`. | Run responsive/browser compatibility matrix and fix only demonstrated gaps. |
-| E4 | audit_required | Notification UX is present and nonproduction; registered NOTIFY-002 branch remains absent. | Audit acceptance against current controls and publish branch-specific evidence without real enrollment. |
-| E5 | audit_required | Backend lifecycle remains separately gated; no live Worker/D1 or push path authorized. | Inspect existing contracts/tests and add only independently executable local security/lifecycle coverage. |
-| E6 | not_started | Prior 390 Python / 273 Node evidence and known map/HTTPS gates recovered. | Run fault-injection, artifact closure and performance/accessibility checks. |
-| E7 | not_started | Candidate `sacocast-campaign8-9f1e77041e4c` is prior verified review identity. | Build new exact candidate, run prescribed validator/browser smokes, update owner package. |
+| E1 | tested | SCI-002 Extension VIII pinned at `7406a92`; consumer and compact products added; searchable 98-event catalogue and integrated science controls implemented. Focused tests and browser smoke green. | Retain exact source/hash restrictions. |
+| E2 | tested_with_external_tile_gate | Existing GIS-005/V–VII consumers remain qualified; VIII topology and exact building scenario data integrated; 145 roadway values remain research-only. | Live remote tiles remain 0/18; accessible local fallback is the accepted behavior. |
+| E3 | tested | Signal Board, Outlook, legacy routes and PWA shell retained; full browser and responsive checks show no overflow at 390/1440. | Owner device review remains separate. |
+| E4 | independently_qualified_nonproduction | Notification UX is present and nonproduction; registered NOTIFY-002 branch remains absent. Existing controls and PWA contract are covered by the 273-test suite. | No real permission/enrollment/push without owner gate. |
+| E5 | independently_qualified_local_only | Backend lifecycle/security contracts pass local synthetic tests for origin/credential isolation, bounded payloads, retry/dedupe, expiry, migration safety and fail-closed sources. | No live Worker/D1, credentials or push state authorized. |
+| E6 | tested_with_external_tile_gate | Full Python/Node tests, syntax, artifact closure, fault-injection contracts, fallback and performance measurements passed; map provider loaded 0/18. | Keep the external limitation explicit; no repeated provider retries. |
+| E7 | qualified | Candidate `sacocast-campaign8-ba6a26de2781` is a clean 73-dataset artifact; independent qualifier passed; owner package and matrix updated. | Owner exact HTTPS and physical Safari/Home Screen/VoiceOver review. |
 | E8 | reserve | No reserve chosen until E2–E7 expose a concrete new defect. | Choose highest-value tested deficit only. |
 
 ## Restart command

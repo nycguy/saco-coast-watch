@@ -22,3 +22,18 @@ sensitivity, building attributes and terrain uncertainty remain outside the
 release path until separate scientific, rights, owner and production gates are
 authorized. Extension VIII has no qualified handoff and is not part of this
 candidate.
+
+## Current full-backlog candidate
+
+The current isolated candidate is `sacocast-campaign8-ba6a26de2781`, built
+from `ba6a26de278126bd8967a25dd12c7cd727b95844` with 73 hashed datasets. The
+independent qualifier verifies the Extension VIII source checkpoint,
+byte/hash-bound compact products and 98-row catalogue. If review fails, expire
+this candidate and retain the prior verified artifact; no production
+publication, Worker/D1, schedule, subscriber or notification rollback is
+implicated.
+
+The validator’s real remote-tile result remains 18 requested/0 loaded with
+accessible fallback passing. The exact HTTPS portal and physical Safari gates
+remain owner-controlled, and this candidate has not altered the established
+deployment order.

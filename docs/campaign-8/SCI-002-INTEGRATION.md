@@ -93,3 +93,11 @@ detectable change remain unknown; placeholder source-class values are not
 measured accuracy. The numeric-raster and dynamic-model gates remain closed or
 blocked as documented by SCI-002. Extension VII remains research-only and is
 excluded from operational alerts, notifications, forecasts and deployment.
+
+## Extension VIII: archive-wide catalogue and spatial qualification
+
+SCI-002 Extension VIII is consumed from `7406a92a184c76f938e70476ee16dcbd0541d2be` through the exact consumer at `data/research/sci-002-extension-viii/consumer.json`. Seven compact products are byte/hash bound, including the archive-wide event atlas and 98-row event catalogue, cross-station wave qualification, road-terrain topology sensitivity, building/protective inventory, scientific gate matrix and source manifest. Raw archives and source-restricted records remain private.
+
+The Evidence Ledger exposes all 98 qualified Portland episodes with searchable event/date/value text, minor/moderate/major threshold categorization, peak and same-timestamp departure, sampled durations, gap termination and native Camp Ellis fields. The UI does not infer trend, probability, return period, forecast skill, absolute Camp Ellis comparison or any flood/closure result. Portland remains 8418150 ft MLLW; Camp Ellis remains native gage height above NAVD88 with no conversion.
+
+The Science view retains the centered-level relationship (`r=0.998362`) separately from the weak Portland-departure/Camp-Ellis-centered anomaly relationship (`r=0.1259`), and labels both descriptive only. Exact building intersections remain 2/16/112 for HAT/HAT+1.6/HAT+3.9 with 132.932/843.772/11,399.097 m²; protective vertical fields remain null. Road graph counts and endpoint tolerance sensitivity remain topology research, not routing, access or closure evidence. Extension VIII is excluded from operational alerts, notifications, forecasts and deployment.

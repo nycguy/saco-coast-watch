@@ -233,6 +233,54 @@ identity/browser smoke if changed evidence requires it. Do not re-import the
 immutable source, retry unchanged remote tiles, merge, deploy, open a PR,
 enable notifications, or change production state.
 
+## ENG-009 targeted continuation v1.2 restart checkpoint
+
+The registered integrity correction is complete on implementation checkpoint
+`cf21942f60d77042335eb0349344a00fa69c8bff`, based on engineering HEAD
+`a1a929b65dca4944baf2a2bb095ca5efba89c0d8` and immutable source
+`9cf8348035369f4a9499f7f269b07186f9601614`. The durable recovery/state
+checkpoint is the subsequent documentation commit recorded in the scoped
+register; it is intentionally distinct from the code checkpoint.
+
+Candidate `sacocast-campaign8-cf21942f60d7` qualified with 99 datasets. Exact
+current or cached consumer/profile bytes require independent manifest and
+SHA-256 evidence; wrong cached numerical readings, missing manifest evidence,
+corrupt PNGs and substituted decodable PNGs all fail closed. Both image
+responses match pinned bytes and decode at map `1601x526` and profile
+`1781x882`; positive browser coverage remains 320/375/390/430/768/1440 CSS px.
+
+The 403-test Python suite, 283-test Node/Worker suite, 4-test focused suite,
+candidate qualifier, validator, roadway-QC smoke and final-readiness smoke
+passed. The full validator retains the genuine external map gate of 18
+requested/0 loaded tiles with `blankFraction=0.9871`; HTTPS owner transport and
+physical device acceptance remain unverified. Do not repeat unchanged tile or
+tunnel attempts, reacquire science, merge, deploy, open a PR or mutate live
+notification/production state.
+
+## ENG-009 targeted continuation v1.2 restart checkpoint
+
+The registered integrity correction is complete on implementation checkpoint
+`cf21942f60d77042335eb0349344a00fa69c8bff`, based on engineering HEAD
+`a1a929b65dca4944baf2a2bb095ca5efba89c0d8` and immutable source
+`9cf8348035369f4a9499f7f269b07186f9601614`. The durable recovery/state
+checkpoint is the subsequent documentation commit recorded in the scoped
+register; it is intentionally distinct from the code checkpoint.
+
+Candidate `sacocast-campaign8-cf21942f60d7` qualified with 99 datasets. Exact
+current or cached consumer/profile bytes require independent manifest and
+SHA-256 evidence; wrong cached numerical readings, missing manifest evidence,
+corrupt PNGs and substituted decodable PNGs all fail closed. Both image
+responses match pinned bytes and decode at map `1601x526` and profile
+`1781x882`; positive browser coverage remains 320/375/390/430/768/1440 CSS px.
+
+The 403-test Python suite, 283-test Node/Worker suite, 4-test focused suite,
+candidate qualifier, validator, roadway-QC smoke and final-readiness smoke
+passed. The full validator retains the genuine external map gate of 18
+requested/0 loaded tiles with `blankFraction=0.9871`; HTTPS owner transport and
+physical device acceptance remain unverified. Do not repeat unchanged tile or
+tunnel attempts, reacquire science, merge, deploy, open a PR or mutate live
+notification/production state.
+
 ## ENG-009 targeted continuation v1.1 restart checkpoint
 
 The registered failure-handling rework is complete. The implementation remote

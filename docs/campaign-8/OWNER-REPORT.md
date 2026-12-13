@@ -309,3 +309,53 @@ of 18 requested / 0 loaded tiles and blankFraction 0.9871. HTTPS owner preview,
 physical Safari/Home Screen/VoiceOver, notification, OPS, scientific/pavement
 and production gates remain separate and open. No production, notification,
 permission, cost, main-branch or release state changed.
+
+## Targeted continuation v1.2 — Island View Street integrity authentication
+
+This final bounded integrity correction started from engineering HEAD
+`a1a929b65dca4944baf2a2bb095ca5efba89c0d8` and preserved immutable SCI-002
+source `9cf8348035369f4a9499f7f269b07186f9601614`. The isolated baseline
+reproduced both independent review failures: a structurally valid but altered
+cached consumer rendered a wrong `99.000000000 m` value as verified when the
+current files were unavailable, and a substituted but decodable profile PNG
+was accepted with the map's wrong `1601x526` dimensions.
+
+The implementation checkpoint is `cf21942f60d77042335eb0349344a00fa69c8bff`,
+published fast-forward to `origin/implementation/coastal-platform-campaign-8`.
+Current and cached consumer/profile data now require exact manifest evidence,
+raw-byte length and SHA-256 matches against independent pins. The browser
+independently validates every displayed field: both minima, metres/feet,
+coordinates, cell-center and centerline distances, both chainage directions,
+offsets, source role/code and the tied native minima. Both image response
+payloads must match independent byte/SHA-256 pins and decode to the expected
+map `1601x526` and profile `1781x882` before the verified panel can render.
+Older roadway panels remain unchanged.
+
+The clean candidate is `sacocast-campaign8-cf21942f60d7` with 99 manifest
+datasets, publication id `09c54506d7dfca8d`, and 27,838,685 bytes. Manifest
+SHA-256 is `2b346a69bb7530f77628d75264875910bc79ec9a34a009a9f6a440cbdd7b835a`;
+review-candidate SHA-256 is
+`da5a319d97dafb45ec06cb252710c812c255f0f0acf579ab2bb9c35aa2cba565`.
+
+Actual evidence:
+
+- `python3 -m unittest discover -s tests -q`: 403 passed.
+- `node --test tests/*.test.mjs`: 283 passed.
+- Focused Island View validator suite: 4 passed, with 14 deterministic
+  invalid-input classes including wrong numerical consumer/profile readings.
+- Candidate qualifier, exact five-artifact validator, syntax, compile and
+  diff checks passed.
+- Positive browser identity smoke passed at 320/375/390/430/768/1440 CSS px.
+- Negative browser smoke passed for missing manifest, invalid LKG, wrong cached
+  readings, corrupt PNG and substituted decodable PNG; no measurement table
+  rendered in any case.
+- Roadway-QC and final-readiness browser smokes passed on the exact candidate.
+
+The prescribed full validator passed deterministic Python/Node, artifact,
+syntax and accessible map-fallback stages, then retained the known external
+map result: 18 requested, 0 loaded, `blankFraction=0.9871`. Managed Playwright
+was unavailable, so browser evidence used explicit Chromium
+`/usr/bin/chromium` 156.0.8078.79. HTTPS owner preview, physical Safari/
+Home Screen/VoiceOver, NOTIFY-004/005, OPS, scientific/pavement and release
+authorization gates remain open. No main, production, notification,
+permission, cost, PR or release state changed.

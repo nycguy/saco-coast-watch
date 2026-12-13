@@ -73,3 +73,29 @@ decode. 403 Python and 283 Node/Worker tests passed; 12 deterministic invalid
 fixtures plus invalid-LKG and corrupt-image browser cases failed closed; image
 decode passed at 320/375/390/430/768/1440 CSS px. External tile, HTTPS and
 physical-device gates remain unchanged and open.
+
+## Targeted continuation v1.2 complete
+
+Integrity authentication is published at code checkpoint
+`cf21942f60d77042335eb0349344a00fa69c8bff`, from baseline
+`a1a929b65dca4944baf2a2bb095ca5efba89c0d8`, with immutable source
+`9cf8348035369f4a9499f7f269b07186f9601614`. Candidate
+`sacocast-campaign8-cf21942f60d7` has 99 datasets and passed the independent
+qualifier. The separate recovery/state checkpoint is the durable documentation
+commit recorded in the register; do not conflate it with the code commit.
+
+The v1.2 review failures were reproduced in isolated local fixtures before the
+fix: wrong cached numerical readings activated the verified table when current
+files were unavailable, and a substituted but decodable PNG activated with
+wrong dimensions. The corrected consumer requires exact raw bytes and manifest
+evidence for current or cached identity/profile data; the browser independently
+checks displayed field values, both distance roles, chainages, offsets and
+tied minima. Both actual PNG responses require pinned bytes/SHA-256 and decode
+to `1601x526` / `1781x882`. Four focused validator tests cover 14 invalid
+fixture classes; positive six-width image decoding and five negative browser
+cases pass. Roadway-QC and final-readiness smokes pass.
+
+The full validator remains externally limited at 18 requested/0 loaded map
+tiles (`blankFraction=0.9871`). HTTPS, physical device, scientific/pavement,
+notification, OPS and production gates remain owner-controlled. E8 remains
+reserve; no additional scope is authorized.

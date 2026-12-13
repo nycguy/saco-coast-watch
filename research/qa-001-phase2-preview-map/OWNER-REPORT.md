@@ -9,6 +9,18 @@ runtime could not be installed under the environment's permitted network. This
 is a genuine runtime blocker, preserved fail-closed. No browser acceptance is
 claimed.
 
+This continuation closes the validator rework scope without altering the
+original producer record. Validator v2 independently authenticates the exact
+19-case ledger, distinguishes a complete blocked ledger from measured evidence,
+and rejects incomplete, fabricated, duplicate, extra, mixed-status,
+hash/byte/path-inconsistent, unsafe-flag, and invalid-outcome records.
+
+Continuation authority: assignment commit
+`7e5d87cb7cddfc4f92bdd2e4434efa526357409f`, scoped register
+`d885e4456a73302f5d73c5834e8003c2f6a154da`, exact baseline
+`f1f787c05fa0477a25d2e697399b61c6cc42d8f5`. The continuation is browser
+independent and remains confined to this research directory.
+
 ## Exact inputs and boundaries
 
 | Item | Value |
@@ -88,6 +100,26 @@ python3 research/qa-001-phase2-preview-map/test_contract.py --unit
 Observed result: passed positive and negative contract assertions. The
 blocked matrix contract also validated successfully and is marked
 `blocked_by_required_browser_runtime`.
+
+The continuation validator suite also executed:
+
+```text
+python3 research/qa-001-phase2-preview-map/test_evidence_validator_v2.py --json-report research/qa-001-phase2-preview-map/results/evidence-validator-v2-tests.json
+python3 research/qa-001-phase2-preview-map/evidence_validator_v2.py --matrix research/qa-001-phase2-preview-map/results/matrix.json --source-manifest research/qa-001-phase2-preview-map/results/source-manifest.json --evidence-root research/qa-001-phase2-preview-map --candidate-root ../phase2-work/candidate --legacy-root ../phase2-work/legacy-validation --fixture-root ../phase2-work/synthetic-fixtures --output research/qa-001-phase2-preview-map/results/evidence-validator-v2.json
+```
+
+Observed results: 8 deterministic adversarial tests passed, with browser
+invocation, runtime installation, and network contact all false. Validator v2
+classified the preserved original ledger as
+`all_blocked_ledger_non_consumable`, with zero findings and
+`evidence_consumable:false`.
+
+The runner was hardened for a future browser-available run: browser launch
+failure is separate from per-case errors, exact loopback origins are allowlisted,
+service workers are blocked, permission mocks never call the native permission
+API, measured recovery can pass or fail only from concrete observations, and
+unmeasured recovery is `UNKNOWN` rather than a hypothetical defect. The runner
+was not executed in this continuation.
 
 ## Consumer interpretation
 

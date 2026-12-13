@@ -33,6 +33,15 @@ See:
 - `results/consumer-contract.json` for the downstream acceptance and rejection
   rules.
 - `results/command-log.txt` for the actual commands and runtime blocker.
+- `evidence_validator_v2.py` and `results/evidence-validator-v2.json` for the
+  browser-independent fail-closed validator continuation.
+- `test_evidence_validator_v2.py` and
+  `results/evidence-validator-v2-tests.json` for adversarial deterministic
+  tests. These tests do not launch a browser or install a runtime.
 - `OWNER-REPORT.md` for the technical report and gate interpretation.
 - `RESUME.md` for the exact continuation command once the pinned browser is
   available.
+
+The original producer ledger remains unchanged. Validator v2 classifies its
+complete 19-case blocked record as `all_blocked_ledger_non_consumable`; it does
+not convert blocked or unknown evidence into measured evidence.

@@ -3,6 +3,11 @@
 Resume only after the pinned Playwright Chromium 1234 executable is available
 in the managed environment. Do not substitute a system browser.
 
+The browser-independent continuation is complete. Do not rerun the unchanged
+browser installation failure as part of this checkpoint. The original blocked
+ledger is preserved, and validator v2 already authenticated it as complete but
+non-consumable.
+
 From the repository root, using the already recovered scratch artifacts:
 
 ```bash

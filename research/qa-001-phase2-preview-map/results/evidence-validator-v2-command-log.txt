@@ -1,0 +1,20 @@
+Continuation authority: docs/coordination/QA-001-PHASE2-EVIDENCE-VALIDATOR-CONTINUATION.md
+Assignment commit: 7e5d87cb7cddfc4f92bdd2e4434efa526357409f
+Scoped register: d885e4456a73302f5d73c5834e8003c2f6a154da
+Continuation baseline: f1f787c05fa0477a25d2e697399b61c6cc42d8f5
+Assigned branch: research/coastal-platform-release-qualification
+
+No browser launch, runtime installation, unchanged HTTP 403 retry, network route, deployment, external outreach, permission, notification, product, ENG, science, or coordination-register action was performed.
+
+python3 -m py_compile research/qa-001-phase2-preview-map/run_matrix.py research/qa-001-phase2-preview-map/evidence_validator_v2.py research/qa-001-phase2-preview-map/test_evidence_validator_v2.py
+RESULT: passed; syntax-only, no browser invocation.
+
+python3 research/qa-001-phase2-preview-map/test_evidence_validator_v2.py --json-report research/qa-001-phase2-preview-map/results/evidence-validator-v2-tests.json
+RESULT: passed; 8 tests; browser_invoked=false; runtime_install_attempted=false; network_contacted=false.
+
+python3 research/qa-001-phase2-preview-map/evidence_validator_v2.py --matrix research/qa-001-phase2-preview-map/results/matrix.json --source-manifest research/qa-001-phase2-preview-map/results/source-manifest.json --evidence-root research/qa-001-phase2-preview-map --candidate-root ../phase2-work/candidate --legacy-root ../phase2-work/legacy-validation --fixture-root ../phase2-work/synthetic-fixtures --output research/qa-001-phase2-preview-map/results/evidence-validator-v2.json
+RESULT: classification=all_blocked_ledger_non_consumable; evidence_consumable=false; findings=0.
+
+Adversarial coverage: one-row ledger, incomplete nine-row fabricated ledger, duplicates, extra identity, mixed blocked/unknown status, byte/hash tampering, out-of-root artifact path, forbidden flags, invalid outcome, explicit measured recovery pass, explicit measured recovery fail, and unmeasured recovery UNKNOWN.
+
+Original results/matrix.json, results/source-manifest.json, results/consumer-contract.json, fixtures, and prior producer files were preserved byte-for-byte during this continuation.

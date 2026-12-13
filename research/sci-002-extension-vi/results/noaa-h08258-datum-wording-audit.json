@@ -11,6 +11,13 @@
   },
   "retrievals": [
     {
+      "url": "https://data.ngdc.noaa.gov/platforms/ocean/nos/coast/H08001-H10000/H08258/GEODAS/H08258.a93.gz",
+      "http_status": 200,
+      "bytes": 16898,
+      "sha256": "40172172154b64bc3fd76ca5828d201f1a2ad0dcef5c06e506c9a50877bc7976",
+      "role": "source-native fixed-width sounding archive; parsed in place without datum conversion"
+    },
+    {
       "url": "https://www.ngdc.noaa.gov/metadata/published/NOAA/NESDIS/NGDC/MGG/NOS/H08001-H10000/iso/xml/H08258.xml",
       "http_status": 200,
       "bytes": 100321,
@@ -30,6 +37,15 @@
     "H93_horizontal_datum_records": ["NOS31", "NOS06"],
     "metadata_contains_literal_MLLW": false,
     "qualified_interpretation": "Preserve the source-native phrase Mean Low Water. Do not silently rewrite it as MLLW or apply a vertical transformation."
+  },
+  "a93_parse_qualification": {
+    "parser": "research/sci-002-extension-v/scripts/parse_hyd93_a93.py",
+    "record_count": 2308,
+    "known_soundings": 2295,
+    "value_units": "meters, tenths implied by A93 code 711",
+    "bbox_wgs84": [43.459957, -70.449156, 43.495631, -70.372252],
+    "value_range_m": [-1.8, 12.2],
+    "datum_conversion_applied": false
   },
   "gate_disposition": {
     "wording_conflict": "resolved_for_source_fidelity",

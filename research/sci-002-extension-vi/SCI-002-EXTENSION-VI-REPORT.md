@@ -46,8 +46,10 @@ Both use the native phrase `Mean Low Water`, with H93 vertical-datum code
 `02`; the retrieved metadata does not use the literal `MLLW`. The corrected
 interpretation is therefore source fidelity: preserve `Mean Low Water`, do not
 silently normalize it to `MLLW`, and do not apply a vertical transformation.
-This resolves the wording discrepancy while leaving the local vertical-tie and
-continuous-bathymetry gates open.
+The directly retrieved A93 archive parsed to 2,295 known soundings, with values
+from -1.8 m to 12.2 m, without a datum conversion. This resolves the wording
+discrepancy while leaving the local vertical-tie and continuous-bathymetry
+gates open.
 
 ## Gate disposition
 

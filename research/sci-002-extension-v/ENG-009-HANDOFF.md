@@ -1,7 +1,7 @@
 # SCI-002 Extension V handoff to ENG-009
 
 Source branch: `research/coastal-science-campaign-2`  
-Source checkpoint: `ef6bb2a1a4eb86e1df70a7e7c98448dc4e0b7922`  
+Source checkpoint: `e738631d0578254ab79b61042050bd6723af8bc4`  
 Maturity: research-only, implementation-ready evidence with open scientific and rights gates
 
 ENG-009 may consume the compact outputs in this directory inside its existing

@@ -1,0 +1,53 @@
+{
+  "assignment": "SCI-002",
+  "workstream": "D",
+  "maturity": "structurally_validated_source_qualification",
+  "noaa_h08258": {
+    "survey": "H08258",
+    "title": "Jordan Point to Factory Island, Saco River, Maine",
+    "survey_dates": ["1955-10-12", "1955-11-11"],
+    "source_url": "https://www.ngdc.noaa.gov/nos/H08001-H10000/H08258.html",
+    "point_file_url": "https://data.ngdc.noaa.gov/platforms/ocean/nos/coast/H08001-H10000/H08258/GEODAS/H08258.a93.gz",
+    "metadata_url": "https://data.ngdc.noaa.gov/platforms/ocean/nos/coast/H08001-H10000/H08258/GEODAS/H08258_h93.htm",
+    "records": 2308,
+    "known_soundings": 2295,
+    "bbox_wgs84": {"min_lat": 43.459957, "max_lat": 43.495631, "min_lon": -70.449156, "max_lon": -70.372252},
+    "value_range_m": [-1.8, 12.2],
+    "value_median_m": 1.8,
+    "horizontal_datum": "NAD27 original records; metadata also identifies an NAD83 dissemination system",
+    "vertical_datum": "Mean Low Water",
+    "original_units": "feet in H93 metadata; A93 code 711 values are delivered as meters with tenths implied",
+    "use": "historical point-sounding coverage and datum evidence only; not merged into the modern terrain surface",
+    "rights": "NOAA reports no license assigned; retain raw file privately and seek permission before redistribution"
+  },
+  "usace_2021_saco_condition_survey": {
+    "survey_id": "ME_60_SAC_20210721_CS_032",
+    "source_url": "https://www.nae.usace.army.mil/Portals/74/docs/Navigation/ME/SAC/ME_60_SAC_20210721_CS_032.PDF",
+    "issue_date": "2021-07-30",
+    "horizontal_datum": "Maine West, ME-1802 NAD83",
+    "vertical_datum": "MLLW",
+    "method": "RTK GPS tides, Trimble SPS 855, R2 Sonic 2024 multibeam",
+    "published_conversion": "5.37 ft MLLW-to-NAVD88 correction, cited to NOAA station/benchmark 8418606 as of 2003-04-21",
+    "coverage_limit": "Federal navigation project not surveyed in its entirety; chart is shoalest soundings, not a complete terrain surface",
+    "use": "independent vertical-reference and survey-method evidence, not a continuous AOI bathymetry handoff",
+    "rights": "public official PDF; underlying point cloud/XYZ not identified in the bounded retrieval"
+  },
+  "camp_ellis_vertical_gate": {
+    "status": "open",
+    "finding": "The USACE correction is useful project context but does not prove the Camp Ellis USGS radar sensor zero or convert the gage into Portland MLLW.",
+    "required_evidence": ["sensor installation datum and benchmark tie", "leveling or survey control record", "timestamped independent high-water mark or co-located water level"]
+  },
+  "continuous_bathymetry_gate": {
+    "status": "open",
+    "finding": "H08258 is historical and partial; the 2021 USACE chart is partial and shoalest-sounding based. Neither closes continuous nearshore/offshore bathymetry coverage for Pilot 01."
+  },
+  "independent_validation_gate": {
+    "status": "open",
+    "finding": "No new survey-quality HWM geometry or independent closure polygon was obtained in this extension."
+  },
+  "unsent_owner_requests": [
+    "Request the USACE 2021 survey point file and metadata if redistribution is permitted, including exact vertical transformation and coverage footprint.",
+    "Request Camp Ellis gage benchmark/sensor-zero control documentation and any co-located survey or HWM records.",
+    "Request rights and redistribution terms for NOAA H08258 A93 soundings before any external publication of raw points."
+  ]
+}

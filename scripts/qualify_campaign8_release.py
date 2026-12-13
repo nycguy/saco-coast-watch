@@ -49,6 +49,8 @@ def qualify(root: Path, review_url: str | None = None) -> dict:
     if candidate.get("science_extension_vi_status") != "research_only_compact_products_verified_at_branch_head": failures.append("SCI-002 Extension VI status is not qualified")
     if candidate.get("science_extension_viii_checkpoint") != "7406a92a184c76f938e70476ee16dcbd0541d2be": failures.append("SCI-002 Extension VIII checkpoint is not pinned")
     if candidate.get("science_extension_viii_status") != "qualified_research_only_archive_catalogue_and_spatial_consumer": failures.append("SCI-002 Extension VIII status is not qualified")
+    if candidate.get("science_full_backlog_checkpoint") != "68d683ce810b4828d82942caa10f7c523ffc58bf": failures.append("SCI-002 full-backlog checkpoint is not pinned")
+    if candidate.get("science_full_backlog_status") != "qualified_research_only_hash_bound_consumer_with_open_scientific_gates": failures.append("SCI-002 full-backlog status is not qualified")
     if candidate.get("roadway_qc_handoff_checkpoint") != "3b171b69d7a2b136b3c35e31d8403ce78c054f6d": failures.append("roadway QC handoff checkpoint is not pinned")
     gis_manifest = candidate.get("gis_manifest") or {}
     if gis_manifest.get("artifact_count") != 27 or gis_manifest.get("total_bytes") != 25445058 or gis_manifest.get("status") != "verified_compact_research_derivatives": failures.append("GIS-005 compact manifest is not qualified")
@@ -86,6 +88,25 @@ def qualify(root: Path, review_url: str | None = None) -> dict:
                 if len(list(csv.DictReader(handle))) != 98: failures.append("Extension VIII catalogue does not contain 98 episodes")
         except (OSError, ValueError, KeyError) as error:
             failures.append(f"SCI-002 Extension VIII consumer validation failed: {error}")
+    full_backlog = root / "data/research/sci-002-full-backlog/consumer.json"
+    if not full_backlog.is_file():
+        failures.append("missing SCI-002 full-backlog consumer")
+    else:
+        try:
+            consumer = json.loads(full_backlog.read_text(encoding="utf-8"))
+            if consumer.get("source_checkpoint") != "68d683ce810b4828d82942caa10f7c523ffc58bf": failures.append("full-backlog consumer source checkpoint is not exact")
+            if consumer.get("production_eligible") is not False: failures.append("full-backlog consumer is not research-only")
+            for relative, expected in (consumer.get("producer_artifacts") or {}).items():
+                path = root / "data/research/sci-002-full-backlog" / relative
+                if not path.is_file():
+                    failures.append(f"missing full-backlog product: {relative}")
+                    continue
+                if path.stat().st_size != expected.get("bytes") or hashlib.sha256(path.read_bytes()).hexdigest() != expected.get("sha256"):
+                    failures.append(f"full-backlog product hash/size mismatch: {relative}")
+            if consumer.get("cross_station_contract", {}).get("forecast_eligible_pairs") != 0: failures.append("full-backlog forecast gate is not zero eligible")
+            if "no_scheduled_collection" not in consumer.get("restrictions", []): failures.append("full-backlog scheduled collection restriction is missing")
+        except (OSError, ValueError, KeyError) as error:
+            failures.append(f"SCI-002 full-backlog consumer validation failed: {error}")
     legacy = candidate.get("legacy_routes_preserved", [])
     if "../index.html" not in legacy or "../eastcast/index.html" not in legacy: failures.append("legacy root and EastCast routes are not recorded as preserved")
     emitted = "\n".join(path.read_text(encoding="utf-8", errors="ignore") for path in root.rglob("*") if path.is_file() and path.suffix.lower() in {".html", ".js", ".mjs", ".json", ".css"})

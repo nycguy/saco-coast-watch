@@ -8,6 +8,18 @@ export function pushCapability({ secureContext, serviceWorker, pushManager, noti
   return { supported: true, reason: null };
 }
 
+export const DEFAULT_EVENT_NOTIFICATION_PREFERENCES = Object.freeze({
+  starts: true, ends: true, changes: true, sound: true,
+  quietHours: Object.freeze({ enabled: true, start: '22:00', end: '07:00', timezone: 'America/New_York' }),
+  criticalHazardsOverrideQuietHours: false,
+});
+export function cloneDefaultEventNotificationPreferences() {
+  return {
+    ...DEFAULT_EVENT_NOTIFICATION_PREFERENCES,
+    quietHours: { ...DEFAULT_EVENT_NOTIFICATION_PREFERENCES.quietHours },
+  };
+}
+
 export function decodeVapidPublicKey(value) {
   if (typeof value !== 'string' || !/^[A-Za-z0-9_-]{87,88}$/.test(value)) throw new TypeError('Invalid VAPID public key');
   const padded = value.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - value.length % 4) % 4);
@@ -63,7 +75,7 @@ export async function enrollCoastalNotifications({ serviceWorker = navigator.ser
   const result = await enrollPushFromGesture({
     serviceWorker, notification, vapidPublicKey,
     saveSubscription: async (subscription) => {
-      const preferences = { starts: true, ends: true, changes: true, sound: true };
+      const preferences = cloneDefaultEventNotificationPreferences();
       const registered = await api('/push/devices', { method: 'POST', body: { subscription, preferences } });
       storage.setItem(CREDENTIAL_KEY, JSON.stringify({ deviceId: registered.deviceId, token: registered.token }));
       if (onSave) onSave(preferences);

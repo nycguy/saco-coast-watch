@@ -1,8 +1,8 @@
 import {
-  pushCapability, readPushCredential, getCoastalPushConfiguration, enrollCoastalNotifications, getCoastalNotificationPreferences, getCoastalNotificationHistory, sendCoastalTestNotification,
+  pushCapability, readPushCredential, getCoastalPushConfiguration, enrollCoastalNotifications, getCoastalNotificationPreferences, getCoastalNotificationHistory, sendCoastalTestNotification, DEFAULT_EVENT_NOTIFICATION_PREFERENCES, cloneDefaultEventNotificationPreferences,
   updateCoastalNotificationPreferences, disableCoastalNotifications, getCoastalThresholdPreferences,
   saveCoastalThresholdPreferences, requestCoastalThresholdEmail,
-} from './push-subscriptions.mjs?v=20261208-audible-push-1';
+} from './push-subscriptions.mjs?v=20261213-notification-preferences-1';
 
 const byId = id => document.getElementById(id);
 const alertsButton = byId('alertsButton');
@@ -30,6 +30,11 @@ const thresholdEmailAddress = byId('thresholdEmailAddress');
 const thresholdLinkedEmail = byId('thresholdLinkedEmail');
 const thresholdSave = byId('thresholdSave');
 const thresholdStatus = byId('thresholdStatus');
+const quietHoursEnabled = byId('pushQuietHoursEnabled');
+const quietStart = byId('pushQuietStart');
+const quietEnd = byId('pushQuietEnd');
+const quietTimezone = byId('pushQuietTimezone');
+const criticalOverride = byId('pushCriticalOverride');
 const prefsStorageKey = 'sacocast.push.preferences.v1';
 let pushConfig = null;
 let appPushVerified = null;
@@ -42,13 +47,35 @@ updateAlertsEntryState();
 const getPrefs = () => {
   try {
     const stored = JSON.parse(localStorage.getItem(prefsStorageKey) || 'null');
-    return { starts: stored?.starts !== false, ends: stored?.ends !== false, changes: stored?.changes !== false, sound: stored?.sound !== false };
-  } catch (_) { return { starts: true, ends: true, changes: true, sound: true }; }
+    return {
+      starts: stored?.starts !== false, ends: stored?.ends !== false, changes: stored?.changes !== false, sound: stored?.sound !== false,
+      quietHours: {
+        enabled: stored?.quietHours?.enabled !== false,
+        start: /^([01]\d|2[0-3]):[0-5]\d$/.test(stored?.quietHours?.start) ? stored.quietHours.start : DEFAULT_EVENT_NOTIFICATION_PREFERENCES.quietHours.start,
+        end: /^([01]\d|2[0-3]):[0-5]\d$/.test(stored?.quietHours?.end) ? stored.quietHours.end : DEFAULT_EVENT_NOTIFICATION_PREFERENCES.quietHours.end,
+        timezone: typeof stored?.quietHours?.timezone === 'string' && stored.quietHours.timezone ? stored.quietHours.timezone : DEFAULT_EVENT_NOTIFICATION_PREFERENCES.quietHours.timezone,
+      },
+      criticalHazardsOverrideQuietHours: stored?.criticalHazardsOverrideQuietHours === true,
+    };
+  } catch (_) { return cloneDefaultEventNotificationPreferences(); }
 };
 function setPrefs(value) {
   for (const [name, key] of [['pushStarts', 'starts'], ['pushEnds', 'ends'], ['pushChanges', 'changes'], ['pushSounds', 'sound']]) byId(name).checked = value[key] !== false;
+  const quiet = value?.quietHours || DEFAULT_EVENT_NOTIFICATION_PREFERENCES.quietHours;
+  quietHoursEnabled.checked = quiet.enabled !== false;
+  quietStart.value = quiet.start || DEFAULT_EVENT_NOTIFICATION_PREFERENCES.quietHours.start;
+  quietEnd.value = quiet.end || DEFAULT_EVENT_NOTIFICATION_PREFERENCES.quietHours.end;
+  quietTimezone.value = quiet.timezone || DEFAULT_EVENT_NOTIFICATION_PREFERENCES.quietHours.timezone;
+  if (![...quietTimezone.options].some(option => option.value === quietTimezone.value)) quietTimezone.value = DEFAULT_EVENT_NOTIFICATION_PREFERENCES.quietHours.timezone;
+  criticalOverride.checked = value?.criticalHazardsOverrideQuietHours === true;
 }
-function currentPrefs() { return { starts: byId('pushStarts').checked, ends: byId('pushEnds').checked, changes: byId('pushChanges').checked, sound: byId('pushSounds').checked }; }
+function currentPrefs() {
+  return {
+    starts: byId('pushStarts').checked, ends: byId('pushEnds').checked, changes: byId('pushChanges').checked, sound: byId('pushSounds').checked,
+    quietHours: { enabled: quietHoursEnabled.checked, start: quietStart.value, end: quietEnd.value, timezone: quietTimezone.value },
+    criticalHazardsOverrideQuietHours: criticalOverride.checked,
+  };
+}
 function updateAlertsEntryState() {
   const label = appPushVerified === null ? 'Alerts' : appPushVerified ? 'Manage Alerts' : 'Create Alerts';
   alertsButton.textContent = label;
@@ -266,7 +293,7 @@ enable.addEventListener('click', async () => {
   try {
     const result = await enrollCoastalNotifications({ onSave: setPrefs, vapidPublicKey: pushConfig?.publicKey });
     if (!result.enrolled) { status.textContent = 'Notifications were not enabled. You can try again whenever you like.'; return; }
-    const next = { starts: true, ends: true, changes: true, sound: true };
+    const next = cloneDefaultEventNotificationPreferences();
     localStorage.setItem(prefsStorageKey, JSON.stringify(next));
     showEnrolled();
     status.textContent = 'App notifications are on for this device.';

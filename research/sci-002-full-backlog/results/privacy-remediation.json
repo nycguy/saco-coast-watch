@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "work_package": "S0 privacy remediation",
+  "status": "current_tree_sanitized",
+  "source_checkpoint": "68d683ce810b4828d82942caa10f7c523ffc58bf",
+  "finding": {
+    "affected_current_tree_files": 2,
+    "finding": "Private provider identifiers were present in the recovery ledger and a test assertion from the current research package.",
+    "historical_commits_rewritten": false,
+    "sharing_permissions_changed": false,
+    "owner_permission_review_required": true
+  },
+  "remediation": {
+    "provider_identifiers_removed_from_current_tree": true,
+    "storage_reference_replaced_with_opaque_description": true,
+    "archive_size_and_sha256_preserved": true,
+    "whole_package_scan": {
+      "files_scanned": 52,
+      "storage_identifier_fields_found": 0,
+      "signed_provider_urls_found": 0,
+      "credentials_found": 0
+    },
+    "regression_test": "tests/test_privacy_sanitization.py"
+  },
+  "affected_artifacts": {
+    "results/s0-source-recovery.json": {
+      "bytes": 2857,
+      "sha256": "02840569ea5a64619eed37d14525cc5788316d9b5bf925e4061fd76b508440c1"
+    },
+    "tests/test_s5678.py": {
+      "sha256": "e07426d28ed5fbd71c86f20482c937fe54de0190b365b787ad5e45585939a669"
+    },
+    "tests/test_privacy_sanitization.py": {
+      "sha256": "6a64077b3ecfddf7dc93c19e8f89871c4297067ccd113488091ec93984ac9190"
+    }
+  },
+  "restrictions": {
+    "private_archive_retained": true,
+    "raw_restricted_data_published": false,
+    "external_correspondence_sent": false,
+    "production_changed": false,
+    "history_rewrite_requested": false
+  }
+}

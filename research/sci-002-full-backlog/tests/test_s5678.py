@@ -5,7 +5,6 @@ import tempfile
 import unittest
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -43,17 +42,14 @@ class S5678Tests(unittest.TestCase):
         base = {"geographic_id": "P8418150", "variable": "water_level", "unit": "ft", "vertical_datum": "MLLW", "issued_at": "2024-01-13T00:00:00Z", "valid_from": "2024-01-13T01:00:00Z", "valid_to": "2024-01-13T03:00:00Z"}
         obs = {"geographic_id": "P8418150", "variable": "water_level", "unit": "ft", "vertical_datum": "MLLW", "observed_at": "2024-01-13T02:00:00Z", "quality_state": "qualified"}
         self.assertTrue(S6.evaluate_pair(base, obs)["eligible"])
-        mismatch = dict(obs, geographic_id="USGS-432742070225401")
-        self.assertEqual(S6.evaluate_pair(base, mismatch)["reason"], "geographic_id_mismatch")
-        datum = dict(obs, vertical_datum="NAVD88")
-        self.assertEqual(S6.evaluate_pair(base, datum)["reason"], "vertical_datum_mismatch")
+        self.assertEqual(S6.evaluate_pair(base, dict(obs, geographic_id="other-station"))["reason"], "geographic_id_mismatch")
+        self.assertEqual(S6.evaluate_pair(base, dict(obs, vertical_datum="NAVD88"))["reason"], "vertical_datum_mismatch")
 
     def test_missing_and_stale_contract_inputs_are_rejected(self):
         forecast = {"geographic_id": "P8418150", "variable": "water_level", "unit": "ft", "vertical_datum": "MLLW", "issued_at": "2024-01-13T00:00:00Z", "valid_from": "2024-01-13T01:00:00Z", "valid_to": "2024-01-13T03:00:00Z"}
         missing = {"geographic_id": "P8418150", "variable": "water_level", "unit": "ft", "vertical_datum": "MLLW", "quality_state": "qualified"}
         self.assertEqual(S6.evaluate_pair(forecast, missing)["reason"], "observation_outside_valid_window")
-        stale = dict(missing, observed_at="2024-01-13T02:00:00Z", quality_state="stale")
-        self.assertEqual(S6.evaluate_pair(forecast, stale)["reason"], "observation_not_qualified")
+        self.assertEqual(S6.evaluate_pair(forecast, dict(missing, observed_at="2024-01-13T02:00:00Z", quality_state="stale"))["reason"], "observation_not_qualified")
 
     def test_outputs_are_json_serializable(self):
         json.dumps(S5.run())
@@ -61,7 +57,6 @@ class S5678Tests(unittest.TestCase):
             path = Path(tmp) / "sample.csv.gz"
             import gzip
             path.write_bytes(gzip.compress(b"timestamp_utc,source_quality_flag,source_quality_code\n2024-01-01T00:00:00Z,0,0,0,0,v\n"))
-            # This check only exercises the module import and parser contract; full archive profiling is run separately.
             self.assertTrue(path.exists())
 
     def test_contract_and_gate_artifacts_preserve_restrictions(self):
@@ -74,8 +69,8 @@ class S5678Tests(unittest.TestCase):
         self.assertFalse(readiness["site_dynamic_model_authorized"])
         self.assertEqual(next(x for x in readiness["readiness"] if x["prerequisite"] == "synthetic numerical verification")["status"], "passed_as_synthetic_only")
         audit = (ROOT / "results/s5-s8/source-audit.json").read_text()
-        self.assertNotIn("1I-cjfm1uvJQW-B-AXI7lU-M39Oe4ubGa", audit)
-        self.assertNotIn("1WVhatGFIzIFeyfRyca5YjgGLBtyY9A0F", audit)
+        self.assertNotIn('"drive_file_id"', audit)
+        self.assertNotIn('"drive_folder_id"', audit)
 
 
 if __name__ == "__main__":

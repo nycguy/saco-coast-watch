@@ -7,6 +7,15 @@ qualified archives. It publishes compact reproducible derivatives only. No
 production application, deployment workflow, recurring service, threshold,
 notification route, or external correspondence was changed.
 
+## Privacy remediation
+
+The prior current-tree checkpoint contained private provider identifiers in
+two package files. The current tree removes them, retains the recovered
+archive byte count and SHA-256, and adds a whole-package privacy regression
+test. Historical Git commits remain unchanged by policy; identifiers alone do
+not establish public access, so owner-controlled storage permission review is
+the remaining administrative action.
+
 ## Work-package results
 
 | Package | Result | Evidence |
@@ -57,7 +66,7 @@ they are not inferred closed from archive correlations or synthetic tests.
 
 ## Tests
 
-The integrated package passed 21 deterministic `unittest` tests, Python
+The integrated package passed 23 deterministic `unittest` tests, Python
 compilation for all package scripts and tests, JSON validation, artifact hash
 comparisons for the parallel packages, and privacy assertions against known
 private Drive identifiers. Source-specific raw archives remain private.

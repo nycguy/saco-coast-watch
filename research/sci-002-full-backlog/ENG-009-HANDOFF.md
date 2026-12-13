@@ -13,6 +13,9 @@
   identity checks. Current historical forecast gate is 0 eligible of 278.
 - `results/s5-s8/s7-s8-decision-package.json` is the compact gate and owner
   decision queue for the next research cycle.
+- `results/privacy-remediation.json` records the sanitized current-tree
+  manifest and the package-wide identifier scan. Do not copy the historical
+  recovery ledger from prior commits into consumer branches.
 
 ## Non-negotiable implementation limits
 

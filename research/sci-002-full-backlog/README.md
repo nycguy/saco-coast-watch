@@ -58,6 +58,15 @@ public-low-point versus ledger discrepancy of 0.17 m is preserved as
 unresolved, and the authorized building response geometry was unavailable for
 a fresh polygon-union rerun.
 
+## Privacy remediation
+
+The current checkpoint’s recovery ledger exposed private provider identifiers.
+The current tree has been sanitized without rewriting history or changing
+sharing permissions. Archive size and SHA-256 evidence remain intact, all
+provider identifiers are omitted, and a whole-package regression scan now
+covers manifests, reports, scripts and tests. See
+`results/privacy-remediation.json`.
+
 ## Restrictions
 
 Portland thresholds remain 12/13/14 ft MLLW. Camp Ellis remains native NAVD88. NOAA H08258 remains native Mean Low Water. No unsupported datum transfer, return-period claim, operational closure claim, forecast-skill claim, dynamic site model, raw restricted-data publication, or external correspondence is authorized.

@@ -1,7 +1,7 @@
 # SCI-002 Extension VI handoff to ENG-009
 
 Source branch: `research/coastal-science-campaign-2`
-Source checkpoint: `a90cb7662c8b3e21d0cb1141b86fd8a25f386f8d`
+Source checkpoint: `d183cbcfcfad3d5d9f7d2c76907517ddf0193134`
 Maturity: research-only, incremental evidence qualification
 
 ## Consumable compact products

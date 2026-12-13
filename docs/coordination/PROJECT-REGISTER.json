@@ -48,29 +48,30 @@
       "assignment": "72-hour production reliability acceptance",
       "status": "review_required_not_accepted",
       "branch": "ops-validation",
-      "observed_head": "43a86e1a4a5ad5dc7c9fa23a47f34e072ca872af",
+      "observed_head": "804f657164a4bf3b9a0e4f060c0428eda6b9f282",
       "evidence": "operational-validation.json",
       "earliest_completion_utc": "2026-12-13T02:00:52Z",
-      "next": "Complete original acceptance criteria and recovery-slot review; owner decision required; isolate verified optional dependency failure in ENG-009 candidate only.",
+      "next": "Owner review of completed cohort and original acceptance targets, workflow failures and isolated candidate remediation; no automatic acceptance or production change.",
       "results": {
-        "elapsed_hours": 72.5,
-        "expected_slots": 435,
-        "healthy_slots": 435,
+        "elapsed_hours": 73,
+        "expected_slots": 438,
+        "healthy_slots": 438,
         "missing_or_unhealthy_slots": 0,
         "observed_delivery_success_fraction": 1,
         "longest_publication_interval_minutes": 19.966666666666665,
         "workflow_conclusions": {
-          "success": 442,
+          "success": 445,
           "failure": 2,
           "in_progress": 1
         },
-        "successful_run_slots": 432,
+        "successful_run_slots": 435,
         "automatic_acceptance": false,
         "failed_runs": [
           48961682261,
           48925498249
         ],
-        "verified_failure_cause": "Both publish jobs failed in Capture current coastal webcam previews: apt-get update packages.microsoft.com Ubuntu noble InRelease HTTP 403, exit 100."
+        "verified_failure_cause": "Both publish jobs failed in Capture current coastal webcam previews: apt-get update packages.microsoft.com Ubuntu noble InRelease HTTP 403, exit 100.",
+        "candidate_remediation": "ENG-009 code f0ea6cf4 isolates optional webcam dependency failure; tested nonproduction only"
       }
     },
     {
@@ -1267,7 +1268,7 @@
       ],
       "assignment_ref": "ops/project-coordination",
       "evidence": "research/sci-002-extension-vii/SCI-002-EXTENSION-VII-REPORT.md",
-      "next": "Continue remaining open Extension VII gates only where new authorized evidence becomes available: bathymetry/datum, spatial validation, source permissions, authorized building geometry recovery and forecast cohorts. No production.",
+      "next": "Resume Extension VIII: archive-wide event catalogue, station/quality relationships, network/terrain sensitivity, authorized building geometry and targeted evidence/owner decisions; publish incremental tested derivatives.",
       "observed_head": "53de6e622415fa63e7f90763d70ce465719b86b5",
       "published_evidence": [
         "docs/parallel-campaigns/SCI-002-ASSIGNMENT-STATUS.json",
@@ -1715,7 +1716,7 @@
         "Extension VI remains partial: spatial historical validation, continuous bathymetry, sensor-zero, forecast skill and redistribution permissions are open."
       ],
       "assignment_path": "docs/coordination/SCI-002-ASSIGNMENT.md",
-      "assignment_commit": "d71cf7f61654f8d721b71503745ef2fe4c6cd624",
+      "assignment_commit": "c212c26f04b4904fbedeab38f73babc721e7defe",
       "parallel_handoff": "SCI-002 owns private source/actual scientific acquisition and upstream reproduction; ENG-009 owns consumer integration and engineering. Early compact AOI/derivative handoff required.",
       "execution_note": "Owner requested consolidated parallel workstreams. Existing assignment amended, verified previous checkpoints preserved; no session launched by coordinator.",
       "related_quality_findings": [
@@ -1741,10 +1742,10 @@
       },
       "continuation_dispatch": {
         "status": "ready_to_resume_owner_launch",
-        "extension": "VII",
-        "baseline": "1878e165295329eb4cfe5d2567b1bd14fd0f0889",
+        "extension": "VIII",
+        "baseline": "53de6e622415fa63e7f90763d70ce465719b86b5",
         "total_active_execution_hours_max": 12,
-        "priority": "Derive new quantitative intelligence from qualified data; pursue external blockers only with materially new evidence"
+        "priority": "Actual archive-wide calculations and independent quality checks; no duplicate acquisition"
       }
     },
     {
@@ -1804,7 +1805,7 @@
       "branch": "implementation/coastal-platform-campaign-8",
       "assignment_ref": "ops/project-coordination",
       "assignment_path": "docs/coordination/ENG-009-ASSIGNMENT.md",
-      "assignment_commit": "a2b7c18c6c153cb12a21b1f26403579f0f7f4c6c",
+      "assignment_commit": "9069950cebb76ffcc10b9c538065bb516bd0a933",
       "depends_on": [
         "ENG-008"
       ],
@@ -1820,7 +1821,7 @@
       "observed_head": "06699ce2b8015a99b705fd52b53bbb05c7850c1f",
       "evidence": "docs/campaign-8/OWNER-REPORT.md",
       "scope": "Consume recovered GIS and MGS handoff; reconcile AOI lineage and checksums, integrate only permission-qualified research products, preserve legacy production functionality, qualify version-aware QA and review candidate; no production release.",
-      "next": "Owner review: provide changed authorized HTTPS transport and complete physical Safari/Home Screen/VoiceOver; review OPS successor failures and scientific maturity/rights gates. Engineering candidate is qualified; no deployment.",
+      "next": "Resume new Extension VII consumer scope and isolated candidate qualification; verify VI metadata and any new VIII handoffs. Preserve owner/OPS/QA/production gates; stop when independent engineering exhausted.",
       "results": {
         "implementation_checkpoint": "f0ea6cf4d008701cd530366bf7792c19ca8b3866",
         "checkpoint_commit": "06699ce2b8015a99b705fd52b53bbb05c7850c1f",
@@ -1950,10 +1951,10 @@
         "total_active_execution_hours_max": 12
       },
       "continuation_dispatch": {
-        "status": "owner_review_ready_engineering_qualified",
+        "status": "ready_to_resume_owner_launch",
         "baseline": "06699ce2b8015a99b705fd52b53bbb05c7850c1f",
         "total_active_execution_hours_max": 12,
-        "priority": "Owner review of qualified candidate, OPS failures and HTTPS/device gates; no deployment"
+        "priority": "Consume qualified VII research products; verify exact isolated candidate and owner decision dossier"
       }
     }
   ],
@@ -1968,8 +1969,8 @@
     "current_parallel_campaigns": {
       "codex": "ENG-009",
       "work": "SCI-002",
-      "codex_session": "owner_reported_done_code_published_qualification_pending_new_continuation_ready",
-      "work_session": "owner_reported_done_verified_extension_vii_ready",
+      "codex_session": "owner_reported_done_verified_new_vii_integration_ready",
+      "work_session": "owner_reported_done_verified_extension_viii_ready",
       "rule": "One Work and one Codex session; parallel compatible workstreams within each if supported, no duplicate session or conflicting writes; incremental qualified handoffs; no deployment order or gate change."
     }
   }

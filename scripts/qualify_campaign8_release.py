@@ -30,7 +30,7 @@ def qualify(root: Path, review_url: str | None = None) -> dict:
     candidate_path = root / "data/review-candidate.json"
     candidate = json.loads(candidate_path.read_text(encoding="utf-8")) if candidate_path.is_file() else {}
     publication = json.loads((root / "data/publication-manifest.json").read_text(encoding="utf-8")) if (root / "data/publication-manifest.json").is_file() else {}
-    required = ("research.html", "research.css", "research.mjs", "data/research/sci-002/sci-002-integration.json", "data/research/sci-002/sci-002-point-cloud-fixture.json", "data/research/sci-002/sci-002-extension-iv-pavement.json", "data/research/gis-005/aoi-lineage.json", "data/research/gis-005/road-elevation-qc.json", "data/research/gis-005/road-low-points.geojson")
+    required = ("research.html", "research.css", "research.mjs", "data/research/sci-002/sci-002-integration.json", "data/research/sci-002/sci-002-point-cloud-fixture.json", "data/research/sci-002-extension-iv/pavement-ground-consumer.json", "data/research/gis-005/aoi-lineage.json", "data/research/gis-005/road-elevation-qc.json", "data/research/gis-005/road-low-points.geojson")
     for relative in required:
         if not (root / relative).is_file(): failures.append(f"missing Campaign VIII artifact: {relative}")
     if candidate.get("task") != "ENG-009" or candidate.get("campaign") != "VIII": failures.append("candidate task/campaign identity is not ENG-009/Campaign VIII")

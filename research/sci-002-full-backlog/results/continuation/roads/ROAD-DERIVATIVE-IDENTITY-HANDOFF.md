@@ -17,6 +17,8 @@ The native raster cell center for the 3.54 m value is 0.176927 m from the E911 c
 
 The profile uses the retained private terrain archive, whose complete archive SHA-256 is `7d30e329530339e22e6190bb7375610d576a3b8dda87785f2880af7eca1f760c`. The archive remains private and is not redistributed.
 
+An independent GDAL georeferenced query against the extracted native terrain GeoTIFF returned 3.539999962 m at cell center `(388091.5, 4813504.5)` and 3.710000038 m at the nearest native cell `(388197.5, 4813490.5)`. The native terrain TIFF SHA-256 is `e3b6d60dc67304510c053083a0f67dd85a5fd59676fccaabf63eb4560b9e8725`; the source-code TIFF SHA-256 is `b3c228a4da22498a0ec40fb43e0a9cb0d8a57245c38ad725b48630cb36e42faf`.
+
 The profile generator reads the 115 retained one-metre centerline samples, measures chainage from the northwest E911 endpoint, and independently projects both verified locations onto the exact alignment. Source precedence remains USGS 2020 followed by NOAA 2022-2023. Both verified locations use source code 2, NOAA 2022-2023, in the native terrain derivative.
 
 The product is bare-earth terrain. It is not a pavement, curb, driveway, drainage, closure, survey, or classified-LiDAR point result. The pavement qualification gate therefore remains open.
@@ -29,6 +31,7 @@ ENG-009 may use the identity JSON, longitudinal CSV, and two rendered visuals as
 
 - `python3 -m py_compile build_island_view_street_derivative.py test_island_view_street_derivative.py`
 - deterministic derivative identity test passed
+- independent GDAL raw-raster cell queries passed
 - 115 profile rows verified
 - map and profile PNGs regenerated and visually inspected
 - no private Drive identifiers or private raw bytes included

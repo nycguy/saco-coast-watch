@@ -11,6 +11,9 @@ assert d['road']['objectid'] == 103539
 assert d['road']['crs'] == 'EPSG:26919'
 assert abs(d['road']['alignment_length_m'] - 113.47293492850879) < 1e-6
 assert d['selection_method']['archive_sha256'] == '7d30e329530339e22e6190bb7375610d576a3b8dda87785f2880af7eca1f760c'
+assert d['selection_method']['raw_raster_crosscheck']['status'] == 'passed'
+assert abs(d['selection_method']['raw_raster_crosscheck']['cell_center_388091_5_4813504_5_m_navd88'] - 3.53999996185303) < 1e-8
+assert abs(d['selection_method']['raw_raster_crosscheck']['nearest_cell_388197_5_4813490_5_m_navd88'] - 3.71000003814697) < 1e-8
 assert len(d['verified_measurements']) == 2
 r, p = d['verified_measurements']
 assert abs(r['elevation_m_navd88'] - 3.5399999618530273) < 1e-7

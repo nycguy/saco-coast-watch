@@ -104,6 +104,14 @@ derivative = {
         'source_name_for_both_verified_locations': 'NOAA_2022_2023',
         'native_raster_resolution_m': 1,
         'archive_sha256': ARCHIVE_SHA256,
+        'native_terrain_tif_sha256': 'e3b6d60dc67304510c053083a0f67dd85a5fd59676fccaabf63eb4560b9e8725',
+        'native_source_code_tif_sha256': 'b3c228a4da22498a0ec40fb43e0a9cb0d8a57245c38ad725b48630cb36e42faf',
+        'raw_raster_crosscheck': {
+            'cell_center_388091_5_4813504_5_m_navd88': 3.53999996185303,
+            'nearest_cell_388197_5_4813490_5_m_navd88': 3.71000003814697,
+            'tool': 'GDAL gdallocationinfo -geoloc against native terrain GeoTIFF',
+            'status': 'passed',
+        },
         'archive_not_redistributed': True,
     },
     'verified_measurements': [

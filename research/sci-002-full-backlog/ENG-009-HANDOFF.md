@@ -1,0 +1,36 @@
+# ENG-009 Handoff: SCI-002 Full Backlog Checkpoint
+
+## Ready for engineering integration
+
+- `results/s1/s1-results.json` and companion event, cluster, gap-sensitivity
+  tables provide a deterministic Portland threshold-event contract.
+- `results/s2/s2-reproduction.json` provides archive-wide coverage,
+  cross-station relationship, lag-sensitivity, seasonal and holdout metrics.
+- `results/s3-terrain-road-audit.json` provides the qualified terrain baseline
+  for Eagle Avenue, Island View Avenue and Surf Street.
+- `results/s5-s8/s6-monitoring-contract-audit.json` and
+  `results/s5-s8/s6-source-contracts.json` define the observation and forecast
+  identity checks. Current historical forecast gate is 0 eligible of 278.
+- `results/s5-s8/s7-s8-decision-package.json` is the compact gate and owner
+  decision queue for the next research cycle.
+
+## Non-negotiable implementation limits
+
+1. Portland thresholds are 12, 13 and 14 ft MLLW only.
+2. Camp Ellis values remain native NAVD88. Do not use them as Portland
+   threshold values.
+3. Eagle and Island View values are terrain-centerline observations, not
+   pavement or closure elevations.
+4. Synthetic numerical tests do not authorize a site dynamic model or a
+   forecast product.
+5. No raw UNE, Drive, signed URL, restricted source, or private identifier is
+   included in this handoff.
+6. No scheduled collection, paid API, production deployment, or notification
+   behavior is authorized by this checkpoint.
+
+## Next queue
+
+Complete the independent S4 exposure audit if its artifact set produces new
+qualified evidence. Otherwise preserve the P0/P1 decision queue for owner
+approval and keep the application implementation on the existing development
+and deployment order.

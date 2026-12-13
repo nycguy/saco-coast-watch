@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "extension": "full-backlog",
+  "source_branch": "research/coastal-science-campaign-2",
+  "source_checkpoint": "68d683ce810b4828d82942caa10f7c523ffc58bf",
+  "handoff": "research/sci-002-full-backlog/ENG-009-HANDOFF.md",
+  "report": "research/sci-002-full-backlog/SCI-002-FULL-BACKLOG-REPORT.md",
+  "maturity": "research_only_full_backlog_consumer",
+  "production_eligible": false,
+  "rights_boundary": "Only compact, permission-cleared derivative outputs are eligible for this consumer. Raw archives, private identifiers and restricted source material remain excluded.",
+  "producer_artifacts": {
+    "results/s1/s1-results.json": {"bytes": 6655, "sha256": "e364f1744bdec4d095d5fe62d6462e9ce4ec52223a68407e15101cda6c0fd70d"},
+    "results/s1/fresh-episodes.json": {"bytes": 49110, "sha256": "391502005577a64329bed511918e1e94422caa2dde8f9b024b5f26521bcbc7e9"},
+    "results/s1/fresh-clusters.json": {"bytes": 23297, "sha256": "d639aa0c58fa8627d85cd4e23841ab7bdad245101aff79127f053db6a837c4d2"},
+    "results/s1/duration-sensitivity.json": {"bytes": 31563, "sha256": "2e8b7d4fbf5bb018bd7101721801a3eb0c32fca8400bf4ed2be79b4c1712ce1c"},
+    "results/s1/gap-sensitivity.json": {"bytes": 1527, "sha256": "efc744dad98d081c57e91e2883817447d11ebd0d93dab2866494410edc39f0ae"},
+    "results/s1/episode-identity-comparison.json": {"bytes": 89042, "sha256": "50a1b784ce2309542e7e98f502eb854eae5a8d1361e7adb09f3c917618884e0b"},
+    "results/s1/cluster-identity-comparison.json": {"bytes": 42716, "sha256": "3c24a2d53d11c27dc468f7648a4f12d779dcd84ec7ceff6b83513676b42c4241"},
+    "results/s2/s2-reproduction.json": {"bytes": 24843, "sha256": "69d98640c60ba4807501fb56d4e38223d046607b055753c2b277e1188a24cbda"},
+    "results/s3-terrain-road-audit.json": {"bytes": 3432, "sha256": "90f76c4fa938d077efffc879f39203025f9299cc2f3b36fdd4715108da5db3d7"},
+    "results/s34/s34-audit.json": {"bytes": 45570, "sha256": "da38f5d0ea5befba5226d9ea250affc62e6f7c19c135c13d7a9592c40610b22a"},
+    "results/s5-linear-wave-verification.json": {"bytes": 2224, "sha256": "90e80f1fcffb1eb6915049e7f54880488f2d6a597424efe2f9a37ea6a6ebea23"},
+    "results/s5-s8/s5-physics-verification.json": {"bytes": 2564, "sha256": "d9498ee845deb420c24af5ead761f5855bfa2921fcd9d346a0108dcb4b6d3b2b"},
+    "results/s5-s8/s6-monitoring-contract-audit.json": {"bytes": 3061, "sha256": "d9b5f91bd915945a02acfc4f2677b5c70ee212763372aeec911dc798e1f27e4a"},
+    "results/s5-s8/s6-source-contracts.json": {"bytes": 3866, "sha256": "1e30cb29fb6f9ed9c16ba141f990d978720881bcd8e3153b4a699e356c53c73c"},
+    "results/s5-s8/s7-s8-decision-package.json": {"bytes": 12560, "sha256": "c8ffcb1518557e70f77139916921a60573441ae4eb55271f82acecccffe78b09"},
+    "results/s5-s8/artifact-manifest.json": {"bytes": 2292, "sha256": "3058d801ad0dd0b1ab0636c6ef05e9a6414f2427a5d92968b89e643ac9add3c4"},
+    "results/s5-s8/source-audit.json": {"bytes": 2867, "sha256": "5368250d910f02bf6a2ba7976e0a3571c04735b6ebb734502c269f9e5c0983f7"}
+  },
+  "archive_contract": {
+    "station": "NOAA CO-OPS 8418150 Portland",
+    "datum": "MLLW",
+    "raw_observation_rows": 937688,
+    "qualified_observation_rows": 921179,
+    "episode_count": 98,
+    "cluster_count": 54,
+    "episodes_at_or_above_13ft": 7,
+    "episodes_at_or_above_14ft": 1,
+    "highest_peak_ft_mllw": 14.572,
+    "max_inter_hit_gap_minutes": 18,
+    "duration_semantics": "Nominal six-minute sampled estimate; long gaps terminate episodes; no interpolation across gaps.",
+    "use_boundary": "Descriptive archive-period evidence only; not a trend, probability, return-period or forecast-skill estimate."
+  },
+  "cross_station_contract": {
+    "portland_rows": 937688,
+    "camp_ellis_unique_rows": 932420,
+    "exact_timestamp_pairs": 916001,
+    "observed_vs_native_level_pearson_r": 0.99836227,
+    "departure_vs_camp_anomaly_pearson_r": 0.1098374,
+    "departure_vs_camp_anomaly_spearman_rho": 0.102360746,
+    "camp_ellis_units": "native ft above NAVD88",
+    "datum_conversion_applied": false,
+    "forecast_eligible_pairs": 0,
+    "interpretation": "Descriptive association only; no datum conversion, threshold transfer, causality or forecast skill claim."
+  },
+  "terrain_and_network_contract": {
+    "crs": "EPSG:26919",
+    "vertical_reference": "NAVD88 / Geoid18 context",
+    "roads": [
+      {"name": "Eagle Avenue", "minimum_centerline_terrain_m_navd88": 2.68, "valid_samples": 171},
+      {"name": "Island View Avenue", "minimum_centerline_terrain_m_navd88": 2.9, "valid_samples": 163},
+      {"name": "Surf Street", "minimum_centerline_terrain_m_navd88": 3.32, "valid_samples": 873}
+    ],
+    "island_view_street_discrepancy_m": 0.1700000381,
+    "boundary": "Centerline terrain is not pavement, curb, driveway, drainage, closure or safety evidence; continuous bathymetry and pavement qualification remain open."
+  },
+  "infrastructure_contract": {
+    "building_exact_aoi_features": 361,
+    "building_exact_aoi_area_m2": 52084.819,
+    "envelope_false_positives_excluded": 85,
+    "protective_geometry_intersection_area_m2": 157.5050664,
+    "protective_geometry_intersection_length_m": 52.014263,
+    "protective_vertical_fields": null,
+    "boundary": "Source geometry and scenario intersections only; no depth, occupancy, damage, overtopping, closure or criticality inference."
+  },
+  "model_and_monitoring_contract": {
+    "synthetic_physics_status": "passed",
+    "synthetic_refinement_ratios": [1.9650240007, 1.9820141235],
+    "synthetic_mass_error_max": 1.8908485888e-17,
+    "production_forecast_candidates": 278,
+    "production_forecast_eligible": 0,
+    "forecast_rejection_reason": "geographic_id_mismatch",
+    "boundary": "Synthetic finite-volume and monitoring fixtures validate contracts only; they do not qualify a Saco model, forecast, runup or production feature."
+  },
+  "scientific_gates": [
+    "GATE-CAMP-ELLIS-VERTICAL",
+    "GATE-BATHYMETRY-CONTINUITY",
+    "GATE-HISTORICAL-SPATIAL-VALIDATION",
+    "GATE-INFRASTRUCTURE-IMPACT",
+    "GATE-FORECAST-SKILL",
+    "GIS-005 pavement qualification",
+    "GATE-UNE-REUSE"
+  ],
+  "restrictions": [
+    "research_only",
+    "unknown_is_not_zero",
+    "native_datum_units_and_source_roles_preserved",
+    "no_flood_extent_closure_damage_or_safety_claim",
+    "no_forecast_skill_or_frequency_claim",
+    "no_raw_restricted_data_publication",
+    "no_scheduled_collection",
+    "no_paid_service",
+    "no_notification_or_production_gate_change"
+  ]
+}

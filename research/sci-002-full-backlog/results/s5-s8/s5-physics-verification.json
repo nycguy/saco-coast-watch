@@ -1,0 +1,86 @@
+{
+  "assignment": "SCI-002 full backlog S5",
+  "checks": {
+    "constant_state": true,
+    "diagonal_4_vs_8": true,
+    "inclusive_boundary": true,
+    "mass_conservation": true,
+    "nodata_barrier": true,
+    "refinement": true
+  },
+  "maturity": "synthetic_numerical_benchmark",
+  "scientific_boundary": "Synthetic verification only. Does not qualify a dynamic Saco model, wave/runup method, flood forecast or production feature.",
+  "static_connectivity": {
+    "diagonal_corner_case": {
+      "eight_neighbor_reached": 3,
+      "expected": {
+        "eight_neighbor_reached": 3,
+        "four_neighbor_reached": 1
+      },
+      "four_neighbor_reached": 1,
+      "purpose": "Diagonal contact is connected only under the explicitly selected 8-neighbor rule."
+    },
+    "inclusive_threshold_boundary": {
+      "at_exact_level": 4,
+      "expected": {
+        "at_exact_level": 4,
+        "just_below_level": 3
+      },
+      "just_below_level": 3,
+      "purpose": "Static masks use inclusive <= threshold semantics; this is not a flood forecast."
+    },
+    "nodata_barrier": {
+      "expected": 2,
+      "purpose": "NoData is an unavailable cell and cannot be traversed or silently filled.",
+      "reached": 2
+    }
+  },
+  "status": "passed",
+  "transport": {
+    "acceptance": {
+      "constant_state_error_max": 0.0,
+      "mass_error_max": 1.8908485888147198e-17,
+      "refinement_is_decreasing": true,
+      "refinement_ratios": [
+        1.9650240007188582,
+        1.9820141234967283
+      ]
+    },
+    "cases": [
+      {
+        "cells": 40,
+        "cfl": 0.39999999999999997,
+        "constant_state_error": 0.0,
+        "dt": 0.01,
+        "l2_error": 0.0504980049840127,
+        "mass_error": 5.551115123125783e-18,
+        "steps": 25
+      },
+      {
+        "cells": 80,
+        "cfl": 0.39999999999999997,
+        "constant_state_error": 0.0,
+        "dt": 0.005,
+        "l2_error": 0.025698416388572953,
+        "mass_error": 1.8908485888147198e-17,
+        "steps": 50
+      },
+      {
+        "cells": 160,
+        "cfl": 0.39999999999999997,
+        "constant_state_error": 0.0,
+        "dt": 0.0025,
+        "l2_error": 0.012965808913225624,
+        "mass_error": 5.767955557622884e-18,
+        "steps": 100
+      }
+    ],
+    "error_refinement_ratios": [
+      1.9650240007188582,
+      1.9820141234967283
+    ],
+    "not_site_validation": "No Saco bathymetry, forcing, structures, datum transform or observed wave data are used.",
+    "scheme": "periodic first-order upwind finite-volume transport",
+    "synthetic_only": true
+  }
+}

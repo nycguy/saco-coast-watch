@@ -200,3 +200,35 @@ OPS acceptance, scientific gate closure or production authorization is claimed.
 Next restart action: fetch the latest assigned checkpoint, preserve the
 qualified local candidate, and wait for changed HTTPS transport or owner
 device evidence. Do not merge, deploy or mutate live notification state.
+
+## ENG-009 targeted continuation v1.0 restart checkpoint
+
+The Island View Street derivative-identity continuation is complete for its
+authorized scope. The implementation branch remote is
+`ec1a8531e526a4225ba12032fdc5bf89a40852c9`, based on engineering baseline
+`2b3010a38b15806b8fadbb61ba302fa2b5fa7190`; the immutable science source is
+`9cf8348035369f4a9499f7f269b07186f9601614`. The clean local candidate is
+`sacocast-campaign8-ec1a8531e526` with 96 datasets and a passing qualifier.
+
+The exact five authorized source assets, their byte counts and SHA-256 values
+are recorded in `data/research/sci-002-full-backlog/island-view-street-identity-consumer.json`.
+The consumer and Atlas expose only the research identity/measurement roles for
+Island View Street E911 OBJECTID 103539, with the 115-row profile and two
+authorized visuals. Production eligibility, pavement use and operational
+inference remain false/open.
+
+Actual verification: 402 Python tests, 283 Node/Worker tests, 3 focused tests,
+candidate validation/qualification, syntax checks, and browser smoke at
+320/375/390/430/768/1440 CSS px passed. Browser evidence used explicit
+`/usr/bin/chromium` 156.0.8078.79 because the managed Playwright cache was not
+installed. The prescribed full validator stopped at the genuine external map
+gate (18 requested / 0 loaded, blankFraction 0.9871); do not repeat that tile
+attempt without changed provider/network evidence. HTTPS owner preview remains
+`ERR_TUNNEL_CONNECTION_FAILED` / HTTP 403 CONNECT refusal, and physical Safari
+acceptance was not performed.
+
+On restart, fetch and verify the assigned branch remote head, then rerun only
+the targeted identity validator, clean candidate qualifier and prescribed
+identity/browser smoke if changed evidence requires it. Do not re-import the
+immutable source, retry unchanged remote tiles, merge, deploy, open a PR,
+enable notifications, or change production state.

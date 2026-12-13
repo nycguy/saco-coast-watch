@@ -1,17 +1,19 @@
 # ENG-009 Campaign VIII durable execution queue
 
-Updated 2026-12-13 UTC during owner-directed E0–E8 campaign. This queue is the restart point; verified packages must not be repeated.
+Updated 2026-12-13 UTC during owner-directed E0–E8 campaign and ENG-009
+targeted continuation v1.0. This queue is the restart point; verified packages
+must not be repeated.
 
 | ID | Status | Evidence / files | Next action |
 |---|---|---|---|
 | E0 | tested | Recovered `fa9a216`; plan `b39c987`; branch and production protections verified. | Continue package closure without resetting prior work. |
 | E1 | tested | SCI-002 Extension VIII and continuation `36c268fe` are pinned; exact handoff/manifest copies and continuation consumer added; searchable 98-event catalogue and selectable benchmark/terrain/gate controls implemented. | Retain exact source/hash restrictions and research-only status. |
-| E2 | tested_with_external_tile_gate | Existing GIS-005/V–VIII consumers remain qualified; continuation NDBC/building/road/bathymetry evidence is integrated with visible open gates; roadway values remain research-only. | Live remote tiles remain 0/18; accessible local fallback is the accepted behavior. |
+| E2 | tested_with_external_tile_gate | Existing GIS-005/V–VIII consumers remain qualified; continuation NDBC/building/road/bathymetry evidence and the Island View Street derivative identity are integrated with visible open gates; roadway values remain research-only. | Live remote tiles remain 0/18; accessible local fallback is the accepted behavior. |
 | E3 | tested | Signal Board, Outlook, legacy routes and PWA shell retained; full browser and responsive checks show no overflow at 390/1440. | Owner device review remains separate. |
 | E4 | published_integrated_nonproduction | NOTIFY-002 UX branch `736ff01` is published and integrated. Root Alerts has quiet hours, timezone and critical override controls; 7 focused tests passed. | No real permission/enrollment/push without owner gate; NOTIFY-004 remains open. |
 | E5 | published_integrated_local_only | NOTIFY-003 backend branch `d1b9181` is published and integrated. API ownership/readback, DST-safe quiet hours, retryable suppression, critical behavior, fallback and additive migration `0007` passed 134 Worker tests. | No live Worker/D1, credentials or push state authorized. |
-| E6 | tested_with_external_tile_gate | Full 399 Python/283 Node tests, 5 continuation tests, syntax, artifact closure, notification contracts, fallback and responsive measurements passed; map provider loaded 0/18. | Keep the external limitation explicit; no repeated provider retries. |
-| E7 | qualified | Superseding candidate is a clean 93-dataset artifact; independent qualifier, continuation interaction and six-width responsive smoke passed. | Owner exact HTTPS and physical Safari/Home Screen/VoiceOver review. |
+| E6 | tested_with_external_tile_gate | Full 402 Python/283 Node tests, 3 Island View continuation tests, syntax, artifact closure, fallback and responsive measurements passed; map provider loaded 0/18. | Keep the external limitation explicit; no repeated provider retries. |
+| E7 | qualified | Superseding candidate is a clean 96-dataset artifact; independent qualifier, Island View identity, roadway-QC and final-readiness six-width responsive smokes passed. | Owner exact HTTPS and physical Safari/Home Screen/VoiceOver review. |
 | E8 | reserve | No reserve chosen until E2–E7 expose a concrete new defect. | Choose highest-value tested deficit only. |
 
 ## Restart command
@@ -33,3 +35,23 @@ remaining queue is owner/external: authorized HTTPS rendering, physical
 Safari/Home Screen/VoiceOver, NOTIFY-004/005, OPS-001 acceptance, scientific
 maturity/rights and separate production authorization. HTTPS remains blocked
 by the unchanged tunnel refusal; the known legacy map provider remains 0/18.
+
+## Targeted continuation v1.0 complete
+
+Island View Street derivative identity was consumed from immutable source
+`9cf8348035369f4a9499f7f269b07186f9601614` on the assigned implementation
+baseline. The code checkpoint `ec1a8531e526a4225ba12032fdc5bf89a40852c9` is
+published to the nonproduction implementation branch. Candidate
+`sacocast-campaign8-ec1a8531e526` has 96 datasets; its exact five authorized
+assets, consumer metadata, 115-row profile, measurement roles and research-only
+restrictions are hash-bound.
+
+The 402 Python and 283 Node/Worker suites, 3 focused continuation tests,
+candidate qualifier, exact validator, syntax checks and identity/roadway/final
+readiness browser smokes at 320/375/390/430/768/1440 CSS px passed. The full
+validator retains the real external result of 18 requested / 0 loaded map
+tiles and blankFraction 0.9871. Managed Playwright was unavailable, so browser
+evidence used explicit Chromium 156.0.8078.79. HTTPS owner preview,
+physical-device acceptance, NOTIFY-004/005, OPS-001, scientific/rights,
+pavement/operational and production gates remain open. No production state or
+recurring cost changed.

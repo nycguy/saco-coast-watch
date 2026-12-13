@@ -216,3 +216,53 @@ Safari/Home Screen/VoiceOver, NOTIFY-004/005, OPS-001 and scientific maturity.
 The configured route still fails `ERR_TUNNEL_CONNECTION_FAILED` (HTTP 403
 tunnel refusal). No merge, deployment, live Worker/D1 or subscriber/push
 mutation, recurring cost or production authorization was introduced.
+
+## Targeted continuation v1.0 — Island View Street derivative identity
+
+ENG-009 targeted continuation v1.0 was completed on the assigned branch from
+engineering baseline `2b3010a38b15806b8fadbb61ba302fa2b5fa7190`, using only
+immutable SCI-002 source `9cf8348035369f4a9499f7f269b07186f9601614`. The five
+authorized source assets were copied byte-for-byte into the candidate research
+continuation directory and are recorded in the consumer manifest:
+
+- `ROAD-DERIVATIVE-IDENTITY-HANDOFF.md`: 3,580 bytes,
+  SHA-256 `4b27369ffd4a366730edb3d98bd7bbe5da28d09bdccb85d0ab64680591483f48`.
+- `island-view-street-derivative-identity.json`: 4,893 bytes,
+  SHA-256 `5ef074ca6387e4294e49263e957134be9f9a35d394321a8cd95ee889e9819936`.
+- `island-view-street-longitudinal-profile.csv`: 10,377 bytes,
+  SHA-256 `52c0b2c19411d41c1a6da8ffdd520e2f300ec08a41bdd8470124c268b015d1f4`.
+- `island-view-street-longitudinal-profile.png`: 128,032 bytes,
+  SHA-256 `2527d57dc17002dfaa2c0910d9ac6443007e9ff34518b777d6b09386190a15b4`.
+- `island-view-street-verified-locations-map.png`: 109,878 bytes,
+  SHA-256 `68fa999a56f69e92cdfd3874d3fb023d7ab7fea0adbe959696547b48f7ab07de`.
+
+The research-only consumer identifies Island View Street / E911 OBJECTID
+103539 in EPSG:26919, preserves the 115-row monotonic NW profile and its
+3.539999962 m native minimum versus the 3.710000038 m published derivative,
+and discloses the recomputed 107.170041674 m cell-center and 107.228342337 m
+centerline-sample distances. The Atlas renders the labelled measurements,
+chainage roles, two authorized visuals and fail-closed research restrictions;
+no pavement, closure, flood, routing, alert or unique-minimum claim is made.
+
+The code checkpoint is `ec1a8531e526a4225ba12032fdc5bf89a40852c9`, published
+to `origin/implementation/coastal-platform-campaign-8`. The clean candidate is
+`sacocast-campaign8-ec1a8531e526` with 96 datasets;
+`data/publication-manifest.json` SHA-256 is
+`b478b4e2860f4d313ae9432a1a3a6ef9ec387478640e4f9b6274cbc31cc6b20a` and
+`data/review-candidate.json` SHA-256 is
+`8cf9f2d2b23f10632e1324c467faa2060071dd1c08073cde9af2500a9512440d`.
+
+Verification completed: 402 Python tests, 283 Node/Worker tests, 3 focused
+Island View tests, syntax/compile checks, exact source/candidate validator and
+candidate qualifier all passed. Island View identity, roadway-QC and final
+readiness browser smokes passed at 320/375/390/430/768/1440 CSS px using the
+explicit `/usr/bin/chromium` 156.0.8078.79 fallback because the managed
+Playwright cache was absent. The full validator reached the unchanged real
+external map gate: 18 tiles requested, 0 loaded, blankFraction 0.9871.
+
+The separate durable state checkpoint records the same evidence. Remaining
+gates are exact authorized HTTPS owner preview, physical Safari/Home
+Screen/VoiceOver, NOTIFY-004/005, OPS-001 acceptance, scientific
+maturity/rights, pavement/operational review and release authorization. No
+main, production service, deployment, notification, paid service or recurring
+cost was changed.

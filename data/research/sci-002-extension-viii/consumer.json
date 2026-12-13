@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "extension": "VIII",
+  "source_branch": "research/coastal-science-campaign-2",
+  "source_checkpoint": "7406a92a184c76f938e70476ee16dcbd0541d2be",
+  "handoff": "research/sci-002-extension-viii/ENG-009-HANDOFF.md",
+  "maturity": "research_only_archive_wide_quantitative_validation",
+  "production_eligible": false,
+  "rights_boundary": "Raw archives and source-specific restricted records remain private or source-restricted; only compact derived research products are published.",
+  "producer_artifacts": {
+    "results/archive-wide-event-atlas.json": {"bytes": 32801, "sha256": "1c0b5df28d9c678e59921212ea0d4915bf641d29f7b0d284b91aac1616aba4da"},
+    "results/archive-wide-event-catalog.csv": {"bytes": 17757, "sha256": "de0bdd6f68fde98992d5697a72b2a6dffac24d6db6e9a9d95a2a3fa747c6cfaf"},
+    "results/cross-station-wave-qualification.json": {"bytes": 4430, "sha256": "0decff9913ce43a1b3b13ebc8266c30b27f676525dc1b9abce5f3b4d465ef0ce"},
+    "results/road-terrain-network-qualification.json": {"bytes": 4543, "sha256": "cef4a912b314635a29381d3cfa6a4a69f6c2b65c5a3a9f53beb983e33ca6a11e"},
+    "results/building-and-protective-infrastructure.json": {"bytes": 2528, "sha256": "3c00681d194d9515f06966988c171ed5479d8aa5756a8493afe3f51a6f9ad873"},
+    "results/scientific-gate-matrix.json": {"bytes": 3570, "sha256": "a705ea875bb85f9774378e126c4acd7ead80e589e43f9ade26e3e0f8d39f0b62"},
+    "results/source-manifest.json": {"bytes": 2736, "sha256": "b2ad8c6e425fc170311328b615ab089dfefa9c29dda9e2fb0837e827409bcd6e"}
+  },
+  "catalog_contract": {
+    "station": "NOAA CO-OPS 8418150 Portland",
+    "datum": "MLLW",
+    "raw_observation_rows": 937688,
+    "qualified_observation_rows": 921179,
+    "catalog_episode_count": 98,
+    "descriptive_cluster_count": 54,
+    "duration_semantics": "left-endpoint six-minute sampled estimate; long gaps terminate episodes; no interpolated crossing",
+    "thresholds_ft_mllw": {"minor": 12, "moderate": 13, "major": 14},
+    "use_boundary": "Descriptive archive-period catalogue; not a trend, probability, return-period or forecast-skill estimate."
+  },
+  "cross_station_contract": {
+    "exact_timestamp_pairs": 932420,
+    "centered_level_pearson_r": 0.998362,
+    "portland_departure_vs_camp_centered_pearson_r": 0.1259,
+    "camp_ellis_native_reference": "gage height, ft above NAVD88",
+    "datum_conversion_applied": false,
+    "qc_boundary": "Approved and provisional records remain distinct; FORCEINTERPOLATION is not silently promoted."
+  },
+  "spatial_contract": {
+    "building_scenario_intersections": {"HAT": 2, "HAT + 1.6 ft": 16, "HAT + 3.9 ft": 112},
+    "building_intersection_areas_m2": {"HAT": 132.932, "HAT + 1.6 ft": 843.772, "HAT + 3.9 ft": 11399.097},
+    "network_boundary": "Full affected-segment proxy is distinct from exact exposed subsegment length; topology is sensitive to endpoint tolerance and grade separation.",
+    "protective_vertical_fields": null,
+    "terrain_boundary": "Original terrain candidates remain terrain evidence; unsupported pavement-survey semantics are not inferred."
+  },
+  "restrictions": [
+    "research_only",
+    "unknown_is_not_zero",
+    "native_datum_and_units_preserved",
+    "no_flood_extent_closure_damage_or_safety_claim",
+    "no_forecast_skill_or_frequency_claim",
+    "no_raw_restricted_data_publication",
+    "no_notification_or_production_gate_change"
+  ]
+}

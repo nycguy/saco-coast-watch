@@ -309,12 +309,12 @@ def build(output: Path, *, offline: bool = False, preserve_existing_data: bool =
     # Campaign V qualified inputs are copied as immutable, bounded datasets.
     # The UI reads these by explicit path; no private UNE material or live
     # adapter response is silently promoted into the publication.
-    for research_name in ("live-001", "impact-001", "gis-005", "sci-002", "sci-002-extension-iv", "sci-002-extension-v", "sci-002-extension-vi", "sci-002-extension-vii"):
+    for research_name in ("live-001", "impact-001", "gis-005", "sci-002", "sci-002-extension-iv", "sci-002-extension-v", "sci-002-extension-vi", "sci-002-extension-vii", "sci-002-extension-viii"):
         source_root = ROOT / "data/research" / research_name
         if not source_root.is_dir():
             continue
         for source in source_root.rglob("*"):
-            if source.is_file() and source.suffix.lower() in {".json", ".geojson"}:
+            if source.is_file() and source.suffix.lower() in {".json", ".geojson", ".csv"}:
                 target = output / source.relative_to(ROOT)
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(source, target)

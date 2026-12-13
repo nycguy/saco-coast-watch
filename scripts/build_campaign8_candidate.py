@@ -25,6 +25,7 @@ SCIENCE_EXTENSION_VI_SOURCE_CHECKPOINT = "45a5c8ff996d06f0812d30bbb1289a67d60d1d
 SCIENCE_EXTENSION_VI_HANDOFF_DECLARED_CHECKPOINT = "2daf200486ed6dd52ad6907f8de45906d4459d95"
 SCIENCE_EXTENSION_VII_SOURCE_CHECKPOINT = "53de6e622415fa63e7f90763d70ce465719b86b5"
 SCIENCE_EXTENSION_VII_PRODUCER_BASIS_CHECKPOINT = "1878e165295329eb4cfe5d2567b1bd14fd0f0889"
+SCIENCE_EXTENSION_VIII_CHECKPOINT = "7406a92a184c76f938e70476ee16dcbd0541d2be"
 GIS_SOURCE_CHECKPOINT = "b86a0fd89142a7ca03838d08fc97792d49741586"
 ROADWAY_QC_CHECKPOINT = "3b171b69d7a2b136b3c35e31d8403ce78c054f6d"
 
@@ -73,6 +74,8 @@ def build_candidate(output: Path, *, offline: bool, commit: str | None = None, b
         "science_extension_vii_source_checkpoint": SCIENCE_EXTENSION_VII_SOURCE_CHECKPOINT,
         "science_extension_vii_producer_basis_checkpoint": SCIENCE_EXTENSION_VII_PRODUCER_BASIS_CHECKPOINT,
         "science_extension_vii_status": "qualified_research_only_compact_consumer",
+        "science_extension_viii_checkpoint": SCIENCE_EXTENSION_VIII_CHECKPOINT,
+        "science_extension_viii_status": "qualified_research_only_archive_catalogue_and_spatial_consumer",
         "gis_source_checkpoint": GIS_SOURCE_CHECKPOINT,
         "roadway_qc_handoff_checkpoint": ROADWAY_QC_CHECKPOINT,
         "roadway_qc": "research-only terrain-centerline consumer; 145 values retained; pavement survey unsupported",

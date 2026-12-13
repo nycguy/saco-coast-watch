@@ -1147,43 +1147,45 @@
       "id": "NOTIFY-002",
       "owner_environment": "Codex",
       "assignment": "PWA install and notification UX implementation",
-      "status": "ready_not_dispatched",
+      "status": "published_integrated_owner_device_gated",
       "branch": "implementation/coastal-platform-notification-ux",
+      "observed_head": "736ff01",
       "depends_on": [
         "UX-004",
         "NOTIFY-001"
       ],
       "evidence": "docs/coordination/NOTIFY-001-ROADMAP.md",
-      "next": "Build isolated nonproduction install, permission, preferences, test/delete and deep-link UX with deterministic browser tests. No production subscriber or deployment change.",
+      "next": "Owner/device review of the published UX on the assembled candidate; no production subscriber or deployment change.",
       "coordinated_execution": {
         "umbrella": "ENG-009",
         "plan_path": "docs/coordination/LONG-RUN-DEVELOPMENT-PLAN.md",
         "package": "E4",
         "original_branch_preserved": true,
         "original_prerequisites_preserved": true,
-        "dispatch": "registered_in_umbrella_not_launched; actual existing implementation and dependency audit required; no production"
+        "dispatch": "published_and_integrated_under_ENG-009; focused UX qualification passed; no production"
       }
     },
     {
       "id": "NOTIFY-003",
       "owner_environment": "Codex",
       "assignment": "Nonproduction notification backend qualification",
-      "status": "ready_not_dispatched",
+      "status": "published_integrated_owner_device_gated",
       "branch": "implementation/coastal-platform-notification-backend",
+      "observed_head": "d1b9181",
       "depends_on": [
         "NOTIFY-001",
         "LIVE-001",
         "FCST-002"
       ],
       "evidence": "docs/coordination/NOTIFY-001-ROADMAP.md",
-      "next": "Qualify bounded Worker/D1 contracts, event lifecycle, deduplication, retries, source failure isolation, security and free-tier load without production deployment.",
+      "next": "Owner review of the bounded backend contract and additive migration 0007 before any live Worker/D1 use; no production deployment.",
       "coordinated_execution": {
         "umbrella": "ENG-009",
         "plan_path": "docs/coordination/LONG-RUN-DEVELOPMENT-PLAN.md",
         "package": "E5",
         "original_branch_preserved": true,
         "original_prerequisites_preserved": true,
-        "dispatch": "registered_in_umbrella_not_launched; actual existing implementation and dependency audit required; no production"
+        "dispatch": "published_and_integrated_under_ENG-009; 134 Worker tests passed; no production"
       }
     },
     {
@@ -1199,9 +1201,10 @@
       ],
       "evidence": "docs/coordination/NOTIFY-001-TEST-ACCEPTANCE.md",
       "blockers": [
-        "NOTIFY-002 and NOTIFY-003 checkpoints do not yet exist."
+        "Published NOTIFY-002/003 implementations are locally qualified and integrated, but assembled-candidate owner/device review, authorized HTTPS rendering and NOTIFY-004 acceptance remain open.",
+        "No real enrollment, provider delivery, Worker/D1 migration or production mutation is authorized by this register."
       ],
-      "next": "After both implementation checkpoints, verify assembled artifacts, browser/security tests and owner-ready physical-device protocol. Do not deploy.",
+      "next": "Verify the superseding assembled candidate on an authorized HTTPS route and complete owner-ready physical-device protocol; do not deploy.",
       "coordinated_execution": {
         "umbrella": "ENG-009",
         "plan_path": "docs/coordination/LONG-RUN-DEVELOPMENT-PLAN.md",
@@ -2069,7 +2072,7 @@
       "id": "ENG-009",
       "owner_environment": "Codex",
       "assignment": "Campaign VIII scientific GIS integration and independently qualified release candidate",
-      "status": "full_backlog_engineering_candidate_qualified_owner_gates_open",
+      "status": "full_backlog_notification_integrated_candidate_qualified_owner_gates_open",
       "branch": "implementation/coastal-platform-campaign-8",
       "assignment_ref": "ops/project-coordination",
       "assignment_path": "docs/coordination/ENG-009-ASSIGNMENT.md",
@@ -2086,10 +2089,10 @@
       ],
       "baseline_commit": "bc9aafd6f2209559595533931f728120e2d6bc1c",
       "science_handoff_commit": "71180294d32fba2334d637ac956296ea2e8b0f03",
-      "observed_head": "6326689a8ecf47d66590b480842d901fe8a80e56",
+      "observed_head": "0ab5118c123657f9e510095a89fa1a63784554d2",
       "evidence": "docs/campaign-8/OWNER-REPORT.md",
       "scope": "Consume recovered GIS and MGS handoff; reconcile AOI lineage and checksums, integrate only permission-qualified research products, preserve legacy production functionality, qualify version-aware QA and review candidate; no production release.",
-      "next": "Resume remaining E4/E5 original notification implementation branches and actual quiet-hours preference gap; consume sanitized SCI-002 full-backlog handoff, complete missing responsive and independent QA/NOTIFY-004 eligible evidence and latest review package. No production.",
+      "next": "Owner review of the superseding 91-dataset candidate on authorized HTTPS, physical/device acceptance, NOTIFY-004/005, OPS, scientific and release-authorization gates; E8 reserve remains dormant until a concrete new defect appears.",
       "results": {
         "implementation_checkpoint": "ba6a26de278126bd8967a25dd12c7cd727b95844",
         "checkpoint_commit": "ba6a26de278126bd8967a25dd12c7cd727b95844",
@@ -2221,7 +2224,25 @@
           "responsive_evidence": "390/1440 verified; complete required widths for new candidate"
         }
       },
-      "execution_note": "ENG-009 completed independently executable E0-E7 scope for the owner-directed full-backlog campaign; Extension VIII is consumed and independently qualified in the nonproduction candidate. Source metadata, scientific maturity, OPS owner review, HTTPS/device acceptance, notification delivery and production authorization remain separate.",
+      "latest_reconciliation": {
+        "code_checkpoint": "96cf7d21a4725a927c3da824fe44eeb7b749d36b",
+        "recovery_checkpoint": "0ab5118c123657f9e510095a89fa1a63784554d2",
+        "candidate_id": "sacocast-campaign8-96cf7d21a472",
+        "candidate_qualification": "passed",
+        "artifact_dataset_count": 91,
+        "python_tests": 394,
+        "node_worker_tests": 283,
+        "notification": {
+          "NOTIFY-002": {"branch": "implementation/coastal-platform-notification-ux", "checkpoint": "736ff01", "status": "published_integrated_owner_device_gated", "focused_tests": "7 passed"},
+          "NOTIFY-003": {"branch": "implementation/coastal-platform-notification-backend", "checkpoint": "d1b9181", "status": "published_integrated_owner_device_gated", "worker_tests": "134 passed", "migration": "0007_notification_preferences.sql"},
+          "NOTIFY-004": "owner/device/HTTPS qualification remains open",
+          "NOTIFY-005": "owner authorization and physical-device production qualification remain blocked"
+        },
+        "sci_002_full_backlog": {"source_checkpoint": "68d683ce810b4828d82942caa10f7c523ffc58bf", "sanitized_products": 19, "archive_episodes": 98, "descriptive_clusters": 54, "qualified_archive_rows": 921179, "eligible_forecast_pairs": 0, "production_eligible": false},
+        "review": {"browser": "integrated research/full-backlog/notification smokes passed at 390/1440 CSS px", "https": "ERR_TUNNEL_CONNECTION_FAILED", "physical_safari": false, "legacy_tiles": "18 requested / 0 loaded; blankFraction 0.9871"},
+        "restrictions": ["no merge to main", "no production deployment", "no live Worker/D1 migration", "no subscriber/VAPID/push mutation", "no recurring cost"]
+      },
+      "execution_note": "ENG-009 completed independently executable E0-E7 scope for the owner-directed full-backlog campaign and published/integrated NOTIFY-002/003 implementations. Extension VIII and the sanitized SCI-002 full-backlog products are consumed and independently qualified in the nonproduction candidate. Source metadata, scientific maturity, OPS owner review, HTTPS/device acceptance, NOTIFY-004/005, notification delivery and production authorization remain separate.",
       "related_quality_findings": [
         "docs/coordination/ROAD-ELEVATION-QC-2026-12-12.md"
       ],

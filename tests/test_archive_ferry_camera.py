@@ -53,5 +53,21 @@ class ArchiveFerryCameraTests(unittest.TestCase):
    self.write_history(hist,[self.snapshot('2026-09-27T15:00:00Z',False)])
    a.archive(hist,out,now=now,capture_fn=self.fake_capture)
    self.assertFalse(old.exists()); self.assertEqual(json.loads((out/'index.json').read_text())['frames'],[])
+ def test_failed_optional_capture_preserves_recent_history_and_writes_index(self):
+  now=datetime(2026,9,27,15,0,tzinfo=timezone.utc)
+  with tempfile.TemporaryDirectory() as td:
+   root=pathlib.Path(td); hist=root/'history.json'; out=root/'archive'; out.mkdir()
+   existing=out/'prior.jpg'; existing.write_bytes(b'prior')
+   (out/'index.json').write_text(json.dumps({'frames':[{'captured_at':'2026-09-27T14:30:00Z','file':'prior.jpg'}]}))
+   self.write_history(hist,[self.snapshot('2026-09-27T15:00:00Z',True)])
+   def fail(_dest):
+    raise RuntimeError('ffmpeg is not available')
+   result=a.archive(hist,out,now=now,capture_fn=fail)
+   self.assertTrue(result['active']); self.assertFalse(result['captured'])
+   document=json.loads((out/'index.json').read_text())
+   self.assertEqual(len(document['frames']),1)
+   self.assertEqual(document['frames'][0]['file'],'prior.jpg')
+   self.assertTrue(existing.exists())
+   self.assertIn('ffmpeg is not available',result['error'])
 
 if __name__=='__main__': unittest.main()

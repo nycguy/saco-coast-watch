@@ -1,4 +1,5 @@
 import importlib.util, pathlib, tempfile, unittest
+from unittest.mock import patch
 from types import SimpleNamespace
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -95,6 +96,15 @@ class WebcamSnapshotTests(unittest.TestCase):
    self.assertIsNone(entry['image'])
    self.assertIsNone(entry['fetched_at'])
    self.assertFalse(dest.exists())
+ def test_build_marks_missing_ffmpeg_unavailable_without_blocking_publication(self):
+  with tempfile.TemporaryDirectory() as td, patch.object(w, 'capture_ferry', side_effect=RuntimeError('ffmpeg is not available')):
+   document=w.build(td)
+   ferry=document['cameras']['ferry_beach']
+   self.assertEqual(ferry['status'],'unavailable')
+   self.assertIsNone(ferry['image'])
+   self.assertIsNone(ferry['fetched_at'])
+   self.assertIn('ffmpeg is not available',ferry['error'])
+   self.assertTrue((pathlib.Path(td)/'webcams.json').is_file())
 
 if __name__=='__main__':
  unittest.main()

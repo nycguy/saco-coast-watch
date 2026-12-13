@@ -75,8 +75,9 @@ jobs:
         shell: bash
         run: |
           if ! command -v ffmpeg >/dev/null 2>&1; then
-            sudo apt-get update
-            sudo apt-get install -y ffmpeg
+            echo "::warning::Optional Ferry Beach webcam capture disabled: ffmpeg is unavailable; publishing an explicit unavailable camera state."
+          else
+            echo "ffmpeg available; attempting one bounded Ferry Beach capture with the collector's retry limit."
           fi
           mkdir -p dist/data/webcams
           python3 scripts/fetch_webcam_snapshots.py --output-dir dist/data/webcams

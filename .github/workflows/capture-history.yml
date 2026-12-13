@@ -78,8 +78,9 @@ jobs:
         shell: bash
         run: |
           if ! command -v ffmpeg >/dev/null 2>&1; then
-            sudo apt-get update
-            sudo apt-get install -y ffmpeg
+            echo "::warning::Optional Ferry Beach archive disabled: ffmpeg is unavailable; durable coastal history remains publishable."
+          else
+            echo "ffmpeg available; attempting one bounded Ferry Beach archive capture."
           fi
           python3 scripts/archive_ferry_camera.py \
             --history .history-store/data/history/coastal-history.json \

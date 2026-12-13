@@ -8,6 +8,9 @@ producer handoff is bound to `2daf200486ed6dd52ad6907f8de45906d4459d95`, with
 the artifact correction commit at
 `e738631d0578254ab79b61042050bd6723af8bc4`.
 
+The complete Extension VI compact handoff is currently bound to
+`a90cb7662c8b3e21d0cb1141b86fd8a25f386f8d`.
+
 The corrected AOI-wide road result is closed at 76 AOI-clipped segments and 30
 named roads. Its promoted modeled line-intersection totals are HAT 3.174 m,
 HAT+1.6 163.851 m and HAT+3.9 2383.505 m. The earlier report values of HAT

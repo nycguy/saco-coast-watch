@@ -16,13 +16,13 @@ Targeted continuation QA added the upstream GIS-005 product suite (3 tests),
 all 27 manifest hash checks, exact AOI-version assertions, the Extension II,
 published Extension III and qualified Extension IV scientific gate assertions,
 the roadway QC consumer suite, and isolated PWA/notification qualification.
-The repaired road CSV now matches its manifest. The current engineering run
-passed 379 Python tests and 272 Node/Worker controls. The isolated legacy
+The repaired road CSV now matches its manifest. The prior targeted engineering
+run passed 379 Python tests and 272 Node/Worker controls. The isolated legacy
 harness now reaches the real remote-tile assertion (18 requested, 0 loaded,
 blank fraction 0.9871) instead of accidentally testing a stale candidate
 server. This closes the engineering reproducibility, Extension IV consumer,
 PWA contract and roadway consumer scopes; it does not close physical-device,
-HTTPS-owner, Extension V, scientific maturity, OPS-001, NOTIFY-004/005 or
+HTTPS-owner, scientific maturity, OPS-001, NOTIFY-004/005 or
 production gates.
 
 The consolidated continuation added immutable Extension V/VI consumer hashes,

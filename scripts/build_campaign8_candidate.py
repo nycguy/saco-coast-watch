@@ -17,7 +17,9 @@ except ModuleNotFoundError:
 UTC = dt.timezone.utc
 SCIENCE_CHECKPOINT = "71180294d32fba2334d637ac956296ea2e8b0f03"
 SCIENCE_EXTENSION_CHECKPOINT = "c15348a97ae20ce9b26c8fe467e16b3ea2401650"
+SCIENCE_EXTERNAL_EVIDENCE_EXTENSION_CHECKPOINT = "f02e334bbae8f89fb2efc24770a8b8f9ab0b78e6"
 GIS_SOURCE_CHECKPOINT = "b86a0fd89142a7ca03838d08fc97792d49741586"
+ROADWAY_QC_CHECKPOINT = "3b171b69d7a2b136b3c35e31d8403ce78c054f6d"
 
 
 def git_value(*args: str, fallback: str) -> str:
@@ -40,7 +42,10 @@ def build_candidate(output: Path, *, offline: bool, commit: str | None = None, b
         "source_branch": source_branch,
         "upstream_science_checkpoint": SCIENCE_CHECKPOINT,
         "science_extension_checkpoint": SCIENCE_EXTENSION_CHECKPOINT,
+        "science_external_evidence_extension_checkpoint": SCIENCE_EXTERNAL_EVIDENCE_EXTENSION_CHECKPOINT,
         "gis_source_checkpoint": GIS_SOURCE_CHECKPOINT,
+        "roadway_qc_handoff_checkpoint": ROADWAY_QC_CHECKPOINT,
+        "roadway_qc": "research-only terrain-centerline consumer; 145 values retained; pavement survey unsupported",
         "gis_manifest": {"path": "research/gis-005/artifact-manifest.json", "artifact_count": 27, "total_bytes": 25445058, "status": "verified_compact_research_derivatives"},
         "built_at": dt.datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "review_boundary": "development-only; nonproduction static review; no production target",

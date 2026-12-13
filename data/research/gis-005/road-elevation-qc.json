@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "consumer_id": "gis-005-road-elevation-qc-consumer-v1",
+  "task": "ENG-009",
+  "status": "research_only",
+  "handoff": {
+    "branch": "research/gis-005-road-elevation-qc",
+    "checkpoint": "3b171b69d7a2b136b3c35e31d8403ce78c054f6d",
+    "report": "SCI-002-GIS-005-ROAD-ELEVATION-QC-REPORT.md",
+    "qualified_at": "2026-12-12",
+    "production_state_changed": false
+  },
+  "source": {
+    "provider": "SCI-002 / GIS-005",
+    "role": "research-only terrain evidence at public E911 centerline coordinates",
+    "source_crs": "EPSG:26919",
+    "source_raster_crs": {
+      "NOAA_2022_23": "EPSG:6348",
+      "USGS_2020": "EPSG:26919"
+    },
+    "horizontal_units": "metres",
+    "elevation_units": "metres",
+    "vertical_reference": "NAVD88; source metadata identifies Geoid18/Geoid18B context",
+    "sampling_method": "native-grid nearest neighbor",
+    "location_precision": "E911 road-centerline candidate coordinate; endpoint/intersection interpretation only where explicitly qualified",
+    "missing_value_policy": "NoData remains missing; never convert to zero, replicate an edge or bridge a gap",
+    "source_precedence": {
+      "2": "NOAA 2022-2023",
+      "1": "USGS 2020",
+      "0": "NoData"
+    },
+    "rights_boundary": "Permission-cleared compact QC evidence only; private terrain archive, raster bytes and classified point leaves are not redistributed."
+  },
+  "semantics": {
+    "terrain_centerline_candidate": {
+      "value": true,
+      "label": "Terrain-centerline candidate",
+      "meaning": "A native-grid terrain sample at an E911 road-centerline coordinate; not a pavement measurement."
+    },
+    "near_intersection": {
+      "values": ["confirmed", "not_assessed"],
+      "meaning": "Confirmed only for the two handoff targets at named road endpoints; other candidates are not assessed by this compact handoff."
+    },
+    "pavement_survey": {
+      "value": false,
+      "label": "Unsupported pavement survey",
+      "meaning": "No pavement, curb, drainage-inlet, closure, access or safety determination is supported."
+    },
+    "operational_use": "disabled"
+  },
+  "audit": {
+    "candidate_count": 145,
+    "exact_composite_matches_at_1e-5_m": 145,
+    "missing_composite_samples": 0,
+    "max_abs_difference_m": 0.0,
+    "source_code_counts": {
+      "2": 145
+    }
+  },
+  "targets": [
+    {
+      "road_name": "Eagle Avenue",
+      "objectid": 103722,
+      "elevation_m_navd88": 2.680000066757202,
+      "elevation_ft_navd88": 8.792651137654861,
+      "source_code": 2,
+      "source_name": "NOAA_2022_23",
+      "source_period": "2022-10-06 to 2023-12-16",
+      "location_precision": "Exact E911 centerline coordinate; western endpoint/approach to Seaside Avenue",
+      "near_intersection": "confirmed",
+      "pavement_survey": false,
+      "cell_center_offset_m": 0.48788986379957167
+    },
+    {
+      "road_name": "Island View Avenue",
+      "objectid": 104666,
+      "elevation_m_navd88": 2.9000000953674316,
+      "elevation_ft_navd88": 9.514436008423331,
+      "source_code": 2,
+      "source_name": "NOAA_2022_23",
+      "source_period": "2022-10-06 to 2023-12-16",
+      "location_precision": "Exact E911 centerline coordinate; western endpoint/approach to Seaside Avenue",
+      "near_intersection": "confirmed",
+      "pavement_survey": false,
+      "cell_center_offset_m": 0.35931551094681363
+    }
+  ]
+}

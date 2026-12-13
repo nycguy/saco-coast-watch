@@ -376,6 +376,23 @@ def build(output: Path, *, offline: bool = False, preserve_existing_data: bool =
             continue
         relative = path.relative_to(output).as_posix()
         datasets[relative] = {"path": relative, "bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "max_bytes": MAX_BYTES}
+    # The Island View consumer displays two local PNGs and cites one handoff
+    # text artifact. Keep their response bytes in the same immutable
+    # publication manifest as the JSON/CSV inputs; the browser still checks
+    # the independent hard-coded pins before activating that panel.
+    road_artifact_root = output / "data/research/sci-002-full-backlog/results/continuation/roads"
+    for filename in (
+        "ROAD-DERIVATIVE-IDENTITY-HANDOFF.md",
+        "island-view-street-derivative-identity.json",
+        "island-view-street-longitudinal-profile.csv",
+        "island-view-street-longitudinal-profile.png",
+        "island-view-street-verified-locations-map.png",
+    ):
+        path = road_artifact_root / filename
+        if not path.is_file():
+            continue
+        relative = path.relative_to(output).as_posix()
+        datasets[relative] = {"path": relative, "bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "max_bytes": MAX_BYTES}
     manifest = {"protocol": "immutable-local-v1", "product_id": "coastal-intelligence-platform", "product_display_name": "Coastal Intelligence Platform", "publication_id": hashlib.sha256((iso(now) + json.dumps(datasets, sort_keys=True)).encode()).hexdigest()[:16], "published_at": iso(now), "datasets": datasets, "failure_isolation": "Each region and optional source has an independent status; a failed source cannot activate unverified bytes from another dataset.", "release_boundary": "development-only; no production target"}
     (output / "data/publication-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest

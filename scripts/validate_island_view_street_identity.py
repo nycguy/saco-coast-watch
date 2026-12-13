@@ -14,6 +14,7 @@ from pathlib import Path
 CONSUMER = Path("data/research/sci-002-full-backlog/island-view-street-identity-consumer.json")
 SOURCE_ROOT = Path("research/sci-002-full-backlog/results/continuation/roads")
 EXPECTED_SOURCE = "9cf8348035369f4a9499f7f269b07186f9601614"
+EXPECTED_CONSUMER = {"bytes": 5349, "sha256": "46ee6d8c8ad7a42befee3688812117547c810314c1e998e209a550e311722df4"}
 EXPECTED_ARTIFACTS = {
     "ROAD-DERIVATIVE-IDENTITY-HANDOFF.md": {
         "source_path": "research/sci-002-full-backlog/results/continuation/roads/ROAD-DERIVATIVE-IDENTITY-HANDOFF.md",
@@ -83,7 +84,10 @@ def validate(root: Path) -> dict:
     consumer_path = root / CONSUMER
     if not consumer_path.is_file():
         raise ValueError("missing Island View Street consumer")
-    consumer = json.loads(consumer_path.read_text(encoding="utf-8"))
+    consumer_raw = consumer_path.read_bytes()
+    if len(consumer_raw) != EXPECTED_CONSUMER["bytes"] or hashlib.sha256(consumer_raw).hexdigest() != EXPECTED_CONSUMER["sha256"]:
+        raise ValueError("consumer bytes are not the independently pinned publication")
+    consumer = json.loads(consumer_raw.decode("utf-8"))
     if consumer.get("source_commit") != EXPECTED_SOURCE:
         raise ValueError("source commit is not the immutable SCI-002 continuation")
     if consumer.get("production_eligible") is not False or consumer.get("operational_use") != "disabled":
@@ -126,6 +130,23 @@ def validate(root: Path) -> dict:
         raise ValueError("identity artifact endpoints or direction are invalid")
     if identity["road"].get("crs") != "EPSG:26919" or identity["profile_summary"]["valid_sample_count"] != 115:
         raise ValueError("identity artifact CRS or sample count is invalid")
+    if identity["road"].get("direction_a_start_northwest") != [388088.541, 4813505.286] or identity["road"].get("direction_b_end_southeast") != [388200.685, 4813489.915]:
+        raise ValueError("identity artifact endpoints or direction are invalid")
+    if identity.get("selection_method", {}).get("source_code_for_both_verified_locations") != 2 or identity.get("selection_method", {}).get("source_name_for_both_verified_locations") != "NOAA_2022_2023":
+        raise ValueError("identity artifact source semantics are invalid")
+    identity_measurements = identity.get("verified_measurements") or []
+    if len(identity_measurements) != 2:
+        raise ValueError("identity artifact must retain both verified minima")
+    expected_identity = {
+        "native-raster-minimum": (3.5399999618530273, 11.614173103192346, [388091.46652529854, 4813504.68744064], 2.986129866539705, 110.48680506196908),
+        "published-low-point-derivative": (3.7100000381469727, 12.171916135652797, [388197.71476400265, 4813490.222684416], 110.48680506196908, 2.9861298665396987),
+    }
+    for item in identity_measurements:
+        expected = expected_identity.get(item.get("id"))
+        if not expected or not _close(item.get("elevation_m_navd88"), expected[0]) or not _close(item.get("elevation_ft_navd88"), expected[1]) or not all(_close(actual, wanted) for actual, wanted in zip(item.get("profile_sample_coordinate_epsg26919", []), expected[2])) or not _close(item.get("profile_chainage_from_northwest_m"), expected[3]) or not _close(item.get("chainage_from_southeast_m"), expected[4]):
+            raise ValueError("identity artifact measurement values or units are invalid")
+    if not _close(identity.get("identity_reconciliation", {}).get("raster_minimum_to_published_point_distance_m"), 107.17004167408255, 0.001):
+        raise ValueError("identity artifact cell-center distance is invalid")
 
     with resolved["island-view-street-longitudinal-profile.csv"].open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
@@ -171,10 +192,27 @@ def validate(root: Path) -> dict:
         raise ValueError("measurement points must remain distinct")
     if not _close(math.hypot(expected_native[0] - expected_published[0], expected_native[1] - expected_published[1]), distances["centerline_sample_to_published_point"], 0.001):
         raise ValueError("centerline distance does not derive from the pinned coordinates")
+    if not _close(math.hypot(measurements["native_raster_minimum_cell_center_epsg26919"][0] - expected_published[0], measurements["native_raster_minimum_cell_center_epsg26919"][1] - expected_published[1]), distances["cell_center_to_published_point"], 0.001):
+        raise ValueError("cell-center distance does not derive from the pinned coordinates")
+    if not _close(distances.get("cell_center_to_alignment_offset"), 0.1769265784735297) or not _close(distances.get("sample_to_cell_center_offset"), 0.19000000000000003):
+        raise ValueError("roadway offset semantics are invalid")
     if not _close(native["chainage_from_northwest_m"], measurements["native_raster_minimum_chainage_from_northwest_m"], 0.000001) or not _close(published["chainage_from_northwest_m"], measurements["published_derivative_chainage_from_northwest_m"], 0.000001):
         raise ValueError("profile chainage roles do not match the consumer")
     if measurements.get("source_code") != 2 or measurements.get("source_name") != "NOAA_2022_2023":
         raise ValueError("source code or source identity is invalid")
+    publication_manifest = root / "data/publication-manifest.json"
+    if publication_manifest.is_file():
+        manifest = json.loads(publication_manifest.read_text(encoding="utf-8"))
+        expected_manifest_entries = {
+            "data/research/sci-002-full-backlog/island-view-street-identity-consumer.json": EXPECTED_CONSUMER,
+            "data/research/sci-002-full-backlog/results/continuation/roads/island-view-street-longitudinal-profile.csv": EXPECTED_ARTIFACTS["island-view-street-longitudinal-profile.csv"],
+            "data/research/sci-002-full-backlog/results/continuation/roads/island-view-street-longitudinal-profile.png": EXPECTED_ARTIFACTS["island-view-street-longitudinal-profile.png"],
+            "data/research/sci-002-full-backlog/results/continuation/roads/island-view-street-verified-locations-map.png": EXPECTED_ARTIFACTS["island-view-street-verified-locations-map.png"],
+        }
+        for path, expected in expected_manifest_entries.items():
+            entry = manifest.get("datasets", {}).get(path)
+            if not entry or entry.get("path") != path or int(entry.get("bytes", -1)) != expected["bytes"] or entry.get("sha256") != expected["sha256"]:
+                raise ValueError(f"publication manifest integrity evidence is missing or mismatched: {path}")
     return {"status": "passed", "profile_rows": len(rows), "files": len(files), "road": road["name"]}
 
 

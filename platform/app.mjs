@@ -86,6 +86,9 @@ const state = {
   notificationHistory: [],
   lkgKeys: [],
   islandViewStreetAssetState: 'pending',
+  islandViewStreetIntegrity: null,
+  islandViewStreetVerifiedAssets: {},
+  islandViewStreetAssetPromises: new Map(),
 };
 const ISLAND_VIEW_STREET_SOURCE = '9cf8348035369f4a9499f7f269b07186f9601614';
 const ISLAND_VIEW_STREET_ARTIFACTS = Object.freeze({
@@ -94,6 +97,21 @@ const ISLAND_VIEW_STREET_ARTIFACTS = Object.freeze({
   'island-view-street-longitudinal-profile.csv': { source_path: 'research/sci-002-full-backlog/results/continuation/roads/island-view-street-longitudinal-profile.csv', candidate_path: 'data/research/sci-002-full-backlog/results/continuation/roads/island-view-street-longitudinal-profile.csv', git_blob_sha: 'eb3b8d83a46e4e41e2e3664308b3b7fc1e4b3ea3', bytes: 10377, sha256: '52c0b2c19411d41c1a6da8ffdd520e2f300ec08a41bdd8470124c268b015d1f4' },
   'island-view-street-longitudinal-profile.png': { source_path: 'research/sci-002-full-backlog/results/continuation/roads/island-view-street-longitudinal-profile.png', candidate_path: 'data/research/sci-002-full-backlog/results/continuation/roads/island-view-street-longitudinal-profile.png', git_blob_sha: '279bf64b68859f5793264bb1187a1ae8e2e88dd4', bytes: 128032, sha256: '2527d57dc17002dfaa2c0910d9ac6443007e9ff34518b777d6b09386190a15b4' },
   'island-view-street-verified-locations-map.png': { source_path: 'research/sci-002-full-backlog/results/continuation/roads/island-view-street-verified-locations-map.png', candidate_path: 'data/research/sci-002-full-backlog/results/continuation/roads/island-view-street-verified-locations-map.png', git_blob_sha: '097b2383f5bdd92e66b27aff3c451788c08e54ed', bytes: 109878, sha256: '68fa999a56f69e92cdfd3874d3fb023d7ab7fea0adbe959696547b48f7ab07de' },
+});
+const ISLAND_VIEW_STREET_PUBLICATION = Object.freeze({
+  consumer: { path: 'data/research/sci-002-full-backlog/island-view-street-identity-consumer.json', bytes: 5349, sha256: '46ee6d8c8ad7a42befee3688812117547c810314c1e998e209a550e311722df4' },
+  profile: { path: 'data/research/sci-002-full-backlog/results/continuation/roads/island-view-street-longitudinal-profile.csv', bytes: 10377, sha256: '52c0b2c19411d41c1a6da8ffdd520e2f300ec08a41bdd8470124c268b015d1f4' },
+});
+const ISLAND_VIEW_STREET_IMAGES = Object.freeze({
+  'verified-locations-map': { artifact: 'island-view-street-verified-locations-map.png', bytes: 109878, sha256: '68fa999a56f69e92cdfd3874d3fb023d7ab7fea0adbe959696547b48f7ab07de', width: 1601, height: 526 },
+  'longitudinal-profile': { artifact: 'island-view-street-longitudinal-profile.png', bytes: 128032, sha256: '2527d57dc17002dfaa2c0910d9ac6443007e9ff34518b777d6b09386190a15b4', width: 1781, height: 882 },
+});
+const ISLAND_VIEW_STREET_EXPECTED = Object.freeze({
+  road: { name: 'Island View Street', e911_objectid: 103539, crs: 'EPSG:26919', vertical_reference: 'NAVD88 with project Geoid18 context; no datum conversion', chainage_direction: 'northwest_to_southeast', valid_profile_sample_count: 115 },
+  roles: { native_raster_minimum: 'native 1 m raster centerline sample; terrain-centerline candidate', published_low_point_derivative: 'producer-published terrain derivative at the E911 alignment' },
+  native: { m: 3.5399999618530273, ft: 11.614173103192346, coordinate: [388091.46652529854, 4813504.68744064], cell_center: [388091.5, 4813504.5], nw: 2.986129866539705, se: 110.48680506196908 },
+  published: { m: 3.7100000381469727, ft: 12.171916135652797, coordinate: [388197.71476400265, 4813490.222684416], nw: 110.48680506196908, se: 2.9861298665396987 },
+  distances: { cell_center_to_published_point: 107.17004167408255, centerline_sample_to_published_point: 107.228342337, cell_center_to_alignment_offset: 0.1769265784735297, sample_to_cell_center_offset: 0.19000000000000003 },
 });
 const VIEWS = new Set(['signal', 'outlook', 'atlas', 'ledger', 'science', 'monitor']);
 
@@ -144,13 +162,49 @@ function parseCsv(text = '') {
     return Object.fromEntries(headers.map((header, index) => [header, values[index] ?? '']));
   });
 }
-function islandViewStreetValidation(identity, profileText) {
+async function sha256Hex(bytes) {
+  if (!globalThis.crypto?.subtle) throw new Error('Web Crypto SHA-256 is unavailable');
+  return [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
+async function verifyIslandViewStreetPublication(rawDatasets, manifest) {
+  if (!manifest || manifest.product_id !== PRODUCT || !manifest.datasets) return { ok: false, reason: 'publication manifest evidence is missing' };
+  const verified = {};
+  for (const [key, pin] of Object.entries(ISLAND_VIEW_STREET_PUBLICATION)) {
+    const datasetKey = key === 'consumer' ? 'islandViewStreetIdentity' : 'islandViewStreetProfile';
+    const dataset = rawDatasets?.[datasetKey];
+    const entry = manifest.datasets[pin.path];
+    if (!dataset || typeof dataset.text !== 'string' || !entry || entry.path !== pin.path || Number(entry.bytes) !== pin.bytes || entry.sha256 !== pin.sha256) {
+      return { ok: false, reason: `integrity manifest evidence is missing or mismatched: ${pin.path}` };
+    }
+    const bytes = new TextEncoder().encode(dataset.text);
+    const digest = await sha256Hex(bytes);
+    if (bytes.byteLength !== pin.bytes || digest !== pin.sha256) return { ok: false, reason: `integrity bytes are mismatched: ${pin.path}` };
+    verified[datasetKey] = { bytes: bytes.byteLength, sha256: digest };
+  }
+  return { ok: true, source: rawDatasets === state.data ? 'current' : 'cached', publicationId: manifest.publication_id, datasets: verified };
+}
+
+function cachedRawDatasets(cached) {
+  const raw = {};
+  for (const [key, text] of Object.entries(cached?.raw || {})) {
+    if (typeof text !== 'string') continue;
+    try { raw[key] = { text, value: DATA[key]?.endsWith('.csv') ? text : JSON.parse(text) }; } catch { /* invalid cached bytes stay unavailable */ }
+  }
+  return raw;
+}
+
+function closeEnough(actual, expected, tolerance = 0.000001) { return Number.isFinite(Number(actual)) && Math.abs(Number(actual) - Number(expected)) <= tolerance; }
+function closePair(actual, expected, tolerance = 0.000001) { return Array.isArray(actual) && actual.length === 2 && closeEnough(actual[0], expected[0], tolerance) && closeEnough(actual[1], expected[1], tolerance); }
+
+function islandViewStreetValidation(identity, profileText, integrity = null) {
+  if (!integrity?.ok) return { ok: false, reason: integrity?.reason || 'identity and profile integrity evidence is unavailable' };
   if (!identity || typeof identity !== 'object') return { ok: false, reason: 'consumer is missing' };
   if (identity.source_commit !== ISLAND_VIEW_STREET_SOURCE || identity.production_eligible !== false || identity.operational_use !== 'disabled') return { ok: false, reason: 'source or production gate is unverified' };
   const road = identity.road;
-  if (!road || road.name !== 'Island View Street' || road.e911_objectid !== 103539 || road.crs !== 'EPSG:26919' || road.vertical_reference !== 'NAVD88 with project Geoid18 context; no datum conversion' || road.chainage_direction !== 'northwest_to_southeast' || road.valid_profile_sample_count !== 115) return { ok: false, reason: 'road, CRS, vertical datum or profile contract is invalid' };
+  if (!road || road.name !== ISLAND_VIEW_STREET_EXPECTED.road.name || road.e911_objectid !== ISLAND_VIEW_STREET_EXPECTED.road.e911_objectid || road.crs !== ISLAND_VIEW_STREET_EXPECTED.road.crs || road.vertical_reference !== ISLAND_VIEW_STREET_EXPECTED.road.vertical_reference || road.chainage_direction !== ISLAND_VIEW_STREET_EXPECTED.road.chainage_direction || road.valid_profile_sample_count !== ISLAND_VIEW_STREET_EXPECTED.road.valid_profile_sample_count) return { ok: false, reason: 'road, CRS, vertical datum or profile contract is invalid' };
   const roles = identity.measurement_roles || {};
-  if (roles.native_raster_minimum !== 'native 1 m raster centerline sample; terrain-centerline candidate' || roles.published_low_point_derivative !== 'producer-published terrain derivative at the E911 alignment') return { ok: false, reason: 'measurement roles are invalid' };
+  if (roles.native_raster_minimum !== ISLAND_VIEW_STREET_EXPECTED.roles.native_raster_minimum || roles.published_low_point_derivative !== ISLAND_VIEW_STREET_EXPECTED.roles.published_low_point_derivative) return { ok: false, reason: 'measurement roles are invalid' };
   const artifacts = identity.producer_artifacts || {};
   if (Object.keys(artifacts).sort().join('|') !== Object.keys(ISLAND_VIEW_STREET_ARTIFACTS).sort().join('|')) return { ok: false, reason: 'artifact set is incomplete' };
   for (const [name, expected] of Object.entries(ISLAND_VIEW_STREET_ARTIFACTS)) {
@@ -170,8 +224,17 @@ function islandViewStreetValidation(identity, profileText) {
   if (!native || !published || native.x === published.x && native.y === published.y) return { ok: false, reason: 'measurement roles or distinct points are invalid' };
   const nativeCoordinate = measurements.native_raster_minimum_sample_coordinate_epsg26919 || [];
   const publishedCoordinate = measurements.published_derivative_coordinate_epsg26919 || [];
-  if (nativeCoordinate.length !== 2 || publishedCoordinate.length !== 2 || Math.abs(native.x - nativeCoordinate[0]) > 0.000001 || Math.abs(native.y - nativeCoordinate[1]) > 0.000001 || Math.abs(published.x - publishedCoordinate[0]) > 0.000001 || Math.abs(published.y - publishedCoordinate[1]) > 0.000001) return { ok: false, reason: 'profile coordinates do not match the pinned roles' };
-  if (measurements.source_code !== 2 || measurements.source_name !== 'NOAA_2022_2023' || Math.abs(Math.hypot(native.x - published.x, native.y - published.y) - Number(identity.recomputed_distances_m?.centerline_sample_to_published_point)) > 0.001) return { ok: false, reason: 'source or derived distance semantics are invalid' };
+  const expected = ISLAND_VIEW_STREET_EXPECTED;
+  if (!closePair(nativeCoordinate, expected.native.coordinate) || !closePair(publishedCoordinate, expected.published.coordinate) || !closePair([native.x, native.y], expected.native.coordinate) || !closePair([published.x, published.y], expected.published.coordinate)) return { ok: false, reason: 'profile coordinates do not match the immutable role coordinates' };
+  if (!closeEnough(native.elevation, expected.native.m, 0.000001) || !closeEnough(published.elevation, expected.published.m, 0.000001) || !closeEnough(measurements.native_raster_minimum_m_navd88, expected.native.m, 0.000001) || !closeEnough(measurements.published_derivative_m_navd88, expected.published.m, 0.000001) || !closeEnough(measurements.native_raster_minimum_ft_navd88, expected.native.ft, 0.000001) || !closeEnough(measurements.published_derivative_ft_navd88, expected.published.ft, 0.000001)) return { ok: false, reason: 'displayed elevations or vertical units are not the immutable values' };
+  if (!closePair(measurements.native_raster_minimum_cell_center_epsg26919, expected.native.cell_center) || !closeEnough(measurements.native_raster_minimum_chainage_from_northwest_m, expected.native.nw) || !closeEnough(measurements.native_raster_minimum_chainage_from_southeast_m, expected.native.se) || !closeEnough(measurements.published_derivative_chainage_from_northwest_m, expected.published.nw) || !closeEnough(measurements.published_derivative_chainage_from_southeast_m, expected.published.se)) return { ok: false, reason: 'displayed chainages or cell-center coordinate are not the immutable values' };
+  if (!closeEnough(native.chainage, expected.native.nw) || !closeEnough(published.chainage, expected.published.nw) || measurements.source_code !== 2 || measurements.source_name !== 'NOAA_2022_2023') return { ok: false, reason: 'source, direction or role chainage semantics are invalid' };
+  const distances = identity.recomputed_distances_m || {};
+  const derivedCellCenterDistance = Math.hypot(expected.native.cell_center[0] - expected.published.coordinate[0], expected.native.cell_center[1] - expected.published.coordinate[1]);
+  const derivedCenterlineDistance = Math.hypot(expected.native.coordinate[0] - expected.published.coordinate[0], expected.native.coordinate[1] - expected.published.coordinate[1]);
+  if (!closeEnough(distances.cell_center_to_published_point, expected.distances.cell_center_to_published_point, 0.001) || !closeEnough(distances.centerline_sample_to_published_point, expected.distances.centerline_sample_to_published_point, 0.001) || !closeEnough(derivedCellCenterDistance, distances.cell_center_to_published_point, 0.001) || !closeEnough(derivedCenterlineDistance, distances.centerline_sample_to_published_point, 0.001) || !closeEnough(distances.cell_center_to_alignment_offset, expected.distances.cell_center_to_alignment_offset, 0.000001) || !closeEnough(distances.sample_to_cell_center_offset, expected.distances.sample_to_cell_center_offset, 0.000001)) return { ok: false, reason: 'distance or offset semantics are invalid' };
+  const minimumRows = numericRows.filter(row => closeEnough(row.elevation, expected.native.m, 0.000001));
+  if (minimumRows.length < 2) return { ok: false, reason: 'the tied native minima are not both present' };
   return { ok: true, rows, artifacts };
 }
 function extensionViiiRows() { return parseCsv(state.data.sci002ExtensionVIIIEvents); }
@@ -222,7 +285,8 @@ function cacheLastKnownGood(rawDatasets, manifest) {
   try {
     if (!manifest || Object.keys(rawDatasets).length === 0) return;
     const data = Object.fromEntries(Object.entries(rawDatasets).map(([key, dataset]) => [key, dataset.value]));
-    const payload = JSON.stringify({ product: PRODUCT, publication_id: manifest.publication_id, saved_at: new Date().toISOString(), data });
+    const raw = Object.fromEntries(['islandViewStreetIdentity', 'islandViewStreetProfile'].filter(key => rawDatasets[key]).map(key => [key, rawDatasets[key].text]));
+    const payload = JSON.stringify({ product: PRODUCT, publication_id: manifest.publication_id, saved_at: new Date().toISOString(), manifest, raw, data });
     if (payload.length <= 4_000_000) localStorage.setItem(STORAGE, payload);
   } catch { /* browser storage is optional */ }
 }
@@ -286,19 +350,40 @@ async function loadData() {
   results.forEach((result, index) => { const key = entries[index][0]; if (result.status === 'fulfilled') { rawDatasets[key] = result.value; state.data[key] = result.value.value; } else state.failures[key] = result.reason?.message || 'Unavailable'; });
   if (Object.keys(rawDatasets).length !== entries.length) state.failures.publication = 'one or more publication datasets could not be loaded';
   Object.assign(state.failures, await verifyCachedBundle(rawDatasets, manifestResult));
+  const currentIslandIntegrity = await verifyIslandViewStreetPublication(rawDatasets, manifestResult);
+  if (currentIslandIntegrity.ok) state.islandViewStreetIntegrity = currentIslandIntegrity;
   const verified = !Object.keys(state.failures).length;
   if (verified) cacheLastKnownGood(rawDatasets, manifestResult);
   else {
     const cached = await restoreLastKnownGood();
-    if (cached?.product === PRODUCT && cached.data) Object.entries(cached.data).forEach(([key, value]) => { if (state.failures[key]) { state.data[key] = value; state.lkgKeys.push(key); delete state.failures[key]; } });
+    const cachedRaw = cachedRawDatasets(cached);
+    const cachedIslandIntegrity = await verifyIslandViewStreetPublication(cachedRaw, cached?.manifest);
+    if (cached?.product === PRODUCT && cached?.data) {
+      Object.entries(cached.data).forEach(([key, value]) => {
+        if (!state.failures[key]) return;
+        if ((key === 'islandViewStreetIdentity' || key === 'islandViewStreetProfile') && !cachedIslandIntegrity.ok) return;
+        state.data[key] = cachedRaw[key]?.value ?? value;
+        state.lkgKeys.push(key);
+        delete state.failures[key];
+      });
+      if (!currentIslandIntegrity.ok && cachedIslandIntegrity.ok && cachedRaw.islandViewStreetIdentity && cachedRaw.islandViewStreetProfile) {
+        state.data.islandViewStreetIdentity = cachedRaw.islandViewStreetIdentity.value;
+        state.data.islandViewStreetProfile = cachedRaw.islandViewStreetProfile.value;
+        state.islandViewStreetIntegrity = cachedIslandIntegrity;
+        for (const key of ['islandViewStreetIdentity', 'islandViewStreetProfile']) if (!state.lkgKeys.includes(key)) state.lkgKeys.push(key);
+      }
+    }
   }
-  const islandValidation = islandViewStreetValidation(state.data.islandViewStreetIdentity, state.data.islandViewStreetProfile);
+  const islandValidation = islandViewStreetValidation(state.data.islandViewStreetIdentity, state.data.islandViewStreetProfile, state.islandViewStreetIntegrity);
   if (!islandValidation.ok || state.failures.islandViewStreetIdentity || state.failures.islandViewStreetProfile) {
     state.failures.islandViewStreetIdentity = islandValidation.reason || state.failures.islandViewStreetIdentity || 'Island View Street dataset is unverified';
     delete state.data.islandViewStreetIdentity;
     delete state.data.islandViewStreetProfile;
+    state.islandViewStreetIntegrity = null;
     state.islandViewStreetAssetState = 'invalid';
   } else {
+    state.islandViewStreetVerifiedAssets = {};
+    state.islandViewStreetAssetPromises = new Map();
     state.islandViewStreetAssetState = 'pending';
   }
 }
@@ -396,7 +481,7 @@ function roadQcPanel() {
 
 function islandViewStreetPanel() {
   const identity = state.data.islandViewStreetIdentity;
-  const validation = islandViewStreetValidation(identity, state.data.islandViewStreetProfile || '');
+  const validation = islandViewStreetValidation(identity, state.data.islandViewStreetProfile || '', state.islandViewStreetIntegrity);
   if (!validation.ok || state.islandViewStreetAssetState === 'invalid') {
     return `<section class="panel island-view-street-panel" data-island-status="unavailable"><div class="empty-state"><strong>Island View Street derivative unavailable</strong><span>${esc(validation.reason || state.failures.islandViewStreetIdentity || 'The local image evidence did not verify; no road interpretation is shown.')}</span></div></section>`;
   }
@@ -672,21 +757,31 @@ function verifyIslandViewStreetImage(event) {
   if (state.islandViewStreetAssetState !== 'pending') return;
   const image = event.target;
   if (!(image instanceof HTMLImageElement) || !image.matches('[data-island-view-asset]')) return;
+  const assetName = image.dataset.islandViewAsset;
+  const expected = ISLAND_VIEW_STREET_IMAGES[assetName];
+  if (!expected) return;
+  if (state.islandViewStreetVerifiedAssets[assetName]) return;
+  if (state.islandViewStreetAssetPromises.has(assetName)) return;
   const fail = () => {
     state.islandViewStreetAssetState = 'invalid';
     renderView();
   };
-  const complete = () => {
-    if (!image.naturalWidth || !image.naturalHeight) return fail();
+  const complete = async () => {
+    if (!image.complete || image.naturalWidth !== expected.width || image.naturalHeight !== expected.height) return fail();
+    const response = await fetch(image.currentSrc || image.src, { cache: 'no-store' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    if (bytes.byteLength !== expected.bytes || await sha256Hex(bytes) !== expected.sha256) throw new Error('local PNG integrity mismatch');
+    state.islandViewStreetVerifiedAssets[assetName] = true;
     const images = [...document.querySelectorAll('[data-island-view-asset]')];
-    if (images.length === 2 && images.every(item => item.complete && item.naturalWidth > 0 && item.naturalHeight > 0)) {
+    if (images.length === 2 && Object.keys(ISLAND_VIEW_STREET_IMAGES).every(name => state.islandViewStreetVerifiedAssets[name])) {
       state.islandViewStreetAssetState = 'verified';
       renderView();
     }
   };
   if (event.type === 'error') return fail();
-  if (typeof image.decode === 'function') image.decode().then(complete).catch(fail);
-  else complete();
+  const promise = (typeof image.decode === 'function' ? image.decode() : Promise.resolve()).then(complete).catch(fail);
+  state.islandViewStreetAssetPromises.set(assetName, promise);
 }
 window.addEventListener('load', verifyIslandViewStreetImage, true);
 window.addEventListener('error', verifyIslandViewStreetImage, true);

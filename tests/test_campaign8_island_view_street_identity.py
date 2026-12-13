@@ -113,6 +113,20 @@ class Campaign8IslandViewStreetIdentityTests(unittest.TestCase):
             document["production_eligible"] = True
             consumer_path.write_text(json.dumps(document))
 
+        def wrong_numeric_measurement(root, consumer_path, source_root):
+            document = json.loads(consumer_path.read_text())
+            document["verified_measurements"]["native_raster_minimum_m_navd88"] = 99.0
+            consumer_path.write_text(json.dumps(document))
+
+        def wrong_profile_reading(root, consumer_path, source_root):
+            path = source_root / "island-view-street-longitudinal-profile.csv"
+            rows = list(csv.DictReader(path.read_text().splitlines()))
+            rows[3]["elevation_m_navd88"] = "99.000000000"
+            with path.open("w", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=rows[0].keys())
+                writer.writeheader()
+                writer.writerows(rows)
+
         cases = {
             "missing consumer": missing_consumer,
             "missing profile": missing_profile,
@@ -126,6 +140,8 @@ class Campaign8IslandViewStreetIdentityTests(unittest.TestCase):
             "unexpected chainage": unexpected_chainage,
             "unexpected row count": unexpected_rows,
             "asserted production eligibility": production_eligible,
+            "wrong numeric measurement": wrong_numeric_measurement,
+            "wrong profile reading": wrong_profile_reading,
         }
         for name, mutate in cases.items():
             with self.subTest(name=name):

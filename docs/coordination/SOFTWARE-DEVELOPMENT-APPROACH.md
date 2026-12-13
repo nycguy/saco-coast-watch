@@ -1,6 +1,6 @@
 # SacoCast software development approach: repository-first coordinated execution
 
-Version 2.1 | Owner-directed workflow, model allocation updated 2026-12-13
+Version 2.2 | Owner-directed workflow, orchestration acceptance updated 2026-12-13
 
 ## Principle
 GitHub, not conversation history, is the durable source of task instructions, software, decisions and completion evidence. The canonical control plane is ops/project-coordination:docs/coordination/PROJECT-REGISTER.json and README.md. Application code remains in the same repository; the coordination branch is documentation-only and must never be merged wholesale into main or deployed. This approach supplements, not replaces, the pinned engineering-recovery skill and existing production, cost, scientific and test safeguards.
@@ -18,6 +18,9 @@ Prefer one substantial engineering campaign and one substantial research campaig
 - Select and verify the actual model and reasoning settings through the supported launch interface or saved defaults. An instruction in a prompt is not evidence of the actual runtime configuration. Record requested and observed settings in dispatch/checkpoint evidence when available.
 - Do not knowingly substitute another model or reasoning level without owner approval. If the required setting is unavailable, unobservable or cannot be enforced by an orchestrator, report the limitation explicitly; do not claim compliance or automatically launch a nonconforming session. Preserve checkpoints and await an eligible launch or owner decision. Do not purchase credits or use paid API routes without approval.
 - Autonomous orchestration must honor these requirements; the coordinator must not claim it can launch or configure sessions unless that capability has been verified. Existing scientific, testing, release and cost restrictions remain unchanged.
+
+## Autonomous orchestration acceptance (pilot only)
+The registered [autonomous orchestration test plan](AUTONOMOUS-ORCHESTRATION-TEST-PLAN.md) defines the prerequisites for replacing owner-mediated launch with Jarvis-managed dispatch across regular Chat, Codex and Work. Require independent regular GPT-6.2 High Chat planning and review, verified Luna High execution, existing-session follow-up and fresh-session continuation, durable evidence, safe recovery, pause/stop and at least two result-driven cycles without owner relay. Choose scope by actual remaining deliverables and dependencies, not requested session duration. No automatic dispatch or production authority is granted by this testing-plan update; existing manual workflow remains until verified and owner-authorized transition. Independent Project Watch remains separate.
 
 ## Assignment publication and dispatch
 1. Inspect latest register, actual task branches, main, relevant reports, tests, workflow and current architecture. Determine completed, partial, blocked and independently executable scope before assigning.

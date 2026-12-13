@@ -48,23 +48,23 @@
       "assignment": "72-hour production reliability acceptance",
       "status": "review_required_not_accepted",
       "branch": "ops-validation",
-      "observed_head": "079451f044df7b6c8b0cf84fdcf0d0923d04c3a0",
+      "observed_head": "f1b8098176c174e223aa0fbeb9373dd8f7cf91d9",
       "evidence": "operational-validation.json",
       "earliest_completion_utc": "2026-12-13T02:00:52Z",
       "next": "Owner review of completed cohort and original acceptance targets, workflow failures and isolated candidate remediation; no automatic acceptance or production change.",
       "results": {
-        "elapsed_hours": 73.5,
-        "expected_slots": 441,
-        "healthy_slots": 441,
+        "elapsed_hours": 73.66,
+        "expected_slots": 442,
+        "healthy_slots": 442,
         "missing_or_unhealthy_slots": 0,
         "observed_delivery_success_fraction": 1,
         "longest_publication_interval_minutes": 19.966666666666665,
         "workflow_conclusions": {
-          "success": 448,
+          "success": 449,
           "failure": 2,
           "queued": 1
         },
-        "successful_run_slots": 438,
+        "successful_run_slots": 439,
         "automatic_acceptance": false,
         "failed_runs": [
           48961682261,
@@ -675,7 +675,15 @@
         "EastCast loads executable Leaflet from unpkg and its Leaflet browser smoke timed out.",
         "GitHub Actions use floating version tags instead of immutable commit SHAs.",
         "External map tile smoke loaded 0/18 tiles; physical iPhone Safari/VoiceOver and 72-hour operational acceptance remain open."
-      ]
+      ],
+      "coordinated_execution": {
+        "umbrella": "ENG-009",
+        "plan_path": "docs/coordination/LONG-RUN-DEVELOPMENT-PLAN.md",
+        "package": "E6",
+        "original_branch_preserved": true,
+        "original_prerequisites_preserved": true,
+        "dispatch": "registered_in_umbrella_not_launched; actual existing implementation and dependency audit required; no production"
+      }
     },
     {
       "id": "IMPACT-001",
@@ -1146,7 +1154,15 @@
         "NOTIFY-001"
       ],
       "evidence": "docs/coordination/NOTIFY-001-ROADMAP.md",
-      "next": "Build isolated nonproduction install, permission, preferences, test/delete and deep-link UX with deterministic browser tests. No production subscriber or deployment change."
+      "next": "Build isolated nonproduction install, permission, preferences, test/delete and deep-link UX with deterministic browser tests. No production subscriber or deployment change.",
+      "coordinated_execution": {
+        "umbrella": "ENG-009",
+        "plan_path": "docs/coordination/LONG-RUN-DEVELOPMENT-PLAN.md",
+        "package": "E4",
+        "original_branch_preserved": true,
+        "original_prerequisites_preserved": true,
+        "dispatch": "registered_in_umbrella_not_launched; actual existing implementation and dependency audit required; no production"
+      }
     },
     {
       "id": "NOTIFY-003",
@@ -1160,7 +1176,15 @@
         "FCST-002"
       ],
       "evidence": "docs/coordination/NOTIFY-001-ROADMAP.md",
-      "next": "Qualify bounded Worker/D1 contracts, event lifecycle, deduplication, retries, source failure isolation, security and free-tier load without production deployment."
+      "next": "Qualify bounded Worker/D1 contracts, event lifecycle, deduplication, retries, source failure isolation, security and free-tier load without production deployment.",
+      "coordinated_execution": {
+        "umbrella": "ENG-009",
+        "plan_path": "docs/coordination/LONG-RUN-DEVELOPMENT-PLAN.md",
+        "package": "E5",
+        "original_branch_preserved": true,
+        "original_prerequisites_preserved": true,
+        "dispatch": "registered_in_umbrella_not_launched; actual existing implementation and dependency audit required; no production"
+      }
     },
     {
       "id": "NOTIFY-004",
@@ -1177,7 +1201,15 @@
       "blockers": [
         "NOTIFY-002 and NOTIFY-003 checkpoints do not yet exist."
       ],
-      "next": "After both implementation checkpoints, verify assembled artifacts, browser/security tests and owner-ready physical-device protocol. Do not deploy."
+      "next": "After both implementation checkpoints, verify assembled artifacts, browser/security tests and owner-ready physical-device protocol. Do not deploy.",
+      "coordinated_execution": {
+        "umbrella": "ENG-009",
+        "plan_path": "docs/coordination/LONG-RUN-DEVELOPMENT-PLAN.md",
+        "package": "E6",
+        "original_branch_preserved": true,
+        "original_prerequisites_preserved": true,
+        "dispatch": "registered_in_umbrella_not_launched; actual existing implementation and dependency audit required; no production"
+      }
     },
     {
       "id": "NOTIFY-005",
@@ -1268,7 +1300,7 @@
       ],
       "assignment_ref": "ops/project-coordination",
       "evidence": "research/sci-002-extension-viii/SCI-002-EXTENSION-VIII-REPORT.md",
-      "next": "Resume Extension IX: independent episode reconstruction, station and wave QC reproducibility, spatial/roadway evidence audit, and consolidated owner decision package. Stop when independent work exhausted; no repeated blocked acquisition.",
+      "next": "Owner launch/resume full-backlog S0–S8: independent scientific reproducibility, historical/multi-source analysis, terrain/3D, exposure/network, controlled numerical validation, monitoring and owner decisions; no production.",
       "observed_head": "7406a92a184c76f938e70476ee16dcbd0541d2be",
       "published_evidence": [
         "docs/parallel-campaigns/SCI-002-ASSIGNMENT-STATUS.json",
@@ -1812,7 +1844,7 @@
         "Extension VI remains partial: spatial historical validation, continuous bathymetry, sensor-zero, forecast skill and redistribution permissions are open."
       ],
       "assignment_path": "docs/coordination/SCI-002-ASSIGNMENT.md",
-      "assignment_commit": "fd6d48af88e0858d63ccc5d2468178bc97bde084",
+      "assignment_commit": "1fe4ad2dc6297f28e9b0f08c9ef00b082431ca0d",
       "parallel_handoff": "SCI-002 owns private source/actual scientific acquisition and upstream reproduction; ENG-009 owns consumer integration and engineering. Early compact AOI/derivative handoff required.",
       "execution_note": "Owner requested consolidated parallel workstreams. Existing assignment amended, verified previous checkpoints preserved; no session launched by coordinator.",
       "related_quality_findings": [
@@ -1840,8 +1872,28 @@
         "status": "ready_to_resume_owner_launch",
         "extension": "IX",
         "baseline": "7406a92a184c76f938e70476ee16dcbd0541d2be",
-        "total_active_execution_hours_max": 12,
-        "priority": "Independent reproducibility and explicit quality/uncertainty checks; publish corrected exact handoffs and smallest owner decisions"
+        "total_active_execution_hours_max": 14,
+        "plan": {
+          "ref": "ops/project-coordination",
+          "path": "docs/coordination/LONG-RUN-DEVELOPMENT-PLAN.md",
+          "commit": "b39c987b02712dc35c5653cfc1d7f0dda43a6e81",
+          "version": "1.0",
+          "target_active_hours_per_campaign": 14,
+          "execution": "Complete independent package queue and eligible reserves, skip blocked feature only; checkpoint tested milestones, resume same queue on platform interruption; no guaranteed runtime, artificial waiting or production authorization."
+        },
+        "packages": [
+          "S0",
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8"
+        ],
+        "queue_path": "research/sci-002-extension-ix/LONG-RUN-QUEUE.md",
+        "prior_run_result": "Owner reported ended; no remotely published successor; completion not verified."
       },
       "handoff": "research/sci-002-extension-viii/ENG-009-HANDOFF.md"
     },
@@ -1902,7 +1954,7 @@
       "branch": "implementation/coastal-platform-campaign-8",
       "assignment_ref": "ops/project-coordination",
       "assignment_path": "docs/coordination/ENG-009-ASSIGNMENT.md",
-      "assignment_commit": "4fa187131a83f364593233e64db1aba5627339b1",
+      "assignment_commit": "18785c9c410803452d159365745d19b9f92edbe4",
       "depends_on": [
         "ENG-008"
       ],
@@ -1918,7 +1970,7 @@
       "observed_head": "fa9a21630ceddadffdc48dd2071aafeadc659503",
       "evidence": "docs/campaign-8/OWNER-REPORT.md",
       "scope": "Consume recovered GIS and MGS handoff; reconcile AOI lineage and checksums, integrate only permission-qualified research products, preserve legacy production functionality, qualify version-aware QA and review candidate; no production release.",
-      "next": "Resume Extension VIII consumer integration, cross-extension wave QC and evidence consistency, exact candidate and owner-review freeze; stop at genuine owner/external gates.",
+      "next": "Owner launch/resume full-backlog E0–E8: VIII/IX consumer, Atlas/UX, NOTIFY-002/003 original isolated branches and conditional NOTIFY-004/QA, resilience and exact review candidate; no production.",
       "results": {
         "implementation_checkpoint": "9f1e77041e4cbff886953a52755dbb81a52563a3",
         "checkpoint_commit": "fa9a21630ceddadffdc48dd2071aafeadc659503",
@@ -2060,8 +2112,28 @@
       "continuation_dispatch": {
         "status": "ready_to_resume_owner_launch",
         "baseline": "fa9a21630ceddadffdc48dd2071aafeadc659503",
-        "total_active_execution_hours_max": 12,
-        "priority": "Consume VIII, reconcile wave QC and source metadata; freeze tested isolated review candidate"
+        "total_active_execution_hours_max": 14,
+        "plan": {
+          "ref": "ops/project-coordination",
+          "path": "docs/coordination/LONG-RUN-DEVELOPMENT-PLAN.md",
+          "commit": "b39c987b02712dc35c5653cfc1d7f0dda43a6e81",
+          "version": "1.0",
+          "target_active_hours_per_campaign": 14,
+          "execution": "Complete independent package queue and eligible reserves, skip blocked feature only; checkpoint tested milestones, resume same queue on platform interruption; no guaranteed runtime, artificial waiting or production authorization."
+        },
+        "packages": [
+          "E0",
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8"
+        ],
+        "queue_path": "docs/campaign-8/LONG-RUN-QUEUE.md",
+        "prior_run_result": "Owner reported ended; no remotely published successor; completion not verified."
       }
     }
   ],
@@ -2076,9 +2148,17 @@
     "current_parallel_campaigns": {
       "codex": "ENG-009",
       "work": "SCI-002",
-      "codex_session": "owner_reported_done_verified_new_viii_integration_ready",
-      "work_session": "owner_reported_done_verified_extension_ix_ready",
+      "codex_session": "owner_reported_ended_no_new_checkpoint_full_backlog_ready",
+      "work_session": "owner_reported_ended_no_new_checkpoint_full_backlog_ready",
       "rule": "One Work and one Codex session; parallel compatible workstreams within each if supported, no duplicate session or conflicting writes; incremental qualified handoffs; no deployment order or gate change."
+    },
+    "long_run_development_plan": {
+      "ref": "ops/project-coordination",
+      "path": "docs/coordination/LONG-RUN-DEVELOPMENT-PLAN.md",
+      "commit": "b39c987b02712dc35c5653cfc1d7f0dda43a6e81",
+      "version": "1.0",
+      "target_active_hours_per_campaign": 14,
+      "execution": "Complete independent package queue and eligible reserves, skip blocked feature only; checkpoint tested milestones, resume same queue on platform interruption; no guaranteed runtime, artificial waiting or production authorization."
     }
   },
   "continuation_dispatch": {

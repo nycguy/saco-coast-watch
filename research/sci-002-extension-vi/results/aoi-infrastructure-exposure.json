@@ -1,0 +1,63 @@
+{
+  "assignment": "SCI-002",
+  "extension": "VI",
+  "workstream": "EXPOSURE-001 AOI-wide roadway, pavement and infrastructure intelligence",
+  "maturity": "research_only_source_qualified_compact_derivative",
+  "aoi": {
+    "crs": "EPSG:26919",
+    "bounds_m": [387196.1861511227, 4812767.512648805, 389536.46879995, 4814455.00000034],
+    "query_geometry": "primary AOI envelope for source retrieval, exact AOI polygon for derivative intersection"
+  },
+  "source_context": {
+    "web_map_item": "https://www.arcgis.com/home/item.html?id=169dca771b87461badd414b687353806",
+    "web_map_data_url": "https://www.arcgis.com/sharing/rest/content/items/169dca771b87461badd414b687353806/data?f=json",
+    "web_map_data_bytes": 457183,
+    "web_map_data_sha256": "41912c322885a637ae12cf6e248a69c0a0f10bdfd90d42bea75eb1b476b44921",
+    "provider": "SMPDC Climate Ready Coast public ArcGIS services",
+    "retrieval_note": "The web map exposes separate road, building-footprint, critical-building and tidal-crossing layers; this product qualifies only layers actually retrieved and intersected."
+  },
+  "building_footprints_vulnerability": {
+    "service_url": "https://services.arcgis.com/EDmXP1QjmSmZlvBw/arcgis/rest/services/Building_Footprints_Vulnerability_Assessment/FeatureServer/0",
+    "query_response_sha256": "834f0ee7e765bf0c411bc02d0b63cae523f5d2d93aa76a45f67c7db17eb4bce7",
+    "query_response_bytes": 267071,
+    "source_features_returned_by_envelope": 446,
+    "exact_aoi_intersecting_features": 361,
+    "envelope_false_positive_features_excluded": 85,
+    "exact_aoi_footprint_area_m2": 52084.82,
+    "score_field": "VA_Score",
+    "source_score_distribution_exact_aoi": {"0": 208, "1": 42, "2": 95, "3": 14, "4": 2},
+    "source_comp_score_distribution_exact_aoi": {"1": 361},
+    "area_m2_by_va_score_exact_aoi": {"0": 31911.82, "1": 5255.43, "2": 12699.2, "3": 1823.51, "4": 394.85},
+    "interpretation": "Source vulnerability-assessment scores and footprint geometry only. No building elevation, occupancy, damage probability or flood-depth inference was made.",
+    "source_geometry_spatial_reference": "EPSG:3857 metadata; response geometry requested in EPSG:26919"
+  },
+  "tidal_crossing_evidence": {
+    "tidal_restrictions_all": {
+      "service_url": "https://services.arcgis.com/EDmXP1QjmSmZlvBw/arcgis/rest/services/Tidal_Restrictions_All/FeatureServer/0",
+      "query_response_sha256": "53a3e8b0b94b24f304897b8137d0df1fda631b25bb18772760dc70d8e4ce6d3e",
+      "features_intersecting_exact_aoi": 1,
+      "records": [{"MCP_ID": 297, "type": "Other Crossing", "status": "Current Tidal", "VA_Score": 6, "XingDamScr": 3, "point_epsg26919": [387870.038, 4813593.0]}]
+    },
+    "other_tidal_road_crossings": {
+      "service_url": "https://services.arcgis.com/EDmXP1QjmSmZlvBw/arcgis/rest/services/Other_Tidal_Road_Crossings/FeatureServer/0",
+      "query_response_sha256": "dfced7e8db23ae9b942f5e6c05dfa9eb66437f001de5dcc776392d493d0fffd0",
+      "features_intersecting_exact_aoi": 1,
+      "records": [{"MCP_Crossing": 297, "road": "Ferry Rd", "town": "Biddeford", "SLR_Status": "Currently Tidal", "Restriction": "Restriction", "tidal_water": "Yes", "source": "RTT", "source_date": "Dec 2019", "point_epsg26919": [387870.038, 4813592.658]}]
+    },
+    "critical_buildings_comp_score_ge_2": {
+      "service_url": "https://services.arcgis.com/EDmXP1QjmSmZlvBw/arcgis/rest/services/Building_Points_VA_CompScore2andGreater/FeatureServer/0",
+      "features_intersecting_exact_aoi": 0,
+      "interpretation": "No feature returned in the exact AOI query; this is an observed empty result, not evidence that no critical facility exists outside the layer or query scope."
+    }
+  },
+  "implementation_contract": {
+    "join_key": "source feature identifier plus source service URL",
+    "required_states": ["observed_source_record", "empty_query_result", "outside_exact_aoi", "unknown", "unavailable"],
+    "production_eligible": false,
+    "restrictions": [
+      "Do not treat source vulnerability scores as SacoCast-calculated risk.",
+      "Do not infer flood depth, pavement elevation, road closure, condition, ownership or safety from intersection or score alone.",
+      "Keep source date, service URL, CRS and exact AOI method with any isolated consumer display."
+    ]
+  }
+}

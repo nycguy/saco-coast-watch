@@ -11,6 +11,7 @@ Maturity: research-only, incremental evidence qualification
 | `results/operational-usgs-camp-ellis-addendum.json` | USGS Camp Ellis live-source contract, native NAVD88 method metadata and provisional snapshot adapter tests |
 | `results/historical-usgs-sir-2020-5048-validation.json` | Independent official 2018 Camp Ellis event anchors, without spatial HWM claims |
 | `results/noaa-h08258-datum-wording-audit.json` | Direct NOAA native datum wording audit for H08258/H93 |
+| `results/aoi-infrastructure-exposure.json` | Exact-AOI building-footprint and tidal-crossing exposure derivative |
 | `SCI-002-EXTENSION-VI-REPORT.md` | Gate disposition and restrictions |
 
 ## Required restrictions

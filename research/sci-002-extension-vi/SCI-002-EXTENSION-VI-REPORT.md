@@ -16,6 +16,17 @@ current results.
 
 ## New actual evidence
 
+The full-AOI infrastructure derivative now covers the public Climate Ready
+Coast building-footprint and tidal-crossing layers in addition to the corrected
+road scenario result. The envelope retrieval returned 446 building records;
+exact AOI intersection retained 361 footprints covering 52,084.82 m² in the
+requested EPSG:26919 geometry. The source vulnerability score distribution is
+preserved without recalculating it as SacoCast risk. One current tidal crossing
+record is independently linked to Ferry Rd at MCP 297, with the source marking
+it as currently tidal and restricted. The critical-building point layer
+returned an empty exact-AOI result, which is recorded as an empty query rather
+than as proof of facility absence.
+
 The operational addendum records a fresh USGS NWIS instantaneous-value
 retrieval for Camp Ellis site `432742070225401`, parameter `00065`. Both the
 JSON and RDB service responses returned HTTP 200. The returned record is
@@ -50,7 +61,7 @@ promoted.
 
 ## ENG-009 handoff
 
-ENG-009 may consume the three compact JSON products for isolated research review
+ENG-009 may consume the four compact JSON products for isolated research review
 and adapter-contract testing. Preserve native NAVD88, provisional status,
 unknown-versus-zero semantics, event provenance and the 403 data-release gate.
 Production use remains prohibited.

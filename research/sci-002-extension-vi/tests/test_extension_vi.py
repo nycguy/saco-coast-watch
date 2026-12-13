@@ -33,3 +33,12 @@ def test_noaa_h08258_preserves_native_mean_low_water_wording():
     assert native["H93_vertical_datum_text"] == "Mean Low Water"
     assert native["metadata_contains_literal_MLLW"] is False
 
+
+def test_aoi_infrastructure_derivative_separates_envelope_and_exact_aoi():
+    result = load("aoi-infrastructure-exposure.json")
+    buildings = result["building_footprints_vulnerability"]
+    assert buildings["source_features_returned_by_envelope"] == 446
+    assert buildings["exact_aoi_intersecting_features"] == 361
+    assert buildings["envelope_false_positive_features_excluded"] == 85
+    assert result["implementation_contract"]["production_eligible"] is False
+

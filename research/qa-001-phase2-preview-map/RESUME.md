@@ -72,3 +72,36 @@ source/manifest lineage and all required asset status, MIME, final URL, byte
 length and SHA-256 values. Any negative PASS must show its registered injected
 condition and intended rejection. Map recovery must be measured, and loopback
 HTTP must not be reported as hosted HTTPS.
+
+## Phase 3 P3-B-R1 final offline correction
+
+The prior v3 run is historical and must not be overwritten. The R1 producer
+requires the separately supplied fixed inventory and authority:
+
+```bash
+python3 research/qa-001-phase2-preview-map/durable_runner_r1.py \
+  --prepare-blocked \
+  --fixed-inventory research/qa-001-phase2-preview-map/results/r1/fixed-inventory.json \
+  --authority research/qa-001-phase2-preview-map/results/r1/authority-pins.json \
+  --run-root research/qa-001-phase2-preview-map/results/r1/r1-run-p3b-blocked \
+  --run-id p3b-r1-blocked-01644c
+
+python3 research/qa-001-phase2-preview-map/evidence_contract_r1.py \
+  --authority research/qa-001-phase2-preview-map/results/r1/authority-pins.json \
+  --fixed-inventory research/qa-001-phase2-preview-map/results/r1/fixed-inventory.json \
+  --candidate-root <candidate-v1.3> \
+  --legacy-root <legacy-validation> \
+  --fixture-root <synthetic-fixtures> \
+  --ledger research/qa-001-phase2-preview-map/results/r1/r1-run-p3b-blocked/p3b-r1-blocked-01644c.ledger.json \
+  --evidence-root research/qa-001-phase2-preview-map \
+  --output research/qa-001-phase2-preview-map/results/r1/evidence-contract-r1.json
+
+python3 research/qa-001-phase2-preview-map/test_evidence_contract_r1.py \
+  --json-report research/qa-001-phase2-preview-map/results/r1/evidence-contract-r1-tests.json
+```
+
+R1 result: 19 blocked cases, zero findings, non-consumable. The deterministic
+suite passed 8 tests with 0 failures, 0 errors and 0 skips. It did not launch a
+browser or install a runtime. No measured result is present, and future
+measured input must be independently authority-pinned and byte-backed before
+the validator can qualify it.

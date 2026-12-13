@@ -1,0 +1,32 @@
+SacoCast QA-001 / NOTIFY-004 P3-B-R1 command log
+Assignment: docs/coordination/QA-001-PHASE3-EVIDENCE-CONTRACT-R1.md
+Assignment commit: d1dda21c7cf76ed64d434ab9b9cd4f3c3f31d220
+Baseline: 01644c62620a08564f1d5ef0bc8b4cea98ce6d25
+Scope: research/qa-001-phase2-preview-map/ only
+
+1. Syntax check:
+   python3 -m py_compile research/qa-001-phase2-preview-map/evidence_contract_r1.py research/qa-001-phase2-preview-map/durable_runner_r1.py research/qa-001-phase2-preview-map/test_evidence_contract_r1.py
+   Result: passed.
+
+2. Authority preflight:
+   validate_authority(authority-pins.json, fixed-inventory.json)
+   Result: authority accepted; zero findings. Authority SHA-256 a0ccbc7666eb28f4bec5a09176e3cb1ca7142fb17b83b90d985bd0e213a6250a. Fixed inventory SHA-256 50616b3fc2180e7b4df9e372ae22b5f0e1664e12369a83b6e2ebfd7f8dd7c673.
+
+3. Durable blocked run:
+   python3 research/qa-001-phase2-preview-map/durable_runner_r1.py --prepare-blocked --fixed-inventory research/qa-001-phase2-preview-map/results/r1/fixed-inventory.json --authority research/qa-001-phase2-preview-map/results/r1/authority-pins.json --run-root research/qa-001-phase2-preview-map/results/r1/r1-run-p3b-blocked --run-id p3b-r1-blocked-01644c
+   Result: 19 create-only checkpoint receipts, one ledger, no overwrite.
+
+4. R1 validation:
+   python3 research/qa-001-phase2-preview-map/evidence_contract_r1.py --authority research/qa-001-phase2-preview-map/results/r1/authority-pins.json --fixed-inventory research/qa-001-phase2-preview-map/results/r1/fixed-inventory.json --candidate-root <candidate-v1.3> --legacy-root <legacy-validation> --fixture-root <synthetic-fixtures> --ledger research/qa-001-phase2-preview-map/results/r1/r1-run-p3b-blocked/p3b-r1-blocked-01644c.ledger.json --evidence-root research/qa-001-phase2-preview-map --output research/qa-001-phase2-preview-map/results/r1/evidence-contract-r1.json
+   Result: complete_blocked_non_consumable, 19/19 BLOCKED, zero findings, evidence_consumable false.
+
+5. Deterministic R1 regressions:
+   python3 research/qa-001-phase2-preview-map/test_evidence_contract_r1.py --json-report research/qa-001-phase2-preview-map/results/r1/evidence-contract-r1-tests.json
+   Result: 8 tests, 0 failures, 0 errors, 0 skips. Browser invocation false; runtime installation false; network contact false; production changes false.
+   Coverage: competing create-only writers; first-winner retention; run/inventory/filename/outer-inner identity; authority and fixed-inventory tamper; missing/digest-mismatched durable evidence; Boolean/empty/unaccounted counters; generic negative evidence; blocked-only preservation; old/mismatched ledger paths.
+
+6. Explicit exclusions and limits:
+   Browser launch and installation: not attempted by registered offline-only scope.
+   Live endpoints, hosting, preview activation, notifications, permissions, settings, expenditure, external messages, register writes and production: not attempted.
+   Measured qualification: not produced. Test-only simulated measured records carry simulated_test_only=true and never enter the R1 ledger.
+   External cryptographic signature: not claimed. Authority is a separately supplied, exact hash-pinned file anchored to the prior published checkpoint.

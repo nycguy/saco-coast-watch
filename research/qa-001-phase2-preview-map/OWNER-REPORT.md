@@ -176,6 +176,56 @@ all false. Therefore this checkpoint closes the contract/runner hardening
 scope, but it does not close browser qualification and makes no downstream or
 NOTIFY-004 acceptance claim.
 
+## Phase 3 P3-B-R1 final offline correction
+
+R1 was executed against exact baseline
+`01644c62620a08564f1d5ef0bc8b4cea98ce6d25`. The prior original, v2 and v3
+ledgers, fixture hashes and published receipts were preserved. The old v3
+runner/output is retained as a historical pointer. R1 uses a separate root and
+does not overwrite it.
+
+The independently supplied authority is `results/r1/authority-pins.json`,
+hash-pinned to `a0ccbc7666eb28f4bec5a09176e3cb1ca7142fb17b83b90d985bd0e213a6250a`.
+It binds the fixed inventory SHA-256
+`50616b3fc2180e7b4df9e372ae22b5f0e1664e12369a83b6e2ebfd7f8dd7c673`, the
+prior published inventory blob, candidate source and ID, publication manifest,
+legacy tree and immutable fixture. The validator refuses a rederived or
+tampered inventory as authority.
+
+R1 corrects the persistence boundary with a create-only hard-link publication
+after fsync. The run manifest, run directory name, run ID, inventory digest,
+authority digest, case IDs, checkpoint filename, checkpoint outer envelope,
+inner receipt and final ledger filename/path must agree. Resume refuses malformed
+or conflicting receipts; finalize refuses incomplete runs and old or mismatched
+ledger paths. A cooperative two-writer regression confirmed exactly one winner
+and verified that the loser could not overwrite it.
+
+R1 also refuses measured status without actual durable evidence bytes under the
+confined evidence root. Each artifact requires a safe relative path, positive
+verified byte count and SHA-256; response records must link to those bytes.
+Boolean, empty or unaccounted counters, fixed-inventory tampering, missing or
+digest-mismatched evidence, generic negative rejection and unlabeled simulated
+evidence all fail closed. Exact candidate/legacy route scope, injected fault,
+fallback, liveness and measured recovery remain distinct checks.
+
+Actual R1 result:
+
+```text
+classification: complete_blocked_non_consumable
+case_count: 19 / 19
+outcome_counts: BLOCKED=19, PASS=0, FAIL=0, UNKNOWN=0
+findings: 0
+evidence_consumable: false
+```
+
+The R1 deterministic suite ran 8 tests with 0 failures, 0 errors and 0
+skips. It used only temporary local fixtures and mocked/synthetic records;
+simulated measured cases were test-only and not published. No browser,
+installation, live access, hosting, permission change, notification,
+expenditure, external message, register write, production change or downstream
+acceptance occurred. P3-D measured qualification and native Work runtime
+validation remain separate.
+
 ## Open blocker and next action
 
 Install or otherwise make available the repository-pinned Playwright Chromium

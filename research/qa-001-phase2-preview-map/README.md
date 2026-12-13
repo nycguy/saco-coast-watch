@@ -64,11 +64,10 @@ rejection, consistent tile/map metrics, measured recovery, secure-context
 observation, and fail-closed production, physical-device, notification,
 permission and service-worker boundaries.
 
-`durable_runner_v3.py` uses atomic create-only writes, fsync and append-only
-case receipts. Resume rejects tampered, duplicated, unknown, wrong-run and
-wrong-lineage checkpoints; finalize refuses an incomplete run or an existing
-ledger. The generated run is `results/v3-run-p3b-blocked/` with 19 explicit
-`BLOCKED` receipts because no browser was launched under this continuation.
+The v3 files and `results/v3-run-p3b-blocked/` are preserved historical
+outputs from the prior checkpoint. They are not the R1 producer primitive.
+New publication uses the R1 runner below; the old v3 output remains a clearly
+labeled historical pointer and is never overwritten.
 
 The v3 outputs are:
 
@@ -87,3 +86,35 @@ No browser, runtime installation, live service, notification, deployment,
 external network contact, or production change was used for v3. No measured
 browser evidence, hosted HTTPS claim, physical-device result, notification
 acceptance, or downstream acceptance is claimed.
+
+## Phase 3 P3-B-R1 final offline correction
+
+R1 adds `evidence_contract_r1.py`, `durable_runner_r1.py` and
+`test_evidence_contract_r1.py`. It requires a separately supplied,
+hash-pinned authority file and fixed inventory. Candidate-root rederivation is
+used only to compare actual bytes against that fixed authority; it cannot
+become authority by itself. The authority is pinned to the prior published
+checkpoint `01644c62620a08564f1d5ef0bc8b4cea98ce6d25`, prior inventory blob
+`62d377208ca51975f2565644d1d3995b42e170c2`, fixed inventory SHA-256
+`50616b3fc2180e7b4df9e372ae22b5f0e1664e12369a83b6e2ebfd7f8dd7c673`, and
+authority-file SHA-256
+`a0ccbc7666eb28f4bec5a09176e3cb1ca7142fb17b83b90d985bd0e213a6250a`.
+
+`durable_runner_r1.py` publishes through a create-only hard-link primitive
+after fsync, so a competing writer receives an error and cannot replace the
+first publication. Run identity, fixed-inventory digest, authority digest,
+case identity, checkpoint filename, outer envelope, inner receipt and ledger
+path are all cross-checked. Old ledgers and the historical v3 run are not
+rewritten.
+
+Measured status now requires actual nonempty durable files under the confined
+evidence root, exact byte counts, SHA-256 verification, and response records
+linked to those files. Counters must be actual nonnegative integers, not
+Booleans or empty placeholders. Candidate, legacy-map, liveness, exact fault,
+negative rejection and measured recovery observations are separately checked.
+Generic rejection text and simulated evidence cannot qualify measured status.
+
+The R1 blocked output is under `results/r1/`, with 19 receipts and no measured
+cases. Deterministic R1 tests report 8 passed, 0 failures, 0 errors and 0
+skips. Simulated measured cases exist only inside tests and are explicitly
+labeled `simulated_test_only`; none are published as evidence.

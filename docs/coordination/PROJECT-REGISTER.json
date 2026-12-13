@@ -48,24 +48,29 @@
       "assignment": "72-hour production reliability acceptance",
       "status": "review_required_not_accepted",
       "branch": "ops-validation",
-      "observed_head": "63b31055c54107163089963c6d3b7d93e66fbd9e",
+      "observed_head": "43a86e1a4a5ad5dc7c9fa23a47f34e072ca872af",
       "evidence": "operational-validation.json",
       "earliest_completion_utc": "2026-12-13T02:00:52Z",
-      "next": "Read-only review original acceptance targets and two failed workflow runs, slot relationships, applicability and latest conclusions; owner decision required, no automatic acceptance.",
+      "next": "Complete original acceptance criteria and recovery-slot review; owner decision required; isolate verified optional dependency failure in ENG-009 candidate only.",
       "results": {
-        "elapsed_hours": 72.16,
-        "expected_slots": 433,
-        "healthy_slots": 433,
+        "elapsed_hours": 72.5,
+        "expected_slots": 435,
+        "healthy_slots": 435,
         "missing_or_unhealthy_slots": 0,
         "observed_delivery_success_fraction": 1,
         "longest_publication_interval_minutes": 19.966666666666665,
         "workflow_conclusions": {
-          "success": 440,
+          "success": 442,
           "failure": 2,
           "in_progress": 1
         },
-        "successful_run_slots": 430,
-        "automatic_acceptance": false
+        "successful_run_slots": 432,
+        "automatic_acceptance": false,
+        "failed_runs": [
+          48961682261,
+          48925498249
+        ],
+        "verified_failure_cause": "Both publish jobs failed in Capture current coastal webcam previews: apt-get update packages.microsoft.com Ubuntu noble InRelease HTTP 403, exit 100."
       }
     },
     {
@@ -1712,11 +1717,11 @@
       "id": "ENG-009",
       "owner_environment": "Codex",
       "assignment": "Campaign VIII scientific GIS integration and independently qualified release candidate",
-      "status": "checkpoint_completed_partial_scope",
+      "status": "implementation_published_qualification_checkpoint_pending",
       "branch": "implementation/coastal-platform-campaign-8",
       "assignment_ref": "ops/project-coordination",
       "assignment_path": "docs/coordination/ENG-009-ASSIGNMENT.md",
-      "assignment_commit": "bccd4726b8e161f1544cf64b279ba776a9d85655",
+      "assignment_commit": "a2b7c18c6c153cb12a21b1f26403579f0f7f4c6c",
       "depends_on": [
         "ENG-008"
       ],
@@ -1729,10 +1734,10 @@
       ],
       "baseline_commit": "bc9aafd6f2209559595533931f728120e2d6bc1c",
       "science_handoff_commit": "71180294d32fba2334d637ac956296ea2e8b0f03",
-      "observed_head": "fd4057fa7cde4597c2c955f49a23ff2e6fadb4e5",
+      "observed_head": "38fd0c37d713b64f94dfd94466803da64f67207a",
       "evidence": "docs/campaign-8/OWNER-REPORT.md",
       "scope": "Consume recovered GIS and MGS handoff; reconcile AOI lineage and checksums, integrate only permission-qualified research products, preserve legacy production functionality, qualify version-aware QA and review candidate; no production release.",
-      "next": "Resume targeted consolidated continuation: consume corrected V and verified VI derivatives, review completed OPS cohort evidence, qualify integrated candidate and owner release dossier; no deployment.",
+      "next": "Resume completion recovery: verify new V/VI integration, complete exact candidate tests and checkpoint; address optional webcam dependency failure on isolated branch and complete OPS read-only review and release dossier.",
       "results": {
         "implementation_checkpoint": "8446935b4ad2f955b27388d85f0e8a2c09f959ea",
         "checkpoint_commit": "fd4057fa7cde4597c2c955f49a23ff2e6fadb4e5",
@@ -1747,7 +1752,7 @@
         "science_extension_iii": "f02e334bbae8f89fb2efc24770a8b8f9ab0b78e6 consumed; scientific gates remain open",
         "science_extension_iv": "318b589c62c6e2aaa3e3c335b9d3117ba1d17d40 consumed and qualified; exact producer hashes, 111 profile rows, 55/57 Eagle and 46/54 Island supported stations, access/interior class-2 distributions, municipal scenario separation and EPT vertical-reference limitation validated research-only",
         "science_extension_v": {
-          "status": "corrected_source_handoff_published_consumer_pending",
+          "status": "consumer_implementation_published_qualification_pending",
           "source_branch": "research/coastal-science-campaign-2",
           "source_checkpoint": "e738631d0578254ab79b61042050bd6723af8bc4",
           "report": "research/sci-002-extension-v/SCI-002-EXTENSION-V-REPORT.md",
@@ -1776,7 +1781,7 @@
           "Owner HTTPS preview and physical iPhone Safari/Home Screen/VoiceOver acceptance",
           "QA-001 remote-tile applicability remains independently recorded: 18 requested, 0 loaded, blankFraction 0.9871; accessible local-layer fallback is qualified",
           "NOTIFY-004/005 real delivery/release gates remain open",
-          "Extension V recovered/reconciled; consumer verification and integration pending; scientific release gates remain open",
+          "Extension V/VI consumer implementation published; exact new candidate qualification pending; scientific gates remain open",
           "OPS-001 acceptance and owner release authorization remain separate"
         ],
         "road_elevation_qc_handoff": {
@@ -1798,7 +1803,7 @@
           "extension_v_status": "artifact_checkpoint_available_reconciliation_pending"
         },
         "science_extension_vi": {
-          "status": "incremental_research_handoff_published_consumer_review_pending",
+          "status": "consumer_implementation_published_qualification_pending",
           "source_branch": "research/coastal-science-campaign-2",
           "source_checkpoint": "d183cbcfcfad3d5d9f7d2c76907517ddf0193134",
           "report": "research/sci-002-extension-vi/SCI-002-EXTENSION-VI-REPORT.md",
@@ -1814,6 +1819,11 @@
           "restrictions": "native NAVD88 and Mean Low Water wording; provisional and access-gated source states; no production integration",
           "latest_observed_artifact_ref": "1878e165295329eb4cfe5d2567b1bd14fd0f0889",
           "handoff_ref_warning": "The compact Extension VI handoff/report are verified at immutable d183cbcfcfad3d5d9f7d2c76907517ddf0193134; branch head 1878e165295329eb4cfe5d2567b1bd14fd0f0889 is the verified successor. Preserve native datum wording and source-specific permissions."
+        },
+        "integration_pending_checkpoint": {
+          "implementation_commit": "eaf18e50d98eac292455f5e6cdfff6eca3ff83c1",
+          "test_commit": "38fd0c37d713b64f94dfd94466803da64f67207a",
+          "qualification": "New tests and code committed; passing execution not independently established; prior candidate/test counts retained as prior checkpoint evidence."
         }
       },
       "execution_note": "SCI-002 has published a corrected Extension V handoff and an incremental Extension VI evidence handoff; consumer review remains isolated and all scientific/release gates remain separate.",
@@ -1838,9 +1848,9 @@
       },
       "continuation_dispatch": {
         "status": "ready_to_resume_owner_launch",
-        "baseline": "fd4057fa7cde4597c2c955f49a23ff2e6fadb4e5",
+        "baseline": "38fd0c37d713b64f94dfd94466803da64f67207a",
         "total_active_execution_hours_max": 12,
-        "conditional_dependency": "Verify science products at exact immutable refs and rights; further Work handoffs incremental"
+        "priority": "Finish qualification of committed science integration and isolate verified webcam dependency failure"
       }
     }
   ],
@@ -1855,7 +1865,7 @@
     "current_parallel_campaigns": {
       "codex": "ENG-009",
       "work": "SCI-002",
-      "codex_session": "owner_reported_done_verified_new_continuation_ready",
+      "codex_session": "owner_reported_done_code_published_qualification_pending_new_continuation_ready",
       "work_session": "extension_vi_registered_ready_for_owner_resume",
       "rule": "One Work and one Codex session; parallel compatible workstreams within each if supported, no duplicate session or conflicting writes; incremental qualified handoffs; no deployment order or gate change."
     }

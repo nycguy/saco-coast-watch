@@ -36,8 +36,11 @@ def main() -> int:
             pavement_text = pavement.inner_text()
             assert "Pavement-supported ground check" in pavement_text
             assert "Access window" in pavement_text and "Interior window" in pavement_text
-            assert "Corrected modeled scenarios" in pavement_text or "Extension V" in pavement_text
             assert "not a pavement survey" in pavement_text
+            extension_panel = page.locator(".science-extension-panel")
+            assert extension_panel.is_visible()
+            assert "Corrected Extension V modeled road scenarios" in extension_panel.inner_text()
+            assert "Extension VI" in extension_panel.inner_text()
             assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
             if args.output_dir and width == 1440:
                 args.output_dir.mkdir(parents=True, exist_ok=True)

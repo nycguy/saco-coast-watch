@@ -1288,7 +1288,7 @@
       "id": "SCI-002",
       "owner_environment": "Work",
       "assignment": "Integrated coastal science, data intelligence and research",
-      "status": "privacy_remediated_remaining_science_in_progress",
+      "status": "continuation_evidence_published_scientific_gates_open",
       "branch": "research/coastal-science-campaign-2",
       "depends_on": [
         "DATA-003",
@@ -1299,9 +1299,9 @@
         "EXPOSURE-001"
       ],
       "assignment_ref": "ops/project-coordination",
-      "evidence": "research/sci-002-full-backlog/results/privacy-remediation.json",
-      "next": "Continue independent NDBC, building, roadway/LiDAR, terrain visualization, bathymetry/datum and spatial-validation workstreams. Publish sanitized ENG-009 handoffs. Do not repeat unchanged blocked routes or send correspondence.",
-      "observed_head": "c0e33c5be0d0a6e197ed8c9e0843193e3b7118dc",
+      "evidence": "research/sci-002-full-backlog/CONTINUATION-HANDOFF.md",
+      "next": "ENG-009 may consume the sanitized continuation products as research-only contracts. Resume only remaining evidence gates with materially new authorized inputs: raw NDBC record-level QC, scenario geometry rights, pavement/point-cloud evidence, common bathymetry/vertical control and georeferenced historical validation. Do not repeat unchanged blocked routes or send correspondence.",
+      "observed_head": "7f32ee70433e846cd2fb4a795b3e9507886924d4",
       "published_evidence": [
         "docs/parallel-campaigns/SCI-002-ASSIGNMENT-STATUS.json",
         "docs/parallel-campaigns/SCI-002-SOURCE-INVENTORY.json",
@@ -1382,7 +1382,13 @@
         "research/sci-002-extension-viii/tests/test_archive_wide_analysis.py",
         "research/sci-002-extension-viii/figures/archive-wide-event-atlas.png",
         "research/sci-002-full-backlog/README.md",
-        "research/sci-002-full-backlog/results/s0-source-recovery.json"
+        "research/sci-002-full-backlog/results/s0-source-recovery.json",
+        "research/sci-002-full-backlog/CONTINUATION-HANDOFF.md",
+        "research/sci-002-full-backlog/results/continuation/manifest.json",
+        "research/sci-002-full-backlog/results/continuation/ndbc/verification.json",
+        "research/sci-002-full-backlog/results/continuation/buildings/geometry-audit.json",
+        "research/sci-002-full-backlog/results/continuation/roads/alignment-audit.json",
+        "research/sci-002-full-backlog/results/continuation/gates/qualification.json"
       ],
       "results": {
         "actual_branch_heads_reconciled": true,
@@ -1831,8 +1837,8 @@
           ]
         },
         "full_backlog": {
-          "status": "completed_checkpoint_with_scientific_gates_open",
-          "checkpoint_commit": "68d683ce810b4828d82942caa10f7c523ffc58bf",
+          "status": "continuation_evidence_published_scientific_gates_open",
+          "checkpoint_commit": "7f32ee70433e846cd2fb4a795b3e9507886924d4",
           "baseline_checkpoint": "7406a92a184c76f938e70476ee16dcbd0541d2be",
           "work_packages": {
             "S0": "complete_recovery_and_hash_ledger",
@@ -1877,8 +1883,10 @@
             "report": "research/sci-002-full-backlog/SCI-002-FULL-BACKLOG-REPORT.md",
             "handoff": "research/sci-002-full-backlog/ENG-009-HANDOFF.md",
             "package_root": "research/sci-002-full-backlog/",
-            "tests": "21 deterministic unittest tests; Python compilation; JSON validation; hash and privacy assertions",
-            "privacy": "research/sci-002-full-backlog/results/privacy-remediation.json"
+            "tests": "23 deterministic package unittest tests plus 8 continuation unittest tests; Python compilation; JSON validation; privacy scan",
+            "privacy": "research/sci-002-full-backlog/results/privacy-remediation.json",
+            "continuation_handoff": "research/sci-002-full-backlog/CONTINUATION-HANDOFF.md",
+            "continuation_manifest": "research/sci-002-full-backlog/results/continuation/manifest.json"
           },
           "gates_open": [
             "Camp Ellis sensor-zero continuity",
@@ -1908,9 +1916,29 @@
             "archive_size_and_sha256_preserved": true,
             "history_rewrite_authorized": false,
             "owner_storage_permission_review_required": true,
-            "prior_history_note": "Historical commits retain prior content; no history rewrite or ref deletion performed."
+            "prior_history_note": "Historical commits retain prior content; no history rewrite or ref deletion performed.",
+            "continuation_checkpoint": "7f32ee70433e846cd2fb4a795b3e9507886924d4",
+            "current_tree_files_rechecked": true
           },
-          "tests": "23 deterministic unittest tests; Python compilation; JSON validation; whole-package privacy scan"
+          "tests": "23 deterministic unittest tests; Python compilation; JSON validation; whole-package privacy scan",
+          "continuation_metrics": {
+            "ndbc_summary_storm_window_records": 95,
+            "ndbc_prior_qualified_january_records": 1485,
+            "ndbc_record_level_qc_recomputed": false,
+            "building_public_features_queried": 446,
+            "building_exact_aoi_features": 361,
+            "building_union_area_m2": 52084.818599,
+            "building_invalid_geometries": 0,
+            "eagle_centerline_min_m_navd88": 2.68,
+            "island_view_centerline_min_m_navd88": 2.9,
+            "island_view_street_derivative_difference_m": 0.17,
+            "no_classified_lidar_point_cloud": true,
+            "noaa_enc_depth_polygons": 287,
+            "noaa_native_soundings": 1498,
+            "usgs_3dhp_primary_waterbody_fraction": 0.7204312,
+            "usgs_3dhp_domain_flowline_km": 121.657,
+            "independent_spatial_validation_geometry_qualified": false
+          }
         }
       },
       "blockers": [
@@ -1953,9 +1981,9 @@
         "total_active_execution_hours_max": 12
       },
       "continuation_dispatch": {
-        "status": "ready_to_resume_owner_launch",
+        "status": "verified_checkpoint_published_scientific_gates_open",
         "extension": "IX",
-        "baseline": "68d683ce810b4828d82942caa10f7c523ffc58bf",
+        "baseline": "7f32ee70433e846cd2fb4a795b3e9507886924d4",
         "total_active_execution_hours_max": 14,
         "plan": {
           "ref": "ops/project-coordination",
@@ -1977,8 +2005,8 @@
           "S8"
         ],
         "queue_path": "research/sci-002-full-backlog/LONG-RUN-QUEUE.md",
-        "prior_run_result": "Owner reports ended; 21 tests and full-backlog products published; independent raw NDBC/building/orthophoto/roadway gates remain open.",
-        "priority": "P0 current-tree private storage identifier redaction and complete privacy regression, then genuinely remaining source-specific validation"
+        "prior_run_result": "Sanitized continuation published and verified; no new correspondence or production change.",
+        "priority": "Remaining evidence gates only: raw NDBC QC, building scenario geometry rights, pavement/point-cloud evidence, common bathymetry/vertical control and georeferenced validation"
       },
       "handoff": "research/sci-002-full-backlog/ENG-009-HANDOFF.md"
     },
@@ -2260,10 +2288,12 @@
     }
   },
   "continuation_dispatch": {
-    "status": "privacy_remediated_scientific_workstreams_active",
+    "status": "continuation_checkpoint_published_scientific_gates_open",
     "extension": "owner-directed full-backlog S0-S8",
-    "baseline": "c0e33c5be0d0a6e197ed8c9e0843193e3b7118dc",
+    "baseline": "7f32ee70433e846cd2fb4a795b3e9507886924d4",
     "total_active_execution_hours_max": 14,
-    "priority": "Owner decision queue only for newly qualified evidence; no repeat acquisition, no production, no deployment"
+    "priority": "Consume sanitized continuation handoff; pursue only materially new authorized evidence; no production, deployment or external correspondence",
+    "last_verified_checkpoint": "7f32ee70433e846cd2fb4a795b3e9507886924d4",
+    "tests": "23 package tests plus 8 continuation tests; compilation, JSON, hash and privacy checks passed"
   }
 }

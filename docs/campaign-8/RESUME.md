@@ -154,3 +154,29 @@ verified packages. The remaining executable next action is owner review of the
 exact HTTPS candidate and physical Safari protocol; production, merge,
 notification delivery, OPS acceptance and scientific maturity gates remain
 separate.
+
+## Full-backlog notification continuation
+
+The latest integrated code checkpoint is
+`c14a3483e4261afd227bbf5cb5b456bb0736ddbe`; its recovery/state checkpoint is
+tracked separately in `PROJECT_STATE.json`. NOTIFY-002 is published on
+`implementation/coastal-platform-notification-ux` at `736ff01`, and NOTIFY-003
+is published on `implementation/coastal-platform-notification-backend` at
+`d1b9181`. Their tested changes are integrated into the assigned branch.
+
+The root Alerts UI and backend now share configurable quiet hours, the
+qualified `America/New_York` DST-aware timezone and canonical
+`criticalHazardOverride` behavior. Quiet events remain retryable; only
+explicitly qualified critical hazards bypass quiet hours when enabled. Focused
+UX tests passed 7/7, Worker tests 134/134 and the repository-wide Node suite
+283/283. Migration `0007` is additive and owner-controlled; it was not applied
+to live D1.
+
+The full-backlog research consumer is pinned to SCI-002 checkpoint
+`68d683ce810b4828d82942caa10f7c523ffc58bf`, with 19 sanitized exact products.
+The interactive evidence explorer retains 98 episodes, 54 descriptive
+clusters, 921,179 qualified archive rows and zero eligible forecast pairs as
+research-only evidence. The current candidate is
+`sacocast-campaign8-c14a3483e426` with 91 datasets and a passing qualifier.
+No HTTPS owner preview, physical iPhone acceptance, NOTIFY-004/005 acceptance,
+OPS acceptance, scientific gate closure or production authorization is claimed.

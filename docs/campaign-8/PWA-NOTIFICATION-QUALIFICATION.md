@@ -2,10 +2,11 @@
 
 ## Result
 
-Stream C audited the existing Campaign VIII PWA and notification engineering
-from the final integrated Campaign VIII checkpoint `f0ea6cf4d008701cd530366bf7792c19ca8b3866`.
-The local, nonproduction qualification passed. This is engineering evidence
-for NOTIFY-002/003 and does not close NOTIFY-004 or NOTIFY-005.
+Stream C completed the NOTIFY-002/003 UX and backend implementation on their
+assigned branches and integrated the tested result into Campaign VIII code
+checkpoint `c14a3483e4261afd227bbf5cb5b456bb0736ddbe`. The local,
+nonproduction qualification passed. This is engineering evidence for
+NOTIFY-002/003 and does not close NOTIFY-004 or NOTIFY-005.
 
 No real enrollment, permission request, push delivery, email delivery,
 Worker/D1 write, subscriber change, VAPID change, schedule, deployment or
@@ -18,13 +19,13 @@ production connection was performed.
 | Manifest and install boundary | Root and platform manifests use `display: standalone`, `scope: ./`, relative start URLs, and the four 192/512px any/maskable icons. The platform source references the shared icons; the offline assembler copies them to the candidate root. `push-sw.js` is present in both source surfaces and the assembled candidate. |
 | Standalone/Home Screen behavior | `pushCapability()` rejects iPhone/iPad user agents outside standalone with an explicit Add to Home Screen message, requires HTTPS/service worker/PushManager/Notification, and accepts the standalone simulation. A denied permission remains disabled. The browser smoke also observed zero permission calls before the enable gesture. Physical iPhone behavior remains unverified. |
 | Accessible controls | The Alerts dialog has an accessible name, close button, live status regions, fieldset legends, labeled event/sound preferences, threshold controls, history refresh, test and delete controls. The dialog is the single dashboard entry point. |
-| Quiet hours | The isolated `platform/controls.mjs` review surface has a normalized America/New_York quiet-hours preference and overnight/same-time boundary helper; Stream C verified those cases. The legacy root Alerts dialog and Worker event/device preference contract do not expose configurable quiet hours, so this is not claimed as an integrated root notification control. Device Focus/Silent Mode behavior remains platform-owned. |
+| Quiet hours and critical behavior | Root Alerts now exposes configurable quiet hours with explicit Eastern/DST-aware timezone text, overnight and same-time boundaries, and a critical-hazard override. `push-ui.mjs` persists the canonical `quietHours` and `criticalHazardOverride` fields; the backend normalizes and reads them back. Quiet lifecycle/threshold events are suppressed and remain retryable; explicitly qualified critical hazards bypass quiet hours only when the override remains enabled. Device Focus/Silent Mode behavior remains platform-owned. |
 | Delete/lifecycle | The local mock exercised authenticated `/push/devices/disable`, browser `unsubscribe()`, credential removal and the successful disabled result. Existing code keeps the saved credential when neither server cleanup nor browser unsubscribe succeeds. No live endpoint was called. |
 | Deep links and payloads | Service-worker payloads accept legacy `start`/`end`/`change` plus `threshold`/`test`, bound titles/bodies, reject other applications and off-origin URLs, and use in-scope Manage Alerts fallback. Existing-window navigation, iOS-style navigation failure fallback and new-window focus are covered by the service-worker suite. |
 | Shared eligibility | Email and push threshold paths both call `measurementEligibility()` from the shared NOTIFY-003 contract. Qualified values pass; research-only maturity, stale/future/malformed time, missing metadata and wrong location fail closed. |
 | Validity windows | `validFrom`/`validTo` are enforced independently of source freshness; malformed, not-started and expired windows fail closed with regression coverage. |
-| D1/migration boundary | All six additive migrations applied to an in-memory SQLite D1-compatible mock while preserving an existing email subscriber and email alert state. Device-owned threshold/queue rows cascade on device deletion. The rollback plan is artifact-only: expire the candidate or serve the prior candidate; it does not roll back production D1 or Worker state. |
-| Candidate and legacy paths | The final offline Campaign VIII candidate assembled with 58 datasets, validated every publication hash, retained `../index.html` and `../eastcast/index.html` as legacy route metadata, and remained disconnected from production, Worker/D1 and enrollment. Root and EastCast source routes remain present. |
+| D1/migration boundary | All seven additive migrations, including owner-controlled `0007_notification_preferences.sql`, applied to an in-memory SQLite D1-compatible mock while preserving an existing email subscriber and email alert state. Device-owned threshold/queue rows cascade on device deletion. The rollback plan is artifact-only: expire the candidate or serve the prior candidate; it does not roll back production D1 or Worker state. |
+| Candidate and legacy paths | The superseding offline Campaign VIII candidate is rebuilt from the integrated branch after the notification/full-backlog reconciliation; it validates every publication hash, retains `../index.html` and `../eastcast/index.html` as legacy route metadata, and remains disconnected from production, Worker/D1 and enrollment. Root and EastCast source routes remain present. |
 
 ## Commands and results
 
@@ -49,22 +50,22 @@ node --test \
   alerts/test/push-threshold-checks.test.mjs \
   alerts/test/email-device-sync.test.mjs \
   alerts/test/push-subscriptions_unit.mjs
-59 tests, 59 pass, 0 fail
+134 Worker tests, 134 pass, 0 fail; the repository-wide integrated suite includes these controls.
 
 python3 -m unittest discover -s tests -q
 379 tests, OK
 
 node --test tests/*.mjs alerts/test/*.test.mjs
-273 tests, 273 pass, 0 fail
+283 tests, 283 pass, 0 fail
 
 python3 scripts/build_campaign8_candidate.py --output <temporary-dir> --offline \
-  --commit f0ea6cf4d008701cd530366bf7792c19ca8b3866 \
+  --commit c14a3483e4261afd227bbf5cb5b456bb0736ddbe \
   --branch implementation/coastal-platform-campaign-8
-candidate_id=sacocast-campaign8-f0ea6cf4d008; datasets=58; offline=true
+candidate_id=sacocast-campaign8-c14a3483e426; datasets=91; offline=true
 
 python3 scripts/qualify_campaign8_release.py <temporary-dir> \
   --review-url https://review.invalid/campaign8
-status=qualified; candidate_id=sacocast-campaign8-f0ea6cf4d008; datasets=58; locations=8; failures=[]
+status=qualified; candidate_id=sacocast-campaign8-c14a3483e426; datasets=91; locations=8; failures=[]
 ```
 
 The browser command used a local HTTP server and mocked Worker responses. It
@@ -88,6 +89,6 @@ asset is changed.
 - The previously configured isolated HTTPS preview has not been independently
   rendered from the Cloud browser because the tunnel returned
   `ERR_TUNNEL_CONNECTION_FAILED`; localhost is not an owner-review URL.
-- Configurable quiet hours are qualified only for the isolated platform review-control helper; they are not wired into the legacy root Alerts/Worker delivery contract and are not represented as an integrated release pass.
+- Configurable quiet hours, Eastern DST handling and critical-hazard override are now wired through the root Alerts preference form, browser persistence and the bounded Worker contract. This remains an engineering qualification only; NOTIFY-004/005 still require assembled-candidate owner/device review and no live provider was used.
 - Existing scientific, QA, OPS-001, production authorization and zero-cost
   restrictions remain unchanged.

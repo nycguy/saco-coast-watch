@@ -1,8 +1,10 @@
 # NOTIFY-003 backend preference qualification
 
 This checkpoint closes the previously identified backend preference gap on the
-assigned branch `implementation/coastal-platform-notification-backend`. It is
-based on Campaign VIII checkpoint `6326689` and remains nonproduction. No live
+assigned branch `implementation/coastal-platform-notification-backend` and is
+integrated into `implementation/coastal-platform-campaign-8` at code
+checkpoint `c14a3483e4261afd227bbf5cb5b456bb0736ddbe`. It remains
+nonproduction. No live
 credentials, Worker/D1 connection, subscriber, VAPID, schedule, or push state
 was changed.
 
@@ -16,6 +18,7 @@ The implementation is split across two tested commits:
 | `0919cdc` | Pre-migration schema fallback and explicit critical-hazard input handling. |
 | `25644e2` | Regression coverage for official extreme/immediate critical-hazard propagation. |
 | `9a2861f` | Accept the UX branch's `criticalHazardsOverrideQuietHours` alias while storing the canonical backend field. |
+| `d1b9181` | Publish the final backend qualification record and branch checkpoint. |
 
 The canonical event preference shape preserves the legacy `starts`, `ends`,
 `changes`, and `sound` selectors and adds:

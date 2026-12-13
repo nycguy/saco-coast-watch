@@ -150,3 +150,42 @@ verified scope; no merge or production release is authorized by this checkpoint.
 The exact HTTPS owner preview remains unavailable (`ERR_TUNNEL_CONNECTION_FAILED`)
 and physical Safari/Home Screen/VoiceOver acceptance remains open. No merge,
 deployment, production mutation or release authorization was performed.
+
+## Integrated notification and full-backlog reconciliation
+
+The superseding code checkpoint is `c14a3483e4261afd227bbf5cb5b456bb0736ddbe`;
+the separate recovery/state checkpoint is recorded in `PROJECT_STATE.json`.
+NOTIFY-002 is published on `implementation/coastal-platform-notification-ux`
+at `736ff01`, and NOTIFY-003 is published on
+`implementation/coastal-platform-notification-backend` at `d1b9181`.
+Both branches remain separately owned and are integrated into the assigned
+candidate only after their focused tests passed.
+
+The root Alerts form now includes configurable quiet hours, an explicit
+`America/New_York` DST-aware timezone, and critical-hazard override behavior.
+The backend persists and reads the canonical preference shape, supports the
+pre-migration JSON fallback and additive migration `0007`, suppresses queued
+events and thresholds without losing retryability, and bypasses quiet hours
+only for explicitly qualified critical hazards when enabled. UX qualification
+passed 7/7 focused tests; the integrated Worker suite passed 134/134 and the
+repository-wide Node suite passed 283/283. No real subscription, provider,
+credential, Worker/D1 migration or notification was used.
+
+The sanitized SCI-002 full-backlog handoff at
+`68d683ce810b4828d82942caa10f7c523ffc58bf` is consumed through 19 exact
+byte/hash-bound compact research products. The candidate exposes an
+archive-to-gate evidence explorer for historical episodes, native-datum
+cross-station results, terrain/road-network context, infrastructure geometry,
+synthetic physics and forecast-gate controls. It reports 98 episodes, 54
+descriptive clusters, 921,179 qualified archive rows and zero eligible
+forecast pairs; no production or operational inference is enabled.
+
+The rebuilt candidate from the integrated code is
+`sacocast-campaign8-c14a3483e426` with 91 datasets and a passing independent
+qualifier. The full validator passed 394 Python and 283 Node/Worker tests,
+syntax, artifact, fallback and browser stages; the isolated legacy map check
+still records the genuine external result of 18 requested / 0 loaded tiles and
+blank fraction 0.9871. Exact HTTPS owner rendering remains unavailable with
+`ERR_TUNNEL_CONNECTION_FAILED`; physical iPhone Safari/Home Screen/VoiceOver,
+NOTIFY-004/005, OPS-001 acceptance, scientific maturity and production
+authorization remain open.

@@ -65,3 +65,22 @@ controls passed at 390/1440 CSS px.
 
 The configured HTTPS portal remains unavailable and no physical iPhone claim
 is made. Do not merge or deploy this candidate.
+
+## Superseding integrated notification/full-backlog candidate
+
+The current code checkpoint is `c14a3483e4261afd227bbf5cb5b456bb0736ddbe`.
+The candidate `sacocast-campaign8-c14a3483e426` is assembled from the clean
+assigned branch and qualifies with 91 datasets, including 19 sanitized
+SCI-002 full-backlog products. The evidence explorer exposes archive,
+native-datum, terrain/network, infrastructure, synthetic-physics and forecast
+gate views without promoting any research result to operations.
+
+NOTIFY-002 branch `736ff01` and NOTIFY-003 branch `d1b9181` are published and
+integrated. The root Alerts surface and bounded backend implement the
+canonical quiet-hour/timezone/critical-override contract; 7 focused UX tests,
+134 Worker tests and 283 repository-wide Node tests passed. Migration 0007 is
+documented and tested only; it was not applied to live D1.
+
+The candidate remains development-only. The configured HTTPS portal still
+returns `ERR_TUNNEL_CONNECTION_FAILED`; physical Safari/Home Screen/VoiceOver,
+NOTIFY-004/005, OPS acceptance and production authorization remain open.

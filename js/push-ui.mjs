@@ -2,7 +2,7 @@ import {
   pushCapability, readPushCredential, getCoastalPushConfiguration, enrollCoastalNotifications, getCoastalNotificationPreferences, getCoastalNotificationHistory, sendCoastalTestNotification, DEFAULT_EVENT_NOTIFICATION_PREFERENCES, cloneDefaultEventNotificationPreferences,
   updateCoastalNotificationPreferences, disableCoastalNotifications, getCoastalThresholdPreferences,
   saveCoastalThresholdPreferences, requestCoastalThresholdEmail,
-} from './push-subscriptions.mjs?v=20261213-notification-preferences-1';
+} from './push-subscriptions.mjs?v=20261213-notif-1';
 
 const byId = id => document.getElementById(id);
 const alertsButton = byId('alertsButton');

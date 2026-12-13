@@ -6,6 +6,7 @@ import { enqueuePushTransition, sendThresholdPush } from '../src/push-delivery.m
 import { validSubscription } from './fixtures.mjs';
 import { handlePushApi } from '../src/push-http.mjs';
 import { getDevicePreferences, registerDevice, setDevicePreferences } from '../src/push-device-store.mjs';
+import { fetchCoastalAlertSnapshot } from '../src/coastal-push-events.mjs';
 
 const ID = '11111111-1111-4111-8111-111111111111';
 const quiet = { starts: true, ends: true, changes: true, sound: true, quietHours: { enabled: true, start: '22:00', end: '07:00', timezone: 'America/New_York' }, criticalHazardOverride: true };
@@ -35,6 +36,12 @@ test('critical hazard override bypasses quiet hours only when enabled', () => {
   assert.equal(notificationSuppression(quiet, { epochSeconds: Date.parse('2026-01-15T03:00:00Z') / 1000, criticalHazard: true }).suppressed, false);
   assert.equal(notificationSuppression({ ...quiet, criticalHazardOverride: false }, { epochSeconds: Date.parse('2026-01-15T03:00:00Z') / 1000, criticalHazard: true }).suppressed, true);
   assert.equal(notificationSuppression({ ...quiet, quietHours: { ...quiet.quietHours, start: '00:00', end: '00:00' } }, { epochSeconds: Date.parse('2026-01-15T12:00:00Z') / 1000 }).suppressed, true);
+});
+
+test('official extreme or immediate events carry an explicit critical-hazard bit', async () => {
+  const now = Date.parse('2026-01-15T12:00:00Z');
+  const result = await fetchCoastalAlertSnapshot(async () => new Response(JSON.stringify({ type: 'FeatureCollection', features: [{ properties: { id: 'urn:critical', event: 'Coastal Flood Warning', headline: 'Immediate coastal warning', severity: 'Severe', urgency: 'Immediate' } }] }), { headers: { Date: 'Thu, 15 Jan 2026 12:00:00 GMT' } }), now);
+  assert.equal([...result.events.values()][0].criticalHazard, true);
 });
 
 function queueDb(device, queue = []) {

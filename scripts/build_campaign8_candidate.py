@@ -30,6 +30,19 @@ def git_value(*args: str, fallback: str) -> str:
         return fallback
 
 
+def ensure_clean_source_tree() -> None:
+    status = subprocess.run(
+        ["git", "status", "--porcelain", "--untracked-files=all"],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if status.returncode != 0:
+        raise RuntimeError("cannot verify source tree cleanliness")
+    if status.stdout.strip():
+        raise RuntimeError("candidate source tree is dirty; commit or remove all changes before building")
+
+
 def build_candidate(output: Path, *, offline: bool, commit: str | None = None, branch: str | None = None) -> dict:
     manifest = build(output, offline=offline)
     source_commit = commit or git_value("rev-parse", "HEAD", fallback="unresolved")
@@ -77,6 +90,7 @@ def main() -> int:
     parser.add_argument("--commit")
     parser.add_argument("--branch")
     args = parser.parse_args()
+    ensure_clean_source_tree()
     manifest = build_candidate(args.output, offline=args.offline, commit=args.commit, branch=args.branch)
     print(json.dumps({"artifact": str(args.output), "candidate_id": manifest["candidate"]["candidate_id"], "datasets": len(manifest["datasets"]), "offline": args.offline}, sort_keys=True))
     return 0

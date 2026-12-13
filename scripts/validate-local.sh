@@ -21,6 +21,7 @@ for attempt in {1..30}; do
 done
 curl -fsS "http://127.0.0.1:$LOCAL_PORT/index.html" >/dev/null
 export SACOCAST_MAP_BASE_URL="http://127.0.0.1:$LOCAL_PORT/"
+"$PYTHON_BIN" tests/map_fallback_smoke.py
 "$PYTHON_BIN" tests/map_smoke.py
 "$PYTHON_BIN" tests/tide_outlook_smoke.py
 "$PYTHON_BIN" tests/responsive_accessibility_smoke.py

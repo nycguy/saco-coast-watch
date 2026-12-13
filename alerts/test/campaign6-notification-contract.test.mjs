@@ -22,6 +22,14 @@ test('research, stale, malformed and wrong-location candidates fail closed', () 
   assert.equal(notificationEligibility({ ...qualified }, { allowedLocations: ['camp-ellis'], now }).reason, 'location_not_qualified');
 });
 
+test('validity windows are enforced independently of source freshness', () => {
+  assert.equal(notificationEligibility({ ...qualified, validFrom: '2026-12-12T18:01:00Z' }, { now }).reason, 'validity_window_not_started');
+  assert.equal(notificationEligibility({ ...qualified, validTo: '2026-12-12T17:59:59Z' }, { now }).reason, 'validity_window_expired');
+  assert.equal(notificationEligibility({ ...qualified, validFrom: 'bad' }, { now }).reason, 'valid_from_malformed');
+  assert.equal(notificationEligibility({ ...qualified, validTo: 'bad' }, { now }).reason, 'valid_to_malformed');
+  assert.equal(notificationEligibility({ ...qualified, validFrom: '2026-12-12T17:00:00Z', validTo: '2026-12-12T19:00:00Z' }, { now }).eligible, true);
+});
+
 test('metadata is explicit in an assembled payload and incomplete values reject', () => {
   const payload = withNotificationMetadata({ title: 'SacoCast' }, qualified);
   assert.equal(payload.notificationMetadata.sourceRole, 'observation');

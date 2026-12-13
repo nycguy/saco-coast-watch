@@ -40,6 +40,12 @@ export function notificationEligibility(input, { allowedLocations = [], now = Da
   if (!Number.isFinite(sourceTime)) return { eligible: false, reason: 'source_time_malformed' };
   const ageMinutes = (now - sourceTime) / 60000;
   if (ageMinutes < 0 || ageMinutes > maxAgeMinutes) return { eligible: false, reason: 'source_time_stale_or_future' };
+  const validFrom = metadata.validFrom === null ? null : Date.parse(metadata.validFrom);
+  const validTo = metadata.validTo === null ? null : Date.parse(metadata.validTo);
+  if (metadata.validFrom !== null && !Number.isFinite(validFrom)) return { eligible: false, reason: 'valid_from_malformed' };
+  if (metadata.validTo !== null && !Number.isFinite(validTo)) return { eligible: false, reason: 'valid_to_malformed' };
+  if (Number.isFinite(validFrom) && now < validFrom) return { eligible: false, reason: 'validity_window_not_started' };
+  if (Number.isFinite(validTo) && now > validTo) return { eligible: false, reason: 'validity_window_expired' };
   return { eligible: true, metadata, ageMinutes };
 }
 

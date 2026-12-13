@@ -34,7 +34,18 @@
  let currentBasemap='streets';
  const basemapSelect=document.getElementById('coastalBasemap');
  const basemapStatus=document.getElementById('mapBasemapStatus');
+ const fallback=document.createElement('div');
+ fallback.id='mapAccessibleFallback';fallback.className='map-accessible-fallback';fallback.hidden=true;
+ fallback.setAttribute('role','region');fallback.setAttribute('aria-live','polite');fallback.setAttribute('aria-labelledby','mapAccessibleFallbackHeading');
+ fallback.innerHTML='<h4 id="mapAccessibleFallbackHeading">Accessible map fallback</h4><p id="mapFallbackStatus">The basemap is unavailable; local qualified layers remain listed below.</p><ul id="mapFallbackItems"><li>Five approximate camera references remain available below.</li><li>Historical shoreline geometry and official alert status remain independent of basemap tiles.</li><li>No bathymetry, flood mask, property exposure or pavement survey is inferred.</li></ul>';
+ document.getElementById('mapShorelineStatus')?.after(fallback);
+ const fallbackStatus=document.getElementById('mapFallbackStatus');
  let errors=0;
+ function setFallback(visible,reason){
+  if(!fallback)return;
+  fallback.hidden=!visible;
+  if(visible&&reason)fallbackStatus.textContent=reason+' Local camera, shoreline and official-alert semantics remain available below; no unsupported hazard geometry is inferred.';
+ }
  function activateBasemap(name){
   if(!tiles[name])name='streets';
   Object.values(tiles).forEach(layer=>{if(map.hasLayer(layer))map.removeLayer(layer)});
@@ -50,6 +61,7 @@
    basemapStatus.textContent='Some '+(name==='imagery'?'aerial':'topographic')+' tiles failed; switched to street map.';
   }else if(errors>=3){
    basemapStatus.textContent='Street tiles are unavailable. Check internet access; alert and camera links remain below.';
+   setFallback(true,'Basemap tiles are unavailable in this browser session.');
   }
  }));
  activateBasemap('streets');

@@ -89,6 +89,7 @@ const state = {
   islandViewStreetIntegrity: null,
   islandViewStreetVerifiedAssets: {},
   islandViewStreetAssetPromises: new Map(),
+  islandViewStreetAssetGeneration: 0,
 };
 const ISLAND_VIEW_STREET_SOURCE = '9cf8348035369f4a9499f7f269b07186f9601614';
 const ISLAND_VIEW_STREET_ARTIFACTS = Object.freeze({
@@ -103,8 +104,8 @@ const ISLAND_VIEW_STREET_PUBLICATION = Object.freeze({
   profile: { path: 'data/research/sci-002-full-backlog/results/continuation/roads/island-view-street-longitudinal-profile.csv', bytes: 10377, sha256: '52c0b2c19411d41c1a6da8ffdd520e2f300ec08a41bdd8470124c268b015d1f4' },
 });
 const ISLAND_VIEW_STREET_IMAGES = Object.freeze({
-  'verified-locations-map': { artifact: 'island-view-street-verified-locations-map.png', bytes: 109878, sha256: '68fa999a56f69e92cdfd3874d3fb023d7ab7fea0adbe959696547b48f7ab07de', width: 1601, height: 526 },
-  'longitudinal-profile': { artifact: 'island-view-street-longitudinal-profile.png', bytes: 128032, sha256: '2527d57dc17002dfaa2c0910d9ac6443007e9ff34518b777d6b09386190a15b4', width: 1781, height: 882 },
+  'verified-locations-map': { artifact: 'island-view-street-verified-locations-map.png', path: './data/research/sci-002-full-backlog/results/continuation/roads/island-view-street-verified-locations-map.png', bytes: 109878, sha256: '68fa999a56f69e92cdfd3874d3fb023d7ab7fea0adbe959696547b48f7ab07de', width: 1601, height: 526 },
+  'longitudinal-profile': { artifact: 'island-view-street-longitudinal-profile.png', path: './data/research/sci-002-full-backlog/results/continuation/roads/island-view-street-longitudinal-profile.png', bytes: 128032, sha256: '2527d57dc17002dfaa2c0910d9ac6443007e9ff34518b777d6b09386190a15b4', width: 1781, height: 882 },
 });
 const ISLAND_VIEW_STREET_EXPECTED = Object.freeze({
   road: { name: 'Island View Street', e911_objectid: 103539, crs: 'EPSG:26919', vertical_reference: 'NAVD88 with project Geoid18 context; no datum conversion', chainage_direction: 'northwest_to_southeast', valid_profile_sample_count: 115 },
@@ -295,6 +296,16 @@ function restoreLastKnownGood() {
   try { return JSON.parse(localStorage.getItem(STORAGE) || 'null'); } catch { return null; }
 }
 
+function releaseIslandViewStreetAssets({ invalidate = false } = {}) {
+  for (const asset of Object.values(state.islandViewStreetVerifiedAssets)) {
+    if (asset?.objectUrl) URL.revokeObjectURL(asset.objectUrl);
+  }
+  state.islandViewStreetVerifiedAssets = {};
+  state.islandViewStreetAssetPromises = new Map();
+  state.islandViewStreetAssetGeneration += 1;
+  if (invalidate) state.islandViewStreetAssetState = 'invalid';
+}
+
 function refreshNotificationPermission() {
   const permission = typeof Notification === 'undefined' ? 'default' : Notification.permission;
   const hasServiceWorker = 'serviceWorker' in navigator && state.notification.serviceWorker === 'registered';
@@ -380,10 +391,9 @@ async function loadData() {
     delete state.data.islandViewStreetIdentity;
     delete state.data.islandViewStreetProfile;
     state.islandViewStreetIntegrity = null;
-    state.islandViewStreetAssetState = 'invalid';
+    releaseIslandViewStreetAssets({ invalidate: true });
   } else {
-    state.islandViewStreetVerifiedAssets = {};
-    state.islandViewStreetAssetPromises = new Map();
+    releaseIslandViewStreetAssets();
     state.islandViewStreetAssetState = 'pending';
   }
 }
@@ -489,11 +499,10 @@ function islandViewStreetPanel() {
   const road = identity?.road;
   const measurements = identity?.verified_measurements;
   const artifacts = validation.artifacts;
-  const imagePath = name => `./${artifacts[name].candidate_path}`;
-  const imageTags = `<figure><img data-island-view-asset="verified-locations-map" src="${esc(imagePath('island-view-street-verified-locations-map.png'))}" alt="Verified Island View Street locations map showing the native raster minimum near the northwest end and the published low-point derivative near the southeast end of E911 OBJECTID 103539." loading="eager"><figcaption>Verified locations · same E911 road, opposite end-adjacent samples.</figcaption></figure><figure><img data-island-view-asset="longitudinal-profile" src="${esc(imagePath('island-view-street-longitudinal-profile.png'))}" alt="Island View Street longitudinal terrain profile from northwest to southeast with 115 monotonic one-metre samples and the native minimum and published derivative marked." loading="eager"><figcaption>Longitudinal profile · native NAVD88 terrain derivative.</figcaption></figure>`;
   if (state.islandViewStreetAssetState !== 'verified') {
-    return `<section class="panel island-view-street-panel" data-island-status="pending"><div class="empty-state"><strong>Island View Street evidence is verifying locally</strong><span>Both pinned PNG artifacts must load and decode before measurements are rendered. Invalid or unavailable image evidence stays unavailable.</span></div><div class="island-view-street-assets island-view-street-assets--verification" aria-label="Local image verification">${imageTags}</div></section>`;
+    return `<section class="panel island-view-street-panel" data-island-status="pending"><div class="empty-state"><strong>Island View Street evidence is verifying locally</strong><span>Both pinned PNG artifacts must authenticate and decode from the same bytes before measurements or figures are rendered. Invalid or unavailable image evidence stays unavailable.</span></div></section>`;
   }
+  const imageTags = `<figure><img data-island-view-asset="verified-locations-map" src="${esc(state.islandViewStreetVerifiedAssets['verified-locations-map']?.objectUrl || '')}" alt="Verified Island View Street locations map showing the native raster minimum near the northwest end and the published low-point derivative near the southeast end of E911 OBJECTID 103539." loading="eager"><figcaption>Verified locations · same E911 road, opposite end-adjacent samples.</figcaption></figure><figure><img data-island-view-asset="longitudinal-profile" src="${esc(state.islandViewStreetVerifiedAssets['longitudinal-profile']?.objectUrl || '')}" alt="Island View Street longitudinal terrain profile from northwest to southeast with 115 monotonic one-metre samples and the native minimum and published derivative marked." loading="eager"><figcaption>Longitudinal profile · native NAVD88 terrain derivative.</figcaption></figure>`;
   const tableRows = [
     ['Native raster minimum', measurements.native_raster_minimum_m_navd88, measurements.native_raster_minimum_ft_navd88, measurements.native_raster_minimum_sample_coordinate_epsg26919, measurements.native_raster_minimum_chainage_from_northwest_m, measurements.native_raster_minimum_chainage_from_southeast_m, 'native 1 m raster centerline sample; not a pavement measurement'],
     ['Published low-point derivative', measurements.published_derivative_m_navd88, measurements.published_derivative_ft_navd88, measurements.published_derivative_coordinate_epsg26919, measurements.published_derivative_chainage_from_northwest_m, measurements.published_derivative_chainage_from_southeast_m, 'producer-published terrain derivative on the E911 alignment'],
@@ -655,12 +664,7 @@ function renderView() {
 }
 
 function wireIslandViewStreetImages() {
-  if (state.islandViewStreetAssetState !== 'pending') return;
-  document.querySelectorAll('[data-island-view-asset]').forEach(image => {
-    image.addEventListener('load', verifyIslandViewStreetImage, { once: true });
-    image.addEventListener('error', verifyIslandViewStreetImage, { once: true });
-    if (image.complete) verifyIslandViewStreetImage({ target: image, type: image.naturalWidth > 0 ? 'load' : 'error' });
-  });
+  if (state.view === 'atlas' && state.islandViewStreetAssetState === 'pending' && !state.islandViewStreetAssetPromises.size) verifyIslandViewStreetAssets();
 }
 
 function initMap() {
@@ -753,38 +757,64 @@ document.addEventListener('input', event => {
   if (search) { state.extensionViiiQuery = search.value; renderView(); const input = $('#extensionViiiSearch'); if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); } }
 });
 
-function verifyIslandViewStreetImage(event) {
-  if (state.islandViewStreetAssetState !== 'pending') return;
-  const image = event.target;
-  if (!(image instanceof HTMLImageElement) || !image.matches('[data-island-view-asset]')) return;
-  const assetName = image.dataset.islandViewAsset;
+async function authenticateIslandViewStreetAsset(assetName, generation) {
   const expected = ISLAND_VIEW_STREET_IMAGES[assetName];
-  if (!expected) return;
-  if (state.islandViewStreetVerifiedAssets[assetName]) return;
-  if (state.islandViewStreetAssetPromises.has(assetName)) return;
-  const fail = () => {
-    state.islandViewStreetAssetState = 'invalid';
-    renderView();
-  };
-  const complete = async () => {
-    if (!image.complete || image.naturalWidth !== expected.width || image.naturalHeight !== expected.height) return fail();
-    const response = await fetch(image.currentSrc || image.src, { cache: 'no-store' });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    if (bytes.byteLength !== expected.bytes || await sha256Hex(bytes) !== expected.sha256) throw new Error('local PNG integrity mismatch');
-    state.islandViewStreetVerifiedAssets[assetName] = true;
-    const images = [...document.querySelectorAll('[data-island-view-asset]')];
-    if (images.length === 2 && Object.keys(ISLAND_VIEW_STREET_IMAGES).every(name => state.islandViewStreetVerifiedAssets[name])) {
-      state.islandViewStreetAssetState = 'verified';
-      renderView();
+  if (!expected) throw new Error(`unknown Island View Street asset: ${assetName}`);
+  const response = await fetch(expected.path, { cache: 'no-store' });
+  if (!response.ok) throw new Error(`${assetName} HTTP ${response.status}`);
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  if (bytes.byteLength !== expected.bytes) throw new Error(`${assetName} byte count mismatch`);
+  const sha256 = await sha256Hex(bytes);
+  if (sha256 !== expected.sha256) throw new Error(`${assetName} SHA-256 mismatch`);
+  if (generation !== state.islandViewStreetAssetGeneration) return null;
+  if (typeof URL?.createObjectURL !== 'function') throw new Error('object URL support is unavailable');
+  const objectUrl = URL.createObjectURL(new Blob([bytes], { type: 'image/png' }));
+  try {
+    const probe = new Image();
+    probe.decoding = 'async';
+    probe.src = objectUrl;
+    if (typeof probe.decode === 'function') await probe.decode();
+    if (probe.naturalWidth !== expected.width || probe.naturalHeight !== expected.height) throw new Error(`${assetName} decoded dimensions mismatch`);
+    if (generation !== state.islandViewStreetAssetGeneration) {
+      URL.revokeObjectURL(objectUrl);
+      return null;
     }
-  };
-  if (event.type === 'error') return fail();
-  const promise = (typeof image.decode === 'function' ? image.decode() : Promise.resolve()).then(complete).catch(fail);
-  state.islandViewStreetAssetPromises.set(assetName, promise);
+    return { objectUrl, bytes: bytes.byteLength, sha256, width: probe.naturalWidth, height: probe.naturalHeight };
+  } catch (error) {
+    URL.revokeObjectURL(objectUrl);
+    throw error;
+  }
 }
-window.addEventListener('load', verifyIslandViewStreetImage, true);
-window.addEventListener('error', verifyIslandViewStreetImage, true);
+
+function verifyIslandViewStreetAssets() {
+  if (state.islandViewStreetAssetState !== 'pending' || state.islandViewStreetAssetPromises.size) return;
+  const generation = state.islandViewStreetAssetGeneration;
+  const names = Object.keys(ISLAND_VIEW_STREET_IMAGES);
+  const tasks = names.map(assetName => {
+    const promise = authenticateIslandViewStreetAsset(assetName, generation).then(asset => {
+      if (asset && generation === state.islandViewStreetAssetGeneration) state.islandViewStreetVerifiedAssets[assetName] = asset;
+      return asset;
+    });
+    state.islandViewStreetAssetPromises.set(assetName, promise);
+    return promise.then(asset => ({ assetName, asset }));
+  });
+  Promise.all(tasks).then(results => {
+    if (generation !== state.islandViewStreetAssetGeneration || state.islandViewStreetAssetState !== 'pending') return;
+    if (results.some(result => !result.asset)) throw new Error('stale Island View Street asset generation');
+    for (const { assetName, asset } of results) state.islandViewStreetVerifiedAssets[assetName] = asset;
+    state.islandViewStreetAssetState = 'verified';
+    state.islandViewStreetAssetPromises = new Map();
+    renderView();
+  }).catch(error => {
+    if (generation !== state.islandViewStreetAssetGeneration) return;
+    releaseIslandViewStreetAssets({ invalidate: true });
+    state.failures.islandViewStreetIdentity = error?.message || 'Island View Street image integrity verification failed';
+    renderView();
+  });
+}
+
+window.addEventListener('pagehide', event => { if (!event.persisted) releaseIslandViewStreetAssets(); });
+window.addEventListener('pageshow', event => { if (event.persisted && state.view === 'atlas') renderView(); });
 
 window.addEventListener('hashchange', () => { state.view = routeState().view; renderView(); });
 

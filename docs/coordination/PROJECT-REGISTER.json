@@ -1605,18 +1605,19 @@
       ],
       "baseline_commit": "bc9aafd6f2209559595533931f728120e2d6bc1c",
       "science_handoff_commit": "71180294d32fba2334d637ac956296ea2e8b0f03",
-      "observed_head": "638ff523a233daa92d67cb0d02c8c61fbd1e8719",
+      "observed_head": "fd4057fa7cde4597c2c955f49a23ff2e6fadb4e5",
       "evidence": "docs/campaign-8/OWNER-REPORT.md",
       "scope": "Consume recovered GIS and MGS handoff; reconcile AOI lineage and checksums, integrate only permission-qualified research products, preserve legacy production functionality, qualify version-aware QA and review candidate; no production release.",
-      "next": "Resume consolidated Campaign VIII continuation: integrate only reconciled SCI-002 handoffs, resilient maps and compatibility, isolated owner review, notification/security, operational evidence and release readiness. No deployment authorization.",
+      "next": "Owner decision required for exact isolated HTTPS/Safari review and release gates; SCI-002 must publish a corrected tested Extension V branch-head handoff before any consumer integration. Preserve the qualified nonproduction candidate and do not deploy.",
       "results": {
-        "implementation_checkpoint": "88d3487eb63a99a01b0cf3abd5256111d6265b22",
-        "checkpoint_commit": "638ff523a233daa92d67cb0d02c8c61fbd1e8719",
-        "candidate_id": "sacocast-campaign8-88d3487eb63a",
+        "implementation_checkpoint": "8446935b4ad2f955b27388d85f0e8a2c09f959ea",
+        "checkpoint_commit": "fd4057fa7cde4597c2c955f49a23ff2e6fadb4e5",
+        "candidate_id": "sacocast-campaign8-8446935b4ad2",
         "candidate_qualification": "passed",
         "artifact_dataset_count": 56,
         "python_tests": 379,
-        "node_worker_tests": 272,
+        "node_worker_tests": 273,
+        "candidate_source_tree": "clean; builder rejects dirty source trees",
         "roadway_qc_consumer": "145/145 exact composite matches; 0 missing; NOAA source code 2 for all; Eagle/Island values retained; terrain-centerline/near-intersection/pavement-survey semantics explicit; operational use disabled",
         "roadway_qc_handoff_checkpoint": "3b171b69d7a2b136b3c35e31d8403ce78c054f6d",
         "science_extension_iii": "f02e334bbae8f89fb2efc24770a8b8f9ab0b78e6 consumed; scientific gates remain open",
@@ -1638,9 +1639,9 @@
           "handoff_checkpoint": "0e10d265e9f15be1c64ffb2b0c2c968e1ffe7891",
           "blocker": "Source HEAD missing producer files and contains invalid handoff refs; require corrected tested handoff."
         },
-        "browser_smoke": "roadway QC, Extension IV panel and research gallery passed at 390/1440 CSS px",
-        "pwa_notification": "7 isolated tests passed; manifest/scope/icons, standalone gate, accessibility, fail-closed eligibility, payload compatibility, additive migration/rollback mocks and candidate hashes qualified; NOTIFY-004/005 remain open",
-        "full_validator": "deterministic Python/Node, syntax and assembled-artifact stages passed; isolated legacy harness reached real map assertions with 18 tiles requested, 0 loaded, blankFraction 0.9871, controls and 5 camera markers present",
+        "browser_smoke": "final candidate research gallery and roadway QC passed at 390/1440 CSS px; map-failure fallback passed with tiles aborted",
+        "pwa_notification": "validity-window enforcement added; 273 full Node/Worker tests passed; manifest/scope/icons, standalone gate, accessibility, fail-closed eligibility, payload compatibility and migration/rollback mocks qualified; NOTIFY-004/005 remain open",
+        "full_validator": "379 Python and 273 Node/Worker tests, syntax, artifact and deterministic stages passed; accessible map fallback passed; isolated legacy harness reached real map assertions with 18 tiles requested, 0 loaded, blankFraction 0.9871, controls and 5 camera markers present",
         "https_review": "configured exact Cloud owner preview still ERR_TUNNEL_CONNECTION_FAILED; candidate locally assembled and verified; owner access not independently verified",
         "ops_fcst": "OPS-001 read-only evidence 427/427 healthy slots, 0 missing/unhealthy, collecting_not_accepted; FCST-002 2 forecasts, 139 observations, 278 comparisons, 0 eligible pairs; no provisioning",
         "physical_safari": false,
@@ -1648,9 +1649,9 @@
         "recurring_cost_added": false,
         "open_gates": [
           "Owner HTTPS preview and physical iPhone Safari/Home Screen/VoiceOver acceptance",
-          "QA-001 remote-tile applicability remains independently recorded: 18 requested, 0 loaded, blankFraction 0.9871",
+          "QA-001 remote-tile applicability remains independently recorded: 18 requested, 0 loaded, blankFraction 0.9871; accessible local-layer fallback is qualified",
           "NOTIFY-004/005 real delivery/release gates remain open",
-          "Extension V artifacts at immutable source commit; producer branch integrity and totals/datum reconciliation pending; science gates remain open",
+          "Extension V source branch-head integrity, missing artifacts, totals and native datum wording require SCI-002 correction; no consumer promotion",
           "OPS-001 acceptance and owner release authorization remain separate"
         ],
         "road_elevation_qc_handoff": {
@@ -1660,7 +1661,7 @@
           "report": "research/gis-005/road-elevation-qc/SCI-002-GIS-005-ROAD-ELEVATION-QC-REPORT.md",
           "production_state_changed": false,
           "required_consumer_action": "Preserve values and labels; add explicit terrain-centerline/near-intersection semantics; do not present as pavement survey.",
-          "consumer_checkpoint": "638ff523a233daa92d67cb0d02c8c61fbd1e8719"
+          "consumer_checkpoint": "8446935b4ad2f955b27388d85f0e8a2c09f959ea"
         },
         "extension_iv_consumer": {
           "status": "consumed_qualified_research_only",
@@ -1672,7 +1673,7 @@
           "extension_v_status": "artifact_checkpoint_available_reconciliation_pending"
         }
       },
-      "execution_note": "Owner-requested consolidated parallel streams completed on the assigned branch. Extension IV, QA harness isolation, PWA/notification qualification, hosting/operations dossier and release reconciliation were integrated and verified; prior checkpoints preserved. HTTPS owner/device and scientific/OPS/notification gates remain open.",
+      "execution_note": "Owner-requested consolidated and targeted parallel streams completed on the assigned branch. Extension IV, resilient map fallback, notification validity-window enforcement, clean candidate qualification, QA evidence and release reconciliation were integrated and verified; prior checkpoints preserved. HTTPS owner/device, Extension V, OPS and notification gates remain open.",
       "related_quality_findings": [
         "docs/coordination/ROAD-ELEVATION-QC-2026-12-12.md"
       ],
@@ -1694,7 +1695,7 @@
       },
       "continuation_dispatch": {
         "status": "ready_to_resume_owner_launch",
-        "baseline": "638ff523a233daa92d67cb0d02c8c61fbd1e8719",
+        "baseline": "8446935b4ad2f955b27388d85f0e8a2c09f959ea",
         "total_active_execution_hours_max": 12,
         "conditional_dependency": "Verified corrected Extension V source handoff; other streams independent"
       }

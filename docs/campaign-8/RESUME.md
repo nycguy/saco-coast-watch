@@ -4,6 +4,7 @@ Branch: `implementation/coastal-platform-campaign-8`
 Baseline: `bc9aafd6f2209559595533931f728120e2d6bc1c`  
 SCI-002 handoff: `71180294d32fba2334d637ac956296ea2e8b0f03`
 SCI-002 Extension II: `c15348a97ae20ce9b26c8fe467e16b3ea2401650`
+SCI-002 Extension III: `f02e334bbae8f89fb2efc24770a8b8f9ab0b78e6`
 
 ## Completed in this checkpoint
 
@@ -26,6 +27,18 @@ SCI-002 Extension II: `c15348a97ae20ce9b26c8fe467e16b3ea2401650`
 - Code checkpoint `ed746c153f3d93b8594730ff8cc6f755a7936b3f` built and qualified
   candidate `sacocast-campaign8-ed746c153f3d`; 361 Python tests passed and the
   exact-candidate research smoke passed at 390/1440 CSS px.
+- Code checkpoint `1f0a38f91ffef7a816a15cf95d5ed923ecb6b8d3` adds the
+  permission-cleared roadway QC consumer from handoff
+  `3b171b69d7a2b136b3c35e31d8403ce78c054f6d`. The consumer preserves 145/145
+  exact composite matches and zero missing samples; explicit
+  terrain-centerline, confirmed near-intersection, unsupported pavement-survey,
+  provenance and disabled-operational-use semantics are regression-tested and
+  rendered in Atlas. Candidate `sacocast-campaign8-1f0a38f91ffe` qualified with
+  55 datasets; 364 Python and 272 Node/Worker tests passed; roadway and
+  research browser smoke passed at 390/1440 CSS px.
+- After rebinding the candidate server to `0.0.0.0:8765`, independent HTTPS
+  retrieval still returned `ERR_TUNNEL_CONNECTION_FAILED`; the hosting decision
+  remains unchanged.
 
 ## Open gates
 

@@ -4,17 +4,19 @@
   "campaign": "VIII",
   "baseline": "bc9aafd6f2209559595533931f728120e2d6bc1c",
   "science_handoff": "71180294d32fba2334d637ac956296ea2e8b0f03",
-  "status": "targeted_engineering_qualification_gates_open",
+  "status": "roadway_qc_consumer_qualified_gates_open",
   "production_authorized": false,
-  "candidate": {"builder": "scripts/build_campaign8_candidate.py", "qualifier": "scripts/qualify_campaign8_release.py", "id": "sacocast-campaign8-ed746c153f3d", "source_commit": "ed746c153f3d93b8594730ff8cc6f755a7936b3f", "dataset_count": 54, "science_extension_checkpoint": "c15348a97ae20ce9b26c8fe467e16b3ea2401650", "https_render_verified": false, "physical_safari_verified": false},
+  "candidate": {"builder": "scripts/build_campaign8_candidate.py", "qualifier": "scripts/qualify_campaign8_release.py", "id": "sacocast-campaign8-1f0a38f91ffe", "source_commit": "1f0a38f91ffef7a816a15cf95d5ed923ecb6b8d3", "dataset_count": 55, "science_extension_checkpoint": "c15348a97ae20ce9b26c8fe467e16b3ea2401650", "science_external_evidence_extension_checkpoint": "f02e334bbae8f89fb2efc24770a8b8f9ab0b78e6", "roadway_qc_handoff_checkpoint": "3b171b69d7a2b136b3c35e31d8403ce78c054f6d", "https_review_url": "https://e36f42a1352481918fc1485c91b7d4ab--8765--preview.chatgpt.site/", "https_render_verified": false, "physical_safari_verified": false},
   "gates": [
     {"id": "gis-reproducibility", "status": "qualified_compact_research_package", "evidence": "27/27 GIS-005 artifact hashes and 3 upstream product tests passed; road CSV discrepancy resolved"},
-    {"id": "sci-002-consumer", "status": "extension-ii-qualified_research-only", "evidence": "Exact Extension II consumed; 0 qualified change cells; raw archives not redistributed"},
+    {"id": "sci-002-consumer", "status": "extension-iii-qualified_research-only", "evidence": "Extension II and published Extension III consumed; 0 qualified change cells; raw archives not redistributed"},
+    {"id": "roadway-qc-consumer", "status": "qualified_research-only_operational-disabled", "evidence": "145/145 exact composite matches, zero missing samples, NOAA code 2 precedence; explicit terrain-centerline/near-intersection/pavement-survey controls"},
     {"id": "research-3d", "status": "engineering-qualified_research-only", "evidence": "Interactive canvas, filters, rotate/pan/zoom and accessible summary"},
     {"id": "legacy-compatibility", "status": "qualified", "evidence": "Root, EastCast and Campaign VII paths retained"},
-    {"id": "qa-001", "status": "targeted_engineering_closure", "evidence": "Independent qualifier, GIS hash suite, AOI assertions and legacy findings retained"},
+    {"id": "qa-001", "status": "targeted_engineering_closure_with_legacy_route_limitation", "evidence": "364 Python tests, independent qualifier, GIS hash suite, roadway QC regressions and AOI assertions passed; legacy map selector/tile findings retained"},
     {"id": "https-safari-review", "status": "owner-gated", "evidence": "Candidate requires exact HTTPS rendering and physical iPhone Safari"},
     {"id": "production-release", "status": "blocked_not_authorized", "evidence": "No main, Pages, Worker/D1, schedule, subscriber or notification writes"}
   ],
-  "scientific_restrictions": ["No datum transformation", "No continuous bathymetry", "No interpolation", "No flood, road, property, runup or forecast-skill claim", "Portland-only 12/13/14 ft MLLW thresholds remain unchanged"]
+  "tests": {"python": "364 passed", "node_worker": "272 passed", "candidate_qualifier": "passed; 55 datasets", "roadway_qc": "passed; 145 candidates, 145 exact matches, 0 missing", "roadway_browser_smoke": "passed at 390/1440 CSS px", "research_gallery_smoke": "passed at 390/1440 CSS px", "full_validator": "deterministic stages passed; legacy map_smoke stopped before tile assertions because #coastalToolsDetails was absent; prior 0/18 remote-tile limitation retained"},
+  "scientific_restrictions": ["No datum transformation", "No continuous bathymetry", "No interpolation or gap bridging", "No pavement survey, closure, access, flood, road, property, runup or forecast-skill claim", "Roadway QC operational use disabled", "Portland-only 12/13/14 ft MLLW thresholds remain unchanged"]
 }

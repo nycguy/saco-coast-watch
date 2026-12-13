@@ -13,7 +13,10 @@ legacy root and EastCast routes remain intact and are tested separately from
 the isolated candidate.
 
 Targeted continuation QA added the upstream GIS-005 product suite (3 tests),
-all 27 manifest hash checks, exact AOI-version assertions, and the Extension II
-scientific gate assertions. The repaired road CSV now matches its manifest.
-This closes the engineering reproducibility discrepancy; it does not close
-physical-device, HTTPS-owner, scientific maturity, or production gates.
+all 27 manifest hash checks, exact AOI-version assertions, the Extension II
+and published Extension III scientific gate assertions, and the roadway QC
+consumer suite. The repaired road CSV now matches its manifest. The current
+engineering run passed 364 Python tests and 272 Node/Worker controls. This
+closes the engineering reproducibility discrepancy and roadway consumer scope;
+it does not close physical-device, HTTPS-owner, scientific maturity, or
+production gates.

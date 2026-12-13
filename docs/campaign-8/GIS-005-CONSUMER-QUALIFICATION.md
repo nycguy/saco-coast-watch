@@ -40,3 +40,24 @@ road-impact, or forecast evidence.
 - The upstream GIS product suite passed 3 tests after exact materialization;
   0 qualified seabed-change cells remain, and the private terrain archive was
   not retrieved into this engineering branch.
+
+## Roadway QC consumer
+
+The exact SCI-002/GIS-005 roadway handoff at
+`3b171b69d7a2b136b3c35e31d8403ce78c054f6d` is consumed through the compact,
+permission-cleared contract at `data/research/gis-005/road-elevation-qc.json`.
+The consumer preserves all 145 terrain values and records 145/145 exact
+composite matches, zero missing samples and NOAA source code 2 for all
+candidates. Source identity, the 2022–2023 period, EPSG:26919 consumer
+coordinates, native source raster CRS, metres, NAVD88/Geoid18 context,
+native nearest-neighbor sampling, cell-center offset and the NoData/no-gap-
+bridging policy remain explicit.
+
+Eagle Avenue remains 2.680000066757202 m (8.792651137654861 ft) NAVD88 and
+Island View Avenue remains 2.9000000953674316 m (9.514436008423331 ft) NAVD88.
+Both are explicitly `terrain_centerline_candidate` values with confirmed
+near-intersection endpoint/approach semantics. `pavement_survey` is false and
+operational use is disabled; no road closure, access, flood-risk or safety
+claim is derived. The compact handoff does not establish near-intersection
+status for the other 143 candidates, so those remain `not_assessed` rather
+than being inferred.

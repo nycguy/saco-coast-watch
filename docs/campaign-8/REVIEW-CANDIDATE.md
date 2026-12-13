@@ -13,6 +13,13 @@ observational fixture. The candidate also records the verified 27-artifact
 GIS-005 compact package and SCI-002 Extension II checkpoint, without copying
 the private archives.
 
+It also carries the permission-cleared roadway QC consumer contract from
+`3b171b69d7a2b136b3c35e31d8403ce78c054f6d`. Atlas review exposes the two
+qualified near-intersection targets and their source/date/CRS/units/datum,
+native sampling method and cell offsets. All 145 values remain
+`terrain_centerline_candidate`; pavement survey and operational use are
+explicitly unsupported.
+
 A working HTTPS URL must be independently rendered and recorded with the exact
 candidate SHA before Safari readiness can be claimed. The configured Cloud
 portal remains unavailable from the permitted browser

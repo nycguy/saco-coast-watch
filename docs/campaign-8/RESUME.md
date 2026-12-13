@@ -86,3 +86,25 @@ without changed runtime evidence.
 Owner opens the exact HTTPS candidate when available and completes physical
 Safari/Home Screen/VoiceOver review plus the remaining scientific, QA, OPS and
 notification gates. Do not merge or deploy.
+
+## Integrated coastal intelligence continuation
+
+- Implementation checkpoint `38fd0c37d713b64f94dfd94466803da64f67207a` is
+  published on the assigned branch. It consumes corrected SCI-002 Extension V
+  source `e738631d0578254ab79b61042050bd6723af8bc4` with handoff
+  `2daf200486ed6dd52ad6907f8de45906d4459d95`, and Extension VI source head
+  `45a5c8ff996d06f0812d30bbb1289a67d60d1dec`.
+- Candidate `sacocast-campaign8-38fd0c37d713` qualified with 58 datasets. The
+  compact consumers preserve V's 76 segments/30 roads/7,231.82 m centerline
+  and VI's native NAVD88, `Mean Low Water`, provisional snapshot, tidal
+  crossing and empty-query semantics. No operational claim or raw restricted
+  product is promoted.
+- Independent checks passed at 381 Python and 273 Node/Worker tests, plus
+  Extension V/VI, GIS/roadway, research-gallery and integrated science browser
+  smoke at 390/1440 CSS px using Chromium 156. The full validator reached the
+  genuine remote-tile gate: 18 requested, 0 loaded, blankFraction 0.9871;
+  accessible fallback passed.
+- Legacy root/EastCast/Campaign VII identity is retained deliberately as a
+  compatibility surface; the new Campaign VIII evidence is isolated in the
+  candidate's integrated research panel. OPS successor evidence is review-only
+  and not accepted.

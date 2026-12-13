@@ -113,3 +113,22 @@ Provide a working authorized isolated HTTPS URL for this exact candidate, or
 explicitly choose and authorize a zero-cost isolated hosting path with scope
 and expiry. Until then, HTTPS rendering and physical-device acceptance remain
 open and no release authorization is implied.
+
+## Consolidated candidate reconciliation
+
+The superseding candidate is `sacocast-campaign8-38fd0c37d713`, built from
+`38fd0c37d713b64f94dfd94466803da64f67207a`, with 58 datasets. Its assembled
+root contains 79 files / 27,008,332 bytes before local evidence screenshots and
+82 files / 31,478,301 bytes including the three local screenshots. The exact
+metadata is 2,125 bytes with SHA-256
+`dae4b20e596c06bf349c506a516792c96f0907558d8d366d38e57584d32e0269`; the
+candidate was qualified from a clean tree. (The pre-screenshot assembled byte
+count is intentionally recomputed by the owner from the supplied artifact if
+transport packaging changes.)
+
+The local evidence screenshots are under
+`work/campaign8-final-38fd0c3/screenshots/`, not the historical
+`work/campaign8-consolidated-final/screenshots/` path. Local Chromium smoke
+passed for the integrated Extension V/VI panel, research gallery and roadway
+consumer at 390/1440 CSS px. This does not change `https_render_verified:
+false` or establish physical Safari acceptance.

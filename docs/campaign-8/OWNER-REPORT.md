@@ -65,3 +65,34 @@ Exact HTTPS review, physical iPhone acceptance, continuous bathymetry/common
 datum/sensor tie/spatial validation, OPS/notification gates and separate owner
 release authorization remain open. Targeted engineering QA is closed for the
 verified scope; no merge or production release is authorized by this checkpoint.
+
+## Consolidated Extension V/VI release checkpoint
+
+- Implementation checkpoint `38fd0c37d713b64f94dfd94466803da64f67207a` is
+  published. Candidate `sacocast-campaign8-38fd0c37d713` is a clean,
+  development-only static artifact with 58 hashed datasets; the independent
+  qualifier passed. The rebuilt artifact is 79 assembled files / 27,008,332
+  bytes, or 82 files / 31,478,301 bytes with three local screenshots under
+  `work/campaign8-final-38fd0c3/screenshots/`; prior 77/79 counts and the old
+  screenshot path are historical and superseded.
+- Corrected Extension V source `e738631d0578254ab79b61042050bd6723af8bc4`
+  and handoff `2daf200486ed6dd52ad6907f8de45906d4459d95` are consumed through
+  a compact research-only manifest: 76 segments, 30 named roads and 7,231.82 m
+  centerline, preserving HAT/HAT+1.6/HAT+3.9 distinctions and no hazard,
+  closure, pavement or notification inference.
+- Extension VI products are consumed from actual branch head
+  `45a5c8ff996d06f0812d30bbb1289a67d60d1dec`; the handoff-declared
+  `2daf200486ed6dd52ad6907f8de45906d4459d95` mismatch is retained visibly as
+  a correction gate. Native NAVD88, NOAA `Mean Low Water`, the provisional
+  `-3.68 ft` snapshot, 2018 event anchors, 361 AOI footprints, Ferry Rd MCP 297
+  and the empty critical-building query are displayed with source semantics.
+- Independent QA passed 381 Python and 273 Node/Worker tests, candidate
+  qualification, GIS/roadway/research-gallery smoke and the integrated science
+  panel at 390/1440 CSS px on Chromium 156. The full validator reached the
+  genuine remote-tile limit (18 requested, 0 loaded, blankFraction 0.9871)
+  after deterministic and accessible-fallback stages passed.
+- OPS successor evidence is review-only: 434/434 healthy observed slots, but
+  two webcam publication failures and one in-progress run require owner review;
+  the cohort does not qualify the isolated candidate. HTTPS transport,
+  physical Safari/Home Screen/VoiceOver and production authorization remain
+  owner-controlled gates.

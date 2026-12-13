@@ -103,6 +103,17 @@ recurring cost remains `$0`.
 
 ## Operational and release reconciliation
 
+### ENG-009 continuation reconciliation
+
+The newer read-only OPS successor `dcc4d58c2b2ad7e7c049271f6d9e9cca5a164dcc`
+adds one healthy observed slot: 434/434 healthy, zero missing or unhealthy,
+100% observed delivery, a 19.9667-minute longest interval and zero consecutive
+failed samples. Two webcam-publication workflow failures and one in-progress
+run remain owner review items; the matching monitor runs served the prior
+last-known-good manifests. This evidence observes production workflow
+revisions, not the isolated ENG-009 candidate, so status remains
+`review_required_not_accepted`.
+
 | Gate | Current state | Owner dependency |
 | --- | --- | --- |
 | OPS-001 72-hour cohort | 72.5h complete, 435/435 healthy observed slots, review-required; not accepted | Owner reviews history and the two isolated optional-webcam workflow failures |

@@ -144,7 +144,7 @@ function filteredExtensionViiiRows() {
   });
 }
 function selectedExtensionViiiEvent() {
-  const rows = extensionViiiRows();
+  const rows = filteredExtensionViiiRows();
   return rows.find(row => row.episode_id === state.selectedExtensionViiiEvent) || rows[0] || null;
 }
 function statusClass(status) { return status === 'available' ? 'available' : status === 'stale' ? 'stale' : status === 'research_only' ? 'research' : 'missing'; }

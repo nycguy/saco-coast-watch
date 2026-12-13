@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Browser regression for continuous Leaflet map tiles. Run before publishing."""
 import json
+import os
 from playwright.sync_api import sync_playwright
 from browser_runtime import launch_configured_browser
 
@@ -10,7 +11,8 @@ def main():
         page=browser.new_page(viewport={"width":1600,"height":1000},device_scale_factor=1)
         errors=[]
         page.on("pageerror",lambda err: errors.append(str(err)))
-        page.goto("http://127.0.0.1:8765/index.html",wait_until="domcontentloaded",timeout=45000)
+        base_url = os.environ.get("SACOCAST_MAP_BASE_URL", "http://127.0.0.1:8765/").rstrip("/")
+        page.goto(base_url + "/index.html",wait_until="domcontentloaded",timeout=45000)
         page.locator("#coastalToolsDetails > summary").click()
         page.locator("#mapTools > summary").click()
         page.locator("#coastalMap").scroll_into_view_if_needed()

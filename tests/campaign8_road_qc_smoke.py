@@ -31,6 +31,13 @@ def main() -> int:
             assert "near intersection: confirmed" in text
             assert "pavement survey unsupported" in text
             assert "NAVD88" in text and "EPSG:26919" in text
+            pavement = page.locator(".pavement-qc-panel")
+            assert pavement.is_visible()
+            pavement_text = pavement.inner_text()
+            assert "Pavement-supported ground check" in pavement_text
+            assert "Access window" in pavement_text and "Interior window" in pavement_text
+            assert "Extension V is not_published_on_verified_science_branch" in pavement_text
+            assert "not a pavement survey" in pavement_text
             assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
             if args.output_dir and width == 1440:
                 args.output_dir.mkdir(parents=True, exist_ok=True)

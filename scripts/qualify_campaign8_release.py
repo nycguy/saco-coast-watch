@@ -18,6 +18,11 @@ try:
 except ModuleNotFoundError:
     from validate_road_elevation_qc import validate as validate_road_qc
 
+try:
+    from scripts.validate_sci002_extension_iv import validate as validate_extension_iv
+except ModuleNotFoundError:
+    from validate_sci002_extension_iv import validate as validate_extension_iv
+
 
 def qualify(root: Path, review_url: str | None = None) -> dict:
     base = qualify_campaign6(root)
@@ -25,7 +30,7 @@ def qualify(root: Path, review_url: str | None = None) -> dict:
     candidate_path = root / "data/review-candidate.json"
     candidate = json.loads(candidate_path.read_text(encoding="utf-8")) if candidate_path.is_file() else {}
     publication = json.loads((root / "data/publication-manifest.json").read_text(encoding="utf-8")) if (root / "data/publication-manifest.json").is_file() else {}
-    required = ("research.html", "research.css", "research.mjs", "data/research/sci-002/sci-002-integration.json", "data/research/sci-002/sci-002-point-cloud-fixture.json", "data/research/gis-005/aoi-lineage.json", "data/research/gis-005/road-elevation-qc.json", "data/research/gis-005/road-low-points.geojson")
+    required = ("research.html", "research.css", "research.mjs", "data/research/sci-002/sci-002-integration.json", "data/research/sci-002/sci-002-point-cloud-fixture.json", "data/research/sci-002/sci-002-extension-iv-pavement.json", "data/research/gis-005/aoi-lineage.json", "data/research/gis-005/road-elevation-qc.json", "data/research/gis-005/road-low-points.geojson")
     for relative in required:
         if not (root / relative).is_file(): failures.append(f"missing Campaign VIII artifact: {relative}")
     if candidate.get("task") != "ENG-009" or candidate.get("campaign") != "VIII": failures.append("candidate task/campaign identity is not ENG-009/Campaign VIII")
@@ -33,6 +38,8 @@ def qualify(root: Path, review_url: str | None = None) -> dict:
     if candidate.get("upstream_science_checkpoint") != "71180294d32fba2334d637ac956296ea2e8b0f03": failures.append("SCI-002 checkpoint is not pinned to the verified handoff")
     if candidate.get("science_extension_checkpoint") != "c15348a97ae20ce9b26c8fe467e16b3ea2401650": failures.append("SCI-002 Extension II checkpoint is not pinned")
     if candidate.get("science_external_evidence_extension_checkpoint") != "f02e334bbae8f89fb2efc24770a8b8f9ab0b78e6": failures.append("SCI-002 Extension III checkpoint is not pinned")
+    if candidate.get("science_extension_iv_checkpoint") != "318b589c62c6e2aaa3e3c335b9d3117ba1d17d40": failures.append("SCI-002 Extension IV checkpoint is not pinned")
+    if candidate.get("science_extension_v_status") != "not_published_on_verified_science_branch": failures.append("SCI-002 Extension V availability is not explicitly bounded")
     if candidate.get("roadway_qc_handoff_checkpoint") != "3b171b69d7a2b136b3c35e31d8403ce78c054f6d": failures.append("roadway QC handoff checkpoint is not pinned")
     gis_manifest = candidate.get("gis_manifest") or {}
     if gis_manifest.get("artifact_count") != 27 or gis_manifest.get("total_bytes") != 25445058 or gis_manifest.get("status") != "verified_compact_research_derivatives": failures.append("GIS-005 compact manifest is not qualified")
@@ -47,6 +54,10 @@ def qualify(root: Path, review_url: str | None = None) -> dict:
         validate_road_qc(root)
     except (OSError, ValueError) as error:
         failures.append(f"roadway QC consumer validation failed: {error}")
+    try:
+        validate_extension_iv(root)
+    except (OSError, ValueError) as error:
+        failures.append(f"SCI-002 Extension IV consumer validation failed: {error}")
     legacy = candidate.get("legacy_routes_preserved", [])
     if "../index.html" not in legacy or "../eastcast/index.html" not in legacy: failures.append("legacy root and EastCast routes are not recorded as preserved")
     emitted = "\n".join(path.read_text(encoding="utf-8", errors="ignore") for path in root.rglob("*") if path.is_file() and path.suffix.lower() in {".html", ".js", ".mjs", ".json", ".css"})

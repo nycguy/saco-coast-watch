@@ -1,0 +1,92 @@
+{
+  "assignment": "SCI-002 Extension VII",
+  "source_branch": "research/coastal-science-campaign-2",
+  "checkpoint_basis": "1878e165295329eb4cfe5d2567b1bd14fd0f0889",
+  "maturity": "research-only compact derivatives",
+  "inputs": [
+    {
+      "name": "NOAA Portland historical archive",
+      "provider": "NOAA CO-OPS station 8418150",
+      "native_reference": "MLLW, feet, GMT/UTC",
+      "archive_bytes": 22902982,
+      "archive_sha256": "692bac8b369e1a0853112103bee0d0cbb522e14643f43b8d0c1480e6f26ff69b",
+      "coverage": "April 2016 through December 2026 archive manifest; 129 monthly files loaded",
+      "rights": "private research archive; source-specific redistribution review required"
+    },
+    {
+      "name": "USGS Camp Ellis historical archive",
+      "provider": "USGS NWIS site 432742070225401",
+      "native_reference": "native gage height above NAVD88, feet",
+      "archive_bytes": 34403818,
+      "archive_sha256": "ee1c70f8a5a2995597a04da3e84785055de6851e84f87662a3c057d8bf3452d7",
+      "coverage": "2016 through 2026 yearly raw archives; 932430 rows loaded",
+      "rights": "private research archive; no restricted raw publication"
+    },
+    {
+      "name": "NDBC 44007 January 2024 NetCDF",
+      "provider": "National Data Buoy Center",
+      "native_reference": "offshore wave and meteorological observations; UTC",
+      "archive_bytes": 2257933,
+      "archive_sha256": "b004d29b13a7c0e5df520730ea73e50b1674f410890d0e70fea9d57d00720c67",
+      "coverage": "January 2024; 1485 wave records",
+      "rights": "private recovered source; derived statistics only in this tree"
+    },
+    {
+      "name": "NWS/NOAA bounded forecast qualification archive",
+      "provider": "NWS Gray RR9 and GYX grid plus NOAA Portland observations",
+      "native_reference": "Camp Ellis RR9 total water ft MLLW; grid wave height m; Portland observations ft MLLW",
+      "archive_bytes": 33725,
+      "archive_sha256": "d72d824958a969a8eaff2dc676c1c2183e528e1524106d2c0cb20311c31e6880",
+      "coverage": "2 forecast runs, 139 observations, 278 candidate pairs",
+      "rights": "bounded normalized evidence; raw files remain private"
+    },
+    {
+      "name": "historical impact and infrastructure evidence package",
+      "provider": "IMPACT-002 / WAVE-001 / EXPOSURE-001 recovered handoff",
+      "native_reference": "source-specific; retained with original metadata",
+      "archive_bytes": 9362870,
+      "archive_sha256": "ff0e27b235714a0096acf25dbc5a40e47c45ddd811a3b3f7937555073d86aa5b",
+      "coverage": "MaineDOT road/bridge/culvert layers, USGS SIR source text/PDFs, NDBC and NERACOOS qualification material",
+      "rights": "source-specific; compact evidence only"
+    },
+    {
+      "name": "January 2024 historical benchmark package",
+      "provider": "DATA-003 / IMPACT-001 recovered handoff",
+      "native_reference": "Portland MLLW; Camp Ellis native NAVD88; NDBC offshore observations",
+      "archive_bytes": 2045430,
+      "archive_sha256": "c04f2fe41d74868728dc8b99c3b0af98bbb27595a802c5dadbef9d65aafc1e8c",
+      "coverage": "qualified January 2024 Camp Ellis rows, Portland observations/predictions, NDBC NetCDF and benchmark chart",
+      "rights": "private research archive"
+    },
+    {
+      "name": "MGS NSS qualified point archive",
+      "provider": "Maine Geological Survey",
+      "native_reference": "EPSG:26919; Elev_m_NAVD; NAVD88/Geoid18B context",
+      "archive_bytes": 35018111,
+      "archive_sha256": "6ce317f99e3376911d77f31c5c07c0d0f404d0e4cca3f4a94e88005b263febee",
+      "coverage": "417175 points, 202688 in primary AOI",
+      "rights": "source-specific redistribution and derivative-use rights remain open"
+    },
+    {
+      "name": "AOI road and building derivatives",
+      "provider": "Maine E911 / SMPDC Climate Ready Coast public ArcGIS services",
+      "native_reference": "EPSG:26919",
+      "coverage": "78 road features, 76 AOI-clipped source segments, 361 exact-AOI building footprints",
+      "rights": "compact derived statistics only; source response geometry not republished here"
+    }
+  ],
+  "derived_products": [
+    "historical-event-atlas.json",
+    "monitoring-history-qualification.json",
+    "aoi-network-and-building-sensitivity.json",
+    "terrain-uncertainty-and-validation.json"
+  ],
+  "restrictions": [
+    "research-only",
+    "no production flood claim",
+    "no Camp Ellis to Portland datum conversion",
+    "no raw restricted-data publication",
+    "no new external correspondence sent",
+    "no engineering or deployment edits"
+  ]
+}

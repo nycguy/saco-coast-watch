@@ -1,0 +1,159 @@
+{
+  "assignment": "SCI-002 Extension VII",
+  "workstream": "terrain uncertainty, static validation and numerical-model gate",
+  "maturity": "research-only qualified derivative",
+  "native_reference": {
+    "horizontal_crs": "EPSG:26919",
+    "vertical_field": "Elev_m_NAVD",
+    "vertical_context": "NAVD88/Geoid18B context as documented by the qualified MGS archive; no transformation applied",
+    "restricted_terrain_archive_bytes": 422154939,
+    "restricted_terrain_archive_sha256": "7d30e329530339e22e6190bb7375610d576a3b8dda87785f2880af7eca1f760c",
+    "raw_data_status": "private only; no restricted raw publication"
+  },
+  "mgs_point_quality": {
+    "records": 417175,
+    "primary_aoi_records": 202688,
+    "computational_domain_records": 412677,
+    "missing_datetime": 0,
+    "missing_elevation": 0,
+    "missing_geometry": 0,
+    "duplicate_objectids": 0,
+    "geometry_attribute_mismatches": 0,
+    "source_archive_bytes": 35018111,
+    "source_archive_sha256": "6ce317f99e3376911d77f31c5c07c0d0f404d0e4cca3f4a94e88005b263febee"
+  },
+  "private_native_surface": {
+    "usgs_2020_dem": {
+      "rows": 9006,
+      "columns": 10000,
+      "resolution_m": 1,
+      "crs": "EPSG:26919",
+      "data_type": "Float32",
+      "nodata": -999999,
+      "valid_source_pixel_fraction": 1.0,
+      "sha256": "c2924c35cbb44b6265263f867cd0abe6e84f3bdf0571a67e731f0f20565f0137"
+    },
+    "pilot01_collar": {
+      "rows": 2888,
+      "columns": 2541,
+      "resolution_m": 1,
+      "valid_cells": 7338408,
+      "nodata_cells": 0,
+      "collar_width_m": 750,
+      "crs": "EPSG:26919",
+      "vertical_context": "NAVD88 / Geoid context"
+    },
+    "source_precedence": [
+      "NOAA 2022-2023 topobathy where valid",
+      "USGS 2020 DEM to fill NOAA gaps",
+      "NoData where neither source is valid"
+    ],
+    "native_source_cells": {
+      "noaa_topobathy": {"cells": 6535282, "share": 0.89056, "uncertainty_placeholder_m": 0.298},
+      "usgs_dem": {"cells": 803126, "share": 0.10944, "uncertainty_placeholder_m": 0.15},
+      "nodata": {"cells": 0, "share": 0.0}
+    },
+    "uncertainty_placeholder_note": "0.15 m and 0.298 m are conservative source-class sensitivity placeholders, not measured accuracy, RMSE or confidence intervals",
+    "ten_meter_mosaic": {
+      "usgs_cells": 568287,
+      "noaa_cells": 431713,
+      "unconditioned_and_connectivity_surfaces_byte_identical": true
+    }
+  },
+  "resolution_connectivity_sensitivity": {
+    "water_level_m_navd88": 1.0,
+    "connectivity": "4-neighbor",
+    "results": [
+      {"grid_m": 1, "connected_land_area_m2": 21584, "disconnected_low_land_area_m2": 44},
+      {"grid_m": 5, "connected_land_area_m2": 22700, "disconnected_low_land_area_m2": 0},
+      {"grid_m": 10, "connected_land_area_m2": 24200, "disconnected_low_land_area_m2": 1300},
+      {"grid_m": 20, "connected_land_area_m2": 27600, "disconnected_low_land_area_m2": 800}
+    ],
+    "connected_area_change_percent_min_to_max": 27.9,
+    "interpretation": "static grid sensitivity; non-monotonic disconnected area demonstrates resolution dependence and is not an inundation prediction"
+  },
+  "rounding_sensitivity": {
+    "screen_cells": 21034,
+    "sign_change_fraction_round_0_01m": 0.01426,
+    "sign_change_fraction_round_0_1m": 0.13283,
+    "implementation_note": "do not classify individual cells as erosion/accretion from sign alone"
+  },
+  "mgs_multi_year_screen": {
+    "candidate_cells": 21034,
+    "minimum_delta_m": -1.97,
+    "median_delta_m": 0.018,
+    "maximum_delta_m": 2.709,
+    "camp_ellis_median_delta_m": -0.422,
+    "saco_median_delta_m": 0.031,
+    "qualification": "candidate screen only; not qualified seabed change",
+    "limitations": [
+      "no survey-specific error budget",
+      "no stable-footprint qualification",
+      "processing and datum consistency not demonstrated"
+    ]
+  },
+  "aoi_scope_note": {
+    "broader_gis005_aoi_approx_km2": 2.447,
+    "infra003_native_pilot01_terrain_polygon_approx_km2": 0.63,
+    "rule": "do not combine cell counts or areas across these AOIs"
+  },
+  "same_cell_change_screen": {
+    "method": "adjacent UTC-date events, primary AOI only, EPSG:26919 10 m cells, at least 3 points per event-cell, median elevation per event-cell",
+    "event_pair_count": 22,
+    "candidate_cell_comparisons": 1318,
+    "delta_m": {
+      "median": -0.01795176,
+      "p05": -0.25632501,
+      "p95": 0.16895,
+      "min": -0.73015927,
+      "max": 1.30849817,
+      "negative_fraction": 0.58270106
+    },
+    "within_cell_mad_proxy": {
+      "cell_count": 45441,
+      "median_m": 0.0115,
+      "p05_m": 0.002,
+      "p95_m": 0.049,
+      "interpretation": "sampling and bedform heterogeneity proxy, not survey accuracy"
+    },
+    "interpretation": "descriptive same-cell change screening only; point coincidence is not a controlled repeat survey"
+  },
+  "source_and_raster_uncertainty": {
+    "source_vertical_accuracy_m": null,
+    "source_horizontal_accuracy_m": null,
+    "minimum_detectable_change_m": null,
+    "instrument_processing_lineage": "not present in recovered public layer schema or archive metadata",
+    "tidal_water_level_correction_lineage": "not present in recovered public layer schema or archive metadata",
+    "mgs_fall_2025_numeric_raster": {
+      "service_type": "cached MapServer/Raster Layer",
+      "numeric_elevation_download": false,
+      "qualification": "source-discovery reference only",
+      "reason": "no numeric raster array, pixel-type elevation product or uncertainty metadata was exposed"
+    },
+    "terrain_source_precedence": [
+      "qualified original point observations with native CRS/datum and provenance",
+      "qualified private terrain derivatives with source manifest and restrictions",
+      "rendered map tiles only for visual reference, never as numeric elevation input"
+    ]
+  },
+  "numerical_model_gate": {
+    "dynamic_site_model_run": false,
+    "reason": "continuous model-ready nearshore bathymetry, Camp Ellis sensor-zero continuity, forcing alignment and independent spatial validation remain incomplete",
+    "synthetic_benchmark_status": "not substituted for site validation",
+    "allowed_next_use": "static sensitivity and adapter-contract testing only"
+  },
+  "gate_disposition": {
+    "closed": [
+      "structural point archive integrity",
+      "source completeness checks",
+      "negative qualification of rendered raster as numeric terrain"
+    ],
+    "open": [
+      "source-specific vertical and horizontal accuracy",
+      "controlled repeat-survey uncertainty",
+      "continuous bathymetry",
+      "Camp Ellis sensor-zero continuity",
+      "independent spatial validation"
+    ]
+  }
+}

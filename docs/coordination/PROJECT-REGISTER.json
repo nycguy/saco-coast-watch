@@ -516,7 +516,7 @@
         "INFRA-004",
         "GIS-004"
       ],
-      "next": "Preserve 145 original candidates and separate access/interior research-only metrics. Extension V adds an AOI-wide modeled road overlay as a separate SCI-002 handoff; do not treat it as pavement survey or observed flooding.",
+      "next": "Retain 145 research-only candidates, verified Extension IV consumer, and separate public scenario evidence. Require reconciled Extension V source handoff before integration.",
       "results": {
         "compact_artifacts": 27,
         "artifact_bytes": 25445058,
@@ -548,7 +548,7 @@
           "stale": 1,
           "omissions": 7
         },
-        "eng009_consumer_checkpoint": "baf7115ee56d9ab8946749bc33cc15a4a366f873",
+        "eng009_consumer_checkpoint": "638ff523a233daa92d67cb0d02c8c61fbd1e8719",
         "compact_artifacts_hash_verified": 27,
         "stale_consumer_csv_repaired": true,
         "road_elevation_accuracy": "scientifically_reconciled_research_only_no_numerical_correction",
@@ -582,7 +582,7 @@
       "blockers": [
         "All 27 compact artifacts hash-verified in ENG-009; exact private consumer reproduction and scientific validity remain separate.",
         "Continuous bathymetry, common vertical reference and independent calibration/validation remain incomplete.",
-        "Original roadway QC consumed by ENG-009; Extension IV pavement-supported ground evidence not yet demonstrated in exact engineering candidate. Owner screenshot point metadata and unpublished municipal GIS remain unavailable."
+        "Original roadway QC and Extension IV consumed and qualified research-only; Extension V artifact lineage and scientific summary reconciliation pending. Owner screenshot metadata and unpublished municipal GIS unavailable."
       ],
       "quality_findings": {
         "ROAD-ELEVATION-QC-2026-12-12": {
@@ -1246,8 +1246,8 @@
         "EXPOSURE-001"
       ],
       "assignment_ref": "ops/project-coordination",
-      "evidence": "research/sci-002-extension-v/SCI-002-EXTENSION-V-REPORT.md",
-      "next": "Extension V checkpoint published. Preserve the four qualified workstreams as research-only handoffs; resolve continuous bathymetry, Camp Ellis sensor zero, independent survey geometry, permissions and forecast-skill gates before any production integration.",
+      "evidence": "research/sci-002-extension-v/ENG-009-HANDOFF.md",
+      "next": "Restore and verify Extension V artifact tree from 73cb0253fbcfef6b56280a583c24b0ac43c813ee without reset; reconcile segment totals, MLW/MLLW source reference, source rights and geometry coverage; publish tested exact handoff. External gates unchanged.",
       "observed_head": "0e10d265e9f15be1c64ffb2b0c2c968e1ffe7891",
       "published_evidence": [
         "docs/parallel-campaigns/SCI-002-ASSIGNMENT-STATUS.json",
@@ -1423,7 +1423,7 @@
           "tests": "4 extension unit tests, Python compile, JSON/artifact checks passed; application deterministic suite passed; browser smoke blocked by missing pinned Chromium executable"
         },
         "extension_v": {
-          "status": "completed_research_only_partial_scope",
+          "status": "partial_scope_artifacts_retrievable_by_immutable_ref_branch_head_incomplete",
           "checkpoint": "0e10d265e9f15be1c64ffb2b0c2c968e1ffe7891",
           "report": "research/sci-002-extension-v/SCI-002-EXTENSION-V-REPORT.md",
           "workstreams": {
@@ -1466,7 +1466,27 @@
           "production_state_changed": false,
           "external_correspondence_sent": 0,
           "tests": "focused Extension V tests 3 passed; full deterministic Python/Node and assembled artifact validation passed; browser smoke blocked by missing pinned Chromium executable",
-          "eng009_handoff": "research/sci-002-extension-v/results/ENG-009-extension-v-handoff.json"
+          "eng009_handoff": "research/sci-002-extension-v/results/ENG-009-extension-v-handoff.json",
+          "checkpoint_integrity": {
+            "status": "open_checkpoint_integrity_and_scientific_summary_reconciliation",
+            "verified_artifact_commit": "73cb0253fbcfef6b56280a583c24b0ac43c813ee",
+            "current_science_head": "0e10d265e9f15be1c64ffb2b0c2c968e1ffe7891",
+            "verified_handoff_ref": "0e10d265e9f15be1c64ffb2b0c2c968e1ffe7891",
+            "finding": "Compare verified artifact commit to actual HEAD: 12 Extension V artifacts removed, including report, map, source manifest, four JSON results, scripts/tests. Handoff exists at HEAD but references missing paths and self/metadata-only ef6bb2a; original artifacts retrievable by immutable 73cb025. Restore exact qualified evidence on assigned science branch, correct references, verify tree and hashes before consumer integration. No reset or lost prior checkpoint.",
+            "road_total_recomputed_from_76_segment_records_m": {
+              "total": 7231.82,
+              "HAT": 3.174,
+              "HAT_plus_1_6": 163.851,
+              "HAT_plus_3_9": 2383.505
+            },
+            "reported_totals_conflict_m": {
+              "HAT": 0,
+              "HAT_plus_1_6": 141.6
+            },
+            "datum_conflict": "H08258 targeted-science JSON/H93 summary says Mean Low Water (MLW); register/executive summary says MLLW. Preserve source-native wording, verify original metadata, no conversion.",
+            "production_eligible": false
+          },
+          "artifact_checkpoint": "73cb0253fbcfef6b56280a583c24b0ac43c813ee"
         }
       },
       "blockers": [
@@ -1479,7 +1499,8 @@
         "Physical iPhone and later notification release gates remain open.",
         "Descriptive MGS same-cell deltas, including conditional threshold counts, are not qualified geomorphic change measurements.",
         "Extension V confirms new evidence but does not close continuous bathymetry, Camp Ellis sensor-zero, independent spatial validation, forecast-skill or redistribution-permission gates.",
-        "NOAA H08258 raw A93 has no assigned license; USACE underlying point file was not identified; no external requests were sent."
+        "NOAA H08258 raw A93 has no assigned license; USACE underlying point file was not identified; no external requests were sent.",
+        "Extension V artifact files absent at current branch HEAD; original commit retrievable. Report totals conflict with segment JSON; H08258 datum wording conflict requires correction. No consumer promotion until reconciled."
       ],
       "assignment_path": "docs/coordination/SCI-002-ASSIGNMENT.md",
       "assignment_commit": "e385c51b73a200d2cf3fb9a91a3e32279be963b8",
@@ -1580,7 +1601,7 @@
       "observed_head": "638ff523a233daa92d67cb0d02c8c61fbd1e8719",
       "evidence": "docs/campaign-8/OWNER-REPORT.md",
       "scope": "Consume recovered GIS and MGS handoff; reconcile AOI lineage and checksums, integrate only permission-qualified research products, preserve legacy production functionality, qualify version-aware QA and review candidate; no production release.",
-      "next": "Consume the verified SCI-002 Extension V research-only handoff at source checkpoint 73cb0253fbcfef6b56280a583c24b0ac43c813ee only within the existing isolated candidate and release gates. No merge, deployment or production release authorization.",
+      "next": "Consume exact SCI-002 Extension V handoff after source tree, totals, datum and permission reconciliation; continue only independently actionable isolated review/QA. Existing release gates and order unchanged.",
       "results": {
         "implementation_checkpoint": "88d3487eb63a99a01b0cf3abd5256111d6265b22",
         "checkpoint_commit": "638ff523a233daa92d67cb0d02c8c61fbd1e8719",
@@ -1594,9 +1615,9 @@
         "science_extension_iii": "f02e334bbae8f89fb2efc24770a8b8f9ab0b78e6 consumed; scientific gates remain open",
         "science_extension_iv": "318b589c62c6e2aaa3e3c335b9d3117ba1d17d40 consumed and qualified; exact producer hashes, 111 profile rows, 55/57 Eagle and 46/54 Island supported stations, access/interior class-2 distributions, municipal scenario separation and EPT vertical-reference limitation validated research-only",
         "science_extension_v": {
-          "status": "published_research_only_handoff",
+          "status": "artifact_checkpoint_verified_consumer_pending_source_reconciliation",
           "source_branch": "research/coastal-science-campaign-2",
-          "source_checkpoint": "0e10d265e9f15be1c64ffb2b0c2c968e1ffe7891",
+          "source_checkpoint": "73cb0253fbcfef6b56280a583c24b0ac43c813ee",
           "report": "research/sci-002-extension-v/SCI-002-EXTENSION-V-REPORT.md",
           "handoff": "research/sci-002-extension-v/results/ENG-009-extension-v-handoff.json",
           "production_eligible": false,
@@ -1606,7 +1627,9 @@
             "do not publish restricted raw data",
             "do not alter thresholds or deployment order"
           ],
-          "maturity": "research_only_implementation_ready"
+          "maturity": "research_only_implementation_ready",
+          "handoff_checkpoint": "0e10d265e9f15be1c64ffb2b0c2c968e1ffe7891",
+          "blocker": "Source HEAD missing producer files and contains invalid handoff refs; require corrected tested handoff."
         },
         "browser_smoke": "roadway QC, Extension IV panel and research gallery passed at 390/1440 CSS px",
         "pwa_notification": "7 isolated tests passed; manifest/scope/icons, standalone gate, accessibility, fail-closed eligibility, payload compatibility, additive migration/rollback mocks and candidate hashes qualified; NOTIFY-004/005 remain open",
@@ -1620,7 +1643,7 @@
           "Owner HTTPS preview and physical iPhone Safari/Home Screen/VoiceOver acceptance",
           "QA-001 remote-tile applicability remains independently recorded: 18 requested, 0 loaded, blankFraction 0.9871",
           "NOTIFY-004/005 real delivery/release gates remain open",
-          "SCI-002 Extension V is not published; continuous bathymetry/common datum/sensor tie/spatial validation/rights/forecast skill remain open",
+          "Extension V artifacts at immutable source commit; producer branch integrity and totals/datum reconciliation pending; science gates remain open",
           "OPS-001 acceptance and owner release authorization remain separate"
         ],
         "road_elevation_qc_handoff": {
@@ -1639,7 +1662,7 @@
           "consumer": "data/research/sci-002-extension-iv/pavement-ground-consumer.json",
           "validator": "scripts/validate_sci002_extension_iv.py",
           "production_eligible": false,
-          "extension_v_status": "not_published_on_verified_science_branch"
+          "extension_v_status": "artifact_checkpoint_available_reconciliation_pending"
         }
       },
       "execution_note": "Owner-requested consolidated parallel streams completed on the assigned branch. Extension IV, QA harness isolation, PWA/notification qualification, hosting/operations dossier and release reconciliation were integrated and verified; prior checkpoints preserved. HTTPS owner/device and scientific/OPS/notification gates remain open.",
@@ -1675,8 +1698,8 @@
     "current_parallel_campaigns": {
       "codex": "ENG-009",
       "work": "SCI-002",
-      "codex_session": "owner_reported_done_resume_ready_consolidated_campaign_viii",
-      "work_session": "owner_reported_done_resume_ready_consolidated_extension_v",
+      "codex_session": "owner_reported_done_checkpoint_verified_remaining_gates",
+      "work_session": "owner_reported_done_source_checkpoint_reconciliation_required",
       "rule": "One Work and one Codex session; parallel compatible workstreams within each if supported, no duplicate session or conflicting writes; incremental qualified handoffs; no deployment order or gate change."
     }
   }

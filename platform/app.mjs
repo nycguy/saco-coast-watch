@@ -59,6 +59,7 @@ const DATA = {
   sci002ExtensionVIIIGates: './data/research/sci-002-extension-viii/results/scientific-gate-matrix.json',
   sci002ExtensionVIIISourceManifest: './data/research/sci-002-extension-viii/results/source-manifest.json',
   sci002FullBacklog: './data/research/sci-002-full-backlog/consumer.json',
+  sci002Continuation: './data/research/sci-002-full-backlog/continuation-consumer.json',
   gisTerrain: './data/research/gis-005/terrain-metadata.json',
   gisTerrainCoverage: './data/research/gis-005/terrain-coverage-masks.geojson',
   gisHydrography: './data/research/gis-005/3dhp-flowline.geojson',
@@ -76,6 +77,7 @@ const state = {
   extensionViiWindow: 'january_2024_fixed_window',
   extensionViiiQuery: '', extensionViiiSeverity: 'all', selectedExtensionViiiEvent: null,
   fullBacklogFocus: 'all',
+  continuationFocus: 'all',
   mapFailed: false, layers: { shoreline: true, zone: true, stations: true, grid: true },
   localMonitor: {}, map: null,
   notification: { permission: 'default', serviceWorker: 'not_registered', install: 'manual', message: '' },
@@ -150,6 +152,7 @@ function selectedExtensionViiiEvent() {
   return rows.find(row => row.episode_id === state.selectedExtensionViiiEvent) || rows[0] || null;
 }
 function fullBacklogConsumer() { return state.data.sci002FullBacklog || {}; }
+function continuationConsumer() { return state.data.sci002Continuation || {}; }
 function statusClass(status) { return status === 'available' ? 'available' : status === 'stale' ? 'stale' : status === 'research_only' ? 'research' : 'missing'; }
 function badge(label, kind = 'observed') { return `<span class="badge badge--${kind}"><i aria-hidden="true"></i>${esc(label)}</span>`; }
 function stateBadge(stateName) { return badge(stateName === 'available' ? 'Available' : stateName === 'stale' ? 'Stale' : stateName === 'not_checked' ? 'Not checked' : 'Unavailable', statusClass(stateName)); }
@@ -446,6 +449,15 @@ function fullBacklogSciencePanel() {
     <p class="research-ribbon">Research-only consumer · unknown is not zero · native datum, source role, uncertainty and access restrictions remain attached · no notifications, scheduled collection or production gate changes.</p></section>`;
 }
 
+function continuationSciencePanel() {
+  const consumer = continuationConsumer();
+  const focus = state.continuationFocus;
+  const show = key => focus === 'all' || focus === key;
+  const roads = consumer.road_alignment?.samples || [];
+  const gates = consumer.bathymetry_and_validation || {};
+  return `<section class="panel full-backlog-panel continuation-panel"><div class="panel-heading"><div><span class="section-label">SCI-002 continuation · research only</span><h2>Independent-readiness evidence</h2></div>${badge('Not production eligible', 'research')}</div><p class="panel-lede">A compact, source-pinned view of newly qualified continuation evidence. Select a focus to keep benchmark summaries, native terrain candidates and scientific release gates distinct.</p><div class="full-backlog-controls"><label for="continuationFocus">Continuation focus<select id="continuationFocus" data-continuation-focus><option value="all" ${focus === 'all' ? 'selected' : ''}>All new evidence</option><option value="benchmarks" ${focus === 'benchmarks' ? 'selected' : ''}>Wave and building benchmarks</option><option value="terrain" ${focus === 'terrain' ? 'selected' : ''}>Road alignment audit</option><option value="gates" ${focus === 'gates' ? 'selected' : ''}>Bathymetry and gates</option></select></label><span class="field-note">Source ${esc(String(consumer.source_checkpoint || '').slice(0, 12))}… · sanitized handoff</span></div>${show('benchmarks') ? `<section class="full-backlog-section"><div class="ledger-summary"><div><span>NDBC storm-window records</span><strong>${esc(consumer.ndbc_benchmark?.storm_window_records || 'Unavailable')}</strong><small>summary rows; record QC remains unresolved</small></div><div><span>Highest significant wave</span><strong>${number(consumer.ndbc_benchmark?.max_significant_wave_height_m, 3)} m</strong><small>native WVHT units</small></div><div><span>Exact-AOI buildings</span><strong>${esc(consumer.building_geometry?.exact_aoi_features || 'Unavailable')}</strong><small>${number(consumer.building_geometry?.union_area_m2, 3)} m² union</small></div><div><span>Invalid source geometries</span><strong>${esc(consumer.building_geometry?.invalid_source_geometries ?? 'Unavailable')}</strong><small>public recomputation</small></div></div><p class="limitation">NDBC QC1/QC3 and variable missingness remain unknown because raw profile bytes were not materialized. Building geometry and VA_Score are source attributes only; scenario polygons were not regenerated.</p></section>` : ''}${show('terrain') ? `<section class="full-backlog-section"><div class="data-table"><table><caption>Native NAVD88 terrain-centerline candidates</caption><thead><tr><th>Road</th><th>Minimum</th><th>Source</th><th>Interpretation</th></tr></thead><tbody>${roads.map(road => `<tr><th scope="row">${esc(road.road)}</th><td>${number(road.minimum_m_navd88, 3)} m<br><small>${number(road.minimum_ft_navd88, 3)} ft</small></td><td>Code ${esc(road.source_code)}</td><td>${esc(road.role)}</td></tr>`).join('')}</tbody></table></div><p class="limitation">Island View Street and Island View Avenue are separate features. The ${number(consumer.road_alignment?.island_view_street_discrepancy_m, 3)} m Street derivative discrepancy remains open; ±3 m corridor values are screening proxies, not pavement or LiDAR point-class evidence.</p></section>` : ''}${show('gates') ? `<section class="full-backlog-section"><div class="content-grid"><section class="panel panel--nested"><div class="panel-heading"><div><span class="section-label">Bathymetry inventory</span><h2>Native coverage context</h2></div>${badge('Context only', 'research')}</div><div class="ledger-summary"><div><span>ENC depth polygons</span><strong>${esc(gates.noaa_enc_depth_polygons || 'Unavailable')}</strong><small>native chart values</small></div><div><span>NOAA soundings</span><strong>${esc(gates.noaa_native_soundings || 'Unavailable')}</strong><small>native chart values</small></div><div><span>3DHP waterbody</span><strong>${(Number(gates.usgs_3dhp_primary_waterbody_fraction) * 100).toFixed(2)}%</strong><small>primary AOI coverage</small></div><div><span>Flowline context</span><strong>${esc(gates.usgs_3dhp_domain_flowline_km || 'Unavailable')} km</strong><small>domain clipped</small></div></div></section><section class="panel panel--nested"><div class="panel-heading"><div><span class="section-label">Release gates</span><h2>What remains closed</h2></div>${badge('Research only', 'research')}</div><ul class="gate-list"><li><strong>Common vertical reference</strong><span>${gates.common_vertical_reference ? 'Qualified' : 'Not qualified'}</span></li><li><strong>Continuous local bathymetry</strong><span>${gates.continuous_local_bathymetry ? 'Qualified' : 'Not qualified'}</span></li><li><strong>Independent spatial validation</strong><span>${gates.independent_spatial_flood_validation ? 'Qualified' : 'Not qualified'} · ${esc(gates.independent_spatial_validation_leads || 0)} leads catalogued</span></li><li><strong>Dynamic model</strong><span>${gates.dynamic_model ? 'Qualified' : 'Not qualified'}</span></li></ul></section></div></section>` : ''}<p class="research-ribbon">Continuation consumer · native datum and uncertainty retained · no flood, damage, closure, pavement, forecast-skill or safety claim.</p></section>`;
+}
+
 function ledgerView() {
   const groups = eventGroups(), selected = selectedEvent(), stats = state.data.statistics?.coverage;
   return `<section class="view-intro"><div><span class="section-label">04 / historical and scientific evidence</span><h1>Evidence Ledger</h1><p>Compare captured events while keeping category, maximum severity, gaps and provenance distinct.</p></div><div class="intro-actions"><button class="button button--quiet" type="button" data-action="open-source">Catalog provenance</button></div></section>
@@ -459,7 +471,7 @@ function scienceView() {
     <div class="content-grid"><section class="panel">${panelHeading('Method boundary', 'Three rules that prevent false certainty') }<div class="rule-list"><div><strong>01</strong><p><b>Do not blend variables.</b> Portland water level is ft MLLW. NWS wave height is metres/feet of native grid guidance. They do not share a threshold scale.</p></div><div><strong>02</strong><p><b>Do not transfer scope.</b> Portland thresholds are gauge-specific and do not establish beach, property, road or runup conditions.</p></div><div><strong>03</strong><p><b>Do not hide missingness.</b> Stale, unavailable and malformed sources use explicit labels and remain visible in tables and map lists.</p></div></div></section><section class="panel">${panelHeading('Integration seam', 'Ready for later data assignments', badge('Contract defined', 'available'))}<p>The shell consumes source-aware adapters, not component-specific fetches. Concurrent operational, geographic and historical work can supply the same fields without rewriting the visual hierarchy.</p><div class="contract-list"><code>location.publicProfile</code><code>operational.snapshot</code><code>geographic.layers[]</code><code>historical.events[]</code></div><button type="button" class="button button--outline" data-action="open-source">View contract notes</button><a class="button button--quiet" href="research.html">Open Campaign VIII Research Lab →</a></section></div>
     <section class="panel scenario-panel">${panelHeading('Predictive intelligence', 'Research scenarios stay out of the operational view', badge('Not published', 'research'))}<div><p>No calibrated local inundation, runup, exposure or property-impact model is included in this review artifact. The empty state is deliberate until the owner-approved scientific gates are met.</p><span class="research-ribbon">Research-only scenario surface · assumptions, CRS, datum, resolution and validation required</span></div></section>
     ${extensionVVIPanel()}
-    ${extensionVIIPanel()}${extensionViiiSciencePanel()}${fullBacklogSciencePanel()}`;
+    ${extensionVIIPanel()}${extensionViiiSciencePanel()}${fullBacklogSciencePanel()}${continuationSciencePanel()}`;
 }
 
 function monitorView() {
@@ -544,6 +556,8 @@ document.addEventListener('click', event => {
 document.addEventListener('change', event => {
   const fullBacklogFocus = event.target.closest('[data-full-backlog-focus]');
   if (fullBacklogFocus) { state.fullBacklogFocus = fullBacklogFocus.value; renderView(); return; }
+  const continuationFocus = event.target.closest('[data-continuation-focus]');
+  if (continuationFocus) { state.continuationFocus = continuationFocus.value; renderView(); return; }
   const extensionWindow = event.target.closest('[data-extension-vii-window]');
   if (extensionWindow) { state.extensionViiWindow = extensionWindow.value; renderView(); return; }
   const extensionViiiSeverity = event.target.closest('[data-extension-viii-severity]');

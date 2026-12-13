@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "consumer": "ENG-009 final-candidate independent-readiness continuation",
+  "source_checkpoint": "36c268fe7f52c8b484ed7a73f936db455f106057",
+  "source_handoff": "research/sci-002-full-backlog/CONTINUATION-HANDOFF.md",
+  "source_manifest": "research/sci-002-full-backlog/results/continuation/manifest.json",
+  "production_eligible": false,
+  "maturity": "sanitized_research_only_incremental_evidence",
+  "ndbc_benchmark": {
+    "storm_window_records": 95,
+    "prior_qualified_january_records": 1485,
+    "max_significant_wave_height_m": 6.9816198349,
+    "secondary_reported_max_m": 6.6402997971,
+    "variables": {"WVHT": "m", "DPD": "s", "APD": "s", "MWD": "degrees"},
+    "record_level_qc1_qc3": "blocked_private_profile_bytes_not_materialized",
+    "missingness": "unknown_not_zero"
+  },
+  "building_geometry": {
+    "public_features_queried": 446,
+    "exact_aoi_features": 361,
+    "union_area_m2": 52084.818599,
+    "invalid_source_geometries": 0,
+    "crs": "EPSG:26919",
+    "source_score_distribution": {"0": 208, "1": 42, "2": 95, "3": 14, "4": 2},
+    "interpretation": "source geometry and VA_Score only; no scenario polygon, flood depth, damage, occupancy, closure or safety inference"
+  },
+  "road_alignment": {
+    "crs": "EPSG:26919",
+    "vertical_reference": "NAVD88 with project Geoid18 context; no datum conversion",
+    "raster_resolution_m": 1,
+    "corridor_offsets_m": [-3, -2, -1, 1, 2, 3],
+    "samples": [
+      {"road": "Eagle Avenue", "objectid": 103722, "minimum_m_navd88": 2.68, "minimum_ft_navd88": 8.792651, "source_code": 2, "role": "terrain_centerline_candidate"},
+      {"road": "Island View Avenue", "objectid": 104666, "minimum_m_navd88": 2.9, "minimum_ft_navd88": 9.514436, "source_code": 2, "role": "terrain_centerline_candidate"},
+      {"road": "Island View Street", "objectid": 103539, "minimum_m_navd88": 3.54, "minimum_ft_navd88": 11.614173, "source_code": 2, "role": "terrain_centerline_candidate"},
+      {"road": "Surf Street", "objectid": 102085, "minimum_m_navd88": 3.32, "minimum_ft_navd88": 10.892388, "source_code": 2, "role": "terrain_centerline_candidate"}
+    ],
+    "island_view_street_discrepancy_m": 0.17,
+    "pavement_or_lidar_point_class": "not_qualified",
+    "operational_use": false
+  },
+  "bathymetry_and_validation": {
+    "noaa_enc_depth_polygons": 287,
+    "noaa_native_soundings": 1498,
+    "usgs_3dhp_primary_waterbody_fraction": 0.7204312,
+    "usgs_3dhp_domain_flowline_km": 121.657,
+    "independent_spatial_validation_leads": 6,
+    "authoritative_water_geometry": true,
+    "charted_bathymetry_footprint": true,
+    "common_vertical_reference": false,
+    "continuous_local_bathymetry": false,
+    "independent_spatial_flood_validation": false,
+    "dynamic_model": false
+  },
+  "rights_and_restrictions": {
+    "provider_identifiers_published": false,
+    "signed_urls_published": false,
+    "raw_restricted_bytes_published": false,
+    "no_flood_closure_damage_pavement_forecast_skill_or_safety_claim": true,
+    "no_notifications_or_scheduled_collection": true,
+    "unknown_is_not_zero": true
+  },
+  "artifact_hashes": {
+    "continuation_handoff": "ea25df08105956ec391d60709609752e33b6ab053a1a18f877227c61c4ea109d",
+    "continuation_manifest": "f85e17e2627ab02e8d9d58a496e07e8972a58874ef2e24b5e9b4c2cd8e970736",
+    "ndbc_verification": "f897f4fb8d2f6987cff62ab80851108466a65f2549fd50af8a6d97260e1b1246",
+    "roads_alignment_audit": "b84a44dc4dd4ea18f3dd6de7905e54ebac9a22fb760c29057820b1d377216270",
+    "building_geometry_audit": "2a664efeafe81a3cb26cc2f81811cc63c37cc28d136a44cf551d095cf4813cd9",
+    "gate_qualification": "4ba39d21f5dc355b23dc69e2dafb52598683b6fcf5dde3fdb0157792a1acf9ea"
+  }
+}

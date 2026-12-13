@@ -32,7 +32,7 @@ def qualify(root: Path, review_url: str | None = None) -> dict:
     candidate_path = root / "data/review-candidate.json"
     candidate = json.loads(candidate_path.read_text(encoding="utf-8")) if candidate_path.is_file() else {}
     publication = json.loads((root / "data/publication-manifest.json").read_text(encoding="utf-8")) if (root / "data/publication-manifest.json").is_file() else {}
-    required = ("research.html", "research.css", "research.mjs", "data/research/sci-002/sci-002-integration.json", "data/research/sci-002/sci-002-point-cloud-fixture.json", "data/research/sci-002-extension-iv/pavement-ground-consumer.json", "data/research/sci-002-extension-v/consumer.json", "data/research/sci-002-extension-vi/consumer.json", "data/research/sci-002-extension-viii/consumer.json", "data/research/gis-005/aoi-lineage.json", "data/research/gis-005/road-elevation-qc.json", "data/research/gis-005/road-low-points.geojson")
+    required = ("research.html", "research.css", "research.mjs", "data/research/sci-002/sci-002-integration.json", "data/research/sci-002/sci-002-point-cloud-fixture.json", "data/research/sci-002-extension-iv/pavement-ground-consumer.json", "data/research/sci-002-extension-v/consumer.json", "data/research/sci-002-extension-vi/consumer.json", "data/research/sci-002-extension-viii/consumer.json", "data/research/sci-002-full-backlog/continuation-consumer.json", "data/research/sci-002-full-backlog/results/continuation/manifest.json", "data/research/gis-005/aoi-lineage.json", "data/research/gis-005/road-elevation-qc.json", "data/research/gis-005/road-low-points.geojson")
     for relative in required:
         if not (root / relative).is_file(): failures.append(f"missing Campaign VIII artifact: {relative}")
     if candidate.get("task") != "ENG-009" or candidate.get("campaign") != "VIII": failures.append("candidate task/campaign identity is not ENG-009/Campaign VIII")
@@ -51,6 +51,8 @@ def qualify(root: Path, review_url: str | None = None) -> dict:
     if candidate.get("science_extension_viii_status") != "qualified_research_only_archive_catalogue_and_spatial_consumer": failures.append("SCI-002 Extension VIII status is not qualified")
     if candidate.get("science_full_backlog_checkpoint") != "68d683ce810b4828d82942caa10f7c523ffc58bf": failures.append("SCI-002 full-backlog checkpoint is not pinned")
     if candidate.get("science_full_backlog_status") != "qualified_research_only_hash_bound_consumer_with_open_scientific_gates": failures.append("SCI-002 full-backlog status is not qualified")
+    if candidate.get("science_full_backlog_continuation_checkpoint") != "36c268fe7f52c8b484ed7a73f936db455f106057": failures.append("SCI-002 continuation checkpoint is not pinned")
+    if candidate.get("science_full_backlog_continuation_status") != "sanitized_research_only_incremental_evidence_with_open_scientific_gates": failures.append("SCI-002 continuation status is not research-only")
     if candidate.get("roadway_qc_handoff_checkpoint") != "3b171b69d7a2b136b3c35e31d8403ce78c054f6d": failures.append("roadway QC handoff checkpoint is not pinned")
     gis_manifest = candidate.get("gis_manifest") or {}
     if gis_manifest.get("artifact_count") != 27 or gis_manifest.get("total_bytes") != 25445058 or gis_manifest.get("status") != "verified_compact_research_derivatives": failures.append("GIS-005 compact manifest is not qualified")
@@ -107,6 +109,25 @@ def qualify(root: Path, review_url: str | None = None) -> dict:
             if "no_scheduled_collection" not in consumer.get("restrictions", []): failures.append("full-backlog scheduled collection restriction is missing")
         except (OSError, ValueError, KeyError) as error:
             failures.append(f"SCI-002 full-backlog consumer validation failed: {error}")
+    continuation = root / "data/research/sci-002-full-backlog/continuation-consumer.json"
+    if not continuation.is_file():
+        failures.append("missing SCI-002 full-backlog continuation consumer")
+    else:
+        try:
+            consumer = json.loads(continuation.read_text(encoding="utf-8"))
+            if consumer.get("source_checkpoint") != "36c268fe7f52c8b484ed7a73f936db455f106057": failures.append("SCI-002 continuation source checkpoint is not exact")
+            if consumer.get("production_eligible") is not False: failures.append("SCI-002 continuation is not research-only")
+            if consumer.get("ndbc_benchmark", {}).get("record_level_qc1_qc3") != "blocked_private_profile_bytes_not_materialized": failures.append("continuation NDBC QC boundary is missing")
+            if consumer.get("building_geometry", {}).get("exact_aoi_features") != 361: failures.append("continuation building audit count is not exact")
+            if consumer.get("road_alignment", {}).get("island_view_street_discrepancy_m") != 0.17: failures.append("continuation Island View Street discrepancy is not preserved")
+            gates = consumer.get("bathymetry_and_validation", {})
+            if gates.get("common_vertical_reference") is not False or gates.get("independent_spatial_flood_validation") is not False: failures.append("continuation scientific gates are not closed explicitly")
+            expected_hashes = {"continuation_handoff": "ea25df08105956ec391d60709609752e33b6ab053a1a18f877227c61c4ea109d", "continuation_manifest": "f85e17e2627ab02e8d9d58a496e07e8972a58874ef2e24b5e9b4c2cd8e970736", "ndbc_verification": "f897f4fb8d2f6987cff62ab80851108466a65f2549fd50af8a6d97260e1b1246", "roads_alignment_audit": "b84a44dc4dd4ea18f3dd6de7905e54ebac9a22fb760c29057820b1d377216270", "building_geometry_audit": "2a664efeafe81a3cb26cc2f81811cc63c37cc28d136a44cf551d095cf4813cd9", "gate_qualification": "4ba39d21f5dc355b23dc69e2dafb52598683b6fcf5dde3fdb0157792a1acf9ea"}
+            if consumer.get("artifact_hashes") != expected_hashes: failures.append("continuation artifact hashes do not match the qualified handoff")
+            manifest = root / "data/research/sci-002-full-backlog/results/continuation/manifest.json"
+            if hashlib.sha256(manifest.read_bytes()).hexdigest() != "f85e17e2627ab02e8d9d58a496e07e8972a58874ef2e24b5e9b4c2cd8e970736": failures.append("continuation manifest hash is not exact")
+        except (OSError, ValueError, KeyError) as error:
+            failures.append(f"SCI-002 continuation consumer validation failed: {error}")
     legacy = candidate.get("legacy_routes_preserved", [])
     if "../index.html" not in legacy or "../eastcast/index.html" not in legacy: failures.append("legacy root and EastCast routes are not recorded as preserved")
     emitted = "\n".join(path.read_text(encoding="utf-8", errors="ignore") for path in root.rglob("*") if path.is_file() and path.suffix.lower() in {".html", ".js", ".mjs", ".json", ".css"})

@@ -27,6 +27,7 @@ SCIENCE_EXTENSION_VII_SOURCE_CHECKPOINT = "53de6e622415fa63e7f90763d70ce465719b8
 SCIENCE_EXTENSION_VII_PRODUCER_BASIS_CHECKPOINT = "1878e165295329eb4cfe5d2567b1bd14fd0f0889"
 SCIENCE_EXTENSION_VIII_CHECKPOINT = "7406a92a184c76f938e70476ee16dcbd0541d2be"
 SCIENCE_FULL_BACKLOG_CHECKPOINT = "68d683ce810b4828d82942caa10f7c523ffc58bf"
+SCIENCE_FULL_BACKLOG_CONTINUATION_CHECKPOINT = "36c268fe7f52c8b484ed7a73f936db455f106057"
 GIS_SOURCE_CHECKPOINT = "b86a0fd89142a7ca03838d08fc97792d49741586"
 ROADWAY_QC_CHECKPOINT = "3b171b69d7a2b136b3c35e31d8403ce78c054f6d"
 
@@ -79,6 +80,8 @@ def build_candidate(output: Path, *, offline: bool, commit: str | None = None, b
         "science_extension_viii_status": "qualified_research_only_archive_catalogue_and_spatial_consumer",
         "science_full_backlog_checkpoint": SCIENCE_FULL_BACKLOG_CHECKPOINT,
         "science_full_backlog_status": "qualified_research_only_hash_bound_consumer_with_open_scientific_gates",
+        "science_full_backlog_continuation_checkpoint": SCIENCE_FULL_BACKLOG_CONTINUATION_CHECKPOINT,
+        "science_full_backlog_continuation_status": "sanitized_research_only_incremental_evidence_with_open_scientific_gates",
         "gis_source_checkpoint": GIS_SOURCE_CHECKPOINT,
         "roadway_qc_handoff_checkpoint": ROADWAY_QC_CHECKPOINT,
         "roadway_qc": "research-only terrain-centerline consumer; 145 values retained; pavement survey unsupported",

@@ -516,7 +516,7 @@
         "INFRA-004",
         "GIS-004"
       ],
-      "next": "SCI-002 Extension IV pavement and municipal-comparison handoff is published at 318b589c62c6e2aaa3e3c335b9d3117ba1d17d40; ENG-009 consumes the new research-only evidence while preserving all 145 original candidates and release gates.",
+      "next": "Preserve 145 original candidates and separate access/interior research-only metrics. Verify Extension IV consumer handoff; no pavement survey or operational flood claim.",
       "results": {
         "compact_artifacts": 27,
         "artifact_bytes": 25445058,
@@ -548,7 +548,7 @@
           "stale": 1,
           "omissions": 7
         },
-        "eng009_consumer_checkpoint": "865bb177a678856a6a070057865033505a869688",
+        "eng009_consumer_checkpoint": "baf7115ee56d9ab8946749bc33cc15a4a366f873",
         "compact_artifacts_hash_verified": 27,
         "stale_consumer_csv_repaired": true,
         "road_elevation_accuracy": "scientifically_reconciled_research_only_no_numerical_correction",
@@ -565,12 +565,13 @@
           "source_code_2_noaa_count": 145,
           "production_state_changed": false
         },
-        "road_elevation_qc_disposition": "Values retained; both points are reproducible centerline terrain-cell candidates near Seaside Avenue endpoints, not pavement surveys."
+        "road_elevation_qc_disposition": "Values retained; both points are reproducible centerline terrain-cell candidates near Seaside Avenue endpoints, not pavement surveys.",
+        "extension_iv_science_checkpoint": "318b589c62c6e2aaa3e3c335b9d3117ba1d17d40"
       },
       "blockers": [
         "All 27 compact artifacts hash-verified in ENG-009; exact private consumer reproduction and scientific validity remain separate.",
         "Continuous bathymetry, common vertical reference and independent calibration/validation remain incomplete.",
-        "Roadway QC completed for Eagle Avenue and Island View Avenue; ENG-009 must consume the research-only handoff before any consumer interpretation changes."
+        "Original roadway QC consumed by ENG-009; Extension IV pavement-supported ground evidence not yet demonstrated in exact engineering candidate. Owner screenshot point metadata and unpublished municipal GIS remain unavailable."
       ],
       "quality_findings": {
         "ROAD-ELEVATION-QC-2026-12-12": {
@@ -593,7 +594,8 @@
             "missing_samples": 0,
             "source_code_2_noaa_count": 145,
             "production_state_changed": false
-          }
+          },
+          "consumer_status": "original_qc_consumed_research_only_extension_iv_pending"
         }
       }
     },
@@ -1491,7 +1493,7 @@
       "observed_head": "baf7115ee56d9ab8946749bc33cc15a4a366f873",
       "evidence": "docs/campaign-8/OWNER-REPORT.md",
       "scope": "Consume recovered GIS and MGS handoff; reconcile AOI lineage and checksums, integrate only permission-qualified research products, preserve legacy production functionality, qualify version-aware QA and review candidate; no production release.",
-      "next": "Owner opens exact HTTPS candidate and completes physical review; coordinator verifies branch/matrix. No merge, deployment or production release authorization.",
+      "next": "Consume only qualified compact Extension IV evidence; resolve missing legacy map selector / tile test applicability and actual isolated HTTPS review or owner hosting decision. Physical iPhone acceptance, OPS-001 and release approval remain separate. No production authorization.",
       "results": {
         "implementation_checkpoint": "1f0a38f91ffef7a816a15cf95d5ed923ecb6b8d3",
         "checkpoint_commit": "baf7115ee56d9ab8946749bc33cc15a4a366f873",
@@ -1517,12 +1519,19 @@
           "OPS-001 acceptance and owner release authorization remain separate"
         ],
         "road_elevation_qc_handoff": {
-          "status": "ready_for_consumer_review",
+          "status": "consumed_qualified_research_only",
           "branch": "research/gis-005-road-elevation-qc",
           "checkpoint": "3b171b69d7a2b136b3c35e31d8403ce78c054f6d",
           "report": "research/gis-005/road-elevation-qc/SCI-002-GIS-005-ROAD-ELEVATION-QC-REPORT.md",
           "production_state_changed": false,
-          "required_consumer_action": "Preserve values and labels; add explicit terrain-centerline/near-intersection semantics; do not present as pavement survey."
+          "required_consumer_action": "Preserve values and labels; add explicit terrain-centerline/near-intersection semantics; do not present as pavement survey.",
+          "consumer_checkpoint": "baf7115ee56d9ab8946749bc33cc15a4a366f873"
+        },
+        "extension_iv_consumer": {
+          "status": "pending_verified_consumer_evidence",
+          "source_checkpoint": "318b589c62c6e2aaa3e3c335b9d3117ba1d17d40",
+          "report": "research/sci-002-extension-iv/SCI-002-EXTENSION-IV-REPORT.md",
+          "production_eligible": false
         }
       },
       "execution_note": "Owner requested new resume prompts after both sessions appeared done. Verified remote checkpoints; new targeted continuation published. No duplicate session or new assignment authorized.",
@@ -1542,8 +1551,8 @@
     "current_parallel_campaigns": {
       "codex": "ENG-009",
       "work": "SCI-002",
-      "codex_session": "owner_reported_done_resume_ready",
-      "work_session": "owner_reported_done_resume_ready",
+      "codex_session": "owner_reported_done_checkpoint_verified_remaining_review_gates",
+      "work_session": "owner_reported_done_checkpoint_verified_external_dependencies",
       "rule": "Resume one session per existing campaign. Focus on new evidence and actual remaining dependencies. Preserve original IDs, gates and production restrictions."
     }
   }

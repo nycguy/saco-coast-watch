@@ -46,12 +46,27 @@
       "id": "OPS-001",
       "owner_environment": "GitHub Actions / Chat",
       "assignment": "72-hour production reliability acceptance",
-      "status": "collecting_not_accepted",
+      "status": "review_required_not_accepted",
       "branch": "ops-validation",
-      "observed_head": "13317f17d4ff8c8bb6c75fb492c39683460cdcb6",
+      "observed_head": "63b31055c54107163089963c6d3b7d93e66fbd9e",
       "evidence": "operational-validation.json",
       "earliest_completion_utc": "2026-12-13T02:00:52Z",
-      "next": "Inspect actual completed cohort, all acceptance targets and failed/missing samples; owner review required."
+      "next": "Read-only review original acceptance targets and two failed workflow runs, slot relationships, applicability and latest conclusions; owner decision required, no automatic acceptance.",
+      "results": {
+        "elapsed_hours": 72.16,
+        "expected_slots": 433,
+        "healthy_slots": 433,
+        "missing_or_unhealthy_slots": 0,
+        "observed_delivery_success_fraction": 1,
+        "longest_publication_interval_minutes": 19.966666666666665,
+        "workflow_conclusions": {
+          "success": 440,
+          "failure": 2,
+          "in_progress": 1
+        },
+        "successful_run_slots": 430,
+        "automatic_acceptance": false
+      }
     },
     {
       "id": "ENG-004",
@@ -1679,7 +1694,7 @@
       "branch": "implementation/coastal-platform-campaign-8",
       "assignment_ref": "ops/project-coordination",
       "assignment_path": "docs/coordination/ENG-009-ASSIGNMENT.md",
-      "assignment_commit": "2856944d940c7dface8159be019b6b54abcbbd19",
+      "assignment_commit": "bccd4726b8e161f1544cf64b279ba776a9d85655",
       "depends_on": [
         "ENG-008"
       ],
@@ -1695,7 +1710,7 @@
       "observed_head": "fd4057fa7cde4597c2c955f49a23ff2e6fadb4e5",
       "evidence": "docs/campaign-8/OWNER-REPORT.md",
       "scope": "Consume recovered GIS and MGS handoff; reconcile AOI lineage and checksums, integrate only permission-qualified research products, preserve legacy production functionality, qualify version-aware QA and review candidate; no production release.",
-      "next": "Review the corrected Extension V handoff and incremental Extension VI products in isolation; continue only with permission-qualified, research-only integration. No production deployment.",
+      "next": "Resume targeted consolidated continuation: consume corrected V and verified VI derivatives, review completed OPS cohort evidence, qualify integrated candidate and owner release dossier; no deployment.",
       "results": {
         "implementation_checkpoint": "8446935b4ad2f955b27388d85f0e8a2c09f959ea",
         "checkpoint_commit": "fd4057fa7cde4597c2c955f49a23ff2e6fadb4e5",
@@ -1739,7 +1754,7 @@
           "Owner HTTPS preview and physical iPhone Safari/Home Screen/VoiceOver acceptance",
           "QA-001 remote-tile applicability remains independently recorded: 18 requested, 0 loaded, blankFraction 0.9871; accessible local-layer fallback is qualified",
           "NOTIFY-004/005 real delivery/release gates remain open",
-          "Extension V source branch-head integrity, missing artifacts, totals and native datum wording require SCI-002 correction; no consumer promotion",
+          "Extension V recovered/reconciled; consumer verification and integration pending; scientific release gates remain open",
           "OPS-001 acceptance and owner release authorization remain separate"
         ],
         "road_elevation_qc_handoff": {
@@ -1773,7 +1788,9 @@
           ],
           "tests": "3 deterministic Extension VI tests passed",
           "production_eligible": false,
-          "restrictions": "native NAVD88 and Mean Low Water wording; provisional and access-gated source states; no production integration"
+          "restrictions": "native NAVD88 and Mean Low Water wording; provisional and access-gated source states; no production integration",
+          "latest_observed_artifact_ref": "b76b694579af9a789ec2cdfda49dc13ce2e65a14",
+          "handoff_ref_warning": "Heading cites older 2daf2004; verify all four products against actual immutable b76b694 tree, including aoi-infrastructure-exposure.json; source-owned metadata correction via SCI-002."
         }
       },
       "execution_note": "SCI-002 has published a corrected Extension V handoff and an incremental Extension VI evidence handoff; consumer review remains isolated and all scientific/release gates remain separate.",
@@ -1798,9 +1815,9 @@
       },
       "continuation_dispatch": {
         "status": "ready_to_resume_owner_launch",
-        "baseline": "8446935b4ad2f955b27388d85f0e8a2c09f959ea",
+        "baseline": "fd4057fa7cde4597c2c955f49a23ff2e6fadb4e5",
         "total_active_execution_hours_max": 12,
-        "conditional_dependency": "Verified corrected Extension V source handoff; other streams independent"
+        "conditional_dependency": "Verify science products at exact immutable refs and rights; further Work handoffs incremental"
       }
     }
   ],
@@ -1815,7 +1832,7 @@
     "current_parallel_campaigns": {
       "codex": "ENG-009",
       "work": "SCI-002",
-      "codex_session": "continuation_registered_ready_for_owner_resume",
+      "codex_session": "owner_reported_done_verified_new_continuation_ready",
       "work_session": "extension_vi_registered_ready_for_owner_resume",
       "rule": "One Work and one Codex session; parallel compatible workstreams within each if supported, no duplicate session or conflicting writes; incremental qualified handoffs; no deployment order or gate change."
     }

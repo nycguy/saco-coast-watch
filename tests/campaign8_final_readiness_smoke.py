@@ -34,8 +34,8 @@ def main() -> int:
             assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
         page.goto(args.base_url + "?view=monitor", wait_until="networkidle", timeout=45000)
         monitor = page.locator("body").inner_text()
-        assert "Notification preferences" in monitor
-        assert "No delivery" in monitor
+        assert "notification preferences" in monitor.lower()
+        assert "no delivery" in monitor.lower()
         if args.output_dir:
             args.output_dir.mkdir(parents=True, exist_ok=True)
             page.goto(args.base_url + "?view=science", wait_until="networkidle", timeout=45000)

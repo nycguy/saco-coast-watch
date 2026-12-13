@@ -1,0 +1,66 @@
+{
+  "assignment": "SCI-002 Extension VIII",
+  "workstream": "AOI-wide roadway, pavement and terrain exposure intelligence",
+  "maturity": "research-only geometry and sensitivity qualification",
+  "source_crs": "EPSG:26919",
+  "road_inputs": {
+    "source_features": 78,
+    "clipped_line_features": 76,
+    "clipped_geometry_parts": 85,
+    "total_clipped_centerline_length_m": 7231.825,
+    "road_geojson_sha256": "3629926503ea18e2722e3278eb4967454ad27b07b0be5327f8c7a033c7f634ca",
+    "aoi_geojson_sha256": "d2c9560b003c27bba6ef8add48675bce23454dcbb2e4f8ea704a7d6002f0fb1a"
+  },
+  "endpoint_snapping_sensitivity": [
+    {"tolerance_m": 0.001, "nodes": 71, "edges": 85, "components": 2, "largest_component_nodes": 69, "articulation_points": 24, "bridges": 22},
+    {"tolerance_m": 2.0, "nodes": 71, "edges": 85, "components": 2, "largest_component_nodes": 69, "articulation_points": 24, "bridges": 22},
+    {"tolerance_m": 5.0, "nodes": 68, "edges": 82, "components": 2, "largest_component_nodes": 66, "articulation_points": 24, "bridges": 22},
+    {"tolerance_m": 10.0, "nodes": 65, "edges": 79, "components": 2, "largest_component_nodes": 63, "articulation_points": 23, "bridges": 21}
+  ],
+  "intersection_noded_graph": {
+    "nodes": 224,
+    "edges": 238,
+    "components": 2,
+    "component_sizes": [222, 2],
+    "articulation_points": 68,
+    "bridge_edges": 66,
+    "degree_3_or_4_articulation_candidates": 22,
+    "note": "Graph-theoretic candidates only; no road criticality, closure, emergency-access, or service-continuity claim."
+  },
+  "boundary_interfaces": {
+    "source_features_touching_aoi_boundary": 6,
+    "linear_boundary_overlaps": {"Pond Avenue": 89.075, "Landing Road": 50.541},
+    "point_only_contacts": ["Seaside Avenue", "Ferry Road"],
+    "note": "Boundary contacts are geometric interfaces, not confirmed external access routes."
+  },
+  "full_segment_stress_tests": [
+    {"scenario": "HAT", "positive_segments": 2, "exposed_length_m": 3.174, "full_affected_segment_length_m": 361.026, "exposed_fraction": 0.00879, "full_length_overstatement_factor": 113.7},
+    {"scenario": "HAT + 1.6 ft", "positive_segments": 10, "exposed_length_m": 163.851, "full_affected_segment_length_m": 1200.923, "exposed_fraction": 0.13644, "full_length_overstatement_factor": 7.33},
+    {"scenario": "HAT + 3.9 ft", "positive_segments": 43, "exposed_length_m": 2383.505, "full_affected_segment_length_m": 4112.044, "exposed_fraction": 0.57964, "full_length_overstatement_factor": 1.73}
+  ],
+  "native_terrain_centerline_checks": {
+    "valid_line_features": 75,
+    "valid_approximately_1m_samples": 7205,
+    "vertical_reference": "NAVD88 / Geoid18",
+    "primary_aoi_terrain_range_m": [-2.72, 7.63],
+    "primary_aoi_mean_m": 3.0673,
+    "roads": [
+      {"name": "Eagle Avenue", "objectid": 103722, "minimum_centerline_terrain_m_navd88": 2.68, "minimum_centerline_terrain_ft_navd88": 8.793, "approximate_chainage_m": 4.996, "qualification": "raster-derived centerline ground observation; not surveyed pavement crown or cross-section"},
+      {"name": "Island View Avenue", "objectid": 104666, "minimum_centerline_terrain_m_navd88": 2.9, "minimum_centerline_terrain_ft_navd88": 9.514, "approximate_chainage_m": 3.991, "qualification": "raster-derived centerline ground observation; not surveyed pavement crown or cross-section"},
+      {"name": "Island View Street", "objectid": 103539, "minimum_centerline_terrain_m_navd88": 3.54, "minimum_centerline_terrain_ft_navd88": 11.614, "approximate_chainage_m": 2.986, "qualification": "raster-derived centerline ground observation; not surveyed pavement crown or cross-section"}
+    ]
+  },
+  "uncertainty": {
+    "source_class_placeholders_m": {"USGS": 0.15, "NOAA": 0.298},
+    "interpretation": "placeholders used for sensitivity only; not measured RMSE or certified confidence intervals",
+    "resolution_sensitivity_connected_area_m2": {"1m": 21584, "5m": 22700, "10m": 24200, "20m": 27600},
+    "resolution_sensitivity_disconnected_low_land_m2": {"1m": 44, "5m": 0, "10m": 1300, "20m": 800},
+    "connected_area_change_1m_to_20m_fraction": 0.279
+  },
+  "limitations": [
+    "The roadway results are centerline and terrain-context analyses, not pavement surveys.",
+    "Scenario geometry needed for exact exposed-subsegment topology was not available in the recovered archive.",
+    "Do not label hypothetical removed segments as closed or impassable.",
+    "The separate six-inch connected-area artifact has unresolved scope/provenance differences and is not combined here."
+  ]
+}

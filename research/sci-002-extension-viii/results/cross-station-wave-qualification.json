@@ -1,0 +1,61 @@
+{
+  "assignment": "SCI-002 Extension VIII",
+  "workstream": "cross-station, offshore observation and historical monitoring intelligence",
+  "maturity": "research-only descriptive qualification",
+  "camp_ellis": {
+    "parameter": "USGS 00065",
+    "statistic": "00011",
+    "native_reference": "gage height, ft above NAVD88",
+    "raw_records": 932430,
+    "unique_timestamps": 932420,
+    "overall_grid_coverage_fraction": 0.99966979,
+    "missing_six_minute_samples": 308,
+    "gaps_longer_than_six_minutes": 31,
+    "approved_records": 916935,
+    "provisional_records": 15495,
+    "qualifier_counts": {"NULL_OR_BLANK": 932370, "FORCEINTERPOLATION": 60},
+    "provisional_tail": "All provisional records are in the 2026 archive tail; they are not silently promoted to approved status.",
+    "largest_gap_note": "The largest outages occur in June 2024, with additional missing samples during January 13, 2024.",
+    "datum_policy": "No conversion to Portland MLLW; no absolute threshold transfer."
+  },
+  "exact_timestamp_relationships": {
+    "portland_records": 937688,
+    "exact_pairs": 932420,
+    "period_start_utc": "2016-04-21T15:48:00Z",
+    "period_end_utc": "2026-12-12T00:30:00Z",
+    "within_station_centering": "Each station was centered using its own median before relationship analysis.",
+    "portland_departure_vs_camp_centered_native": {"n": 932420, "pearson_r": 0.125854812, "spearman_rho": 0.12217749},
+    "portland_centered_observed_vs_camp_centered_native": {"n": 932420, "pearson_r": 0.998362178, "spearman_rho": 0.998262184},
+    "portland_departure_vs_camp_first_difference_native": {"n": 932419, "pearson_r": 0.017070305, "spearman_rho": 0.018993282},
+    "daily_mean_anomaly_pearson_r": 0.899458623,
+    "complete_day_mean_anomaly_pearson_r": 0.915313114,
+    "complete_day_maximum_anomaly_pearson_r": 0.43655728,
+    "interpretation": "The strong centered level relationship is consistent with shared low-frequency/tidal signal. Short-timescale Portland departure correlation is weak. These are descriptive relationships, not datum transfer, causation, forecast skill, or spatial flood validation."
+  },
+  "ndbc_44007_january_2024": {
+    "file": "NDBC_44007_202401_D6_v00.nc",
+    "bytes": 2257933,
+    "sha256": "b004d29b13a7c0e5df520730ea73e50b1674f410890d0e70fea9d57d00720c67",
+    "wave_records": 1485,
+    "expected_half_hour_records": 1488,
+    "missing_records": 3,
+    "qc_definitions": {"1": "pass", "2": "quality not evaluated", "3": "suspect or high interest", "4": "failed", "9": "missing"},
+    "full_month_qc": {
+      "significant_wave_height": {"pass": 1401, "suspect": 84, "failed": 0, "all_numeric_max_m": 6.981619835, "qc1_only_max_m": 3.595040083},
+      "peak_period": {"pass": 1428, "suspect": 53, "failed": 4, "all_numeric_max_s": 14.814800262, "qc1_only_max_s": 14.814800262},
+      "mean_zero_crossing_period": {"pass": 1485, "suspect": 0, "failed": 0},
+      "direction": {"pass": 1371, "suspect": 110, "failed": 4}
+    },
+    "storm_window_sensitivity": {
+      "2024-01-10": {"hs_all_numeric_max_m": 6.981619835, "hs_qc1_only_max_m": 3.507319927, "hs_pass": 10, "hs_suspect": 38},
+      "2024-01-13": {"hs_all_numeric_max_m": 6.640299797, "hs_qc1_only_max_m": 3.136509895, "hs_pass": 22, "hs_suspect": 25}
+    },
+    "interpretation": "QC-3 wave heights materially change storm maxima. A production policy must explicitly decide how suspect values are handled; no operational wave claim is made here."
+  },
+  "limitations": [
+    "Camp Ellis remains native NAVD88 and cannot be compared as an absolute level to Portland MLLW.",
+    "The USGS archive has provisional records concentrated in the 2026 tail.",
+    "NDBC is offshore context, not a local shoreline sensor.",
+    "Forecast identity mismatch remains unresolved; existing candidate comparisons are not forecast skill."
+  ]
+}

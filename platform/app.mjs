@@ -85,7 +85,16 @@ const state = {
   notification: { permission: 'default', serviceWorker: 'not_registered', install: 'manual', message: '' },
   notificationHistory: [],
   lkgKeys: [],
+  islandViewStreetAssetState: 'pending',
 };
+const ISLAND_VIEW_STREET_SOURCE = '9cf8348035369f4a9499f7f269b07186f9601614';
+const ISLAND_VIEW_STREET_ARTIFACTS = Object.freeze({
+  'ROAD-DERIVATIVE-IDENTITY-HANDOFF.md': { source_path: 'research/sci-002-full-backlog/results/continuation/roads/ROAD-DERIVATIVE-IDENTITY-HANDOFF.md', candidate_path: 'data/research/sci-002-full-backlog/results/continuation/roads/ROAD-DERIVATIVE-IDENTITY-HANDOFF.md', git_blob_sha: 'da5fa27a22ea64727bbd8e51400629a3a44c337c', bytes: 3580, sha256: '4b27369ffd4a366730edb3d98bd7bbe5da28d09bdccb85d0ab64680591483f48' },
+  'island-view-street-derivative-identity.json': { source_path: 'research/sci-002-full-backlog/results/continuation/roads/island-view-street-derivative-identity.json', candidate_path: 'data/research/sci-002-full-backlog/results/continuation/roads/island-view-street-derivative-identity.json', git_blob_sha: '4c61b70e219db0e1248aae8e1d48b113443881b9', bytes: 4893, sha256: '5ef074ca6387e4294e49263e957134be9f9a35d394321a8cd95ee889e9819936' },
+  'island-view-street-longitudinal-profile.csv': { source_path: 'research/sci-002-full-backlog/results/continuation/roads/island-view-street-longitudinal-profile.csv', candidate_path: 'data/research/sci-002-full-backlog/results/continuation/roads/island-view-street-longitudinal-profile.csv', git_blob_sha: 'eb3b8d83a46e4e41e2e3664308b3b7fc1e4b3ea3', bytes: 10377, sha256: '52c0b2c19411d41c1a6da8ffdd520e2f300ec08a41bdd8470124c268b015d1f4' },
+  'island-view-street-longitudinal-profile.png': { source_path: 'research/sci-002-full-backlog/results/continuation/roads/island-view-street-longitudinal-profile.png', candidate_path: 'data/research/sci-002-full-backlog/results/continuation/roads/island-view-street-longitudinal-profile.png', git_blob_sha: '279bf64b68859f5793264bb1187a1ae8e2e88dd4', bytes: 128032, sha256: '2527d57dc17002dfaa2c0910d9ac6443007e9ff34518b777d6b09386190a15b4' },
+  'island-view-street-verified-locations-map.png': { source_path: 'research/sci-002-full-backlog/results/continuation/roads/island-view-street-verified-locations-map.png', candidate_path: 'data/research/sci-002-full-backlog/results/continuation/roads/island-view-street-verified-locations-map.png', git_blob_sha: '097b2383f5bdd92e66b27aff3c451788c08e54ed', bytes: 109878, sha256: '68fa999a56f69e92cdfd3874d3fb023d7ab7fea0adbe959696547b48f7ab07de' },
+});
 const VIEWS = new Set(['signal', 'outlook', 'atlas', 'ledger', 'science', 'monitor']);
 
 function readStoredJson(key, fallback) {
@@ -134,6 +143,36 @@ function parseCsv(text = '') {
     const values = line.split(',');
     return Object.fromEntries(headers.map((header, index) => [header, values[index] ?? '']));
   });
+}
+function islandViewStreetValidation(identity, profileText) {
+  if (!identity || typeof identity !== 'object') return { ok: false, reason: 'consumer is missing' };
+  if (identity.source_commit !== ISLAND_VIEW_STREET_SOURCE || identity.production_eligible !== false || identity.operational_use !== 'disabled') return { ok: false, reason: 'source or production gate is unverified' };
+  const road = identity.road;
+  if (!road || road.name !== 'Island View Street' || road.e911_objectid !== 103539 || road.crs !== 'EPSG:26919' || road.vertical_reference !== 'NAVD88 with project Geoid18 context; no datum conversion' || road.chainage_direction !== 'northwest_to_southeast' || road.valid_profile_sample_count !== 115) return { ok: false, reason: 'road, CRS, vertical datum or profile contract is invalid' };
+  const roles = identity.measurement_roles || {};
+  if (roles.native_raster_minimum !== 'native 1 m raster centerline sample; terrain-centerline candidate' || roles.published_low_point_derivative !== 'producer-published terrain derivative at the E911 alignment') return { ok: false, reason: 'measurement roles are invalid' };
+  const artifacts = identity.producer_artifacts || {};
+  if (Object.keys(artifacts).sort().join('|') !== Object.keys(ISLAND_VIEW_STREET_ARTIFACTS).sort().join('|')) return { ok: false, reason: 'artifact set is incomplete' };
+  for (const [name, expected] of Object.entries(ISLAND_VIEW_STREET_ARTIFACTS)) {
+    const actual = artifacts[name];
+    if (!actual || actual.source_path !== expected.source_path || actual.candidate_path !== expected.candidate_path || actual.git_blob_sha !== expected.git_blob_sha || actual.bytes !== expected.bytes || actual.sha256 !== expected.sha256) return { ok: false, reason: `artifact pin is invalid: ${name}` };
+  }
+  const rows = parseCsv(profileText);
+  if (rows.length !== 115) return { ok: false, reason: 'profile row count is invalid' };
+  const required = ['chainage_from_northwest_m', 'elevation_m_navd88', 'elevation_ft_navd88', 'sample_x_epsg26919', 'sample_y_epsg26919', 'sample_role'];
+  if (!required.every(key => Object.prototype.hasOwnProperty.call(rows[0] || {}, key))) return { ok: false, reason: 'profile columns are malformed' };
+  const numericRows = rows.map(row => ({ ...row, chainage: Number(row.chainage_from_northwest_m), elevation: Number(row.elevation_m_navd88), x: Number(row.sample_x_epsg26919), y: Number(row.sample_y_epsg26919) }));
+  if (numericRows.some(row => !Number.isFinite(row.chainage) || !Number.isFinite(row.elevation) || !Number.isFinite(row.x) || !Number.isFinite(row.y) || !row.sample_role)) return { ok: false, reason: 'profile contains malformed values' };
+  if (numericRows[0].chainage !== 0 || !numericRows.every((row, index) => index === 0 || row.chainage > numericRows[index - 1].chainage) || Math.abs(numericRows.at(-1).chainage - 113.472934929) > 0.000001) return { ok: false, reason: 'profile direction or chainage is invalid' };
+  const measurements = identity.verified_measurements || {};
+  const native = numericRows.find(row => row.sample_role === 'native_raster_minimum');
+  const published = numericRows.find(row => row.sample_role === 'published_low_point_derivative');
+  if (!native || !published || native.x === published.x && native.y === published.y) return { ok: false, reason: 'measurement roles or distinct points are invalid' };
+  const nativeCoordinate = measurements.native_raster_minimum_sample_coordinate_epsg26919 || [];
+  const publishedCoordinate = measurements.published_derivative_coordinate_epsg26919 || [];
+  if (nativeCoordinate.length !== 2 || publishedCoordinate.length !== 2 || Math.abs(native.x - nativeCoordinate[0]) > 0.000001 || Math.abs(native.y - nativeCoordinate[1]) > 0.000001 || Math.abs(published.x - publishedCoordinate[0]) > 0.000001 || Math.abs(published.y - publishedCoordinate[1]) > 0.000001) return { ok: false, reason: 'profile coordinates do not match the pinned roles' };
+  if (measurements.source_code !== 2 || measurements.source_name !== 'NOAA_2022_2023' || Math.abs(Math.hypot(native.x - published.x, native.y - published.y) - Number(identity.recomputed_distances_m?.centerline_sample_to_published_point)) > 0.001) return { ok: false, reason: 'source or derived distance semantics are invalid' };
+  return { ok: true, rows, artifacts };
 }
 function extensionViiiRows() { return parseCsv(state.data.sci002ExtensionVIIIEvents); }
 function extensionViiiSeverity(row) {
@@ -253,6 +292,15 @@ async function loadData() {
     const cached = await restoreLastKnownGood();
     if (cached?.product === PRODUCT && cached.data) Object.entries(cached.data).forEach(([key, value]) => { if (state.failures[key]) { state.data[key] = value; state.lkgKeys.push(key); delete state.failures[key]; } });
   }
+  const islandValidation = islandViewStreetValidation(state.data.islandViewStreetIdentity, state.data.islandViewStreetProfile);
+  if (!islandValidation.ok || state.failures.islandViewStreetIdentity || state.failures.islandViewStreetProfile) {
+    state.failures.islandViewStreetIdentity = islandValidation.reason || state.failures.islandViewStreetIdentity || 'Island View Street dataset is unverified';
+    delete state.data.islandViewStreetIdentity;
+    delete state.data.islandViewStreetProfile;
+    state.islandViewStreetAssetState = 'invalid';
+  } else {
+    state.islandViewStreetAssetState = 'pending';
+  }
 }
 
 function setPublicationStatus() {
@@ -348,19 +396,24 @@ function roadQcPanel() {
 
 function islandViewStreetPanel() {
   const identity = state.data.islandViewStreetIdentity;
-  const rows = parseCsv(state.data.islandViewStreetProfile || '');
+  const validation = islandViewStreetValidation(identity, state.data.islandViewStreetProfile || '');
+  if (!validation.ok || state.islandViewStreetAssetState === 'invalid') {
+    return `<section class="panel island-view-street-panel" data-island-status="unavailable"><div class="empty-state"><strong>Island View Street derivative unavailable</strong><span>${esc(validation.reason || state.failures.islandViewStreetIdentity || 'The local image evidence did not verify; no road interpretation is shown.')}</span></div></section>`;
+  }
+  const rows = validation.rows;
   const road = identity?.road;
   const measurements = identity?.verified_measurements;
-  const artifacts = identity?.producer_artifacts || {};
-  if (!identity || !road || !measurements || rows.length !== Number(road.valid_profile_sample_count)) {
-    return '<section class="panel island-view-street-panel"><div class="empty-state"><strong>Island View Street derivative unavailable</strong><span>The compact identity or its 115-row profile is missing or malformed; no road interpretation is shown.</span></div></section>';
+  const artifacts = validation.artifacts;
+  const imagePath = name => `./${artifacts[name].candidate_path}`;
+  const imageTags = `<figure><img data-island-view-asset="verified-locations-map" src="${esc(imagePath('island-view-street-verified-locations-map.png'))}" alt="Verified Island View Street locations map showing the native raster minimum near the northwest end and the published low-point derivative near the southeast end of E911 OBJECTID 103539." loading="eager"><figcaption>Verified locations · same E911 road, opposite end-adjacent samples.</figcaption></figure><figure><img data-island-view-asset="longitudinal-profile" src="${esc(imagePath('island-view-street-longitudinal-profile.png'))}" alt="Island View Street longitudinal terrain profile from northwest to southeast with 115 monotonic one-metre samples and the native minimum and published derivative marked." loading="eager"><figcaption>Longitudinal profile · native NAVD88 terrain derivative.</figcaption></figure>`;
+  if (state.islandViewStreetAssetState !== 'verified') {
+    return `<section class="panel island-view-street-panel" data-island-status="pending"><div class="empty-state"><strong>Island View Street evidence is verifying locally</strong><span>Both pinned PNG artifacts must load and decode before measurements are rendered. Invalid or unavailable image evidence stays unavailable.</span></div><div class="island-view-street-assets island-view-street-assets--verification" aria-label="Local image verification">${imageTags}</div></section>`;
   }
-  const imagePath = name => artifacts[name]?.candidate_path ? `./${artifacts[name].candidate_path}` : '';
   const tableRows = [
     ['Native raster minimum', measurements.native_raster_minimum_m_navd88, measurements.native_raster_minimum_ft_navd88, measurements.native_raster_minimum_sample_coordinate_epsg26919, measurements.native_raster_minimum_chainage_from_northwest_m, measurements.native_raster_minimum_chainage_from_southeast_m, 'native 1 m raster centerline sample; not a pavement measurement'],
     ['Published low-point derivative', measurements.published_derivative_m_navd88, measurements.published_derivative_ft_navd88, measurements.published_derivative_coordinate_epsg26919, measurements.published_derivative_chainage_from_northwest_m, measurements.published_derivative_chainage_from_southeast_m, 'producer-published terrain derivative on the E911 alignment'],
   ];
-  return `<section class="panel island-view-street-panel">${panelHeading('Island View Street · research only', 'Derivative identity detail', badge('Operational use disabled', 'research'))}<p class="panel-lede"><strong>Island View Street</strong> · E911 OBJECTID ${esc(road.e911_objectid)} · ${esc(road.crs)}. The 0.17 m difference is preserved as two end-adjacent samples on one road, with the producer's northwest-to-southeast chainage direction intact.</p><div class="ledger-summary"><div><span>Profile</span><strong>${Number(road.valid_profile_sample_count).toLocaleString()} rows</strong><small>Monotonic NW chainage · 0 to ${number(rows.at(-1)?.chainage_from_northwest_m, 3)} m</small></div><div><span>Native minimum</span><strong>${number(measurements.native_raster_minimum_m_navd88, 3)} m</strong><small>${number(measurements.native_raster_minimum_ft_navd88, 3)} ft NAVD88 · sample role</small></div><div><span>Published derivative</span><strong>${number(measurements.published_derivative_m_navd88, 3)} m</strong><small>${number(measurements.published_derivative_ft_navd88, 3)} ft NAVD88 · producer role</small></div><div><span>Selection gate</span><strong>Pavement open</strong><small>Bare-earth terrain only · no datum conversion</small></div></div><div class="island-view-street-assets"><figure><img src="${esc(imagePath('island-view-street-verified-locations-map.png'))}" alt="Verified Island View Street locations map showing the native raster minimum near the northwest end and the published low-point derivative near the southeast end of E911 OBJECTID 103539." loading="lazy"><figcaption>Verified locations · same E911 road, opposite end-adjacent samples.</figcaption></figure><figure><img src="${esc(imagePath('island-view-street-longitudinal-profile.png'))}" alt="Island View Street longitudinal terrain profile from northwest to southeast with 115 monotonic one-metre samples and the native minimum and published derivative marked." loading="lazy"><figcaption>Longitudinal profile · native NAVD88 terrain derivative.</figcaption></figure></div><div class="data-table"><table><caption>Island View Street verified measurements · EPSG:26919 / NAVD88</caption><thead><tr><th>Measurement role</th><th>Elevation</th><th>Coordinate (m)</th><th>Chainage NW / SE (m)</th><th>Interpretation</th></tr></thead><tbody>${tableRows.map(row => `<tr><th scope="row">${esc(row[0])}</th><td>${number(row[1], 9)} m<br><small>${number(row[2], 6)} ft NAVD88</small></td><td>${row[3].map(value => Number(value).toFixed(6)).join(', ')}</td><td>${number(row[4], 9)} / ${number(row[5], 9)}</td><td>${esc(row[6])}</td></tr>`).join('')}</tbody></table></div><p class="limitation">Cell center → published point: ${number(identity.recomputed_distances_m.cell_center_to_published_point, 6)} m. Centerline sample → published point: ${number(identity.recomputed_distances_m.centerline_sample_to_published_point, 6)} m. The ~0.177 m cell-to-alignment offset and ~0.190 m sample-to-cell distance are distinct geometry facts. This is not pavement, curb, drainage, survey, flood, damage, closure, routing, safety or forecast evidence.</p></section>`;
+  return `<section class="panel island-view-street-panel" data-island-status="verified">${panelHeading('Island View Street · research only', 'Derivative identity detail', badge('Operational use disabled', 'research'))}<p class="panel-lede"><strong>Island View Street</strong> · E911 OBJECTID ${esc(road.e911_objectid)} · ${esc(road.crs)}. The 0.17 m difference is preserved as two end-adjacent samples on one road, with the producer's northwest-to-southeast chainage direction intact.</p><div class="ledger-summary"><div><span>Profile</span><strong>${Number(road.valid_profile_sample_count).toLocaleString()} rows</strong><small>Monotonic NW chainage · 0 to ${number(rows.at(-1)?.chainage_from_northwest_m, 3)} m</small></div><div><span>Native minimum</span><strong>${number(measurements.native_raster_minimum_m_navd88, 3)} m</strong><small>${number(measurements.native_raster_minimum_ft_navd88, 3)} ft NAVD88 · sample role</small></div><div><span>Published derivative</span><strong>${number(measurements.published_derivative_m_navd88, 3)} m</strong><small>${number(measurements.published_derivative_ft_navd88, 3)} ft NAVD88 · producer role</small></div><div><span>Selection gate</span><strong>Pavement open</strong><small>Bare-earth terrain only · no datum conversion</small></div></div><div class="island-view-street-assets">${imageTags}</div><div class="data-table"><table><caption>Island View Street verified measurements · EPSG:26919 / NAVD88</caption><thead><tr><th>Measurement role</th><th>Elevation</th><th>Coordinate (m)</th><th>Chainage NW / SE (m)</th><th>Interpretation</th></tr></thead><tbody>${tableRows.map(row => `<tr><th scope="row">${esc(row[0])}</th><td>${number(row[1], 9)} m<br><small>${number(row[2], 6)} ft NAVD88</small></td><td>${row[3].map(value => Number(value).toFixed(6)).join(', ')}</td><td>${number(row[4], 9)} / ${number(row[5], 9)}</td><td>${esc(row[6])}</td></tr>`).join('')}</tbody></table></div><p class="limitation">Cell center → published point: ${number(identity.recomputed_distances_m.cell_center_to_published_point, 6)} m. Centerline sample → published point: ${number(identity.recomputed_distances_m.centerline_sample_to_published_point, 6)} m. The ~0.177 m cell-to-alignment offset and ~0.190 m sample-to-cell distance are distinct geometry facts. This is not pavement, curb, drainage, survey, flood, damage, closure, routing, safety or forecast evidence.</p></section>`;
 }
 
 function extensionIvPanel() {
@@ -511,8 +564,18 @@ function monitorView() {
 function renderView() {
   if (!VIEWS.has(state.view)) state.view = 'signal';
   $('#viewRoot').innerHTML = state.view === 'signal' ? signalView() : state.view === 'outlook' ? outlookView() : state.view === 'atlas' ? atlasView() : state.view === 'ledger' ? ledgerView() : state.view === 'science' ? scienceView() : monitorView();
+  wireIslandViewStreetImages();
   renderNavigation();
   if (state.view === 'atlas' && !state.mapFailed) requestAnimationFrame(initMap);
+}
+
+function wireIslandViewStreetImages() {
+  if (state.islandViewStreetAssetState !== 'pending') return;
+  document.querySelectorAll('[data-island-view-asset]').forEach(image => {
+    image.addEventListener('load', verifyIslandViewStreetImage, { once: true });
+    image.addEventListener('error', verifyIslandViewStreetImage, { once: true });
+    if (image.complete) verifyIslandViewStreetImage({ target: image, type: image.naturalWidth > 0 ? 'load' : 'error' });
+  });
 }
 
 function initMap() {
@@ -604,6 +667,29 @@ document.addEventListener('input', event => {
   const search = event.target.closest('[data-extension-viii-search]');
   if (search) { state.extensionViiiQuery = search.value; renderView(); const input = $('#extensionViiiSearch'); if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); } }
 });
+
+function verifyIslandViewStreetImage(event) {
+  if (state.islandViewStreetAssetState !== 'pending') return;
+  const image = event.target;
+  if (!(image instanceof HTMLImageElement) || !image.matches('[data-island-view-asset]')) return;
+  const fail = () => {
+    state.islandViewStreetAssetState = 'invalid';
+    renderView();
+  };
+  const complete = () => {
+    if (!image.naturalWidth || !image.naturalHeight) return fail();
+    const images = [...document.querySelectorAll('[data-island-view-asset]')];
+    if (images.length === 2 && images.every(item => item.complete && item.naturalWidth > 0 && item.naturalHeight > 0)) {
+      state.islandViewStreetAssetState = 'verified';
+      renderView();
+    }
+  };
+  if (event.type === 'error') return fail();
+  if (typeof image.decode === 'function') image.decode().then(complete).catch(fail);
+  else complete();
+}
+window.addEventListener('load', verifyIslandViewStreetImage, true);
+window.addEventListener('error', verifyIslandViewStreetImage, true);
 
 window.addEventListener('hashchange', () => { state.view = routeState().view; renderView(); });
 

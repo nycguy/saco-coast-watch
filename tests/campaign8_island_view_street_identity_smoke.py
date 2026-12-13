@@ -22,8 +22,8 @@ def main() -> int:
             page = browser.new_page(viewport={"width": width, "height": 1000})
             page.goto(args.base_url + "?view=atlas", wait_until="networkidle", timeout=45000)
             page.get_by_role("button", name="Test map fallback").click()
-            panel = page.locator(".island-view-street-panel")
-            assert panel.is_visible()
+            panel = page.locator('.island-view-street-panel[data-island-status="verified"]')
+            panel.wait_for(state="visible", timeout=15000)
             text = panel.inner_text()
             assert "Island View Street" in text
             assert "E911 OBJECTID 103539" in text
@@ -33,6 +33,11 @@ def main() -> int:
             assert "3.710000038 m" in text
             assert "Operational use disabled" in text
             assert "pavement" in text.lower()
+            images = page.locator('img[data-island-view-asset]')
+            assert images.count() == 2
+            images.evaluate_all("imgs => Promise.all(imgs.map(img => img.decode()))")
+            image_state = images.evaluate_all("imgs => imgs.map(img => ({complete: img.complete, width: img.naturalWidth, height: img.naturalHeight}))")
+            assert all(item["complete"] and item["width"] > 0 and item["height"] > 0 for item in image_state)
             assert page.locator('img[alt*="Island View Street locations map"]').count() == 1
             assert page.locator('img[alt*="longitudinal terrain profile"]').count() == 1
             assert page.locator(".island-view-street-panel table").count() == 1

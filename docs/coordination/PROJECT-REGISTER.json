@@ -1266,9 +1266,9 @@
         "EXPOSURE-001"
       ],
       "assignment_ref": "ops/project-coordination",
-      "evidence": "research/sci-002-extension-vi/SCI-002-EXTENSION-VI-REPORT.md",
-      "next": "Resume Extension VII: quantitative historical storm atlas, AOI network and infrastructure analysis, monitoring time-series qualification, terrain/numerical uncertainty and targeted external evidence closure. Publish incremental tested research-only products; no production.",
-      "observed_head": "1878e165295329eb4cfe5d2567b1bd14fd0f0889",
+      "evidence": "research/sci-002-extension-vii/SCI-002-EXTENSION-VII-REPORT.md",
+      "next": "Continue remaining open Extension VII gates only where new authorized evidence becomes available: bathymetry/datum, spatial validation, source permissions, authorized building geometry recovery and forecast cohorts. No production.",
+      "observed_head": "53de6e622415fa63e7f90763d70ce465719b86b5",
       "published_evidence": [
         "docs/parallel-campaigns/SCI-002-ASSIGNMENT-STATUS.json",
         "docs/parallel-campaigns/SCI-002-SOURCE-INVENTORY.json",
@@ -1321,7 +1321,20 @@
         "research/sci-002-extension-v/results/targeted-science-qualification.json",
         "research/sci-002-extension-v/results/source-manifest.json",
         "research/sci-002-extension-v/ENG-009-HANDOFF.md",
-        "research/sci-002-extension-v/results/ENG-009-extension-v-handoff.json"
+        "research/sci-002-extension-v/results/ENG-009-extension-v-handoff.json",
+        "research/sci-002-extension-vii/README.md",
+        "research/sci-002-extension-vii/SCI-002-EXTENSION-VII-REPORT.md",
+        "research/sci-002-extension-vii/ENG-009-HANDOFF.md",
+        "research/sci-002-extension-vii/results/historical-event-atlas.json",
+        "research/sci-002-extension-vii/results/monitoring-history-qualification.json",
+        "research/sci-002-extension-vii/results/aoi-network-and-building-sensitivity.json",
+        "research/sci-002-extension-vii/results/terrain-uncertainty-and-validation.json",
+        "research/sci-002-extension-vii/results/source-manifest.json",
+        "research/sci-002-extension-vii/results/scientific-gate-matrix.json",
+        "research/sci-002-extension-vii/scripts/event_atlas.py",
+        "research/sci-002-extension-vii/scripts/monitoring_qualification.py",
+        "research/sci-002-extension-vii/scripts/aoi_network_sensitivity.py",
+        "research/sci-002-extension-vii/tests/test_extension_vii.py"
       ],
       "results": {
         "actual_branch_heads_reconciled": true,
@@ -1615,6 +1628,76 @@
             "bound_handoff_checkpoint": "2daf200486ed6dd52ad6907f8de45906d4459d95"
           },
           "handoff_checkpoint": "d183cbcfcfad3d5d9f7d2c76907517ddf0193134"
+        },
+        "extension_vii": {
+          "status": "checkpoint_completed_partial_scope",
+          "source_branch": "research/coastal-science-campaign-2",
+          "checkpoint": "53de6e622415fa63e7f90763d70ce465719b86b5",
+          "report": "research/sci-002-extension-vii/SCI-002-EXTENSION-VII-REPORT.md",
+          "handoff": "research/sci-002-extension-vii/ENG-009-HANDOFF.md",
+          "workstreams": {
+            "A": {
+              "status": "quantified_historical_atlas",
+              "portland_threshold_episodes_reconciled": 98,
+              "portland_72h_clusters_reconciled": 54,
+              "fixed_windows": 6,
+              "portland_datum": "MLLW",
+              "camp_ellis_datum": "native NAVD88",
+              "production_eligible": false
+            },
+            "B": {
+              "status": "qualified_static_topology_sensitivity",
+              "road_source_features": 78,
+              "aoi_clipped_segments": 76,
+              "named_roads": 30,
+              "noded_pieces": 238,
+              "noded_nodes": 224,
+              "building_footprints_exact_aoi": 361,
+              "building_area_m2": 52084.82,
+              "production_eligible": false
+            },
+            "C": {
+              "status": "monitoring_history_qualified_forecast_gate_open",
+              "ndbc_wave_file_records": 1485,
+              "forecast_runs": 2,
+              "observations": 139,
+              "candidate_pairs": 278,
+              "eligible_pairs": 0,
+              "production_eligible": false
+            },
+            "D": {
+              "status": "terrain_uncertainty_quantified_dynamic_model_blocked",
+              "mgs_records": 417175,
+              "mgs_structural_qc": "passed",
+              "private_native_surface": "1m EPSG:26919 source-precedence surface",
+              "production_eligible": false
+            },
+            "E": {
+              "status": "gate_matrix_reconciled_no_correspondence",
+              "closed_or_strengthened": 6,
+              "open_or_blocked": 8,
+              "production_eligible": false
+            }
+          },
+          "tests": "3 Extension VII deterministic tests passed; Python compilation, JSON parsing and git diff check passed",
+          "production_state_changed": false,
+          "external_correspondence_sent": 0,
+          "zero_recurring_cost": true,
+          "open_gates": [
+            "Continuous local bathymetry and common vertical control",
+            "Camp Ellis sensor-zero continuity",
+            "Independent spatial HWM/closure validation",
+            "Forecast skill cohort",
+            "Source-specific redistribution and derivative-use permissions",
+            "Authorized recovery of original building footprint geometry for scenario unions",
+            "Wave/runup validation and dynamic modeling"
+          ],
+          "consumer_restrictions": [
+            "Use compact products for research review and adapter testing only",
+            "Preserve native NAVD88, Mean Low Water wording, MLLW thresholds and unknown-versus-zero semantics",
+            "Do not infer flood extent, closure, damage, pavement elevation, forecast skill or operational safety",
+            "Do not modify production, deployment order, notifications or recurring services"
+          ]
         }
       },
       "blockers": [
@@ -1744,7 +1827,7 @@
         "candidate_id": "sacocast-campaign8-f0ea6cf4d008",
         "candidate_qualification": "passed",
         "artifact_dataset_count": 58,
-      "python_tests": 386,
+        "python_tests": 386,
         "node_worker_tests": 273,
         "candidate_source_tree": "clean; builder rejects dirty source trees",
         "roadway_qc_consumer": "145/145 exact composite matches; 0 missing; NOAA source code 2 for all; Eagle/Island values retained; terrain-centerline/near-intersection/pavement-survey semantics explicit; operational use disabled",
@@ -1771,9 +1854,9 @@
         },
         "browser_smoke": "integrated Extension V/VI panel, research gallery and roadway QC passed at 390/1440 CSS px with Chromium 156; map-failure fallback passed with tiles aborted",
         "pwa_notification": "validity-window enforcement added; 273 full Node/Worker tests passed; manifest/scope/icons, standalone gate, accessibility, fail-closed eligibility, payload compatibility and migration/rollback mocks qualified; NOTIFY-004/005 remain open",
-      "full_validator": "386 Python and 273 Node/Worker tests, syntax, artifact and deterministic stages passed; explicit-browser accessible map fallback passed; isolated legacy harness reached real map assertions with 18 tiles requested, 0 loaded, blankFraction 0.9871, controls and 5 camera markers present",
+        "full_validator": "386 Python and 273 Node/Worker tests, syntax, artifact and deterministic stages passed; explicit-browser accessible map fallback passed; isolated legacy harness reached real map assertions with 18 tiles requested, 0 loaded, blankFraction 0.9871, controls and 5 camera markers present",
         "https_review": "configured exact Cloud owner preview still ERR_TUNNEL_CONNECTION_FAILED; candidate locally assembled and verified; owner access not independently verified",
-      "ops_fcst": "OPS-001 read-only evidence at 43a86e1 recorded 72.5 hours, 435/435 healthy slots, 0 missing/unhealthy, 100% observed delivery, 442 successful/2 failed/1 in-progress workflow conclusions and 432 successful-run slots; both failures were optional webcam apt HTTP 403; FCST-002 2 forecasts, 139 observations, 278 comparisons, 0 eligible pairs; no provisioning",
+        "ops_fcst": "OPS-001 read-only evidence at 43a86e1 recorded 72.5 hours, 435/435 healthy slots, 0 missing/unhealthy, 100% observed delivery, 442 successful/2 failed/1 in-progress workflow conclusions and 432 successful-run slots; both failures were optional webcam apt HTTP 403; FCST-002 2 forecasts, 139 observations, 278 comparisons, 0 eligible pairs; no provisioning",
         "physical_safari": false,
         "production_state_changed": false,
         "recurring_cost_added": false,
@@ -1822,9 +1905,28 @@
           "handoff_ref_warning": "The compact Extension VI products are consumed from actual branch head 45a5c8ff996d06f0812d30bbb1289a67d60d1dec; the handoff text declares older 2daf200486ed6dd52ad6907f8de45906d4459d95. Preserve native datum wording and source-specific permissions; SCI-002 metadata correction remains open."
         },
         "integration_pending_checkpoint": {
-        "implementation_commit": "eaf18e50d98eac292455f5e6cdfff6eca3ff83c1",
-        "test_commit": "06699ce2b8015a99b705fd52b53bbb05c7850c1f",
-        "qualification": "Completed: candidate 58-dataset qualifier passed; 386 Python and 273 Node/Worker tests passed; integrated Extension V/VI, research and roadway browser smoke passed at 390/1440 CSS px; optional webcam failure isolation regressions passed."
+          "implementation_commit": "eaf18e50d98eac292455f5e6cdfff6eca3ff83c1",
+          "test_commit": "06699ce2b8015a99b705fd52b53bbb05c7850c1f",
+          "qualification": "Completed: candidate 58-dataset qualifier passed; 386 Python and 273 Node/Worker tests passed; integrated Extension V/VI, research and roadway browser smoke passed at 390/1440 CSS px; optional webcam failure isolation regressions passed."
+        },
+        "science_extension_vii": {
+          "status": "available_for_consumer_review_research_only",
+          "source_branch": "research/coastal-science-campaign-2",
+          "source_checkpoint": "53de6e622415fa63e7f90763d70ce465719b86b5",
+          "report": "research/sci-002-extension-vii/SCI-002-EXTENSION-VII-REPORT.md",
+          "handoff": "research/sci-002-extension-vii/ENG-009-HANDOFF.md",
+          "products": [
+            "research/sci-002-extension-vii/results/historical-event-atlas.json",
+            "research/sci-002-extension-vii/results/monitoring-history-qualification.json",
+            "research/sci-002-extension-vii/results/aoi-network-and-building-sensitivity.json",
+            "research/sci-002-extension-vii/results/terrain-uncertainty-and-validation.json",
+            "research/sci-002-extension-vii/results/scientific-gate-matrix.json",
+            "research/sci-002-extension-vii/results/source-manifest.json"
+          ],
+          "tests": "3 deterministic tests, Python compile, JSON parsing and diff check passed",
+          "production_eligible": false,
+          "restrictions": "research-only; preserve native reference frames; no raw restricted data; no closure/flood/damage/forecast-skill inference",
+          "open_gates": "bathymetry, sensor zero, spatial validation, building geometry rights, forecast cohort, source permissions and dynamic modeling"
         }
       },
       "execution_note": "ENG-009 consumed and independently qualified corrected Extension V and actual-head Extension VI compact consumers; source metadata discrepancy, scientific maturity, OPS owner review, HTTPS/device acceptance and production authorization remain separate.",
@@ -1848,8 +1950,8 @@
         "total_active_execution_hours_max": 12
       },
       "continuation_dispatch": {
-      "status": "owner_review_ready_engineering_qualified",
-      "baseline": "06699ce2b8015a99b705fd52b53bbb05c7850c1f",
+        "status": "owner_review_ready_engineering_qualified",
+        "baseline": "06699ce2b8015a99b705fd52b53bbb05c7850c1f",
         "total_active_execution_hours_max": 12,
         "priority": "Owner review of qualified candidate, OPS failures and HTTPS/device gates; no deployment"
       }

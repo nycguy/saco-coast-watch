@@ -24,6 +24,8 @@ class Campaign8CandidateTests(unittest.TestCase):
             self.assertEqual(candidate["campaign"], "VIII")
             self.assertEqual(candidate["science_extension_checkpoint"], "c15348a97ae20ce9b26c8fe467e16b3ea2401650")
             self.assertEqual(candidate["science_external_evidence_extension_checkpoint"], "f02e334bbae8f89fb2efc24770a8b8f9ab0b78e6")
+            self.assertEqual(candidate["science_extension_viii_checkpoint"], "7406a92a184c76f938e70476ee16dcbd0541d2be")
+            self.assertEqual(candidate["science_extension_viii_status"], "qualified_research_only_archive_catalogue_and_spatial_consumer")
             self.assertEqual(candidate["roadway_qc_handoff_checkpoint"], "3b171b69d7a2b136b3c35e31d8403ce78c054f6d")
             self.assertEqual(candidate["gis_manifest"]["artifact_count"], 27)
             self.assertEqual(candidate["gis_manifest"]["total_bytes"], 25445058)

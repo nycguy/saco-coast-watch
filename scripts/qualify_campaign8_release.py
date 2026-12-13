@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import csv
+import hashlib
 import json
 import re
 import sys
@@ -30,7 +32,7 @@ def qualify(root: Path, review_url: str | None = None) -> dict:
     candidate_path = root / "data/review-candidate.json"
     candidate = json.loads(candidate_path.read_text(encoding="utf-8")) if candidate_path.is_file() else {}
     publication = json.loads((root / "data/publication-manifest.json").read_text(encoding="utf-8")) if (root / "data/publication-manifest.json").is_file() else {}
-    required = ("research.html", "research.css", "research.mjs", "data/research/sci-002/sci-002-integration.json", "data/research/sci-002/sci-002-point-cloud-fixture.json", "data/research/sci-002-extension-iv/pavement-ground-consumer.json", "data/research/sci-002-extension-v/consumer.json", "data/research/sci-002-extension-vi/consumer.json", "data/research/gis-005/aoi-lineage.json", "data/research/gis-005/road-elevation-qc.json", "data/research/gis-005/road-low-points.geojson")
+    required = ("research.html", "research.css", "research.mjs", "data/research/sci-002/sci-002-integration.json", "data/research/sci-002/sci-002-point-cloud-fixture.json", "data/research/sci-002-extension-iv/pavement-ground-consumer.json", "data/research/sci-002-extension-v/consumer.json", "data/research/sci-002-extension-vi/consumer.json", "data/research/sci-002-extension-viii/consumer.json", "data/research/gis-005/aoi-lineage.json", "data/research/gis-005/road-elevation-qc.json", "data/research/gis-005/road-low-points.geojson")
     for relative in required:
         if not (root / relative).is_file(): failures.append(f"missing Campaign VIII artifact: {relative}")
     if candidate.get("task") != "ENG-009" or candidate.get("campaign") != "VIII": failures.append("candidate task/campaign identity is not ENG-009/Campaign VIII")
@@ -45,6 +47,8 @@ def qualify(root: Path, review_url: str | None = None) -> dict:
     if candidate.get("science_extension_vi_source_checkpoint") != "45a5c8ff996d06f0812d30bbb1289a67d60d1dec": failures.append("SCI-002 Extension VI source checkpoint is not pinned")
     if candidate.get("science_extension_vi_handoff_declared_checkpoint") != "2daf200486ed6dd52ad6907f8de45906d4459d95": failures.append("SCI-002 Extension VI declared handoff is not preserved")
     if candidate.get("science_extension_vi_status") != "research_only_compact_products_verified_at_branch_head": failures.append("SCI-002 Extension VI status is not qualified")
+    if candidate.get("science_extension_viii_checkpoint") != "7406a92a184c76f938e70476ee16dcbd0541d2be": failures.append("SCI-002 Extension VIII checkpoint is not pinned")
+    if candidate.get("science_extension_viii_status") != "qualified_research_only_archive_catalogue_and_spatial_consumer": failures.append("SCI-002 Extension VIII status is not qualified")
     if candidate.get("roadway_qc_handoff_checkpoint") != "3b171b69d7a2b136b3c35e31d8403ce78c054f6d": failures.append("roadway QC handoff checkpoint is not pinned")
     gis_manifest = candidate.get("gis_manifest") or {}
     if gis_manifest.get("artifact_count") != 27 or gis_manifest.get("total_bytes") != 25445058 or gis_manifest.get("status") != "verified_compact_research_derivatives": failures.append("GIS-005 compact manifest is not qualified")
@@ -63,6 +67,25 @@ def qualify(root: Path, review_url: str | None = None) -> dict:
         validate_extension_iv(root)
     except (OSError, ValueError) as error:
         failures.append(f"SCI-002 Extension IV consumer validation failed: {error}")
+    extension_viii = root / "data/research/sci-002-extension-viii/consumer.json"
+    if extension_viii.is_file():
+        try:
+            consumer = json.loads(extension_viii.read_text(encoding="utf-8"))
+            if consumer.get("source_checkpoint") != "7406a92a184c76f938e70476ee16dcbd0541d2be": failures.append("Extension VIII consumer source checkpoint is not exact")
+            if consumer.get("production_eligible") is not False: failures.append("Extension VIII consumer is not research-only")
+            if "no_flood_extent_closure_damage_or_safety_claim" not in consumer.get("restrictions", []): failures.append("Extension VIII spatial restriction is missing")
+            for relative, expected in (consumer.get("producer_artifacts") or {}).items():
+                path = root / "data/research/sci-002-extension-viii" / relative
+                if not path.is_file():
+                    failures.append(f"missing Extension VIII product: {relative}")
+                    continue
+                if path.stat().st_size != expected.get("bytes") or hashlib.sha256(path.read_bytes()).hexdigest() != expected.get("sha256"):
+                    failures.append(f"Extension VIII product hash/size mismatch: {relative}")
+            catalog = root / "data/research/sci-002-extension-viii/results/archive-wide-event-catalog.csv"
+            with catalog.open(newline="", encoding="utf-8") as handle:
+                if len(list(csv.DictReader(handle))) != 98: failures.append("Extension VIII catalogue does not contain 98 episodes")
+        except (OSError, ValueError, KeyError) as error:
+            failures.append(f"SCI-002 Extension VIII consumer validation failed: {error}")
     legacy = candidate.get("legacy_routes_preserved", [])
     if "../index.html" not in legacy or "../eastcast/index.html" not in legacy: failures.append("legacy root and EastCast routes are not recorded as preserved")
     emitted = "\n".join(path.read_text(encoding="utf-8", errors="ignore") for path in root.rglob("*") if path.is_file() and path.suffix.lower() in {".html", ".js", ".mjs", ".json", ".css"})

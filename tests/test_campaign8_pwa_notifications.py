@@ -102,8 +102,8 @@ class Campaign8PwaNotificationQualificationTests(unittest.TestCase):
             """
             import assert from 'node:assert/strict';
             import { DEFAULT_EVENT_NOTIFICATION_PREFERENCES } from './js/push-subscriptions.mjs';
-            assert.deepEqual(DEFAULT_EVENT_NOTIFICATION_PREFERENCES.quietHours,{enabled:true,start:'22:00',end:'07:00',timezone:'America/New_York'});
-            assert.equal(DEFAULT_EVENT_NOTIFICATION_PREFERENCES.criticalHazardsOverrideQuietHours,false);
+            assert.deepEqual(DEFAULT_EVENT_NOTIFICATION_PREFERENCES.quietHours,{enabled:false,start:'22:00',end:'07:00',timezone:'America/New_York'});
+            assert.equal(DEFAULT_EVENT_NOTIFICATION_PREFERENCES.criticalHazardOverride,true);
             """
         )
         node(
@@ -111,8 +111,8 @@ class Campaign8PwaNotificationQualificationTests(unittest.TestCase):
             import assert from 'node:assert/strict';
             import {{ validateEventPreferences }} from './alerts/src/push-validation.mjs';
             import {{ disableCoastalNotifications }} from './js/push-subscriptions.mjs';
-            assert.deepEqual(validateEventPreferences(null).quietHours, {{enabled:true,start:'22:00',end:'07:00',timezone:'America/New_York'}});
-            assert.deepEqual(validateEventPreferences({{starts:false}}).quietHours, {{enabled:true,start:'22:00',end:'07:00',timezone:'America/New_York'}});
+            assert.deepEqual(validateEventPreferences(null).quietHours, {{enabled:false,start:'22:00',end:'07:00',timezone:'America/New_York'}});
+            assert.deepEqual(validateEventPreferences({{starts:false}}).quietHours, {{enabled:false,start:'22:00',end:'07:00',timezone:'America/New_York'}});
             assert.equal(validateEventPreferences({{sound:'yes'}}), null);
             const calls=[]; const values=new Map([['sacocast.push.device.v1',JSON.stringify({{deviceId:'{DEVICE_ID}',token:'{TOKEN}'}})]]);
             const storage={{getItem:k=>values.get(k)||null,removeItem:k=>values.delete(k)}};
@@ -158,7 +158,7 @@ class Campaign8PwaNotificationQualificationTests(unittest.TestCase):
             import { validateEventPreferences } from './alerts/src/push-validation.mjs';
             import { normalizeThresholdPreferences } from './alerts/src/threshold-preferences.mjs';
             import { thresholdNotificationUrl, TEST_NOTIFICATION_URL } from './alerts/src/push-destinations.mjs';
-            assert.deepEqual(validateEventPreferences({starts:false,ends:true,changes:false}),{starts:false,ends:true,changes:false,sound:true});
+            assert.deepEqual(validateEventPreferences({starts:false,ends:true,changes:false}),{starts:false,ends:true,changes:false,sound:true,quietHours:{enabled:false,start:'22:00',end:'07:00',timezone:'America/New_York'},criticalHazardOverride:true});
             assert.equal(validateEventPreferences([]),null);
             const t=normalizeThresholdPreferences({metrics:{},channels:{push:true,email:false}});
             assert.equal(t.channels.push,true); assert.equal(t.channels.email,false);

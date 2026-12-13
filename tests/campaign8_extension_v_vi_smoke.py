@@ -21,6 +21,7 @@ def main() -> int:
         page.goto(args.base_url + "?view=science", wait_until="networkidle", timeout=45000)
         body = page.locator("body").inner_text()
         assert "Integrated coastal evidence" in body
+        assert "not published on the verified science branch" not in body
         assert "Mean Low Water" in body
         assert "Ferry Rd" in body
         assert "Currently Tidal" in body

@@ -1,7 +1,7 @@
 # ENG-009 Campaign VIII durable execution queue
 
 Updated 2026-12-13 UTC during owner-directed E0–E8 campaign and ENG-009
-targeted continuation v1.0. This queue is the restart point; verified packages
+targeted continuation v1.1. This queue is the restart point; verified packages
 must not be repeated.
 
 | ID | Status | Evidence / files | Next action |
@@ -12,8 +12,8 @@ must not be repeated.
 | E3 | tested | Signal Board, Outlook, legacy routes and PWA shell retained; full browser and responsive checks show no overflow at 390/1440. | Owner device review remains separate. |
 | E4 | published_integrated_nonproduction | NOTIFY-002 UX branch `736ff01` is published and integrated. Root Alerts has quiet hours, timezone and critical override controls; 7 focused tests passed. | No real permission/enrollment/push without owner gate; NOTIFY-004 remains open. |
 | E5 | published_integrated_local_only | NOTIFY-003 backend branch `d1b9181` is published and integrated. API ownership/readback, DST-safe quiet hours, retryable suppression, critical behavior, fallback and additive migration `0007` passed 134 Worker tests. | No live Worker/D1, credentials or push state authorized. |
-| E6 | tested_with_external_tile_gate | Full 402 Python/283 Node tests, 3 Island View continuation tests, syntax, artifact closure, fallback and responsive measurements passed; map provider loaded 0/18. | Keep the external limitation explicit; no repeated provider retries. |
-| E7 | qualified | Superseding candidate is a clean 96-dataset artifact; independent qualifier, Island View identity, roadway-QC and final-readiness six-width responsive smokes passed. | Owner exact HTTPS and physical Safari/Home Screen/VoiceOver review. |
+| E6 | tested_with_external_tile_gate | Full 403 Python/283 Node tests, 4 Island View v1.1 tests with 12 invalid-input fixtures, syntax, artifact closure, fail-closed fallback and responsive measurements passed; map provider loaded 0/18. | Keep the external limitation explicit; no repeated provider retries. |
+| E7 | qualified | Superseding candidate is a clean 96-dataset artifact; independent qualifier, five-artifact semantic validator, six-width PNG decode proof, invalid-LKG/corrupt-image rejection, roadway-QC and final-readiness smokes passed. | Owner exact HTTPS and physical Safari/Home Screen/VoiceOver review. |
 | E8 | reserve | No reserve chosen until E2–E7 expose a concrete new defect. | Choose highest-value tested deficit only. |
 
 ## Restart command
@@ -55,3 +55,21 @@ evidence used explicit Chromium 156.0.8078.79. HTTPS owner preview,
 physical-device acceptance, NOTIFY-004/005, OPS-001, scientific/rights,
 pavement/operational and production gates remain open. No production state or
 recurring cost changed.
+
+## Targeted continuation v1.1 complete
+
+The Island View Street failure-handling rework is published at code checkpoint
+`8270ca3b70a77de0a32db0ef356b52c1be14b0fe`, from v1.0 checkpoint
+`e0c7b6163e811236593b56c37e00152ab553fe1c`, with immutable source
+`9cf8348035369f4a9499f7f269b07186f9601614` preserved. Candidate
+`sacocast-campaign8-8270ca3b70a7` has 96 datasets and qualified as
+development-only.
+
+The consumer independently pins all five expected artifacts and validates road,
+CRS, NAVD88/no-conversion datum, roles, coordinates, direction, chainage,
+distances, source code and production-disabled semantics. The app discards
+invalid current/LKG inputs and withholds the table until both PNGs load and
+decode. 403 Python and 283 Node/Worker tests passed; 12 deterministic invalid
+fixtures plus invalid-LKG and corrupt-image browser cases failed closed; image
+decode passed at 320/375/390/430/768/1440 CSS px. External tile, HTTPS and
+physical-device gates remain unchanged and open.

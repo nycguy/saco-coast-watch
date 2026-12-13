@@ -232,3 +232,31 @@ the targeted identity validator, clean candidate qualifier and prescribed
 identity/browser smoke if changed evidence requires it. Do not re-import the
 immutable source, retry unchanged remote tiles, merge, deploy, open a PR,
 enable notifications, or change production state.
+
+## ENG-009 targeted continuation v1.1 restart checkpoint
+
+The registered failure-handling rework is complete. The implementation remote
+head is `8270ca3b70a77de0a32db0ef356b52c1be14b0fe`, verified fast-forward from
+v1.0 `e0c7b6163e811236593b56c37e00152ab553fe1c`; source remains pinned to
+`9cf8348035369f4a9499f7f269b07186f9601614`. Candidate
+`sacocast-campaign8-8270ca3b70a7` has 96 datasets and passed qualification.
+
+The browser gate is now fail-closed: semantic validation runs before the
+Island View table is rendered, invalid LKG data is discarded rather than
+displayed, and both local PNGs must load/decode with positive dimensions before
+measurements appear. Deterministic tests reject all 12 registered invalid
+fixture classes. Positive image decode proof passed at 320/375/390/430/768/1440
+CSS px; roadway-QC and final-readiness regressions passed.
+
+Actual commands/results: 403 Python tests and 283 Node/Worker tests passed;
+`python3 scripts/validate_island_view_street_identity.py` passed five pinned
+artifacts and 115 rows; clean candidate build/qualifier passed; browser tests
+used `/usr/bin/chromium` 156.0.8078.79 because managed Playwright was absent.
+The known full-validator external map gate remains 18 requested / 0 loaded,
+blankFraction 0.9871. HTTPS owner preview and physical Safari were not
+verified.
+
+Next restart action is only to fetch/verify the remote head and rerun the
+targeted validator, qualifier and browser smoke if new evidence changes. Do
+not reacquire source, retry unchanged external tiles, merge, deploy, open a PR,
+enable notifications, or change production state.

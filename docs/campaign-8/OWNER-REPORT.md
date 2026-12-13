@@ -266,3 +266,46 @@ Screen/VoiceOver, NOTIFY-004/005, OPS-001 acceptance, scientific
 maturity/rights, pavement/operational review and release authorization. No
 main, production service, deployment, notification, paid service or recurring
 cost was changed.
+
+## Targeted continuation v1.1 — Island View Street failure handling
+
+This bounded rework started from published v1.0 checkpoint
+`e0c7b6163e811236593b56c37e00152ab553fe1c` and preserved immutable SCI-002
+source `9cf8348035369f4a9499f7f269b07186f9601614` and all five source blobs.
+The code checkpoint is `8270ca3b70a77de0a32db0ef356b52c1be14b0fe`, published
+fast-forward to `origin/implementation/coastal-platform-campaign-8`.
+
+The consumer now independently pins the expected paths, Git blob SHAs, byte
+counts and SHA-256 values rather than trusting self-declared metadata. It
+rejects wrong road/OBJECTID/CRS, wrong NAVD88/no-conversion datum, reversed
+chainage direction, malformed or unexpected 115-row profiles, swapped or
+coincident coordinates, invalid measurement roles, source-code changes,
+distance mismatches and asserted production eligibility. The browser refuses
+invalid current data and invalid last-known-good carryover before rendering;
+image evidence must load, decode and expose positive natural dimensions before
+the measurement table is shown. Existing Avenue/Eagle and roadway-QC panels
+remain unchanged.
+
+The clean candidate is `sacocast-campaign8-8270ca3b70a7` with 96 datasets.
+`data/publication-manifest.json` SHA-256:
+`6943b28dd288edbf89ce13951238d164de7d7409b92fb393009002db5c203dc3`.
+`data/review-candidate.json` SHA-256:
+`36ec21fa5e1fc4625fb60320a9cf8effb30c220561de1faa56469fc15f24a96f`.
+
+Evidence: `python3 -m unittest discover -s tests -q` passed 403 tests;
+Node/Worker passed 283; the focused Island View suite passed 4/4 and covered
+12 registered invalid-input fixtures (missing consumer/profile/image, corrupt
+bytes, malformed metadata, wrong road/datum, swapped coordinates/direction,
+unexpected chainage/row count and asserted production eligibility). The exact
+validator and candidate qualifier passed. Browser evidence used explicit
+Chromium 156.0.8078.79 because the managed Playwright cache was absent:
+both PNGs loaded, decoded and had positive natural dimensions at
+320/375/390/430/768/1440 CSS px; invalid-LKG and corrupt-image cases produced
+an unavailable panel with no table; roadway-QC and final-readiness smokes also
+passed.
+
+The prescribed full validator still retains the unchanged external map result
+of 18 requested / 0 loaded tiles and blankFraction 0.9871. HTTPS owner preview,
+physical Safari/Home Screen/VoiceOver, notification, OPS, scientific/pavement
+and production gates remain separate and open. No production, notification,
+permission, cost, main-branch or release state changed.

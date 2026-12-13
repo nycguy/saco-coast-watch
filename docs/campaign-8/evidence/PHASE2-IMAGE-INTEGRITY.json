@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "task": "ENG-009",
+  "assignment": "ENG-009-PHASE2-IMAGE-INTEGRITY-ASSIGNMENT.md",
+  "assignment_commit": "254ebc3141e7e12961f399620bb7d03a890e7499",
+  "version": "v1.3",
+  "branch": "implementation/coastal-platform-campaign-8",
+  "baseline": "0ca8f7f2570a46534b0543b78fd526d8b0b04b12",
+  "baseline_code": "cf21942f60d77042335eb0349344a00fa69c8bff",
+  "science_source": "9cf8348035369f4a9499f7f269b07186f9601614",
+  "code_commit": "1f3e724c6da10d8b564c4f0a42bc6bf74a598b9a",
+  "candidate": {
+    "id": "sacocast-campaign8-1f3e724c6da1",
+    "artifact": "/tmp/sacocast-eng009-candidate-MrsP0Z",
+    "datasets": 99,
+    "release_boundary": "development-only; no production target",
+    "qualifier": "passed",
+    "publication_manifest_sha256": "8a75c7ffa20766212775004541aec15852760e63a3121ced2e89df6000aa4851",
+    "review_candidate_sha256": "f25b9572b00b4f0b0a0fd07051e8c75fe8ebf5cb2f75e67c3961f91eb0c9a6c7",
+    "bytes": 27840342
+  },
+  "expected_image_pins": {
+    "verified-locations-map": {"bytes": 109878, "sha256": "68fa999a56f69e92cdfd3874d3fb023d7ab7fea0adbe959696547b48f7ab07de", "width": 1601, "height": 526},
+    "longitudinal-profile": {"bytes": 128032, "sha256": "2527d57dc17002dfaa2c0910d9ac6443007e9ff34518b777d6b09386190a15b4", "width": 1781, "height": 882}
+  },
+  "baseline_reproduction": {
+    "command": "SACOCAST_BROWSER_EXECUTABLE=/usr/bin/chromium python3 tests/campaign8_island_view_street_integrity_smoke.py --base-url http://127.0.0.1:8765/ --baseline-proof",
+    "result": "vulnerable",
+    "controlled_fixture": "same-dimension synthetic red PNG served to image requests; genuine pinned PNG served to fetch requests",
+    "observed": "both roles made two image requests and two fetch requests after the original URL was rerendered; visible pixels were [255,0,0,255] while the separate fetch returned genuine bytes",
+    "request_log": [
+      {"role": "verified-locations-map", "image_requests": 2, "fetch_requests": 2},
+      {"role": "longitudinal-profile", "image_requests": 2, "fetch_requests": 2}
+    ]
+  },
+  "corrected_browser_observations": {
+    "command": "SACOCAST_BROWSER_EXECUTABLE=/usr/bin/chromium python3 tests/campaign8_island_view_street_integrity_smoke.py --base-url http://127.0.0.1:8765/",
+    "browser": "/usr/bin/chromium 156.0.8078.79; Playwright 1.62.0",
+    "image_wrong_fetch_good": "verified genuine Blob display; zero network image requests; exactly one fetch per role; displayed currentSrc was blob: and page-side bytes matched expected pins",
+    "image_good_fetch_wrong": "unavailable; zero network image requests; exactly one fetch per role; no figures or measurement table",
+    "alternating_fetch": "unavailable; zero network image requests; exactly one fetch per role; no retry or forged table",
+    "current_and_valid_lkg": "verified; current missing/LKG fallback used genuine raw bytes; exactly one image fetch per role",
+    "rerender_and_navigation": "verified Blob object URLs remained identical across Signal/Atlas navigation; no second image fetch",
+    "negative_states": "existing invalid-LKG, wrong-cached-readings, corrupt-PNG and substituted-decodable-PNG smoke passed with no table/figures",
+    "responsive_positive": [320, 375, 390, 430, 768, 1440],
+    "accessibility": "verified alt text, captions, status and no horizontal overflow through the existing six-width identity smoke"
+  },
+  "actual_commands": [
+    "python3 scripts/validate_island_view_street_identity.py",
+    "python3 -m unittest discover -s tests -q",
+    "node --test tests/*.mjs alerts/test/*.test.mjs",
+    "node --check platform/app.mjs",
+    "python3 -m py_compile tests/campaign8_island_view_street_integrity_smoke.py",
+    "python3 scripts/build_campaign8_candidate.py --offline --output /tmp/sacocast-eng009-candidate-MrsP0Z --commit 1f3e724c6da10d8b564c4f0a42bc6bf74a598b9a --branch implementation/coastal-platform-campaign-8",
+    "python3 scripts/qualify_campaign8_release.py /tmp/sacocast-eng009-candidate-MrsP0Z",
+    "python3 scripts/build_validation_artifact.py /tmp/sacocast-eng009-validation-tDi32v",
+    "python3 scripts/verify_site_artifact.py /tmp/sacocast-eng009-validation-tDi32v"
+  ],
+  "test_results": {
+    "python_discovery": "403 passed",
+    "node_worker": "283 passed",
+    "focused_identity_validator": "4 passed; 14 invalid-input classes",
+    "candidate_qualifier": "passed; 99 datasets",
+    "identity_browser": "passed at 320/375/390/430/768/1440 CSS px",
+    "integrity_browser": "passed",
+    "failure_browser": "passed",
+    "roadway_qc_browser": "passed at 390/1440 CSS px",
+    "research_browser": "passed at 390/1440 CSS px",
+    "extension_v_vi_browser": "passed at 390/1440 CSS px",
+    "pwa_push_browser": "passed on source root fixture",
+    "validation_artifact": "passed"
+  },
+  "screenshot": {
+    "path": "/tmp/sacocast-eng009-screens-9ZpXdy/campaign-8-island-view-street-identity-1440.png",
+    "sha256": "dfe5439ae8da03d0a376c73b143d2e3bb5dba28621966d253925eb3c36e49981",
+    "source": "exact candidate; identity smoke; 1440 CSS px"
+  },
+  "skipped_or_blocked": {
+    "managed_playwright": "skipped because the pinned managed Chromium executable was absent; repository-approved explicit /usr/bin/chromium was used and reported",
+    "legacy_remote_tiles": "skipped; unchanged prior gate remains 18 requested / 0 loaded / blankFraction 0.9871 and assignment forbids repeating unchanged external tile attempts",
+    "https_tunnel": "not attempted; unchanged ERR_TUNNEL_CONNECTION_FAILED / HTTP 403 owner-preview blocker preserved",
+    "legacy_responsive_smoke": "attempted on source root; timed out waiting for pre-existing ferry archive fixture",
+    "legacy_eastcast_smoke": "attempted on source root; timed out waiting for pre-existing snapshot metric fixture",
+    "physical_safari": "not executable in this environment"
+  },
+  "gates": {
+    "production": "unchanged; no deploy, Worker/D1, subscriber, schedule or notification mutation",
+    "science": "unchanged research-only source and pins; no SCI reacquisition or measurement changes",
+    "owner_review": "open",
+    "physical_device": "open",
+    "independent_regular_chat_review": "required for successor diff and evidence",
+    "coordinator_register": "coordinator-owned; not edited by this checkpoint"
+  }
+}

@@ -233,6 +233,36 @@ identity/browser smoke if changed evidence requires it. Do not re-import the
 immutable source, retry unchanged remote tiles, merge, deploy, open a PR,
 enable notifications, or change production state.
 
+## ENG-009 targeted continuation v1.3 recovery checkpoint
+
+The bounded displayed-image integrity correction is implemented at code commit
+`1f3e724c6da10d8b564c4f0a42bc6bf74a598b9a`, from baseline
+`0ca8f7f2570a46534b0543b78fd526d8b0b04b12`. The immutable science source
+remains `9cf8348035369f4a9499f7f269b07186f9601614`; no source asset or
+measurement changed.
+
+The old split-response weakness was reproduced with same-dimension red PNGs:
+the baseline displayed the image-request bytes while hashing separate fetch
+bytes. The successor makes one authenticated fetch per role, validates status,
+byte count, SHA-256 and decode dimensions, then displays only the Blob made
+from those exact bytes. Corrected split directions, alternating responses,
+valid current and valid LKG publication, wrong-byte/decode failures, repeated
+Atlas navigation and Blob URL lifecycle all passed. Pending/invalid states
+contain no figures or table. Positive identity smoke passed at
+320/375/390/430/768/1440 CSS px.
+
+Clean candidate: `sacocast-campaign8-1f3e724c6da1`, 99 datasets, qualifier
+passed. Evidence and exact commands are in
+`docs/campaign-8/evidence/PHASE2-IMAGE-INTEGRITY.json`. Python 403 and
+Node/Worker 283 passed. The separate recovery documentation checkpoint is
+intentionally still to be committed after this code checkpoint.
+
+Open gates: independent regular-Chat review, exact HTTPS owner preview,
+physical Safari/Home Screen/VoiceOver, OPS/notification/scientific maturity
+and release authorization. The unchanged 18-request/0-loaded remote-tile
+limitation was not retried; no production, Worker/D1, subscriber, schedule,
+notification, merge or main-branch action occurred.
+
 ## ENG-009 targeted continuation v1.2 restart checkpoint
 
 The registered integrity correction is complete on implementation checkpoint

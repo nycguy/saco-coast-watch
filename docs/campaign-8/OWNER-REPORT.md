@@ -359,3 +359,15 @@ was unavailable, so browser evidence used explicit Chromium
 Home Screen/VoiceOver, NOTIFY-004/005, OPS, scientific/pavement and release
 authorization gates remain open. No main, production, notification,
 permission, cost, PR or release state changed.
+
+## Targeted continuation v1.3 — exact displayed-image byte integrity
+
+ENG-009 Phase 2 v1.3 started from entry HEAD `0ca8f7f2570a46534b0543b78fd526d8b0b04b12`, preserving code candidate `cf21942f60d77042335eb0349344a00fa69c8bff` and immutable SCI-002 source `9cf8348035369f4a9499f7f269b07186f9601614`. The implementation checkpoint is `1f3e724c6da10d8b564c4f0a42bc6bf74a598b9a`.
+
+The v1.2 defect was reproduced in a controlled browser route using visually distinct, same-dimension synthetic PNGs: the old code made separate image and fetch requests, displayed the substituted image bytes, and authenticated different fetch bytes. The correction fetches each pinned PNG once, checks response status, exact byte count and SHA-256, decodes the same authenticated Blob at the pinned dimensions, and only then inserts its Blob URL into visible DOM. Pending, invalid, stale-generation, split-response and decode-failure states contain no image or measurement table. Blob URLs are retained across Atlas rerenders/navigation, revoked on replacement/invalidation/non-persisted pagehide, and stale asynchronous results cannot activate.
+
+The clean candidate is `sacocast-campaign8-1f3e724c6da1` with 99 datasets and a passing independent qualifier. Publication manifest SHA-256 is `8a75c7ffa20766212775004541aec15852760e63a3121ced2e89df6000aa4851`; review-candidate SHA-256 is `f25b9572b00b4f0b0a0fd07051e8c75fe8ebf5cb2f75e67c3961f91eb0c9a6c7`.
+
+Actual evidence is recorded in `docs/campaign-8/evidence/PHASE2-IMAGE-INTEGRITY.json`. Python discovery passed 403 tests; Node/Worker passed 283; the focused identity validator passed 4 tests covering 14 invalid-input classes; candidate qualification, syntax, compile, artifact verification, controlled split-response/LKG/lifecycle browser checks, six-width identity smoke, prior failure smoke, roadway-QC smoke, research smoke and Extension V/VI smoke passed. A 1440 CSS-pixel screenshot from the exact candidate was captured and SHA-256 recorded in the evidence file.
+
+The prescribed unchanged remote-tile stage was not repeated: its prior real result remains 18 requested / 0 loaded with `blankFraction=0.9871`. The pinned managed Playwright cache was absent, so the repository-supported explicit `/usr/bin/chromium` 156.0.8078.79 path was used and reported. Legacy source-root responsive and EastCast fixture smokes were attempted but timed out on their pre-existing ferry-archive/snapshot fixture waits; the image-only change did not touch those paths. Push UI passed. Exact HTTPS owner preview, physical Safari/Home Screen/VoiceOver, OPS, NOTIFY-004/005, scientific maturity, independent review and release authorization remain open. No production state changed.

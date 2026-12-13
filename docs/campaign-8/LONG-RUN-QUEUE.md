@@ -99,3 +99,27 @@ The full validator remains externally limited at 18 requested/0 loaded map
 tiles (`blankFraction=0.9871`). HTTPS, physical device, scientific/pavement,
 notification, OPS and production gates remain owner-controlled. E8 remains
 reserve; no additional scope is authorized.
+
+## Targeted continuation v1.3 complete
+
+ENG-009 Phase 2 corrected the exact displayed-image byte binding defect at
+code checkpoint `1f3e724c6da10d8b564c4f0a42bc6bf74a598b9a`, based on entry
+HEAD `0ca8f7f2570a46534b0543b78fd526d8b0b04b12`. The bounded fixture first
+reproduced the baseline image-request/fetch-response split with visually
+distinct same-dimension PNGs. The successor authenticates each immutable PNG
+once, decodes the same verified Blob, and renders no image or measurements
+until both roles pass; split directions, alternating responses, current/LKG,
+rerender/navigation and stale/invalidation lifecycle cases are covered.
+
+Candidate `sacocast-campaign8-1f3e724c6da1` has 99 datasets and passed the
+independent qualifier. Python 403 and Node/Worker 283 passed. Identity and
+negative browser smokes passed, including six responsive widths; roadway-QC,
+research and Extension V/VI browser regressions passed. Push UI passed on the
+source-root fixture. Legacy responsive/EastCast fixture waits timed out and
+are recorded as unresolved harness evidence, not silently promoted. The
+unchanged external tile stage was intentionally skipped at its known 18/0
+result. Full evidence is in
+`docs/campaign-8/evidence/PHASE2-IMAGE-INTEGRITY.json`.
+
+E8 remains reserve. Independent review and owner/device/HTTPS/science/OPS/
+notification/release gates remain open; coordinator owns register reconciliation.

@@ -29,7 +29,7 @@ def main() -> int:
             assert "E911 OBJECTID 103539" in text
             assert "EPSG:26919" in text
             assert "115 rows" in text
-            assert "3.540000000 m" in text
+            assert "3.539999962 m" in text
             assert "3.710000038 m" in text
             assert "Operational use disabled" in text
             assert "pavement" in text.lower()

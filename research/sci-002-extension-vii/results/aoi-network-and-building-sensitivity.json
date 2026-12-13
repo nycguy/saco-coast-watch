@@ -1,0 +1,134 @@
+{
+  "assignment": "SCI-002 Extension VII",
+  "workstream": "full-AOI roadway network, infrastructure and building sensitivity",
+  "maturity": "research-only / hypothetical topology sensitivity",
+  "crs": "EPSG:26919 native projected analysis",
+  "road_source_feature_count": 78,
+  "road_line_segments_clipped": 85,
+  "road_point_only_intersections_excluded": 1,
+  "noded_network": {
+    "noded_piece_count": 238,
+    "noded_node_count": 224,
+    "noded_length_m": 7231.825,
+    "base_topology": {
+      "node_count": 224,
+      "component_count": 2,
+      "largest_component_nodes": 222,
+      "component_sizes_desc": [
+        222,
+        2
+      ]
+    },
+    "snap_tolerance_m": 0.5,
+    "endpoint_graph": {
+      "edge_count": 85,
+      "node_count": 71,
+      "topology": {
+        "node_count": 71,
+        "component_count": 2,
+        "largest_component_nodes": 69,
+        "component_sizes_desc": [
+          69,
+          2
+        ]
+      }
+    }
+  },
+  "scenario_sensitivity": {
+    "HAT": {
+      "source_segments_with_nonzero_exposure": 2,
+      "noded_pieces_removed_by_segment_proxy": 10,
+      "noded_length_removed_m": 361.027,
+      "noded_length_remaining_m": 6870.798,
+      "hypothetical_topology": {
+        "node_count": 215,
+        "component_count": 3,
+        "largest_component_nodes": 182,
+        "component_sizes_desc": [
+          182,
+          31,
+          2
+        ]
+      },
+      "interpretation": "graph sensitivity only; this is not a closure, access, travel-time, or flood prediction"
+    },
+    "HAT_plus_1_6": {
+      "source_segments_with_nonzero_exposure": 10,
+      "noded_pieces_removed_by_segment_proxy": 42,
+      "noded_length_removed_m": 1200.925,
+      "noded_length_remaining_m": 6030.9,
+      "hypothetical_topology": {
+        "node_count": 189,
+        "component_count": 3,
+        "largest_component_nodes": 156,
+        "component_sizes_desc": [
+          156,
+          31,
+          2
+        ]
+      },
+      "interpretation": "graph sensitivity only; this is not a closure, access, travel-time, or flood prediction"
+    },
+    "HAT_plus_3_9": {
+      "source_segments_with_nonzero_exposure": 43,
+      "noded_pieces_removed_by_segment_proxy": 122,
+      "noded_length_removed_m": 4112.048,
+      "noded_length_remaining_m": 3119.777,
+      "hypothetical_topology": {
+        "node_count": 119,
+        "component_count": 5,
+        "largest_component_nodes": 54,
+        "component_sizes_desc": [
+          54,
+          31,
+          30,
+          2,
+          2
+        ]
+      },
+      "interpretation": "graph sensitivity only; this is not a closure, access, travel-time, or flood prediction"
+    }
+  },
+  "building_sensitivity": {
+    "exact_aoi_features": 361,
+    "exact_aoi_area_m2": 52084.82,
+    "envelope_features_before_exact_intersection": 446,
+    "envelope_false_positive_features_excluded": 85,
+    "envelope_false_positive_record_fraction": 0.190583,
+    "score_counts": {
+      "0": 208,
+      "1": 42,
+      "2": 95,
+      "3": 14,
+      "4": 2
+    },
+    "score_area_m2": {
+      "0": 31911.82,
+      "1": 5255.43,
+      "2": 12699.2,
+      "3": 1823.51,
+      "4": 394.85
+    },
+    "score_area_fraction": {
+      "0": 0.612689,
+      "1": 0.100901,
+      "2": 0.243818,
+      "3": 0.03501,
+      "4": 0.007581
+    },
+    "critical_comp_score_ge_2_exact_aoi_features": 0,
+    "geometry_gate": "exact polygon scenario unions are not republished from the restricted ArcGIS response; preserve the source response hash and re-run the exact-AOI intersection in an authorized private workspace before any building-depth or damage inference"
+  },
+  "sources": {
+    "road_geometry": "research/gis-005/products/roads/maine-e911-pilot01-roads.geojson",
+    "primary_aoi": "research/gis-005/products/aoi/primary-aoi.geojson",
+    "road_exposure": "research/sci-002-extension-v/results/aoi-wide-exposure-comparison.json",
+    "building_inventory": "research/sci-002-extension-vi/results/aoi-infrastructure-exposure.json"
+  },
+  "restrictions": [
+    "Scenario exposure is a static terrain intersection, not an observed closure or flood extent.",
+    "Camp Ellis and Portland vertical references are not transferred.",
+    "No production or notification decision is changed."
+  ]
+}
+

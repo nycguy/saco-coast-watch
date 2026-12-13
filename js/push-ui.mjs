@@ -50,12 +50,12 @@ const getPrefs = () => {
     return {
       starts: stored?.starts !== false, ends: stored?.ends !== false, changes: stored?.changes !== false, sound: stored?.sound !== false,
       quietHours: {
-        enabled: stored?.quietHours?.enabled !== false,
+        enabled: stored?.quietHours?.enabled === true,
         start: /^([01]\d|2[0-3]):[0-5]\d$/.test(stored?.quietHours?.start) ? stored.quietHours.start : DEFAULT_EVENT_NOTIFICATION_PREFERENCES.quietHours.start,
         end: /^([01]\d|2[0-3]):[0-5]\d$/.test(stored?.quietHours?.end) ? stored.quietHours.end : DEFAULT_EVENT_NOTIFICATION_PREFERENCES.quietHours.end,
         timezone: typeof stored?.quietHours?.timezone === 'string' && stored.quietHours.timezone ? stored.quietHours.timezone : DEFAULT_EVENT_NOTIFICATION_PREFERENCES.quietHours.timezone,
       },
-      criticalHazardsOverrideQuietHours: stored?.criticalHazardsOverrideQuietHours === true,
+      criticalHazardOverride: stored?.criticalHazardOverride === true || stored?.criticalHazardsOverrideQuietHours === true,
     };
   } catch (_) { return cloneDefaultEventNotificationPreferences(); }
 };
@@ -67,13 +67,13 @@ function setPrefs(value) {
   quietEnd.value = quiet.end || DEFAULT_EVENT_NOTIFICATION_PREFERENCES.quietHours.end;
   quietTimezone.value = quiet.timezone || DEFAULT_EVENT_NOTIFICATION_PREFERENCES.quietHours.timezone;
   if (![...quietTimezone.options].some(option => option.value === quietTimezone.value)) quietTimezone.value = DEFAULT_EVENT_NOTIFICATION_PREFERENCES.quietHours.timezone;
-  criticalOverride.checked = value?.criticalHazardsOverrideQuietHours === true;
+  criticalOverride.checked = value?.criticalHazardOverride === true || value?.criticalHazardsOverrideQuietHours === true;
 }
 function currentPrefs() {
   return {
     starts: byId('pushStarts').checked, ends: byId('pushEnds').checked, changes: byId('pushChanges').checked, sound: byId('pushSounds').checked,
     quietHours: { enabled: quietHoursEnabled.checked, start: quietStart.value, end: quietEnd.value, timezone: quietTimezone.value },
-    criticalHazardsOverrideQuietHours: criticalOverride.checked,
+    criticalHazardOverride: criticalOverride.checked,
   };
 }
 function updateAlertsEntryState() {

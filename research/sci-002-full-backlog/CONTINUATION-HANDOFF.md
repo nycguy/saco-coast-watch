@@ -32,6 +32,14 @@ bytes.
   validation, and dynamic-model gates remain closed. Six validation leads are
   catalogued without qualified geometry.
 
+## Authorized inquiry review
+
+The available mailbox record was checked for replies to previously authorized
+agency/UNE inquiries. No substantive agency or UNE response was available for
+use in this continuation. One prior USGS delivery failure was confirmed. No
+new message was sent, and the sensor-zero, bathymetry, rights and spatial
+validation gates therefore remain open.
+
 ## Reproduction
 
 The continuation tests pass with Python `unittest` and compile checks. The

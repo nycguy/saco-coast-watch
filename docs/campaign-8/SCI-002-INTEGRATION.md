@@ -40,3 +40,23 @@ EPT vertical-CRS limitation. It is a research-only ground check, not a
 pavement survey, observed flood, closure, access, safety or forecast input.
 Extension V is not present on the verified SCI-002 branch as of this checkpoint;
 no speculative or fabricated V data was integrated.
+
+## Corrected Extension V and qualified Extension VI consumer
+
+The current ENG-009 consumer is pinned to corrected Extension V source
+`e738631d0578254ab79b61042050bd6723af8bc4` and handoff
+`2daf200486ed6dd52ad6907f8de45906d4459d95`. It preserves the corrected 76
+segments, 30 named roads and 7,231.82 m centerline totals, with separate HAT,
+HAT+1.6 and HAT+3.9 scenario values. Historical dune geometry, operational
+source metadata and scenario/CAAP distinctions remain descriptive; the UI does
+not infer flood, pavement, closure, access, property, runup or notifications.
+
+Extension VI compact products are pinned to actual science branch head
+`45a5c8ff996d06f0812d30bbb1289a67d60d1dec`. The producer handoff declares
+`2daf200486ed6dd52ad6907f8de45906d4459d95`; that mismatch is deliberately
+retained and displayed as an SCI-002 correction gate rather than silently
+rewritten. The consumer preserves the provisional Camp Ellis `-3.68 ft NAVD88`
+snapshot, event-level 2018 anchors, NOAA H08258's native `Mean Low Water`
+wording, 361 exact-AOI building footprints, Ferry Rd MCP 297 `Currently Tidal`
+status and the empty critical-building query as not proof of absence. All four
+products remain research-only, permission-bounded and outside production.

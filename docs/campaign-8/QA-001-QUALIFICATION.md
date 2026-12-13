@@ -24,3 +24,12 @@ server. This closes the engineering reproducibility, Extension IV consumer,
 PWA contract and roadway consumer scopes; it does not close physical-device,
 HTTPS-owner, Extension V, scientific maturity, OPS-001, NOTIFY-004/005 or
 production gates.
+
+The consolidated continuation added immutable Extension V/VI consumer hashes,
+the corrected scenario totals and native datum/empty-state controls. Candidate
+qualification passed with 58 datasets; the independent run passed 381 Python
+tests and 273 Node/Worker controls. The integrated science panel, research
+gallery and roadway consumer passed responsive Chromium smoke at 390/1440 CSS
+px. The exact candidate remains development-only. The prescribed validator
+passed deterministic and fallback stages before reaching the known remote tile
+assertion (18 requested, 0 loaded, blankFraction 0.9871).

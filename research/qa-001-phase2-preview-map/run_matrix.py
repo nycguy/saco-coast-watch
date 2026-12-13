@@ -159,10 +159,9 @@ def init_permission_probe(page: Page):
           try {
             if ('Notification' in window && window.Notification && window.Notification.requestPermission) {
               const native = window.Notification;
-              const request = native.requestPermission.bind(native);
               Object.defineProperty(window, 'Notification', {configurable: true, value: {
                 permission: native.permission,
-                requestPermission: async (...args) => { window.__phase2PermissionCalls++; return request(...args); }
+                requestPermission: async () => { window.__phase2PermissionCalls++; return 'denied'; }
               }});
             }
           } catch (_) {}
@@ -170,15 +169,19 @@ def init_permission_probe(page: Page):
     )
 
 
-def is_loopback(url: str) -> bool:
+def origin(url: str) -> str:
     parsed = urlparse(url)
-    return parsed.hostname in {"127.0.0.1", "localhost"}
+    return f"{parsed.scheme}://{parsed.netloc}"
 
 
-def network_guard(external: list[dict[str, Any]]):
+def is_allowed_origin(url: str, allowed_origins: set[str]) -> bool:
+    return origin(url) in allowed_origins
+
+
+def network_guard(external: list[dict[str, Any]], allowed_origins: set[str]):
     def handler(route: Route):
         request = route.request
-        if is_loopback(request.url):
+        if is_allowed_origin(request.url, allowed_origins):
             route.continue_()
             return
         external.append({"url": request.url, "method": request.method, "resource_type": request.resource_type})
@@ -204,7 +207,7 @@ def route_identity_probe(
 ) -> dict[str, Any]:
     external: list[dict[str, Any]] = []
     requests: list[dict[str, Any]] = []
-    context = browser.new_context(viewport={"width": 1440, "height": 1000})
+    context = browser.new_context(viewport={"width": 1440, "height": 1000}, service_workers="block")
     page = context.new_page()
     init_permission_probe(page)
 
@@ -234,7 +237,7 @@ def route_identity_probe(
             route.fulfill(status=404, content_type="text/plain", body=b"synthetic missing asset")
             mutations["research.mjs"] = "404"
             return
-        if is_loopback(url):
+        if is_allowed_origin(url, {candidate_url, legacy_url}):
             route.continue_()
         else:
             external.append({"url": url, "method": route.request.method, "resource_type": route.request.resource_type})
@@ -325,6 +328,9 @@ def route_identity_probe(
             "fetched": fetched,
             "external_requests_intercepted": external,
             "permission_calls": page.evaluate("window.__phase2PermissionCalls || 0"),
+            "origin_policy": sorted({candidate_url, legacy_url}),
+            "service_workers": "blocked",
+            "secure_context": bool(page.evaluate("window.isSecureContext")),
             "page_errors": page_errors,
         },
         "metrics": {"asset_count_checked": len(fetched), "asset_hashes_match": all(fetched.get(a, {}).get("sha256") == h for a, h in expected_hashes.items())},
@@ -392,7 +398,7 @@ def map_case(browser: Browser, legacy_url: str, fixtures: Path, output_dir: Path
     tile_events: list[dict[str, Any]] = []
     tile_counts: dict[str, int] = {"requested": 0, "loaded": 0, "error": 0, "pending": 0}
     scenario_counts: dict[str, int] = {}
-    context = browser.new_context(viewport={"width": viewport_width, "height": 900})
+    context = browser.new_context(viewport={"width": viewport_width, "height": 900}, service_workers="block")
 
     def guarded_route(route: Route):
         request = route.request
@@ -426,7 +432,7 @@ def map_case(browser: Browser, legacy_url: str, fixtures: Path, output_dir: Path
             tile_events.append({"provider": provider, "url": request.url, "coordinate": coordinate, "status": status, "elapsed_ms": elapsed_ms, "bytes": len(body), "sha256": sha256_bytes(body)})
             route.fulfill(status=status, content_type=content_type, body=body)
             return
-        if is_loopback(request.url):
+        if is_allowed_origin(request.url, {legacy_url}):
             route.continue_()
             return
         external.append({"url": request.url, "method": request.method, "resource_type": request.resource_type})
@@ -471,6 +477,9 @@ def map_case(browser: Browser, legacy_url: str, fixtures: Path, output_dir: Path
         "external_requests_intercepted": external,
         "page_errors": page_errors,
         "permission_calls": page.evaluate("window.__phase2PermissionCalls || 0"),
+        "origin_policy": [legacy_url],
+        "service_workers": "blocked",
+        "secure_context": bool(page.evaluate("window.isSecureContext")),
     }
     if scenario == "all_success":
         passed = initial["loaded_count"] >= 1 and initial.get("blank_fraction", 1) < 0.03 and not initial["fallback_visible"] and initial["camera_links"] == 5
@@ -487,9 +496,22 @@ def map_case(browser: Browser, legacy_url: str, fixtures: Path, output_dir: Path
         reason = None if passed else "bounded delayed response was not measured within the declared limit"
     else:
         recovered = switch.get("streets_after_retry", {})
-        passed = recovered.get("loaded_count", 0) >= 1 and not recovered.get("fallback_visible", True)
-        reason = None if passed else "reproducible recovery defect: tiles reload, but the accessible fallback remains visible after recovery"
-    outcome = "PASS" if passed else "FAIL"
+        recovery_measured = bool(recovered) and "loaded_count" in recovered and "fallback_visible" in recovered
+        if not recovery_measured:
+            outcome = "UNKNOWN"
+            passed = False
+            reason = "recovery outcome unmeasured; no defect or recovery acceptance may be inferred"
+        else:
+            passed = recovered.get("loaded_count", 0) >= 1 and not recovered.get("fallback_visible", True)
+            reason = None if passed else "measured recovery defect: tiles reload, but the accessible fallback remains visible after recovery"
+            outcome = "PASS" if passed else "FAIL"
+    if scenario != "recovery_retry":
+        outcome = "PASS" if passed else "FAIL"
+    recovery_observation = {
+        "status": "measured" if scenario == "recovery_retry" and switch.get("streets_after_retry") else "not_applicable" if scenario != "recovery_retry" else "unmeasured",
+        "after_retry": switch.get("streets_after_retry") if scenario == "recovery_retry" else None,
+    }
+    metrics["recovery"] = recovery_observation
     result = {
         "case_id": f"map-{scenario}-{viewport_width}",
         "source_sha": SOURCE_SHA,
@@ -505,7 +527,7 @@ def map_case(browser: Browser, legacy_url: str, fixtures: Path, output_dir: Path
         "outcome": outcome,
         "failure_reason": reason,
         "commands": ["python3 research/qa-001-phase2-preview-map/run_matrix.py --candidate <candidate> --legacy <legacy>"],
-        "artifact_hashes": {str(path.name): sha256_file(path) for path in (output_dir / "figures").glob(f"map-{scenario}-{viewport_width}-*.png")},
+        "artifact_hashes": {str(path.relative_to(output_dir)): sha256_file(path) for path in (output_dir / "figures").glob(f"map-{scenario}-{viewport_width}-*.png")},
         "applicability": "legacy map only; colored fixtures are synthetic and have no geographic meaning",
         "gate_effect": "measured local fallback and recovery evidence; no hosted, physical-device, notification or production acceptance",
         "production_eligible": False,
@@ -586,6 +608,34 @@ def blocked_case(case_id: str, route_kind: str, viewport: dict[str, int], reason
     }
 
 
+def case_error(case_id: str, route_kind: str, viewport: dict[str, int], error: Exception) -> dict[str, Any]:
+    reason = f"case execution error; evidence is unknown and must not be upgraded: {type(error).__name__}: {error}"
+    return {
+        "case_id": case_id,
+        "source_sha": SOURCE_SHA,
+        "candidate_id": CANDIDATE_ID,
+        "built_publication_sha256": None,
+        "fixture_sha256": None,
+        "route_kind": route_kind,
+        "viewport": viewport,
+        "browser": "Playwright-managed Chromium",
+        "expected": {"status": "case execution"},
+        "observed": {"status": "case_error", "error": reason},
+        "metrics": {},
+        "outcome": "UNKNOWN",
+        "failure_reason": reason,
+        "commands": ["python3 research/qa-001-phase2-preview-map/run_matrix.py <browser matrix command>"],
+        "artifact_hashes": {},
+        "applicability": "case interrupted after browser launch; prior cases remain independently classified",
+        "gate_effect": "unknown evidence; no acceptance claim",
+        "production_eligible": False,
+        "hosted_https_verified": False,
+        "physical_device_verified": False,
+        "notify004_accepted": False,
+        "no_live_delivery": True,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--candidate", type=Path, required=True)
@@ -625,12 +675,6 @@ def main() -> int:
         with sync_playwright() as playwright:
             try:
                 browser, browser_info = browser_launch(playwright)
-                identity_cases = ["positive_candidate", "wrong_legacy_root", "stale_candidate_marker", "mismatched_manifest_assets", "missing_required_asset", "redirect_wrong_origin", "error_non_html"]
-                route_results = [route_identity_probe(browser, candidate_url, legacy_url, args.candidate.resolve(), mode) for mode in identity_cases]
-                matrix = list(route_results)
-                for scenario in ("all_success", "partial_mixed", "corrupt_response", "bounded_delay", "all_fail", "recovery_retry"):
-                    for width in VIEWPORTS:
-                        matrix.append(map_case(browser, legacy_url, fixtures_work, results_dir, scenario, width))
             except Exception as error:
                 reason = f"managed Playwright Chromium unavailable: {type(error).__name__}: {error}"
                 browser_info = {
@@ -646,6 +690,21 @@ def main() -> int:
                 for scenario in ("all_success", "partial_mixed", "corrupt_response", "bounded_delay", "all_fail", "recovery_retry"):
                     for width in VIEWPORTS:
                         matrix.append(blocked_case(f"map-{scenario}-{width}", "legacy-local-synthetic-tile-interception", {"width": width, "height": 900}, reason))
+            else:
+                identity_cases = ["positive_candidate", "wrong_legacy_root", "stale_candidate_marker", "mismatched_manifest_assets", "missing_required_asset", "redirect_wrong_origin", "error_non_html"]
+                route_results = []
+                for mode in identity_cases:
+                    try:
+                        route_results.append(route_identity_probe(browser, candidate_url, legacy_url, args.candidate.resolve(), mode))
+                    except Exception as error:
+                        route_results.append(case_error(f"route-{mode}", "local-route-identity", {"width": 1440, "height": 1000}, error))
+                matrix = list(route_results)
+                for scenario in ("all_success", "partial_mixed", "corrupt_response", "bounded_delay", "all_fail", "recovery_retry"):
+                    for width in VIEWPORTS:
+                        try:
+                            matrix.append(map_case(browser, legacy_url, fixtures_work, results_dir, scenario, width))
+                        except Exception as error:
+                            matrix.append(case_error(f"map-{scenario}-{width}", "legacy-local-synthetic-tile-interception", {"width": width, "height": 900}, error))
             source_manifest = build_source_manifest(
                 args.candidate.resolve(), args.legacy.resolve(), fixtures_work, browser_info, args.build_log_dir.resolve() if args.build_log_dir else None,
                 {"candidate": candidate_url, "legacy": legacy_url},

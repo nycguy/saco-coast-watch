@@ -516,7 +516,7 @@
         "INFRA-004",
         "GIS-004"
       ],
-      "next": "Preserve 145 original candidates and separate access/interior research-only metrics. Verify Extension IV consumer handoff; no pavement survey or operational flood claim.",
+      "next": "Preserve 145 original candidates and separate access/interior research-only metrics. Extension V adds an AOI-wide modeled road overlay as a separate SCI-002 handoff; do not treat it as pavement survey or observed flooding.",
       "results": {
         "compact_artifacts": 27,
         "artifact_bytes": 25445058,
@@ -566,7 +566,18 @@
           "production_state_changed": false
         },
         "road_elevation_qc_disposition": "Values retained; both points are reproducible centerline terrain-cell candidates near Seaside Avenue endpoints, not pavement surveys.",
-        "extension_iv_science_checkpoint": "318b589c62c6e2aaa3e3c335b9d3117ba1d17d40"
+        "extension_iv_science_checkpoint": "318b589c62c6e2aaa3e3c335b9d3117ba1d17d40",
+        "extension_v_aoi_overlay": {
+          "source_checkpoint": "73cb0253fbcfef6b56280a583c24b0ac43c813ee",
+          "report": "research/sci-002-extension-v/SCI-002-EXTENSION-V-REPORT.md",
+          "status": "research_only_consumable",
+          "road_segments_clipped": 76,
+          "unique_named_roads": 30,
+          "Eagle_Avenue_HAT_plus_3_9": "9.995 m / 5.884%",
+          "Island_View_Avenue_HAT_plus_3_9": "16.559 m / 10.245%",
+          "pavement_or_observed_flood_claim": false,
+          "production_state_changed": false
+        }
       },
       "blockers": [
         "All 27 compact artifacts hash-verified in ENG-009; exact private consumer reproduction and scientific validity remain separate.",
@@ -1235,9 +1246,9 @@
         "EXPOSURE-001"
       ],
       "assignment_ref": "ops/project-coordination",
-      "evidence": "research/sci-002-extension-iv/SCI-002-EXTENSION-IV-REPORT.md",
-      "next": "Extension V parallel workstreams: AOI-wide public modeled exposure comparison and representative pavement checks; historical impact-to-asset linkage; public operational source/forecast qualification; targeted new external science evidence.",
-      "observed_head": "318b589c62c6e2aaa3e3c335b9d3117ba1d17d40",
+      "evidence": "research/sci-002-extension-v/SCI-002-EXTENSION-V-REPORT.md",
+      "next": "Extension V checkpoint published. Preserve the four qualified workstreams as research-only handoffs; resolve continuous bathymetry, Camp Ellis sensor zero, independent survey geometry, permissions and forecast-skill gates before any production integration.",
+      "observed_head": "73cb0253fbcfef6b56280a583c24b0ac43c813ee",
       "published_evidence": [
         "docs/parallel-campaigns/SCI-002-ASSIGNMENT-STATUS.json",
         "docs/parallel-campaigns/SCI-002-SOURCE-INVENTORY.json",
@@ -1280,7 +1291,15 @@
         "research/sci-002-extension-iv/results/municipal-comparison.json",
         "research/sci-002-extension-iv/results/pavement-stations-map.png",
         "research/sci-002-extension-iv/results/source-manifest.json",
-        "research/sci-002-extension-iv/test_qualify_pavement_elevation.py"
+        "research/sci-002-extension-iv/test_qualify_pavement_elevation.py",
+        "research/sci-002-extension-v/README.md",
+        "research/sci-002-extension-v/SCI-002-EXTENSION-V-REPORT.md",
+        "research/sci-002-extension-v/results/aoi-wide-exposure-comparison.json",
+        "research/sci-002-extension-v/results/aoi-modeled-road-exposure.png",
+        "research/sci-002-extension-v/results/historical-impact-evidence.json",
+        "research/sci-002-extension-v/results/operational-source-qualification.json",
+        "research/sci-002-extension-v/results/targeted-science-qualification.json",
+        "research/sci-002-extension-v/results/source-manifest.json"
       ],
       "results": {
         "actual_branch_heads_reconciled": true,
@@ -1400,6 +1419,51 @@
           "remaining_science_gates_changed": false,
           "production_state_changed": false,
           "tests": "4 extension unit tests, Python compile, JSON/artifact checks passed; application deterministic suite passed; browser smoke blocked by missing pinned Chromium executable"
+        },
+        "extension_v": {
+          "status": "completed_research_only_partial_scope",
+          "checkpoint": "73cb0253fbcfef6b56280a583c24b0ac43c813ee",
+          "report": "research/sci-002-extension-v/SCI-002-EXTENSION-V-REPORT.md",
+          "workstreams": {
+            "A": {
+              "road_segments_clipped": 76,
+              "unique_named_roads": 30,
+              "road_centerline_length_m": 7231.82,
+              "HAT_length_m": 0,
+              "HAT_plus_1_6_length_m": 141.6,
+              "HAT_plus_3_9_length_m": 2383.505,
+              "Eagle_Avenue_HAT_plus_3_9": "9.995 m / 5.884%",
+              "Island_View_Avenue_HAT_plus_3_9": "16.559 m / 10.245%",
+              "interpretation": "modeled exact line/polygon context only"
+            },
+            "B": {
+              "pre_features": 1,
+              "post_features": 327,
+              "recovered_features": 356,
+              "post_camp_ellis_named_features": 32,
+              "recovered_camp_ellis_named_features": 15,
+              "direct_road_join": "Surf Street and Fairhaven Avenue only",
+              "municipal_records": "Jan 10 and Jan 13 2024 corridor narratives preserved separately"
+            },
+            "C": {
+              "NERACOOS": "B01 waves/met/currents and Hohonu bounded samples structurally validated",
+              "NWS_hourly_forecast": "156 periods contract-validated",
+              "USGS_Camp_Ellis": "HTTP 503 in bounded retrieval",
+              "rights": "source-specific and UNE permission-gated"
+            },
+            "D": {
+              "NOAA_H08258_known_soundings": 2295,
+              "NOAA_H08258_vertical_datum": "MLLW",
+              "NOAA_H08258_horizontal_datum": "NAD27 original records",
+              "USACE_2021_survey": "MLLW, 5.37 ft cited correction, partial shoalest-sounding chart",
+              "continuous_bathymetry_gate": "open",
+              "sensor_zero_gate": "open",
+              "independent_validation_gate": "open"
+            }
+          },
+          "production_state_changed": false,
+          "external_correspondence_sent": 0,
+          "tests": "focused Extension V tests 3 passed; full deterministic Python/Node and assembled artifact validation passed; browser smoke blocked by missing pinned Chromium executable"
         }
       },
       "blockers": [
@@ -1410,7 +1474,9 @@
         "No scientifically defensible new wave or hydrodynamic run is justified before prerequisite closure.",
         "Protective-feature crest geometry and vertical control remain incomplete.",
         "Physical iPhone and later notification release gates remain open.",
-        "Descriptive MGS same-cell deltas, including conditional threshold counts, are not qualified geomorphic change measurements."
+        "Descriptive MGS same-cell deltas, including conditional threshold counts, are not qualified geomorphic change measurements.",
+        "Extension V confirms new evidence but does not close continuous bathymetry, Camp Ellis sensor-zero, independent spatial validation, forecast-skill or redistribution-permission gates.",
+        "NOAA H08258 raw A93 has no assigned license; USACE underlying point file was not identified; no external requests were sent."
       ],
       "assignment_path": "docs/coordination/SCI-002-ASSIGNMENT.md",
       "assignment_commit": "e385c51b73a200d2cf3fb9a91a3e32279be963b8",
@@ -1511,7 +1577,7 @@
       "observed_head": "638ff523a233daa92d67cb0d02c8c61fbd1e8719",
       "evidence": "docs/campaign-8/OWNER-REPORT.md",
       "scope": "Consume recovered GIS and MGS handoff; reconcile AOI lineage and checksums, integrate only permission-qualified research products, preserve legacy production functionality, qualify version-aware QA and review candidate; no production release.",
-      "next": "Owner opens or authorizes a changed isolated HTTPS transport for candidate sacocast-campaign8-88d3487eb63a, completes physical Safari/Home Screen/VoiceOver and NOTIFY-004/005 review, then reconciles OPS-001/scientific gates. No merge, deployment or production release authorization.",
+      "next": "Consume the verified SCI-002 Extension V research-only handoff at source checkpoint 73cb0253fbcfef6b56280a583c24b0ac43c813ee only within the existing isolated candidate and release gates. No merge, deployment or production release authorization.",
       "results": {
         "implementation_checkpoint": "88d3487eb63a99a01b0cf3abd5256111d6265b22",
         "checkpoint_commit": "638ff523a233daa92d67cb0d02c8c61fbd1e8719",
@@ -1524,7 +1590,20 @@
         "roadway_qc_handoff_checkpoint": "3b171b69d7a2b136b3c35e31d8403ce78c054f6d",
         "science_extension_iii": "f02e334bbae8f89fb2efc24770a8b8f9ab0b78e6 consumed; scientific gates remain open",
         "science_extension_iv": "318b589c62c6e2aaa3e3c335b9d3117ba1d17d40 consumed and qualified; exact producer hashes, 111 profile rows, 55/57 Eagle and 46/54 Island supported stations, access/interior class-2 distributions, municipal scenario separation and EPT vertical-reference limitation validated research-only",
-        "science_extension_v": "not published on the verified SCI-002 branch; no speculative integration",
+        "science_extension_v": {
+          "status": "published_research_only_handoff",
+          "source_branch": "research/coastal-science-campaign-2",
+          "source_checkpoint": "73cb0253fbcfef6b56280a583c24b0ac43c813ee",
+          "report": "research/sci-002-extension-v/SCI-002-EXTENSION-V-REPORT.md",
+          "handoff": "Consume scenario-separated road metrics, direct historical polygon joins, bounded operational source contracts and targeted datum/rights qualification only after existing ENG-009 research-only gates.",
+          "production_eligible": false,
+          "required_consumer_restrictions": [
+            "preserve unknown versus zero",
+            "do not infer flood extent or closure from modeled geometry",
+            "do not publish restricted raw data",
+            "do not alter thresholds or deployment order"
+          ]
+        },
         "browser_smoke": "roadway QC, Extension IV panel and research gallery passed at 390/1440 CSS px",
         "pwa_notification": "7 isolated tests passed; manifest/scope/icons, standalone gate, accessibility, fail-closed eligibility, payload compatibility, additive migration/rollback mocks and candidate hashes qualified; NOTIFY-004/005 remain open",
         "full_validator": "deterministic Python/Node, syntax and assembled-artifact stages passed; isolated legacy harness reached real map assertions with 18 tiles requested, 0 loaded, blankFraction 0.9871, controls and 5 camera markers present",
@@ -1581,7 +1660,7 @@
       }
     }
   ],
-  "last_reconciliation": "2026-12-12",
+  "last_reconciliation": "2026-12-13",
   "coordination_mode": {
     "monitor": "Hourly ChatGPT project watch configured; verify actual scheduled runs rather than presume success.",
     "policy": "Notify owner only for new verified milestone, cleared dependency, concrete decision or actionable assignment. No manual status relay; missing session history is not proof of failure. Fresh sessions recover assignments from register. Coordinator does not automatically launch Work or Codex.",

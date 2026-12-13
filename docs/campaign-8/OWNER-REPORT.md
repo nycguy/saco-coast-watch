@@ -189,3 +189,29 @@ blank fraction 0.9871. Exact HTTPS owner rendering remains unavailable with
 `ERR_TUNNEL_CONNECTION_FAILED`; physical iPhone Safari/Home Screen/VoiceOver,
 NOTIFY-004/005, OPS-001 acceptance, scientific maturity and production
 authorization remain open.
+
+## Final candidate independent-readiness continuation
+
+The final local candidate incorporates SCI-002 continuation checkpoint
+`36c268fe7f52c8b484ed7a73f936db455f106057` through exact handoff/manifest
+copies and `data/research/sci-002-full-backlog/continuation-consumer.json`.
+The mobile-first Science panel exposes benchmark, terrain and gate focus
+controls for the 95-record NDBC storm-window benchmark, 446/361 building
+query/AOI counts, roadway alignment examples, and NOAA ENC/USGS/flowline
+coverage. It keeps raw-QC and missingness limitations, the 0.17 m derivative
+discrepancy, Island View Avenue versus Street, and bathymetry/common-datum/
+validation/dynamic-model gates visible. Nothing is eligible for alerts,
+forecasts, closures, routes, property or production use.
+
+Independent qualification passed at checkpoint
+`74adcc34927e81cd0a7fe269d4d50bffd1450c0c`: 399 Python tests, 283
+Node/Worker tests, 5 continuation tests, and a 93-dataset candidate
+qualifier. Responsive smoke passed at 320/375/390/430/768/1440 CSS px;
+Extension VIII, research-gallery, notification UI and continuation interaction
+checks passed. This remains a local nonproduction review candidate.
+
+Owner acceptance remains required for exact HTTPS rendering, physical
+Safari/Home Screen/VoiceOver, NOTIFY-004/005, OPS-001 and scientific maturity.
+The configured route still fails `ERR_TUNNEL_CONNECTION_FAILED` (HTTP 403
+tunnel refusal). No merge, deployment, live Worker/D1 or subscriber/push
+mutation, recurring cost or production authorization was introduced.

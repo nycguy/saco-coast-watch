@@ -37,3 +37,20 @@ The validator’s real remote-tile result remains 18 requested/0 loaded with
 accessible fallback passing. The exact HTTPS portal and physical Safari gates
 remain owner-controlled, and this candidate has not altered the established
 deployment order.
+
+## Final independent-readiness candidate
+
+The superseding local candidate is built from the continuation-integrated
+assigned branch after checkpoint `74adcc34927e81cd0a7fe269d4d50bffd1450c0c`.
+It contains 93 hashed datasets and SCI-002 continuation checkpoint
+`36c268fe7f52c8b484ed7a73f936db455f106057`. The continuation is explicitly
+research-only; NDBC, building, roadway and bathymetry products cannot feed
+alerts, forecasts, routes, closures, property decisions or production.
+
+If owner review identifies a defect, expire this isolated artifact and retain
+the prior qualified candidate. Rollback is preview expiry/stop only: no Pages,
+Worker/D1, schedule, subscriber, VAPID or notification state was changed.
+Release remains blocked until authorized HTTPS rendering, physical Safari
+evidence, NOTIFY-004/005, OPS acceptance, scientific gates and owner
+authorization are complete. The genuine legacy map result remains 18
+requested/0 loaded with accessible fallback passing.

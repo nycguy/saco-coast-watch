@@ -180,3 +180,23 @@ research-only evidence. The current candidate is
 `sacocast-campaign8-c14a3483e426` with 91 datasets and a passing qualifier.
 No HTTPS owner preview, physical iPhone acceptance, NOTIFY-004/005 acceptance,
 OPS acceptance, scientific gate closure or production authorization is claimed.
+
+## Final Candidate Independent-Readiness Continuation
+
+- New qualified SCI-002 source: `36c268fe7f52c8b484ed7a73f936db455f106057`.
+  Exact handoff/manifest hashes are recorded in the consumer and copied into
+  the candidate; NDBC benchmark, building query/AOI counts, roadway derivative
+  discrepancy and bathymetry gates remain research-only.
+- Integrated checkpoint: `74adcc34927e81cd0a7fe269d4d50bffd1450c0c`.
+  Candidate qualification passed with 93 datasets. Independent tests passed
+  399 Python and 283 Node/Worker tests, including 5 continuation tests;
+  browser smoke covered 320/375/390/430/768/1440 CSS px without overflow and
+  exercised continuation focus controls.
+- The authorized HTTPS route remained unavailable (`ERR_TUNNEL_CONNECTION_FAILED`,
+  HTTP 403 tunnel refusal). No unchanged tunnel retry is planned. Physical
+  iPhone review, NOTIFY-004/005, OPS acceptance, scientific maturity and
+  production release remain owner-controlled gates.
+
+Next restart action: fetch the latest assigned checkpoint, preserve the
+qualified local candidate, and wait for changed HTTPS transport or owner
+device evidence. Do not merge, deploy or mutate live notification state.

@@ -84,3 +84,18 @@ documented and tested only; it was not applied to live D1.
 The candidate remains development-only. The configured HTTPS portal still
 returns `ERR_TUNNEL_CONNECTION_FAILED`; physical Safari/Home Screen/VoiceOver,
 NOTIFY-004/005, OPS acceptance and production authorization remain open.
+
+## Superseding final-readiness candidate
+
+The candidate includes SCI-002 continuation checkpoint
+`36c268fe7f52c8b484ed7a73f936db455f106057`, exact handoff/manifest copies,
+and the hash-bound continuation consumer. It contains 93 datasets and exposes
+interactive benchmark, terrain and gate focus controls while preserving
+research-only restrictions, the 0.17 m roadway derivative discrepancy and
+Island View Avenue/Street distinction.
+
+Independent qualification passed with 399 Python and 283 Node/Worker tests,
+5 continuation consumer tests, and responsive browser smoke at
+320/375/390/430/768/1440 CSS px. The configured HTTPS route remains blocked
+by `ERR_TUNNEL_CONNECTION_FAILED`/HTTP 403; local smoke is review evidence,
+not hosted or physical-device acceptance. Do not merge or deploy.

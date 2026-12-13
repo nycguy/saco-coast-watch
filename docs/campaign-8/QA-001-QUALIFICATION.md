@@ -51,3 +51,26 @@ passed deterministic, syntax, resource and accessible fallback stages. It
 correctly remains failed at the genuine external map gate: 18 requested tiles,
 0 loaded, `blankFraction 0.9871`. The configured HTTPS tunnel still fails, and
 physical Safari/Home Screen/VoiceOver was not performed.
+
+## Final candidate independent-readiness continuation
+
+This continuation consumes qualified SCI-002 source checkpoint
+`36c268fe7f52c8b484ed7a73f936db455f106057`. The exact sanitized handoff and
+manifest are copied byte-for-byte into the candidate with hashes
+`ea25df08105956ec391d60709609752e33b6ab053a1a18f877227c61c4ea109d` and
+`f85e17e2627ab02e8d9d58a496e07e8972a58874ef2e24b5e9b4c2cd8e970736`.
+The consumer remains research-only and production-ineligible. It preserves the
+95-record NDBC storm-window benchmark, 446 queried/361 exact-AOI building
+features, the 0.17 m roadway derivative discrepancy, Island View
+Avenue/Street distinction, and the no-common-datum/continuous-bathymetry/
+independent-validation/dynamic-model gates.
+
+After final readiness assertion repair at checkpoint
+`74adcc34927e81cd0a7fe269d4d50bffd1450c0c`, the local independent suite
+passed 399 Python tests and 283 Node/Worker tests; the focused continuation
+consumer suite passed 5 tests. The assembled qualifier passed with 93 hashed
+datasets. Mobile-first browser smoke passed without horizontal overflow at
+320/375/390/430/768/1440 CSS px and exercised continuation focus selection.
+The HTTPS route remains unavailable (`ERR_TUNNEL_CONNECTION_FAILED`, HTTP 403
+tunnel refusal), so physical device, NOTIFY-004/005, OPS-001, scientific
+maturity and production gates remain open.

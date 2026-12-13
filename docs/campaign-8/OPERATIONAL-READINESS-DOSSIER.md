@@ -173,3 +173,18 @@ is inferred.
    Safari/Home Screen/VoiceOver review for the exact Campaign VIII candidate.
 5. Keep production release authorization, notification acceptance and
    unresolved scientific maturity/forecast-skill gates separate.
+
+## Final candidate operational reconciliation
+
+The final-readiness candidate remains isolated and nonproduction. Local
+qualification passed with 93 datasets, 399 Python tests, 283 Node/Worker
+tests and six-width responsive smoke. The SCI-002 continuation is research
+only and does not change operational forecasts, notifications or delivery
+health. OPS-001 remains `review_required_not_accepted` at 74.16 hours with
+445/445 healthy slots; its two optional-webcam HTTP 403 failures remain
+publication-resilience review items, not evidence of delivery acceptance.
+
+The exact authorized HTTPS route still returns tunnel failure, so no owner
+device or Safari acceptance is claimed. Release/rollback remains preview
+expiry/stop with the prior candidate retained; no production, Worker/D1,
+subscriber, schedule or recurring-cost state changed.

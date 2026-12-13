@@ -1288,7 +1288,7 @@
       "id": "SCI-002",
       "owner_environment": "Work",
       "assignment": "Integrated coastal science, data intelligence and research",
-      "status": "checkpoint_in_progress_full_backlog",
+      "status": "checkpoint_completed_full_backlog_scientific_gates_open",
       "branch": "research/coastal-science-campaign-2",
       "depends_on": [
         "DATA-003",
@@ -1299,9 +1299,9 @@
         "EXPOSURE-001"
       ],
       "assignment_ref": "ops/project-coordination",
-      "evidence": "research/sci-002-full-backlog/README.md",
-      "next": "Continue S1 independent event reconstruction and S2 cross-station reproducibility, then integrate S3-S8 outputs as they pass tests; no duplicate acquisition or production promotion.",
-      "observed_head": "bb8249b3d244d5f88ca2d629f95f3b8d7119c5e6",
+      "evidence": "research/sci-002-full-backlog/SCI-002-FULL-BACKLOG-REPORT.md",
+      "next": "Preserve the verified S0-S8 research checkpoint and owner decision queue. Do not repeat completed acquisition. Resolve only genuinely new evidence gates: Camp Ellis sensor zero, continuous bathymetry/common vertical control, independent spatial validation, protective crest, MGS/UNE permissions, authentic forecast identity, and pavement-specific survey evidence. ENG-009 may consume compact research-only derivatives; no production integration or deployment.",
+      "observed_head": "cdb624d244245fcb746408741bd8134cd2964bed",
       "published_evidence": [
         "docs/parallel-campaigns/SCI-002-ASSIGNMENT-STATUS.json",
         "docs/parallel-campaigns/SCI-002-SOURCE-INVENTORY.json",
@@ -1831,39 +1831,70 @@
           ]
         },
         "full_backlog": {
-          "status": "in_progress",
-          "checkpoint": "bb8249b3d244d5f88ca2d629f95f3b8d7119c5e6",
-          "queue": [
-            "S0",
-            "S1",
-            "S2",
-            "S3",
-            "S4",
-            "S5",
-            "S6",
-            "S7",
-            "S8"
+          "status": "completed_checkpoint_with_scientific_gates_open",
+          "checkpoint_commit": "cdb624d244245fcb746408741bd8134cd2964bed",
+          "baseline_checkpoint": "7406a92a184c76f938e70476ee16dcbd0541d2be",
+          "work_packages": {
+            "S0": "complete_recovery_and_hash_ledger",
+            "S1": "complete_98_episodes_54_clusters_exact_identity",
+            "S2": "complete_910300_strict_pairs_and_ndbc_boundary",
+            "S3": "complete_native_1m_terrain_road_baseline",
+            "S4": "complete_independent_spatial_exposure_audit",
+            "S5": "complete_synthetic_only_numerical_verification",
+            "S6": "complete_structural_monitoring_contract_audit",
+            "S7": "complete_gate_audit_and_eng009_handoff",
+            "S8": "complete_reserve_disposition_no_repeat_acquisition"
+          },
+          "metrics": {
+            "portland_rows": 937688,
+            "portland_qualified_rows": 921179,
+            "fresh_episodes": 98,
+            "fresh_clusters": 54,
+            "episodes_at_or_above_13_ft_mllw": 7,
+            "episodes_at_or_above_14_ft_mllw": 1,
+            "maximum_observed_ft_mllw": 14.572,
+            "camp_ellis_unique_timestamps": 932420,
+            "camp_ellis_approved_rows": 916925,
+            "camp_ellis_provisional_rows": 15495,
+            "strict_cross_station_pairs": 910300,
+            "anomaly_pearson_r": 0.111988,
+            "roads_source_features": 78,
+            "roads_clipped_features": 76,
+            "clipped_geometry_parts": 85,
+            "clipped_centerline_length_m": 7231.825,
+            "eagle_centerline_terrain_min_m_navd88": 2.68,
+            "eagle_centerline_terrain_min_ft_navd88": 8.792651,
+            "island_view_centerline_terrain_min_m_navd88": 2.9,
+            "island_view_centerline_terrain_min_ft_navd88": 9.514436,
+            "mgs_public_exhibit_records": 4906,
+            "mgs_primary_aoi_records": 3442,
+            "protective_geometry_aoi_area_m2": 157.505,
+            "protective_geometry_boundary_m": 52.014,
+            "forecast_candidates": 278,
+            "forecast_eligible": 0
+          },
+          "artifacts": {
+            "report": "research/sci-002-full-backlog/SCI-002-FULL-BACKLOG-REPORT.md",
+            "handoff": "research/sci-002-full-backlog/ENG-009-HANDOFF.md",
+            "package_root": "research/sci-002-full-backlog/",
+            "tests": "15 deterministic unittest tests; Python compilation; JSON validation; hash and privacy assertions"
+          },
+          "gates_open": [
+            "Camp Ellis sensor-zero continuity",
+            "continuous modern bathymetry/common vertical control",
+            "independent spatial historical validation",
+            "protective crest elevation and performance",
+            "MGS accuracy and redistribution terms",
+            "UNE monitoring reuse permission",
+            "authentic same-identity forecast archive and skill",
+            "pavement-specific elevation survey",
+            "orthophoto alignment",
+            "exact building polygon-union recomputation",
+            "Island View Street 0.17 m public-versus-ledger discrepancy"
           ],
-          "completed": [
-            "S0 recovery ledger"
-          ],
-          "active": [
-            "S1 independent event detector",
-            "S2 cross-station and wave reproducibility",
-            "S3/S4 spatial and terrain audit",
-            "S5/S6 numerical and monitoring qualification"
-          ],
-          "reserve": [
-            "S8 only if actual new evidence remains"
-          ],
-          "recovered_drive_object": "DATA-003-package-h-analysis.zip.part-000",
-          "recovered_drive_file_id": "1I-cjfm1uvJqW-B-AXI7lU-M39Oe4ubGa",
-          "recovered_bytes": 15520183,
-          "recovered_sha256": "9ec3255b00af41786425e93172f43261d0d7d98c2afa9a9d453582a7adabfd8f",
           "production_state_changed": false,
-          "external_correspondence_sent": 0,
-          "zero_recurring_cost": true,
-          "handoff_maturity": "S0 source recovery and ledger qualified; downstream packages pending independent tests"
+          "external_correspondence": false,
+          "recurring_cost_added": false
         }
       },
       "blockers": [
@@ -2199,10 +2230,10 @@
     }
   },
   "continuation_dispatch": {
-    "status": "in_progress",
+    "status": "checkpoint_published_scientific_gate_queue_open",
     "extension": "owner-directed full-backlog S0-S8",
-    "baseline": "bb8249b3d244d5f88ca2d629f95f3b8d7119c5e6",
+    "baseline": "cdb624d244245fcb746408741bd8134cd2964bed",
     "total_active_execution_hours_max": 14,
-    "priority": "Independent event/station reconstruction, spatial audit, verification and monitoring; publish incremental handoffs"
+    "priority": "Owner decision queue only for newly qualified evidence; no repeat acquisition, no production, no deployment"
   }
 }

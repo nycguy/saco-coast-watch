@@ -48,23 +48,23 @@
       "assignment": "72-hour production reliability acceptance",
       "status": "review_required_not_accepted",
       "branch": "ops-validation",
-      "observed_head": "44835535681797d1a97552c19180452cfd569145",
+      "observed_head": "52f0199ecd1310572583666b6df8083ff38c24d1",
       "evidence": "operational-validation.json",
       "earliest_completion_utc": "2026-12-13T02:00:52Z",
       "next": "Owner review of completed cohort and original acceptance targets, workflow failures and isolated candidate remediation; no automatic acceptance or production change.",
       "results": {
-        "elapsed_hours": 74.16,
-        "expected_slots": 445,
-        "healthy_slots": 445,
+        "elapsed_hours": 82,
+        "expected_slots": 492,
+        "healthy_slots": 492,
         "missing_or_unhealthy_slots": 0,
         "observed_delivery_success_fraction": 1,
         "longest_publication_interval_minutes": 19.966666666666665,
         "workflow_conclusions": {
-          "success": 452,
+          "success": 500,
           "failure": 2,
-          "queued": 1
+          "in_progress": 1
         },
-        "successful_run_slots": 442,
+        "successful_run_slots": 489,
         "automatic_acceptance": false,
         "failed_runs": [
           48961682261,
@@ -1300,7 +1300,7 @@
       ],
       "assignment_ref": "ops/project-coordination",
       "evidence": "research/sci-002-full-backlog/SCI-002-FULL-BACKLOG-REPORT.md",
-      "next": "Preserve the verified S0-S8 research checkpoint and owner decision queue. Do not repeat completed acquisition. Resolve only genuinely new evidence gates: Camp Ellis sensor zero, continuous bathymetry/common vertical control, independent spatial validation, protective crest, MGS/UNE permissions, authentic forecast identity, and pavement-specific survey evidence. ENG-009 may consume compact research-only derivatives; no production integration or deployment.",
+      "next": "Resume privacy remediation first, then targeted independent raw NDBC, building geometry and roadway discrepancy/terrain verification where authorized inputs accessible. Check already-authorized replies; no repeat or new correspondence. Stop at actual owner dependencies.",
       "observed_head": "68d683ce810b4828d82942caa10f7c523ffc58bf",
       "published_evidence": [
         "docs/parallel-campaigns/SCI-002-ASSIGNMENT-STATUS.json",
@@ -1894,7 +1894,12 @@
           ],
           "production_state_changed": false,
           "external_correspondence": false,
-          "recurring_cost_added": false
+          "recurring_cost_added": false,
+          "privacy_followup": {
+            "status": "open_priority",
+            "finding": "Private storage identifiers are present in the current recovery ledger despite reported privacy assertions. Do not reproduce identifiers or incorporate ledger in public consumer. Sanitize current tree, reverify manifests and review owner-controlled sharing; historical commits retain prior content absent separately authorized remediation.",
+            "history_rewrite_authorized": false
+          }
         }
       },
       "blockers": [
@@ -1912,7 +1917,7 @@
         "Extension VI remains partial: spatial historical validation, continuous bathymetry, sensor-zero, forecast skill and redistribution permissions are open."
       ],
       "assignment_path": "docs/coordination/SCI-002-ASSIGNMENT.md",
-      "assignment_commit": "1fe4ad2dc6297f28e9b0f08c9ef00b082431ca0d",
+      "assignment_commit": "2e9335bdab1545ffdfc9cea2db873512a6623c8b",
       "parallel_handoff": "SCI-002 owns private source/actual scientific acquisition and upstream reproduction; ENG-009 owns consumer integration and engineering. Early compact AOI/derivative handoff required.",
       "execution_note": "Owner requested consolidated parallel workstreams. Existing assignment amended, verified previous checkpoints preserved; no session launched by coordinator.",
       "related_quality_findings": [
@@ -1939,7 +1944,7 @@
       "continuation_dispatch": {
         "status": "ready_to_resume_owner_launch",
         "extension": "IX",
-        "baseline": "7406a92a184c76f938e70476ee16dcbd0541d2be",
+        "baseline": "68d683ce810b4828d82942caa10f7c523ffc58bf",
         "total_active_execution_hours_max": 14,
         "plan": {
           "ref": "ops/project-coordination",
@@ -1960,10 +1965,11 @@
           "S7",
           "S8"
         ],
-        "queue_path": "research/sci-002-extension-ix/LONG-RUN-QUEUE.md",
-        "prior_run_result": "Owner reported ended; no remotely published successor; completion not verified."
+        "queue_path": "research/sci-002-full-backlog/LONG-RUN-QUEUE.md",
+        "prior_run_result": "Owner reports ended; 21 tests and full-backlog products published; independent raw NDBC/building/orthophoto/roadway gates remain open.",
+        "priority": "P0 current-tree private storage identifier redaction and complete privacy regression, then genuinely remaining source-specific validation"
       },
-      "handoff": "research/sci-002-extension-viii/ENG-009-HANDOFF.md"
+      "handoff": "research/sci-002-full-backlog/ENG-009-HANDOFF.md"
     },
     {
       "id": "ENG-008",
@@ -2022,7 +2028,7 @@
       "branch": "implementation/coastal-platform-campaign-8",
       "assignment_ref": "ops/project-coordination",
       "assignment_path": "docs/coordination/ENG-009-ASSIGNMENT.md",
-      "assignment_commit": "18785c9c410803452d159365745d19b9f92edbe4",
+      "assignment_commit": "f419905cf0d8d5db16fc25f162893ffc62b7f183",
       "depends_on": [
         "ENG-008"
       ],
@@ -2038,7 +2044,7 @@
       "observed_head": "6326689a8ecf47d66590b480842d901fe8a80e56",
       "evidence": "docs/campaign-8/OWNER-REPORT.md",
       "scope": "Consume recovered GIS and MGS handoff; reconcile AOI lineage and checksums, integrate only permission-qualified research products, preserve legacy production functionality, qualify version-aware QA and review candidate; no production release.",
-      "next": "Owner review of the qualified Extension VIII candidate, exact HTTPS transport and physical/device gates; preserve owner/OPS/QA/scientific/production gates. E8 reserve remains dormant until a concrete new defect appears.",
+      "next": "Resume remaining E4/E5 original notification implementation branches and actual quiet-hours preference gap; consume sanitized SCI-002 full-backlog handoff, complete missing responsive and independent QA/NOTIFY-004 eligible evidence and latest review package. No production.",
       "results": {
         "implementation_checkpoint": "ba6a26de278126bd8967a25dd12c7cd727b95844",
         "checkpoint_commit": "ba6a26de278126bd8967a25dd12c7cd727b95844",
@@ -2160,6 +2166,14 @@
           "products": "Seven exact byte/hash-bound compact products including archive atlas, CSV catalogue, cross-station, network, building/protective, gate matrix and source manifest",
           "browser": "Search/filter/detail and integrated spatial controls passed at 390/1440 CSS px",
           "restrictions": "Native datum/QC and uncertainty preserved; no flood, closure, damage, safety, forecast-skill, frequency or production inference"
+        },
+        "full_backlog_followup": {
+          "status": "remaining_evidence_and_implementation_gaps",
+          "science_source": "68d683ce810b4828d82942caa10f7c523ffc58bf",
+          "science_handoff": "research/sci-002-full-backlog/ENG-009-HANDOFF.md",
+          "consumer_restriction": "Do not copy private recovery ledger; affected products require sanitized manifest/rights",
+          "notification_branch_evidence": "NOTIFY-002 and NOTIFY-003 assigned refs absent; root/Worker quiet-hours functionality gap explicitly documented in prior qualification report; NOTIFY-004 not accepted",
+          "responsive_evidence": "390/1440 verified; complete required widths for new candidate"
         }
       },
       "execution_note": "ENG-009 completed independently executable E0-E7 scope for the owner-directed full-backlog campaign; Extension VIII is consumed and independently qualified in the nonproduction candidate. Source metadata, scientific maturity, OPS owner review, HTTPS/device acceptance, notification delivery and production authorization remain separate.",
@@ -2183,10 +2197,10 @@
         "total_active_execution_hours_max": 14
       },
       "continuation_dispatch": {
-        "status": "owner_review_ready_extension_viii_full_backlog_qualified",
-        "baseline": "fa9a21630ceddadffdc48dd2071aafeadc659503",
+        "status": "ready_to_resume_owner_launch",
+        "baseline": "6326689a8ecf47d66590b480842d901fe8a80e56",
         "total_active_execution_hours_max": 14,
-        "priority": "Review exact 73-dataset Extension VIII candidate over authorized HTTPS and complete physical/device, OPS, notification, scientific and release gates; do not merge or deploy",
+        "priority": "Actual notification requirement gaps and original branch evidence, sanitized new science integration and independent QA",
         "plan": {
           "ref": "ops/project-coordination",
           "path": "docs/coordination/LONG-RUN-DEVELOPMENT-PLAN.md",
@@ -2221,8 +2235,8 @@
     "current_parallel_campaigns": {
       "codex": "ENG-009",
       "work": "SCI-002",
-      "codex_session": "owner_reported_ended_no_new_checkpoint_full_backlog_ready",
-      "work_session": "owner_directed_full_backlog_in_progress",
+      "codex_session": "owner_reported_ended_verified_remaining_product_work_ready",
+      "work_session": "owner_reported_ended_verified_privacy_and_targeted_validation_ready",
       "rule": "One Work and one Codex session; parallel compatible workstreams within each if supported, no duplicate session or conflicting writes; incremental qualified handoffs; no deployment order or gate change."
     },
     "long_run_development_plan": {

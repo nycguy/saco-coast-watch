@@ -26,7 +26,7 @@ def main() -> int:
         page.select_option("#extensionViiWindow", "january_13_2024_fixed_window")
         changed = page.locator(".extension-vii-panel").inner_text()
         assert "14.572 ft MLLW" in changed
-        assert "9.43 ft native NAVD88" in changed
+        assert "9.430 ft native NAVD88" in changed
         assert "Skill not qualified" in changed
         assert "not closures" in changed
         assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")

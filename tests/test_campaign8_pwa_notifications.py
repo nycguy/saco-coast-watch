@@ -84,10 +84,9 @@ class Campaign8PwaNotificationQualificationTests(unittest.TestCase):
         self.assertIn('role="status" aria-live="polite"', html)
         self.assertIn("<legend>Coastal Event Notifications</legend>", html)
         self.assertIn("<legend>Custom Threshold Alerts</legend>", html)
-        # Quiet hours are not a shipped preference.  Keep that limitation
-        # explicit instead of allowing a reviewer to infer silent suppression.
-        self.assertNotIn("quietHours", html)
-        self.assertNotIn("quietHours", (ROOT / "js/push-ui.mjs").read_text(encoding="utf-8"))
+        for control in ("pushQuietHoursEnabled", "pushQuietStart", "pushQuietEnd", "pushQuietTimezone", "pushCriticalOverride"):
+            self.assertIn(f'id="{control}"', html)
+        self.assertIn("quietHours", (ROOT / "js/push-ui.mjs").read_text(encoding="utf-8"))
         node(
             """
             import assert from 'node:assert/strict';
@@ -100,12 +99,20 @@ class Campaign8PwaNotificationQualificationTests(unittest.TestCase):
             """
         )
         node(
+            """
+            import assert from 'node:assert/strict';
+            import { DEFAULT_EVENT_NOTIFICATION_PREFERENCES } from './js/push-subscriptions.mjs';
+            assert.deepEqual(DEFAULT_EVENT_NOTIFICATION_PREFERENCES.quietHours,{enabled:true,start:'22:00',end:'07:00',timezone:'America/New_York'});
+            assert.equal(DEFAULT_EVENT_NOTIFICATION_PREFERENCES.criticalHazardsOverrideQuietHours,false);
+            """
+        )
+        node(
             f"""
             import assert from 'node:assert/strict';
             import {{ validateEventPreferences }} from './alerts/src/push-validation.mjs';
             import {{ disableCoastalNotifications }} from './js/push-subscriptions.mjs';
-            assert.deepEqual(validateEventPreferences(null), {{starts:true,ends:true,changes:true,sound:true}});
-            assert.deepEqual(validateEventPreferences({{starts:false}}), {{starts:false,ends:true,changes:true,sound:true}});
+            assert.deepEqual(validateEventPreferences(null).quietHours, {{enabled:true,start:'22:00',end:'07:00',timezone:'America/New_York'}});
+            assert.deepEqual(validateEventPreferences({{starts:false}}).quietHours, {{enabled:true,start:'22:00',end:'07:00',timezone:'America/New_York'}});
             assert.equal(validateEventPreferences({{sound:'yes'}}), null);
             const calls=[]; const values=new Map([['sacocast.push.device.v1',JSON.stringify({{deviceId:'{DEVICE_ID}',token:'{TOKEN}'}})]]);
             const storage={{getItem:k=>values.get(k)||null,removeItem:k=>values.delete(k)}};

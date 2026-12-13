@@ -1,6 +1,6 @@
 # SacoCast software development approach: repository-first coordinated execution
 
-Version 2.0 | Owner-directed workflow, 2026-12-12
+Version 2.1 | Owner-directed workflow, model allocation updated 2026-12-13
 
 ## Principle
 GitHub, not conversation history, is the durable source of task instructions, software, decisions and completion evidence. The canonical control plane is ops/project-coordination:docs/coordination/PROJECT-REGISTER.json and README.md. Application code remains in the same repository; the coordination branch is documentation-only and must never be merged wholesale into main or deployed. This approach supplements, not replaces, the pinned engineering-recovery skill and existing production, cost, scientific and test safeguards.
@@ -11,6 +11,13 @@ GitHub, not conversation history, is the durable source of task instructions, so
 - Codex: software implementation, integration, security, automated tests, independent release qualification, and separately authorized production release. Use qualified research contracts, not speculative science.
 - Owner: product direction, sensitive external actions, account provisioning/charges, physical-device acceptance, and explicit release authorization when required.
 Prefer one substantial engineering campaign and one substantial research campaign running in parallel when their scopes can be cleanly separated. Preserve original task IDs and evidence under umbrella campaigns; avoid overlapping writes, duplicate sessions, repeated acquisition and unnecessary small prompts. Use smaller assignments when isolation, independent review, external approvals or genuinely independent execution demand it. Production incidents and monitoring remain separate. A campaign does not authorize its dependent production gates.
+
+## Owner-mandated model allocation (2026-12-13)
+- Coordinating Chat: GPT-6.2, High reasoning, for roadmap analysis, assignment and prompt authoring, result review, reconciliation and continuation planning.
+- Codex and ChatGPT Work: GPT-5.6 Luna, High reasoning, for all SacoCast execution sessions, including new launches and resumed work.
+- Select and verify the actual model and reasoning settings through the supported launch interface or saved defaults. An instruction in a prompt is not evidence of the actual runtime configuration. Record requested and observed settings in dispatch/checkpoint evidence when available.
+- Do not knowingly substitute another model or reasoning level without owner approval. If the required setting is unavailable, unobservable or cannot be enforced by an orchestrator, report the limitation explicitly; do not claim compliance or automatically launch a nonconforming session. Preserve checkpoints and await an eligible launch or owner decision. Do not purchase credits or use paid API routes without approval.
+- Autonomous orchestration must honor these requirements; the coordinator must not claim it can launch or configure sessions unless that capability has been verified. Existing scientific, testing, release and cost restrictions remain unchanged.
 
 ## Assignment publication and dispatch
 1. Inspect latest register, actual task branches, main, relevant reports, tests, workflow and current architecture. Determine completed, partial, blocked and independently executable scope before assigning.

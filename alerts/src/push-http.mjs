@@ -214,8 +214,11 @@ export async function handlePushApi(req, env) {
   if (path === '/push/devices/preferences' && req.method === 'PUT') {
     const token = parseDeviceAuthorization(req.headers.get('Authorization'));
     if (!validDeviceId(body.deviceId) || !token) return reply({ error: 'Unauthorized' }, 401);
-    const ok = await setDevicePreferences(env.DB, body.deviceId, await hashDeviceToken(token), body.preferences, now);
-    return ok ? reply({ updated: true }) : reply({ error: 'Not found or invalid preferences' }, 404);
+    const tokenHash = await hashDeviceToken(token);
+    const ok = await setDevicePreferences(env.DB, body.deviceId, tokenHash, body.preferences, now);
+    if (!ok) return reply({ error: 'Not found or invalid preferences' }, 404);
+    const preferences = validateEventPreferences(body.preferences);
+    return preferences ? reply({ updated: true, preferences }) : reply({ error: 'Preference readback unavailable' }, 503);
   }
   if (path === '/push/devices/disable' && req.method === 'POST') {
     const token = parseDeviceAuthorization(req.headers.get('Authorization'));

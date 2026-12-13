@@ -7,6 +7,7 @@ const MAX_FEED_AGE = 20 * 60;
 const COASTAL = /coastal flood|storm surge|high surf|coastal storm|hurricane|tropical storm/i;
 const stamp = () => Math.floor(Date.now() / 1000);
 const digest = async value => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value))), b => b.toString(16).padStart(2, '0')).join('');
+const criticalHazard = properties => properties?.critical === true || String(properties?.critical || '').toLowerCase() === 'true' || String(properties?.severity || '').toLowerCase() === 'extreme' || String(properties?.urgency || '').toLowerCase() === 'immediate';
 
 function signature(properties) {
   const meaningful = {
@@ -34,7 +35,7 @@ export async function fetchCoastalAlertSnapshot(fetcher = fetch, now = Date.now(
     const alertId = p?.id || feature?.id;
     if (!p || typeof alertId !== 'string' || !COASTAL.test(String(p.event || '')) || ['Test','Exercise','Draft'].includes(p.status) || ['Test','Cancel','Error'].includes(p.messageType)) continue;
     const id = alertId.slice(0, 500);
-    events.set(id, { fingerprint: await digest(signature(p)), label: String(p.headline || p.event || 'Coastal alert').slice(0, 180), source: 'Official NWS alert', updated: Date.parse(p.updated || p.sent || '') || serverDate });
+    events.set(id, { fingerprint: await digest(signature(p)), label: String(p.headline || p.event || 'Coastal alert').slice(0, 180), source: 'Official NWS alert', severity: String(p.severity || ''), urgency: String(p.urgency || ''), criticalHazard: criticalHazard(p), updated: Date.parse(p.updated || p.sent || '') || serverDate });
   }
   return { observedAt: Math.floor(serverDate / 1000), events };
 }
@@ -61,7 +62,7 @@ export async function processCoastalPushEvents(env, { fetcher = fetch, now = Dat
     const kind = baseline ? classifyFreshEventTransition(before, next, nowSeconds, MAX_FEED_AGE + 60) : null;
     if (kind) {
       const detail = current || { label: 'The coastal alert is no longer active.', source: 'Official NWS alert' };
-      const event = { eventKey: key, fingerprint: current?.fingerprint || previous.fingerprint, kind, title: `${kind === 'start' ? 'Coastal alert issued' : kind === 'end' ? 'Coastal alert ended' : 'Coastal alert updated'}: ${detail.label}`, body: `${detail.source}. Check SacoCast and the official NWS alert for current details.`, url: COASTAL_ALERT_NOTIFICATION_URL };
+      const event = { eventKey: key, fingerprint: current?.fingerprint || previous.fingerprint, kind, criticalHazard: current?.criticalHazard === true, title: `${kind === 'start' ? 'Coastal alert issued' : kind === 'end' ? 'Coastal alert ended' : 'Coastal alert updated'}: ${detail.label}`, body: `${detail.source}. Check SacoCast and the official NWS alert for current details.`, url: COASTAL_ALERT_NOTIFICATION_URL };
       await enqueuePushTransition(env.DB, event, nowSeconds);
       transitions++;
     }

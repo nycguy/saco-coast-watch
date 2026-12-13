@@ -57,7 +57,7 @@ they are not inferred closed from archive correlations or synthetic tests.
 
 ## Tests
 
-The integrated package passed 15 deterministic `unittest` tests, Python
+The integrated package passed 21 deterministic `unittest` tests, Python
 compilation for all package scripts and tests, JSON validation, artifact hash
 comparisons for the parallel packages, and privacy assertions against known
 private Drive identifiers. Source-specific raw archives remain private.

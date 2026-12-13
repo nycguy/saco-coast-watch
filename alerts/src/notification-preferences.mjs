@@ -65,7 +65,7 @@ export function normalizeNotificationPreferences(value) {
   const quietHours = normalizeQuietHours(quietInput);
   if (!quietHours) return null;
   const criticalHazardOverride = booleanOr(
-    source.criticalHazardOverride ?? source.criticalOverride,
+    source.criticalHazardOverride ?? source.criticalOverride ?? source.criticalHazardsOverrideQuietHours,
     true,
   );
   if (criticalHazardOverride === null) return null;

@@ -48,23 +48,23 @@
       "assignment": "72-hour production reliability acceptance",
       "status": "review_required_not_accepted",
       "branch": "ops-validation",
-      "observed_head": "804f657164a4bf3b9a0e4f060c0428eda6b9f282",
+      "observed_head": "079451f044df7b6c8b0cf84fdcf0d0923d04c3a0",
       "evidence": "operational-validation.json",
       "earliest_completion_utc": "2026-12-13T02:00:52Z",
       "next": "Owner review of completed cohort and original acceptance targets, workflow failures and isolated candidate remediation; no automatic acceptance or production change.",
       "results": {
-        "elapsed_hours": 73,
-        "expected_slots": 438,
-        "healthy_slots": 438,
+        "elapsed_hours": 73.5,
+        "expected_slots": 441,
+        "healthy_slots": 441,
         "missing_or_unhealthy_slots": 0,
         "observed_delivery_success_fraction": 1,
         "longest_publication_interval_minutes": 19.966666666666665,
         "workflow_conclusions": {
-          "success": 445,
+          "success": 448,
           "failure": 2,
-          "in_progress": 1
+          "queued": 1
         },
-        "successful_run_slots": 435,
+        "successful_run_slots": 438,
         "automatic_acceptance": false,
         "failed_runs": [
           48961682261,
@@ -1268,7 +1268,7 @@
       ],
       "assignment_ref": "ops/project-coordination",
       "evidence": "research/sci-002-extension-viii/SCI-002-EXTENSION-VIII-REPORT.md",
-      "next": "ENG-009 may review the immutable Extension VIII compact products on its isolated branch. Remaining work requires owner-approved or newly accessible evidence for sensor zero, spatial HWM geometry, continuous bathymetry, permissions, protective crests, forecast identity, and pavement qualification; no production promotion.",
+      "next": "Resume Extension IX: independent episode reconstruction, station and wave QC reproducibility, spatial/roadway evidence audit, and consolidated owner decision package. Stop when independent work exhausted; no repeated blocked acquisition.",
       "observed_head": "7406a92a184c76f938e70476ee16dcbd0541d2be",
       "published_evidence": [
         "docs/parallel-campaigns/SCI-002-ASSIGNMENT-STATUS.json",
@@ -1812,7 +1812,7 @@
         "Extension VI remains partial: spatial historical validation, continuous bathymetry, sensor-zero, forecast skill and redistribution permissions are open."
       ],
       "assignment_path": "docs/coordination/SCI-002-ASSIGNMENT.md",
-      "assignment_commit": "c212c26f04b4904fbedeab38f73babc721e7defe",
+      "assignment_commit": "fd6d48af88e0858d63ccc5d2468178bc97bde084",
       "parallel_handoff": "SCI-002 owns private source/actual scientific acquisition and upstream reproduction; ENG-009 owns consumer integration and engineering. Early compact AOI/derivative handoff required.",
       "execution_note": "Owner requested consolidated parallel workstreams. Existing assignment amended, verified previous checkpoints preserved; no session launched by coordinator.",
       "related_quality_findings": [
@@ -1838,10 +1838,10 @@
       },
       "continuation_dispatch": {
         "status": "ready_to_resume_owner_launch",
-        "extension": "VIII",
-        "baseline": "53de6e622415fa63e7f90763d70ce465719b86b5",
+        "extension": "IX",
+        "baseline": "7406a92a184c76f938e70476ee16dcbd0541d2be",
         "total_active_execution_hours_max": 12,
-        "priority": "Actual archive-wide calculations and independent quality checks; no duplicate acquisition"
+        "priority": "Independent reproducibility and explicit quality/uncertainty checks; publish corrected exact handoffs and smallest owner decisions"
       },
       "handoff": "research/sci-002-extension-viii/ENG-009-HANDOFF.md"
     },
@@ -1902,7 +1902,7 @@
       "branch": "implementation/coastal-platform-campaign-8",
       "assignment_ref": "ops/project-coordination",
       "assignment_path": "docs/coordination/ENG-009-ASSIGNMENT.md",
-      "assignment_commit": "9069950cebb76ffcc10b9c538065bb516bd0a933",
+      "assignment_commit": "4fa187131a83f364593233e64db1aba5627339b1",
       "depends_on": [
         "ENG-008"
       ],
@@ -1918,7 +1918,7 @@
       "observed_head": "fa9a21630ceddadffdc48dd2071aafeadc659503",
       "evidence": "docs/campaign-8/OWNER-REPORT.md",
       "scope": "Consume recovered GIS and MGS handoff; reconcile AOI lineage and checksums, integrate only permission-qualified research products, preserve legacy production functionality, qualify version-aware QA and review candidate; no production release.",
-      "next": "Owner review of the qualified Extension VII candidate, exact HTTPS transport and physical/device gates; consume a future VIII handoff only after it is published and qualified. Preserve owner/OPS/QA/production gates.",
+      "next": "Resume Extension VIII consumer integration, cross-extension wave QC and evidence consistency, exact candidate and owner-review freeze; stop at genuine owner/external gates.",
       "results": {
         "implementation_checkpoint": "9f1e77041e4cbff886953a52755dbb81a52563a3",
         "checkpoint_commit": "fa9a21630ceddadffdc48dd2071aafeadc659503",
@@ -2027,6 +2027,14 @@
           "production_eligible": false,
           "restrictions": "research-only; preserve native reference frames; no raw restricted data; no closure/flood/damage/forecast-skill inference",
           "open_gates": "bathymetry, sensor zero, spatial validation, building geometry rights, forecast cohort, source permissions and dynamic modeling"
+        },
+        "science_extension_viii": {
+          "status": "published_research_only_consumer_pending",
+          "source_checkpoint": "7406a92a184c76f938e70476ee16dcbd0541d2be",
+          "report": "research/sci-002-extension-viii/SCI-002-EXTENSION-VIII-REPORT.md",
+          "handoff": "research/sci-002-extension-viii/ENG-009-HANDOFF.md",
+          "production_eligible": false,
+          "restrictions": "Native datum, scenario intersection, QC and uncertainty distinctions; no operational flood, closure, damage, forecast skill or frequency claims."
         }
       },
       "execution_note": "ENG-009 consumed and independently qualified corrected Extension V and actual-head Extension VI compact consumers; source metadata discrepancy, scientific maturity, OPS owner review, HTTPS/device acceptance and production authorization remain separate.",
@@ -2050,10 +2058,10 @@
         "total_active_execution_hours_max": 12
       },
       "continuation_dispatch": {
-        "status": "owner_review_ready_extension_vii_qualified",
+        "status": "ready_to_resume_owner_launch",
         "baseline": "fa9a21630ceddadffdc48dd2071aafeadc659503",
         "total_active_execution_hours_max": 12,
-        "priority": "Consume qualified VII research products; verify exact isolated candidate and owner decision dossier"
+        "priority": "Consume VIII, reconcile wave QC and source metadata; freeze tested isolated review candidate"
       }
     }
   ],
@@ -2068,8 +2076,8 @@
     "current_parallel_campaigns": {
       "codex": "ENG-009",
       "work": "SCI-002",
-      "codex_session": "owner_reported_done_verified_new_vii_integration_ready",
-      "work_session": "owner_reported_done_verified_extension_viii_checkpoint_published",
+      "codex_session": "owner_reported_done_verified_new_viii_integration_ready",
+      "work_session": "owner_reported_done_verified_extension_ix_ready",
       "rule": "One Work and one Codex session; parallel compatible workstreams within each if supported, no duplicate session or conflicting writes; incremental qualified handoffs; no deployment order or gate change."
     }
   },

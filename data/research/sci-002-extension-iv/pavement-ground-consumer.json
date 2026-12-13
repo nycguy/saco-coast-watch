@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "consumer_id": "eng009-sci002-extension-iv-pavement-ground-v1",
+  "task": "ENG-009",
+  "status": "research_only",
+  "operational_use": "disabled",
+  "handoff": {
+    "branch": "research/coastal-science-campaign-2",
+    "checkpoint": "318b589c62c6e2aaa3e3c335b9d3117ba1d17d40",
+    "qualification": "qualified_compact_research_handoff",
+    "report": "research/sci-002-extension-iv/SCI-002-EXTENSION-IV-REPORT.md",
+    "producer_script": "research/sci-002-extension-iv/qualify_pavement_elevation.py",
+    "producer_test": "research/sci-002-extension-iv/test_qualify_pavement_elevation.py",
+    "producer_test_count": 4
+  },
+  "rights_and_bytes": {
+    "raw_source_bytes_committed": false,
+    "derived_outputs": "Compact derived metrics, station classifications and public comparison summaries only",
+    "public_sources": true,
+    "unpublished_underlying_layers_redistributed": false,
+    "source_output_sha256": {
+      "report": "45af06cc5f6df35c0938923e8359ca47f28d26bd933a6835ec333d56e6b2e830",
+      "source_manifest": "5d5205aab3357c48cae65bb92310d613f579ae0f21505c4aa76ffc9501c47796",
+      "pavement_metrics": "7991d27cbcb11ca688cd24a4630ff0a157e7c7a075f083f1524129b413d844da",
+      "pavement_profile": "f8bab9126e56a70d0b8cfff98081bb169c1bf261b3588d957ee0243238a12216",
+      "municipal_comparison": "b25c600d34c7a8870ae4d95213be5b79db9bdcbe314e0831a878f3d4a92994fc",
+      "producer_test": "2f7ba80be152e1798cb9c75b87bd33d3852d0678e04b6fd7a24600bf6828e540"
+    }
+  },
+  "provenance": {
+    "road_alignment_crs": "EPSG:26919",
+    "orthophoto_crs": "EPSG:26919",
+    "lidar_source_horizontal_crs": "EPSG:3857",
+    "lidar_analysis_crs": "EPSG:26919",
+    "orthophoto": "Maine GeoLibrary South Coast 2021, 0.15 m pixel",
+    "lidar_source": "USGS South Coastal Maine 2020 EPT",
+    "lidar_leaves": [
+      "10-310-298-506",
+      "10-310-299-506",
+      "10-311-298-506",
+      "10-311-299-506"
+    ],
+    "classification_filter": "ASPRS class 2 only",
+    "horizontal_units": "metres",
+    "elevation_units": "metres",
+    "feet_conversion": 3.280839895013123,
+    "retrieved_at": "2026-12-13T00:28:00Z",
+    "vertical_reference_limitation": "The LiDAR EPT metadata does not declare a vertical CRS. Retain the prior GIS-005 source-package qualification; do not infer or apply a new vertical transformation."
+  },
+  "profile_schema": {
+    "columns": [
+      "road",
+      "distance_m",
+      "x_epsg26919",
+      "y_epsg26919",
+      "pavement_status",
+      "left_offset_m",
+      "right_offset_m",
+      "width_m"
+    ],
+    "row_count": 111,
+    "station_step_m": 3.0,
+    "status_values": ["supported", "ambiguous_or_not_visible"],
+    "ambiguous_policy": "Preserve ambiguous or not-visible stations; never bridge them and never convert them to zero."
+  },
+  "roads": {
+    "Eagle Avenue": {
+      "terrain_centerline_candidate_m_navd88": 2.680000066757202,
+      "terrain_centerline_candidate_ft_navd88": 8.792651137654861,
+      "near_intersection": "confirmed",
+      "pavement_supported_ground_check": "research_only",
+      "pavement_survey": false,
+      "orthophoto_stations": {
+        "supported": 55,
+        "ambiguous_or_not_visible": 2,
+        "total": 57,
+        "median_band_left_offset_m": -2.8,
+        "median_band_right_offset_m": 3.65
+      },
+      "windows": {
+        "access_0_15m": {
+          "point_count": 64,
+          "min_m": 2.65,
+          "p05_m": 2.6715,
+          "median_m": 2.8,
+          "mean_m": 2.9575,
+          "p95_m": 3.4685,
+          "max_m": 3.57,
+          "median_ft": 9.19
+        },
+        "interior_20m_to_end_minus_10m": {
+          "point_count": 1848,
+          "min_m": 4.07,
+          "p05_m": 4.49,
+          "median_m": 5.06,
+          "mean_m": 5.0146,
+          "p95_m": 5.49,
+          "max_m": 5.69,
+          "median_ft": 16.6
+        },
+        "all_band": {
+          "point_count": 2098,
+          "min_m": 2.65,
+          "p05_m": 4.18,
+          "median_m": 5.0,
+          "mean_m": 4.8807,
+          "p95_m": 5.46,
+          "max_m": 5.69,
+          "median_ft": 16.4
+        }
+      }
+    },
+    "Island View Avenue": {
+      "terrain_centerline_candidate_m_navd88": 2.9000000953674316,
+      "terrain_centerline_candidate_ft_navd88": 9.514436008423331,
+      "near_intersection": "confirmed",
+      "pavement_supported_ground_check": "research_only",
+      "pavement_survey": false,
+      "orthophoto_stations": {
+        "supported": 46,
+        "ambiguous_or_not_visible": 8,
+        "total": 54,
+        "median_band_left_offset_m": -4.075,
+        "median_band_right_offset_m": 3.5
+      },
+      "windows": {
+        "access_0_15m": {
+          "point_count": 74,
+          "min_m": 2.84,
+          "p05_m": 2.87,
+          "median_m": 2.94,
+          "mean_m": 2.9485,
+          "p95_m": 3.03,
+          "max_m": 3.13,
+          "median_ft": 9.65
+        },
+        "interior_20m_to_end_minus_10m": {
+          "point_count": 1833,
+          "min_m": 3.28,
+          "p05_m": 3.97,
+          "median_m": 4.39,
+          "mean_m": 4.8584,
+          "p95_m": 6.85,
+          "max_m": 7.02,
+          "median_ft": 14.4
+        },
+        "all_band": {
+          "point_count": 2172,
+          "min_m": 2.84,
+          "p05_m": 3.432,
+          "median_m": 4.4,
+          "mean_m": 4.7245,
+          "p95_m": 6.8245,
+          "max_m": 7.02,
+          "median_ft": 14.44
+        }
+      }
+    }
+  },
+  "municipal_comparison": {
+    "public_geometry_layers": {
+      "HAT": {
+        "Eagle Avenue": 0.0,
+        "Island View Avenue": 0.0
+      },
+      "HAT_plus_1_6_feet": {
+        "Eagle Avenue": 0.0,
+        "Island View Avenue": 0.0
+      },
+      "HAT_plus_3_9_feet": {
+        "Eagle Avenue": 9.995,
+        "Island View Avenue": 16.559
+      }
+    },
+    "city_plan_reported_roadway_lengths_ft": {
+      "one_percent_storm_surge_plus_1_6_ft": {
+        "Eagle Avenue": 39.7,
+        "Island View Avenue": 65.5
+      },
+      "one_percent_storm_surge_plus_3_0_ft": {
+        "Eagle Avenue": 52.8,
+        "Island View Avenue": 81.9
+      }
+    },
+    "scenario_control": "The City plan 1% annual-chance storm-surge scenarios and public HAT layers are distinct products; these are contextual exposure comparisons, not elevation validation or flood observations.",
+    "not_a_pavement_or_flood_claim": true
+  },
+  "interpretation_controls": [
+    "pavement_supported_ground_check is a visible-orthophoto band plus class-2 ground-return check, not a pavement, curb or closure survey.",
+    "The 0-15 m access window and 20 m to end-minus-10 m interior window must remain separate; an intersection throat must not be compared with an interior crown or shoulder measurement.",
+    "Class-2 counts and distributions are ground-return evidence; they do not identify pavement material or establish an independent vertical datum.",
+    "Ambiguous or not-visible orthophoto stations remain explicit and are never bridged, interpolated or converted to zero.",
+    "No road closure, access, flood depth, property, safety, forecast or comparative flood-risk inference is authorized.",
+    "No production threshold, operational alert, deployment artifact or release decision may consume this contract."
+  ]
+}

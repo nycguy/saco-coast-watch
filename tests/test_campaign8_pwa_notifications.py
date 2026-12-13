@@ -158,7 +158,7 @@ class Campaign8PwaNotificationQualificationTests(unittest.TestCase):
             import { validateEventPreferences } from './alerts/src/push-validation.mjs';
             import { normalizeThresholdPreferences } from './alerts/src/threshold-preferences.mjs';
             import { thresholdNotificationUrl, TEST_NOTIFICATION_URL } from './alerts/src/push-destinations.mjs';
-            assert.deepEqual(validateEventPreferences({starts:false,ends:true,changes:false}),{starts:false,ends:true,changes:false,sound:true});
+            assert.deepEqual(validateEventPreferences({starts:false,ends:true,changes:false}),{starts:false,ends:true,changes:false,sound:true,quietHours:{enabled:false,start:'22:00',end:'07:00',timezone:'America/New_York'},criticalHazardOverride:true});
             assert.equal(validateEventPreferences([]),null);
             const t=normalizeThresholdPreferences({metrics:{},channels:{push:true,email:false}});
             assert.equal(t.channels.push,true); assert.equal(t.channels.email,false);

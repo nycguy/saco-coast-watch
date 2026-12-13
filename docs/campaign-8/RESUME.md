@@ -255,7 +255,7 @@ Clean candidate: `sacocast-campaign8-1f3e724c6da1`, 99 datasets, qualifier
 passed. Evidence and exact commands are in
 `docs/campaign-8/evidence/PHASE2-IMAGE-INTEGRITY.json`. Python 403 and
 Node/Worker 283 passed. The separate recovery documentation checkpoint is
-intentionally still to be committed after this code checkpoint.
+`0b1f80074e8e455c5823c3d8fac7014d4dd9b1f9`, distinct from the code checkpoint.
 
 Open gates: independent regular-Chat review, exact HTTPS owner preview,
 physical Safari/Home Screen/VoiceOver, OPS/notification/scientific maturity

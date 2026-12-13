@@ -1262,8 +1262,8 @@
       ],
       "assignment_ref": "ops/project-coordination",
       "evidence": "research/sci-002-extension-vi/SCI-002-EXTENSION-VI-REPORT.md",
-      "next": "Continue the remaining Extension VI evidence gates where new data are obtainable, especially spatial historical validation, continuous bathymetry and independent exposure evidence. Publish compact handoffs; no production.",
-      "observed_head": "254ba9524c411c0f2fab6fb89a397b0b148f6e7f",
+      "next": "Resume remaining Extension VI gates where new evidence is obtainable, especially spatial historical validation, continuous bathymetry and independently controlled roadway/infrastructure evidence. No production.",
+      "observed_head": "45a5c8ff996d06f0812d30bbb1289a67d60d1dec",
       "published_evidence": [
         "docs/parallel-campaigns/SCI-002-ASSIGNMENT-STATUS.json",
         "docs/parallel-campaigns/SCI-002-SOURCE-INVENTORY.json",
@@ -1507,7 +1507,7 @@
         "extension_vi": {
           "status": "checkpoint_completed_partial_scope",
           "source_branch": "research/coastal-science-campaign-2",
-          "checkpoint": "254ba9524c411c0f2fab6fb89a397b0b148f6e7f",
+          "checkpoint": "45a5c8ff996d06f0812d30bbb1289a67d60d1dec",
           "report": "research/sci-002-extension-vi/SCI-002-EXTENSION-VI-REPORT.md",
           "handoff": "research/sci-002-extension-vi/ENG-009-HANDOFF.md",
           "workstreams": {
@@ -1521,7 +1521,16 @@
               },
               "road_segments": 76,
               "named_roads": 30,
-              "production_eligible": false
+              "production_eligible": false,
+              "infrastructure": {
+                "status": "source_qualified_compact_derivative",
+                "exact_aoi_building_footprints": 361,
+                "exact_aoi_footprint_area_m2": 52084.82,
+                "current_tidal_crossings": 1,
+                "critical_building_layer_exact_aoi_records": 0,
+                "source": "SMPDC Climate Ready Coast public ArcGIS layers",
+                "production_eligible": false
+              }
             },
             "B": {
               "status": "independent_historical_anchor_added",
@@ -1557,7 +1566,19 @@
               "H93_code": "02",
               "literal_MLLW_in_retrieved_metadata": false,
               "continuous_bathymetry_closed": false,
-              "local_vertical_tie_closed": false
+              "local_vertical_tie_closed": false,
+              "noaa_a93": {
+                "status": "directly_retrieved_and_parsed",
+                "known_soundings": 2295,
+                "value_range_m": [
+                  -1.8,
+                  12.2
+                ],
+                "native_vertical_datum": "Mean Low Water",
+                "H93_code": "02",
+                "datum_conversion_applied": false,
+                "local_vertical_tie_closed": false
+              }
             },
             "E": {
               "status": "partial",
@@ -1566,7 +1587,7 @@
               "production_eligible": false
             }
           },
-          "tests": "Extension V 4 passed; Extension VI 3 passed; JSON validity and Python compilation passed; browser smoke remains unavailable for this research-only branch",
+          "tests": "Extension V 4 passed; Extension VI 4 passed; JSON validity, Python compilation and direct source rechecks passed; browser smoke remains unavailable for this research-only branch",
           "production_state_changed": false,
           "external_correspondence_sent": 0,
           "production_eligible": false,
@@ -1587,7 +1608,8 @@
             "immutable_source": "73cb0253fbcfef6b56280a583c24b0ac43c813ee",
             "corrected_artifact_checkpoint": "e738631d0578254ab79b61042050bd6723af8bc4",
             "bound_handoff_checkpoint": "2daf200486ed6dd52ad6907f8de45906d4459d95"
-          }
+          },
+          "handoff_checkpoint": "2daf200486ed6dd52ad6907f8de45906d4459d95"
         }
       },
       "blockers": [
@@ -1778,19 +1800,20 @@
         "science_extension_vi": {
           "status": "incremental_research_handoff_published_consumer_review_pending",
           "source_branch": "research/coastal-science-campaign-2",
-          "source_checkpoint": "254ba9524c411c0f2fab6fb89a397b0b148f6e7f",
+          "source_checkpoint": "45a5c8ff996d06f0812d30bbb1289a67d60d1dec",
           "report": "research/sci-002-extension-vi/SCI-002-EXTENSION-VI-REPORT.md",
           "handoff": "research/sci-002-extension-vi/ENG-009-HANDOFF.md",
           "products": [
             "research/sci-002-extension-vi/results/operational-usgs-camp-ellis-addendum.json",
             "research/sci-002-extension-vi/results/historical-usgs-sir-2020-5048-validation.json",
-            "research/sci-002-extension-vi/results/noaa-h08258-datum-wording-audit.json"
+            "research/sci-002-extension-vi/results/noaa-h08258-datum-wording-audit.json",
+            "research/sci-002-extension-vi/results/aoi-infrastructure-exposure.json"
           ],
-          "tests": "3 deterministic Extension VI tests passed",
+          "tests": "4 deterministic Extension VI tests passed",
           "production_eligible": false,
           "restrictions": "native NAVD88 and Mean Low Water wording; provisional and access-gated source states; no production integration",
-          "latest_observed_artifact_ref": "b76b694579af9a789ec2cdfda49dc13ce2e65a14",
-          "handoff_ref_warning": "Heading cites older 2daf2004; verify all four products against actual immutable b76b694 tree, including aoi-infrastructure-exposure.json; source-owned metadata correction via SCI-002."
+          "latest_observed_artifact_ref": "45a5c8ff996d06f0812d30bbb1289a67d60d1dec",
+          "handoff_ref_warning": "Verify the Extension VI handoff and all four compact products against immutable 45a5c8ff996d06f0812d30bbb1289a67d60d1dec; preserve native datum wording and source-specific permissions."
         }
       },
       "execution_note": "SCI-002 has published a corrected Extension V handoff and an incremental Extension VI evidence handoff; consumer review remains isolated and all scientific/release gates remain separate.",

@@ -25,6 +25,11 @@ try:
 except ModuleNotFoundError:
     from validate_sci002_extension_iv import validate as validate_extension_iv
 
+try:
+    from scripts.validate_island_view_street_identity import validate as validate_island_view_street
+except ModuleNotFoundError:
+    from validate_island_view_street_identity import validate as validate_island_view_street
+
 
 def qualify(root: Path, review_url: str | None = None) -> dict:
     base = qualify_campaign6(root)
@@ -71,6 +76,10 @@ def qualify(root: Path, review_url: str | None = None) -> dict:
         validate_extension_iv(root)
     except (OSError, ValueError) as error:
         failures.append(f"SCI-002 Extension IV consumer validation failed: {error}")
+    try:
+        validate_island_view_street(root)
+    except (OSError, ValueError, KeyError, json.JSONDecodeError) as error:
+        failures.append(f"Island View Street derivative identity validation failed: {error}")
     extension_viii = root / "data/research/sci-002-extension-viii/consumer.json"
     if extension_viii.is_file():
         try:

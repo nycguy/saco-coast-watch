@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "status": "identity_resolved_derivative_selection_gate_open",
+  "road": {
+    "name": "Island View Street",
+    "objectid": 103539,
+    "town": "Saco",
+    "crs": "EPSG:26919",
+    "vertical_reference": "NAVD88 with project Geoid18 context; no datum conversion",
+    "direction_a_start_northwest": [
+      388088.541,
+      4813505.286
+    ],
+    "direction_b_end_southeast": [
+      388200.685,
+      4813489.915
+    ],
+    "alignment_length_m": 113.47293492850878,
+    "alignment_source": "Maine E911_NG_ROADS FeatureServer object 103539",
+    "alignment_source_url": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Maine_E911_Roads_Feature/FeatureServer/0/query?where=OBJECTID%3D103539%20AND%20ST_FULLNAME%3D%27Island%20View%20Street%27&outFields=OBJECTID%2CST_FULLNAME%2CTOWN&returnGeometry=true&outSR=26919&f=geojson",
+    "alignment_vertex_count": 7
+  },
+  "selection_method": {
+    "profile_sample_rule": "native 1 m raster value sampled at points along the E911 LineString; profile chainage measured from northwest endpoint",
+    "selection_rule": "minimum valid land-candidate centerline sample; no pavement, curb, driveway, closure or survey inference",
+    "source_precedence": [
+      "USGS 2020",
+      "NOAA 2022-2023"
+    ],
+    "source_code_for_both_verified_locations": 2,
+    "source_name_for_both_verified_locations": "NOAA_2022_2023",
+    "native_raster_resolution_m": 1,
+    "archive_sha256": "7d30e329530339e22e6190bb7375610d576a3b8dda87785f2880af7eca1f760c",
+    "native_terrain_tif_sha256": "e3b6d60dc67304510c053083a0f67dd85a5fd59676fccaabf63eb4560b9e8725",
+    "native_source_code_tif_sha256": "b3c228a4da22498a0ec40fb43e0a9cb0d8a57245c38ad725b48630cb36e42faf",
+    "raw_raster_crosscheck": {
+      "cell_center_388091_5_4813504_5_m_navd88": 3.53999996185303,
+      "nearest_cell_388197_5_4813490_5_m_navd88": 3.71000003814697,
+      "tool": "GDAL gdallocationinfo -geoloc against native terrain GeoTIFF",
+      "status": "passed"
+    },
+    "archive_not_redistributed": true
+  },
+  "verified_measurements": [
+    {
+      "id": "native-raster-minimum",
+      "elevation_m_navd88": 3.5399999618530273,
+      "elevation_ft_navd88": 11.614173103192346,
+      "profile_chainage_from_northwest_m": 2.986129866539705,
+      "chainage_from_southeast_m": 110.48680506196908,
+      "profile_sample_coordinate_epsg26919": [
+        388091.46652529854,
+        4813504.68744064
+      ],
+      "source_raster_cell_center_epsg26919": [
+        388091.5,
+        4813504.5
+      ],
+      "sample_to_cell_center_offset_m": 0.1769265784735297,
+      "nearest_alignment_projection_chainage_m": 3.0564970123174398,
+      "nearest_alignment_projection_epsg26919": [
+        388091.53546431806,
+        4813504.673335791
+      ],
+      "interpretation": "independent native-raster centerline minimum; cell center is 0.177 m from the alignment, within the 1 m sampling geometry"
+    },
+    {
+      "id": "published-low-point-derivative",
+      "elevation_m_navd88": 3.7100000381469727,
+      "elevation_ft_navd88": 12.171916135652797,
+      "profile_chainage_from_northwest_m": 110.48680506196908,
+      "chainage_from_southeast_m": 2.9861298665396987,
+      "profile_sample_coordinate_epsg26919": [
+        388197.71476400265,
+        4813490.222684416
+      ],
+      "published_low_point_coordinate_epsg26919": [
+        388197.71476400265,
+        4813490.222684416
+      ],
+      "nearest_alignment_projection_chainage_m": 110.48680506198502,
+      "nearest_alignment_projection_epsg26919": [
+        388197.71476400265,
+        4813490.222684416
+      ],
+      "sample_to_alignment_offset_m": 0.0,
+      "interpretation": "published low-point derivative; exact E911 centerline location near southeast endpoint"
+    }
+  ],
+  "identity_reconciliation": {
+    "published_ledger_chainage_from_its_original_unspecified_direction_m": 2.986129866523754,
+    "same_point_chainage_from_northwest_m": 110.48680506198502,
+    "same_point_chainage_from_southeast_m": 2.986129866523754,
+    "raster_minimum_to_published_point_distance_m": 107.17004167408255,
+    "elevation_difference_m": -0.1700000762939453,
+    "finding": "the 3.54 m native-raster minimum and 3.71 m published derivative are different end-adjacent samples on the same E911 road feature; the apparent chainage conflict is a direction reversal plus distinct raster sample locations, not a duplicate Island View Street road",
+    "pavement_gate": "open",
+    "why_pavement_gate_remains_open": "the source product is bare-earth terrain and contains no classified LiDAR point cloud or pavement-specific orthophotography extraction"
+  },
+  "profile_summary": {
+    "sample_count": 115,
+    "valid_sample_count": 115,
+    "minimum_m_navd88": 3.5399999618530273,
+    "maximum_m_navd88": 4.889999866485596,
+    "mean_m_navd88": 4.1647826091102935,
+    "range_m": 1.3499999046325684
+  }
+}

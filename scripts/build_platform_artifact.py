@@ -332,6 +332,20 @@ def build(output: Path, *, offline: bool = False, preserve_existing_data: bool =
                 target = output / "data/research/sci-002-full-backlog" / source.relative_to(full_backlog_source)
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(source, target)
+    road_source = ROOT / "research/sci-002-full-backlog/results/continuation/roads"
+    if road_source.is_dir():
+        for filename in (
+            "ROAD-DERIVATIVE-IDENTITY-HANDOFF.md",
+            "island-view-street-derivative-identity.json",
+            "island-view-street-longitudinal-profile.csv",
+            "island-view-street-longitudinal-profile.png",
+            "island-view-street-verified-locations-map.png",
+        ):
+            source = road_source / filename
+            if source.is_file():
+                target = output / "data/research/sci-002-full-backlog/results/continuation/roads" / filename
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source, target)
     supplemental_impact = ROOT / "research/coastal-impact-evidence/IMPACT-001-EVIDENCE.json"
     if supplemental_impact.is_file():
         target = output / "data/research/impact-001/supplemental-evidence.json"

@@ -13,6 +13,12 @@ observational fixture. The candidate also records the verified 27-artifact
 GIS-005 compact package and SCI-002 Extension II checkpoint, without copying
 the private archives.
 
+The consolidated candidate is `sacocast-campaign8-88d3487eb63a`, built from
+`88d3487eb63a99a01b0cf3abd5256111d6265b22`, with 56 hashed datasets. It pins
+SCI-002 Extension IV `318b589c62c6e2aaa3e3c335b9d3117ba1d17d40` and its
+research-only pavement-ground consumer. Extension V is explicitly recorded as
+not published on the verified science branch.
+
 It also carries the permission-cleared roadway QC consumer contract from
 `3b171b69d7a2b136b3c35e31d8403ce78c054f6d`. Atlas review exposes the two
 qualified near-intersection targets and their source/date/CRS/units/datum,

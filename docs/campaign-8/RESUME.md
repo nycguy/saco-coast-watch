@@ -5,6 +5,8 @@ Baseline: `bc9aafd6f2209559595533931f728120e2d6bc1c`
 SCI-002 handoff: `71180294d32fba2334d637ac956296ea2e8b0f03`
 SCI-002 Extension II: `c15348a97ae20ce9b26c8fe467e16b3ea2401650`
 SCI-002 Extension III: `f02e334bbae8f89fb2efc24770a8b8f9ab0b78e6`
+SCI-002 Extension IV: `318b589c62c6e2aaa3e3c335b9d3117ba1d17d40`
+SCI-002 Extension V: not published on the verified science branch
 
 ## Completed in this checkpoint
 
@@ -39,6 +41,27 @@ SCI-002 Extension III: `f02e334bbae8f89fb2efc24770a8b8f9ab0b78e6`
 - After rebinding the candidate server to `0.0.0.0:8765`, independent HTTPS
   retrieval still returned `ERR_TUNNEL_CONNECTION_FAILED`; the hosting decision
   remains unchanged.
+
+## Consolidated parallel completion checkpoint
+
+- Code checkpoint `88d3487eb63a99a01b0cf3abd5256111d6265b22` builds candidate
+  `sacocast-campaign8-88d3487eb63a` with 56 datasets; candidate qualification
+  passed.
+- Extension IV consumer qualification passed with exact producer output
+  hashes, 111 profile rows, 55/57 Eagle and 46/54 Island supported stations,
+  class-2 access/interior distributions, distinct municipal scenarios and an
+  explicit EPT vertical-reference limitation. Extension V was not available
+  and was not inferred.
+- Stream C added 7 isolated PWA/notification qualification tests; the full
+  deterministic run passed 379 Python and 272 Node tests. No live enrollment,
+  push, Worker/D1 or subscriber state changed.
+- The legacy validation harness now uses an isolated port. Full validation
+  passed deterministic/artifact stages and reached the genuine remote-tile
+  limitation: 18 requested, 0 loaded, blankFraction 0.9871; five camera
+  markers and map controls were present.
+- Owner preview transport remains `ERR_TUNNEL_CONNECTION_FAILED`; physical
+  iPhone Safari/Home Screen/VoiceOver and owner release authorization remain
+  open.
 
 ## Open gates
 

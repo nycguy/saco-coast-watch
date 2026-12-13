@@ -1,21 +1,23 @@
 # ENG-009 Campaign VIII owner report
 
-Status: roadway-QC consumer qualification complete; production and owner gates open.
+Status: consolidated Campaign VIII engineering qualification complete; production and owner gates open.
 
 The assigned branch begins at the verified ENG-008 checkpoint and consumes the
 SCI-002 incremental handoff without repeating scientific acquisition. GIS
 lineage, compact derivative integrity, explicit research fixture behavior,
 legacy compatibility and version-aware candidate qualification are implemented.
 
-## Verified targeted checkpoint
+## Verified consolidated checkpoint
 
-- Code checkpoint: `1f0a38f91ffef7a816a15cf95d5ed923ecb6b8d3`
-- Candidate: `sacocast-campaign8-1f0a38f91ffe`; qualifier passed with 55 hashed datasets.
+- Code checkpoint: `88d3487eb63a99a01b0cf3abd5256111d6265b22`
+- Candidate: `sacocast-campaign8-88d3487eb63a`; qualifier passed with 56 hashed datasets.
 - GIS-005: 27/27 artifacts and 25,445,058 bytes hash-verified; upstream product suite 3/3 passed; stale road CSV repaired.
-- SCI-002 Extension II: exact checkpoint `c15348a97ae20ce9b26c8fe467e16b3ea2401650`; 41 event segments, 1,318 descriptive comparisons, 0 qualified change cells.
-- Tests: 364 Python; 272 Node/Worker controls; syntax and JSON checks passed.
-- Exact-candidate research gallery smoke passed at 390/1440 CSS px; screenshot: `docs/campaign-8/review-screenshots/campaign-8-research-1440.png`.
-- Prescribed full validator rerun passed the deterministic Python/Node, syntax and assembled-artifact stages, then stopped in the legacy `tests/map_smoke.py` route before tile assertions because the expected `#coastalToolsDetails` selector was absent. The preceding verified checkpoint independently recorded the known legacy remote-tile limitation: 0/18 tiles loaded, blank fraction 0.9871.
+- SCI-002 Extension II: exact checkpoint `c15348a97ae20ce9b26c8fe467e16b3ea2401650`; 41 event segments, 1,318 descriptive comparisons, 0 qualified change cells. Extension III `f02e334bbae8f89fb2efc24770a8b8f9ab0b78e6` was consumed; Extension IV `318b589c62c6e2aaa3e3c335b9d3117ba1d17d40` is qualified; Extension V is not published on the verified science branch.
+- Tests: 379 Python; 272 Node/Worker controls; syntax and JSON checks passed.
+- PWA/notification qualification: 7 isolated tests passed, including manifest/scope/icons, standalone/Home Screen gate, accessibility, fail-closed eligibility, payload compatibility, additive migration/rollback mocks and candidate hash closure. No real enrollment, delivery or production mutation occurred.
+- Extension IV consumer: exact source-output hashes verified; 111 station rows; Eagle 55/57 and Island View 46/54 visible-pavement-supported stations; class-2 access/interior distributions and municipal scenario separation are research-only; EPT vertical CRS limitation retained.
+- Exact-candidate roadway and research browser smoke passed at 390/1440 CSS px; screenshots are under `work/campaign8-consolidated-final/screenshots/`.
+- Prescribed full validator passed deterministic Python/Node, syntax and assembled-artifact stages, then reached the real legacy map assertions on an isolated port: 18 tiles requested, 0 loaded, blank fraction 0.9871. Map geometry, controls and five camera markers were present. This is the remaining external remote-tile limitation, not a selector mismatch.
 - Configured HTTPS retrieval again returned `ERR_TUNNEL_CONNECTION_FAILED`; physical Safari/Home Screen/VoiceOver remains unverified.
 
 ## Roadway QC consumer closure
@@ -28,6 +30,20 @@ legacy compatibility and version-aware candidate qualification are implemented.
 
 The candidate is development-only. No production deployment, Worker/D1 change,
 subscriber mutation, notification send or recurring cost was introduced.
+
+## Operations and review delivery
+
+- OPS-001 read-only evidence reports 427/427 healthy slots and 0 missing or
+  unhealthy samples, but the cohort remains `collecting_not_accepted` and was
+  not accepted by elapsed time.
+- FCST-002 remains template-only and approval-gated: 2 forecasts, 139
+  observations, 278 candidate comparisons and 0 eligible pairs; no schedules,
+  credentials or infrastructure were provisioned.
+- Final assembled candidate evidence is 76 files / 26,996,674 bytes, with 56
+  manifest datasets and candidate metadata SHA-256
+  `5a9444018c5ad040e6a282395b2f8345f85cacd3adf9a849cfbab3480ecab00a`.
+- The only authorized HTTPS portal still returns
+  `ERR_TUNNEL_CONNECTION_FAILED`; physical iPhone review remains open.
 
 ## Remaining gates
 

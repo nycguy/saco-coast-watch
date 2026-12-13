@@ -3,8 +3,8 @@
   "framework_version": "1.0.0",
   "repository": "nycguy/saco-coast-watch",
   "branch": "implementation/coastal-platform-campaign-8",
-  "code_sha": "1f0a38f91ffef7a816a15cf95d5ed923ecb6b8d3",
-  "status": "campaign_8_roadway_qc_consumer_qualified_gates_open",
+  "code_sha": "88d3487eb63a99a01b0cf3abd5256111d6265b22",
+  "status": "campaign_8_consolidated_engineering_qualified_gates_open",
   "acceptance": [
     "P0 independent delivery verified on exact published revision and browser-facing URL",
     "Keep scheduled health checks without a pre-publish code-push race",
@@ -53,7 +53,7 @@
     "2026-12-12 ENG-008: 356 Python and 272 Node/Worker tests passed; Campaign VII candidate qualifier passed with 51 hashed datasets; six-view browser smoke passed at 320/375/390/430/768/1440 CSS px with zero permission calls; full validator stopped only at legacy remote-tile map gate with 0/18 loaded tiles and blankFraction 0.9871. HTTPS Cloud preview was configured but tunnel retrieval failed; physical Safari remains open.",
     "2026-12-12 ENG-009: code checkpoint cc53af8; 359 Python and 272 Node/Worker tests passed; Campaign VIII candidate qualified with 54 hashed datasets; research smoke passed at 390/1440 CSS px; inherited Campaign VII shell passed at 320/375/390/430/768/1440 CSS px; AOI/SCI lineage and permission-safe fixture checks passed; validator stopped at legacy remote-tile map gate with 0/18 loaded tiles and blankFraction 0.9871; HTTPS preview returned ERR_TUNNEL_CONNECTION_FAILED.",
     "2026-12-12 ENG-009 targeted continuation: code checkpoint ed746c1; 361 Python and 272 Node/Worker controls passed; GIS-005 compact package passed 27/27 hashes, 25,445,058 bytes and 3 upstream tests; SCI-002 Extension II pinned at c15348a; candidate sacocast-campaign8-ed746c153f3d qualified with 54 datasets; exact-candidate research smoke passed at 390/1440 CSS px and screenshot captured; HTTPS tunnel failed again unchanged.",
-    "2026-12-13 ENG-009 roadway QC consumer: code checkpoint 1f0a38f; 364 Python and 272 Node/Worker tests passed; 145/145 roadway composite matches, zero missing samples and NOAA source-code precedence qualified; Campaign VIII candidate sacocast-campaign8-1f0a38f91ffe qualified with 55 datasets; roadway consumer smoke and research gallery passed at 390/1440 CSS px; full validator stopped at the legacy map route because its expected #coastalToolsDetails control was absent; HTTPS browser retrieval still returned ERR_TUNNEL_CONNECTION_FAILED."
+    "2026-12-13 ENG-009 consolidated completion: code checkpoint 88d3487; 379 Python and 272 Node/Worker tests passed; SCI-002 Extension IV consumer qualified with exact output hashes, 111 profile rows, access/interior class-2 distributions and fail-closed scenario controls; Extension V not published on the verified science branch; Campaign VIII candidate sacocast-campaign8-88d3487eb63a qualified with 56 datasets; roadway QC, Extension IV and research browser smoke passed at 390/1440 CSS px; isolated legacy harness reached real map assertions and recorded 18 requested/0 loaded remote tiles with blankFraction 0.9871; HTTPS remained ERR_TUNNEL_CONNECTION_FAILED."
   ],
   "deployment": {
     "status": "verified_pages_data_monitoring_and_resource_controls",
@@ -161,22 +161,25 @@
   "campaign_8": {
     "baseline": "bc9aafd6f2209559595533931f728120e2d6bc1c",
     "science_handoff": "71180294d32fba2334d637ac956296ea2e8b0f03",
-    "implementation_checkpoint": "1f0a38f91ffef7a816a15cf95d5ed923ecb6b8d3",
-    "candidate_id": "sacocast-campaign8-1f0a38f91ffe",
-    "artifact_dataset_count": 55,
+    "implementation_checkpoint": "88d3487eb63a99a01b0cf3abd5256111d6265b22",
+    "candidate_id": "sacocast-campaign8-88d3487eb63a",
+    "artifact_dataset_count": 56,
     "candidate_qualification": "passed",
     "research_gallery": "interactive Campaign VIII fixture gallery passed at 390/1440 CSS px; fixture is explicitly non-observational",
-    "legacy_compatibility": "Campaign VII shell passed at 320/375/390/430/768/1440 CSS px; root, EastCast and legacy routes retained",
+    "legacy_compatibility": "Legacy route inventory preserved; isolated validation uses a unique port and reaches the real remote-tile gate: 18 requested, 0 loaded, blankFraction 0.9871",
     "gis_reproducibility": "27/27 GIS-005 hashes and 3 upstream tests passed; stale road CSV repaired; no private archive retrieved",
-    "sci002_consumer": "Extension II and published Extension III evidence consumed; metadata and explicit fixture qualified; 0 qualified change cells; continuous bathymetry/common datum/sensor tie/spatial validation remain open",
+    "sci002_consumer": "Extension II and published Extension III evidence consumed; Extension IV compact consumer qualified at 318b589c; Extension V not published on verified branch; 0 qualified change cells; continuous bathymetry/common datum/sensor tie/spatial validation remain open",
     "roadway_qc_consumer": "Handoff 3b171b69d7a2b136b3c35e31d8403ce78c054f6d consumed; 145/145 exact composite matches; Eagle 2.680000066757202 m and Island View 2.9000000953674316 m NAVD88 retained; terrain-centerline/near-intersection/pavement-survey semantics explicit; operational use disabled",
-    "independent_qa": "364 Python and targeted GIS/qualifier tests passed; legacy remote-tile map gate and legacy route selector limitation preserved as external/compatibility limitations",
-    "https_preview": "configured candidate returned ERR_TUNNEL_CONNECTION_FAILED again; not independently rendered",
+    "extension_iv_consumer": "Exact source-output hashes verified; 111 station rows; 55/57 Eagle and 46/54 Island supported stations; access/interior class-2 distributions; municipal scenarios kept distinct; EPT vertical CRS limitation retained; operational use disabled",
+    "pwa_notification_qualification": "7 isolated tests passed; manifest/scope/icons, standalone gate, accessibility, payload compatibility, fail-closed eligibility, additive migration/rollback mocks and candidate hashes qualified; NOTIFY-004/005 remain owner/device gated",
+    "independent_qa": "379 Python and 272 Node/Worker tests passed; candidate qualifier passed with 56 datasets; candidate browser smoke passed at 390/1440 CSS px; legacy harness now reaches the true 0/18 remote-tile limitation",
+    "operational_readiness": "OPS-001 observed 427/427 healthy slots, 0 missing/unhealthy, collecting_not_accepted; FCST-002 remains template-only with 0 eligible pairs",
+    "https_preview": "configured candidate returned ERR_TUNNEL_CONNECTION_FAILED; exact candidate locally assembled and verified but not independently rendered",
     "physical_safari": false,
     "production_state_changed": false,
     "recurring_cost_added": false,
-    "release_readiness": "targeted_engineering_qualification_gates_open",
-    "next_action": "Owner opens the exact HTTPS candidate and completes Safari/Home Screen/VoiceOver and remaining scientific, QA, OPS and notification gates. No merge or production release."
+    "release_readiness": "consolidated_engineering_qualification_gates_open",
+    "next_action": "Owner provides or opens an authorized isolated HTTPS candidate and completes Safari/Home Screen/VoiceOver, NOTIFY-004/005, OPS-001, scientific and release-authorization gates. No merge or production release."
   },
   "results_document": "docs/campaign-8/OWNER-REPORT.md"
 }

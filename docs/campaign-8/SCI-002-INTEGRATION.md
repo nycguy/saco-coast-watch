@@ -31,3 +31,12 @@ View Avenue at 2.9000000953674316 m NAVD88. The consumer labels these as
 terrain-centerline candidates, confirms near-intersection semantics only for
 the two qualified targets, and marks pavement survey and operational use as
 unsupported/disabled.
+
+Extension IV is qualified at `318b589c62c6e2aaa3e3c335b9d3117ba1d17d40`.
+Its compact consumer preserves 55/57 Eagle and 46/54 Island visible-pavement
+screened stations, explicit ambiguous stations, class-2 access/interior
+distributions, exact producer hashes, municipal scenario separation and the
+EPT vertical-CRS limitation. It is a research-only ground check, not a
+pavement survey, observed flood, closure, access, safety or forecast input.
+Extension V is not present on the verified SCI-002 branch as of this checkpoint;
+no speculative or fabricated V data was integrated.

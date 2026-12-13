@@ -2,17 +2,18 @@
 
 ## Verified state
 
-The isolated candidate is served locally from the exact build output and passes
-the pinned Chromium research smoke at 390/1440 CSS px. The configured Cloud
-portal is the only existing authorized preview connection:
+The isolated candidate `sacocast-campaign8-88d3487eb63a` is served locally from
+the exact build output and passes the pinned Chromium roadway-QC and research
+smoke at 390/1440 CSS px. The configured Cloud portal is the only existing
+authorized preview connection:
 
 `https://e36f42a1352481918fc1485c91b7d4ab--8765--preview.chatgpt.site/`
 
-With the server rebound to `0.0.0.0:8765` for the roadway-QC candidate, an
-independent permitted browser still returned `net::ERR_TUNNEL_CONNECTION_FAILED`
-for `/research.html`. This is a preview transport failure, not evidence of an
-application or TLS defect. The candidate itself is locally assembled and
-verified; no further tunnel retries are planned without runtime evidence.
+The owner preview still returns `net::ERR_TUNNEL_CONNECTION_FAILED` from the
+independent permitted browser. This is a preview transport failure, not
+evidence of an application or TLS defect. The candidate itself is locally
+assembled and verified; no further tunnel retries are planned without runtime
+evidence.
 
 ## Options and boundary
 

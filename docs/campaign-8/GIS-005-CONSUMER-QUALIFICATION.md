@@ -61,3 +61,25 @@ operational use is disabled; no road closure, access, flood-risk or safety
 claim is derived. The compact handoff does not establish near-intersection
 status for the other 143 candidates, so those remain `not_assessed` rather
 than being inferred.
+
+## SCI-002 Extension IV pavement-supported ground check
+
+The qualified Extension IV handoff at checkpoint
+`318b589c62c6e2aaa3e3c335b9d3117ba1d17d40` is consumed through
+`data/research/sci-002-extension-iv/pavement-ground-consumer.json` and
+validated by `scripts/validate_sci002_extension_iv.py`. The compact contract
+pins the producer output hashes, public-source/rights boundary, 111 profile
+rows, EPSG:26919 road/analysis context, EPSG:3857 LiDAR source context, and
+ASPRS class-2 ground filtering. Raw orthophoto and EPT bytes remain outside
+the engineering branch.
+
+Eagle has 55 supported and 2 ambiguous of 57 stations; Island View has 46
+supported and 8 ambiguous of 54. The 0–15 m Seaside access window and the
+20 m-to-end-minus-10 m interior window remain distinct. Access/interior class-2
+distributions are consistent with the existing terrain candidates, but neither
+window is a pavement survey. The EPT metadata declares no vertical CRS, so the
+prior GIS-005 NAVD88 qualification is retained without a new transformation.
+City-plan and public HAT/SLR scenario lengths are contextual, distinct
+products—not observed flooding, elevation validation, closure, safety or
+forecast evidence. Extension V is not published on the verified SCI-002 branch
+and has not been consumed or inferred.

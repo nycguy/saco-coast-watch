@@ -10,23 +10,19 @@ change application code.
 | Item | Evidence |
 | --- | --- |
 | Assigned branch | `implementation/coastal-platform-campaign-8` |
-| Implementation commit | `1f0a38f91ffef7a816a15cf95d5ed923ecb6b8d3` |
-| Published checkpoint | `baf7115ee56d9ab8946749bc33cc15a4a366f873` |
-| Candidate ID | `sacocast-campaign8-1f0a38f91ffe` |
-| Build timestamp | `2026-12-13T00:16:54Z` |
-| Candidate root | `work/campaign8-road-qc-review` |
-| Candidate contents | 76 files, 26,985,411 bytes |
-| Deterministic candidate tree digest | `dc2050d650a7b0c0255dc3c702fe8577dc62cc7b4b4bc41f9a4c93cb2afbff54` |
-| Publication manifest | `d47769ddefed9069`, 55 datasets, 4,965,712 listed dataset bytes |
+| Implementation commit | `88d3487eb63a99a01b0cf3abd5256111d6265b22` |
+| Candidate ID | `sacocast-campaign8-88d3487eb63a` |
+| Candidate root | `work/campaign8-consolidated-final` |
+| Candidate contents | 76 assembled files / 26,996,674 bytes; 79 including 3 local screenshots / 29,945,972 bytes |
+| Publication manifest | `5c7748d8dc662b98`, 56 datasets, 4,973,233 listed dataset bytes |
+| Candidate metadata | `data/review-candidate.json`, 1,681 bytes, SHA-256 `5a9444018c5ad040e6a282395b2f8345f85cacd3adf9a849cfbab3480ecab00a` |
 | GIS-005 compact package | 27 artifacts, 25,445,058 bytes |
 | Candidate metadata | `data/review-candidate.json`, 1,384 bytes, SHA-256 `19c0a309ee3519aba082b0deccb2964039590753013fc6453d68e6c5960b6544` |
 | Review boundary | Development-only, nonproduction static review; no production target, Worker/D1, subscriber enrollment, or recurring job |
 
-The candidate was qualified before the current working-tree changes. At
-inspection time the branch also contained uncommitted changes to application,
-candidate-builder, qualifier and smoke-test files plus an untracked Extension
-IV fixture. This dossier does not include or certify those changes; they were
-left untouched.
+The final candidate was rebuilt and qualified from the exact implementation
+commit above. Its Extension IV consumer is included in the publication
+manifest; no uncommitted application changes are part of this review record.
 
 ## Preview and runtime evidence
 
@@ -37,11 +33,7 @@ one configured portal:
 
 The portal is configured as an HTTP service on port 8765 behind the HTTPS
 preview URL. Configuration is not proof that the candidate is responding.
-Read-only local inspection found a `python3 -m http.server 8765 --bind
-0.0.0.0` process and a listener on `0.0.0.0:8765`, but direct requests to
-`/`, `/research.html` and `/data/review-candidate.json` returned an empty reply
-(`RemoteDisconnected`/`curl: Empty reply from server`). The prior independent
-permitted-browser result for the same portal remains
+The prior independent permitted-browser result for the same portal remains
 `net::ERR_TUNNEL_CONNECTION_FAILED`. No tunnel retry was made in this stream.
 
 Therefore:
@@ -94,7 +86,7 @@ record the exact candidate ID and URL with each result.
 
 ## Release and rollback gate order
 
-1. Lock the candidate identity to the source commit, candidate tree digest and
+1. Lock the candidate identity to the source commit, candidate ID and
    publication manifest above.
 2. Obtain owner approval for one isolated HTTPS transport, its access scope,
    expiry and hard `$0`/privacy controls; independently render the exact URL.

@@ -49,6 +49,21 @@ node --test \
   alerts/test/email-device-sync.test.mjs \
   alerts/test/push-subscriptions_unit.mjs
 59 tests, 59 pass, 0 fail
+
+python3 -m unittest discover -s tests -q
+371 tests, OK
+
+node --test tests/*.mjs alerts/test/*.test.mjs
+272 tests, 272 pass, 0 fail
+
+python3 scripts/build_campaign8_candidate.py --output <temporary-dir> --offline \
+  --commit baf7115ee56d9ab8946749bc33cc15a4a366f873 \
+  --branch implementation/coastal-platform-campaign-8
+candidate_id=sacocast-campaign8-baf7115ee56d; datasets=55; offline=true
+
+python3 scripts/qualify_campaign8_release.py <temporary-dir> \
+  --review-url https://review.invalid/campaign8
+status=qualified; candidate_id=sacocast-campaign8-baf7115ee56d; datasets=55; locations=8; failures=[]
 ```
 
 The browser command used a local HTTP server and mocked Worker responses. It

@@ -1,0 +1,40 @@
+SacoCast QA-001 / NOTIFY-004 Phase 3 P3-B v3 command log
+Assignment commit: 3a16b8ebce2560cf462998085a8154dd791a5aae
+Registered scope: 08957b422f08b5ba51bc50c3d443d603ad50ab7a
+Assigned branch: research/coastal-platform-release-qualification
+Baseline: da1507737261aa5285c3241c6bf4899b4efa15ae
+Immutable candidate source: 1f3e724c6da10d8b564c4f0a42bc6bf74a598b9a
+
+1. Offline source recovery/build, already completed before v3 implementation:
+   python3 scripts/build_campaign8_candidate.py --output ../candidate-v13 --offline --commit 1f3e724c6da10d8b564c4f0a42bc6bf74a598b9a --branch implementation/coastal-platform-campaign-8
+   Result: candidate sacocast-campaign8-1f3e724c6da1, 99 datasets.
+   python3 scripts/qualify_campaign8_release.py ../candidate-v13
+   Result: qualified, zero failures.
+   Candidate publication manifest SHA-256: 024fd2fbab759fe652f3779eb52e672461a0706148c4a69998016b0f65bc0446.
+
+2. Static syntax check:
+   python3 -m py_compile research/qa-001-phase2-preview-map/evidence_contract_v3.py research/qa-001-phase2-preview-map/durable_runner_v3.py research/qa-001-phase2-preview-map/test_evidence_contract_v3.py
+   Result: passed.
+
+3. Deterministic adversarial unit tests:
+   python3 research/qa-001-phase2-preview-map/test_evidence_contract_v3.py --json-report research/qa-001-phase2-preview-map/results/evidence-contract-v3-tests.json
+   Result: 10 tests, 0 failures, 0 errors, 0 skips.
+   Covered: complete blocked non-consumable classification; partial/fabricated ledgers; lineage, fixture and safety tampering; unrelated negative acceptance; metric inconsistency; secure-context/transport distinction; recovery mismatch; complete asset tamper; atomic resume/finalize; duplicate/tampered/wrong-lineage checkpoints.
+
+4. Exact-origin and complete-asset inventory:
+   python3 research/qa-001-phase2-preview-map/evidence_contract_v3.py --candidate-root /workspace/scratch/4666f5c05804/phase3-work/candidate-v13 --legacy-root /workspace/scratch/4666f5c05804/phase2-work/legacy-validation --fixture-root /workspace/scratch/4666f5c05804/phase2-work/synthetic-fixtures --prior-source-manifest research/qa-001-phase2-preview-map/results/source-manifest.json --inventory-output research/qa-001-phase2-preview-map/results/v3-candidate-inventory.json --output research/qa-001-phase2-preview-map/results/evidence-contract-v3-inventory.json
+   Result: inventory_only, zero findings; 120 candidate files, 7 required assets, 99 publication datasets, 72 legacy files.
+
+5. Atomic durable blocked run:
+   python3 research/qa-001-phase2-preview-map/durable_runner_v3.py --prepare-blocked --inventory research/qa-001-phase2-preview-map/results/v3-candidate-inventory.json --run-root research/qa-001-phase2-preview-map/results/v3-run-p3b-blocked --ledger research/qa-001-phase2-preview-map/results/evidence-v3-blocked-ledger.json --run-id p3b-blocked-da150773
+   Result: 19 create-only checkpoint receipts and one ledger; no overwrite.
+
+6. Ledger validation:
+   python3 research/qa-001-phase2-preview-map/evidence_contract_v3.py --candidate-root /workspace/scratch/4666f5c05804/phase3-work/candidate-v13 --legacy-root /workspace/scratch/4666f5c05804/phase2-work/legacy-validation --fixture-root /workspace/scratch/4666f5c05804/phase2-work/synthetic-fixtures --prior-source-manifest research/qa-001-phase2-preview-map/results/source-manifest.json --ledger research/qa-001-phase2-preview-map/results/evidence-v3-blocked-ledger.json --evidence-root research/qa-001-phase2-preview-map --output research/qa-001-phase2-preview-map/results/evidence-contract-v3.json --inventory-output research/qa-001-phase2-preview-map/results/v3-candidate-inventory.json
+   Result: complete_blocked_non_consumable, 19/19 BLOCKED, zero findings, evidence_consumable false.
+
+7. Explicit skips and safeguards:
+   Browser launch: skipped by registered scope; no browser launch occurred.
+   Runtime installation/retry: skipped; no runtime installation occurred.
+   Live service, notification, deployment, production, expense, settings, permissions and outside messages: skipped and not attempted.
+   Measured browser, secure hosted HTTPS, physical-device and downstream acceptance: not claimed; no measured evidence was produced.

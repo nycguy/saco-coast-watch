@@ -45,3 +45,45 @@ See:
 The original producer ledger remains unchanged. Validator v2 classifies its
 complete 19-case blocked record as `all_blocked_ledger_non_consumable`; it does
 not convert blocked or unknown evidence into measured evidence.
+
+## Phase 3 P3-B v3 evidence contract and durable runner
+
+The registered Phase 3 continuation is isolated below the original and v2
+artifacts. The v3 lineage is the immutable candidate source
+`1f3e724c6da10d8b564c4f0a42bc6bf74a598b9a`, candidate
+`sacocast-campaign8-1f3e724c6da1`, from assigned baseline
+`da1507737261aa5285c3241c6bf4899b4efa15ae`. It does not replace or rewrite
+the original matrix, source manifest, consumer contract, fixture manifest, or
+v2 validator outputs.
+
+`evidence_contract_v3.py` enforces exact candidate source and ID, publication
+manifest and complete candidate-file closure, required-asset status/MIME/
+final-URL/byte/hash closure, immutable legacy and fixture hashes, exact
+loopback origins, route kind, viewport and path, fault-specific negative
+rejection, consistent tile/map metrics, measured recovery, secure-context
+observation, and fail-closed production, physical-device, notification,
+permission and service-worker boundaries.
+
+`durable_runner_v3.py` uses atomic create-only writes, fsync and append-only
+case receipts. Resume rejects tampered, duplicated, unknown, wrong-run and
+wrong-lineage checkpoints; finalize refuses an incomplete run or an existing
+ledger. The generated run is `results/v3-run-p3b-blocked/` with 19 explicit
+`BLOCKED` receipts because no browser was launched under this continuation.
+
+The v3 outputs are:
+
+- `results/v3-candidate-inventory.json`: portable exact-origin and complete
+  asset inventory;
+- `results/evidence-v3-blocked-ledger.json`: durable 19-case blocked ledger;
+- `results/evidence-contract-v3.json`: `complete_blocked_non_consumable`,
+  zero findings, `evidence_consumable:false`;
+- `results/evidence-contract-v3-tests.json`: 10 deterministic tests, 0
+  failures, 0 errors, 0 skips;
+- `results/evidence-contract-v3-inventory.json`: inventory-only validation;
+- `results/v3-run-p3b-blocked/run.json` and 19 checkpoint files: atomic run
+  manifest and resumable receipts.
+
+No browser, runtime installation, live service, notification, deployment,
+external network contact, or production change was used for v3. No measured
+browser evidence, hosted HTTPS claim, physical-device result, notification
+acceptance, or downstream acceptance is claimed.

@@ -133,6 +133,49 @@ accessible fallback remains visible. It must not be converted to a pass by a
 consumer. Since the browser did not launch, that behavior remains unmeasured in
 this checkpoint.
 
+## Phase 3 P3-B v3 checkpoint
+
+The registered Phase 3 contract was implemented without changing the original
+or v2 ledgers. The exact lineage is assignment baseline
+`da1507737261aa5285c3241c6bf4899b4efa15ae`, immutable candidate source
+`1f3e724c6da10d8b564c4f0a42bc6bf74a598b9a`, candidate
+`sacocast-campaign8-1f3e724c6da1`, and original fixture manifest hash
+`dc967e2f66de20b701a2733a7fa1a99c67de363ce98d141a6460f57911764d3d`.
+The v3 inventory records 120 candidate files, seven required candidate assets,
+99 publication datasets, the immutable 72-file legacy tree, exact loopback
+origins `http://127.0.0.1:8878` and `http://127.0.0.1:8765`, and portable
+runtime-root placeholders. Its provenance explicitly says self-consistency
+only and does not infer external authentication from hashes.
+
+The v3 contract covers seven candidate transport cases and twelve legacy-map
+cases: all-success, partial mixed 404, corrupt response, bounded delay,
+all-fail, and retry-then-recover at 390 and 1440 CSS pixels. It requires the
+injected fault to match the registered case, records nonnegative internally
+consistent metrics, and requires recovery to be measured before a verdict can
+be assigned. Loopback HTTP with an observed secure context is accepted as a
+runtime observation, but it is not treated as hosted HTTPS.
+
+The durable runner created run `p3b-blocked-da150773` using atomic, create-only,
+fsync-backed receipts. Resume and finalize were exercised by the deterministic
+tests, including interruption/resume, duplicate and tampered checkpoint
+rejection, wrong-run and wrong-lineage rejection. The published blocked run
+contains 19 receipts. The v3 validator returned:
+
+```text
+classification: complete_blocked_non_consumable
+case_count: 19 / 19
+outcome_counts: BLOCKED=19, PASS=0, FAIL=0, UNKNOWN=0
+findings: 0
+evidence_consumable: false
+```
+
+The v3 test command ran 10 deterministic synthetic/mocked tests with 0
+failures, 0 errors and 0 skips. Browser invocation, runtime installation,
+network contact, live delivery, production changes and external outreach were
+all false. Therefore this checkpoint closes the contract/runner hardening
+scope, but it does not close browser qualification and makes no downstream or
+NOTIFY-004 acceptance claim.
+
 ## Open blocker and next action
 
 Install or otherwise make available the repository-pinned Playwright Chromium

@@ -344,7 +344,7 @@ def build(output: Path, *, offline: bool = False, preserve_existing_data: bool =
             target.write_bytes(raw)
     datasets = {}
     for path in sorted((output / "data").rglob("*")):
-        if path.suffix.lower() not in {".json", ".geojson"}:
+        if path.suffix.lower() not in {".json", ".geojson", ".csv"}:
             continue
         relative = path.relative_to(output).as_posix()
         datasets[relative] = {"path": relative, "bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "max_bytes": MAX_BYTES}

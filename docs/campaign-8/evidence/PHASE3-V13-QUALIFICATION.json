@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "task": "ENG-009",
+  "qualification": "Phase 3 P3-C immutable v1.3",
+  "assignment_commit": "b896a642f55d378c8084c4556b087f777aaadd0e",
+  "register_commit": "713e5417cd172dad7177ddead33fc3a636da1394",
+  "runtime_acceptance": "146c3a35fd79d29a6083851529de22861bb99649",
+  "tested_at": "2026-12-13",
+  "branch": "implementation/coastal-platform-campaign-8",
+  "engineering_baseline": "536c401319907a0ff5fe2eded7d2da5cab2990f8",
+  "immutable_code": "1f3e724c6da10d8b564c4f0a42bc6bf74a598b9a",
+  "science_source": "9cf8348035369f4a9499f7f269b07186f9601614",
+  "candidate": {
+    "id": "sacocast-campaign8-1f3e724c6da1",
+    "datasets": 99,
+    "source_commit": "1f3e724c6da10d8b564c4f0a42bc6bf74a598b9a",
+    "release_boundary": "development-only; no production target",
+    "offline_manifest_sha256": "6340541d17c5d658246cdf8eb44461f83c41b9228336006192aad7c3ed7a3b46",
+    "review_candidate_sha256": "f57404a83d50cd81cd6b6ef3303a75a1420365611efc6da67152f691f70642d1",
+    "bytes": 27840342,
+    "qualifier": "passed"
+  },
+  "runtime": {
+    "playwright": "1.60.0",
+    "pillow": "11.3.0",
+    "chromium_revision": "1223",
+    "chromium_version": "148.0.7778.96",
+    "chromium_executable_sha256": "adc1c21ceed5c2a67184766376fe816ac03e556cc0ca3f782e8212235fe05c6f",
+    "launch": "immutable tests/browser_runtime.py managed launch; no executable override or extra flags",
+    "browser_fixture": "unique loopback static origin with deny-by-default nonlocal route abort; no external navigation"
+  },
+  "offline_validation": {
+    "python_tests": "403 passed",
+    "node_worker_tests": "283 passed",
+    "focused_island_view_validator": "passed; 5 files and 115 profile rows",
+    "syntax_and_compile": "passed; platform/app.mjs and registered browser fixtures",
+    "validation_artifact": "passed; 72 files and 913529 bytes",
+    "validation_manifest_sha256": "abd71300f789a11eaaf9219c008b6f25684bd651e8b1419b8d4dafd91f6616b1"
+  },
+  "browser_results": {
+    "image_integrity_and_lifecycle": "passed; per-role wrong-fetch/good, good-fetch/wrong and alternating modes, current/LKG fallback, rerender and Blob lifecycle",
+    "negative_integrity_controls": "passed; invalid LKG, wrong cached readings, corrupt PNG and substituted decodable PNG fail closed",
+    "identity_positive": "passed at 320/375/390/430/768/1440 CSS px",
+    "final_readiness": "passed at 320/375/390/430/768/1440 CSS px",
+    "research_gallery": "passed at 390/1440 CSS px",
+    "roadway_qc": "passed at 390/1440 CSS px; research-only semantics retained",
+    "extension_v_vi": "passed at 390/1440 CSS px",
+    "extension_vii": "passed at 390/1440 CSS px",
+    "extension_viii": "passed at 390/1440 CSS px"
+  },
+  "legacy_parity": {
+    "responsive_accessibility": "not qualified; source-root smoke reproduced the known 30-second timeout waiting for #ferryArchiveThumbs",
+    "eastcast": "not qualified; source-root smoke reproduced the known 25-second timeout waiting for #metricAlerts to leave its loading value",
+    "remote_tiles": "not attempted; prior unchanged limitation remains 18 requested, 0 loaded, blankFraction 0.9871",
+    "disposition": "honest retained compatibility limitation; no substitute promoted"
+  },
+  "commands": [
+    "python3 scripts/build_campaign8_candidate.py --offline --output <temporary> --commit 1f3e724c6da10d8b564c4f0a42bc6bf74a598b9a --branch implementation/coastal-platform-campaign-8",
+    "python3 scripts/qualify_campaign8_release.py <temporary-candidate>",
+    "python3 scripts/validate_island_view_street_identity.py",
+    "python3 -m unittest discover -s tests -q",
+    "node --test tests/*.mjs alerts/test/*.test.mjs",
+    "node --check platform/app.mjs",
+    "python3 scripts/build_validation_artifact.py <temporary-validation>",
+    "python3 scripts/verify_site_artifact.py <temporary-validation>",
+    "python3 tests/campaign8_island_view_street_integrity_smoke.py --base-url <loopback>",
+    "python3 tests/campaign8_island_view_street_failure_smoke.py --base-url <loopback>",
+    "python3 tests/campaign8_island_view_street_identity_smoke.py --base-url <loopback> --output-dir <temporary>",
+    "python3 tests/campaign8_final_readiness_smoke.py --base-url <loopback> --output-dir <temporary>",
+    "python3 tests/campaign8_research_smoke.py --base-url <loopback> --output-dir <temporary>",
+    "python3 tests/campaign8_road_qc_smoke.py --base-url <loopback> --output-dir <temporary>",
+    "python3 tests/campaign8_extension_v_vi_smoke.py --base-url <loopback> --output-dir <temporary>",
+    "python3 tests/campaign8_extension_vii_smoke.py --base-url <loopback> --output-dir <temporary>",
+    "python3 tests/campaign8_extension_viii_smoke.py --base-url <loopback> --output-dir <temporary>"
+  ],
+  "gates": {
+    "production": "unchanged; no deployment, Worker/D1, subscriber, schedule or notification mutation",
+    "science": "unchanged research-only source and pins; no acquisition or promotion",
+    "owner_https": "open",
+    "physical_device": "open",
+    "notifications": "not exercised",
+    "ops_acceptance": "separate owner gate remains open",
+    "p3c_work_qualification": "not claimed"
+  },
+  "published_files": [
+    "docs/campaign-8/evidence/PHASE3-V13-QUALIFICATION.json"
+  ]
+}

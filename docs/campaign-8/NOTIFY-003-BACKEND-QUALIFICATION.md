@@ -15,6 +15,7 @@ The implementation is split across two tested commits:
 | `97ca26f` | Canonical preference normalization, additive migration `0007_notification_preferences.sql`, API persistence/readback, event/threshold delivery suppression, critical-hazard payload propagation, and regression tests. |
 | `0919cdc` | Pre-migration schema fallback and explicit critical-hazard input handling. |
 | `25644e2` | Regression coverage for official extreme/immediate critical-hazard propagation. |
+| `9a2861f` | Accept the UX branch's `criticalHazardsOverrideQuietHours` alias while storing the canonical backend field. |
 
 The canonical event preference shape preserves the legacy `starts`, `ends`,
 `changes`, and `sound` selectors and adds:
@@ -38,6 +39,11 @@ time zone is `America/New_York`; wall-clock evaluation uses `Intl` at the
 actual event instant, so spring-forward and fall-back transitions do not use a
 fixed-offset approximation. Equal start/end values intentionally represent a
 full-day quiet period.
+
+For branch integration, the backend accepts both the canonical
+`criticalHazardOverride` field and the UX branch's
+`criticalHazardsOverrideQuietHours` alias, but always returns the canonical
+field.
 
 Quiet hours are enforced twice for lifecycle events: before an outbox row is
 created and again before delivery, so a preference change or a queued event

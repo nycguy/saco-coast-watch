@@ -87,7 +87,8 @@ NOTIFY-004/005, OPS acceptance and production authorization remain open.
 
 ## Superseding final-readiness candidate
 
-The candidate includes SCI-002 continuation checkpoint
+The candidate `sacocast-campaign8-3f0626762bf4` is built from
+`3f0626762bf4f8e39a02f7c1f8cd9c672b741846` and includes SCI-002 continuation checkpoint
 `36c268fe7f52c8b484ed7a73f936db455f106057`, exact handoff/manifest copies,
 and the hash-bound continuation consumer. It contains 93 datasets and exposes
 interactive benchmark, terrain and gate focus controls while preserving

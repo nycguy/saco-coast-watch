@@ -192,7 +192,9 @@ authorization remain open.
 
 ## Final candidate independent-readiness continuation
 
-The final local candidate incorporates SCI-002 continuation checkpoint
+The final local candidate `sacocast-campaign8-3f0626762bf4`, built from
+checkpoint `3f0626762bf4f8e39a02f7c1f8cd9c672b741846`, incorporates SCI-002
+continuation checkpoint
 `36c268fe7f52c8b484ed7a73f936db455f106057` through exact handoff/manifest
 copies and `data/research/sci-002-full-backlog/continuation-consumer.json`.
 The mobile-first Science panel exposes benchmark, terrain and gate focus
@@ -203,8 +205,7 @@ discrepancy, Island View Avenue versus Street, and bathymetry/common-datum/
 validation/dynamic-model gates visible. Nothing is eligible for alerts,
 forecasts, closures, routes, property or production use.
 
-Independent qualification passed at checkpoint
-`74adcc34927e81cd0a7fe269d4d50bffd1450c0c`: 399 Python tests, 283
+Independent qualification passed: 399 Python tests, 283
 Node/Worker tests, 5 continuation tests, and a 93-dataset candidate
 qualifier. Responsive smoke passed at 320/375/390/430/768/1440 CSS px;
 Extension VIII, research-gallery, notification UI and continuation interaction

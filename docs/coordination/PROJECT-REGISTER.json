@@ -1288,7 +1288,7 @@
       "id": "SCI-002",
       "owner_environment": "Work",
       "assignment": "Integrated coastal science, data intelligence and research",
-      "status": "checkpoint_completed_partial_scope",
+      "status": "checkpoint_in_progress_full_backlog",
       "branch": "research/coastal-science-campaign-2",
       "depends_on": [
         "DATA-003",
@@ -1299,9 +1299,9 @@
         "EXPOSURE-001"
       ],
       "assignment_ref": "ops/project-coordination",
-      "evidence": "research/sci-002-extension-viii/SCI-002-EXTENSION-VIII-REPORT.md",
-      "next": "Owner launch/resume full-backlog S0–S8: independent scientific reproducibility, historical/multi-source analysis, terrain/3D, exposure/network, controlled numerical validation, monitoring and owner decisions; no production.",
-      "observed_head": "7406a92a184c76f938e70476ee16dcbd0541d2be",
+      "evidence": "research/sci-002-full-backlog/README.md",
+      "next": "Continue S1 independent event reconstruction and S2 cross-station reproducibility, then integrate S3-S8 outputs as they pass tests; no duplicate acquisition or production promotion.",
+      "observed_head": "bb8249b3d244d5f88ca2d629f95f3b8d7119c5e6",
       "published_evidence": [
         "docs/parallel-campaigns/SCI-002-ASSIGNMENT-STATUS.json",
         "docs/parallel-campaigns/SCI-002-SOURCE-INVENTORY.json",
@@ -1380,7 +1380,9 @@
         "research/sci-002-extension-viii/scripts/archive_wide_analysis.py",
         "research/sci-002-extension-viii/scripts/plot_archive_wide.py",
         "research/sci-002-extension-viii/tests/test_archive_wide_analysis.py",
-        "research/sci-002-extension-viii/figures/archive-wide-event-atlas.png"
+        "research/sci-002-extension-viii/figures/archive-wide-event-atlas.png",
+        "research/sci-002-full-backlog/README.md",
+        "research/sci-002-full-backlog/results/s0-source-recovery.json"
       ],
       "results": {
         "actual_branch_heads_reconciled": true,
@@ -1827,6 +1829,41 @@
             "Do not interpret descriptive counts as return periods, trends, closure or safety decisions.",
             "Preserve established development and deployment order."
           ]
+        },
+        "full_backlog": {
+          "status": "in_progress",
+          "checkpoint": "bb8249b3d244d5f88ca2d629f95f3b8d7119c5e6",
+          "queue": [
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ],
+          "completed": [
+            "S0 recovery ledger"
+          ],
+          "active": [
+            "S1 independent event detector",
+            "S2 cross-station and wave reproducibility",
+            "S3/S4 spatial and terrain audit",
+            "S5/S6 numerical and monitoring qualification"
+          ],
+          "reserve": [
+            "S8 only if actual new evidence remains"
+          ],
+          "recovered_drive_object": "DATA-003-package-h-analysis.zip.part-000",
+          "recovered_drive_file_id": "1I-cjfm1uvJqW-B-AXI7lU-M39Oe4ubGa",
+          "recovered_bytes": 15520183,
+          "recovered_sha256": "9ec3255b00af41786425e93172f43261d0d7d98c2afa9a9d453582a7adabfd8f",
+          "production_state_changed": false,
+          "external_correspondence_sent": 0,
+          "zero_recurring_cost": true,
+          "handoff_maturity": "S0 source recovery and ledger qualified; downstream packages pending independent tests"
         }
       },
       "blockers": [
@@ -2149,7 +2186,7 @@
       "codex": "ENG-009",
       "work": "SCI-002",
       "codex_session": "owner_reported_ended_no_new_checkpoint_full_backlog_ready",
-      "work_session": "owner_reported_ended_no_new_checkpoint_full_backlog_ready",
+      "work_session": "owner_directed_full_backlog_in_progress",
       "rule": "One Work and one Codex session; parallel compatible workstreams within each if supported, no duplicate session or conflicting writes; incremental qualified handoffs; no deployment order or gate change."
     },
     "long_run_development_plan": {
@@ -2162,10 +2199,10 @@
     }
   },
   "continuation_dispatch": {
-    "status": "ready_for_owner_review",
-    "extension": "VIII",
-    "baseline": "7406a92a184c76f938e70476ee16dcbd0541d2be",
-    "total_active_execution_hours_max": 12,
-    "priority": "Review immutable archive-wide quantitative evidence and remaining owner-gated dependencies; no duplicate acquisition"
+    "status": "in_progress",
+    "extension": "owner-directed full-backlog S0-S8",
+    "baseline": "bb8249b3d244d5f88ca2d629f95f3b8d7119c5e6",
+    "total_active_execution_hours_max": 14,
+    "priority": "Independent event/station reconstruction, spatial audit, verification and monitoring; publish incremental handoffs"
   }
 }

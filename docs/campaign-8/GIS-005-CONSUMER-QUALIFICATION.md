@@ -81,5 +81,6 @@ window is a pavement survey. The EPT metadata declares no vertical CRS, so the
 prior GIS-005 NAVD88 qualification is retained without a new transformation.
 City-plan and public HAT/SLR scenario lengths are contextual, distinct
 products—not observed flooding, elevation validation, closure, safety or
-forecast evidence. Extension V is not published on the verified SCI-002 branch
-and has not been consumed or inferred.
+forecast evidence. Corrected SCI-002 Extension V is consumed separately as
+modeled road-scenario evidence, and Extension VI as dated source/infrastructure
+evidence; both remain research-only with no operational eligibility.

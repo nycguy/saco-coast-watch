@@ -38,5 +38,20 @@ screened stations, explicit ambiguous stations, class-2 access/interior
 distributions, exact producer hashes, municipal scenario separation and the
 EPT vertical-CRS limitation. It is a research-only ground check, not a
 pavement survey, observed flood, closure, access, safety or forecast input.
-Extension V is not present on the verified SCI-002 branch as of this checkpoint;
-no speculative or fabricated V data was integrated.
+Extension V is now consumed from corrected source checkpoint
+`e738631d0578254ab79b61042050bd6723af8bc4` and handoff
+`2daf200486ed6dd52ad6907f8de45906d4459d95`. The six producer files match the
+declared byte counts and SHA-256 values. The consumer records 76 modeled road
+segments, 30 named roads and 7,231.82 m centerline, with distinct HAT,
+HAT+1.6 and HAT+3.9 scenario totals. These are modeled line intersections
+only; they are not observations, flood depths, pavement elevations, closures
+or risk scores.
+
+Extension VI compact products are verified at producer head
+`45a5c8ff996d06f0812d30bbb1289a67d60d1dec` and are retained in the consumer
+with the declared handoff discrepancy visible. The integration preserves the
+single provisional native-NAVD88 Camp Ellis snapshot, event-level historical
+anchors, H08258's native Mean Low Water wording, 361 exact-AOI building
+footprints, source-score metadata, Ferry Rd MCP 297, and an empty critical-
+building query as unknown rather than absence. All V/VI output remains
+research-only and cannot feed operations, alerts, forecasts or closures.

@@ -17,10 +17,11 @@ all 27 manifest hash checks, exact AOI-version assertions, the Extension II,
 published Extension III and qualified Extension IV scientific gate assertions,
 the roadway QC consumer suite, and isolated PWA/notification qualification.
 The repaired road CSV now matches its manifest. The current engineering run
-passed 379 Python tests and 272 Node/Worker controls. The isolated legacy
+passed the final deterministic 386-test Python suite and 273 Node/Worker controls. The isolated legacy
 harness now reaches the real remote-tile assertion (18 requested, 0 loaded,
 blank fraction 0.9871) instead of accidentally testing a stale candidate
 server. This closes the engineering reproducibility, Extension IV consumer,
-PWA contract and roadway consumer scopes; it does not close physical-device,
-HTTPS-owner, Extension V, scientific maturity, OPS-001, NOTIFY-004/005 or
-production gates.
+PWA contract, roadway consumer and qualified Extension V/VI consumer scopes;
+it does not close physical-device, HTTPS-owner, scientific maturity, OPS-001,
+NOTIFY-004/005 or production gates. Optional webcam dependency isolation is
+covered by focused collector, history-continuity and workflow-contract tests.

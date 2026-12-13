@@ -6,7 +6,9 @@ SCI-002 handoff: `71180294d32fba2334d637ac956296ea2e8b0f03`
 SCI-002 Extension II: `c15348a97ae20ce9b26c8fe467e16b3ea2401650`
 SCI-002 Extension III: `f02e334bbae8f89fb2efc24770a8b8f9ab0b78e6`
 SCI-002 Extension IV: `318b589c62c6e2aaa3e3c335b9d3117ba1d17d40`
-SCI-002 Extension V: not published on the verified science branch
+SCI-002 Extension V source: `e738631d0578254ab79b61042050bd6723af8bc4`
+SCI-002 Extension V handoff: `2daf200486ed6dd52ad6907f8de45906d4459d95`
+SCI-002 Extension VI producer head: `45a5c8ff996d06f0812d30bbb1289a67d60d1dec`
 
 ## Completed in this checkpoint
 
@@ -71,12 +73,13 @@ production authorization remain open. The hosting decision is recorded in
 `docs/campaign-8/HOSTING-DECISION.md`; no repeated tunnel attempts are planned
 without changed runtime evidence.
 
-## Targeted continuation checkpoint
+## Final integrated qualification checkpoint
 
-- Code checkpoint `8446935b4ad2f955b27388d85f0e8a2c09f959ea` is published on the assigned branch.
-- Clean candidate `sacocast-campaign8-8446935b4ad2` qualified with 56 datasets; exact research and roadway-QC browser smoke passed at 390/1440 CSS px.
+- Code checkpoint `f0ea6cf4d008701cd530366bf7792c19ca8b3866` is published on the assigned branch.
+- Clean candidate `sacocast-campaign8-f0ea6cf4d008` qualified with 58 datasets; exact research, roadway-QC and Extension V/VI browser smoke passed at 390/1440 CSS px.
 - Accessible basemap-failure fallback passed with tile requests intentionally aborted; the real-tile validator still records 18 requested, 0 loaded and blankFraction 0.9871, so remote tile availability is not falsely marked passed.
-- Notification validity-window gates and dirty-tree candidate enforcement are regression-tested. Extension V remains unavailable and is not inferred; OPS/FCST, owner HTTPS and physical Safari gates remain open.
+- Notification validity-window gates and dirty-tree candidate enforcement are regression-tested. Optional webcam dependency failure is isolated from publication and durable history with no apt package install; focused webcam/reliability regressions pass.
+- OPS-001 is complete for observation but remains `review_required`: 72.5 hours, 435/435 healthy delivery slots, zero missing/unhealthy, 442 successful/2 failed/1 in-progress workflow conclusions and 432 successful-run slots. Both failures were optional webcam `apt-get update` HTTP 403, not delivery-slot failures.
 
 ## Next action
 

@@ -7,39 +7,40 @@ claiming forecast skill.
 
 ## OPS-001 actual cohort
 
-Source: `origin/ops-validation` at `c0a9dfa1e99a8a20b9a660b1ba3a5ee15a768e1b`,
-file `operational-validation.json`. The master register currently records an
-older observed head (`13317f17d4ff8c8bb6c75fb492c39683460cdcb6`); this is a
-coordination freshness discrepancy, not an acceptance decision.
+Source: `origin/ops-validation` at `43a86e1a4a5ad5dc7c9fa23a47f34e072ca872af`,
+file `operational-validation.json`. The authoritative record is complete for
+the observation window but remains review-required; no automatic acceptance is
+inferred.
 
 | Measure | Actual evidence |
 | --- | --- |
 | Cohort start | `2026-12-10T02:00:52Z` |
-| Latest observed sample | `2026-12-13T01:10:44Z` |
-| Elapsed at latest sample | 71.16 hours |
+| Latest observed sample | `2026-12-13T02:30:44Z` |
+| Elapsed at latest sample | 72.5 hours |
 | Required completion boundary | `2026-12-13T02:00:52Z` |
-| Expected 10-minute opportunities | 427 |
-| Verified healthy slots | 427 |
+| Expected 10-minute opportunities | 435 |
+| Verified healthy slots | 435 |
 | Missing or unhealthy slots | 0 |
 | Observed delivery success fraction | 1.0 |
 | Longest observed publication interval | 19.9667 minutes |
 | Consecutive failed samples | 0 |
-| Assessment status | `collecting` |
+| Assessment status | `review_required` |
 | Automatic acceptance | `false` |
 
-The retained file contains 909 historical validation entries: 895 healthy, 13
-stale and 1 unavailable. Those older failures remain evidence and are not
-silently removed. The current workflow metrics separately report 427 observed
-slots, 424 successful run slots, 437 workflow runs, conclusions of 434
-success, 2 failure and 1 queued, and events of 429 `repository_dispatch`, 5
-`schedule` and 3 `push`. Workflow success is not equivalent to a healthy
-delivery slot.
+The retained file contains the historical validation entries and preserves
+older stale/unavailable samples. The completed workflow metrics separately
+report 432 successful-run slots, conclusions of 442 success, 2 failure and 1
+in-progress. The two failed runs (`48961682261` and `48925498249`) failed in
+the optional “Capture current coastal webcam previews” step when `apt-get
+update` received HTTP 403 from `packages.microsoft.com`; they did not create a
+missing or unhealthy data-delivery slot. Workflow success is not equivalent to
+a healthy delivery slot.
 
-The register correctly remains `collecting_not_accepted`. The remaining owner
-dependencies are completion through the stated UTC boundary, review of all
-acceptance targets and failed/missing historical samples, and explicit owner
-acceptance. There is no subscriber/device telemetry; local last-known-good
-use is not delivery acceptance.
+The register correctly remains `review_required_not_accepted`. The remaining
+owner dependency is explicit review/acceptance of the original criteria,
+historical stale/unavailable evidence and workflow-failure applicability.
+There is no subscriber/device telemetry; local last-known-good use is not
+delivery acceptance.
 
 ## FCST-002 actual capture and infrastructure boundary
 
@@ -104,7 +105,7 @@ recurring cost remains `$0`.
 
 | Gate | Current state | Owner dependency |
 | --- | --- | --- |
-| OPS-001 72-hour cohort | Healthy observed slots, still collecting; not accepted | Complete boundary and review actual cohort/history |
+| OPS-001 72-hour cohort | 72.5h complete, 435/435 healthy observed slots, review-required; not accepted | Owner reviews history and the two isolated optional-webcam workflow failures |
 | FCST-002 capture | Actual bounded capture, 0 eligible pairs | No skill claim; retain research-only interpretation |
 | FCST-002 provisioning | Not authorized or performed | Approve exact private repository, access and account readbacks |
 | FCST-002 recurring activation | Not authorized or performed | Separate approval after dry run and quota/security checks |

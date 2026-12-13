@@ -3,7 +3,7 @@
 ## Result
 
 Stream C audited the existing Campaign VIII PWA and notification engineering
-from the targeted Campaign VIII checkpoint `8446935b4ad2f955b27388d85f0e8a2c09f959ea`.
+from the final integrated Campaign VIII checkpoint `f0ea6cf4d008701cd530366bf7792c19ca8b3866`.
 The local, nonproduction qualification passed. This is engineering evidence
 for NOTIFY-002/003 and does not close NOTIFY-004 or NOTIFY-005.
 
@@ -24,7 +24,7 @@ production connection was performed.
 | Shared eligibility | Email and push threshold paths both call `measurementEligibility()` from the shared NOTIFY-003 contract. Qualified values pass; research-only maturity, stale/future/malformed time, missing metadata and wrong location fail closed. |
 | Validity windows | `validFrom`/`validTo` are enforced independently of source freshness; malformed, not-started and expired windows fail closed with regression coverage. |
 | D1/migration boundary | All six additive migrations applied to an in-memory SQLite D1-compatible mock while preserving an existing email subscriber and email alert state. Device-owned threshold/queue rows cascade on device deletion. The rollback plan is artifact-only: expire the candidate or serve the prior candidate; it does not roll back production D1 or Worker state. |
-| Candidate and legacy paths | An offline Campaign VIII candidate assembled with 56 datasets, validated every publication hash, retained `../index.html` and `../eastcast/index.html` as legacy route metadata, and remained disconnected from production, Worker/D1 and enrollment. Root and EastCast source routes remain present. |
+| Candidate and legacy paths | The final offline Campaign VIII candidate assembled with 58 datasets, validated every publication hash, retained `../index.html` and `../eastcast/index.html` as legacy route metadata, and remained disconnected from production, Worker/D1 and enrollment. Root and EastCast source routes remain present. |
 
 ## Commands and results
 
@@ -58,13 +58,13 @@ node --test tests/*.mjs alerts/test/*.test.mjs
 273 tests, 273 pass, 0 fail
 
 python3 scripts/build_campaign8_candidate.py --output <temporary-dir> --offline \
-  --commit 8446935b4ad2f955b27388d85f0e8a2c09f959ea \
+  --commit f0ea6cf4d008701cd530366bf7792c19ca8b3866 \
   --branch implementation/coastal-platform-campaign-8
-candidate_id=sacocast-campaign8-8446935b4ad2; datasets=56; offline=true
+candidate_id=sacocast-campaign8-f0ea6cf4d008; datasets=58; offline=true
 
 python3 scripts/qualify_campaign8_release.py <temporary-dir> \
   --review-url https://review.invalid/campaign8
-status=qualified; candidate_id=sacocast-campaign8-8446935b4ad2; datasets=56; locations=8; failures=[]
+status=qualified; candidate_id=sacocast-campaign8-f0ea6cf4d008; datasets=58; locations=8; failures=[]
 ```
 
 The browser command used a local HTTP server and mocked Worker responses. It

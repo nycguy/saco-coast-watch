@@ -10,19 +10,20 @@ change application code.
 | Item | Evidence |
 | --- | --- |
 | Assigned branch | `implementation/coastal-platform-campaign-8` |
-| Implementation commit | `8446935b4ad2f955b27388d85f0e8a2c09f959ea` |
-| Candidate ID | `sacocast-campaign8-8446935b4ad2` |
-| Candidate root | `work/campaign8-final-8446935` |
-| Candidate contents | 77 assembled files / 26,996,674 bytes; 79 including 3 local screenshots / 29,945,964 bytes |
-| Publication manifest | `5c7748d8dc662b98`, 56 datasets, 4,973,233 listed dataset bytes |
-| Candidate metadata | `data/review-candidate.json`, 1,681 bytes, SHA-256 `0325da3637365a70422c09c633a3d371665053f984be10e220613a0b88b261e5` |
+| Implementation commit | `f0ea6cf4d008701cd530366bf7792c19ca8b3866` |
+| Candidate ID | `sacocast-campaign8-f0ea6cf4d008` |
+| Candidate root | `work/campaign8-final` |
+| Candidate contents | 58 hashed datasets; exact review screenshots captured for research, roadway QC and Extensions V/VI |
+| Publication manifest | `a9d6c485af6060df`, 58 datasets, SHA-256 `344f31581f7a2893168fa2e91df2777d26eeb0dc74e682dbb137964486e5a2d2` |
+| Candidate metadata | `data/review-candidate.json`, 2,125 bytes, SHA-256 `5112baeb44ad377051f57a6fc8f2bd602683f8fcaf80e4eee3454af50137aa59` |
 | GIS-005 compact package | 27 artifacts, 25,445,058 bytes |
 | Candidate source | Clean source tree enforced by `scripts/build_campaign8_candidate.py`; no uncommitted application changes are part of this review record. |
 | Review boundary | Development-only, nonproduction static review; no production target, Worker/D1, subscriber enrollment, or recurring job |
 
-The targeted candidate was rebuilt and qualified from the exact implementation
-commit above. Its Extension IV consumer is included in the publication
-manifest; no uncommitted application changes are part of this review record.
+The final candidate was rebuilt and qualified from the exact implementation
+commit above. Extensions IV, V and VI and the optional-webcam resilience
+contract are included in the tested source candidate; no uncommitted
+application changes are part of this review record.
 
 ## Preview and runtime evidence
 

@@ -16,6 +16,10 @@
 - `results/privacy-remediation.json` records the sanitized current-tree
   manifest and the package-wide identifier scan. Do not copy the historical
   recovery ledger from prior commits into consumer branches.
+- `CONTINUATION-HANDOFF.md` and `results/continuation/manifest.json` provide
+  the incremental sanitized handoff. New products include independent NDBC
+  benchmark verification, public building geometry recomputation, road and
+  terrain alignment, and bathymetry/spatial-validation gate qualification.
 
 ## Non-negotiable implementation limits
 
@@ -31,9 +35,16 @@
 6. No scheduled collection, paid API, production deployment, or notification
    behavior is authorized by this checkpoint.
 
+7. The continuation building product is source geometry and source
+   vulnerability-attribute validation only. Scenario polygons were not
+   regenerated from compact counts. The NDBC product does not claim raw QC1,
+   QC3, or variable-missingness results.
+
 ## Next queue
 
-Complete the independent S4 exposure audit if its artifact set produces new
-qualified evidence. Otherwise preserve the P0/P1 decision queue for owner
-approval and keep the application implementation on the existing development
-and deployment order.
+Consume the continuation products as research-only inputs. Preserve the
+P0/P1 decision queue for owner approval, especially the raw NDBC transfer,
+continuous bathymetry/common vertical reference, georeferenced historical
+validation, pavement-specific survey/point-cloud evidence, and building
+scenario geometry rights. Keep the application implementation on the existing
+development and deployment order.

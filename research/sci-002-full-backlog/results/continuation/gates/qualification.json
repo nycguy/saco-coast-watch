@@ -1,0 +1,460 @@
+{
+  "assignment": "SCI-002 continuation S5/S7",
+  "coverage": {
+    "bathymetry_attributes": {
+      "noaa_depth_area_drval1_native": {
+        "count": 287,
+        "maximum": 36.5,
+        "mean": 2.401742160278746,
+        "median": 1.8,
+        "minimum": -2.8
+      },
+      "noaa_depth_area_drval2_native": {
+        "count": 287,
+        "maximum": 54.800000000000004,
+        "mean": 5.796515679442509,
+        "median": 3.6,
+        "minimum": 0.0
+      },
+      "noaa_depth_area_sources": [
+        "US5ME1DG.000",
+        "US5ME1EF.000",
+        "US5ME1EG.000",
+        "US5ME1EH.000",
+        "US5ME1FG.000",
+        "US5ME1FH.000"
+      ],
+      "noaa_depth_contour_valdco_native": {
+        "count": 311,
+        "maximum": 36.5,
+        "mean": 4.826366559485531,
+        "median": 1.8,
+        "minimum": 0.0
+      },
+      "noaa_sounding_sources": [
+        "US5ME1DG.000",
+        "US5ME1EF.000",
+        "US5ME1EG.000",
+        "US5ME1EH.000",
+        "US5ME1FG.000",
+        "US5ME1FH.000"
+      ],
+      "noaa_sounding_z_native": {
+        "count": 1498,
+        "maximum": 46.0,
+        "mean": 9.810480640854472,
+        "median": 7.6,
+        "minimum": 0.1
+      }
+    },
+    "computational_domain_area_m2": 113581003.393,
+    "primary_aoi_area_m2": 2446638.902,
+    "sources": {
+      "noaa_enc_depth_areas": {
+        "bytes": 5209231,
+        "domain_fraction": 0.491275943,
+        "domain_intersection_m2": 55799614.536,
+        "feature_count": 287,
+        "file": "noaa_enc_harbour_depth_areas.geojson",
+        "geometry_count": 287,
+        "geometry_types": {
+          "Polygon": 287
+        },
+        "primary_fraction": 0.734874078,
+        "primary_intersection_m2": 1797971.507,
+        "sha256": "991ea08a2c41c4d2495a64493f9528bbe8e7237a21d70c3797bad2944abd5ef5",
+        "source_crs": "EPSG:4326",
+        "union_area_m2": 111207407.134
+      },
+      "usgs_3dhp_flowline": {
+        "bytes": 1875853,
+        "domain_fraction": null,
+        "domain_intersection_length_km": 121.657,
+        "domain_intersection_m2": null,
+        "feature_count": 425,
+        "file": "usgs_3dhp_flowline.geojson",
+        "geometry_count": 425,
+        "geometry_types": {
+          "LineString": 425
+        },
+        "primary_fraction": null,
+        "primary_intersection_length_km": 2.542,
+        "primary_intersection_m2": null,
+        "sha256": "f016edf88bd63805d93eda01973dc1f527c5b652817bc6ee04d6e57070cbc84f",
+        "source_crs": "EPSG:26919",
+        "union_area_m2": null,
+        "union_length_km": 163.039
+      },
+      "usgs_3dhp_waterbody": {
+        "bytes": 13996430,
+        "domain_fraction": 0.496680333,
+        "domain_intersection_m2": 56413450.608,
+        "feature_count": 155,
+        "file": "usgs_3dhp_waterbody.geojson",
+        "geometry_count": 155,
+        "geometry_types": {
+          "Polygon": 155
+        },
+        "primary_fraction": 0.7204312,
+        "primary_intersection_m2": 1762635.001,
+        "sha256": "0c83829131a1ea611efc4959ec5f84ebd827d6aaaece662fffef092416ae3cb9",
+        "source_crs": "EPSG:26919",
+        "union_area_m2": 3775116934.581
+      }
+    }
+  },
+  "gate_decisions": {
+    "authoritative_water_geometry": true,
+    "charted_bathymetry_footprint": true,
+    "common_vertical_reference": false,
+    "continuous_local_bathymetry": false,
+    "dynamic_model": false,
+    "independent_spatial_flood_validation": false,
+    "independent_spatial_validation_leads_identified": 6,
+    "release_status": "research-only; no production conversion or model release"
+  },
+  "generated_utc": "2026-12-13T00:00:00Z",
+  "independent_spatial_validation_candidates": [
+    {
+      "candidate_id": "CAL-JAN-CAMP-ELLIS-DUNES",
+      "event_id": "EVT-JAN-2024-01-13",
+      "gate": "Recover private UNE reports, orthomosaics/DEMs and processing metadata; verify CRS, control, dates and uncertainty before using as a model target.",
+      "has_geometry": false,
+      "official_or_research_lead": true,
+      "priority": 1,
+      "qualified_for_spatial_calibration_now": false,
+      "rights_statuses": [
+        "research_data_terms_not_qualified; raw imagery and DEMs not redistributed"
+      ],
+      "role": "independent_validation",
+      "source_ids": [
+        "SRC-JAN-UNE-DUNE-DATA"
+      ],
+      "source_types": [
+        "independent_geospatial_research_dataset"
+      ],
+      "spatial_precision": "named_beach; geometry requires UNE dataset recovery",
+      "strength": "high",
+      "temporal_precision": "survey_windows"
+    },
+    {
+      "candidate_id": "CAL-DEC-OOB-NEW-SALT",
+      "event_id": "EVT-DEC-2022-12-23",
+      "gate": "Obtain or derive a public road segment geometry and the municipal/FEMA damage and closure record; do not infer flood depth.",
+      "has_geometry": false,
+      "official_or_research_lead": true,
+      "priority": 2,
+      "qualified_for_spatial_calibration_now": false,
+      "rights_statuses": [
+        "municipal procurement record; embedded project imagery not redistributed"
+      ],
+      "role": "asset_validation",
+      "source_ids": [
+        "SRC-DEC-OOB-NEW-SALT-ROAD"
+      ],
+      "source_types": [
+        "municipal_engineering_project_record"
+      ],
+      "spatial_precision": "named_road",
+      "strength": "high",
+      "temporal_precision": "day"
+    },
+    {
+      "candidate_id": "CAL-JAN-SACO-SHORELINE",
+      "event_id": "EVT-JAN-2024-01-09-13",
+      "gate": "Recover the Peter Slovinsky survey or transect-level source behind the City of Saco summary; current averages are not point targets.",
+      "has_geometry": false,
+      "official_or_research_lead": true,
+      "priority": 3,
+      "qualified_for_spatial_calibration_now": false,
+      "rights_statuses": [
+        "municipal_publication; underlying survey method and raw data not attached"
+      ],
+      "role": "corridor_validation",
+      "source_ids": [
+        "SRC-JAN-SACO-SHORELINE"
+      ],
+      "source_types": [
+        "municipal_shoreline_summary"
+      ],
+      "spatial_precision": "shoreline_corridor",
+      "strength": "medium",
+      "temporal_precision": "event_pair"
+    },
+    {
+      "candidate_id": "CAL-JAN-OOB-EVACUATION",
+      "event_id": "EVT-JAN-2024-01-13",
+      "gate": "Recover facility/address and emergency log if publicly available; retain reported depth as non-georeferenced until then.",
+      "has_geometry": false,
+      "official_or_research_lead": true,
+      "priority": 4,
+      "qualified_for_spatial_calibration_now": false,
+      "rights_statuses": [
+        "government_document; derived facts published; raw source retained privately"
+      ],
+      "role": "event_validation",
+      "source_ids": [
+        "SRC-JAN-STATE-DECLARATION"
+      ],
+      "source_types": [
+        "official_state_declaration_request"
+      ],
+      "spatial_precision": "municipality_or_neighborhood",
+      "strength": "medium",
+      "temporal_precision": "day_or_hour"
+    },
+    {
+      "candidate_id": "CAL-JAN-CAMP-ELLIS-ROADS",
+      "event_id": "EVT-JAN-2024-01-13",
+      "gate": "Replace link-only media evidence with municipal road, FEMA or survey records before calibration.",
+      "has_geometry": false,
+      "official_or_research_lead": false,
+      "priority": 5,
+      "qualified_for_spatial_calibration_now": false,
+      "rights_statuses": [
+        "copyrighted_news; no article or photograph copied"
+      ],
+      "role": "asset_validation",
+      "source_ids": [
+        "SRC-JAN-PRESS-HERALD",
+        "SRC-JAN-SPECTRUM"
+      ],
+      "source_types": [
+        "copyrighted_local_reporting"
+      ],
+      "spatial_precision": "named_road_segment",
+      "strength": "medium",
+      "temporal_precision": "day"
+    },
+    {
+      "candidate_id": "CAL-JAN-BIDDEFORD-ROADS",
+      "event_id": "EVT-JAN-2024-01-13",
+      "gate": "Recover official closure log or GIS linework; media report is corroboration only.",
+      "has_geometry": false,
+      "official_or_research_lead": false,
+      "priority": 6,
+      "qualified_for_spatial_calibration_now": false,
+      "rights_statuses": [
+        "copyrighted_news; no article or photograph copied"
+      ],
+      "role": "asset_validation",
+      "source_ids": [
+        "SRC-JAN-PRESS-HERALD"
+      ],
+      "source_types": [
+        "copyrighted_local_reporting"
+      ],
+      "spatial_precision": "named_intersections",
+      "strength": "medium",
+      "temporal_precision": "morning"
+    },
+    {
+      "candidate_id": "CAL-DEC-REGIONAL-INUNDATION",
+      "event_id": "EVT-DEC-2022-12-23",
+      "gate": "Use only to confirm event occurrence and regional severity; never create a local raster from the 1-3 ft range.",
+      "has_geometry": false,
+      "official_or_research_lead": true,
+      "priority": 7,
+      "qualified_for_spatial_calibration_now": false,
+      "rights_statuses": [
+        "government_document; derived facts published; raw source retained privately",
+        "government_web_page; derived facts published"
+      ],
+      "role": "event_validation",
+      "source_ids": [
+        "SRC-DEC-GOV-STATEMENT",
+        "SRC-DEC-STATE-DECLARATION"
+      ],
+      "source_types": [
+        "official_state_disaster_request",
+        "official_state_storm_notice"
+      ],
+      "spatial_precision": "coastal_region",
+      "strength": "low_for_geometry_high_for_event",
+      "temporal_precision": "day"
+    },
+    {
+      "candidate_id": "CAL-JAN-STATE-ASSESSMENT",
+      "event_id": "EVT-JAN-2024-01-09-13",
+      "gate": "Underlying local assessment forms and facility records are required for spatial calibration.",
+      "has_geometry": false,
+      "official_or_research_lead": true,
+      "priority": 8,
+      "qualified_for_spatial_calibration_now": false,
+      "rights_statuses": [
+        "government_document; derived facts published; raw source retained privately",
+        "government_web_page; derived facts published"
+      ],
+      "role": "event_validation",
+      "source_ids": [
+        "SRC-JAN-GOV-PROCLAMATION",
+        "SRC-JAN-MEMA-PDA",
+        "SRC-JAN-STATE-DECLARATION"
+      ],
+      "source_types": [
+        "official_state_declaration_request",
+        "official_state_incident_report",
+        "official_state_proclamation"
+      ],
+      "spatial_precision": "county_region",
+      "strength": "high_for_event_low_for_geometry",
+      "temporal_precision": "multi_day"
+    }
+  ],
+  "input_manifest": [
+    {
+      "bytes": 5209231,
+      "file": "work/gis004/research/coastal-terrain-and-flood-modeling/original/phase4/noaa_enc_harbour_depth_areas.geojson",
+      "sha256": "991ea08a2c41c4d2495a64493f9528bbe8e7237a21d70c3797bad2944abd5ef5"
+    },
+    {
+      "bytes": 2178362,
+      "file": "work/gis004/research/coastal-terrain-and-flood-modeling/original/phase4/noaa_enc_harbour_depth_contours.geojson",
+      "sha256": "5f6021f6aaa4157bc9fb4578548adf7ca0a8a8df2ecb06d988778e44994ea941"
+    },
+    {
+      "bytes": 619015,
+      "file": "work/gis004/research/coastal-terrain-and-flood-modeling/original/phase4/noaa_enc_harbour_soundings.geojson",
+      "sha256": "c7b2da8ae3faeba5e13aac18ff470b1a3c896cdb0da8f0b575ef548779050e61"
+    },
+    {
+      "bytes": 1875853,
+      "file": "work/gis004/research/coastal-terrain-and-flood-modeling/original/phase4/usgs_3dhp_flowline.geojson",
+      "sha256": "f016edf88bd63805d93eda01973dc1f527c5b652817bc6ee04d6e57070cbc84f"
+    },
+    {
+      "bytes": 13996430,
+      "file": "work/gis004/research/coastal-terrain-and-flood-modeling/original/phase4/usgs_3dhp_waterbody.geojson",
+      "sha256": "0c83829131a1ea611efc4959ec5f84ebd827d6aaaece662fffef092416ae3cb9"
+    },
+    {
+      "bytes": 2460,
+      "file": "work/gis004/research/coastal-terrain-and-flood-modeling/processed/phase4/phase4-coverage-audit.json",
+      "sha256": "3174cc138c59013473129640bde1e64730129417361fa741cee2b393c4d513f2"
+    },
+    {
+      "bytes": 1223321,
+      "file": "work/gis004/research/coastal-terrain-and-flood-modeling/processed/phase4/phase4-coverage-masks.geojson",
+      "sha256": "3f900bc02e378ddf588edf77eeea335787f2ecea5060f33eaa0149c555888691"
+    },
+    {
+      "bytes": 2643,
+      "file": "work/gis004/research/coastal-terrain-and-flood-modeling/processed/phase4/vertical-datum-audit.json",
+      "sha256": "9522b12ed6b45cfe16bd6fcb9c86f3b17b298d1b710e530bfcff9f4501d4647b"
+    }
+  ],
+  "method": {
+    "area_method": "Shapely unary union and intersection after explicit WGS84 to EPSG:26919 horizontal reprojection",
+    "dynamic_model": false,
+    "geometry_invention": false,
+    "projection_for_area": "EPSG:26919",
+    "vertical_conversion": false
+  },
+  "next_actions": [
+    "Recover or qualify the exact UNE survey geometry, CRS, control, dates and uncertainty before using the Camp Ellis dune candidate.",
+    "Recover official road geometry and municipal/FEMA damage records for New Salt Road and other named road candidates.",
+    "Resolve Camp Ellis radar sensor zero against a direct benchmark or survey tie; do not use VDatum zero-to-zero as a sensor tie.",
+    "Qualify a continuous local bathymetry surface with common vertical control before any site dynamic model."
+  ],
+  "privacy": {
+    "credentials_emitted": false,
+    "drive_ids_emitted": false,
+    "raw_restricted_records_emitted": false,
+    "signed_urls_emitted": false
+  },
+  "schema_version": "sci-002-gates-qualification-1.0",
+  "source_rights_matrix": [
+    {
+      "raw_status": "not copied into output",
+      "redistribution": "compact geometry derivative only in this artifact",
+      "rights_status": "public government service; compact derivative attribution required",
+      "source": "USGS 3DHP"
+    },
+    {
+      "raw_status": "not copied into output",
+      "redistribution": "compact footprint statistics and native-value summaries only",
+      "rights_status": "public government chart service; source/chart attribution required",
+      "source": "NOAA ENC Direct to GIS"
+    },
+    {
+      "raw_status": "private source archive not emitted",
+      "redistribution": "sanitized statistics and hashes only",
+      "rights_status": "source-specific archive retained privately; reuse terms not broadened here",
+      "source": "NOAA NGS topobathy / USGS DEM archive"
+    },
+    {
+      "raw_status": "complete private archive not emitted",
+      "redistribution": "public exhibit counts and derived qualification only",
+      "rights_status": "public exhibit metadata; complete archive/reuse permission not qualified",
+      "source": "Maine Geological Survey / NSS exhibit"
+    },
+    {
+      "raw_status": "no raw data emitted",
+      "redistribution": "metadata/derived lead only pending permission review",
+      "rights_status": "research dataset terms not qualified in recovered evidence",
+      "source": "UNE independent dune dataset"
+    },
+    {
+      "raw_status": "no full source captures emitted",
+      "redistribution": "derived facts and source links only",
+      "rights_status": "government or municipal public documents",
+      "source": "Official state/municipal impact records"
+    },
+    {
+      "raw_status": "no article or image copied",
+      "redistribution": "not eligible for spatial calibration artifact",
+      "rights_status": "copyrighted; link-only",
+      "source": "Copyrighted news/media records"
+    }
+  ],
+  "vertical_datum_matrix": [
+    {
+      "conversion_performed": false,
+      "gate": "not pavement certification; collar coverage incomplete",
+      "native_units": "metres",
+      "native_vertical_reference": "NAVD88 / Geoid18 metadata context",
+      "qualified_use": "terrain elevation screening and road-centerline context",
+      "source": "USGS 2020 DEM / Phase III terrain collar"
+    },
+    {
+      "conversion_performed": false,
+      "gate": "continuous local bathymetry not established due water-clarity gaps",
+      "native_units": "metres",
+      "native_vertical_reference": "NAVD88 / Geoid18 metadata context",
+      "qualified_use": "existing local surface metadata and coverage assessment",
+      "source": "NOAA 2022-2023 topobathymetric tiles"
+    },
+    {
+      "conversion_performed": false,
+      "gate": "not mergeable into NAVD88 terrain without datum and source qualification",
+      "native_units": "native charted depth attributes; not converted",
+      "native_vertical_reference": "native chart datum; field VERDAT is null in recovered vectors",
+      "qualified_use": "charted bathymetry footprint and independent context only",
+      "source": "NOAA ENC harbour depth areas, contours and soundings"
+    },
+    {
+      "conversion_performed": false,
+      "gate": "not a bathymetry or elevation surface",
+      "native_units": "geometry and feature attributes",
+      "native_vertical_reference": "hydrography geometry; no terrain elevation surface",
+      "qualified_use": "water geometry and connectivity context",
+      "source": "USGS 3DHP waterbody and flowline"
+    },
+    {
+      "conversion_performed": false,
+      "gate": "sensor-zero benchmark tie unresolved",
+      "native_units": "feet",
+      "native_vertical_reference": "feet above NAVD88, radar",
+      "qualified_use": "native observation context only",
+      "source": "USGS Camp Ellis gage"
+    },
+    {
+      "conversion_performed": false,
+      "gate": "does not authorize sensor-zero tie or production conversion",
+      "native_units": "metres",
+      "native_vertical_reference": "NAVD88 / Geoid18 to modelled MLLW crosswalk",
+      "qualified_use": "modelled crosswalk evidence and uncertainty review",
+      "source": "NOAA VDatum samples"
+    }
+  ]
+}

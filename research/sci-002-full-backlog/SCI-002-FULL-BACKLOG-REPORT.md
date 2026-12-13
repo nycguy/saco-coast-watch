@@ -30,6 +30,15 @@ the remaining administrative action.
 | S7 | Scientific gate audit and implementation-ready decision queue published | `results/s5-s8/s7-s8-decision-package.json` |
 | S8 | Reserve disposition completed; no blocked repeat acquisition | same decision package |
 
+## Continuation evidence
+
+| Track | New qualified result | Evidence |
+|---|---|---|
+| NDBC raw-wave verification | January summary benchmark independently reconciled: 95 storm-window records, 1,485 prior qualified January profiles, expected units; record-level QC/missingness remain blocked | `results/continuation/ndbc/` |
+| Building geometry | 446 public features queried; 361 exact-AOI intersections; 52,084.818599 m2 union area; 0 invalid geometries; source `VA_Score` distribution preserved | `results/continuation/buildings/geometry-audit.json` |
+| Road/LiDAR alignment | Eagle 2.680 m and Island View Avenue 2.900 m NAVD88 confirmed; Island View Street 0.170 m derivative discrepancy; no classified point cloud found | `results/continuation/roads/alignment-audit.json` |
+| Bathymetry and validation | 287 ENC depth polygons, 1,498 soundings, 72.043% primary-AOI USGS 3DHP waterbody coverage, 121.657 km flowlines; common datum and spatial validation remain closed | `results/continuation/gates/qualification.json` |
+
 ## Quantitative findings
 
 - Portland archive: 937,688 rows, 921,179 qualified, no duplicate timestamps.
@@ -66,7 +75,8 @@ they are not inferred closed from archive correlations or synthetic tests.
 
 ## Tests
 
-The integrated package passed 23 deterministic `unittest` tests, Python
+The integrated package passed 23 deterministic `unittest` tests, plus 8
+continuation tests, Python
 compilation for all package scripts and tests, JSON validation, artifact hash
 comparisons for the parallel packages, and privacy assertions against known
 private Drive identifiers. Source-specific raw archives remain private.

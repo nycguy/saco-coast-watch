@@ -67,6 +67,31 @@ provider identifiers are omitted, and a whole-package regression scan now
 covers manifests, reports, scripts and tests. See
 `results/privacy-remediation.json`.
 
+## Continuation evidence recovery
+
+The sanitized continuation under `results/continuation/` adds independent
+checks without publishing private storage identifiers or raw restricted bytes.
+The NDBC benchmark reconciliation validates 95 January storm-window records
+and the reported peaks, but raw record-level QC and missingness remain blocked
+by the unchanged transfer dependency. Public building geometry was independently
+queried and recomputed: 446 source features, 361 exact-AOI intersections,
+52,084.818599 m2 union area, and no invalid geometries. The result validates
+source geometry and `VA_Score` only; it does not recreate scenario polygons or
+infer damage, depth, occupancy, or closure.
+
+The recovered terrain archive was independently aligned to E911 centerlines.
+Eagle Avenue remains 2.680 m / 8.792651 ft NAVD88 and Island View Avenue
+2.900 m / 9.514436 ft NAVD88. The +/-3 m land-candidate corridor is explicitly
+only a screening proxy. Island View Street’s 0.170 m centerline-versus-derived
+low-point difference is retained as a derivative discrepancy. No classified
+point cloud was present, so the pavement-specific gate remains open.
+
+The new bathymetry/validation audit finds 287 NOAA ENC depth polygons, 1,498
+native soundings, 72.043% primary-AOI USGS 3DHP waterbody coverage and 121.657
+km of domain-clipped flowlines. Common vertical reference, continuous
+model-ready bathymetry, independent spatial validation and dynamic modeling
+remain closed. See `CONTINUATION-HANDOFF.md` and its manifest.
+
 ## Restrictions
 
 Portland thresholds remain 12/13/14 ft MLLW. Camp Ellis remains native NAVD88. NOAA H08258 remains native Mean Low Water. No unsupported datum transfer, return-period claim, operational closure claim, forecast-skill claim, dynamic site model, raw restricted-data publication, or external correspondence is authorized.

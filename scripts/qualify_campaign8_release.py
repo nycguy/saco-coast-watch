@@ -30,7 +30,7 @@ def qualify(root: Path, review_url: str | None = None) -> dict:
     candidate_path = root / "data/review-candidate.json"
     candidate = json.loads(candidate_path.read_text(encoding="utf-8")) if candidate_path.is_file() else {}
     publication = json.loads((root / "data/publication-manifest.json").read_text(encoding="utf-8")) if (root / "data/publication-manifest.json").is_file() else {}
-    required = ("research.html", "research.css", "research.mjs", "data/research/sci-002/sci-002-integration.json", "data/research/sci-002/sci-002-point-cloud-fixture.json", "data/research/sci-002-extension-iv/pavement-ground-consumer.json", "data/research/gis-005/aoi-lineage.json", "data/research/gis-005/road-elevation-qc.json", "data/research/gis-005/road-low-points.geojson")
+    required = ("research.html", "research.css", "research.mjs", "data/research/sci-002/sci-002-integration.json", "data/research/sci-002/sci-002-point-cloud-fixture.json", "data/research/sci-002-extension-iv/pavement-ground-consumer.json", "data/research/sci-002-extension-v/consumer.json", "data/research/sci-002-extension-vi/consumer.json", "data/research/gis-005/aoi-lineage.json", "data/research/gis-005/road-elevation-qc.json", "data/research/gis-005/road-low-points.geojson")
     for relative in required:
         if not (root / relative).is_file(): failures.append(f"missing Campaign VIII artifact: {relative}")
     if candidate.get("task") != "ENG-009" or candidate.get("campaign") != "VIII": failures.append("candidate task/campaign identity is not ENG-009/Campaign VIII")
@@ -39,7 +39,12 @@ def qualify(root: Path, review_url: str | None = None) -> dict:
     if candidate.get("science_extension_checkpoint") != "c15348a97ae20ce9b26c8fe467e16b3ea2401650": failures.append("SCI-002 Extension II checkpoint is not pinned")
     if candidate.get("science_external_evidence_extension_checkpoint") != "f02e334bbae8f89fb2efc24770a8b8f9ab0b78e6": failures.append("SCI-002 Extension III checkpoint is not pinned")
     if candidate.get("science_extension_iv_checkpoint") != "318b589c62c6e2aaa3e3c335b9d3117ba1d17d40": failures.append("SCI-002 Extension IV checkpoint is not pinned")
-    if candidate.get("science_extension_v_status") != "not_published_on_verified_science_branch": failures.append("SCI-002 Extension V availability is not explicitly bounded")
+    if candidate.get("science_extension_v_source_checkpoint") != "e738631d0578254ab79b61042050bd6723af8bc4": failures.append("SCI-002 Extension V source checkpoint is not pinned")
+    if candidate.get("science_extension_v_handoff_checkpoint") != "2daf200486ed6dd52ad6907f8de45906d4459d95": failures.append("SCI-002 Extension V handoff checkpoint is not pinned")
+    if candidate.get("science_extension_v_status") != "corrected_research_only_consumer": failures.append("SCI-002 Extension V consumer status is not qualified")
+    if candidate.get("science_extension_vi_source_checkpoint") != "45a5c8ff996d06f0812d30bbb1289a67d60d1dec": failures.append("SCI-002 Extension VI source checkpoint is not pinned")
+    if candidate.get("science_extension_vi_handoff_declared_checkpoint") != "2daf200486ed6dd52ad6907f8de45906d4459d95": failures.append("SCI-002 Extension VI declared handoff is not preserved")
+    if candidate.get("science_extension_vi_status") != "research_only_compact_products_verified_at_branch_head": failures.append("SCI-002 Extension VI status is not qualified")
     if candidate.get("roadway_qc_handoff_checkpoint") != "3b171b69d7a2b136b3c35e31d8403ce78c054f6d": failures.append("roadway QC handoff checkpoint is not pinned")
     gis_manifest = candidate.get("gis_manifest") or {}
     if gis_manifest.get("artifact_count") != 27 or gis_manifest.get("total_bytes") != 25445058 or gis_manifest.get("status") != "verified_compact_research_derivatives": failures.append("GIS-005 compact manifest is not qualified")

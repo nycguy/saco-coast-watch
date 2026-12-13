@@ -19,6 +19,10 @@ SCIENCE_CHECKPOINT = "71180294d32fba2334d637ac956296ea2e8b0f03"
 SCIENCE_EXTENSION_CHECKPOINT = "c15348a97ae20ce9b26c8fe467e16b3ea2401650"
 SCIENCE_EXTERNAL_EVIDENCE_EXTENSION_CHECKPOINT = "f02e334bbae8f89fb2efc24770a8b8f9ab0b78e6"
 SCIENCE_EXTENSION_IV_CHECKPOINT = "318b589c62c6e2aaa3e3c335b9d3117ba1d17d40"
+SCIENCE_EXTENSION_V_SOURCE_CHECKPOINT = "e738631d0578254ab79b61042050bd6723af8bc4"
+SCIENCE_EXTENSION_V_HANDOFF_CHECKPOINT = "2daf200486ed6dd52ad6907f8de45906d4459d95"
+SCIENCE_EXTENSION_VI_SOURCE_CHECKPOINT = "45a5c8ff996d06f0812d30bbb1289a67d60d1dec"
+SCIENCE_EXTENSION_VI_HANDOFF_DECLARED_CHECKPOINT = "2daf200486ed6dd52ad6907f8de45906d4459d95"
 GIS_SOURCE_CHECKPOINT = "b86a0fd89142a7ca03838d08fc97792d49741586"
 ROADWAY_QC_CHECKPOINT = "3b171b69d7a2b136b3c35e31d8403ce78c054f6d"
 
@@ -58,7 +62,12 @@ def build_candidate(output: Path, *, offline: bool, commit: str | None = None, b
         "science_extension_checkpoint": SCIENCE_EXTENSION_CHECKPOINT,
         "science_external_evidence_extension_checkpoint": SCIENCE_EXTERNAL_EVIDENCE_EXTENSION_CHECKPOINT,
         "science_extension_iv_checkpoint": SCIENCE_EXTENSION_IV_CHECKPOINT,
-        "science_extension_v_status": "not_published_on_verified_science_branch",
+        "science_extension_v_source_checkpoint": SCIENCE_EXTENSION_V_SOURCE_CHECKPOINT,
+        "science_extension_v_handoff_checkpoint": SCIENCE_EXTENSION_V_HANDOFF_CHECKPOINT,
+        "science_extension_v_status": "corrected_research_only_consumer",
+        "science_extension_vi_source_checkpoint": SCIENCE_EXTENSION_VI_SOURCE_CHECKPOINT,
+        "science_extension_vi_handoff_declared_checkpoint": SCIENCE_EXTENSION_VI_HANDOFF_DECLARED_CHECKPOINT,
+        "science_extension_vi_status": "research_only_compact_products_verified_at_branch_head",
         "gis_source_checkpoint": GIS_SOURCE_CHECKPOINT,
         "roadway_qc_handoff_checkpoint": ROADWAY_QC_CHECKPOINT,
         "roadway_qc": "research-only terrain-centerline consumer; 145 values retained; pavement survey unsupported",

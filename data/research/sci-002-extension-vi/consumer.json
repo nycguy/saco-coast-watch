@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "extension": "VI",
+  "source_branch": "research/coastal-science-campaign-2",
+  "source_checkpoint": "45a5c8ff996d06f0812d30bbb1289a67d60d1dec",
+  "handoff_declared_checkpoint": "2daf200486ed6dd52ad6907f8de45906d4459d95",
+  "maturity": "research_only_incremental_evidence_qualification",
+  "handoff_checkpoint_warning": "Handoff heading names the prior producer checkpoint; all compact products are verified at the actual branch head above.",
+  "producer_artifacts": {
+    "results/operational-usgs-camp-ellis-addendum.json": {"bytes": 3463, "sha256": "a50e589a4b3e7f15dfbc19aa300c02e25708f149a6c0751bf692ed91572c4169"},
+    "results/historical-usgs-sir-2020-5048-validation.json": {"bytes": 2604, "sha256": "c610eb88ea2ae8eccb3cb89fc5662d44c423f2506764839d5b7985766241317e"},
+    "results/noaa-h08258-datum-wording-audit.json": {"bytes": 2453, "sha256": "b3c5da1234fff7d1b2c010354f9579a8f4847f0d64161e28fb5b14e6682ab5c8"},
+    "results/aoi-infrastructure-exposure.json": {"bytes": 4298, "sha256": "eb846f87f3f10d8917e11a87f1384adf4716e2e138e13fe85039a05821151e9a"}
+  },
+  "camp_ellis_snapshot": {"site": "432742070225401", "observed_at": "2026-12-12T20:48:00-05:00", "value": -3.68, "units": "ft", "vertical_reference": "NAVD88", "method": "radar", "qualifier": "P", "coverage": "single provisional snapshot", "production_eligible": false},
+  "historical_event_anchors": [{"event": "2018-01-04 nor'easter", "peak_total_water_level_ft_navd88": 8.1, "role": "official event-level anchor"}, {"event": "2018-03-02 nor'easter", "peak_total_water_level_ft_navd88": 7.81, "role": "official event-level anchor"}],
+  "datum_audit": {"survey": "H08258", "native_wording": "Mean Low Water", "h93_code": "02", "known_soundings": 2295, "datum_conversion_applied": false, "continuous_bathymetry": "not closed", "raw_redistribution": "permission pending"},
+  "infrastructure_exposure": {"crs": "EPSG:26919", "exact_aoi_building_footprints": 361, "exact_aoi_footprint_area_m2": 52084.82, "source_score_distribution": {"0": 208, "1": 42, "2": 95, "3": 14, "4": 2}, "tidal_crossing": {"mcp_id": 297, "road": "Ferry Rd", "status": "Currently Tidal", "point_epsg26919": [387870.038, 4813592.658]}, "critical_building_query": {"count": 0, "interpretation": "Observed empty result, not proof of absence"}},
+  "restrictions": ["native_NAVD88_only", "Mean Low Water wording preserved", "provisional_snapshot_not_current_feed", "event_anchors_not_spatial_validation", "source_scores_are_not_SacoCast_risk", "HTTP_403_data_release_gate_preserved", "no_production_integration", "no_notification_gate_change"]
+}

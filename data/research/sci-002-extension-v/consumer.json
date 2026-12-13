@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "extension": "V",
+  "source_branch": "research/coastal-science-campaign-2",
+  "source_checkpoint": "e738631d0578254ab79b61042050bd6723af8bc4",
+  "handoff_checkpoint": "2daf200486ed6dd52ad6907f8de45906d4459d95",
+  "maturity": "research_only_implementation_ready",
+  "producer_artifacts": {
+    "results/aoi-wide-exposure-comparison.json": {"bytes": 46339, "sha256": "a153d58be1ab0af41d9706c60314f2a8a1866b1e9f92aadbd28aab8356c3d81e"},
+    "results/historical-impact-evidence.json": {"bytes": 4689, "sha256": "975eddeefa5dac67d6d914f66490484072c621fe4897f181bd6fc638196823dc"},
+    "results/operational-source-qualification.json": {"bytes": 3209, "sha256": "3d75625a09faced1544a404218cd31d2251a170390f54499f3614a21410cdab4"},
+    "results/targeted-science-qualification.json": {"bytes": 3443, "sha256": "f3d75edf0753e2fed9ae955ff962074eeee9655b77869f0d2a1c99214418d242"},
+    "results/extension-v-recovery-manifest.json": {"bytes": 3005, "sha256": "a67025ced48b100980283e778180ea79d1a8dea1a7fd02a62f7195de504ef003"},
+    "results/source-manifest.json": {"bytes": 2467, "sha256": "257fd43904deebbe0a8f2674dee7af4bbf5040c27e0967c7590f0724aa13f0c0"}
+  },
+  "aoi_road_scenarios": {
+    "crs": "EPSG:26919",
+    "segments": 76,
+    "named_roads": 30,
+    "centerline_m": 7231.82,
+    "lengths_m": {"HAT": 3.174, "HAT_plus_1_6": 163.851, "HAT_plus_3_9": 2383.505},
+    "interpretation": "Modeled scenario line intersections only; not observed flooding, pavement elevation, closure evidence or risk scores.",
+    "highlights": [
+      {"road": "Eagle Avenue", "centerline_m": 169.867, "HAT_plus_3_9_m": 9.995, "HAT_plus_3_9_fraction": 0.05884},
+      {"road": "Island View Avenue", "centerline_m": 161.633, "HAT_plus_3_9_m": 16.559, "HAT_plus_3_9_fraction": 0.10245},
+      {"road": "Seaside Avenue", "centerline_m": 848.547, "HAT_plus_1_6_m": 22.866, "HAT_plus_3_9_m": 451.793, "HAT_plus_3_9_fraction": 0.53243},
+      {"road": "Camp Ellis Avenue", "centerline_m": 317.245, "HAT_plus_1_6_m": 18.928, "HAT_plus_3_9_m": 317.245, "HAT_plus_3_9_fraction": 1.0}
+    ]
+  },
+  "historical_geometry": {
+    "layers": [
+      {"name": "PreStorm_Dunes2", "date": "2021", "features": 1, "camp_ellis_named_features": 0, "primary_aoi_union_area_m2": 14172.429},
+      {"name": "Post_Storm_Dunes", "date": "2024-02 through 2024-04", "features": 327, "camp_ellis_named_features": 32, "surf_street_intersection_m": 102.999, "fairhaven_avenue_intersection_m": 9.347},
+      {"name": "Recovered_Dunes", "date": "2024-09-22", "features": 356, "camp_ellis_named_features": 15, "surf_street_intersection_m": 172.043, "fairhaven_avenue_intersection_m": 1.415}
+    ],
+    "interpretation": "Direct public polygon joins and separately typed municipal narratives; no inferred flood extent or closure polygon."
+  },
+  "operational_context": {"neracoos_b01_wave_rows": 27, "neracoos_b01_met_rows": 152, "hohonu_rows": 2872, "nws_periods": 156, "long_term_reliability": "not qualified", "production_eligible": false},
+  "datum_and_rights": {"noaa_h08258_vertical_datum": "Mean Low Water", "noaa_raw_redistribution": "permission pending", "une_derived_data": "source-specific permission pending", "no_transformations": true},
+  "restrictions": ["research_only", "unknown_is_not_zero", "no_flood_depth_or_closure_claim", "no_pavement_claim", "no_threshold_or_deployment_change", "no_raw_restricted_data_publication"]
+}

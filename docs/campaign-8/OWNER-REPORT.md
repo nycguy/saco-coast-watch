@@ -9,11 +9,11 @@ legacy compatibility and version-aware candidate qualification are implemented.
 
 ## Targeted continuation checkpoint
 
-- Code checkpoint: `a6674e32eac2d27dcae0ef974384cd1becc2b0f1`
-- Candidate: `sacocast-campaign8-a6674e32eac2`; clean-tree build and qualifier passed with 56 hashed datasets.
+- Code checkpoint: `8446935b4ad2f955b27388d85f0e8a2c09f959ea`
+- Candidate: `sacocast-campaign8-8446935b4ad2`; clean-tree build and qualifier passed with 56 hashed datasets.
 - Added a bounded accessible map fallback that exposes local camera, shoreline and official-alert semantics when remote basemap tiles fail; it does not mask the remote-tile limitation or infer unsupported hazard geometry.
 - Added notification `validFrom`/`validTo` enforcement with malformed, not-started and expired-window regressions. Candidate builds now fail closed when the source tree is dirty.
-- Exact rebuilt candidate research and roadway-QC browser smoke passed at 390/1440 CSS px. The integrated validator passed 379 Python and 272 Node/Worker tests, artifact checks, fallback smoke and syntax stages, then stopped at the known real-tile assertion: 18 requested, 0 loaded, blank fraction 0.9871.
+- Exact rebuilt candidate research and roadway-QC browser smoke passed at 390/1440 CSS px. The integrated validator passed 379 Python and 273 Node/Worker tests, artifact checks, fallback smoke and syntax stages, then stopped at the known real-tile assertion: 18 requested, 0 loaded, blank fraction 0.9871.
 - No production, Worker/D1, subscriber, notification, schedule or recurring-cost state changed.
 
 ## Verified consolidated checkpoint
@@ -22,7 +22,7 @@ legacy compatibility and version-aware candidate qualification are implemented.
 - Prior candidate: `sacocast-campaign8-88d3487eb63a`; qualifier passed with 56 hashed datasets.
 - GIS-005: 27/27 artifacts and 25,445,058 bytes hash-verified; upstream product suite 3/3 passed; stale road CSV repaired.
 - SCI-002 Extension II: exact checkpoint `c15348a97ae20ce9b26c8fe467e16b3ea2401650`; 41 event segments, 1,318 descriptive comparisons, 0 qualified change cells. Extension III `f02e334bbae8f89fb2efc24770a8b8f9ab0b78e6` was consumed; Extension IV `318b589c62c6e2aaa3e3c335b9d3117ba1d17d40` is qualified; Extension V is not published on the verified science branch.
-- Tests: 379 Python; 272 Node/Worker controls; syntax and JSON checks passed.
+- Tests: 379 Python; 273 Node/Worker controls; syntax and JSON checks passed.
 - PWA/notification qualification: 7 isolated tests passed, including manifest/scope/icons, standalone/Home Screen gate, accessibility, fail-closed eligibility, payload compatibility, additive migration/rollback mocks and candidate hash closure. No real enrollment, delivery or production mutation occurred.
 - Extension IV consumer: exact source-output hashes verified; 111 station rows; Eagle 55/57 and Island View 46/54 visible-pavement-supported stations; class-2 access/interior distributions and municipal scenario separation are research-only; EPT vertical CRS limitation retained.
 - Exact-candidate roadway and research browser smoke passed at 390/1440 CSS px; screenshots are under `work/campaign8-consolidated-final/screenshots/`.
@@ -49,9 +49,9 @@ subscriber mutation, notification send or recurring cost was introduced.
   observations, 278 candidate comparisons and 0 eligible pairs; no schedules,
   credentials or infrastructure were provisioned.
 - The targeted candidate contains 77 assembled files / 26,996,674 bytes;
-  79 files / 29,945,945 bytes including 3 local screenshots. It has 56
+  79 files / 29,945,964 bytes including 3 local screenshots. It has 56
   manifest datasets and candidate metadata SHA-256
-  `cb65076df26266941cb6f14876f85f73b5d6d6c935537b47dee2f7af2aceed93`.
+  `0325da3637365a70422c09c633a3d371665053f984be10e220613a0b88b261e5`.
 - The only authorized HTTPS portal still returns
   `ERR_TUNNEL_CONNECTION_FAILED`; physical iPhone review remains open.
 

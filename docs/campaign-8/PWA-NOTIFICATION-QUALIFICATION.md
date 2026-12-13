@@ -3,7 +3,7 @@
 ## Result
 
 Stream C audited the existing Campaign VIII PWA and notification engineering
-from the targeted Campaign VIII checkpoint `a6674e32eac2d27dcae0ef974384cd1becc2b0f1`.
+from the targeted Campaign VIII checkpoint `8446935b4ad2f955b27388d85f0e8a2c09f959ea`.
 The local, nonproduction qualification passed. This is engineering evidence
 for NOTIFY-002/003 and does not close NOTIFY-004 or NOTIFY-005.
 
@@ -58,13 +58,13 @@ node --test tests/*.mjs alerts/test/*.test.mjs
 273 tests, 273 pass, 0 fail
 
 python3 scripts/build_campaign8_candidate.py --output <temporary-dir> --offline \
-  --commit a6674e32eac2d27dcae0ef974384cd1becc2b0f1 \
+  --commit 8446935b4ad2f955b27388d85f0e8a2c09f959ea \
   --branch implementation/coastal-platform-campaign-8
-candidate_id=sacocast-campaign8-a6674e32eac2; datasets=56; offline=true
+candidate_id=sacocast-campaign8-8446935b4ad2; datasets=56; offline=true
 
 python3 scripts/qualify_campaign8_release.py <temporary-dir> \
   --review-url https://review.invalid/campaign8
-status=qualified; candidate_id=sacocast-campaign8-a6674e32eac2; datasets=56; locations=8; failures=[]
+status=qualified; candidate_id=sacocast-campaign8-8446935b4ad2; datasets=56; locations=8; failures=[]
 ```
 
 The browser command used a local HTTP server and mocked Worker responses. It

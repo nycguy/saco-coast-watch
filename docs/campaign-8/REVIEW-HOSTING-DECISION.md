@@ -10,12 +10,12 @@ change application code.
 | Item | Evidence |
 | --- | --- |
 | Assigned branch | `implementation/coastal-platform-campaign-8` |
-| Implementation commit | `a6674e32eac2d27dcae0ef974384cd1becc2b0f1` |
-| Candidate ID | `sacocast-campaign8-a6674e32eac2` |
-| Candidate root | `work/campaign8-final-a6674e3` |
-| Candidate contents | 77 assembled files / 26,996,674 bytes; 79 including 3 local screenshots / 29,945,945 bytes |
+| Implementation commit | `8446935b4ad2f955b27388d85f0e8a2c09f959ea` |
+| Candidate ID | `sacocast-campaign8-8446935b4ad2` |
+| Candidate root | `work/campaign8-final-8446935` |
+| Candidate contents | 77 assembled files / 26,996,674 bytes; 79 including 3 local screenshots / 29,945,964 bytes |
 | Publication manifest | `5c7748d8dc662b98`, 56 datasets, 4,973,233 listed dataset bytes |
-| Candidate metadata | `data/review-candidate.json`, 1,681 bytes, SHA-256 `cb65076df26266941cb6f14876f85f73b5d6d6c935537b47dee2f7af2aceed93` |
+| Candidate metadata | `data/review-candidate.json`, 1,681 bytes, SHA-256 `0325da3637365a70422c09c633a3d371665053f984be10e220613a0b88b261e5` |
 | GIS-005 compact package | 27 artifacts, 25,445,058 bytes |
 | Candidate source | Clean source tree enforced by `scripts/build_campaign8_candidate.py`; no uncommitted application changes are part of this review record. |
 | Review boundary | Development-only, nonproduction static review; no production target, Worker/D1, subscriber enrollment, or recurring job |

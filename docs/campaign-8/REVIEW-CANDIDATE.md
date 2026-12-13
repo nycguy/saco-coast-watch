@@ -13,8 +13,8 @@ observational fixture. The candidate also records the verified 27-artifact
 GIS-005 compact package and SCI-002 Extension II checkpoint, without copying
 the private archives.
 
-The targeted candidate is `sacocast-campaign8-a6674e32eac2`, built from
-`a6674e32eac2d27dcae0ef974384cd1becc2b0f1`, with 56 hashed datasets. It pins
+The targeted candidate is `sacocast-campaign8-8446935b4ad2`, built from
+`8446935b4ad2f955b27388d85f0e8a2c09f959ea`, with 56 hashed datasets. It pins
 SCI-002 Extension IV `318b589c62c6e2aaa3e3c335b9d3117ba1d17d40` and its
 research-only pavement-ground consumer. Extension V is explicitly recorded as
 not published on the verified science branch.

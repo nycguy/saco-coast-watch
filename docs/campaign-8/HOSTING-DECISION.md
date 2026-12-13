@@ -2,7 +2,7 @@
 
 ## Verified state
 
-The isolated candidate `sacocast-campaign8-a6674e32eac2` is served locally from
+The isolated candidate `sacocast-campaign8-8446935b4ad2` is served locally from
 the exact build output and passes the pinned Chromium roadway-QC and research
 smoke at 390/1440 CSS px. The configured Cloud portal is the only existing
 authorized preview connection:

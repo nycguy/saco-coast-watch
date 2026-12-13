@@ -10,8 +10,8 @@ export function pushCapability({ secureContext, serviceWorker, pushManager, noti
 
 export const DEFAULT_EVENT_NOTIFICATION_PREFERENCES = Object.freeze({
   starts: true, ends: true, changes: true, sound: true,
-  quietHours: Object.freeze({ enabled: true, start: '22:00', end: '07:00', timezone: 'America/New_York' }),
-  criticalHazardsOverrideQuietHours: false,
+  quietHours: Object.freeze({ enabled: false, start: '22:00', end: '07:00', timezone: 'America/New_York' }),
+  criticalHazardOverride: true,
 });
 export function cloneDefaultEventNotificationPreferences() {
   return {

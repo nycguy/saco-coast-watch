@@ -3,7 +3,7 @@
 ## Result
 
 Stream C audited the existing Campaign VIII PWA and notification engineering
-from the consolidated Campaign VIII checkpoint `88d3487eb63a99a01b0cf3abd5256111d6265b22`.
+from the targeted Campaign VIII checkpoint `a6674e32eac2d27dcae0ef974384cd1becc2b0f1`.
 The local, nonproduction qualification passed. This is engineering evidence
 for NOTIFY-002/003 and does not close NOTIFY-004 or NOTIFY-005.
 
@@ -22,6 +22,7 @@ production connection was performed.
 | Delete/lifecycle | The local mock exercised authenticated `/push/devices/disable`, browser `unsubscribe()`, credential removal and the successful disabled result. Existing code keeps the saved credential when neither server cleanup nor browser unsubscribe succeeds. No live endpoint was called. |
 | Deep links and payloads | Service-worker payloads accept legacy `start`/`end`/`change` plus `threshold`/`test`, bound titles/bodies, reject other applications and off-origin URLs, and use in-scope Manage Alerts fallback. Existing-window navigation, iOS-style navigation failure fallback and new-window focus are covered by the service-worker suite. |
 | Shared eligibility | Email and push threshold paths both call `measurementEligibility()` from the shared NOTIFY-003 contract. Qualified values pass; research-only maturity, stale/future/malformed time, missing metadata and wrong location fail closed. |
+| Validity windows | `validFrom`/`validTo` are enforced independently of source freshness; malformed, not-started and expired windows fail closed with regression coverage. |
 | D1/migration boundary | All six additive migrations applied to an in-memory SQLite D1-compatible mock while preserving an existing email subscriber and email alert state. Device-owned threshold/queue rows cascade on device deletion. The rollback plan is artifact-only: expire the candidate or serve the prior candidate; it does not roll back production D1 or Worker state. |
 | Candidate and legacy paths | An offline Campaign VIII candidate assembled with 56 datasets, validated every publication hash, retained `../index.html` and `../eastcast/index.html` as legacy route metadata, and remained disconnected from production, Worker/D1 and enrollment. Root and EastCast source routes remain present. |
 
@@ -54,16 +55,16 @@ python3 -m unittest discover -s tests -q
 379 tests, OK
 
 node --test tests/*.mjs alerts/test/*.test.mjs
-272 tests, 272 pass, 0 fail
+273 tests, 273 pass, 0 fail
 
 python3 scripts/build_campaign8_candidate.py --output <temporary-dir> --offline \
-  --commit 88d3487eb63a99a01b0cf3abd5256111d6265b22 \
+  --commit a6674e32eac2d27dcae0ef974384cd1becc2b0f1 \
   --branch implementation/coastal-platform-campaign-8
-candidate_id=sacocast-campaign8-88d3487eb63a; datasets=56; offline=true
+candidate_id=sacocast-campaign8-a6674e32eac2; datasets=56; offline=true
 
 python3 scripts/qualify_campaign8_release.py <temporary-dir> \
   --review-url https://review.invalid/campaign8
-status=qualified; candidate_id=sacocast-campaign8-88d3487eb63a; datasets=56; locations=8; failures=[]
+status=qualified; candidate_id=sacocast-campaign8-a6674e32eac2; datasets=56; locations=8; failures=[]
 ```
 
 The browser command used a local HTTP server and mocked Worker responses. It

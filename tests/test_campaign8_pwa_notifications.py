@@ -17,6 +17,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from scripts.build_campaign8_candidate import build_candidate
+
 
 ROOT = Path(__file__).resolve().parents[1]
 NODE = ["node", "--input-type=module", "-e"]
@@ -194,11 +196,7 @@ class Campaign8PwaNotificationQualificationTests(unittest.TestCase):
     def test_offline_candidate_contains_hashed_pwa_paths_and_legacy_routes(self):
         with tempfile.TemporaryDirectory(prefix="sacocast-c8-stream-c-") as temp:
             artifact = Path(temp) / "candidate"
-            build = subprocess.run(
-                [sys.executable, "scripts/build_campaign8_candidate.py", "--output", str(artifact), "--offline", "--commit", "baf7115ee56d9ab8946749bc33cc15a4a366f873", "--branch", "implementation/coastal-platform-campaign-8"],
-                cwd=ROOT, capture_output=True, text=True,
-            )
-            self.assertEqual(build.returncode, 0, build.stderr)
+            build_candidate(artifact, offline=True, commit="baf7115ee56d9ab8946749bc33cc15a4a366f873", branch="implementation/coastal-platform-campaign-8")
             candidate = json.loads((artifact / "data/review-candidate.json").read_text(encoding="utf-8"))
             self.assertFalse(candidate["production_connection"])
             self.assertFalse(candidate["worker_d1_connection"])

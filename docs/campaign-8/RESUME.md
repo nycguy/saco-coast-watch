@@ -71,6 +71,13 @@ production authorization remain open. The hosting decision is recorded in
 `docs/campaign-8/HOSTING-DECISION.md`; no repeated tunnel attempts are planned
 without changed runtime evidence.
 
+## Targeted continuation checkpoint
+
+- Code checkpoint `a6674e32eac2d27dcae0ef974384cd1becc2b0f1` is published on the assigned branch.
+- Clean candidate `sacocast-campaign8-a6674e32eac2` qualified with 56 datasets; exact research and roadway-QC browser smoke passed at 390/1440 CSS px.
+- Accessible basemap-failure fallback passed with tile requests intentionally aborted; the real-tile validator still records 18 requested, 0 loaded and blankFraction 0.9871, so remote tile availability is not falsely marked passed.
+- Notification validity-window gates and dirty-tree candidate enforcement are regression-tested. Extension V remains unavailable and is not inferred; OPS/FCST, owner HTTPS and physical Safari gates remain open.
+
 ## Next action
 
 Owner opens the exact HTTPS candidate when available and completes physical

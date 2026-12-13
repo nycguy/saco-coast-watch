@@ -1,0 +1,77 @@
+{
+  "assignment": "SCI-002 full backlog S5",
+  "status": "synthetic_numerical_verification_only",
+  "method": "second-order explicit periodic wave-equation finite difference with analytic solution",
+  "physical_parameters": {
+    "depth_m": 4.0,
+    "gravity_m_s2": 9.80665,
+    "domain_length_m": 1000.0
+  },
+  "cases": [
+    {
+      "cells": 64,
+      "dx_m": 15.625,
+      "dt_s": 1.1244012562713337,
+      "steps": 142,
+      "cfl": 0.45070422535211274,
+      "l2_error": 1.4297120453791728e-06,
+      "mass_error_m2": 1.6479873021779667e-12,
+      "analytic_solution": "eta(x,t)=sin(2*pi*x/L)*cos(2*pi*c*t/L)"
+    },
+    {
+      "cells": 128,
+      "dx_m": 7.8125,
+      "dt_s": 0.5622006281356668,
+      "steps": 284,
+      "cfl": 0.45070422535211274,
+      "l2_error": 8.934367088489917e-08,
+      "mass_error_m2": 4.519605176223074e-12,
+      "analytic_solution": "eta(x,t)=sin(2*pi*x/L)*cos(2*pi*c*t/L)"
+    },
+    {
+      "cells": 256,
+      "dx_m": 3.90625,
+      "dt_s": 0.2806062889112994,
+      "steps": 569,
+      "cfl": 0.44991212653778556,
+      "l2_error": 5.593768745644514e-09,
+      "mass_error_m2": 1.3877787807814457e-12,
+      "analytic_solution": "eta(x,t)=sin(2*pi*x/L)*cos(2*pi*c*t/L)"
+    },
+    {
+      "cells": 512,
+      "dx_m": 1.953125,
+      "dt_s": 0.1403031444556497,
+      "steps": 1138,
+      "cfl": 0.44991212653778556,
+      "l2_error": 3.4960609317521395e-10,
+      "mass_error_m2": 2.9476421303797906e-11,
+      "analytic_solution": "eta(x,t)=sin(2*pi*x/L)*cos(2*pi*c*t/L)"
+    }
+  ],
+  "convergence": [
+    {
+      "coarse_cells": 64,
+      "fine_cells": 128,
+      "observed_order": 4.0002152643262034
+    },
+    {
+      "coarse_cells": 128,
+      "fine_cells": 256,
+      "observed_order": 3.9974730151224094
+    },
+    {
+      "coarse_cells": 256,
+      "fine_cells": 512,
+      "observed_order": 4.000018377531375
+    }
+  ],
+  "pass_criteria": {
+    "minimum_finest_pair_order": 1.7,
+    "maximum_mass_error_m2": 1e-09
+  },
+  "limitations": [
+    "Synthetic periodic domain only; no Saco Bay geometry, bathymetry, forcing, structures, datum, calibration or forecast claim.",
+    "This verifies numerical behavior of a finite-difference kernel, not coastal hazard skill."
+  ]
+}

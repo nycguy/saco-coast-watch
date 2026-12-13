@@ -1,0 +1,297 @@
+{
+  "artifact_ledger": [
+    {
+      "bytes": 2564,
+      "path": "results/s5-physics-verification.json",
+      "sha256": "d9498ee845deb420c24af5ead761f5855bfa2921fcd9d346a0108dcb4b6d3b2b"
+    },
+    {
+      "bytes": 3061,
+      "path": "results/s6-monitoring-contract-audit.json",
+      "sha256": "d9b5f91bd915945a02acfc4f2677b5c70ee212763372aeec911dc798e1f27e4a"
+    },
+    {
+      "bytes": 2867,
+      "path": "results/source-audit.json",
+      "sha256": "5368250d910f02bf6a2ba7976e0a3571c04735b6ebb734502c269f9e5c0983f7"
+    },
+    {
+      "bytes": 3866,
+      "path": "results/s6-source-contracts.json",
+      "sha256": "1e30cb29fb6f9ed9c16ba141f990d978720881bcd8e3153b4a699e356c53c73c"
+    },
+    {
+      "bytes": 2429,
+      "path": "results/s5-model-readiness.json",
+      "sha256": "e8580c44802a1541874bc4359927bf32154be6f466258b47674a28cc4aa13fa0"
+    },
+    {
+      "bytes": 10377828,
+      "path": "/tmp/sacocast-longrun/analysis/portland-water-levels.csv.gz",
+      "sha256": "d46a1112b02729113fa97ce38fc97c46fd1f5e8a6efa42f7786408b9b9ac4417"
+    },
+    {
+      "bytes": 5224364,
+      "path": "/tmp/sacocast-longrun/analysis/camp-ellis-native.csv.gz",
+      "sha256": "3e95a59574920ec972bcaf0a8dc7840beaf823270caacddf61018c1f73335184"
+    }
+  ],
+  "assignment": "SCI-002 full backlog S7/S8",
+  "baseline_checkpoint": "7406a92a184c76f938e70476ee16dcbd0541d2be",
+  "decision_queue": [
+    {
+      "authority_or_source": "USGS and NOAA benchmark/control records",
+      "current_status": "station identity supported; current leveling, monument, installation history and uncertainty absent",
+      "do_not_repeat": "Do not convert native NAVD88 to Portland MLLW or retry prior blocked route without new access.",
+      "gate": "GATE-CAMP-ELLIS-VERTICAL",
+      "item": "Camp Ellis sensor-zero continuity",
+      "owner_action": "Approve one bounded request or provide an authorized survey/benchmark archive",
+      "priority": "P0"
+    },
+    {
+      "authority_or_source": "USACE survey/XYZ route, NOAA hydrographic data, MGS qualified points",
+      "current_status": "continuous model-ready surface, common vertical control, uncertainty and rights remain incomplete",
+      "do_not_repeat": "The prior 403 route is not retried without changed evidence.",
+      "gate": "GATE-BATHYMETRY-CONTINUITY",
+      "item": "Continuous modern nearshore and Saco River bathymetry",
+      "owner_action": "Approve a changed-access retrieval path for the identified USACE XYZ source or provide an authorized copy",
+      "priority": "P0"
+    },
+    {
+      "authority_or_source": "USGS ScienceBase/STN or official HWM/inundation release",
+      "current_status": "event anchors exist but no geometry was materialized",
+      "do_not_repeat": "Do not infer flood extent from narratives, photos or point summaries.",
+      "gate": "GATE-HISTORICAL-SPATIAL-VALIDATION",
+      "item": "Independent 2018 spatial validation",
+      "owner_action": "Approve one genuinely different catalog/download route if it exposes geometry and quality metadata",
+      "priority": "P0"
+    },
+    {
+      "authority_or_source": "official municipal/state/USACE geometry and survey records",
+      "current_status": "ENC breakwater geometry exists; crest and vertical fields are null",
+      "do_not_repeat": "Do not promote inventory geometry to overtopping or protection performance.",
+      "gate": "GATE-INFRASTRUCTURE-IMPACT",
+      "item": "Protective crest and vertical structure evidence",
+      "owner_action": "Provide permission-cleared crest/profile records or authorize a bounded public source check",
+      "priority": "P1"
+    },
+    {
+      "authority_or_source": "Maine Geological Survey source documentation",
+      "current_status": "point structure is qualified; accuracy and reuse terms remain unresolved",
+      "do_not_repeat": "Do not treat placeholders or service counts as measured RMSE.",
+      "gate": "GATE-BATHYMETRY-CONTINUITY",
+      "item": "MGS accuracy and redistribution terms",
+      "owner_action": "Obtain source-specific accuracy/error and redistribution determination",
+      "priority": "P1"
+    },
+    {
+      "authority_or_source": "UNE station owners/provider terms",
+      "current_status": "private research profiles qualified; written reuse permission absent",
+      "do_not_repeat": "No correspondence sent by this package; no raw UNE publication.",
+      "gate": "GATE-UNE-REUSE",
+      "item": "UNE monitoring reuse permission",
+      "owner_action": "Approve a permission request or retain private-only use",
+      "priority": "P1"
+    },
+    {
+      "authority_or_source": "same-location, same-variable, same-datum as-issued archive",
+      "current_status": "278 candidates, zero eligible; all rejected for geographic identity mismatch",
+      "do_not_repeat": "Synthetic fixtures validate the contract only and do not create skill evidence.",
+      "gate": "GATE-FORECAST-SKILL",
+      "item": "Forecast identity and skill",
+      "owner_action": "Provide an authentic counterpart archive or preserve the zero-eligible gate",
+      "priority": "P1"
+    },
+    {
+      "authority_or_source": "original classified LiDAR, orthophotography and roadway alignment",
+      "current_status": "Eagle and Island View values are raster-derived centerline terrain observations, not pavement surveys",
+      "do_not_repeat": "Do not relabel centerline ground samples as pavement crowns or surveyed low points.",
+      "gate": "GIS-005 pavement qualification",
+      "item": "Pavement-specific elevation qualification",
+      "owner_action": "Provide or authorize defensible pavement/cross-section evidence",
+      "priority": "P2"
+    }
+  ],
+  "generated_at_utc": null,
+  "generation_note": "Null by design so the compact decision artifact is byte-reproducible; execution time is recorded in the surrounding run log.",
+  "maturity": "research-only decision package",
+  "model_readiness_summary": [
+    {
+      "evidence": "qualified 1 m EPSG:26919 terrain and Extension VIII sensitivity",
+      "missing_or_limit": "source placeholders are not measured RMSE; no pavement survey",
+      "prerequisite": "native terrain",
+      "status": "available_for_static_research"
+    },
+    {
+      "evidence": "NOAA/USGS/MGS/ENC coverage inventory",
+      "missing_or_limit": "continuous model-ready seabed, common vertical control, uncertainty and rights",
+      "prerequisite": "continuous modern bathymetry",
+      "status": "not_passed"
+    },
+    {
+      "evidence": "Portland MLLW and Camp Ellis native NAVD88 kept separate",
+      "missing_or_limit": "current Camp Ellis sensor-zero continuity and defensible cross-source tie",
+      "prerequisite": "vertical datum/control",
+      "status": "not_passed"
+    },
+    {
+      "evidence": "Portland/Camp Ellis history and January 2024 NDBC archive",
+      "missing_or_limit": "qualified local forcing cohort and operational forecast identity",
+      "prerequisite": "forcing",
+      "status": "descriptive_only"
+    },
+    {
+      "evidence": "ENC breakwater geometry",
+      "missing_or_limit": "crest, vertical datum, uncertainty, condition and performance evidence",
+      "prerequisite": "protective structures",
+      "status": "inventory_only"
+    },
+    {
+      "evidence": "station/event anchors and catalog route",
+      "missing_or_limit": "georeferenced HWM/inundation geometry",
+      "prerequisite": "independent spatial validation",
+      "status": "not_passed"
+    },
+    {
+      "evidence": "descriptive 2016-2023 versus 2024-2026 partition",
+      "missing_or_limit": "independent spatial target and qualified model inputs",
+      "prerequisite": "calibration and holdout",
+      "status": "not_passed"
+    },
+    {
+      "evidence": "static connectivity and periodic upwind conservation/refinement tests in this package",
+      "missing_or_limit": "does not qualify an actual Saco model or forecast",
+      "prerequisite": "synthetic numerical verification",
+      "status": "passed_as_synthetic_only"
+    }
+  ],
+  "reserve_queue": [
+    {
+      "item": "Extend offshore wave QC beyond January 2024",
+      "rank": 1,
+      "reason": "No additional qualified archive is present locally; no new acquisition justified without a changed source.",
+      "status": "conditional_blocked"
+    },
+    {
+      "item": "Additional roadway cross-sections",
+      "rank": 2,
+      "reason": "Existing source supports terrain-centerline screening only; additional profiles would repeat the unresolved pavement gate.",
+      "status": "conditional_blocked"
+    },
+    {
+      "item": "Independent spatial event joins",
+      "rank": 3,
+      "reason": "No new qualified event geometry; known STN path remains inaccessible.",
+      "status": "blocked"
+    },
+    {
+      "item": "Held-out event comparison",
+      "rank": 4,
+      "reason": "Extension VIII already separates 2016-2023 development from 2024-2026 holdout descriptively; no new eligible cohort is available in this package.",
+      "status": "covered_by_existing_evidence"
+    },
+    {
+      "item": "Derivative manifest and privacy audit",
+      "rank": 5,
+      "reason": "This package records hashes, source boundaries, maturity and no private identifiers in derived outputs.",
+      "status": "completed_here"
+    }
+  ],
+  "restrictions": [
+    "no production change or deployment",
+    "no site dynamic model",
+    "no external correspondence",
+    "no recurring cost or scheduled collection",
+    "no raw restricted-data publication",
+    "Portland thresholds remain 12/13/14 ft MLLW only",
+    "Camp Ellis remains native NAVD88 and is not threshold-transferred"
+  ],
+  "s5_summary": {
+    "checks": {
+      "constant_state": true,
+      "diagonal_4_vs_8": true,
+      "inclusive_boundary": true,
+      "mass_conservation": true,
+      "nodata_barrier": true,
+      "refinement": true
+    },
+    "status": "passed",
+    "synthetic_only": true
+  },
+  "s6_summary": {
+    "archive_profiles": {
+      "camp_ellis": {
+        "approved_rows": 916925,
+        "duplicate_timestamps": 0,
+        "first_timestamp_utc": "2016-04-21T15:48:00Z",
+        "last_timestamp_utc": "2026-12-12T00:30:00Z",
+        "path": "/tmp/sacocast-longrun/analysis/camp-ellis-native.csv.gz",
+        "provisional_rows": 15495,
+        "qualification_basis": "USGS approval_status=Approved; Provisional retained separately",
+        "qualified_rows": 916925,
+        "qualifier_counts": {
+          "FORCEINTERPOLATION": 60,
+          "NULL_OR_BLANK": 932360
+        },
+        "rows": 932420,
+        "unique_timestamps": 932420
+      },
+      "portland": {
+        "approved_rows": null,
+        "duplicate_timestamps": 0,
+        "first_timestamp_utc": "2016-04-01T00:00:00Z",
+        "last_timestamp_utc": "2026-12-12T00:42:00Z",
+        "path": "/tmp/sacocast-longrun/analysis/portland-water-levels.csv.gz",
+        "provisional_rows": null,
+        "qualification_basis": "NOAA source_quality_flag=0,0,0,0 and source_quality_code=v",
+        "qualified_rows": 921179,
+        "qualifier_counts": null,
+        "rows": 937688,
+        "unique_timestamps": 937688
+      }
+    },
+    "forecast_gate": {
+      "candidate_pair_count": 278,
+      "eligible_pair_count": 0,
+      "forecast_run_count": 2,
+      "observation_count": 139,
+      "rejection_reason_counts": {
+        "geographic_id_mismatch": 278
+      },
+      "source_capture_status": "verified historical capture; not an active schedule"
+    },
+    "status": "passed"
+  },
+  "scientific_gate_summary": {
+    "Camp_Ellis_sensor_zero": "not_passed",
+    "continuous_bathymetry": "not_passed",
+    "dynamic_site_model": "not_passed",
+    "forecast_skill": "not_passed",
+    "independent_spatial_validation": "not_passed",
+    "monitoring_contract_audit": "passed_structural_only",
+    "pavement_specific_elevation": "not_passed",
+    "synthetic_numerical_verification": "passed_as_synthetic_only"
+  },
+  "source_contract_summary": {
+    "forecast_gate": {
+      "candidate_pairs": 278,
+      "decision": "preserve zero eligible until authentic same-location, same-variable, same-datum as-issued forecast and observation records are available",
+      "eligible_pairs": 0,
+      "rejection_reason": "geographic_id_mismatch",
+      "required_identity_fields": [
+        "location_id",
+        "variable",
+        "unit",
+        "vertical_datum",
+        "issued_at",
+        "valid_from",
+        "valid_to",
+        "source_qc"
+      ],
+      "skill_claim": false,
+      "synthetic_fixture_pairs_counted_as_skill": false
+    },
+    "production_eligible": false,
+    "source_count": 5
+  }
+}

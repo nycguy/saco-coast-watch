@@ -1,0 +1,1238 @@
+{
+  "aoi_metadata": {
+    "crs": "EPSG:26919",
+    "primary_area_m2": 2446638.9018347287,
+    "status": "research geometry; not a legal boundary and not a production flood-mask boundary"
+  },
+  "assignment": "SCI-002 full backlog S3/S4",
+  "building_union_audit": {
+    "compact_source": {
+      "aoi": {
+        "bounds_m": [
+          387196.1861511227,
+          4812767.512648805,
+          389536.46879995,
+          4814455.00000034
+        ],
+        "crs": "EPSG:26919",
+        "query_geometry": "primary AOI envelope for source retrieval, exact AOI polygon for derivative intersection"
+      },
+      "assignment": "SCI-002",
+      "building_footprints_vulnerability": {
+        "area_m2_by_va_score_exact_aoi": {
+          "0": 31911.82,
+          "1": 5255.43,
+          "2": 12699.2,
+          "3": 1823.51,
+          "4": 394.85
+        },
+        "envelope_false_positive_features_excluded": 85,
+        "exact_aoi_footprint_area_m2": 52084.82,
+        "exact_aoi_intersecting_features": 361,
+        "interpretation": "Source vulnerability-assessment scores and footprint geometry only. No building elevation, occupancy, damage probability or flood-depth inference was made.",
+        "query_response_bytes": 267071,
+        "query_response_sha256": "834f0ee7e765bf0c411bc02d0b63cae523f5d2d93aa76a45f67c7db17eb4bce7",
+        "score_field": "VA_Score",
+        "service_url": "https://services.arcgis.com/EDmXP1QjmSmZlvBw/arcgis/rest/services/Building_Footprints_Vulnerability_Assessment/FeatureServer/0",
+        "source_comp_score_distribution_exact_aoi": {
+          "1": 361
+        },
+        "source_features_returned_by_envelope": 446,
+        "source_geometry_spatial_reference": "EPSG:3857 metadata; response geometry requested in EPSG:26919",
+        "source_score_distribution_exact_aoi": {
+          "0": 208,
+          "1": 42,
+          "2": 95,
+          "3": 14,
+          "4": 2
+        }
+      },
+      "extension": "VI",
+      "implementation_contract": {
+        "join_key": "source feature identifier plus source service URL",
+        "production_eligible": false,
+        "required_states": [
+          "observed_source_record",
+          "empty_query_result",
+          "outside_exact_aoi",
+          "unknown",
+          "unavailable"
+        ],
+        "restrictions": [
+          "Do not treat source vulnerability scores as SacoCast-calculated risk.",
+          "Do not infer flood depth, pavement elevation, road closure, condition, ownership or safety from intersection or score alone.",
+          "Keep source date, service URL, CRS and exact AOI method with any isolated consumer display."
+        ]
+      },
+      "maturity": "research_only_source_qualified_compact_derivative",
+      "source_context": {
+        "provider": "SMPDC Climate Ready Coast public ArcGIS services",
+        "retrieval_note": "The web map exposes separate road, building-footprint, critical-building and tidal-crossing layers; this product qualifies only layers actually retrieved and intersected.",
+        "web_map_data_bytes": 457183,
+        "web_map_data_sha256": "41912c322885a637ae12cf6e248a69c0a0f10bdfd90d42bea75eb1b476b44921",
+        "web_map_data_url": "https://www.arcgis.com/sharing/rest/content/items/169dca771b87461badd414b687353806/data?f=json",
+        "web_map_item": "https://www.arcgis.com/home/item.html?id=169dca771b87461badd414b687353806"
+      },
+      "tidal_crossing_evidence": {
+        "critical_buildings_comp_score_ge_2": {
+          "features_intersecting_exact_aoi": 0,
+          "interpretation": "No feature returned in the exact AOI query; this is an observed empty result, not evidence that no critical facility exists outside the layer or query scope.",
+          "service_url": "https://services.arcgis.com/EDmXP1QjmSmZlvBw/arcgis/rest/services/Building_Points_VA_CompScore2andGreater/FeatureServer/0"
+        },
+        "other_tidal_road_crossings": {
+          "features_intersecting_exact_aoi": 1,
+          "query_response_sha256": "dfced7e8db23ae9b942f5e6c05dfa9eb66437f001de5dcc776392d493d0fffd0",
+          "records": [
+            {
+              "MCP_Crossing": 297,
+              "Restriction": "Restriction",
+              "SLR_Status": "Currently Tidal",
+              "point_epsg26919": [
+                387870.038,
+                4813592.658
+              ],
+              "road": "Ferry Rd",
+              "source": "RTT",
+              "source_date": "Dec 2019",
+              "tidal_water": "Yes",
+              "town": "Biddeford"
+            }
+          ],
+          "service_url": "https://services.arcgis.com/EDmXP1QjmSmZlvBw/arcgis/rest/services/Other_Tidal_Road_Crossings/FeatureServer/0"
+        },
+        "tidal_restrictions_all": {
+          "features_intersecting_exact_aoi": 1,
+          "query_response_sha256": "53a3e8b0b94b24f304897b8137d0df1fda631b25bb18772760dc70d8e4ce6d3e",
+          "records": [
+            {
+              "MCP_ID": 297,
+              "VA_Score": 6,
+              "XingDamScr": 3,
+              "point_epsg26919": [
+                387870.038,
+                4813593.0
+              ],
+              "status": "Current Tidal",
+              "type": "Other Crossing"
+            }
+          ],
+          "service_url": "https://services.arcgis.com/EDmXP1QjmSmZlvBw/arcgis/rest/services/Tidal_Restrictions_All/FeatureServer/0"
+        }
+      },
+      "workstream": "EXPOSURE-001 AOI-wide roadway, pavement and infrastructure intelligence"
+    },
+    "exact_geometry_recomputed": false,
+    "ledger": {
+      "additional_inventory": {
+        "cross_culverts_in_aoi": 0,
+        "large_concrete_box_culverts_in_aoi": 1,
+        "maine_dot_bridges_in_aoi": 0
+      },
+      "assignment": "SCI-002 Extension VIII",
+      "building_source": {
+        "envelope_features": 446,
+        "exact_aoi_features": 361,
+        "exact_building_area_m2": 52084.819,
+        "excluded_envelope_false_positives": 85,
+        "response_bytes": 267071,
+        "response_sha256": "834f0ee7e765bf0c411bc02d0b63cae523f5d2d93aa76a45f67c7db17eb4bce7"
+      },
+      "limitations": [
+        "Exact building unions use the recovered authorized public response and do not infer depth, damage, occupancy, or critical-facility status.",
+        "Seawall, revetment, dune/berm, drainage/tide-gate, jetty, and vertically qualified crest geometry remain unresolved.",
+        "Do not convert scenario intersections into operational closure, safety, or overtopping decisions."
+      ],
+      "maturity": "research-only exact geometry intersections; vertical protection gate remains open",
+      "protective_geometry": {
+        "aoi_intersecting_breakwater_features": 1,
+        "breakwater_aoi_intersection_area_m2": 157.505,
+        "breakwater_boundary_length_m": 52.014,
+        "features": 4,
+        "qualification": "Geometry inventory only. Crest, overtopping, splashover, and protective-performance claims remain unsupported.",
+        "source_blob": "ccb5f5ed714a94ac25bd8cdb01dda2294ec4c1b3",
+        "source_checkpoint": "b86a0fd89142a7ca03838d08fc97792d49741586",
+        "source_sha256": "003651a320bb9e521731d76218513552cf7c49040069f4b35b1c2f960e502681",
+        "vertical_fields": {
+          "HEIGHT": null,
+          "VERACC": null,
+          "VERDAT": null,
+          "VERLEN": null
+        }
+      },
+      "scenario_intersections": [
+        {
+          "building_area_intersected_m2": 132.932,
+          "building_share_percent": 0.2552,
+          "buildings_intersected": 2,
+          "response_sha256": "1c61f4df7b2e0c777c2da3ab133fe71aa0bd93fb3f3a632d69097e7a50bd86ca",
+          "scenario": "HAT",
+          "va_scores": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 2
+          }
+        },
+        {
+          "building_area_intersected_m2": 843.772,
+          "building_share_percent": 1.62,
+          "buildings_intersected": 16,
+          "response_sha256": "542e929916caa715ecea246bd6985fae666ef942611588034db3d49c404b8bb4",
+          "scenario": "HAT + 1.6 ft",
+          "va_scores": {
+            "1": 0,
+            "2": 0,
+            "3": 14,
+            "4": 2
+          }
+        },
+        {
+          "building_area_intersected_m2": 11399.097,
+          "building_share_percent": 21.8856,
+          "buildings_intersected": 112,
+          "response_sha256": "19797bb347b729e9f001a339b6d98d7f00f0ca01a391a2e10dc454a3a9e1a656",
+          "scenario": "HAT + 3.9 ft",
+          "va_scores": {
+            "1": 1,
+            "2": 95,
+            "3": 14,
+            "4": 2
+          }
+        }
+      ],
+      "workstream": "building and protective infrastructure exposure intelligence"
+    },
+    "recomputed_union": null,
+    "source_response_bytes": 267071,
+    "source_response_sha256": "834f0ee7e765bf0c411bc02d0b63cae523f5d2d93aa76a45f67c7db17eb4bce7"
+  },
+  "expected_source_matches": {
+    "aoi_geojson": true,
+    "protective_geometry": true,
+    "road_geojson": true
+  },
+  "gaps": [
+    {
+      "gate": "terrain-raster-source-bytes",
+      "reason": "1 m composite raster is private/not present in public branch; metadata and SHA-256 are recorded but bytes are not re-fetched.",
+      "status": "open"
+    },
+    {
+      "gate": "pavement-certification",
+      "reason": "road centerlines and terrain samples do not establish pavement crown, cross-slope, drainage, or surveyed low point.",
+      "status": "open"
+    },
+    {
+      "gate": "orthophoto-alignment",
+      "reason": "no orthophoto asset or permission-cleared orthophoto metadata is present in the accessible branch snapshot; no orthophoto computation was run.",
+      "status": "open"
+    },
+    {
+      "gate": "building-union-recomputation",
+      "reason": "the 267071-byte authorized ArcGIS building response is referenced by hash but its geometry bytes are not in the accessible branch; compact counts cannot independently recreate polygon union.",
+      "status": "open"
+    },
+    {
+      "gate": "protective-crest",
+      "reason": "ENC geometry is accessible, but HEIGHT/VERDAT/VERACC/VERLEN are null; no crest or overtopping claim is supported.",
+      "status": "open"
+    },
+    {
+      "gate": "scenario-polygon",
+      "reason": "qualified scenario polygons are not present in the accessible branch; whole-source-segment road deletion remains a stress proxy.",
+      "status": "open"
+    },
+    {
+      "gate": "private-mgs-raw",
+      "reason": "the public point-cloud HTML is a compact measured-point exhibit, not the complete 417175-record private source archive.",
+      "status": "open"
+    }
+  ],
+  "generated_utc": "2026-12-13T04:02:52.309714Z",
+  "immutable_refs": {
+    "gis_products": "b86a0fd89142a7ca03838d08fc97792d49741586",
+    "science_products": "7406a92a184c76f938e70476ee16dcbd0541d2be"
+  },
+  "mgs_point_cloud_recomputation": {
+    "artifact_class": "published compact measured-point exhibit, not raw source archive",
+    "beach_counts": {
+      "Camp Ellis": 2325,
+      "Saco": 2580,
+      "unknown": 1
+    },
+    "crs": "EPSG:26919 (from published MGS qualification context)",
+    "domain_records": 4905,
+    "elevation_range_m_navd88": [
+      -11.69232262,
+      1.20682979
+    ],
+    "missing_required_field_counts": {
+      "Date_Time": 1,
+      "Elev_m_NAVD": 0,
+      "SurveyGroupName": 1,
+      "x": 0,
+      "y": 0
+    },
+    "missing_required_field_row_sample": [
+      2325
+    ],
+    "primary_aoi_records": 3442,
+    "records": 4906,
+    "records_with_elevation": 4906,
+    "required_fields_present": false,
+    "survey_group_count": 4,
+    "vertical_context": "Elev_m_NAVD / NAVD88-Geoid18 context; no transform applied"
+  },
+  "new_computation_verdict": {
+    "buildings": "source/hash/CRS/method audit completed; exact polygon union cannot be recomputed without authorized response geometry",
+    "orthophoto": "not run; no permission-cleared orthophoto asset available",
+    "protective_geometry": "actual ENC geometry intersection completed; vertical qualification remains open",
+    "roads": "actual geometry intersection, CRS, validity, length and selected low-point/profile extraction completed",
+    "terrain_lidar": "bounded public derivative computation completed on MGS point-cloud exhibit and public road/AOI/low-point/profile products; private raster bytes not accessible"
+  },
+  "policy": {
+    "external_correspondence": false,
+    "failed_route_retried": false,
+    "github_writes": false,
+    "service_queries": false
+  },
+  "protective_geometry_recomputation": {
+    "analysis_crs": "EPSG:26919",
+    "aoi_intersections": [
+      {
+        "id": null,
+        "intersection_area_m2": 157.5050664257468,
+        "intersection_length_m": 52.014263001441165,
+        "properties": {
+          "CATSLC": "breakwater",
+          "COLOUR": null,
+          "COLPAT": null,
+          "CONDTN": null,
+          "CONRAD": null,
+          "CONVIS": null,
+          "DSNM": "US5ME1EG.000",
+          "HARBOUR.SLCONS_POLYGON.FID": 50839,
+          "HEIGHT": null,
+          "HORACC": null,
+          "HORCLR": null,
+          "HORLEN": null,
+          "HORWID": null,
+          "INFORM": null,
+          "NATCON": null,
+          "OBJL": 122,
+          "OBJNAM": null,
+          "SCAMIN": null,
+          "SHAPE.AREA": 4.66771e-08,
+          "SHAPE.LEN": 0.00111319753757223,
+          "SORDAT": "20110607",
+          "SORIND": "US,US,graph,GC-11279",
+          "VERACC": null,
+          "VERDAT": null,
+          "VERLEN": null,
+          "WATLEV": 4
+        }
+      }
+    ],
+    "crs": "EPSG:4326",
+    "feature_count": 4,
+    "reprojection": "EPSG:4326 to EPSG:26919, always_xy",
+    "vertical_fields_observed": {
+      "HEIGHT": [
+        null
+      ],
+      "VERACC": [
+        null
+      ],
+      "VERDAT": [
+        null
+      ],
+      "VERLEN": [
+        null
+      ]
+    }
+  },
+  "road_geometry_recomputation": {
+    "aoi_area_m2": 2446638.9018347287,
+    "aoi_crs": "EPSG:26919",
+    "aoi_valid": true,
+    "clipped_geometry_parts": 85,
+    "clipped_line_features": 76,
+    "crs": "EPSG:26919",
+    "source_features": 78,
+    "total_clipped_centerline_length_m": 7231.824921
+  },
+  "road_ledger_comparison": {
+    "assignment": "SCI-002 Extension VIII",
+    "boundary_interfaces": {
+      "linear_boundary_overlaps": {
+        "Landing Road": 50.541,
+        "Pond Avenue": 89.075
+      },
+      "note": "Boundary contacts are geometric interfaces, not confirmed external access routes.",
+      "point_only_contacts": [
+        "Seaside Avenue",
+        "Ferry Road"
+      ],
+      "source_features_touching_aoi_boundary": 6
+    },
+    "endpoint_snapping_sensitivity": [
+      {
+        "articulation_points": 24,
+        "bridges": 22,
+        "components": 2,
+        "edges": 85,
+        "largest_component_nodes": 69,
+        "nodes": 71,
+        "tolerance_m": 0.001
+      },
+      {
+        "articulation_points": 24,
+        "bridges": 22,
+        "components": 2,
+        "edges": 85,
+        "largest_component_nodes": 69,
+        "nodes": 71,
+        "tolerance_m": 2.0
+      },
+      {
+        "articulation_points": 24,
+        "bridges": 22,
+        "components": 2,
+        "edges": 82,
+        "largest_component_nodes": 66,
+        "nodes": 68,
+        "tolerance_m": 5.0
+      },
+      {
+        "articulation_points": 23,
+        "bridges": 21,
+        "components": 2,
+        "edges": 79,
+        "largest_component_nodes": 63,
+        "nodes": 65,
+        "tolerance_m": 10.0
+      }
+    ],
+    "full_segment_stress_tests": [
+      {
+        "exposed_fraction": 0.00879,
+        "exposed_length_m": 3.174,
+        "full_affected_segment_length_m": 361.026,
+        "full_length_overstatement_factor": 113.7,
+        "positive_segments": 2,
+        "scenario": "HAT"
+      },
+      {
+        "exposed_fraction": 0.13644,
+        "exposed_length_m": 163.851,
+        "full_affected_segment_length_m": 1200.923,
+        "full_length_overstatement_factor": 7.33,
+        "positive_segments": 10,
+        "scenario": "HAT + 1.6 ft"
+      },
+      {
+        "exposed_fraction": 0.57964,
+        "exposed_length_m": 2383.505,
+        "full_affected_segment_length_m": 4112.044,
+        "full_length_overstatement_factor": 1.73,
+        "positive_segments": 43,
+        "scenario": "HAT + 3.9 ft"
+      }
+    ],
+    "intersection_noded_graph": {
+      "articulation_points": 68,
+      "bridge_edges": 66,
+      "component_sizes": [
+        222,
+        2
+      ],
+      "components": 2,
+      "degree_3_or_4_articulation_candidates": 22,
+      "edges": 238,
+      "nodes": 224,
+      "note": "Graph-theoretic candidates only; no road criticality, closure, emergency-access, or service-continuity claim."
+    },
+    "limitations": [
+      "The roadway results are centerline and terrain-context analyses, not pavement surveys.",
+      "Scenario geometry needed for exact exposed-subsegment topology was not available in the recovered archive.",
+      "Do not label hypothetical removed segments as closed or impassable.",
+      "The separate six-inch connected-area artifact has unresolved scope/provenance differences and is not combined here."
+    ],
+    "maturity": "research-only geometry and sensitivity qualification",
+    "native_terrain_centerline_checks": {
+      "primary_aoi_mean_m": 3.0673,
+      "primary_aoi_terrain_range_m": [
+        -2.72,
+        7.63
+      ],
+      "roads": [
+        {
+          "approximate_chainage_m": 4.996,
+          "minimum_centerline_terrain_ft_navd88": 8.793,
+          "minimum_centerline_terrain_m_navd88": 2.68,
+          "name": "Eagle Avenue",
+          "objectid": 103722,
+          "qualification": "raster-derived centerline ground observation; not surveyed pavement crown or cross-section"
+        },
+        {
+          "approximate_chainage_m": 3.991,
+          "minimum_centerline_terrain_ft_navd88": 9.514,
+          "minimum_centerline_terrain_m_navd88": 2.9,
+          "name": "Island View Avenue",
+          "objectid": 104666,
+          "qualification": "raster-derived centerline ground observation; not surveyed pavement crown or cross-section"
+        },
+        {
+          "approximate_chainage_m": 2.986,
+          "minimum_centerline_terrain_ft_navd88": 11.614,
+          "minimum_centerline_terrain_m_navd88": 3.54,
+          "name": "Island View Street",
+          "objectid": 103539,
+          "qualification": "raster-derived centerline ground observation; not surveyed pavement crown or cross-section"
+        }
+      ],
+      "valid_approximately_1m_samples": 7205,
+      "valid_line_features": 75,
+      "vertical_reference": "NAVD88 / Geoid18"
+    },
+    "road_inputs": {
+      "aoi_geojson_sha256": "d2c9560b003c27bba6ef8add48675bce23454dcbb2e4f8ea704a7d6002f0fb1a",
+      "clipped_geometry_parts": 85,
+      "clipped_line_features": 76,
+      "road_geojson_sha256": "3629926503ea18e2722e3278eb4967454ad27b07b0be5327f8c7a033c7f634ca",
+      "source_features": 78,
+      "total_clipped_centerline_length_m": 7231.825
+    },
+    "source_crs": "EPSG:26919",
+    "uncertainty": {
+      "connected_area_change_1m_to_20m_fraction": 0.279,
+      "interpretation": "placeholders used for sensitivity only; not measured RMSE or certified confidence intervals",
+      "resolution_sensitivity_connected_area_m2": {
+        "10m": 24200,
+        "1m": 21584,
+        "20m": 27600,
+        "5m": 22700
+      },
+      "resolution_sensitivity_disconnected_low_land_m2": {
+        "10m": 1300,
+        "1m": 44,
+        "20m": 800,
+        "5m": 0
+      },
+      "source_class_placeholders_m": {
+        "NOAA": 0.298,
+        "USGS": 0.15
+      }
+    },
+    "workstream": "AOI-wide roadway, pavement and terrain exposure intelligence"
+  },
+  "road_low_point_recomputation": {
+    "by_road_minimum": [
+      {
+        "minimum_ft_navd88": 8.792651137654861,
+        "minimum_m_navd88": 2.680000066757202,
+        "objectids": [
+          103722
+        ],
+        "records": 1,
+        "road_name": "Eagle Avenue"
+      },
+      {
+        "minimum_ft_navd88": 9.514436008423331,
+        "minimum_m_navd88": 2.9000000953674316,
+        "objectids": [
+          104666
+        ],
+        "records": 1,
+        "road_name": "Island View Avenue"
+      },
+      {
+        "minimum_ft_navd88": 12.171916135652797,
+        "minimum_m_navd88": 3.7100000381469727,
+        "objectids": [
+          103539,
+          103539
+        ],
+        "records": 2,
+        "road_name": "Island View Street"
+      },
+      {
+        "minimum_ft_navd88": 10.892388232423876,
+        "minimum_m_navd88": 3.319999933242798,
+        "objectids": [
+          102085,
+          102085,
+          102085,
+          102085,
+          102570,
+          102570,
+          102570,
+          102570,
+          102570,
+          102671,
+          102671,
+          102683,
+          103120,
+          103120,
+          104705,
+          104705,
+          104705,
+          104705,
+          105123,
+          105123,
+          105123,
+          105123,
+          105450,
+          105450,
+          106554,
+          106554,
+          106554,
+          106554,
+          106554,
+          106795,
+          106795,
+          106795,
+          106795,
+          106795,
+          106795,
+          106795,
+          106795,
+          106795,
+          106871,
+          106871
+        ],
+        "records": 40,
+        "road_name": "Surf Street"
+      }
+    ],
+    "crs": "EPSG:26919",
+    "feature_count": 145,
+    "selected": [
+      {
+        "elevation_ft_navd88": 8.792651137654861,
+        "elevation_m_navd88": 2.680000066757202,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 103722,
+        "road_name": "Eagle Avenue",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 9.514436008423331,
+        "elevation_m_navd88": 2.9000000953674316,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 104666,
+        "road_name": "Island View Avenue",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 15.912073177928372,
+        "elevation_m_navd88": 4.849999904632568,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 103539,
+        "road_name": "Island View Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 12.171916135652797,
+        "elevation_m_navd88": 3.7100000381469727,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 103539,
+        "road_name": "Island View Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 14.82939626288226,
+        "elevation_m_navd88": 4.519999980926514,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 102085,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 11.351706161899516,
+        "elevation_m_navd88": 3.4600000381469727,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 102085,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 10.892388232423876,
+        "elevation_m_navd88": 3.319999933242798,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 102085,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 11.286089426576307,
+        "elevation_m_navd88": 3.440000057220459,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 102085,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 11.712598206177157,
+        "elevation_m_navd88": 3.569999933242798,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 102570,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 11.74540657383876,
+        "elevation_m_navd88": 3.5799999237060547,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 102570,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 12.762467535774851,
+        "elevation_m_navd88": 3.890000104904175,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 102570,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 13.615485877189736,
+        "elevation_m_navd88": 4.150000095367432,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 102570,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 13.779526933284568,
+        "elevation_m_navd88": 4.199999809265137,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 102570,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 14.862205412757051,
+        "elevation_m_navd88": 4.53000020980835,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 102671,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 15.026246468851884,
+        "elevation_m_navd88": 4.579999923706055,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 102671,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 12.565616547592041,
+        "elevation_m_navd88": 3.8299999237060547,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 102683,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 12.795275903436455,
+        "elevation_m_navd88": 3.9000000953674316,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 103120,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 13.090551212390888,
+        "elevation_m_navd88": 3.990000009536743,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 103120,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 13.74671934783615,
+        "elevation_m_navd88": 4.190000057220459,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 104705,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 14.632546056912638,
+        "elevation_m_navd88": 4.460000038146973,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 104705,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 14.53412017171464,
+        "elevation_m_navd88": 4.429999828338623,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 104705,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 14.402886701068226,
+        "elevation_m_navd88": 4.389999866485596,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 104705,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 13.910760403930983,
+        "elevation_m_navd88": 4.239999771118164,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 105123,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 13.877952818482566,
+        "elevation_m_navd88": 4.230000019073486,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 105123,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 13.845143668607776,
+        "elevation_m_navd88": 4.21999979019165,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 105123,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 14.665353642361056,
+        "elevation_m_navd88": 4.46999979019165,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 105123,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 14.960629733528677,
+        "elevation_m_navd88": 4.559999942779541,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 105450,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 14.960629733528677,
+        "elevation_m_navd88": 4.559999942779541,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 105450,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 14.04199543900377,
+        "elevation_m_navd88": 4.28000020980835,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 106554,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 13.549869141866527,
+        "elevation_m_navd88": 4.130000114440918,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 106554,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 13.22178546525049,
+        "elevation_m_navd88": 4.03000020980835,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 106554,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 14.796588677433844,
+        "elevation_m_navd88": 4.510000228881836,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 106554,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 14.763779527559054,
+        "elevation_m_navd88": 4.5,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 106554,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 14.501312586266224,
+        "elevation_m_navd88": 4.420000076293945,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 106795,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 13.877952818482566,
+        "elevation_m_navd88": 4.230000019073486,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 106795,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 13.517059991991738,
+        "elevation_m_navd88": 4.119999885559082,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 106795,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 13.812336083159357,
+        "elevation_m_navd88": 4.210000038146973,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 106795,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 13.812336083159357,
+        "elevation_m_navd88": 4.210000038146973,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 106795,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 13.057742844729285,
+        "elevation_m_navd88": 3.9800000190734863,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 106795,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 12.664041650576854,
+        "elevation_m_navd88": 3.859999895095825,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 106795,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 13.45144325666853,
+        "elevation_m_navd88": 4.099999904632568,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 106795,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 13.353018935896905,
+        "elevation_m_navd88": 4.070000171661377,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 106795,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 14.3044623802966,
+        "elevation_m_navd88": 4.360000133514404,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 106871,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      },
+      {
+        "elevation_ft_navd88": 14.632546056912638,
+        "elevation_m_navd88": 4.460000038146973,
+        "interpretation": "local terrain minimum along public centerline; not a pavement or closure survey",
+        "objectid": 106871,
+        "road_name": "Surf Street",
+        "sample_spacing_m": 1
+      }
+    ]
+  },
+  "road_profile_metadata": {
+    "profile_count": 156,
+    "selected_profiles": []
+  },
+  "road_value_comparisons": [
+    {
+      "difference_m": 6.675720198856538e-08,
+      "ledger_m_navd88": 2.68,
+      "public_low_point_m_navd88": 2.680000066757202,
+      "road_name": "Eagle Avenue",
+      "status": "match_within_0.01m"
+    },
+    {
+      "difference_m": 9.536743172944284e-08,
+      "ledger_m_navd88": 2.9,
+      "public_low_point_m_navd88": 2.9000000953674316,
+      "road_name": "Island View Avenue",
+      "status": "match_within_0.01m"
+    },
+    {
+      "difference_m": 0.17000003814697262,
+      "ledger_m_navd88": 3.54,
+      "public_low_point_m_navd88": 3.7100000381469727,
+      "road_name": "Island View Street",
+      "status": "discrepancy"
+    }
+  ],
+  "source_ledger": [
+    {
+      "bytes": 14642,
+      "name": "primary_aoi",
+      "path": "research/gis-005/products/aoi/primary-aoi.geojson",
+      "raw_persisted": false,
+      "ref": "b86a0fd89142a7ca03838d08fc97792d49741586",
+      "sha256": "d2c9560b003c27bba6ef8add48675bce23454dcbb2e4f8ea704a7d6002f0fb1a"
+    },
+    {
+      "bytes": 28238,
+      "name": "roads",
+      "path": "research/gis-005/products/roads/maine-e911-pilot01-roads.geojson",
+      "raw_persisted": false,
+      "ref": "b86a0fd89142a7ca03838d08fc97792d49741586",
+      "sha256": "3629926503ea18e2722e3278eb4967454ad27b07b0be5327f8c7a033c7f634ca"
+    },
+    {
+      "bytes": 70884,
+      "name": "road_low_points",
+      "path": "research/gis-005/products/roads/road-low-points-pilot01-native-1m.geojson",
+      "raw_persisted": false,
+      "ref": "b86a0fd89142a7ca03838d08fc97792d49741586",
+      "sha256": "2822ab19a2b989d15d56a3ed70ea9c88f4ead21a424111c456f079111f439bfa"
+    },
+    {
+      "bytes": 94064,
+      "name": "road_profiles",
+      "path": "research/gis-005/products/elevation/road-elevation-profiles.json",
+      "raw_persisted": false,
+      "ref": "b86a0fd89142a7ca03838d08fc97792d49741586",
+      "sha256": "5de5720b796b2ac3e5ee37a5eee3115d4e548517bb16b7de17aa29396ee745c5"
+    },
+    {
+      "bytes": 2127,
+      "name": "terrain_metadata",
+      "path": "research/gis-005/products/terrain/saco-pilot-01-terrain-1m-metadata.json",
+      "raw_persisted": false,
+      "ref": "b86a0fd89142a7ca03838d08fc97792d49741586",
+      "sha256": "d901266a12a4aa8a653dd1db4f8bfbce67ce39b719692dad2ac1b2d2d5b9ede1"
+    },
+    {
+      "bytes": 6798,
+      "name": "aoi_metadata",
+      "path": "research/gis-005/products/aoi/saco-pilot-01-aoi-metadata.json",
+      "raw_persisted": false,
+      "ref": "b86a0fd89142a7ca03838d08fc97792d49741586",
+      "sha256": "58566a831abc5302bbe2633e7155acf3fa65b1f48502c9e6ba81ecae02a4ad4c"
+    },
+    {
+      "bytes": 12852,
+      "name": "enc_protective_geometry",
+      "path": "research/gis-005/products/chart/noaa_enc_harbour_shoreline_construction_area.geojson",
+      "raw_persisted": false,
+      "ref": "b86a0fd89142a7ca03838d08fc97792d49741586",
+      "sha256": "003651a320bb9e521731d76218513552cf7c49040069f4b35b1c2f960e502681"
+    },
+    {
+      "bytes": 1048607,
+      "name": "mgs_point_cloud",
+      "path": "sci002_mgs/SCI-002-MGS-NSS-POINT-CLOUD.html",
+      "raw_persisted": false,
+      "ref": "7406a92a184c76f938e70476ee16dcbd0541d2be",
+      "sha256": "bc18fe59ce266d482d0c2c628829c1431ac8c38927f9ba11e269cc6a05d613fe"
+    },
+    {
+      "bytes": 4298,
+      "name": "building_compact",
+      "path": "research/sci-002-extension-vi/results/aoi-infrastructure-exposure.json",
+      "raw_persisted": false,
+      "ref": "7406a92a184c76f938e70476ee16dcbd0541d2be",
+      "sha256": "eb846f87f3f10d8917e11a87f1384adf4716e2e138e13fe85039a05821151e9a"
+    },
+    {
+      "bytes": 4543,
+      "name": "road_ledger",
+      "path": "research/sci-002-extension-viii/results/road-terrain-network-qualification.json",
+      "raw_persisted": false,
+      "ref": "7406a92a184c76f938e70476ee16dcbd0541d2be",
+      "sha256": "cef4a912b314635a29381d3cfa6a4a69f6c2b65c5a3a9f53beb983e33ca6a11e"
+    },
+    {
+      "bytes": 2528,
+      "name": "building_ledger",
+      "path": "research/sci-002-extension-viii/results/building-and-protective-infrastructure.json",
+      "raw_persisted": false,
+      "ref": "7406a92a184c76f938e70476ee16dcbd0541d2be",
+      "sha256": "3c00681d194d9515f06966988c171ed5479d8aa5756a8493afe3f51a6f9ad873"
+    },
+    {
+      "bytes": 2736,
+      "name": "source_manifest",
+      "path": "research/sci-002-extension-viii/results/source-manifest.json",
+      "raw_persisted": false,
+      "ref": "7406a92a184c76f938e70476ee16dcbd0541d2be",
+      "sha256": "b2ad8c6e425fc170311328b615ab089dfefa9c29dda9e2fb0837e827409bcd6e"
+    }
+  ],
+  "source_manifest": {
+    "assignment": "SCI-002 Extension VIII",
+    "generated_utc": "2026-12-13T00:00:00Z",
+    "independent_analysis_ledgers": [
+      {
+        "name": "cross-station and NDBC QC analysis",
+        "sha256": "b823a2845df328d972da4893598c6b30e6f5c85bb4864710a9417a28dbf71258",
+        "status": "independently rerun and summarized in compact product"
+      },
+      {
+        "name": "road and terrain analysis",
+        "sha256": "86789d2dbc2ecc174519f7da85016c15aee985de2deffda920276838ad9aaa46",
+        "status": "independently rerun and summarized in compact product"
+      },
+      {
+        "name": "building and protective infrastructure analysis",
+        "sha256": "6363b1e9b458aead2fe15f42b1215245ee0cf02cc2cf5a03558683f1e6c9bf7a",
+        "status": "independently rerun and summarized in compact product"
+      }
+    ],
+    "inputs": [
+      {
+        "bytes": 10377828,
+        "note": "Recovered private source; used only to derive the compact archive-wide product.",
+        "path": "private DATA-003 normalized portland-water-levels.csv.gz",
+        "sha256": "d46a1112b02729113fa97ce38fc97c46fd1f5e8a6efa42f7786408b9b9ac4417"
+      },
+      {
+        "bytes": 157739,
+        "note": "Recovered private archive input.",
+        "path": "private DATA-003 historical-event-catalog.json",
+        "sha256": "167a52ba4c0fd9881a23ddf3867c999e6a65833d11b820808991e05d1da720c1"
+      },
+      {
+        "bytes": 5224364,
+        "note": "Native NAVD88 context only; not used in Portland threshold classification.",
+        "path": "private DATA-003 normalized camp-ellis-native.csv.gz",
+        "sha256": "3e95a59574920ec972bcaf0a8dc7840beaf823270caacddf61018c1f73335184"
+      },
+      {
+        "bytes": null,
+        "note": "Existing qualified road input.",
+        "path": "AOI road source",
+        "sha256": "3629926503ea18e2722e3278eb4967454ad27b07b0be5327f8c7a033c7f634ca"
+      },
+      {
+        "bytes": null,
+        "note": "Existing qualified AOI input.",
+        "path": "AOI geometry",
+        "sha256": "d2c9560b003c27bba6ef8add48675bce23454dcbb2e4f8ea704a7d6002f0fb1a"
+      },
+      {
+        "bytes": null,
+        "note": "Existing qualified native terrain input.",
+        "path": "existing terrain raster",
+        "sha256": "e3b6d60dc67304510c053083a0f67dd85a5fd59676fccaabf63eb4560b9e8725"
+      }
+    ],
+    "new_authoritative_route": {
+      "description": "Official page advertises Saco River survey results and XYZ ASCII bathymetry links.",
+      "qualification": "candidate route only; does not close continuous bathymetry or datum gates",
+      "retrieval_result": "Direct page retrieval returned HTTP 403 in this execution environment; no repeated retry and no data were claimed or ingested.",
+      "source": "USACE New England District Maine Navigation Projects / Saco River",
+      "status": "identified_but_not_acquired",
+      "url": "https://www.nae.usace.army.mil/Missions/Navigation/Maine-Projects/"
+    },
+    "rights": "Raw archives and source-specific restricted records remain private or source-restricted. Published files are compact derived research products."
+  },
+  "terrain_metadata": {
+    "bounds_m": {
+      "bottom": 4812317,
+      "left": 386746,
+      "right": 389287,
+      "top": 4815205
+    },
+    "collar_m": 750.0,
+    "crs": "EPSG:26919",
+    "land_candidate_cells": 4464262,
+    "no_edge_replication": true,
+    "nodata_cells": 0,
+    "primary_mask_cells": 629685,
+    "product": "Saco Pilot 01 native 1 m terrain collar",
+    "schema_version": 1,
+    "shape": {
+      "height": 2888,
+      "resolution_m": 1,
+      "width": 2541
+    },
+    "source_metadata": {
+      "noaa": [
+        {
+          "path": "original/noaa-usace-2014/2022_385000e_4815000n_dem.tif",
+          "resolution": [
+            1.0,
+            1.0
+          ],
+          "source_crs": "EPSG:6348",
+          "source_nodata": -999999.0
+        },
+        {
+          "path": "original/noaa-usace-2014/2022_385000e_4820000n_dem.tif",
+          "resolution": [
+            1.0,
+            1.0
+          ],
+          "source_crs": "EPSG:6348",
+          "source_nodata": -999999.0
+        },
+        {
+          "path": "original/noaa-usace-2014/2022_390000e_4810000n_dem.tif",
+          "resolution": [
+            1.0,
+            1.0
+          ],
+          "source_crs": "EPSG:6348",
+          "source_nodata": -999999.0
+        },
+        {
+          "path": "original/noaa-usace-2014/2022_390000e_4815000n_dem.tif",
+          "resolution": [
+            1.0,
+            1.0
+          ],
+          "source_crs": "EPSG:6348",
+          "source_nodata": -999999.0
+        }
+      ],
+      "usgs": {
+        "path": "original/maine-dem/USGS_1M_SacoBay_2020_A20_crop.tif",
+        "resolution": [
+          1.0,
+          1.0
+        ],
+        "source_crs": "EPSG:26919",
+        "source_nodata": -999999.0
+      }
+    },
+    "source_precedence": {
+      "0": "NoData",
+      "1": "USGS 2020 DEM",
+      "2": "NOAA 2022-2023 topobathy"
+    },
+    "uncertainty_note": "0.15 m and 0.298 m are conservative source-class placeholders for sensitivity testing, not a new survey accuracy claim",
+    "valid_cells": 7338408,
+    "vertical_reference": "NAVD88 / Geoid18 context for USGS 2020 and NOAA 2022-2023 sources",
+    "water_candidate_cells": 2874146,
+    "water_note": "water candidate is NOAA topobathy <= 0 m NAVD88 and requires audited ocean/river masks before interpretation"
+  }
+}

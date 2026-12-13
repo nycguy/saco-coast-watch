@@ -1,0 +1,84 @@
+{
+  "archive_profiles": {
+    "camp_ellis": {
+      "approved_rows": 916925,
+      "duplicate_timestamps": 0,
+      "first_timestamp_utc": "2016-04-21T15:48:00Z",
+      "last_timestamp_utc": "2026-12-12T00:30:00Z",
+      "path": "/tmp/sacocast-longrun/analysis/camp-ellis-native.csv.gz",
+      "provisional_rows": 15495,
+      "qualification_basis": "USGS approval_status=Approved; Provisional retained separately",
+      "qualified_rows": 916925,
+      "qualifier_counts": {
+        "FORCEINTERPOLATION": 60,
+        "NULL_OR_BLANK": 932360
+      },
+      "rows": 932420,
+      "unique_timestamps": 932420
+    },
+    "portland": {
+      "approved_rows": null,
+      "duplicate_timestamps": 0,
+      "first_timestamp_utc": "2016-04-01T00:00:00Z",
+      "last_timestamp_utc": "2026-12-12T00:42:00Z",
+      "path": "/tmp/sacocast-longrun/analysis/portland-water-levels.csv.gz",
+      "provisional_rows": null,
+      "qualification_basis": "NOAA source_quality_flag=0,0,0,0 and source_quality_code=v",
+      "qualified_rows": 921179,
+      "qualifier_counts": null,
+      "rows": 937688,
+      "unique_timestamps": 937688
+    }
+  },
+  "assignment": "SCI-002 full backlog S6",
+  "camp_ellis_recovery_context": {
+    "duplicate_year_boundary_rows_removed": 10,
+    "normalized_unique_rows": 932420,
+    "note": "The local normalized input is the unique-timestamp derivative; raw archive approval totals are not silently substituted for normalized counts.",
+    "raw_archive_rows": 932430
+  },
+  "contract_rules": [
+    "same geographic identity",
+    "same variable and unit",
+    "same vertical datum or not-applicable physical variable",
+    "original issue time and valid window",
+    "qualified observation QC",
+    "synthetic fixtures are never counted as forecast skill"
+  ],
+  "interpretation": "The existing 278 candidates and zero eligible pairs remain a rejection result caused by identity mismatch, not a skill score. No as-issued forecast archive or same-location/same-variable/same-datum counterpart was created by this audit.",
+  "maturity": "structurally_validated",
+  "production_boundary": "No source was provisioned, scheduled, activated or published.",
+  "registered_forecast_gate": {
+    "candidate_pair_count": 278,
+    "eligible_pair_count": 0,
+    "forecast_run_count": 2,
+    "observation_count": 139,
+    "rejection_reason_counts": {
+      "geographic_id_mismatch": 278
+    },
+    "source_capture_status": "verified historical capture; not an active schedule"
+  },
+  "status": "passed",
+  "synthetic_pair_fixtures": {
+    "datum_mismatch": {
+      "eligible": false,
+      "reason": "vertical_datum_mismatch"
+    },
+    "geography_mismatch": {
+      "eligible": false,
+      "reason": "geographic_id_mismatch"
+    },
+    "missing_issue_time": {
+      "eligible": false,
+      "reason": "forecast_missing_issued_at"
+    },
+    "same_identity_and_window": {
+      "eligible": true,
+      "reason": "eligible_fixture_only"
+    },
+    "unqualified_observation": {
+      "eligible": false,
+      "reason": "observation_not_qualified"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "work_package": "S3",
+  "status": "qualified_with_terrain_surface_limit",
+  "source_archive": {
+    "assignment_id": "INFRA-003",
+    "archive_sha256": "7d30e329530339e22e6190bb7375610d576a3b8dda87785f2880af7eca1f760c",
+    "archive_size_bytes": 422154939,
+    "recovery_verification": {
+      "status": "passed",
+      "method": "authenticated Google Drive connector fetch followed by separate signed-reference materialization",
+      "all_chunk_sizes_match": true,
+      "all_chunk_sha256_match": true,
+      "reassembled_size_bytes": 422154939,
+      "reassembled_sha256": "7d30e329530339e22e6190bb7375610d576a3b8dda87785f2880af7eca1f760c"
+    }
+  },
+  "profile_source": {
+    "path": "/tmp/sacocast-terrain/extracted/research/coastal-terrain-and-flood-modeling/processed/roads/road-profiles-pilot01-native-1m.csv",
+    "row_count": 81,
+    "roads_with_profiles": 30,
+    "sampling": "approximately 1 m along EPSG:26919 Maine E911 centerlines",
+    "vertical_reference": "NAVD88; source terrain metadata retains Geoid18 context",
+    "source_precedence": {
+      "2": "NOAA 2022-2023",
+      "1": "USGS 2020",
+      "0": "NoData"
+    }
+  },
+  "target_roads": [
+    {
+      "road_name": "Eagle Avenue",
+      "segment_count": 1,
+      "profile_sample_count": 171,
+      "valid_sample_count": 171,
+      "length_m_inside_primary_aoi": 169.867103,
+      "minimum_centerline_terrain_m_navd88": 2.68,
+      "minimum_centerline_terrain_ft_navd88": 8.792651,
+      "maximum_centerline_terrain_m_navd88": 5.67,
+      "maximum_centerline_terrain_ft_navd88": 18.602362,
+      "prior_extension_viii_ft_navd88": 8.793,
+      "interpretation": "native 1 m terrain sampled on a public E911 centerline; not measured pavement, curb, driveway, or closure elevation"
+    },
+    {
+      "road_name": "Island View Avenue",
+      "segment_count": 1,
+      "profile_sample_count": 163,
+      "valid_sample_count": 163,
+      "length_m_inside_primary_aoi": 161.632713,
+      "minimum_centerline_terrain_m_navd88": 2.9,
+      "minimum_centerline_terrain_ft_navd88": 9.514436,
+      "maximum_centerline_terrain_m_navd88": 7.0,
+      "maximum_centerline_terrain_ft_navd88": 22.965879,
+      "prior_extension_viii_ft_navd88": 9.514,
+      "interpretation": "native 1 m terrain sampled on a public E911 centerline; not measured pavement, curb, driveway, or closure elevation"
+    },
+    {
+      "road_name": "Surf Street",
+      "segment_count": 12,
+      "profile_sample_count": 873,
+      "valid_sample_count": 873,
+      "length_m_inside_primary_aoi": 855.008652,
+      "minimum_centerline_terrain_m_navd88": 3.32,
+      "minimum_centerline_terrain_ft_navd88": 10.892388,
+      "maximum_centerline_terrain_m_navd88": 5.79,
+      "maximum_centerline_terrain_ft_navd88": 18.996063,
+      "prior_extension_viii_ft_navd88": null,
+      "interpretation": "native 1 m terrain sampled on a public E911 centerline; not measured pavement, curb, driveway, or closure elevation"
+    }
+  ],
+  "qualification": {
+    "reproducible": true,
+    "independent_of_extension_viii_calculation": true,
+    "pavement_specific_gate": "not closed",
+    "reason": "centerline terrain raster sampling cannot resolve pavement crown, curb, driveway, or roadway drainage elevations",
+    "next_defensible_method": "obtain owner-approved roadway survey or authoritative pavement/curb point data, then compare against this centerline terrain baseline"
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "fresh_detector": {
+    "cluster_count": 54,
+    "episode_count": 98,
+    "episodes_at_or_above_13ft": 7,
+    "episodes_at_or_above_14ft": 1,
+    "highest_peak_ft_mllw": 14.572,
+    "longest_nominal_duration_above_12h": 3.6,
+    "max_inter_hit_gap_minutes": 18.0
+  },
+  "identity": {
+    "cluster_boundary_discrepancies": 0,
+    "cluster_duration_discrepancies": 0,
+    "cluster_exact_identity_matches": 54,
+    "cluster_identity_comparisons": 54,
+    "episode_boundary_discrepancies": 0,
+    "episode_duration_discrepancies": 0,
+    "episode_exact_identity_matches": 98,
+    "episode_identity_comparisons": 98
+  },
+  "input": {
+    "bytes": 10377828,
+    "path": "/tmp/sacocast-longrun/analysis/portland-water-levels.csv.gz",
+    "prior_catalog_bytes": 157739,
+    "prior_catalog_path": "/tmp/sacocast-longrun/analysis/historical-event-catalog.json",
+    "prior_catalog_sha256": "167a52ba4c0fd9881a23ddf3867c999e6a65833d11b820808991e05d1da720c1",
+    "sha256": "d46a1112b02729113fa97ce38fc97c46fd1f5e8a6efa42f7786408b9b9ac4417"
+  },
+  "method": {
+    "cluster_rule": "successive episodes belong to one descriptive 72-hour cluster when next start minus prior end is no more than 72 hours",
+    "datum": "MLLW",
+    "duplicate_rule": "group by UTC timestamp; retain highest quality rank, then earliest source row; report duplicate groups and discarded extras",
+    "duration_rule": "each qualified threshold sample contributes one nominal six-minute observation interval; no interpolation is performed across gaps; elapsed first-to-last span is reported as sensitivity",
+    "qc": "source_quality_code=v, source_quality_flag exactly 0,0,0,0, event_detection_eligible=true, finite observed value",
+    "scope": "descriptive qualified station observations; no storm completeness, trend, or return-period inference",
+    "six_minute_rule": "raw timestamp grid is audited against 360 seconds; threshold hits are grouped when adjacent hit timestamps are no more than 18 minutes apart, allowing at most two intervening six-minute slots",
+    "station": "NOAA 8418150 Portland",
+    "threshold_rule": "observed_ft_mllw >= 12.0; 13.0 and 14.0 are episode peak/duration subthresholds"
+  },
+  "prior_catalog": {
+    "cluster_count": 54,
+    "episode_count": 98
+  },
+  "qualification": {
+    "duplicate_extra_rows": 0,
+    "duplicate_timestamp_groups": 0,
+    "excluded_after_deduplication": 16509,
+    "malformed_rows": 0,
+    "qualified_gap_stats": {
+      "gap_seconds_distribution": {
+        "360": 920657,
+        "720": 94,
+        "1080": 69,
+        "1440": 59,
+        "1800": 32,
+        "2160": 19,
+        "2520": 12,
+        "2880": 24,
+        "3240": 15,
+        "3600": 13,
+        "3960": 10,
+        "4320": 11,
+        "4680": 6,
+        "5040": 9,
+        "5400": 5,
+        "5760": 9,
+        "6120": 6,
+        "6480": 7,
+        "6840": 6,
+        "7200": 6,
+        "7560": 3,
+        "7920": 2,
+        "8280": 6,
+        "8640": 7,
+        "9000": 7,
+        "9360": 6,
+        "9720": 2,
+        "10080": 3,
+        "10440": 3,
+        "10800": 6,
+        "11160": 4,
+        "11520": 4,
+        "11880": 2,
+        "12240": 4,
+        "12600": 5,
+        "12960": 1,
+        "13320": 4,
+        "13680": 1,
+        "14040": 2,
+        "14400": 5,
+        "14760": 5,
+        "15120": 1,
+        "15480": 4,
+        "15840": 2,
+        "16200": 3,
+        "16560": 1,
+        "16920": 1,
+        "17280": 1,
+        "17640": 2,
+        "18000": 1,
+        "18360": 2,
+        "19080": 1,
+        "20520": 1,
+        "20880": 1,
+        "21240": 1,
+        "21960": 1,
+        "22320": 1,
+        "24120": 1,
+        "123120": 1,
+        "194040": 1
+      },
+      "gaps_over_six_minutes": 521,
+      "interval_count": 921178,
+      "maximum_gap_seconds": 194040,
+      "negative_or_zero_intervals": 0,
+      "non_six_minute_intervals": 521,
+      "six_minute_intervals": 920657
+    },
+    "qualified_rows": 921179,
+    "quality_combinations": {
+      "('p', '0,0,0,0', 'false')": 5204,
+      "('p', '1,0,0,0', 'false')": 4644,
+      "('v', '0,0,0,0', 'true')": 921179,
+      "('v', '0,0,0,1', 'false')": 5494,
+      "('v', '0,0,1,0', 'false')": 28,
+      "('v', '0,0,1,1', 'false')": 2,
+      "('v', '1,0,0,0', 'false')": 1125,
+      "('v', '1,0,0,1', 'false')": 2,
+      "('v', '1,0,1,0', 'false')": 10
+    },
+    "raw_gap_stats": {
+      "gap_seconds_distribution": {
+        "360": 937687
+      },
+      "gaps_over_six_minutes": 0,
+      "interval_count": 937687,
+      "maximum_gap_seconds": 360,
+      "negative_or_zero_intervals": 0,
+      "non_six_minute_intervals": 0,
+      "six_minute_intervals": 937687
+    },
+    "raw_rows_read": 937688,
+    "unique_timestamps_after_deduplication": 937688
+  },
+  "sensitivity": {
+    "duration_episode_count": 98,
+    "duration_nominal_minus_span_hours_max": 0.1,
+    "duration_nominal_minus_span_hours_min": -0.2,
+    "gap_scenarios": [
+      {
+        "cluster_count": 54,
+        "episode_count": 102,
+        "episode_gap_minutes": 6,
+        "episodes_at_or_above_13ft": 7,
+        "episodes_at_or_above_14ft": 1,
+        "exact_base_episode_boundary_count": 95,
+        "new_or_shifted_episode_boundary_count": 7
+      },
+      {
+        "cluster_count": 54,
+        "episode_count": 99,
+        "episode_gap_minutes": 12,
+        "episodes_at_or_above_13ft": 7,
+        "episodes_at_or_above_14ft": 1,
+        "exact_base_episode_boundary_count": 97,
+        "new_or_shifted_episode_boundary_count": 2
+      },
+      {
+        "cluster_count": 54,
+        "episode_count": 98,
+        "episode_gap_minutes": 18,
+        "episodes_at_or_above_13ft": 7,
+        "episodes_at_or_above_14ft": 1,
+        "exact_base_episode_boundary_count": 98,
+        "new_or_shifted_episode_boundary_count": 0
+      },
+      {
+        "cluster_count": 54,
+        "episode_count": 97,
+        "episode_gap_minutes": 24,
+        "episodes_at_or_above_13ft": 7,
+        "episodes_at_or_above_14ft": 1,
+        "exact_base_episode_boundary_count": 96,
+        "new_or_shifted_episode_boundary_count": 1
+      },
+      {
+        "cluster_count": 54,
+        "episode_count": 97,
+        "episode_gap_minutes": 30,
+        "episodes_at_or_above_13ft": 7,
+        "episodes_at_or_above_14ft": 1,
+        "exact_base_episode_boundary_count": 96,
+        "new_or_shifted_episode_boundary_count": 1
+      },
+      {
+        "cluster_count": 54,
+        "episode_count": 95,
+        "episode_gap_minutes": 60,
+        "episodes_at_or_above_13ft": 6,
+        "episodes_at_or_above_14ft": 1,
+        "exact_base_episode_boundary_count": 93,
+        "new_or_shifted_episode_boundary_count": 2
+      }
+    ]
+  }
+}

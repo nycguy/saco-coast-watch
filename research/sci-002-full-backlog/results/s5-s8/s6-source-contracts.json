@@ -1,0 +1,81 @@
+{
+  "assignment": "SCI-002 full backlog S6",
+  "maturity": "structurally_validated",
+  "contract_version": "SCI-002-CODEX-INTEGRATION-CONTRACT at blob 406098e3ab0e278901a1439871c6588ab75bf443",
+  "source_roles": [
+    {
+      "source_id": "NOAA-COOPS-8418150",
+      "role": ["observation", "astronomical_prediction"],
+      "location_id": "PORTLAND_8418150",
+      "variable": "water_level",
+      "units": "ft",
+      "vertical_reference": "MLLW",
+      "time_basis": "UTC machine records; Eastern Time for human display",
+      "quality_contract": "retain source flags; qualified archive subset requires source_quality_flag=0,0,0,0 and source_quality_code=v",
+      "allowed_use": "Portland-only descriptive history and candidate current observation integration",
+      "not_allowed": "transfer thresholds to Camp Ellis or call astronomical prediction an official forecast"
+    },
+    {
+      "source_id": "USGS-432742070225401-00065-00011",
+      "role": ["observation"],
+      "location_id": "CAMP_ELLIS_USGS",
+      "variable": "gage_height",
+      "units": "ft",
+      "vertical_reference": "native gage height above NAVD88",
+      "time_basis": "UTC machine records",
+      "quality_contract": "Approved and Provisional are separate; qualifier and method fields are retained",
+      "allowed_use": "native-station historical monitoring and descriptive relationships",
+      "not_allowed": "absolute comparison with Portland MLLW, Portland thresholds, sensor-zero transformation or flood forecast"
+    },
+    {
+      "source_id": "NDBC-44007",
+      "role": ["observation"],
+      "location_id": "NDBC_44007",
+      "variable": "wave_height_period_direction",
+      "units": "m, s, degrees_true",
+      "vertical_reference": "not_applicable_to_wave_variables",
+      "quality_contract": "QC-1 and QC-3 are separately summarized; suspect values cannot be silently promoted or discarded",
+      "allowed_use": "offshore descriptive event context",
+      "not_allowed": "local runup, splashover, overtopping or causal flood claim"
+    },
+    {
+      "source_id": "NWS-GYX-captured-products",
+      "role": ["official_forecast_capture"],
+      "location_id": "multiple_mismatched_products",
+      "variable": "total_water_or_wave_height",
+      "units": "ft_or_m",
+      "vertical_reference": "product-specific",
+      "quality_contract": "original issue and valid times plus exact identity are required",
+      "allowed_use": "method and identity audit only",
+      "not_allowed": "forecast skill, warning skill or retrospective as-issued reconstruction"
+    },
+    {
+      "source_id": "UNE-private-archive",
+      "role": ["observation"],
+      "location_id": "station-specific",
+      "variable": "station-specific",
+      "units": "source-specific",
+      "vertical_reference": "source-specific",
+      "time_basis": "source-specific",
+      "quality_contract": "private qualification only until written reuse and redistribution terms are available",
+      "allowed_use": "private research review",
+      "not_allowed": "public raw or derived publication, automated production acquisition or notifications"
+    }
+  ],
+  "forecast_identity_audit": {
+    "candidate_pairs": 278,
+    "eligible_pairs": 0,
+    "rejection_reason": "geographic_id_mismatch",
+    "skill_claim": false,
+    "synthetic_fixture_pairs_counted_as_skill": false,
+    "required_identity_fields": ["location_id", "variable", "unit", "vertical_datum", "issued_at", "valid_from", "valid_to", "source_qc"],
+    "decision": "preserve zero eligible until authentic same-location, same-variable, same-datum as-issued forecast and observation records are available"
+  },
+  "production_and_rights": {
+    "source_provisioning_changed": false,
+    "recurring_schedule_created": false,
+    "private_raw_data_published": false,
+    "correspondence_sent": false,
+    "production_eligible": false
+  }
+}

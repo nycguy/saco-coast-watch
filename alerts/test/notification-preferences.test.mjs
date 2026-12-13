@@ -16,6 +16,7 @@ test('legacy selector payloads receive safe, backward-compatible defaults', () =
   assert.deepEqual(normalized.quietHours, { enabled: false, start: '22:00', end: '07:00', timezone: 'America/New_York' });
   assert.equal(normalized.criticalHazardOverride, true);
   assert.deepEqual(normalizeNotificationPreferences({ quietHoursEnabled: true, quietHoursStart: '21:30', quietHoursEnd: '06:15', quietHoursTimezone: 'America/New_York', criticalOverride: false }).quietHours, { enabled: true, start: '21:30', end: '06:15', timezone: 'America/New_York' });
+  assert.equal(normalizeNotificationPreferences({ criticalHazardsOverrideQuietHours: false }).criticalHazardOverride, false);
   assert.equal(normalizeNotificationPreferences({ quietHours: { enabled: true, start: '21:30', end: '06:15', timezone: 'America/Chicago' } }), null);
   assert.equal(normalizeNotificationPreferences({ quietHours: { enabled: true, start: '9:00', end: '06:15', timezone: 'America/New_York' } }), null);
 });

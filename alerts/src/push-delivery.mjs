@@ -2,6 +2,7 @@ import { createVapidAuthorization } from './vapid.mjs';
 import { encryptWebPushPayload } from './webpush-encryption.mjs';
 import { TEST_NOTIFICATION_URL } from './push-destinations.mjs';
 import { validateEventPreferences } from './push-validation.mjs';
+import { notificationSuppression } from './notification-preferences.mjs';
 
 const RETRY_SECONDS = [60, 300, 1800, 7200, 43200];
 const hex = bytes => Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
@@ -22,12 +23,14 @@ export async function enqueuePushTransition(db, event, now) {
   const devices = await db.prepare('SELECT id,event_prefs_json FROM push_devices WHERE enabled=1').all();
   for (const device of devices.results || []) {
     let prefs;
-    try { prefs = JSON.parse(device.event_prefs_json); } catch (_) { continue; }
+    try { prefs = validateEventPreferences(JSON.parse(device.event_prefs_json)); } catch (_) { prefs = null; }
+    if (!prefs) continue;
     const preference = { start: 'starts', end: 'ends', change: 'changes' }[event.kind];
     if (!preference || prefs?.[preference] !== true) continue;
+    if (notificationSuppression(prefs, { epochSeconds: now, criticalHazard: event.criticalHazard === true }).suppressed) continue;
     const id = await deliveryId(device.id, event);
     const eventId = await hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${event.eventKey}\0${event.fingerprint || ''}`))));
-    const message = { application: 'SacoCast', eventId, kind: event.kind, title: event.title, body: event.body, url: event.url, silent: !soundPreference(prefs) };
+    const message = { application: 'SacoCast', eventId, kind: event.kind, title: event.title, body: event.body, url: event.url, criticalHazard: event.criticalHazard === true, silent: !soundPreference(prefs) };
     await db.prepare("INSERT OR IGNORE INTO push_delivery_queue(id,device_id,event_key,transition_kind,event_fingerprint,payload_json,status,attempts,next_attempt_at,created_at) VALUES(?,?,?,?,?,?,'pending',0,?,?)")
       .bind(id, device.id, event.eventKey, event.kind, event.fingerprint || null, JSON.stringify(message), now, now).run();
   }
@@ -85,14 +88,21 @@ export async function deliverQueuedPush(env, now = Math.floor(Date.now() / 1000)
   let sent = 0, attempted = 0, expired = 0;
   for (const row of rows.results || []) {
     let prefs;
-    try { prefs = JSON.parse(row.event_prefs_json); } catch (_) { prefs = {}; }
+    try { prefs = validateEventPreferences(JSON.parse(row.event_prefs_json)); } catch (_) { prefs = null; }
     const preference = { start: 'starts', end: 'ends', change: 'changes' }[row.transition_kind];
-    if (!preference || prefs?.[preference] !== true) {
+    if (!prefs || !preference || prefs[preference] !== true) {
       await env.DB.prepare("UPDATE push_delivery_queue SET status='cancelled',last_error='preference disabled' WHERE id=? AND status='pending'").bind(row.id).run();
       continue;
     }
+    let message;
     try {
-      const message = JSON.parse(row.payload_json);
+      message = JSON.parse(row.payload_json);
+      if (notificationSuppression(prefs, { epochSeconds: now, criticalHazard: message.criticalHazard === true }).suppressed) {
+        // Keep the outbox row retryable. Quiet hours are a delivery window,
+        // not a permanent cancellation, and a later run must deliver it.
+        await env.DB.prepare("UPDATE push_delivery_queue SET next_attempt_at=?,last_error='quiet hours' WHERE id=? AND status='pending'").bind(now + 300, row.id).run();
+        continue;
+      }
       row.payload_json = JSON.stringify(withSoundPreference(message, soundPreference(prefs)));
     } catch (_) {
       // Keep the existing bounded retry behavior for malformed queue payloads.
@@ -114,6 +124,10 @@ export async function deliverQueuedPush(env, now = Math.floor(Date.now() / 1000)
 
 /** Direct best-effort custom-threshold delivery. Failed sends leave threshold state unchanged so the next scheduled check can retry. */
 export async function sendThresholdPush(env, device, message, now = Math.floor(Date.now() / 1000)) {
+  let preferences;
+  try { preferences = validateEventPreferences(JSON.parse(device.event_prefs_json || '{}')); } catch (_) { preferences = null; }
+  const suppression = notificationSuppression(preferences, { epochSeconds: now, criticalHazard: message.criticalHazard === true });
+  if (suppression.suppressed) return { sent: false, expired: false, suppressed: true, reason: suppression.reason };
   const eventId = hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('threshold\0' + device.id + '\0' + message.metric))));
   const payload = {
     application: 'SacoCast',
@@ -122,6 +136,7 @@ export async function sendThresholdPush(env, device, message, now = Math.floor(D
     title: message.title,
     body: message.body,
     url: message.url,
+    criticalHazard: message.criticalHazard === true,
     silent: !soundPreference(device.event_prefs_json),
   };
   const response = await sendPush(device.endpoint, { p256dh: device.p256dh, auth: device.auth }, payload, env, now);

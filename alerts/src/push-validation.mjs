@@ -1,4 +1,6 @@
 /** Validation of browser Web Push subscription payloads before any D1 write. */
+import { normalizeNotificationPreferences } from './notification-preferences.mjs';
+
 const PUSH_HOSTS = new Set(['fcm.googleapis.com', 'updates.push.services.mozilla.com', 'web.push.apple.com']);
 // Never resolve or fetch user-supplied URLs outside approved push-service hosts.
 
@@ -23,12 +25,5 @@ export function validatePushSubscription(payload) {
 
 /** Explicitly allow only known event preferences. Missing keys use new-user defaults. */
 export function validateEventPreferences(value) {
-  if (value == null) return { starts: true, ends: true, changes: true, sound: true };
-  if (typeof value !== 'object' || Array.isArray(value)) return null;
-  const result = {};
-  for (const key of ['starts', 'ends', 'changes', 'sound']) {
-    if (value[key] !== undefined && typeof value[key] !== 'boolean') return null;
-    result[key] = value[key] === undefined ? true : value[key];
-  }
-  return result;
+  return normalizeNotificationPreferences(value);
 }

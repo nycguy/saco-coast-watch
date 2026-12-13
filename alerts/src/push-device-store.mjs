@@ -12,8 +12,8 @@ export async function registerDevice(db, subscriptionData, preferenceData, now, 
   if (typeof credential !== 'object' || !credential) return null;
   const { id, tokenHash } = credential;
   if (!validCredential(id, tokenHash)) return null;
-  const result = await db.prepare('INSERT INTO push_devices(id,endpoint,p256dh,auth,token_hash,event_prefs_json,enabled,created_at,updated_at) VALUES(?,?,?,?,?,?,1,?,?) ON CONFLICT(endpoint) DO NOTHING')
-    .bind(id, subscription.endpoint, subscription.p256dh, subscription.auth, tokenHash, JSON.stringify(preferences), now, now).run();
+  const result = await db.prepare('INSERT INTO push_devices(id,endpoint,p256dh,auth,token_hash,event_prefs_json,quiet_hours_enabled,quiet_hours_start,quiet_hours_end,quiet_hours_timezone,critical_hazard_override,enabled,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,1,?,?) ON CONFLICT(endpoint) DO NOTHING')
+    .bind(id, subscription.endpoint, subscription.p256dh, subscription.auth, tokenHash, JSON.stringify(preferences), preferences.quietHours.enabled ? 1 : 0, preferences.quietHours.start, preferences.quietHours.end, preferences.quietHours.timezone, preferences.criticalHazardOverride ? 1 : 0, now, now).run();
   if (result.meta?.changes !== 1) return { conflict: true };
   return { id, preferences };
 }
@@ -21,16 +21,32 @@ export async function registerDevice(db, subscriptionData, preferenceData, now, 
 export async function setDevicePreferences(db, id, tokenHash, preferencesData, now) {
   const preferences = validateEventPreferences(preferencesData);
   if (!preferences || !Number.isSafeInteger(now) || !validCredential(id, tokenHash)) return false;
-  const result = await db.prepare('UPDATE push_devices SET event_prefs_json=?,updated_at=? WHERE id=? AND token_hash=? AND enabled=1')
-    .bind(JSON.stringify(preferences), now, id, tokenHash).run();
+  const result = await db.prepare('UPDATE push_devices SET event_prefs_json=?,quiet_hours_enabled=?,quiet_hours_start=?,quiet_hours_end=?,quiet_hours_timezone=?,critical_hazard_override=?,updated_at=? WHERE id=? AND token_hash=? AND enabled=1')
+    .bind(JSON.stringify(preferences), preferences.quietHours.enabled ? 1 : 0, preferences.quietHours.start, preferences.quietHours.end, preferences.quietHours.timezone, preferences.criticalHazardOverride ? 1 : 0, now, id, tokenHash).run();
   return result.meta?.changes === 1;
 }
 
 export async function getDevicePreferences(db, id, tokenHash) {
   if (!validCredential(id, tokenHash)) return null;
-  const row = await db.prepare('SELECT event_prefs_json FROM push_devices WHERE id=? AND token_hash=? AND enabled=1').bind(id, tokenHash).first();
+  const row = await db.prepare('SELECT event_prefs_json,quiet_hours_enabled,quiet_hours_start,quiet_hours_end,quiet_hours_timezone,critical_hazard_override FROM push_devices WHERE id=? AND token_hash=? AND enabled=1').bind(id, tokenHash).first();
   if (!row) return null;
-  try { return validateEventPreferences(JSON.parse(row.event_prefs_json)); }
+  try {
+    const legacy = validateEventPreferences(JSON.parse(row.event_prefs_json));
+    if (!legacy) return null;
+    // Typed columns are the migration-backed source for the new contract;
+    // absent columns in a pre-migration test double retain JSON/default behavior.
+    return validateEventPreferences({
+      ...legacy,
+      quietHours: {
+        ...legacy.quietHours,
+        ...(row.quiet_hours_enabled === undefined ? {} : { enabled: row.quiet_hours_enabled === 1 }),
+        ...(row.quiet_hours_start === undefined ? {} : { start: row.quiet_hours_start }),
+        ...(row.quiet_hours_end === undefined ? {} : { end: row.quiet_hours_end }),
+        ...(row.quiet_hours_timezone === undefined ? {} : { timezone: row.quiet_hours_timezone }),
+      },
+      ...(row.critical_hazard_override === undefined ? {} : { criticalHazardOverride: row.critical_hazard_override === 1 }),
+    });
+  }
   catch (_) { return null; }
 }
 

@@ -19,9 +19,10 @@ test('rejects unsafe or malformed endpoints and keys', () => {
   assert.equal(validatePushSubscription(null), null);
 });
 test('defaults new event preferences on, permits explicit opt out', () => {
-  assert.deepEqual(validateEventPreferences(null), { starts: true, ends: true, changes: true, sound: true });
-  assert.deepEqual(validateEventPreferences({ ends: false }), { starts: true, ends: false, changes: true, sound: true });
-  assert.deepEqual(validateEventPreferences({ sound: false }), { starts: true, ends: true, changes: true, sound: false });
+  const defaults = { quietHours: { enabled: false, start: '22:00', end: '07:00', timezone: 'America/New_York' }, criticalHazardOverride: true };
+  assert.deepEqual(validateEventPreferences(null), { starts: true, ends: true, changes: true, sound: true, ...defaults });
+  assert.deepEqual(validateEventPreferences({ ends: false }), { starts: true, ends: false, changes: true, sound: true, ...defaults });
+  assert.deepEqual(validateEventPreferences({ sound: false }), { starts: true, ends: true, changes: true, sound: false, ...defaults });
   assert.equal(validateEventPreferences({ starts: 'false' }), null);
   assert.equal(validateEventPreferences({ sound: 'false' }), null);
   assert.equal(validateEventPreferences([]), null);

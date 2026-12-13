@@ -4,6 +4,8 @@ import { decideAlert } from './threshold-state.mjs';
 import { thresholdNotificationUrl } from './push-destinations.mjs';
 import { formatEastern } from '../../time-format.mjs';
 import { measurementEligibility } from './notification-contract.mjs';
+import { notificationSuppression } from './notification-preferences.mjs';
+import { validateEventPreferences } from './push-validation.mjs';
 
 const SPEC_BY_ID = new Map(THRESHOLD_SPECS.map(spec => [spec.id, spec]));
 function normalizedMeasurement(measurements, metric) {
@@ -35,6 +37,9 @@ export async function evaluatePushThresholds(env, measurements, now = Math.floor
     let preferences;
     try { preferences = normalizeThresholdPreferences(JSON.parse(device.prefs_json)); } catch (_) { continue; }
     if (!preferences?.channels.push) continue;
+    let eventPreferences;
+    try { eventPreferences = validateEventPreferences(JSON.parse(device.event_prefs_json || '{}')); } catch (_) { eventPreferences = null; }
+    if (!eventPreferences) continue;
     for (const [metric, requested] of Object.entries(preferences.metrics)) {
       if (!requested.enabled) continue;
       const spec = SPEC_BY_ID.get(metric), reading = normalizedMeasurement(measurements, metric);
@@ -48,6 +53,12 @@ export async function evaluatePushThresholds(env, measurements, now = Math.floor
         continue;
       }
       if (result.attempted >= 24) return result;
+      const criticalHazard = reading.criticalHazard === true;
+      const suppression = notificationSuppression(eventPreferences, { epochSeconds: now, criticalHazard });
+      if (suppression.suppressed) {
+        result.suppressed = (result.suppressed || 0) + 1;
+        continue;
+      }
       const body = formatThresholdPushBody(spec, reading, requested.threshold);
       result.attempted++;
       try {
@@ -56,8 +67,10 @@ export async function evaluatePushThresholds(env, measurements, now = Math.floor
           title: `SacoCast threshold reached: ${spec.label}`,
           body,
           url: thresholdNotificationUrl(metric),
+          criticalHazard,
         }, now);
         if (delivery.expired) { result.expired++; continue; }
+        if (delivery.suppressed) { result.suppressed = (result.suppressed || 0) + 1; continue; }
         if (delivery.sent) {
           await saveState(env.DB, device.id, metric, decision);
           result.sent++;

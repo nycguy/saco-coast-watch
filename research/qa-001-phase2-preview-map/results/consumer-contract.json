@@ -1,0 +1,51 @@
+{
+  "accept_only_when": [
+    "case source_sha equals the immutable candidate source SHA",
+    "case candidate_id and built publication manifest hash equal the recorded inputs",
+    "route is loopback local evidence and all non-loopback requests were intercepted or denied",
+    "required candidate assets have status 200 and hashes equal source-manifest values",
+    "production_eligible is false and hosted_https_verified, physical_device_verified, notify004_accepted are false"
+  ],
+  "consumer_actions": {
+    "map_all_success": "retain as synthetic rendering control; not a real basemap acceptance",
+    "map_bounded_delay": "retain bounded-response timing evidence; do not infer production timeout behavior",
+    "map_partial_mixed_corrupt_all_fail": "retain fallback visibility, local-layer and camera-link behavior",
+    "map_recovery_retry": "open defect for follow-up; do not classify fallback recovery as passed",
+    "negative_route_cases": "retain as gate evidence against server confusion, stale marker, missing asset, redirect and error acceptance",
+    "positive_candidate_route": "eligible for local reproduction of candidate identity only"
+  },
+  "contract_id": "qa001-notify004-phase2-preview-map-consumer-v1",
+  "inputs": {
+    "candidate_id": "sacocast-campaign8-cf21942f60d7",
+    "fixture_manifest_sha256": "dc967e2f66de20b701a2733a7fa1a99c67de363ce98d141a6460f57911764d3d",
+    "publication_manifest_sha256": "e0616720b7f495e8f9c33c772e72a62bfa20f17f37cfe12dd4938a2b89414fa3",
+    "rights": "synthetic_tiles_only; public repository candidate inputs remain research-only",
+    "source_sha": "cf21942f60d77042335eb0349344a00fa69c8bff"
+  },
+  "non_claims": [
+    "No hosted HTTPS verification",
+    "No physical Safari, iPhone, Home Screen or VoiceOver verification",
+    "No notification permission, subscription, delivery or NOTIFY-004 acceptance",
+    "No production deployment, Worker/D1 change or real tile availability claim",
+    "No scientific, geographic or hazard inference from synthetic pixels"
+  ],
+  "observed_case_count": 19,
+  "observed_outcomes": {
+    "fail": 0,
+    "pass": 0
+  },
+  "producer": "qa-001-notify-004-phase2-work",
+  "reject_when": [
+    "marker, manifest, root, asset status, asset bytes or asset hash differs from the expected candidate",
+    "a route redirects to another root or returns non-HTML/error content",
+    "a test uses a live tile/provider route, hosted preview, physical device, real subscription or notification",
+    "synthetic map pixels are interpreted as geography, imagery, hazard, bathymetry or operational evidence",
+    "recovery_retry remains classified as a failure because the fallback stays visible after tile recovery"
+  ],
+  "schema_version": 1,
+  "status": "blocked_by_required_browser_runtime",
+  "validation": {
+    "failures": [],
+    "status": "passed"
+  }
+}

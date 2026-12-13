@@ -1,0 +1,13 @@
+git clone --branch research/coastal-platform-release-qualification --single-branch https://github.com/nycguy/saco-coast-watch.git <repo>
+git fetch origin cf21942f60d77042335eb0349344a00fa69c8bff 0ca8f7f2570a46534b0543b78fd526d8b0b04b12
+python3 scripts/build_campaign8_candidate.py --output <candidate> --offline --commit cf21942f60d77042335eb0349344a00fa69c8bff --branch implementation/coastal-platform-campaign-8
+python3 scripts/build_validation_artifact.py <legacy-validation>
+python3 scripts/verify_site_artifact.py <legacy-validation>
+python3 scripts/qualify_campaign8_release.py <candidate>
+python3 /workspace/scratch/4666f5c05804/sacocast/research/qa-001-phase2-preview-map/fixtures/generate_synthetic_tiles.py /workspace/scratch/4666f5c05804/phase2-work/synthetic-fixtures
+python3 -m playwright install chromium -> BLOCKED: pinned CDN returned HTTP 403; no browser substitution used
+HTTP legacy root: http://127.0.0.1:8765 -> /workspace/scratch/4666f5c05804/phase2-work/legacy-validation
+HTTP candidate root: http://127.0.0.1:8878 -> /workspace/scratch/4666f5c05804/phase2-work/candidate
+All external requests: intercepted and aborted or fulfilled with synthetic tile bytes; no live route, paid service, hosting, deployment, permission, subscription, or notification.
+Browser: {'engine': 'chromium', 'browser': 'Playwright-managed Chromium', 'playwright_version': 'installed', 'status': 'BLOCKED', 'error': "managed Playwright Chromium unavailable: Error: BrowserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     playwright install                                     ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝", 'secure_context': 'not observed because browser did not launch'}
+Case count: 19

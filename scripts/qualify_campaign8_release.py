@@ -62,6 +62,14 @@ def qualify(root: Path, review_url: str | None = None) -> dict:
     gis_manifest = candidate.get("gis_manifest") or {}
     if gis_manifest.get("artifact_count") != 27 or gis_manifest.get("total_bytes") != 25445058 or gis_manifest.get("status") != "verified_compact_research_derivatives": failures.append("GIS-005 compact manifest is not qualified")
     if publication.get("campaign") != "VIII": failures.append("publication manifest is not marked Campaign VIII")
+    web_manifest = root / "manifest.webmanifest"
+    if web_manifest.is_file():
+        try:
+            identity = json.loads(web_manifest.read_text(encoding="utf-8"))
+            if identity.get("name") != "SacoCast Coastal Intelligence · Campaign VIII Review":
+                failures.append("Campaign VIII web manifest name is not the candidate identity")
+        except (OSError, json.JSONDecodeError):
+            failures.append("Campaign VIII web manifest is not valid JSON")
     if review_url is not None and not review_url.startswith("https://"): failures.append("review URL is not HTTPS")
     integration = root / "data/research/sci-002/sci-002-integration.json"
     if integration.is_file():

@@ -54,6 +54,12 @@ def ensure_clean_source_tree() -> None:
 
 def build_candidate(output: Path, *, offline: bool, commit: str | None = None, branch: str | None = None) -> dict:
     manifest = build(output, offline=offline)
+    # Campaign VIII owns the candidate branding, while the shared platform
+    # manifest remains the historical Campaign VII platform artifact.
+    web_manifest_path = output / "manifest.webmanifest"
+    web_manifest = json.loads(web_manifest_path.read_text(encoding="utf-8"))
+    web_manifest["name"] = "SacoCast Coastal Intelligence · Campaign VIII Review"
+    web_manifest_path.write_text(json.dumps(web_manifest, indent=2) + "\n", encoding="utf-8")
     source_commit = commit or git_value("rev-parse", "HEAD", fallback="unresolved")
     source_branch = branch or git_value("branch", "--show-current", fallback="unresolved")
     candidate = {

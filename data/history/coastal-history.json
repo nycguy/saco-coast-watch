@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-14T07:00:19Z",
+  "generated_at": "2026-12-14T07:15:21Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "station": "8418150",
   "thresholds_ft_mllw": {
@@ -478462,7 +478462,7 @@
       }
     },
     {
-      "snapshot_at": "2026-12-14T07:00:19Z",
+      "snapshot_at": "2026-12-14T07:15:21Z",
       "snapshot_kind": "realtime",
       "provenance": {
         "forecast": "live_noaa_ofs_capture",
@@ -478480,12 +478480,12 @@
           "forecast": null,
           "predictions": null
         },
-        "latest_observed_ft": 8.69,
-        "latest_observed_at": "2026-12-14T06:54:00Z",
+        "latest_observed_ft": 8.7,
+        "latest_observed_at": "2026-12-14T07:06:00Z",
         "observed_24h_max_ft": 9.61,
         "observed_24h_max_time": "2026-12-13T18:30:00Z",
-        "residual_current_ft": 0.55,
-        "residual_current_at": "2026-12-14T06:54:00Z",
+        "residual_current_ft": 0.53,
+        "residual_current_at": "2026-12-14T07:06:00Z",
         "residual_24h_max_ft": 0.83,
         "residual_24h_max_time": "2026-12-14T03:54:00Z",
         "forecast_peak_24h_ft": 9.64,
@@ -478559,26 +478559,45 @@
       },
       "hazards": {
         "schema_version": 1,
-        "generated_at": "2026-12-14T07:00:19.648967Z",
+        "generated_at": "2026-12-14T07:15:21.211543Z",
         "location": {
           "name": "Saco Bay coastal reference",
           "lat": 43.472,
           "lon": -70.385
         },
-        "active_modes": [],
+        "active_modes": [
+          {
+            "code": "marine_hazard",
+            "label": "Marine Hazard",
+            "basis": [
+              "NWS marine warning for coastal waters",
+              "NWS Storm Warning"
+            ],
+            "impact_rank": 3
+          },
+          {
+            "code": "high_wind",
+            "label": "High Wind",
+            "basis": [
+              "NWS land-wind guidance or land-wind alert",
+              "NWS Wind Advisory"
+            ],
+            "impact_rank": 1
+          }
+        ],
         "severity": {
-          "rank": 0,
-          "level": "green",
-          "label": "Routine"
+          "rank": 3,
+          "level": "red",
+          "label": "High Impact"
         },
         "event_state": {
-          "phase": "Routine",
-          "show_focus": false,
-          "primary_display": "Routine Coastal Conditions",
+          "phase": "Approaching",
+          "show_focus": true,
+          "primary_display": "Marine Hazard",
           "impact": {
-            "rank": 0,
-            "level": "green",
-            "label": "Routine"
+            "rank": 3,
+            "level": "red",
+            "label": "High Impact"
           },
           "recent_impact": {
             "rank": 0,
@@ -478586,53 +478605,70 @@
             "label": "Routine"
           },
           "event_identity": null,
-          "active_hazards": [],
-          "official_alerts": [
+          "active_hazards": [
             {
-              "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6ef43ac97915ed1bd6d91eb28824386460a653e0.002.1",
-              "event": "Storm Watch",
-              "severity": "Severe",
-              "certainty": "Possible",
-              "urgency": "Future",
-              "sent": "2026-12-13T18:13:00-05:00",
-              "effective": "2026-12-13T18:13:00-05:00",
-              "onset": "2026-12-14T21:00:00-05:00",
-              "expires": "2026-12-14T08:15:00-05:00",
-              "ends": "2026-12-15T09:00:00-05:00",
-              "headline": "Storm Watch issued December 13 at 6:13PM EST until December 15 at 9:00AM EST by NWS Gray ME",
-              "area": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM; Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM; Waters from Stonington ME to Port Clyde ME from 25 to 60 NM; Waters from Port Clyde ME to Cape Elizabeth ME from 25 to 60 NM; Waters from Cape Elizabeth ME to Merrimack River MA from 25 to 60 NM",
-              "message_type": "Update",
-              "references": [
-                {
-                  "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.af6dd56ba36f6c8abd6fc2bc3d06059fbd0457bd.003.1",
-                  "identifier": "urn:oid:2.49.0.1.840.0.af6dd56ba36f6c8abd6fc2bc3d06059fbd0457bd.003.1",
-                  "sender": "w-nws.webmaster@noaa.gov",
-                  "sent": "2026-12-13T14:00:00-05:00"
-                }
-              ]
+              "code": "marine_hazard",
+              "label": "Marine Hazard",
+              "basis": [
+                "NWS marine warning for coastal waters",
+                "NWS Storm Warning"
+              ],
+              "impact_rank": 3
             },
             {
-              "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6ef43ac97915ed1bd6d91eb28824386460a653e0.002.1",
-              "event": "Storm Watch",
+              "code": "high_wind",
+              "label": "High Wind",
+              "basis": [
+                "NWS land-wind guidance or land-wind alert",
+                "NWS Wind Advisory"
+              ],
+              "impact_rank": 1
+            }
+          ],
+          "official_alerts": [
+            {
+              "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b49848fd70f3b96cb17a2e6ac3575c41e4409550.002.2",
+              "event": "Storm Warning",
               "severity": "Severe",
-              "urgency": "Future",
-              "certainty": "Possible",
-              "headline": "Storm Watch issued December 13 at 6:13PM EST until December 15 at 9:00AM EST by NWS Gray ME",
-              "onset": "2026-12-14T21:00:00-05:00",
-              "ends": "2026-12-15T09:00:00-05:00",
-              "expires": "2026-12-14T08:15:00-05:00",
-              "area": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM; Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM; Waters from Stonington ME to Port Clyde ME from 25 to 60 NM; Waters from Port Clyde ME to Cape Elizabeth ME from 25 to 60 NM; Waters from Cape Elizabeth ME to Merrimack River MA from 25 to 60 NM",
-              "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6ef43ac97915ed1bd6d91eb28824386460a653e0.002.1"
+              "certainty": "Observed",
+              "urgency": "Immediate",
+              "sent": "2026-12-14T02:15:00-05:00",
+              "effective": "2026-12-14T02:15:00-05:00",
+              "onset": "2026-12-14T23:00:00-05:00",
+              "expires": "2026-12-14T16:15:00-05:00",
+              "ends": "2026-12-15T07:00:00-05:00",
+              "headline": "Storm Warning issued December 14 at 2:15AM EST until December 15 at 7:00AM EST by NWS Gray ME",
+              "area": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Penobscot Bay; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM; Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM; Waters from Stonington ME to Port Clyde ME from 25 to 60 NM; Waters from Port Clyde ME to Cape Elizabeth ME from 25 to 60 NM; Waters from Cape Elizabeth ME to Merrimack River MA from 25 to 60 NM",
+              "message_type": "Alert",
+              "references": []
+            },
+            {
+              "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b49848fd70f3b96cb17a2e6ac3575c41e4409550.002.2",
+              "event": "Storm Warning",
+              "severity": "Severe",
+              "urgency": "Immediate",
+              "certainty": "Observed",
+              "headline": "Storm Warning issued December 14 at 2:15AM EST until December 15 at 7:00AM EST by NWS Gray ME",
+              "onset": "2026-12-14T23:00:00-05:00",
+              "ends": "2026-12-15T07:00:00-05:00",
+              "expires": "2026-12-14T16:15:00-05:00",
+              "area": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Penobscot Bay; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM; Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM; Waters from Stonington ME to Port Clyde ME from 25 to 60 NM; Waters from Port Clyde ME to Cape Elizabeth ME from 25 to 60 NM; Waters from Cape Elizabeth ME to Merrimack River MA from 25 to 60 NM",
+              "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b49848fd70f3b96cb17a2e6ac3575c41e4409550.002.2"
             }
           ],
           "recent_impacts": [],
-          "reasons": [],
-          "summary": "No meaningful active or near-term adaptive hazard is detected.",
+          "reasons": [
+            "NWS marine warning for coastal waters",
+            "NWS Storm Warning",
+            "NWS land-wind guidance or land-wind alert",
+            "NWS Wind Advisory"
+          ],
+          "summary": "Marine Hazard is approaching with high impact local impact potential.",
           "event_timing": {
             "peak_at": "2026-12-14T19:12:00Z",
             "window_start": null,
             "window_end": null,
-            "hours_until_peak": 12.2,
+            "hours_until_peak": 11.9,
             "basis": "NOAA OFS modeled total-water peak"
           },
           "coastal_impact": {
@@ -478897,7 +478933,7 @@
                 }
               ]
             },
-            "hours_until_peak": 0.2,
+            "hours_until_peak": -0.0,
             "data_coverage": {
               "available": 4,
               "assessed": 5,
@@ -478991,20 +479027,34 @@
             }
           }
         },
-        "alerts": [],
+        "alerts": [
+          {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.94cff5af794a9e8da0a2d07363cd2281017a0aae.002.1",
+            "event": "Wind Advisory",
+            "severity": "Moderate",
+            "urgency": "Expected",
+            "certainty": "Likely",
+            "headline": "Wind Advisory issued December 14 at 2:09AM EST until December 15 at 7:00AM EST by NWS Gray ME",
+            "onset": "2026-12-14T23:00:00-05:00",
+            "ends": "2026-12-15T07:00:00-05:00",
+            "expires": "2026-12-14T14:15:00-05:00",
+            "area": "Interior York; Central Interior Cumberland; Androscoggin; Kennebec; Interior Waldo; Coastal York; Coastal Cumberland; Coastal Rockingham",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.94cff5af794a9e8da0a2d07363cd2281017a0aae.002.1"
+          }
+        ],
         "marine_alerts": [
           {
-            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6ef43ac97915ed1bd6d91eb28824386460a653e0.002.1",
-            "event": "Storm Watch",
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b49848fd70f3b96cb17a2e6ac3575c41e4409550.002.2",
+            "event": "Storm Warning",
             "severity": "Severe",
-            "urgency": "Future",
-            "certainty": "Possible",
-            "headline": "Storm Watch issued December 13 at 6:13PM EST until December 15 at 9:00AM EST by NWS Gray ME",
-            "onset": "2026-12-14T21:00:00-05:00",
-            "ends": "2026-12-15T09:00:00-05:00",
-            "expires": "2026-12-14T08:15:00-05:00",
-            "area": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM; Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM; Waters from Stonington ME to Port Clyde ME from 25 to 60 NM; Waters from Port Clyde ME to Cape Elizabeth ME from 25 to 60 NM; Waters from Cape Elizabeth ME to Merrimack River MA from 25 to 60 NM",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6ef43ac97915ed1bd6d91eb28824386460a653e0.002.1"
+            "urgency": "Immediate",
+            "certainty": "Observed",
+            "headline": "Storm Warning issued December 14 at 2:15AM EST until December 15 at 7:00AM EST by NWS Gray ME",
+            "onset": "2026-12-14T23:00:00-05:00",
+            "ends": "2026-12-15T07:00:00-05:00",
+            "expires": "2026-12-14T16:15:00-05:00",
+            "area": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Penobscot Bay; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM; Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM; Waters from Stonington ME to Port Clyde ME from 25 to 60 NM; Waters from Port Clyde ME to Cape Elizabeth ME from 25 to 60 NM; Waters from Cape Elizabeth ME to Merrimack River MA from 25 to 60 NM",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b49848fd70f3b96cb17a2e6ac3575c41e4409550.002.2"
           }
         ],
         "surf": {
@@ -479026,7 +479076,7 @@
           "precip_transition_24h": "Rain"
         },
         "rain": {
-          "qpf_24h_in": 0.3,
+          "qpf_24h_in": 0.32,
           "qpf_72h_in": 0.69
         },
         "wind": {
@@ -479981,7 +480031,7 @@
       "marine": {
         "stations": {
           "44007": {
-            "observed_at": "2026-12-14T06:30:00Z",
+            "observed_at": "2026-12-14T06:40:00Z",
             "speed_mph": 22.4,
             "gust_mph": 26.8,
             "direction_deg": 190,
@@ -480030,37 +480080,30 @@
       },
       "alerts": [
         {
-          "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6ef43ac97915ed1bd6d91eb28824386460a653e0.002.1",
-          "event": "Storm Watch",
+          "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b49848fd70f3b96cb17a2e6ac3575c41e4409550.002.2",
+          "event": "Storm Warning",
           "severity": "Severe",
-          "certainty": "Possible",
-          "urgency": "Future",
-          "sent": "2026-12-13T18:13:00-05:00",
-          "effective": "2026-12-13T18:13:00-05:00",
-          "onset": "2026-12-14T21:00:00-05:00",
-          "expires": "2026-12-14T08:15:00-05:00",
-          "ends": "2026-12-15T09:00:00-05:00",
-          "headline": "Storm Watch issued December 13 at 6:13PM EST until December 15 at 9:00AM EST by NWS Gray ME",
-          "area": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM; Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM; Waters from Stonington ME to Port Clyde ME from 25 to 60 NM; Waters from Port Clyde ME to Cape Elizabeth ME from 25 to 60 NM; Waters from Cape Elizabeth ME to Merrimack River MA from 25 to 60 NM",
-          "message_type": "Update",
-          "references": [
-            {
-              "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.af6dd56ba36f6c8abd6fc2bc3d06059fbd0457bd.003.1",
-              "identifier": "urn:oid:2.49.0.1.840.0.af6dd56ba36f6c8abd6fc2bc3d06059fbd0457bd.003.1",
-              "sender": "w-nws.webmaster@noaa.gov",
-              "sent": "2026-12-13T14:00:00-05:00"
-            }
-          ]
+          "certainty": "Observed",
+          "urgency": "Immediate",
+          "sent": "2026-12-14T02:15:00-05:00",
+          "effective": "2026-12-14T02:15:00-05:00",
+          "onset": "2026-12-14T23:00:00-05:00",
+          "expires": "2026-12-14T16:15:00-05:00",
+          "ends": "2026-12-15T07:00:00-05:00",
+          "headline": "Storm Warning issued December 14 at 2:15AM EST until December 15 at 7:00AM EST by NWS Gray ME",
+          "area": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Penobscot Bay; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM; Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM; Waters from Stonington ME to Port Clyde ME from 25 to 60 NM; Waters from Port Clyde ME to Cape Elizabeth ME from 25 to 60 NM; Waters from Cape Elizabeth ME to Merrimack River MA from 25 to 60 NM",
+          "message_type": "Alert",
+          "references": []
         }
       ],
       "event_state": {
-        "phase": "Routine",
-        "show_focus": false,
-        "primary_display": "Routine Coastal Conditions",
+        "phase": "Approaching",
+        "show_focus": true,
+        "primary_display": "Marine Hazard",
         "impact": {
-          "rank": 0,
-          "level": "green",
-          "label": "Routine"
+          "rank": 3,
+          "level": "red",
+          "label": "High Impact"
         },
         "recent_impact": {
           "rank": 0,
@@ -480068,53 +480111,70 @@
           "label": "Routine"
         },
         "event_identity": null,
-        "active_hazards": [],
-        "official_alerts": [
+        "active_hazards": [
           {
-            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6ef43ac97915ed1bd6d91eb28824386460a653e0.002.1",
-            "event": "Storm Watch",
-            "severity": "Severe",
-            "certainty": "Possible",
-            "urgency": "Future",
-            "sent": "2026-12-13T18:13:00-05:00",
-            "effective": "2026-12-13T18:13:00-05:00",
-            "onset": "2026-12-14T21:00:00-05:00",
-            "expires": "2026-12-14T08:15:00-05:00",
-            "ends": "2026-12-15T09:00:00-05:00",
-            "headline": "Storm Watch issued December 13 at 6:13PM EST until December 15 at 9:00AM EST by NWS Gray ME",
-            "area": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM; Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM; Waters from Stonington ME to Port Clyde ME from 25 to 60 NM; Waters from Port Clyde ME to Cape Elizabeth ME from 25 to 60 NM; Waters from Cape Elizabeth ME to Merrimack River MA from 25 to 60 NM",
-            "message_type": "Update",
-            "references": [
-              {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.af6dd56ba36f6c8abd6fc2bc3d06059fbd0457bd.003.1",
-                "identifier": "urn:oid:2.49.0.1.840.0.af6dd56ba36f6c8abd6fc2bc3d06059fbd0457bd.003.1",
-                "sender": "w-nws.webmaster@noaa.gov",
-                "sent": "2026-12-13T14:00:00-05:00"
-              }
-            ]
+            "code": "marine_hazard",
+            "label": "Marine Hazard",
+            "basis": [
+              "NWS marine warning for coastal waters",
+              "NWS Storm Warning"
+            ],
+            "impact_rank": 3
           },
           {
-            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6ef43ac97915ed1bd6d91eb28824386460a653e0.002.1",
-            "event": "Storm Watch",
+            "code": "high_wind",
+            "label": "High Wind",
+            "basis": [
+              "NWS land-wind guidance or land-wind alert",
+              "NWS Wind Advisory"
+            ],
+            "impact_rank": 1
+          }
+        ],
+        "official_alerts": [
+          {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b49848fd70f3b96cb17a2e6ac3575c41e4409550.002.2",
+            "event": "Storm Warning",
             "severity": "Severe",
-            "urgency": "Future",
-            "certainty": "Possible",
-            "headline": "Storm Watch issued December 13 at 6:13PM EST until December 15 at 9:00AM EST by NWS Gray ME",
-            "onset": "2026-12-14T21:00:00-05:00",
-            "ends": "2026-12-15T09:00:00-05:00",
-            "expires": "2026-12-14T08:15:00-05:00",
-            "area": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM; Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM; Waters from Stonington ME to Port Clyde ME from 25 to 60 NM; Waters from Port Clyde ME to Cape Elizabeth ME from 25 to 60 NM; Waters from Cape Elizabeth ME to Merrimack River MA from 25 to 60 NM",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6ef43ac97915ed1bd6d91eb28824386460a653e0.002.1"
+            "certainty": "Observed",
+            "urgency": "Immediate",
+            "sent": "2026-12-14T02:15:00-05:00",
+            "effective": "2026-12-14T02:15:00-05:00",
+            "onset": "2026-12-14T23:00:00-05:00",
+            "expires": "2026-12-14T16:15:00-05:00",
+            "ends": "2026-12-15T07:00:00-05:00",
+            "headline": "Storm Warning issued December 14 at 2:15AM EST until December 15 at 7:00AM EST by NWS Gray ME",
+            "area": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Penobscot Bay; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM; Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM; Waters from Stonington ME to Port Clyde ME from 25 to 60 NM; Waters from Port Clyde ME to Cape Elizabeth ME from 25 to 60 NM; Waters from Cape Elizabeth ME to Merrimack River MA from 25 to 60 NM",
+            "message_type": "Alert",
+            "references": []
+          },
+          {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b49848fd70f3b96cb17a2e6ac3575c41e4409550.002.2",
+            "event": "Storm Warning",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "certainty": "Observed",
+            "headline": "Storm Warning issued December 14 at 2:15AM EST until December 15 at 7:00AM EST by NWS Gray ME",
+            "onset": "2026-12-14T23:00:00-05:00",
+            "ends": "2026-12-15T07:00:00-05:00",
+            "expires": "2026-12-14T16:15:00-05:00",
+            "area": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Penobscot Bay; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM; Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM; Waters from Stonington ME to Port Clyde ME from 25 to 60 NM; Waters from Port Clyde ME to Cape Elizabeth ME from 25 to 60 NM; Waters from Cape Elizabeth ME to Merrimack River MA from 25 to 60 NM",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b49848fd70f3b96cb17a2e6ac3575c41e4409550.002.2"
           }
         ],
         "recent_impacts": [],
-        "reasons": [],
-        "summary": "No meaningful active or near-term adaptive hazard is detected.",
+        "reasons": [
+          "NWS marine warning for coastal waters",
+          "NWS Storm Warning",
+          "NWS land-wind guidance or land-wind alert",
+          "NWS Wind Advisory"
+        ],
+        "summary": "Marine Hazard is approaching with high impact local impact potential.",
         "event_timing": {
           "peak_at": "2026-12-14T19:12:00Z",
           "window_start": null,
           "window_end": null,
-          "hours_until_peak": 12.2,
+          "hours_until_peak": 11.9,
           "basis": "NOAA OFS modeled total-water peak"
         },
         "coastal_impact": {
@@ -480379,7 +480439,7 @@
               }
             ]
           },
-          "hours_until_peak": 0.2,
+          "hours_until_peak": -0.0,
           "data_coverage": {
             "available": 4,
             "assessed": 5,
@@ -481983,6 +482043,22 @@
       "at": "2026-12-13T19:45:21Z",
       "source": "NWS snapshot comparison",
       "source_type": "official_alert"
+    },
+    {
+      "change_type": "issued",
+      "event": "Storm Warning",
+      "alert_id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b49848fd70f3b96cb17a2e6ac3575c41e4409550.002.2",
+      "at": "2026-12-14T02:15:00-05:00",
+      "source": "NWS snapshot comparison",
+      "source_type": "official_alert"
+    },
+    {
+      "change_type": "ended",
+      "event": "Storm Watch",
+      "alert_id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6ef43ac97915ed1bd6d91eb28824386460a653e0.002.1",
+      "at": "2026-12-14T07:15:21Z",
+      "source": "NWS snapshot comparison",
+      "source_type": "official_alert"
     }
   ],
   "event_events": [
@@ -482885,6 +482961,16 @@
       "to_impact": "Routine",
       "from_display": "High Wind",
       "to_display": "Routine Coastal Conditions"
+    },
+    {
+      "at": "2026-12-14T07:15:21Z",
+      "type": "event_state_transition",
+      "from_phase": "Routine",
+      "to_phase": "Approaching",
+      "from_impact": "Routine",
+      "to_impact": "High Impact",
+      "from_display": "Routine Coastal Conditions",
+      "to_display": "Marine Hazard"
     }
   ],
   "local_events": [
@@ -483979,7 +484065,7 @@
     }
   ],
   "source_health": {
-    "checked_at": "2026-12-14T07:00:19Z",
+    "checked_at": "2026-12-14T07:15:21Z",
     "feeds": [
       {
         "name": "Local news search",

@@ -1,0 +1,17 @@
+# INFRA-005-B-R2: Final synthetic safety closure
+
+**Authority:** Existing [INFRA-005 qualification](INFRA-005-ASSIGNMENT.md), only standard-library synthetic work. **Branch:** research/cloud-orchestration-qualification. **Baseline:** 7e9da38b9abe21fbf76455b76110083def5dca5f. **Status:** Registered, not dispatched. One verified, nonduplicative native Codex GPT-5.6 Luna High Standard-included turn only under controlled admission; separate regular GPT-6.2 High review.
+
+## R1 independent disposition
+
+R1 passed 15 offline tests; one mock successor was actually admitted and completed using the driver, and distinct Work failure/Codex continuation was demonstrated. The original evidence remained intact, the diff covered four authorized research files and main did not change. This is substantial partial acceptance of the synthetic behavior, not live qualification. Adversarial concerns below were found by independent source inspection, not executed in review. Retain the original INF-B01–15 meanings; R1 renamed several criteria and its authored labels are not accepted as a full pass.
+
+## Bounded work
+
+1. Canonicalize and deeply freeze policy with database-pinned authority on creation and reopen. Derive protected-resource and producer identities from trusted synthetic policy, not task labels; reject same protected branch aliases and changed authority on reopen.
+2. Bind independently supplied synthetic reconciliation evidence to the exact task, admission, attempt, resource and trusted producer. Prevent cross-admission reuse and self-supplied proofs. Never release unknown exclusion without anchored proof or exact authoritative terminal receipt.
+3. Require the registered review target, reviewed attempt, checkpoint and terminal receipt, independently assigned distinct producer identity and full review-decision digest. Reject target substitution and true same-producer assignment, not merely mistyped identity.
+4. Skip role-, resource- or otherwise ineligible candidates without blocking genuinely independent work, admit at most one eligible successor, and explicitly classify complete, blocked and waiting/unknown. Enforce task and global controls during acknowledgment and recovery, inherited dependency and expiry, and distinct recurring incidents with per-incident deduplication.
+5. Preserve v1 and R1 evidence. Run targeted negatives for these cases and restore version-aware historical replay, wrong-checkpoint and recovery-bound tests. Keep process-reopen versus injected interruption evidence distinct. Capture actual unittest stdout and stderr, exits, complete sanitized synthetic receipts, and an evidence-backed matrix keyed to original criteria. Demonstrate automatic mock successor admission, bypass of a blocked first candidate, and safe unknown reconciliation without duplicate. Publish one exact scoped checkpoint, then stop for review.
+
+Only write under research/infra-005-cloud-orchestration/. Nothing live: no provider adapters, API, network execution, authentication, secrets, cost, accounts, permissions, Actions/CI, schedules, preview, product or production. No future expansion absent a consequential demonstrated defect. C/D and unattended execution remain blocked.

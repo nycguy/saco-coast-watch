@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "assignment": "ENG-009-P5-A-R1",
+  "authority_commit": "a97f835035f7710e7a1af4d946fe69eac9f6d6d4",
+  "preflight_commit": "2e5212213916a195f89f0342f49cfc6a130589fd",
+  "engineering_baseline": "707725db3d1c33a699c494d648b2d7f606c38a6d",
+  "result_commit": "2eab51e4aa8508048d2698fb0411d7dda87c7672",
+  "original_immutable_product": "1f3e724c6da10d8b564c4f0a42bc6bf74a598b9a",
+  "scientific_source": "9cf8348035369f4a9499f7f269b07186f9601614",
+  "runtime": {
+    "model": "GPT-5.6 Luna High",
+    "usage": "Standard included only",
+    "playwright": "1.60.0",
+    "pillow": "11.3.0",
+    "chromium_revision": "1223",
+    "chromium_version": "148.0.7778.96",
+    "chromium_executable_sha256": "adc1c21ceed5c2a67184766376fe816ac03e556cc0ca3f782e8212235fe05c6f",
+    "browser_launched": false
+  },
+  "source_build": {
+    "checkout": "detached clean checkout at result_commit",
+    "head": "2eab51e4aa8508048d2698fb0411d7dda87c7672",
+    "tree_clean": true,
+    "command": "python3 scripts/build_campaign8_candidate.py --output /tmp/eng009-p5a-r1-candidate-clean-exact --offline --commit 2eab51e4aa8508048d2698fb0411d7dda87c7672 --branch implementation/coastal-platform-campaign-8",
+    "exit": 0,
+    "candidate_id": "sacocast-campaign8-2eab51e4aa85",
+    "dataset_count": 99
+  },
+  "qualifier": {
+    "command": "python3 scripts/qualify_campaign8_release.py /tmp/eng009-p5a-r1-candidate-clean-exact",
+    "exit": 0,
+    "status": "qualified",
+    "locations": 8,
+    "failures": []
+  },
+  "manifest_identity": {
+    "prior_candidate_manifest_sha256": "dbf1f23d45fddf379b311da3aefdb55040f7aec1797879f25a2577fde057d4db",
+    "corrected_candidate_manifest_sha256": "ff7050b671da12fecc669e39c180832bb81300d76bd54a26414fde25cdd205cb",
+    "prior_name": "SacoCast Coastal Intelligence · Campaign VII Review",
+    "corrected_name": "SacoCast Coastal Intelligence · Campaign VIII Review",
+    "parsed_manifest_only_difference": ["name"],
+    "review_candidate_sha256": "db835f81bedf1af254614fb42d5c653cca6ad721dd0a723a0f90b82d4e057fdc",
+    "publication_manifest_sha256": "d11eafdc685ee1ea550aa58edfa53c44495f8cc1288c655abd15e81683f5cc9c",
+    "publication_id": "a1e3dbd456de0d72",
+    "old_name_negative_control": "rejected by qualifier",
+    "generic_platform_manifest_sha256": "dbf1f23d45fddf379b311da3aefdb55040f7aec1797879f25a2577fde057d4db",
+    "root_legacy_manifest_sha256": "47a89e57c30de9027a928b653bdf4c49841039b8bff2198b1e53d5a4b6a64767",
+    "eastcast_legacy_manifest_sha256": "2d95f3fc172b5ede7f8305fde897c3583a647c2ce9b0ce7c50a3f3fa0bdb801c"
+  },
+  "dataset_reconciliation": {
+    "old_dataset_count": 99,
+    "new_dataset_count": 99,
+    "dataset_keys_equal": true,
+    "hash_equal_count": 90,
+    "generated_metadata_difference_count": 9,
+    "generated_metadata_difference_paths": [
+      "data/map-layers/cape-cod-buzzards-bay-marine-zone.geojson: retrieved_at",
+      "data/region-tides/cape-cod.json: retrieved_at, source",
+      "data/regions/cape-cod.json: retrieved_at, water_level.source",
+      "data/regions/new-hampshire-seacoast.json: retrieved_at, water_level.source",
+      "data/regions/saco-bay.json: retrieved_at, water_level.source",
+      "data/review-candidate.json: built_at, candidate_id, source_commit",
+      "data/source-register.json: generated_at",
+      "data/wave-guidance/cape-cod.json: generated_at",
+      "data/wave-intelligence.json: generated_at"
+    ],
+    "frozen_science_file_count": 69,
+    "frozen_science_byte_exact": true,
+    "other_html_worker_icons_and_assets_byte_exact": true,
+    "generated_metadata_explanation": "Fresh offline build timestamps and source-derived candidate metadata changed; no scientific values or product behavior changed."
+  },
+  "transport": {
+    "source_basis": "corrected candidate from clean result_commit; not the prior R2 archive",
+    "filename": "eng009-p5a-r1-campaign8-2eab51e4aa85-transport.tar",
+    "file_count": 120,
+    "inventory_sha256": "0bd013c2cf8f0a971f4cd81c1311b066078eadfd5fdf991ae11cc5173126903a",
+    "archive_bytes": 27944960,
+    "archive_sha256": "2788051900c58a3e550fc832493b2336c44a96d8dd76125980fc3cb455bd84e7",
+    "exact_extraction": true,
+    "retained_local": true,
+    "archive_contents_published": false,
+    "prior_r2_archive_preserved": {
+      "filename": "eng009-p5a-campaign8-r2-transport.tar",
+      "archive_sha256": "f3bb04cbf389869dd19c00067a7ee92f8974745cbb406a836b6d85fdd35f3892"
+    }
+  },
+  "scope_controls": {
+    "focused_regression_command": "python3 -m unittest -v tests.test_campaign8_manifest_identity_r1",
+    "focused_regression_exit": 0,
+    "focused_tests": 2,
+    "old_campaign_vii_name_rejected": true,
+    "shared_platform_and_legacy_manifests_unchanged": true,
+    "preview_activated": false,
+    "network_exposure": false,
+    "permissions_or_hosting_changed": false,
+    "production_or_notification_action": false,
+    "private_https_status": "separately blocked; this correction does not establish device installation behavior"
+  },
+  "result": "corrected_campaign8_manifest_identity_qualified_with_private_https_hold"
+}

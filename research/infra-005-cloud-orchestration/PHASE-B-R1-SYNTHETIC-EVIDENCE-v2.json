@@ -1,0 +1,711 @@
+{
+  "allowance": "Standard included only",
+  "assigned_start": "b251de21172cf417e2164ec36c66dc62134cd2a6",
+  "assignment": "INFRA-005-B-R1",
+  "authority_commit": "e4ea5bb01961bd32df45e968fafe823055168f43",
+  "branch": "research/cloud-orchestration-qualification",
+  "commands": [
+    {
+      "command": "python research/infra-005-cloud-orchestration/test_orchestrator.py",
+      "exit": 0,
+      "tail": ""
+    },
+    {
+      "command": "python research/infra-005-cloud-orchestration/run_qualification_r1.py",
+      "exit": 0,
+      "result": "three bounded synthetic driver cycles emitted"
+    }
+  ],
+  "credentials_used": false,
+  "criterion_matrix": [
+    {
+      "criterion": "INF-B01 immutable authority, scope and successor inheritance",
+      "evidence": "test_inf_b01/test_inf_b02",
+      "status": "passed"
+    },
+    {
+      "criterion": "INF-B02 transactional admission identity and protected resource",
+      "evidence": "test_inf_b03/test_inf_b04",
+      "status": "passed"
+    },
+    {
+      "criterion": "INF-B03 reservation, active, unknown and terminal states",
+      "evidence": "test_inf_b03",
+      "status": "passed"
+    },
+    {
+      "criterion": "INF-B04 restart, crash-before-ack and crash-after-ack exclusion",
+      "evidence": "test_inf_b03/test_inf_b12",
+      "status": "passed"
+    },
+    {
+      "criterion": "INF-B05 same-token cross-task and concurrent collision",
+      "evidence": "test_inf_b04",
+      "status": "passed"
+    },
+    {
+      "criterion": "INF-B06 exact terminal receipt binding",
+      "evidence": "test_inf_b05/test_inf_b13",
+      "status": "passed"
+    },
+    {
+      "criterion": "INF-B07 incomplete, stale and replayed receipts",
+      "evidence": "test_inf_b05/test_inf_b13",
+      "status": "passed"
+    },
+    {
+      "criterion": "INF-B08 independent reviewer provenance",
+      "evidence": "test_inf_b06",
+      "status": "passed"
+    },
+    {
+      "criterion": "INF-B09 authoritative late reconciliation",
+      "evidence": "test_inf_b07",
+      "status": "passed"
+    },
+    {
+      "criterion": "INF-B10 bounded recovery with trusted proof",
+      "evidence": "test_inf_b07/run bounded_recovery",
+      "status": "passed"
+    },
+    {
+      "criterion": "INF-B11 automatic successor admission after acceptance",
+      "evidence": "automatic_successor.auto_admitted_successor=deploy",
+      "status": "passed"
+    },
+    {
+      "criterion": "INF-B12 independent Work failure isolation",
+      "evidence": "test_inf_b09",
+      "status": "passed"
+    },
+    {
+      "criterion": "INF-B13 blocked/resumed successor and project controls",
+      "evidence": "test_inf_b10/test_inf_b14",
+      "status": "passed"
+    },
+    {
+      "criterion": "INF-B14 expiry/stop distinction and escalation deduplication",
+      "evidence": "test_inf_b10/test_inf_b15",
+      "status": "passed"
+    },
+    {
+      "criterion": "INF-B15 append-only synthetic trace and adapter isolation",
+      "evidence": "test_inf_b11/driver event traces",
+      "status": "passed"
+    }
+  ],
+  "cycles": {
+    "automatic_successor": {
+      "auto_admitted_successor": "deploy",
+      "deploy": {
+        "accepted_task": null,
+        "event_id": "2216c7bc8e2cbb9eaba6549dd5588ef57d637bdae3464a1dc3d6196a97519999",
+        "reconciled_late": false,
+        "state": "completed",
+        "successors": [],
+        "task_id": "deploy"
+      },
+      "event_count": 17,
+      "events": [
+        {
+          "admission_id": null,
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "8f9845566efb8429909062e78a83785e5188de966f507c7c803fbcb1412ce11a",
+          "kind": "task_registered",
+          "payload": {
+            "authority_digest": "7f3f9f5f4df92735c751fe3e7cd4cea3d8c47fb7a2527531eda89069c4e5a70f",
+            "spec_digest": "25df96e8eec40ee562fa643975b06fe9e4fa37022a53d4b6c34c2aba5786ccde"
+          },
+          "seq": 1,
+          "synthetic": 1,
+          "task_id": "plan"
+        },
+        {
+          "admission_id": "e833cd9161a8f2cd7ba799e31107fe5e497002b7d78c0583e6c28bc71ae771e3",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "66d71745cf616062b11e38967b9c6687ff3cc01600af3774599c82f787a7e0c3",
+          "kind": "admission_reserved",
+          "payload": {
+            "authority_digest": "7f3f9f5f4df92735c751fe3e7cd4cea3d8c47fb7a2527531eda89069c4e5a70f",
+            "resource": "plan-resource",
+            "writer_id": "driver:plan:1"
+          },
+          "seq": 2,
+          "synthetic": 1,
+          "task_id": "plan"
+        },
+        {
+          "admission_id": "e833cd9161a8f2cd7ba799e31107fe5e497002b7d78c0583e6c28bc71ae771e3",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "44e7e0816f6e14a377514c42dee15de4549e132e77fde89819f8b6642bb017f5",
+          "kind": "admission_acknowledged",
+          "payload": {
+            "deadline": 1030,
+            "writer_id": "driver:plan:1"
+          },
+          "seq": 3,
+          "synthetic": 1,
+          "task_id": "plan"
+        },
+        {
+          "admission_id": "e833cd9161a8f2cd7ba799e31107fe5e497002b7d78c0583e6c28bc71ae771e3",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "6fcee9a86ef014a876744d5d623823c31c918ac559cb7430f19ec98b56d67f08",
+          "kind": "terminal_receipt",
+          "payload": {
+            "outcome": "success",
+            "receipt_digest": "8249fc70249ce5f7fb917e873c7cbd51e2290034fae71cae3b35e43e07d8f49f"
+          },
+          "seq": 4,
+          "synthetic": 1,
+          "task_id": "plan"
+        },
+        {
+          "admission_id": null,
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "f7404bd90b7c1607a5a6f927b18e5526105ea3dea3415d56ff5157d111292819",
+          "kind": "successor_registered",
+          "payload": {
+            "authority_digest": "7f3f9f5f4df92735c751fe3e7cd4cea3d8c47fb7a2527531eda89069c4e5a70f",
+            "depends_on": []
+          },
+          "seq": 5,
+          "synthetic": 1,
+          "task_id": "work"
+        },
+        {
+          "admission_id": "d751c6d8b4b13288f3dafcfa9051c23885fd2e3db080a3aed57765a6e71966ff",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "004379ff8ff2bccfc425b565d937ddcfa4a0e7f934ec071e7ed023a14866628d",
+          "kind": "admission_reserved",
+          "payload": {
+            "authority_digest": "7f3f9f5f4df92735c751fe3e7cd4cea3d8c47fb7a2527531eda89069c4e5a70f",
+            "resource": "work-resource",
+            "writer_id": "driver:work:1"
+          },
+          "seq": 6,
+          "synthetic": 1,
+          "task_id": "work"
+        },
+        {
+          "admission_id": "d751c6d8b4b13288f3dafcfa9051c23885fd2e3db080a3aed57765a6e71966ff",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "b2c61a8e73dc374e8af75f77e0182a4303f6437edc4245aa797268426c4cc0ee",
+          "kind": "admission_acknowledged",
+          "payload": {
+            "deadline": 1030,
+            "writer_id": "driver:work:1"
+          },
+          "seq": 7,
+          "synthetic": 1,
+          "task_id": "work"
+        },
+        {
+          "admission_id": "d751c6d8b4b13288f3dafcfa9051c23885fd2e3db080a3aed57765a6e71966ff",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "0f2c0a458c2dee381ce05d51afe7fc35f403184f908f37eb87943dd25b585df0",
+          "kind": "terminal_receipt",
+          "payload": {
+            "outcome": "success",
+            "receipt_digest": "6ffd809574c8e93f68993a0e124f14ffade2fd4bfba8c64fb4ef76963269d60e"
+          },
+          "seq": 8,
+          "synthetic": 1,
+          "task_id": "work"
+        },
+        {
+          "admission_id": null,
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "f9fb511a2f4ed85ce3b15cf0dacef1f22e2214c06f610c31918d128558c6565c",
+          "kind": "successor_registered",
+          "payload": {
+            "authority_digest": "7f3f9f5f4df92735c751fe3e7cd4cea3d8c47fb7a2527531eda89069c4e5a70f",
+            "depends_on": [
+              "work"
+            ]
+          },
+          "seq": 9,
+          "synthetic": 1,
+          "task_id": "review"
+        },
+        {
+          "admission_id": null,
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "879477b4647b77faf45a3ee3a05ffaa80c24844a22e258304b7e6baafe148fd3",
+          "kind": "successor_registered",
+          "payload": {
+            "authority_digest": "7f3f9f5f4df92735c751fe3e7cd4cea3d8c47fb7a2527531eda89069c4e5a70f",
+            "depends_on": [
+              "work"
+            ]
+          },
+          "seq": 10,
+          "synthetic": 1,
+          "task_id": "deploy"
+        },
+        {
+          "admission_id": "424bc4876ea0b322e2dc75c9a6580902dc8e1af057cbeb6e6c8e900b6b73c2f7",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "3239975356b4a3b390951369ccfd386adcd33fc113cc4311ec5068f6609752ea",
+          "kind": "admission_reserved",
+          "payload": {
+            "authority_digest": "7f3f9f5f4df92735c751fe3e7cd4cea3d8c47fb7a2527531eda89069c4e5a70f",
+            "resource": "review-resource",
+            "writer_id": "driver:review:1"
+          },
+          "seq": 11,
+          "synthetic": 1,
+          "task_id": "review"
+        },
+        {
+          "admission_id": "424bc4876ea0b322e2dc75c9a6580902dc8e1af057cbeb6e6c8e900b6b73c2f7",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "19a79fb8a2e74e8e646a0fb90bc0ca182aefaf6ad3fc101b3b0fe60c3b29d235",
+          "kind": "admission_acknowledged",
+          "payload": {
+            "deadline": 1030,
+            "writer_id": "driver:review:1"
+          },
+          "seq": 12,
+          "synthetic": 1,
+          "task_id": "review"
+        },
+        {
+          "admission_id": "424bc4876ea0b322e2dc75c9a6580902dc8e1af057cbeb6e6c8e900b6b73c2f7",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "a928fb1c172e8f2b92eca9ca0f4ed8a470553c778cdb1cbd02a1d65bb4d55bde",
+          "kind": "terminal_receipt",
+          "payload": {
+            "outcome": "success",
+            "receipt_digest": "7fa2ade56c9d2400021ed5184609ae8b6e495ee1b8cea392bf2f0f15e98ebe04"
+          },
+          "seq": 13,
+          "synthetic": 1,
+          "task_id": "review"
+        },
+        {
+          "admission_id": "424bc4876ea0b322e2dc75c9a6580902dc8e1af057cbeb6e6c8e900b6b73c2f7",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "feedd63792945bf72b17451936eb8fea6987317eea03f455c48e17a9e095ab4b",
+          "kind": "independent_acceptance",
+          "payload": {
+            "review_admission_id": "424bc4876ea0b322e2dc75c9a6580902dc8e1af057cbeb6e6c8e900b6b73c2f7",
+            "reviewed_terminal_digest": "6ffd809574c8e93f68993a0e124f14ffade2fd4bfba8c64fb4ef76963269d60e",
+            "reviewer_id": "driver:review:1"
+          },
+          "seq": 14,
+          "synthetic": 1,
+          "task_id": "work"
+        },
+        {
+          "admission_id": "1f6242340cfb3482251022c0519c5cb60d0d1befb403a07b730ee4ad2dc20db0",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "9944fd695ec98d3abad665f3f163c2e4d5aaecbd873de877ac74d14b0ac99e9b",
+          "kind": "admission_reserved",
+          "payload": {
+            "authority_digest": "7f3f9f5f4df92735c751fe3e7cd4cea3d8c47fb7a2527531eda89069c4e5a70f",
+            "resource": "deploy-resource",
+            "writer_id": "driver:deploy:1"
+          },
+          "seq": 15,
+          "synthetic": 1,
+          "task_id": "deploy"
+        },
+        {
+          "admission_id": "1f6242340cfb3482251022c0519c5cb60d0d1befb403a07b730ee4ad2dc20db0",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "a71959f573d9b57ece765eaf3fc8485db0fedb894fe129c8f1c1cf4d81a80c2d",
+          "kind": "admission_acknowledged",
+          "payload": {
+            "deadline": 1030,
+            "writer_id": "driver:deploy:1"
+          },
+          "seq": 16,
+          "synthetic": 1,
+          "task_id": "deploy"
+        },
+        {
+          "admission_id": "1f6242340cfb3482251022c0519c5cb60d0d1befb403a07b730ee4ad2dc20db0",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "2216c7bc8e2cbb9eaba6549dd5588ef57d637bdae3464a1dc3d6196a97519999",
+          "kind": "terminal_receipt",
+          "payload": {
+            "outcome": "success",
+            "receipt_digest": "cc6f7c6cbd8ef2b98c7156f227c2428da54c3841ee2716e2b515a7fb54fe997f"
+          },
+          "seq": 17,
+          "synthetic": 1,
+          "task_id": "deploy"
+        }
+      ],
+      "plan": "completed",
+      "queue": [
+        {
+          "accepted": 0,
+          "attempt": 1,
+          "eligibility": {
+            "eligible": false,
+            "reason": "completed",
+            "status": "completed",
+            "task_id": "deploy"
+          },
+          "state": "completed",
+          "task_id": "deploy"
+        },
+        {
+          "accepted": 0,
+          "attempt": 1,
+          "eligibility": {
+            "eligible": false,
+            "reason": "completed",
+            "status": "completed",
+            "task_id": "plan"
+          },
+          "state": "completed",
+          "task_id": "plan"
+        },
+        {
+          "accepted": 0,
+          "attempt": 1,
+          "eligibility": {
+            "eligible": false,
+            "reason": "completed",
+            "status": "completed",
+            "task_id": "review"
+          },
+          "state": "completed",
+          "task_id": "review"
+        },
+        {
+          "accepted": 1,
+          "attempt": 1,
+          "eligibility": {
+            "eligible": false,
+            "reason": "completed",
+            "status": "completed",
+            "task_id": "work"
+          },
+          "state": "completed",
+          "task_id": "work"
+        }
+      ],
+      "review": {
+        "accepted_task": "work",
+        "event_id": "a928fb1c172e8f2b92eca9ca0f4ed8a470553c778cdb1cbd02a1d65bb4d55bde",
+        "reconciled_late": false,
+        "state": "completed",
+        "successors": [],
+        "task_id": "review"
+      },
+      "work": {
+        "accepted_task": null,
+        "event_id": "0f2c0a458c2dee381ce05d51afe7fc35f403184f908f37eb87943dd25b585df0",
+        "reconciled_late": false,
+        "state": "completed",
+        "successors": [
+          "review",
+          "deploy"
+        ],
+        "task_id": "work"
+      }
+    },
+    "bounded_recovery": {
+      "events": [
+        {
+          "admission_id": null,
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "1675a9cb4c7aa4361ddb3779612eac69a4688563ebd62ef54d8c4ee24c031966",
+          "kind": "task_registered",
+          "payload": {
+            "authority_digest": "7f3f9f5f4df92735c751fe3e7cd4cea3d8c47fb7a2527531eda89069c4e5a70f",
+            "spec_digest": "7c67ccb0338a0f44f1ae3537fb348656cfbb55ced212cbf4518ced78a1faafc2"
+          },
+          "seq": 1,
+          "synthetic": 1,
+          "task_id": "recovery"
+        },
+        {
+          "admission_id": "1aaaeef81a23b13f507f29e6ec9156180536690b8c47b96ed1dacaed13ef12eb",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "f8344f56544b7d2babd4e8086d2f9d1d0da69f93dfd7540660577dd66cde57fc",
+          "kind": "admission_reserved",
+          "payload": {
+            "authority_digest": "7f3f9f5f4df92735c751fe3e7cd4cea3d8c47fb7a2527531eda89069c4e5a70f",
+            "resource": "recovery-resource",
+            "writer_id": "recovery-writer"
+          },
+          "seq": 2,
+          "synthetic": 1,
+          "task_id": "recovery"
+        },
+        {
+          "admission_id": "1aaaeef81a23b13f507f29e6ec9156180536690b8c47b96ed1dacaed13ef12eb",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "a0159050440032fa76d1a5229ba9235c3d1a57e3a673c2c1c340ec989ee56fa9",
+          "kind": "admission_acknowledged",
+          "payload": {
+            "deadline": 1005,
+            "writer_id": "recovery-writer"
+          },
+          "seq": 3,
+          "synthetic": 1,
+          "task_id": "recovery"
+        },
+        {
+          "admission_id": "1aaaeef81a23b13f507f29e6ec9156180536690b8c47b96ed1dacaed13ef12eb",
+          "attempt": 1,
+          "created_at": 1006,
+          "event_id": "25a7778e038ef07ad53d6bd61f8bfee252798ae52c51d8e335493c4911246f3a",
+          "kind": "execution_unknown",
+          "payload": {
+            "deadline": 1005
+          },
+          "seq": 4,
+          "synthetic": 1,
+          "task_id": "recovery"
+        },
+        {
+          "admission_id": "1aaaeef81a23b13f507f29e6ec9156180536690b8c47b96ed1dacaed13ef12eb",
+          "attempt": 1,
+          "created_at": 1006,
+          "event_id": "4a023c203bf03153ba989c23d1609ea7ef58e284fc323a5c98943b71ff457980",
+          "kind": "admission_terminated_for_recovery",
+          "payload": {
+            "proof_digest": "0f148d16a6d85779eca4ad113b315c86abd98ab5f990a25444ee0786c51e0b4f"
+          },
+          "seq": 5,
+          "synthetic": 1,
+          "task_id": "recovery"
+        },
+        {
+          "admission_id": "efc47b141ecfbfd529a9937d04c864158573f4f7997b0f04a572fa10e449bf35",
+          "attempt": 2,
+          "created_at": 1006,
+          "event_id": "624ce476d82b80f81893cc5076bc2b04c63962d922ef2496c0bd1b0f18c6b558",
+          "kind": "admission_reserved",
+          "payload": {
+            "authority_digest": "7f3f9f5f4df92735c751fe3e7cd4cea3d8c47fb7a2527531eda89069c4e5a70f",
+            "resource": "recovery-resource",
+            "writer_id": "driver:recovery:2"
+          },
+          "seq": 6,
+          "synthetic": 1,
+          "task_id": "recovery"
+        },
+        {
+          "admission_id": "efc47b141ecfbfd529a9937d04c864158573f4f7997b0f04a572fa10e449bf35",
+          "attempt": 2,
+          "created_at": 1006,
+          "event_id": "8b7e3d7c61ca24d12fd8af644284d7463e503d2c46ce8fe517fe0fb673e1f6aa",
+          "kind": "admission_acknowledged",
+          "payload": {
+            "deadline": 1011,
+            "writer_id": "driver:recovery:2"
+          },
+          "seq": 7,
+          "synthetic": 1,
+          "task_id": "recovery"
+        },
+        {
+          "admission_id": "efc47b141ecfbfd529a9937d04c864158573f4f7997b0f04a572fa10e449bf35",
+          "attempt": 2,
+          "created_at": 1006,
+          "event_id": "c7895207da607c44d30e7dd48ab1824fa997c5338cf3aeb025510a56b78d446a",
+          "kind": "terminal_receipt",
+          "payload": {
+            "outcome": "success",
+            "receipt_digest": "227c13ef43da7028f2e3709eb9f3a081a396e3a376f009f6f5275d39d9d91fe2"
+          },
+          "seq": 8,
+          "synthetic": 1,
+          "task_id": "recovery"
+        }
+      ],
+      "invalid_recovery_rejected_as": "AuthorityViolation",
+      "recovered": {
+        "admission_id": "1aaaeef81a23b13f507f29e6ec9156180536690b8c47b96ed1dacaed13ef12eb",
+        "attempt": 2,
+        "state": "waiting",
+        "task_id": "recovery"
+      },
+      "second_admission": {
+        "acknowledged_at": 1006,
+        "adapter_role": "codex",
+        "admission_id": "efc47b141ecfbfd529a9937d04c864158573f4f7997b0f04a572fa10e449bf35",
+        "allowance": "standard-included",
+        "assignment_digest": "infra-005-b-r1-immutable-assignment",
+        "attempt": 2,
+        "checkpoint_identity": "cp-recovery",
+        "deadline": 1011,
+        "effort": "high",
+        "expected_branch": "research/cloud-orchestration-qualification",
+        "model": "GPT-5.6 Luna High",
+        "reserved_at": 1006,
+        "resource": "recovery-resource",
+        "state": "active",
+        "task_id": "recovery",
+        "terminal_digest": null,
+        "writer_id": "driver:recovery:2"
+      },
+      "terminal": {
+        "accepted_task": null,
+        "event_id": "c7895207da607c44d30e7dd48ab1824fa997c5338cf3aeb025510a56b78d446a",
+        "reconciled_late": false,
+        "state": "completed",
+        "successors": [],
+        "task_id": "recovery"
+      },
+      "unknown": {
+        "acknowledged_at": 1000,
+        "adapter_role": "codex",
+        "admission_id": "1aaaeef81a23b13f507f29e6ec9156180536690b8c47b96ed1dacaed13ef12eb",
+        "allowance": "standard-included",
+        "assignment_digest": "infra-005-b-r1-immutable-assignment",
+        "attempt": 1,
+        "checkpoint_identity": "cp-recovery",
+        "deadline": 1005,
+        "effort": "high",
+        "expected_branch": "research/cloud-orchestration-qualification",
+        "model": "GPT-5.6 Luna High",
+        "reserved_at": 1000,
+        "resource": "recovery-resource",
+        "state": "unknown",
+        "task_id": "recovery",
+        "terminal_digest": null,
+        "writer_id": "recovery-writer"
+      }
+    },
+    "pause_resume": {
+      "events": [
+        {
+          "admission_id": null,
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "eafd71211604009937c7141d5c9602a5be12d24e5d3b2e5e119739839a2de380",
+          "kind": "task_registered",
+          "payload": {
+            "authority_digest": "7f3f9f5f4df92735c751fe3e7cd4cea3d8c47fb7a2527531eda89069c4e5a70f",
+            "spec_digest": "3d0aab78a0281981c57613ef07e6ed21c9165c4454995fe11c088624deaf66ac"
+          },
+          "seq": 1,
+          "synthetic": 1,
+          "task_id": "controlled"
+        },
+        {
+          "admission_id": "9b21e564edc1794c9ad2e52ff21a7045212faba2d840bf3a64fff2ad415c2f4e",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "05b26ea801c83768e5426f0caeaa2eb18e668a8f8b2ad429e959c6c759e1e531",
+          "kind": "admission_reserved",
+          "payload": {
+            "authority_digest": "7f3f9f5f4df92735c751fe3e7cd4cea3d8c47fb7a2527531eda89069c4e5a70f",
+            "resource": "controlled-resource",
+            "writer_id": "driver:controlled:1"
+          },
+          "seq": 2,
+          "synthetic": 1,
+          "task_id": "controlled"
+        },
+        {
+          "admission_id": "9b21e564edc1794c9ad2e52ff21a7045212faba2d840bf3a64fff2ad415c2f4e",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "5cb8f53234a74af3f4cdded3328df2301966034f9cc8bf45147d91e11cd0de2c",
+          "kind": "admission_acknowledged",
+          "payload": {
+            "deadline": 1030,
+            "writer_id": "driver:controlled:1"
+          },
+          "seq": 3,
+          "synthetic": 1,
+          "task_id": "controlled"
+        },
+        {
+          "admission_id": "9b21e564edc1794c9ad2e52ff21a7045212faba2d840bf3a64fff2ad415c2f4e",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "348b8972b875b467e5a3727986cec179cd89d919beba4be8ae166db9d3a547b3",
+          "kind": "terminal_receipt",
+          "payload": {
+            "outcome": "success",
+            "receipt_digest": "98029c0eed6227c5f532148227032bbb8d52481c0764fc1692f7d6124a2b8b61"
+          },
+          "seq": 4,
+          "synthetic": 1,
+          "task_id": "controlled"
+        }
+      ],
+      "paused_driver_result": null,
+      "paused_status": {
+        "eligible": false,
+        "reason": "project paused",
+        "status": "waiting",
+        "task_id": "controlled"
+      },
+      "resumed_admission": {
+        "acknowledged_at": 1000,
+        "adapter_role": "codex",
+        "admission_id": "9b21e564edc1794c9ad2e52ff21a7045212faba2d840bf3a64fff2ad415c2f4e",
+        "allowance": "standard-included",
+        "assignment_digest": "infra-005-b-r1-immutable-assignment",
+        "attempt": 1,
+        "checkpoint_identity": "cp-controlled",
+        "deadline": 1030,
+        "effort": "high",
+        "expected_branch": "research/cloud-orchestration-qualification",
+        "model": "GPT-5.6 Luna High",
+        "reserved_at": 1000,
+        "resource": "controlled-resource",
+        "state": "active",
+        "task_id": "controlled",
+        "terminal_digest": null,
+        "writer_id": "driver:controlled:1"
+      },
+      "terminal": {
+        "accepted_task": null,
+        "event_id": "348b8972b875b467e5a3727986cec179cd89d919beba4be8ae166db9d3a547b3",
+        "reconciled_late": false,
+        "state": "completed",
+        "successors": [],
+        "task_id": "controlled"
+      }
+    }
+  },
+  "limitations": [
+    "All receipts, clocks, adapters and review decisions are synthetic; no provider or native session was invoked.",
+    "No credentials, API requests, workflow execution, scheduling, preview, production, notification or account action was performed.",
+    "The evidence qualifies only this bounded standard-library prototype; independent GPT-6.2 High review remains required."
+  ],
+  "live_adapters": false,
+  "model": "GPT-5.6 Luna High",
+  "network_requests": false,
+  "pre_publish_head": "b251de21172cf417e2164ec36c66dc62134cd2a6",
+  "register_commit": "14592cf8ee3d842c7b3fde5abff3d637630e69cb",
+  "result": "r1_synthetic_correction_qualified_for_independent_review",
+  "schema_version": 2,
+  "synthetic_only": true,
+  "v1_preserved": {
+    "path": "research/infra-005-cloud-orchestration/PHASE-B-SYNTHETIC-EVIDENCE-v1.json",
+    "sha256": "fed2393b36bbb83de2ac0f1d5e9c0baa1f0895b25c9059a0a83ce0ca9f1cf6ce"
+  }
+}

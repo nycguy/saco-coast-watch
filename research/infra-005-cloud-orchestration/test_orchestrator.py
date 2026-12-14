@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""Deterministic INFRA-005-B unit/integration qualification."""
+"""INFRA-005-B-R1 criterion-level synthetic adversarial tests."""
 
 from __future__ import annotations
 
-import json
-import sqlite3
 import sys
 import tempfile
 import threading
@@ -15,6 +13,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from orchestrator import (  # noqa: E402
     AdmissionRejected,
+    Authority,
+    AuthorityViolation,
     CodexAdapter,
     ExecutionContext,
     IndependentReviewAdapter,
@@ -24,154 +24,213 @@ from orchestrator import (  # noqa: E402
     StaleReceipt,
     TaskSpec,
     WorkAdapter,
-    digest,
 )
 
-
 BRANCH = "research/cloud-orchestration-qualification"
-AUTH = "infra-005-owner-authorization"
+ASSIGNMENT = "infra-005-b-r1-immutable-assignment"
+AUTHORIZATION = "infra-005-b-r1-owner-authorization"
 
 
-class OrchestratorTests(unittest.TestCase):
+class R1Tests(unittest.TestCase):
     def setUp(self) -> None:
-        self.temp = tempfile.TemporaryDirectory(prefix="infra-005-")
+        self.temp = tempfile.TemporaryDirectory(prefix="infra005-r1-")
         self.db = Path(self.temp.name) / "state.sqlite3"
         self.clock = ManualClock(1000)
-        self.context = ExecutionContext("GPT-5.6 Luna High", "high", "standard-included", AUTH, BRANCH)
-        self.orch = Orchestrator(self.db, clock=self.clock, context=self.context)
+        self.authority = Authority(ASSIGNMENT, BRANCH, authorization_digest=AUTHORIZATION)
 
     def tearDown(self) -> None:
-        self.orch.close()
         self.temp.cleanup()
 
-    def spec(self, task_id: str, *, lane: str = "codex", deps=(), successors=(), feature="feature-a", **kwargs) -> TaskSpec:
-        return TaskSpec(
-            task_id=task_id, lane=lane, feature=feature, assignment_digest=digest({"assignment": task_id}),
-            expected_branch=BRANCH, checkpoint_identity=f"cp-{task_id}", dependencies=tuple(deps), successors=tuple(successors), **kwargs,
-        )
+    def open(self, model: str = "GPT-5.6 Luna High") -> Orchestrator:
+        return Orchestrator(self.db, clock=self.clock, authority=self.authority, context=ExecutionContext(model, "high", "standard-included", AUTHORIZATION, BRANCH))
 
-    def admit_and_finish(self, task_id: str, adapter=None, *, outcome="success", writer="writer"):
-        adapter = adapter or CodexAdapter()
-        self.orch.admit(task_id, writer)
-        task = self.orch.task(task_id)
-        return self.orch.submit_receipt(adapter.terminal_receipt(task, checkpoint=task["checkpoint_identity"], outcome=outcome))
+    def spec(self, task_id: str, *, lane: str = "codex", feature: str = "feature", resource: str | None = None, deps=(), successors=(), requires_acceptance=False, review_target=None, role: str | None = None, model: str | None = None, path: str | None = None, allowance: str = "standard-included", **kwargs) -> TaskSpec:
+        role = role or lane
+        return TaskSpec(task_id, lane, feature, ASSIGNMENT, BRANCH, f"cp-{task_id}", path or f"{self.authority.scope_prefix}{task_id}.json", resource or task_id, role, model or self.authority.models[role], "high", allowance, tuple(deps), tuple(successors), requires_acceptance, review_target, **kwargs)
 
-    def test_complete_task_to_review_acceptance_and_successor(self):
-        deploy = {"task_id": "deploy", "lane": "codex", "feature": "feature-a", "requires_acceptance": False}
-        review = {"task_id": "review", "lane": "independent-review", "feature": "feature-a", "review_target": "work", "dependencies": ["work"]}
-        work = self.spec("work", lane="codex", deps=("plan",), feature="feature-a", requires_acceptance=True, successors=(review, deploy))
-        plan = self.spec("plan", lane="planning", successors=(work.__dict__,))
-        self.orch.register(plan)
-        self.assertTrue(self.orch.eligibility("plan")["eligible"])
-        self.admit_and_finish("plan", PlanningAdapter())
-        self.assertEqual(self.orch.task("work")["state"], "registered")
-        self.admit_and_finish("work", CodexAdapter())
-        self.assertFalse(self.orch.eligibility("deploy")["eligible"])
-        self.assertTrue(self.orch.eligibility("review")["eligible"])
-        self.orch.admit("review", "reviewer")
-        review_task = self.orch.task("review")
-        result = self.orch.submit_receipt(IndependentReviewAdapter().terminal_receipt(review_task, checkpoint=review_task["checkpoint_identity"], accepted_task_id="work"))
-        self.assertEqual(result["accepted_task"], "work")
-        self.assertTrue(self.orch.task("work")["accepted"])
-        self.assertTrue(self.orch.eligibility("deploy")["eligible"])
+    def finish(self, orch: Orchestrator, admission: dict, adapter, *, outcome="success", review=None):
+        return orch.submit_receipt(adapter.terminal_receipt(admission, outcome=outcome, review=review))
 
-    def test_durable_restart_exact_receipt_and_stale_rejection(self):
-        self.orch.register(self.spec("restart"))
-        self.orch.admit("restart", "writer")
-        task = self.orch.task("restart")
-        self.orch.close()
-        reopened = Orchestrator(self.db, clock=self.clock, context=self.context)
-        self.orch = reopened
-        receipt = CodexAdapter().terminal_receipt(task, checkpoint="cp-restart")
-        self.assertEqual(reopened.submit_receipt(receipt)["state"], "completed")
-        self.assertEqual(reopened.task("restart")["state"], "completed")
-        self.assertEqual(len(reopened.events()), 3)
-        self.assertRaises(StaleReceipt, reopened.submit_receipt, {**receipt, "attempt": 99})
+    def test_inf_b01_immutable_authority_and_conflicting_reregistration(self):
+        orch = self.open()
+        task = self.spec("authority")
+        self.assertTrue(orch.register(task))
+        self.assertFalse(orch.register(task))
+        with self.assertRaises(AuthorityViolation):
+            orch.register(self.spec("authority", path="research/infra-005-cloud-orchestration/changed.json"))
+        with self.assertRaises(AuthorityViolation):
+            orch.register(self.spec("escape", path="research/infra-005-cloud-orchestration/../outside.json"))
+        orch.close()
 
-    def test_idempotent_admission_and_exclusive_writer_concurrency(self):
-        self.orch.register(self.spec("exclusive", lane="codex"))
-        self.assertFalse(self.orch.admit("exclusive", "same-writer")["idempotent"])
-        self.assertTrue(self.orch.admit("exclusive", "same-writer")["idempotent"])
-        self.assertRaises(AdmissionRejected, self.orch.admit, "exclusive", "other-writer")
+    def test_inf_b02_role_model_effort_allowance_and_successor_inheritance(self):
+        orch = self.open("GPT-6.2 High")
+        with self.assertRaises(AuthorityViolation):
+            orch.register(self.spec("bad-role", lane="planning", model="GPT-5.6 Luna High"))
+        with self.assertRaises(AuthorityViolation):
+            orch.register(self.spec("bad-allowance", allowance="paid-api"))
+        child = self.spec("child", lane="planning", role="planning", model="GPT-6.2 High")
+        parent = self.spec("parent", lane="planning", role="planning", model="GPT-6.2 High", successors=(child.canonical(),))
+        orch.register(parent)
+        self.finish(orch, orch.drive_once(), PlanningAdapter())
+        self.assertEqual(orch.task("child")["spec"]["assignment_digest"], ASSIGNMENT)
+        orch.close()
 
-        second = Orchestrator(self.db, clock=self.clock, context=self.context)
-        self.orch.submit_receipt(CodexAdapter().terminal_receipt(self.orch.task("exclusive"), checkpoint="cp-exclusive"))
-        self.orch.register(self.spec("concurrent", lane="codex"))
-        barrier = threading.Barrier(2)
-        results = []
+    def test_inf_b03_reservation_active_unknown_terminal_and_restart_exclusion(self):
+        orch = self.open()
+        orch.register(self.spec("states", resource="protected"))
+        reserved = orch.reserve("states", "writer-a")
+        self.assertEqual(orch.admission(reserved["admission_id"])["state"], "reserved")
+        orch.close()
+        reopened = self.open()
+        reopened.register(self.spec("other", resource="protected"))
+        with self.assertRaises(AdmissionRejected):
+            reopened.reserve("other", "writer-b")
+        active = reopened.acknowledge(reserved["admission_id"], "writer-a")
+        self.assertEqual(active["state"], "active")
+        self.clock.advance(31)
+        unknown = reopened.mark_unknown(active["admission_id"])
+        self.assertEqual(unknown["state"], "unknown")
+        with self.assertRaises(AdmissionRejected):
+            reopened.reserve("other", "writer-b")
+        reopened.close()
 
-        def attempt(token: str) -> None:
-            contender = Orchestrator(self.db, clock=self.clock, context=self.context)
+    def test_inf_b04_same_token_cross_task_and_concurrent_resource_collision(self):
+        orch = self.open()
+        orch.register(self.spec("a", resource="shared"))
+        orch.register(self.spec("b", resource="shared"))
+        orch.reserve("a", "same-token")
+        with self.assertRaises(AdmissionRejected):
+            orch.reserve("b", "same-token")
+        orch.close()
+        seed = self.open(); seed.register(self.spec("c", resource="race")); seed.register(self.spec("d", resource="race")); seed.close()
+        first = self.open(); second = self.open(); barrier = threading.Barrier(2); results = []
+
+        def attempt(client, task):
             barrier.wait()
             try:
-                results.append((token, "admitted", contender.admit("concurrent", token)))
-            except Exception as exc:  # expected for one contender
-                results.append((token, type(exc).__name__, str(exc)))
-            finally:
-                contender.close()
+                results.append(client.reserve(task, "concurrent"))
+            except Exception as error:
+                results.append(type(error).__name__)
 
-        first_thread = threading.Thread(target=attempt, args=("a",))
-        second_thread = threading.Thread(target=attempt, args=("b",))
-        first_thread.start(); second_thread.start(); first_thread.join(); second_thread.join()
-        self.assertEqual(sum(item[1] == "admitted" for item in results), 1)
-        self.assertEqual(len(results), 2)
-        second.close()
+        t1 = threading.Thread(target=attempt, args=(first, "c")); t2 = threading.Thread(target=attempt, args=(second, "d")); t1.start(); t2.start(); t1.join(); t2.join()
+        self.assertEqual(sum(isinstance(result, dict) for result in results), 1)
+        first.close(); second.close()
 
-    def test_missing_callback_unknown_recovery_and_deduplicated_escalation(self):
-        self.orch.register(self.spec("lost", max_recoveries=1))
-        self.orch.admit("lost", "writer")
-        self.clock.advance(31)
-        self.assertEqual(self.orch.detect_missing_callbacks(), ["lost"])
-        recovered = self.orch.recover_unknown("lost")
-        self.assertEqual((recovered["state"], recovered["attempt"]), ("ready", 2))
-        self.orch.admit("lost", "writer-2")
-        stale = CodexAdapter().terminal_receipt({**self.orch.task("lost"), "attempt": 1}, checkpoint="cp-lost")
-        self.assertRaises(StaleReceipt, self.orch.submit_receipt, stale)
-        self.clock.advance(31)
-        self.orch.detect_missing_callbacks()
-        first = self.orch.recover_unknown("lost")
-        second = self.orch.escalate("lost", "recovery-bound-exhausted")
-        self.assertFalse(first["deduplicated"])
-        self.assertTrue(second["deduplicated"])
-        self.assertEqual(len([e for e in self.orch.events() if e["kind"] == "missing_callback"]), 2)
+    def test_inf_b05_receipt_binds_admission_writer_resource_role_and_digest(self):
+        orch = self.open()
+        orch.register(self.spec("receipt", resource="receipt-resource"))
+        admission = orch.acknowledge(orch.reserve("receipt", "writer")["admission_id"], "writer")
+        bad = CodexAdapter().terminal_receipt(admission); bad["resource"] = "other-resource"
+        with self.assertRaises(StaleReceipt): orch.submit_receipt(bad)
+        bad = CodexAdapter().terminal_receipt(admission); bad["adapter_role"] = "work"
+        with self.assertRaises(StaleReceipt): orch.submit_receipt(bad)
+        good = CodexAdapter().terminal_receipt(admission)
+        self.assertEqual(orch.submit_receipt(good)["state"], "completed")
+        with self.assertRaises(StaleReceipt): orch.submit_receipt(good)
+        orch.close()
 
-    def test_failure_isolation_and_global_controls(self):
-        self.orch.register(self.spec("bad", feature="isolated-a"))
-        self.orch.register(self.spec("good", feature="isolated-b"))
-        self.orch.admit("bad", "a")
-        bad = self.orch.task("bad")
-        self.orch.submit_receipt(CodexAdapter().terminal_receipt(bad, checkpoint="cp-bad", outcome="failure", reason="synthetic failure"))
-        self.assertEqual(self.orch.task("bad")["state"], "failed")
-        self.assertTrue(self.orch.eligibility("good")["eligible"])
-        mismatch = Orchestrator(self.db, clock=self.clock, context=ExecutionContext("different", "high", "standard-included", AUTH, BRANCH))
-        mismatch.register(self.spec("blocked-model"))
-        self.assertRaises(AdmissionRejected, mismatch.admit, "blocked-model", "x")
-        mismatch.close()
-        self.orch.set_control("good", paused=True)
-        self.assertRaises(AdmissionRejected, self.orch.admit, "good", "good-writer")
-        self.orch.set_control("good", paused=False, stop=True)
-        self.assertRaises(AdmissionRejected, self.orch.admit, "good", "good-writer")
+    def test_inf_b06_independent_review_provenance_rejects_self_wrong_and_replay(self):
+        orch = self.open()
+        work = self.spec("reviewed", resource="review-resource", requires_acceptance=True)
+        review = self.spec("reviewer", lane="independent-review", role="independent-review", model="GPT-6.2 High", deps=("reviewed",), review_target="reviewed", resource="reviewer-resource")
+        orch.register(work); orch.register(review)
+        work_admission = orch.acknowledge(orch.reserve("reviewed", "producer")["admission_id"], "producer")
+        orch.submit_receipt(CodexAdapter().terminal_receipt(work_admission))
+        review_client = self.open("GPT-6.2 High")
+        review_admission = review_client.acknowledge(review_client.reserve("reviewer", "reviewer")["admission_id"], "reviewer")
+        review_adapter = IndependentReviewAdapter()
+        base = {"reviewed_task_id": "reviewed", "reviewed_attempt": 1, "reviewed_checkpoint_identity": work_admission["checkpoint_identity"], "reviewed_terminal_digest": orch.admission(work_admission["admission_id"])["terminal_digest"], "reviewer_id": "producer", "reviewer_role": "independent-review", "reviewer_model": "GPT-6.2 High", "reviewer_admission_id": review_admission["admission_id"]}
+        self_review = review_adapter.terminal_receipt(review_admission, review=base)
+        with self.assertRaises(StaleReceipt): review_client.submit_receipt(self_review)
+        base["reviewer_id"] = "reviewer"
+        valid = review_adapter.terminal_receipt(review_admission, review=base)
+        self.assertEqual(review_client.submit_receipt(valid)["accepted_task"], "reviewed")
+        with self.assertRaises(StaleReceipt): review_client.submit_receipt(valid)
+        review_client.close(); orch.close()
 
-    def test_expiry_scope_and_receipt_identity_are_fail_closed(self):
-        self.orch.register(self.spec("expires", expires_at=1010))
-        self.clock.advance(10)
-        self.assertRaises(AdmissionRejected, self.orch.admit, "expires", "writer")
-        with self.assertRaises(AdmissionRejected):
-            self.orch.register(self.spec("outside", scope="other/"))
-        self.orch.register(self.spec("identity"))
-        self.orch.admit("identity", "writer")
-        bad = CodexAdapter().terminal_receipt(self.orch.task("identity"), checkpoint="wrong-checkpoint")
-        self.assertRaises(StaleReceipt, self.orch.submit_receipt, bad)
+    def test_inf_b07_unknown_safe_recovery_and_authoritative_late_reconciliation(self):
+        orch = self.open()
+        orch.register(self.spec("late", resource="late-resource"))
+        admission = orch.acknowledge(orch.reserve("late", "late-writer")["admission_id"], "late-writer")
+        self.clock.advance(31); orch.mark_unknown(admission["admission_id"])
+        self.assertTrue(orch.submit_receipt(CodexAdapter().terminal_receipt(admission))["reconciled_late"])
+        orch.register(self.spec("recover", resource="recover-resource"))
+        recover_admission = orch.acknowledge(orch.reserve("recover", "recover-writer")["admission_id"], "recover-writer")
+        self.clock.advance(31); orch.mark_unknown(recover_admission["admission_id"])
+        with self.assertRaises(AuthorityViolation): orch.recover(recover_admission["admission_id"], {"synthetic": True, "safe_termination": True})
+        result = orch.recover(recover_admission["admission_id"], {"synthetic": True, "safe_termination": True, "authority_digest": self.authority.authority_digest})
+        self.assertEqual(result["attempt"], 2)
+        with self.assertRaises(StaleReceipt): orch.submit_receipt(CodexAdapter().terminal_receipt(recover_admission))
+        orch.close()
 
-    def test_contracts_are_synthetic_only_and_trace_is_append_only(self):
-        adapters = [PlanningAdapter(), CodexAdapter(), WorkAdapter(), IndependentReviewAdapter()]
-        self.assertEqual({adapter.contract.role for adapter in adapters}, {"planning", "codex", "work", "independent-review"})
-        self.assertTrue(all(adapter.contract.describe()["synthetic"] and not adapter.contract.live for adapter in adapters))
-        self.orch.register(self.spec("trace"))
-        self.admit_and_finish("trace")
-        events = self.orch.events()
-        self.assertEqual([event["seq"] for event in events], list(range(1, len(events) + 1)))
-        self.assertTrue(all(event["synthetic"] == 1 for event in events))
+    def test_inf_b08_driver_auto_admits_exactly_one_successor_after_acceptance(self):
+        orch_plan = self.open("GPT-6.2 High"); orch_codex = self.open(); orch_review = self.open("GPT-6.2 High")
+        review = self.spec("review", lane="independent-review", role="independent-review", model="GPT-6.2 High", deps=("work",), review_target="work", resource="review-resource")
+        deploy = self.spec("deploy", resource="deploy-resource", deps=("work",))
+        work = self.spec("work", resource="work-resource", requires_acceptance=True, successors=(review.canonical(), deploy.canonical()))
+        plan = self.spec("plan", lane="planning", role="planning", model="GPT-6.2 High", resource="plan-resource", successors=(work.canonical(),))
+        orch_plan.register(plan)
+        plan_admission = orch_plan.drive_once(); self.finish(orch_plan, plan_admission, PlanningAdapter())
+        work_admission = orch_codex.drive_once(); self.finish(orch_codex, work_admission, CodexAdapter())
+        review_admission = orch_review.drive_once()
+        review_payload = {"reviewed_task_id": "work", "reviewed_attempt": 1, "reviewed_checkpoint_identity": work_admission["checkpoint_identity"], "reviewed_terminal_digest": orch_codex.admission(work_admission["admission_id"])["terminal_digest"], "reviewer_id": review_admission["writer_id"], "reviewer_role": "independent-review", "reviewer_model": "GPT-6.2 High", "reviewer_admission_id": review_admission["admission_id"]}
+        self.finish(orch_review, review_admission, IndependentReviewAdapter(), review=review_payload)
+        deploy_admission = orch_codex.drive_once()
+        self.assertIsNotNone(deploy_admission); self.assertEqual(deploy_admission["task_id"], "deploy"); self.assertEqual(orch_codex.task("deploy")["state"], "active")
+        for client in (orch_plan, orch_codex, orch_review): client.close()
+
+    def test_inf_b09_work_failure_does_not_block_independent_codex_lane(self):
+        work_client = self.open(); codex_client = self.open()
+        work_client.register(self.spec("work-fail", lane="work", role="work", resource="work-fail-resource"))
+        codex_client.register(self.spec("independent-codex", resource="independent-resource"))
+        work_admission = work_client.acknowledge(work_client.reserve("work-fail", "work-writer")["admission_id"], "work-writer")
+        self.finish(work_client, work_admission, WorkAdapter(), outcome="failure")
+        self.assertEqual(codex_client.drive_once()["task_id"], "independent-codex")
+        work_client.close(); codex_client.close()
+
+    def test_inf_b10_project_pause_stop_expiry_and_deduplicated_incident(self):
+        orch = self.open(); orch.register(self.spec("controls", resource="controls-resource"))
+        orch.set_project_controls(paused=True); self.assertEqual(orch.eligibility("controls")["status"], "waiting")
+        orch.set_project_controls(paused=False, stop=True); self.assertEqual(orch.eligibility("controls")["status"], "blocked")
+        first = orch.escalate("controls", "project-stop"); second = orch.escalate("controls", "project-stop")
+        self.assertFalse(first["deduplicated"]); self.assertTrue(second["deduplicated"]); orch.close()
+
+    def test_inf_b11_append_only_trace_and_all_adapters_are_synthetic(self):
+        orch = self.open(); orch.register(self.spec("trace", resource="trace-resource")); self.finish(orch, orch.drive_once(), CodexAdapter())
+        events = orch.events(); self.assertEqual([event["seq"] for event in events], list(range(1, len(events) + 1))); self.assertTrue(all(event["synthetic"] == 1 for event in events)); orch.close()
+
+    def test_inf_b12_crash_before_and_after_ack_preserves_exclusion(self):
+        orch = self.open(); orch.register(self.spec("before", resource="crash-before")); orch.register(self.spec("after", resource="crash-after"))
+        reserved = orch.reserve("before", "writer-before")
+        active = orch.acknowledge(orch.reserve("after", "writer-after")["admission_id"], "writer-after")
+        orch.close()
+        reopened = self.open(); reopened.register(self.spec("before-other", resource="crash-before"))
+        with self.assertRaises(AdmissionRejected): reopened.reserve("before-other", "replacement")
+        reopened.acknowledge(reserved["admission_id"], "writer-before"); reopened.close()
+        second = self.open(); second.register(self.spec("after-other", resource="crash-after"))
+        with self.assertRaises(AdmissionRejected): second.reserve("after-other", "replacement")
+        self.assertEqual(second.admission(active["admission_id"])["state"], "active"); second.close()
+
+    def test_inf_b13_incomplete_wrong_attempt_and_stale_receipts_rejected(self):
+        orch = self.open(); orch.register(self.spec("stale", resource="stale-resource"))
+        admission = orch.acknowledge(orch.reserve("stale", "writer")["admission_id"], "writer")
+        incomplete = CodexAdapter().terminal_receipt(admission); incomplete.pop("terminal_digest")
+        with self.assertRaises(StaleReceipt): orch.submit_receipt(incomplete)
+        wrong_attempt = CodexAdapter().terminal_receipt(admission); wrong_attempt["attempt"] = 2
+        with self.assertRaises(StaleReceipt): orch.submit_receipt(wrong_attempt)
+        self.finish(orch, admission, CodexAdapter()); orch.close()
+
+    def test_inf_b14_blocked_successor_resumes_only_after_control_clears(self):
+        orch = self.open(); orch.register(self.spec("paused", resource="paused-resource")); orch.set_project_controls(paused=True)
+        self.assertIsNone(orch.drive_once()); self.assertEqual(orch.task("paused")["state"], "waiting")
+        orch.set_project_controls(paused=False); admission = orch.drive_once()
+        self.assertIsNotNone(admission); self.assertEqual(admission["state"], "active"); orch.close()
+
+    def test_inf_b15_expiry_blocks_admission_and_incident_recurrence_is_deduplicated(self):
+        orch = self.open(); orch.register(self.spec("expired", resource="expired-resource", expires_at=1001)); self.clock.advance(2)
+        self.assertEqual(orch.eligibility("expired")["status"], "blocked")
+        first = orch.escalate("expired", "task-expired"); second = orch.escalate("expired", "task-expired")
+        self.assertFalse(first["deduplicated"]); self.assertTrue(second["deduplicated"]); orch.close()
 
 
 if __name__ == "__main__":

@@ -172,6 +172,14 @@ class R2Tests(unittest.TestCase):
         self.assertFalse(first["deduplicated"]); self.assertTrue(second["deduplicated"]); self.assertFalse(third["deduplicated"])
         orch.close()
 
+    def test_r2_11_version_aware_replay_rejects_unsafe_r1_shapes(self):
+        orch = self.open(); orch.register(self.spec("legacy-receipt", resource="legacy-receipt")); active = orch.acknowledge(orch.reserve("legacy-receipt", "writer")["admission_id"], "writer")
+        legacy_receipt = CodexAdapter().terminal_receipt(active); legacy_receipt.pop("producer_id"); legacy_receipt["terminal_digest"] = "legacy-r1-digest"
+        with self.assertRaises(StaleReceipt): orch.submit_receipt(legacy_receipt)
+        orch.register(self.spec("legacy-proof", resource="legacy-proof")); proof_admission = orch.acknowledge(orch.reserve("legacy-proof", "writer-2")["admission_id"], "writer-2"); self.clock.advance(31); orch.mark_unknown(proof_admission["admission_id"])
+        with self.assertRaises(AuthorityViolation): orch.recover(proof_admission["admission_id"], {"synthetic": True, "safe_termination": True, "authority_digest": self.authority.authority_digest})
+        orch.close()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

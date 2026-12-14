@@ -1,0 +1,12 @@
+# INFRA-005-B-R3: Minimal synthetic authority-boundary closure
+
+Authority: existing INFRA-005 bounded research plus owner-directed next eligible assignment. Status: registered, pending exact native preflight and one controlled dispatch. Branch research/cloud-orchestration-qualification, exact baseline b1a76a773ed923a92752c6801d0f62ee28509ef2. Executor native Codex GPT-5.6 Luna High Standard included; reviewer regular Chat GPT-6.2 High. One writer and no duplicate.
+
+R2 independent verdict: substantial partial synthetic acceptance. Durable policy pinning, registered review-target binding, queue bypass and automatic mock successor are accepted within the tested scope. Native eleven tests and compile passed; historical evidence preserved. No aggregate 15/15, live or unattended acceptance.
+
+Correct only three demonstrated source-level defects:
+1. Accept only independently supplied, immutable synthetic observations for recovery, bound to the exact admission. The orchestrator may not infer or manufacture safe termination from the admission. Unknown retains ownership until anchored evidence or an authoritative terminal receipt.
+2. Pin canonical protected engineering resource and producer identities in trusted synthetic policy. Different arbitrary labels must not bypass single-branch engineering exclusion, and one underlying producer must not acquire a new identity for independent review.
+3. Prevent contradictory eligibility for reserved, active, unknown or blocked tasks. Provide explicit aggregate ready, waiting, blocked and complete states.
+
+Add focused negative regressions reproducing these exact defects, preserve accepted R2 behavior and prior evidence, run the R2 regression suite when compatible and document any version-aware equivalent. Publish real commands/exits, evidence and one exact reviewed remote checkpoint. Stop for independent review. Use only standard library and synthetic fixtures and write only research/infra-005-cloud-orchestration/. No live adapters, auth or secrets, network execution, schedules, CI, more cost, previews, production or product work. Do not expand simulator scope. After R3, freeze it as an offline research artifact if a demonstrated safety gap remains rather than commissioning another broad iteration. Live C/D still require actual supported native interfaces, account-specific model and included-usage verification, and a separately observed Mac-disconnected cycle.

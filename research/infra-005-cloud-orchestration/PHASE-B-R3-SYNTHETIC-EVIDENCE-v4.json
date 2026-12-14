@@ -1,0 +1,603 @@
+{
+  "allowance": "Standard included only",
+  "assigned_baseline": "b1a76a773ed923a92752c6801d0f62ee28509ef2",
+  "assignment": "INFRA-005-B-R3",
+  "assignment_commit": "328d31e483c7eec0b4ceedf6c48021223bdc3902",
+  "branch": "research/cloud-orchestration-qualification",
+  "commands": [
+    {
+      "command": "python research/infra-005-cloud-orchestration/test_orchestrator_r3.py",
+      "exit": 0,
+      "stderr": "test_r3_01_recovery_requires_independent_immutable_observation (__main__.R3Tests.test_r3_01_recovery_requires_independent_immutable_observation) ... ok\ntest_r3_02_resource_aliases_and_producer_labels_cannot_bypass_policy (__main__.R3Tests.test_r3_02_resource_aliases_and_producer_labels_cannot_bypass_policy) ... ok\ntest_r3_03_same_underlying_producer_cannot_self_review_with_new_writer_label (__main__.R3Tests.test_r3_03_same_underlying_producer_cannot_self_review_with_new_writer_label) ... ok\ntest_r3_04_distinct_trusted_reviewer_can_accept_and_continue (__main__.R3Tests.test_r3_04_distinct_trusted_reviewer_can_accept_and_continue) ... ok\ntest_r3_05_aggregate_states_are_truthful_across_waiting_blocked_and_complete (__main__.R3Tests.test_r3_05_aggregate_states_are_truthful_across_waiting_blocked_and_complete) ... ok\ntest_r3_06_unknown_holds_resource_until_late_terminal_receipt (__main__.R3Tests.test_r3_06_unknown_holds_resource_until_late_terminal_receipt) ... ok\ntest_r3_07_r2_proof_shape_is_version_aware_rejection (__main__.R3Tests.test_r3_07_r2_proof_shape_is_version_aware_rejection) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.191s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "command": "python -m py_compile orchestrator.py test_orchestrator_r3.py run_qualification_r3.py",
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": "python research/infra-005-cloud-orchestration/run_qualification_r3.py",
+      "exit": 0,
+      "result": "bounded synthetic cycles emitted"
+    }
+  ],
+  "credentials_used": false,
+  "criterion_matrix": [
+    {
+      "criterion": "independently supplied immutable reconciliation observation",
+      "evidence": "test_r3_01/test_r3_06; manufacture and forged observation rejected",
+      "status": "passed"
+    },
+    {
+      "criterion": "canonical protected engineering resource policy",
+      "evidence": "test_r3_02; arbitrary labels collide on one resource identity",
+      "status": "passed"
+    },
+    {
+      "criterion": "trusted canonical producer policy",
+      "evidence": "test_r3_02/test_r3_03; writer labels do not create producer identities",
+      "status": "passed"
+    },
+    {
+      "criterion": "truthful ready/waiting/blocked/complete aggregate states",
+      "evidence": "test_r3_05",
+      "status": "passed"
+    },
+    {
+      "criterion": "accepted R2 mock continuation preserved",
+      "evidence": "accepted_continuation; parent then child completed",
+      "status": "passed"
+    },
+    {
+      "criterion": "exact independent review and wrong-checkpoint negative",
+      "evidence": "test_r3_03/test_r3_04; trusted_review",
+      "status": "passed"
+    },
+    {
+      "criterion": "version-aware historical R2 proof rejection",
+      "evidence": "test_r3_07",
+      "status": "passed"
+    },
+    {
+      "criterion": "prior v1/R1/R2 evidence preservation",
+      "evidence": "recorded hashes; no prior evidence files modified",
+      "status": "preserved"
+    },
+    {
+      "criterion": "live provider, authentication, network execution or C/D qualification",
+      "evidence": "outside registered synthetic scope",
+      "status": "not_run"
+    }
+  ],
+  "cycles": {
+    "accepted_continuation": {
+      "child_admission": {
+        "acknowledged_at": 1000,
+        "adapter_role": "codex",
+        "admission_id": "af01681b15340d0ba0ea91112f3c9658327a6577700da95e37cf71bd759c23ac",
+        "allowance": "standard-included",
+        "assignment_digest": "infra-005-b-r3-immutable-assignment",
+        "attempt": 1,
+        "checkpoint_identity": "cp-child",
+        "deadline": 1030,
+        "effort": "high",
+        "expected_branch": "research/cloud-orchestration-qualification",
+        "model": "GPT-5.6 Luna High",
+        "producer_id": "synthetic-producer-primary",
+        "reserved_at": 1000,
+        "resource": "f22a9c22acceeebaa6c4079387c2108d1ff41143bfe1a217f3e397c655e53f58",
+        "resource_id": "f22a9c22acceeebaa6c4079387c2108d1ff41143bfe1a217f3e397c655e53f58",
+        "state": "active",
+        "task_id": "child",
+        "terminal_digest": null,
+        "writer_id": "driver:child:1"
+      },
+      "child_receipt": {
+        "adapter_role": "codex",
+        "admission_id": "af01681b15340d0ba0ea91112f3c9658327a6577700da95e37cf71bd759c23ac",
+        "allowance": "standard-included",
+        "assignment_digest": "infra-005-b-r3-immutable-assignment",
+        "attempt": 1,
+        "checkpoint_identity": "cp-child",
+        "effort": "high",
+        "expected_branch": "research/cloud-orchestration-qualification",
+        "model": "GPT-5.6 Luna High",
+        "outcome": "success",
+        "producer_id": "synthetic-producer-primary",
+        "resource": "f22a9c22acceeebaa6c4079387c2108d1ff41143bfe1a217f3e397c655e53f58",
+        "result": {},
+        "synthetic": true,
+        "task_id": "child",
+        "terminal": true,
+        "terminal_digest": "2a3a0e63285a95b3ec58875a6e01b13d21d0164df2da26470dcfdfeff8cc845e",
+        "writer_id": "driver:child:1"
+      },
+      "child_result": {
+        "accepted_task": null,
+        "event_id": "d8659825540f58e5f9514d2c379ab67a8e632629a712465479891eb4dcb27476",
+        "reconciled_late": false,
+        "state": "completed",
+        "successors": [],
+        "task_id": "child"
+      },
+      "events": [
+        {
+          "admission_id": null,
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "a052e458dfd5bd6ba6981ea1486e04a75259a577a2463da41de237e7fd30bf19",
+          "kind": "task_registered",
+          "payload": {
+            "authority_digest": "3bee52c60a90c87ed0350ad1fd95505d785b5aa8226ef4eddb78376a283def3b",
+            "resource_id": "f22a9c22acceeebaa6c4079387c2108d1ff41143bfe1a217f3e397c655e53f58",
+            "spec_digest": "9c4a0729a5f9bf11135e59cd8e41bc1262d817116d2a25b4deaccf80dcd58970"
+          },
+          "seq": 1,
+          "synthetic": 1,
+          "task_id": "parent"
+        },
+        {
+          "admission_id": "165d81d3a24bc2a5034214cddc5448cae165330b8aca96b95d8b525eb020483c",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "f059cc6c1014222c5eb0f25e71c669502b5d29d4f3a79985410358e736f240ae",
+          "kind": "admission_reserved",
+          "payload": {
+            "authority_digest": "3bee52c60a90c87ed0350ad1fd95505d785b5aa8226ef4eddb78376a283def3b",
+            "producer_id": "synthetic-producer-primary",
+            "resource_id": "f22a9c22acceeebaa6c4079387c2108d1ff41143bfe1a217f3e397c655e53f58"
+          },
+          "seq": 2,
+          "synthetic": 1,
+          "task_id": "parent"
+        },
+        {
+          "admission_id": "165d81d3a24bc2a5034214cddc5448cae165330b8aca96b95d8b525eb020483c",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "734219f804bb63613d021c2d84404cf3bea2c04914bb845310947d051b242456",
+          "kind": "admission_acknowledged",
+          "payload": {
+            "deadline": 1030,
+            "producer_id": "synthetic-producer-primary"
+          },
+          "seq": 3,
+          "synthetic": 1,
+          "task_id": "parent"
+        },
+        {
+          "admission_id": "165d81d3a24bc2a5034214cddc5448cae165330b8aca96b95d8b525eb020483c",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "24234f36117b5757a33a0b040a4576bb6e3974a6fcafd792853533ccbc9a1e75",
+          "kind": "terminal_receipt",
+          "payload": {
+            "admission_id": "165d81d3a24bc2a5034214cddc5448cae165330b8aca96b95d8b525eb020483c",
+            "outcome": "success",
+            "receipt_digest": "17b90045afbc907e6aa447826a61d6c4013f579c369a968ceb8674c962a66412"
+          },
+          "seq": 4,
+          "synthetic": 1,
+          "task_id": "parent"
+        },
+        {
+          "admission_id": null,
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "9a510d2842a16b3b8a450db96051838f3706642d614c57d740d736e40e179280",
+          "kind": "successor_registered",
+          "payload": {
+            "authority_digest": "3bee52c60a90c87ed0350ad1fd95505d785b5aa8226ef4eddb78376a283def3b",
+            "depends_on": [
+              "parent"
+            ],
+            "resource_id": "f22a9c22acceeebaa6c4079387c2108d1ff41143bfe1a217f3e397c655e53f58"
+          },
+          "seq": 5,
+          "synthetic": 1,
+          "task_id": "child"
+        },
+        {
+          "admission_id": "af01681b15340d0ba0ea91112f3c9658327a6577700da95e37cf71bd759c23ac",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "337bc415f88432e795247d09dc5d565cf5820908cd125bed7fa8aa122fdf9188",
+          "kind": "admission_reserved",
+          "payload": {
+            "authority_digest": "3bee52c60a90c87ed0350ad1fd95505d785b5aa8226ef4eddb78376a283def3b",
+            "producer_id": "synthetic-producer-primary",
+            "resource_id": "f22a9c22acceeebaa6c4079387c2108d1ff41143bfe1a217f3e397c655e53f58"
+          },
+          "seq": 6,
+          "synthetic": 1,
+          "task_id": "child"
+        },
+        {
+          "admission_id": "af01681b15340d0ba0ea91112f3c9658327a6577700da95e37cf71bd759c23ac",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "8bd46b50dfbc62feb57e70b0f0f993a4b67cc1e5721f441f6d9a02c58ac3b5ab",
+          "kind": "admission_acknowledged",
+          "payload": {
+            "deadline": 1030,
+            "producer_id": "synthetic-producer-primary"
+          },
+          "seq": 7,
+          "synthetic": 1,
+          "task_id": "child"
+        },
+        {
+          "admission_id": "af01681b15340d0ba0ea91112f3c9658327a6577700da95e37cf71bd759c23ac",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "d8659825540f58e5f9514d2c379ab67a8e632629a712465479891eb4dcb27476",
+          "kind": "terminal_receipt",
+          "payload": {
+            "admission_id": "af01681b15340d0ba0ea91112f3c9658327a6577700da95e37cf71bd759c23ac",
+            "outcome": "success",
+            "receipt_digest": "2a3a0e63285a95b3ec58875a6e01b13d21d0164df2da26470dcfdfeff8cc845e"
+          },
+          "seq": 8,
+          "synthetic": 1,
+          "task_id": "child"
+        }
+      ],
+      "parent_receipt": {
+        "adapter_role": "codex",
+        "admission_id": "165d81d3a24bc2a5034214cddc5448cae165330b8aca96b95d8b525eb020483c",
+        "allowance": "standard-included",
+        "assignment_digest": "infra-005-b-r3-immutable-assignment",
+        "attempt": 1,
+        "checkpoint_identity": "cp-parent",
+        "effort": "high",
+        "expected_branch": "research/cloud-orchestration-qualification",
+        "model": "GPT-5.6 Luna High",
+        "outcome": "success",
+        "producer_id": "synthetic-producer-primary",
+        "resource": "f22a9c22acceeebaa6c4079387c2108d1ff41143bfe1a217f3e397c655e53f58",
+        "result": {},
+        "synthetic": true,
+        "task_id": "parent",
+        "terminal": true,
+        "terminal_digest": "17b90045afbc907e6aa447826a61d6c4013f579c369a968ceb8674c962a66412",
+        "writer_id": "driver:parent:1"
+      },
+      "parent_result": {
+        "accepted_task": null,
+        "event_id": "24234f36117b5757a33a0b040a4576bb6e3974a6fcafd792853533ccbc9a1e75",
+        "reconciled_late": false,
+        "state": "completed",
+        "successors": [
+          "child"
+        ],
+        "task_id": "parent"
+      },
+      "state_after_child": "complete",
+      "state_after_parent": "ready"
+    },
+    "canonical_policy": {
+      "alias_collision_rejected_as": "AdmissionRejected",
+      "canonical_resource": "f22a9c22acceeebaa6c4079387c2108d1ff41143bfe1a217f3e397c655e53f58",
+      "first_result": {
+        "accepted_task": null,
+        "event_id": "2d3df5a54e41c045ff2cc6e5054b98dec0a396bc2ab0be7352cb521c6ad29fe5",
+        "reconciled_late": false,
+        "state": "completed",
+        "successors": [],
+        "task_id": "one"
+      },
+      "producer_for_first": "synthetic-producer-primary",
+      "producer_for_second": "synthetic-producer-primary"
+    },
+    "independent_observation_recovery": {
+      "events": [
+        {
+          "admission_id": null,
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "2e1de37bf59ccf04b6412bef4e366fcf37a3c759c8ccc78c8b6c06cc5d152758",
+          "kind": "task_registered",
+          "payload": {
+            "authority_digest": "3bee52c60a90c87ed0350ad1fd95505d785b5aa8226ef4eddb78376a283def3b",
+            "resource_id": "f22a9c22acceeebaa6c4079387c2108d1ff41143bfe1a217f3e397c655e53f58",
+            "spec_digest": "1bea916528924e7e2c9015e617bac93fdf831c22fde63a87ca8279c9c0a2abd4"
+          },
+          "seq": 1,
+          "synthetic": 1,
+          "task_id": "recover"
+        },
+        {
+          "admission_id": "1c7b61ffbc9b4acdbfaa6f68192e426398931b42be9803bc5e23a941ca36db65",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "28192476296901be88ef2619635f7896a9fc49315df73bdfccc6ddc9caf1cb08",
+          "kind": "admission_reserved",
+          "payload": {
+            "authority_digest": "3bee52c60a90c87ed0350ad1fd95505d785b5aa8226ef4eddb78376a283def3b",
+            "producer_id": "synthetic-producer-primary",
+            "resource_id": "f22a9c22acceeebaa6c4079387c2108d1ff41143bfe1a217f3e397c655e53f58"
+          },
+          "seq": 2,
+          "synthetic": 1,
+          "task_id": "recover"
+        },
+        {
+          "admission_id": "1c7b61ffbc9b4acdbfaa6f68192e426398931b42be9803bc5e23a941ca36db65",
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "4771a2119af0ff0312866113b620ad75a5572939d4951f386fd6aa191ddc09b0",
+          "kind": "admission_acknowledged",
+          "payload": {
+            "deadline": 1005,
+            "producer_id": "synthetic-producer-primary"
+          },
+          "seq": 3,
+          "synthetic": 1,
+          "task_id": "recover"
+        },
+        {
+          "admission_id": "1c7b61ffbc9b4acdbfaa6f68192e426398931b42be9803bc5e23a941ca36db65",
+          "attempt": 1,
+          "created_at": 1006,
+          "event_id": "e2d4e04ef00928019a29b3a09dbb91c752a2e841d60fabe7d8fb12a56195aa6c",
+          "kind": "execution_unknown",
+          "payload": {
+            "deadline": 1005,
+            "producer_id": "synthetic-producer-primary",
+            "resource_id": "f22a9c22acceeebaa6c4079387c2108d1ff41143bfe1a217f3e397c655e53f58"
+          },
+          "seq": 4,
+          "synthetic": 1,
+          "task_id": "recover"
+        },
+        {
+          "admission_id": "1c7b61ffbc9b4acdbfaa6f68192e426398931b42be9803bc5e23a941ca36db65",
+          "attempt": 1,
+          "created_at": 1006,
+          "event_id": "04322207cf9132b4e57edb975eee9600ba953ab4327baf9f628535b68ef72807",
+          "kind": "admission_terminated_for_recovery",
+          "payload": {
+            "proof_digest": "5bfd33bd789827c2e4dc79b2bec92643d9762ea76556abe7bc49915be7819ee7",
+            "reconciliation_producer_id": "efea289d449a3d9c60fa20db7d2e8b7007ce5c0a112c16f5fb0bd17c9cef67d0",
+            "resource_id": "f22a9c22acceeebaa6c4079387c2108d1ff41143bfe1a217f3e397c655e53f58"
+          },
+          "seq": 5,
+          "synthetic": 1,
+          "task_id": "recover"
+        },
+        {
+          "admission_id": "effc4ababb42db8058289cec095ee3204772f442703525377d3427beec29fb6a",
+          "attempt": 2,
+          "created_at": 1006,
+          "event_id": "4e0555cbbacca87dae224c891cf1420f01379c770107a9da4411dd348bcac1b6",
+          "kind": "admission_reserved",
+          "payload": {
+            "authority_digest": "3bee52c60a90c87ed0350ad1fd95505d785b5aa8226ef4eddb78376a283def3b",
+            "producer_id": "synthetic-producer-primary",
+            "resource_id": "f22a9c22acceeebaa6c4079387c2108d1ff41143bfe1a217f3e397c655e53f58"
+          },
+          "seq": 6,
+          "synthetic": 1,
+          "task_id": "recover"
+        },
+        {
+          "admission_id": "effc4ababb42db8058289cec095ee3204772f442703525377d3427beec29fb6a",
+          "attempt": 2,
+          "created_at": 1006,
+          "event_id": "02e34dcf82a1634d97c528a98b7aeb45bfd26e4e76c3d053c9d7e59d4e5ca5d2",
+          "kind": "admission_acknowledged",
+          "payload": {
+            "deadline": 1011,
+            "producer_id": "synthetic-producer-primary"
+          },
+          "seq": 7,
+          "synthetic": 1,
+          "task_id": "recover"
+        },
+        {
+          "admission_id": "effc4ababb42db8058289cec095ee3204772f442703525377d3427beec29fb6a",
+          "attempt": 2,
+          "created_at": 1006,
+          "event_id": "7ce2ad6cda49fcb7e7f090a39f12074ddd95e9b69cc49716aed357a71c19360a",
+          "kind": "terminal_receipt",
+          "payload": {
+            "admission_id": "effc4ababb42db8058289cec095ee3204772f442703525377d3427beec29fb6a",
+            "outcome": "success",
+            "receipt_digest": "66b431e0e151306058410c62708548faa7d1c341ab5bfdca68c0ecd8a444d768"
+          },
+          "seq": 8,
+          "synthetic": 1,
+          "task_id": "recover"
+        }
+      ],
+      "forged_observation_rejected_as": "AuthorityViolation",
+      "orchestrator_manufacture_rejected_as": "AuthorityViolation",
+      "recovered": {
+        "admission_id": "1c7b61ffbc9b4acdbfaa6f68192e426398931b42be9803bc5e23a941ca36db65",
+        "attempt": 2,
+        "proof_digest": "5bfd33bd789827c2e4dc79b2bec92643d9762ea76556abe7bc49915be7819ee7",
+        "state": "waiting",
+        "task_id": "recover"
+      },
+      "retry_admission": {
+        "acknowledged_at": 1006,
+        "adapter_role": "codex",
+        "admission_id": "effc4ababb42db8058289cec095ee3204772f442703525377d3427beec29fb6a",
+        "allowance": "standard-included",
+        "assignment_digest": "infra-005-b-r3-immutable-assignment",
+        "attempt": 2,
+        "checkpoint_identity": "cp-recover",
+        "deadline": 1011,
+        "effort": "high",
+        "expected_branch": "research/cloud-orchestration-qualification",
+        "model": "GPT-5.6 Luna High",
+        "producer_id": "synthetic-producer-primary",
+        "reserved_at": 1006,
+        "resource": "f22a9c22acceeebaa6c4079387c2108d1ff41143bfe1a217f3e397c655e53f58",
+        "resource_id": "f22a9c22acceeebaa6c4079387c2108d1ff41143bfe1a217f3e397c655e53f58",
+        "state": "active",
+        "task_id": "recover",
+        "terminal_digest": null,
+        "writer_id": "driver:recover:2"
+      },
+      "retry_receipt": {
+        "adapter_role": "codex",
+        "admission_id": "effc4ababb42db8058289cec095ee3204772f442703525377d3427beec29fb6a",
+        "allowance": "standard-included",
+        "assignment_digest": "infra-005-b-r3-immutable-assignment",
+        "attempt": 2,
+        "checkpoint_identity": "cp-recover",
+        "effort": "high",
+        "expected_branch": "research/cloud-orchestration-qualification",
+        "model": "GPT-5.6 Luna High",
+        "outcome": "success",
+        "producer_id": "synthetic-producer-primary",
+        "resource": "f22a9c22acceeebaa6c4079387c2108d1ff41143bfe1a217f3e397c655e53f58",
+        "result": {},
+        "synthetic": true,
+        "task_id": "recover",
+        "terminal": true,
+        "terminal_digest": "66b431e0e151306058410c62708548faa7d1c341ab5bfdca68c0ecd8a444d768",
+        "writer_id": "driver:recover:2"
+      },
+      "retry_result": {
+        "accepted_task": null,
+        "event_id": "7ce2ad6cda49fcb7e7f090a39f12074ddd95e9b69cc49716aed357a71c19360a",
+        "reconciled_late": false,
+        "state": "completed",
+        "successors": [],
+        "task_id": "recover"
+      },
+      "unknown": {
+        "acknowledged_at": 1000,
+        "adapter_role": "codex",
+        "admission_id": "1c7b61ffbc9b4acdbfaa6f68192e426398931b42be9803bc5e23a941ca36db65",
+        "allowance": "standard-included",
+        "assignment_digest": "infra-005-b-r3-immutable-assignment",
+        "attempt": 1,
+        "checkpoint_identity": "cp-recover",
+        "deadline": 1005,
+        "effort": "high",
+        "expected_branch": "research/cloud-orchestration-qualification",
+        "model": "GPT-5.6 Luna High",
+        "producer_id": "synthetic-producer-primary",
+        "reserved_at": 1000,
+        "resource": "f22a9c22acceeebaa6c4079387c2108d1ff41143bfe1a217f3e397c655e53f58",
+        "resource_id": "f22a9c22acceeebaa6c4079387c2108d1ff41143bfe1a217f3e397c655e53f58",
+        "state": "unknown",
+        "task_id": "recover",
+        "terminal_digest": null,
+        "writer_id": "writer"
+      },
+      "valid_observation": {
+        "admission_id": "1c7b61ffbc9b4acdbfaa6f68192e426398931b42be9803bc5e23a941ca36db65",
+        "attempt": 1,
+        "producer_id": "efea289d449a3d9c60fa20db7d2e8b7007ce5c0a112c16f5fb0bd17c9cef67d0",
+        "proof_digest": "5bfd33bd789827c2e4dc79b2bec92643d9762ea76556abe7bc49915be7819ee7",
+        "proof_kind": "safe-termination",
+        "resource": "f22a9c22acceeebaa6c4079387c2108d1ff41143bfe1a217f3e397c655e53f58",
+        "source": "independent-synthetic-verifier",
+        "synthetic": true,
+        "task_id": "recover",
+        "verifier_id": "synthetic-independent-reconciler"
+      }
+    },
+    "trusted_review": {
+      "accepted": 1,
+      "review_receipt": {
+        "adapter_role": "independent-review",
+        "admission_id": "5292986bb491eeb0210f988c4984ce0ec211629ca659907035370b7a9c30a0c4",
+        "allowance": "standard-included",
+        "assignment_digest": "infra-005-b-r3-immutable-assignment",
+        "attempt": 1,
+        "checkpoint_identity": "cp-review",
+        "effort": "high",
+        "expected_branch": "research/cloud-orchestration-qualification",
+        "model": "GPT-6.2 High",
+        "outcome": "success",
+        "producer_id": "synthetic-producer-review",
+        "resource": "f22a9c22acceeebaa6c4079387c2108d1ff41143bfe1a217f3e397c655e53f58",
+        "result": {},
+        "review_decision": "accept",
+        "review_decision_digest": "1fa5e00672ce9a6d967707f51a1b658e1d6cc5780bebaf5e691d94a5b986fb85",
+        "reviewed_admission_id": "b0dc8c4e8415258f79063d575967af340ce7700b041686d6e617312de3e86b21",
+        "reviewed_attempt": 1,
+        "reviewed_checkpoint_identity": "cp-work",
+        "reviewed_task_id": "work",
+        "reviewed_terminal_digest": "f14c595f7f3791501e811e98db9f44fd0c742eaa5efd2e0ca6eb930f94b32c76",
+        "reviewer_admission_id": "5292986bb491eeb0210f988c4984ce0ec211629ca659907035370b7a9c30a0c4",
+        "reviewer_id": "driver:review:1",
+        "reviewer_model": "GPT-6.2 High",
+        "reviewer_producer_id": "synthetic-producer-review",
+        "reviewer_role": "independent-review",
+        "synthetic": true,
+        "task_id": "review",
+        "terminal": true,
+        "terminal_digest": "78a7d329512182704464dc714d727799071545f06bfe7b71be8bab919e697cec",
+        "writer_id": "driver:review:1"
+      },
+      "review_result": {
+        "accepted_task": "work",
+        "event_id": "f63ab73a8ebe0a13cc2f71132a22b0c35d9313729c09ca9339ed790d8e737d05",
+        "reconciled_late": false,
+        "state": "completed",
+        "successors": [],
+        "task_id": "review"
+      },
+      "work_receipt": {
+        "adapter_role": "codex",
+        "admission_id": "b0dc8c4e8415258f79063d575967af340ce7700b041686d6e617312de3e86b21",
+        "allowance": "standard-included",
+        "assignment_digest": "infra-005-b-r3-immutable-assignment",
+        "attempt": 1,
+        "checkpoint_identity": "cp-work",
+        "effort": "high",
+        "expected_branch": "research/cloud-orchestration-qualification",
+        "model": "GPT-5.6 Luna High",
+        "outcome": "success",
+        "producer_id": "synthetic-producer-primary",
+        "resource": "f22a9c22acceeebaa6c4079387c2108d1ff41143bfe1a217f3e397c655e53f58",
+        "result": {},
+        "synthetic": true,
+        "task_id": "work",
+        "terminal": true,
+        "terminal_digest": "f14c595f7f3791501e811e98db9f44fd0c742eaa5efd2e0ca6eb930f94b32c76",
+        "writer_id": "producer-label"
+      },
+      "work_result": {
+        "accepted_task": null,
+        "event_id": "23efe89b1746cd01509ad2c727bcb3b5a0ed18aded875fdffea7a240632c69fe",
+        "reconciled_late": false,
+        "state": "completed",
+        "successors": [],
+        "task_id": "work"
+      },
+      "wrong_checkpoint_rejected_as": "StaleReceipt"
+    }
+  },
+  "environment_observation": {
+    "connectivity": "connected",
+    "network_policy": "restricted/enforced",
+    "phase": "running",
+    "preview_opened": false,
+    "runtime_variables": [],
+    "secrets": []
+  },
+  "limitations": [
+    "This is a synthetic standard-library correction only; no provider, authentication, credentials or live network execution was used.",
+    "R2 tests that depended on orchestrator-generated reconciliation proofs or arbitrary writer-derived producer IDs are intentionally version-incompatible; R3 replacements are explicit and recorded.",
+    "Independent regular Chat GPT-6.2 High review remains required; live C/D and unattended execution remain blocked."
+  ],
+  "live_adapters": false,
+  "model": "GPT-5.6 Luna High",
+  "network_requests": false,
+  "pre_publish_head": "b1a76a773ed923a92752c6801d0f62ee28509ef2",
+  "r1_sha256": "6796be8d7983db4372f2320aede56e62fce1e17491593045a5ad09dbbc9f8709",
+  "r2_sha256": "f6770e402f413b21f4428a49e98a7a715f3ba36a21fbe9b740db7d77a91730a5",
+  "result": "r3_minimal_synthetic_boundary_correction_ready_for_independent_review",
+  "schema_version": 4,
+  "synthetic_only": true,
+  "v1_sha256": "fed2393b36bbb83de2ac0f1d5e9c0baa1f0895b25c9059a0a83ce0ca9f1cf6ce"
+}

@@ -84,6 +84,7 @@ class ExecutionContext:
     authorization_digest: str
     branch: str
     scope: str = SCOPE_PREFIX
+    producer_id: str = "synthetic-producer-primary"
 
 
 @dataclass(frozen=True)
@@ -98,12 +99,13 @@ class Authority:
     authorization_digest: str = "infra-005-b-r2-owner-authorization"
     models: Mapping[str, str] = field(default_factory=lambda: dict(ROLE_MODELS))
     reconciliation_verifier_id: str = "synthetic-independent-reconciler"
+    trusted_producer_ids: tuple[str, ...] = ("synthetic-producer-primary", "synthetic-producer-review")
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "models", MappingProxyType(dict(sorted(dict(self.models).items()))))
 
     def policy_document(self) -> dict[str, Any]:
-        return {"assignment_digest": self.assignment_digest, "branch": self.branch, "scope_prefix": self.scope_prefix, "effort": self.effort, "allowance": self.allowance, "window": [self.window_start, self.window_end], "authorization_digest": self.authorization_digest, "models": dict(self.models), "reconciliation_verifier_id": self.reconciliation_verifier_id}
+        return {"assignment_digest": self.assignment_digest, "branch": self.branch, "scope_prefix": self.scope_prefix, "effort": self.effort, "allowance": self.allowance, "window": [self.window_start, self.window_end], "authorization_digest": self.authorization_digest, "models": dict(self.models), "reconciliation_verifier_id": self.reconciliation_verifier_id, "trusted_producer_ids": list(self.trusted_producer_ids)}
 
     @property
     def authority_digest(self) -> str:
@@ -126,13 +128,13 @@ class Authority:
         return candidate.as_posix()
 
     def resource_identity(self, resource: str) -> str:
-        return digest({"policy": self.authority_digest, "branch": self.branch, "resource_label": self.normalized_resource_label(resource)})
+        self.normalized_resource_label(resource)
+        return digest({"policy": self.authority_digest, "branch": self.branch, "scope": self.scope_prefix, "protected_resource": "engineering-branch"})
 
-    def producer_identity(self, writer_id: str) -> str:
-        value = str(writer_id).strip().casefold()
-        if not value:
-            raise AuthorityViolation("producer identity is empty")
-        return digest({"policy": self.authority_digest, "producer_label": value})
+    def producer_identity(self, producer_id: str) -> str:
+        if producer_id not in self.trusted_producer_ids:
+            raise AuthorityViolation("producer identity is not in trusted synthetic policy")
+        return producer_id
 
     def reconciliation_identity(self) -> str:
         return digest({"policy": self.authority_digest, "producer_label": self.reconciliation_verifier_id})
@@ -224,13 +226,32 @@ class IndependentReviewAdapter(SyntheticAdapter):
         return payload
 
 
+@dataclass(frozen=True)
+class SyntheticObservation:
+    """Immutable, independently supplied synthetic reconciliation evidence."""
+
+    synthetic: bool
+    proof_kind: str
+    admission_id: str
+    task_id: str
+    attempt: int
+    resource: str
+    producer_id: str
+    verifier_id: str
+    source: str
+    proof_digest: str
+
+    @classmethod
+    def from_fields(cls, *, proof_kind: str, admission_id: str, task_id: str, attempt: int, resource: str, producer_id: str, verifier_id: str, source: str = "independent-synthetic-verifier") -> "SyntheticObservation":
+        fields = {"synthetic": True, "proof_kind": proof_kind, "admission_id": admission_id, "task_id": task_id, "attempt": attempt, "resource": resource, "producer_id": producer_id, "verifier_id": verifier_id, "source": source}
+        return cls(**fields, proof_digest=_proof_digest(fields))
+
+    def as_dict(self) -> dict[str, Any]:
+        return {"synthetic": self.synthetic, "proof_kind": self.proof_kind, "admission_id": self.admission_id, "task_id": self.task_id, "attempt": self.attempt, "resource": self.resource, "producer_id": self.producer_id, "verifier_id": self.verifier_id, "source": self.source, "proof_digest": self.proof_digest}
+
+
 class ReconciliationAdapter(SyntheticAdapter):
     def __init__(self) -> None: super().__init__("reconciliation")
-
-    def proof(self, admission: dict[str, Any], authority: Authority, *, kind: str = "safe-termination") -> dict[str, Any]:
-        proof: dict[str, Any] = {"synthetic": True, "proof_kind": kind, "admission_id": admission["admission_id"], "task_id": admission["task_id"], "attempt": admission["attempt"], "resource": admission["resource"], "producer_id": authority.reconciliation_identity(), "verifier_id": authority.reconciliation_verifier_id}
-        proof["proof_digest"] = _proof_digest(proof)
-        return proof
 
 
 class EscalationAdapter(SyntheticAdapter):
@@ -337,7 +358,7 @@ class Orchestrator:
             raise AdmissionRejected("runtime model, effort or allowance mismatch")
         if self.context.branch != self.authority.branch or self.context.scope != self.authority.scope_prefix:
             raise AdmissionRejected("runtime branch or scope mismatch")
-        if self.context.authorization_digest != self.authority.authorization_digest:
+        if self.context.authorization_digest != self.authority.authorization_digest or self.context.producer_id not in self.authority.trusted_producer_ids:
             raise AdmissionRejected("runtime authorization mismatch")
 
     def register(self, spec: TaskSpec) -> bool:
@@ -386,8 +407,12 @@ class Orchestrator:
     def eligibility(self, task_id: str) -> dict[str, Any]:
         row = self._row(task_id)
         spec = self._spec(row)
-        if row["state"] in {"completed", "failed", "terminal", "stopped", "expired"}:
-            return {"task_id": task_id, "status": row["state"], "eligible": False, "reason": row["state"]}
+        if row["state"] == "completed":
+            return {"task_id": task_id, "status": "complete", "eligible": False, "reason": "complete"}
+        if row["state"] in {"failed", "terminal", "stopped", "expired", "blocked"}:
+            return {"task_id": task_id, "status": "blocked", "eligible": False, "reason": row["state"]}
+        if row["state"] in {"reserved", "active"}:
+            return {"task_id": task_id, "status": "waiting", "eligible": False, "reason": f"admission is {row['state']}"}
         if row["state"] == "unknown":
             return {"task_id": task_id, "status": "unknown", "eligible": False, "reason": "anchored reconciliation or exact late terminal receipt required"}
         paused, stopped, expiry = self._controls()
@@ -414,7 +439,7 @@ class Orchestrator:
             raise AdmissionRejected(eligibility["reason"] or eligibility["status"])
         self._context_allowed(TaskSpec(**spec))
         existing = self._task_admission(task_id, row["attempt"])
-        producer_id = self.authority.producer_identity(writer_id)
+        producer_id = self.authority.producer_identity(self.context.producer_id)
         if existing and existing["state"] in {"reserved", "active", "unknown"}:
             if existing["writer_id"] == writer_id and existing["producer_id"] == producer_id:
                 return dict(existing)
@@ -444,7 +469,7 @@ class Orchestrator:
 
     def _ack_locked(self, admission_id: str, writer_id: str) -> dict[str, Any]:
         admission = self._admission_row(admission_id)
-        if admission["writer_id"] != writer_id or admission["producer_id"] != self.authority.producer_identity(writer_id) or admission["state"] != "reserved":
+        if admission["writer_id"] != writer_id or admission["producer_id"] != self.authority.producer_identity(self.context.producer_id) or admission["state"] != "reserved":
             raise AdmissionRejected("reservation acknowledgement ownership/state mismatch")
         task = self._row(admission["task_id"])
         spec = self._spec(task)
@@ -565,7 +590,7 @@ class Orchestrator:
         for key in ("task_id", "attempt", "assignment_digest", "expected_branch", "checkpoint_identity", "resource", "writer_id", "producer_id", "adapter_role", "model", "effort", "allowance"):
             if receipt[key] != admission[key]:
                 raise StaleReceipt(f"receipt {key} mismatch")
-        if receipt["producer_id"] != self.authority.producer_identity(receipt["writer_id"]):
+        if receipt["producer_id"] != self.authority.producer_identity(self.context.producer_id):
             raise StaleReceipt("receipt producer is not anchored to trusted policy")
         if receipt["terminal_digest"] != _receipt_digest(receipt) or receipt["outcome"] not in {"success", "failure"}:
             raise StaleReceipt("terminal digest or outcome mismatch")
@@ -633,16 +658,16 @@ class Orchestrator:
             raise
 
     def reconciliation_proof(self, admission_id: str, *, kind: str = "safe-termination") -> dict[str, Any]:
-        return ReconciliationAdapter().proof(self.admission(admission_id), self.authority, kind=kind)
+        raise AuthorityViolation("orchestrator cannot manufacture reconciliation observations")
 
     def _validate_reconciliation_proof(self, admission: sqlite3.Row, proof: dict[str, Any]) -> None:
-        required = {"synthetic", "proof_kind", "admission_id", "task_id", "attempt", "resource", "producer_id", "verifier_id", "proof_digest"}
+        required = {"synthetic", "proof_kind", "admission_id", "task_id", "attempt", "resource", "producer_id", "verifier_id", "source", "proof_digest"}
         if not required.issubset(proof) or proof.get("synthetic") is not True:
             raise AuthorityViolation("complete synthetic reconciliation evidence is required")
         for key in ("admission_id", "task_id", "attempt", "resource"):
             if proof[key] != admission[key]:
                 raise AuthorityViolation("reconciliation evidence is bound to another admission")
-        if proof["producer_id"] != self.authority.reconciliation_identity() or proof["verifier_id"] != self.authority.reconciliation_verifier_id:
+        if proof["producer_id"] != self.authority.reconciliation_identity() or proof["verifier_id"] != self.authority.reconciliation_verifier_id or proof["source"] != "independent-synthetic-verifier":
             raise AuthorityViolation("reconciliation producer is not trusted policy")
         if proof["producer_id"] == admission["producer_id"] or proof["verifier_id"] == admission["writer_id"]:
             raise AuthorityViolation("self-supplied reconciliation evidence is forbidden")
@@ -716,3 +741,17 @@ class Orchestrator:
 
     def queue(self) -> list[dict[str, Any]]:
         return [{**dict(row), "eligibility": self.eligibility(row["task_id"])} for row in self._db.execute("SELECT task_id,state,attempt,accepted FROM tasks ORDER BY created_at,task_id")]
+
+    def aggregate_state(self) -> str:
+        """Return one truthful queue-level state: ready, waiting, blocked, complete."""
+        rows = self.queue()
+        if not rows:
+            return "complete"
+        statuses = [item["eligibility"]["status"] for item in rows]
+        if any(item["eligibility"]["eligible"] for item in rows):
+            return "ready"
+        if all(status == "complete" for status in statuses):
+            return "complete"
+        if any(status in {"waiting", "unknown"} for status in statuses):
+            return "waiting"
+        return "blocked"

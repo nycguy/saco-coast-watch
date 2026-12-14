@@ -1,0 +1,471 @@
+{
+  "acceptance": [
+    {
+      "criterion": "dependency eligibility and successor generation",
+      "evidence": "task_to_successor",
+      "status": "passed"
+    },
+    {
+      "criterion": "SQLite durable state and restart",
+      "evidence": "unit/integration test",
+      "status": "passed"
+    },
+    {
+      "criterion": "atomic idempotent admission and exclusive writer",
+      "evidence": "unit/integration test",
+      "status": "passed"
+    },
+    {
+      "criterion": "exact terminal receipt and stale rejection",
+      "evidence": "unit/integration test",
+      "status": "passed"
+    },
+    {
+      "criterion": "independent acceptance before dependent admission",
+      "evidence": "task_to_successor",
+      "status": "passed"
+    },
+    {
+      "criterion": "missing callback, unknown state and bounded recovery",
+      "evidence": "independent_lane_recovery",
+      "status": "passed"
+    },
+    {
+      "criterion": "feature failure isolation and escalation deduplication",
+      "evidence": "unit/integration test and global_blocked_escalation",
+      "status": "passed"
+    },
+    {
+      "criterion": "authorization/model/effort/allowance/pause/expiry/stop enforcement",
+      "evidence": "unit/integration test",
+      "status": "passed"
+    },
+    {
+      "criterion": "real provider, native session, Mac-disconnection or zero-cost entitlement",
+      "evidence": "explicitly outside Phase B synthetic scope",
+      "status": "not_run"
+    },
+    {
+      "criterion": "Phase C/D actual qualification",
+      "evidence": "requires verified supported interface, entitlement, authority and independent native review",
+      "status": "blocked"
+    }
+  ],
+  "actions_executed": false,
+  "admission": {
+    "authorization_source": "registered INFRA-005 assignment/preflight; no new authorization requested",
+    "branch_conflict": false,
+    "existing_writer_conflict": false,
+    "project_state_checkpoint_disposition": "stale compared with assigned baseline; inspected and preserved, no reset",
+    "project_state_code_sha_observed": "ee8a53bce7bad0bad4b38a04319c863094316237",
+    "remote_main": "11cc6e8dd9fed2aee27cb59988388113ed7c9b6a",
+    "remote_research_branch": "11cc6e8dd9fed2aee27cb59988388113ed7c9b6a"
+  },
+  "allowance": "Standard included only",
+  "assignment": "INFRA-005-B",
+  "authority_commit": "f4c406fb262823a3ce534b2121751a14d125572c",
+  "baseline": "11cc6e8dd9fed2aee27cb59988388113ed7c9b6a",
+  "branch": "research/cloud-orchestration-qualification",
+  "prototype_code_checkpoint": "11286a187c4c136bfd256bdb64656768e7f6d85a",
+  "commands": [
+    {
+      "command": "python research/infra-005-cloud-orchestration/test_orchestrator.py",
+      "exit": 0,
+      "result": "7 tests OK"
+    },
+    {
+      "command": "python research/infra-005-cloud-orchestration/run_qualification.py",
+      "exit": 0,
+      "result": "three synthetic cycles emitted"
+    }
+  ],
+  "credentials_used": false,
+  "cycles": {
+    "global_blocked_escalation": {
+      "events": [
+        {
+          "attempt": 1,
+          "created_at": 3000,
+          "event_id": "1bc9bc53ad4384b542ab93b013f0b7942952cd4666a4f42d5d99570b54f28087",
+          "kind": "task_registered",
+          "payload": {
+            "feature": "global-guard",
+            "lane": "codex",
+            "synthetic": true
+          },
+          "seq": 1,
+          "synthetic": 1,
+          "task_id": "blocked-task"
+        },
+        {
+          "attempt": 1,
+          "created_at": 3000,
+          "event_id": "b5b534b910dd7233b95402c2617a233c2272aed61b2190b0cd2d5734edada092",
+          "kind": "escalation",
+          "payload": {
+            "dedupe_key": "blocked-task:authorization-model-mismatch",
+            "reason": "authorization-model-mismatch",
+            "synthetic": true,
+            "task_id": "blocked-task"
+          },
+          "seq": 2,
+          "synthetic": 1,
+          "task_id": "blocked-task"
+        }
+      ],
+      "summary": {
+        "admission": "rejected",
+        "first_escalation_deduplicated": false,
+        "rejection": "model mismatch",
+        "second_escalation_deduplicated": true,
+        "trace_event_count": 2
+      }
+    },
+    "independent_lane_recovery": {
+      "events": [
+        {
+          "attempt": 1,
+          "created_at": 2000,
+          "event_id": "e51b74ee1b1b0d33f788275b216f18f5ef60b3a604161baa4bfc2fcd565a8fd3",
+          "kind": "task_registered",
+          "payload": {
+            "feature": "recovery",
+            "lane": "independent-review",
+            "synthetic": true
+          },
+          "seq": 1,
+          "synthetic": 1,
+          "task_id": "recovery-task"
+        },
+        {
+          "attempt": 1,
+          "created_at": 2000,
+          "event_id": "5e70f9071217e67063245e6a8edba1c13f42ff1d0f8950e4ea4a71bfae65679a",
+          "kind": "admitted",
+          "payload": {
+            "deadline": 2030,
+            "synthetic": true,
+            "writer_token_digest": "d560814da0a9792b0ea2d66963971019c8995328ad3b203c28dc2d73b117c3d6"
+          },
+          "seq": 2,
+          "synthetic": 1,
+          "task_id": "recovery-task"
+        },
+        {
+          "attempt": 1,
+          "created_at": 2031,
+          "event_id": "8be34e75691a00aabe38620f8da79410fefb531913da3351a90a5f912eee6111",
+          "kind": "missing_callback",
+          "payload": {
+            "observed_at": 2031,
+            "synthetic": true
+          },
+          "seq": 3,
+          "synthetic": 1,
+          "task_id": "recovery-task"
+        },
+        {
+          "attempt": 2,
+          "created_at": 2031,
+          "event_id": "032f34a2559cf015257e23948cea83b53a908d92cc93ce1516e124ed5f02cf8f",
+          "kind": "bounded_recovery",
+          "payload": {
+            "new_attempt": 2,
+            "prior_attempt": 1,
+            "synthetic": true
+          },
+          "seq": 4,
+          "synthetic": 1,
+          "task_id": "recovery-task"
+        },
+        {
+          "attempt": 2,
+          "created_at": 2031,
+          "event_id": "eba75799b126dbbe6ceb9f7062b4a222a3f61ebff66c6ea2d6c2e0e436fef1c0",
+          "kind": "admitted",
+          "payload": {
+            "deadline": 2061,
+            "synthetic": true,
+            "writer_token_digest": "126c2fa665580d47d96f268a8c44dcfc519a7aad5f1ac1dee91c115dbf659ea5"
+          },
+          "seq": 5,
+          "synthetic": 1,
+          "task_id": "recovery-task"
+        },
+        {
+          "attempt": 2,
+          "created_at": 2031,
+          "event_id": "7367f79f12412aa471ec054958f43449ab0bdd598f58b23c14f7def3ac17d2be",
+          "kind": "terminal_receipt",
+          "payload": {
+            "assignment_digest": "766d611029f5a093d97a012515fe2995c85a225314462ff62c1254e2c74a2892",
+            "attempt": 2,
+            "checkpoint_identity": "cp-recovery",
+            "expected_branch": "research/cloud-orchestration-qualification",
+            "outcome": "success",
+            "synthetic": true,
+            "task_id": "recovery-task",
+            "terminal": true
+          },
+          "seq": 6,
+          "synthetic": 1,
+          "task_id": "recovery-task"
+        }
+      ],
+      "summary": {
+        "final_state": "completed",
+        "missing_callbacks": [
+          "recovery-task"
+        ],
+        "recovered_attempt": 2,
+        "trace_event_count": 6
+      }
+    },
+    "task_to_successor": {
+      "events": [
+        {
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "6f6574a545bcf5591dab0d73b48078115e8502882636628293f623105039bdcc",
+          "kind": "task_registered",
+          "payload": {
+            "feature": "cycle",
+            "lane": "planning",
+            "synthetic": true
+          },
+          "seq": 1,
+          "synthetic": 1,
+          "task_id": "cycle-plan"
+        },
+        {
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "8b795af887509a2534868502282e602e8033be29d36cd563bc9bba0336b51790",
+          "kind": "admitted",
+          "payload": {
+            "deadline": 1030,
+            "synthetic": true,
+            "writer_token_digest": "b3f71f8f0f9153965c1984cbb6860a1d233d029c8c750a1fd30d7b5645cd15d0"
+          },
+          "seq": 2,
+          "synthetic": 1,
+          "task_id": "cycle-plan"
+        },
+        {
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "0d78cfa4e04add8b8d9d113c851749674ed1a60300062f95b78e43d3036d1c72",
+          "kind": "terminal_receipt",
+          "payload": {
+            "assignment_digest": "cd2eea2cd7e112339b7f53328b3291b2aa13cd85ff7a5d08a7afc819a1af49c4",
+            "attempt": 1,
+            "checkpoint_identity": "cp-cycle-plan",
+            "expected_branch": "research/cloud-orchestration-qualification",
+            "outcome": "success",
+            "synthetic": true,
+            "task_id": "cycle-plan",
+            "terminal": true
+          },
+          "seq": 3,
+          "synthetic": 1,
+          "task_id": "cycle-plan"
+        },
+        {
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "6a2b252c37d31e80958a9b46c32c59f4bc9349544c58208c713916ba45c05192",
+          "kind": "successor_registered",
+          "payload": {
+            "depends_on": [
+              "cycle-plan"
+            ],
+            "synthetic": true
+          },
+          "seq": 4,
+          "synthetic": 1,
+          "task_id": "cycle-work"
+        },
+        {
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "65dd9934d05e33ed1e71df2a52746ebcdfd344deab807a1e5a925faf44cdf5c9",
+          "kind": "admitted",
+          "payload": {
+            "deadline": 1030,
+            "synthetic": true,
+            "writer_token_digest": "29c4a4a0c51bc68a7d73c63552ee1eabf1bfe464cf411972b1970828dd1d1ee9"
+          },
+          "seq": 5,
+          "synthetic": 1,
+          "task_id": "cycle-work"
+        },
+        {
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "059eb85b8c11ecefaa6218a1e8716d526a1fea6770586debe5bfa7816aae5772",
+          "kind": "terminal_receipt",
+          "payload": {
+            "assignment_digest": "f4759211fbb5170fbc3351f328336ec02111b46fbdeafeddc07032778a5abeac",
+            "attempt": 1,
+            "checkpoint_identity": "cp-cycle-work",
+            "expected_branch": "research/cloud-orchestration-qualification",
+            "outcome": "success",
+            "synthetic": true,
+            "task_id": "cycle-work",
+            "terminal": true
+          },
+          "seq": 6,
+          "synthetic": 1,
+          "task_id": "cycle-work"
+        },
+        {
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "8a71c7454e68646ba24858b83118c3314d1704c8046f5c8e4d049e071163bc33",
+          "kind": "successor_registered",
+          "payload": {
+            "depends_on": [
+              "cycle-work"
+            ],
+            "synthetic": true
+          },
+          "seq": 7,
+          "synthetic": 1,
+          "task_id": "cycle-review"
+        },
+        {
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "740ca0d3c94887a053a44827da2e7ad8a3f749066fb650136062c55f5bc4c678",
+          "kind": "successor_registered",
+          "payload": {
+            "depends_on": [
+              "cycle-work"
+            ],
+            "synthetic": true
+          },
+          "seq": 8,
+          "synthetic": 1,
+          "task_id": "cycle-successor"
+        },
+        {
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "d160a4db2df82598247c29553fe7a7de5925e4074698332350b22b928732e9fd",
+          "kind": "admitted",
+          "payload": {
+            "deadline": 1030,
+            "synthetic": true,
+            "writer_token_digest": "5c4514190a59a58459ee3fb95a79d505845f251c4092dc8088242ee2630f2e46"
+          },
+          "seq": 9,
+          "synthetic": 1,
+          "task_id": "cycle-review"
+        },
+        {
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "3ca1cf242ea302353e33ecfc17041923df0680991cf2c39efa1b6e2bf461bb62",
+          "kind": "terminal_receipt",
+          "payload": {
+            "accepted_task_id": "cycle-work",
+            "assignment_digest": "f4759211fbb5170fbc3351f328336ec02111b46fbdeafeddc07032778a5abeac",
+            "attempt": 1,
+            "checkpoint_identity": "cp-cycle-review",
+            "expected_branch": "research/cloud-orchestration-qualification",
+            "outcome": "success",
+            "synthetic": true,
+            "task_id": "cycle-review",
+            "terminal": true
+          },
+          "seq": 10,
+          "synthetic": 1,
+          "task_id": "cycle-review"
+        },
+        {
+          "attempt": 1,
+          "created_at": 1000,
+          "event_id": "6aba535e17fc7ce82e6365e6d5521228a292d053b9bdde65e91ab57d7b4505de",
+          "kind": "independent_acceptance",
+          "payload": {
+            "receipt_event": "3ca1cf242ea302353e33ecfc17041923df0680991cf2c39efa1b6e2bf461bb62",
+            "review_task": "cycle-review",
+            "synthetic": true
+          },
+          "seq": 11,
+          "synthetic": 1,
+          "task_id": "cycle-work"
+        }
+      ],
+      "summary": {
+        "plan": "completed",
+        "successor": {
+          "attempt": 1,
+          "eligible": true,
+          "reason": null,
+          "state": "registered",
+          "task_id": "cycle-successor"
+        },
+        "trace_event_count": 11,
+        "work": "completed_and_accepted"
+      }
+    }
+  },
+  "environment_observation": {
+    "allowance_receipt_observable": false,
+    "connectivity": "connected",
+    "exact_model_receipt_observable": false,
+    "network_policy": "restricted/enforced",
+    "runtime_variables_exposed": false,
+    "secrets_exposed": false
+  },
+  "live_adapters": false,
+  "model": "GPT-5.6 Luna High",
+  "network_requests": false,
+  "preflight_commit": "bfb2b194f5f202a17cc9d4f5167c3cde55329553",
+  "register_commit": "14592cf8ee3d842c7b3fde5abff3d637630e69cb",
+  "result": "phase_b_synthetic_prototype_qualified_phase_c_d_blocked",
+  "schema_version": 1,
+  "synthetic_only": true,
+  "trigger_snapshot": {
+    "mode": "read-only",
+    "workflows": [
+      {
+        "path": ".github/workflows/capture-history.yml",
+        "sha256": "24f122e3a9f47be4034f0f381d12742d85dd73f1448a2abd66222ecbf71f3b3c",
+        "trigger_lines": [
+          "push:",
+          "schedule:",
+          "workflow_dispatch:",
+          "repository_dispatch:"
+        ]
+      },
+      {
+        "path": ".github/workflows/data-delivery-health.yml",
+        "sha256": "da8b1906e1f66496cb7940541ee1fb4f516d2a4e1a2295dd3c3c8d658c54120d",
+        "trigger_lines": [
+          "schedule:",
+          "repository_dispatch:",
+          "workflow_dispatch:"
+        ]
+      },
+      {
+        "path": ".github/workflows/release-worker.yml",
+        "sha256": "8de7e8ece646685bd97b2b98dab12bcbc44007174ebcd4c681677d0bd7ab4148",
+        "trigger_lines": [
+          "workflow_dispatch:"
+        ]
+      },
+      {
+        "path": ".github/workflows/update-wind-and-publish.yml",
+        "sha256": "6c292fce4b42dccfc83c59d1d6e952db0e82eb48f9ed94b3a6d79351c893b370",
+        "trigger_lines": [
+          "push:",
+          "schedule:",
+          "workflow_dispatch:",
+          "repository_dispatch:"
+        ]
+      }
+    ]
+  }
+}

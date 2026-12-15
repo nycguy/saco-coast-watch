@@ -18,3 +18,7 @@ Verified publication 20cf1b563b52bf65 at 2026-12-15T00:21:58Z, commit 6a42008f06
 5. Hourly existing Project Watch may add a bounded read-only storm coverage check (not a new schedule/collector), report material changes/gaps, storm end and post-event assignment status, while preserving regular duties. Jarvis must notify Mike on genuine stop-work per registered policy. No guaranteed live execution or notification delivery absent receipts. No unrestricted unattended launch, private Actions minutes, bought credits, paid APIs, production changes, push/subscriber changes or new service. No deployment.
 
 Completion requires verified baseline and actual event inventory/coverage, explicit gaps, reproducible analysis or precise blocker, independent review and remote checkpoint. Do not wait artificially or repeat unchanged blocked collection. Preserve existing release order and independent lanes.
+
+## December 15 program direction
+
+This bounded science assignment proceeds independently of INFRA-005-LIVE. Continue verifying actual public event coverage; preserve the scheduled end-plus-observation-lag check. Raw capture remains stopped unless a distinct authorized exact-model execution path and private capacity are verified in time. Report missing forecast cycles honestly; pass qualified observations, explicit gaps and independently reviewed validation to FCST/SCI/engineering without reopening unrelated release gates.

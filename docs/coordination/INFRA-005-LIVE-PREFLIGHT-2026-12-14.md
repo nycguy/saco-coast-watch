@@ -1,0 +1,24 @@
+# INFRA-005-LIVE — actual preflight, December 14, 2026 ET
+
+Disposition: stage 1 partial; stage 2 stopped before new admission; stage 3 partial evidence only. Zero new qualified live transitions; no trial. No offline tests rerun. Coordination baseline `2affb20c2ee5d849cbbbce18136f302cb08fe085`; main `11cc6e8dd9fed2aee27cb59988388113ed7c9b6a`; frozen R3 `0fadbe4b982005b8180a503c11949d5ee7dec240`.
+
+| Operation | Actual current evidence / limit |
+|---|---|
+| Create exact regular GPT-6.2 High Chat | No verified Mac-independent native creation control. No new Chat created. |
+| Continue and review in regular Chat | Saved terminal result read. Exact conversation returned direct-send unsupported. Connected Chrome was listed on the Mac but two distinct UI entry points timed out before the exact-model composer could be verified. No prompt sent. Previous Mac success remains valid historical evidence. |
+| New or existing native Work | Existing terminal result retrieved; exact direct-send check returned unsupported. No verified Mac-independent creation or dispatch. The latest storm Work turn admitted through Mac Chrome previously stopped because its executor was offline; the Mac being listed online does not prove the Work executor or archive capacity recovered. |
+| Codex Cloud | Native inventory independently confirms existing repo-bound SacoCast configuration ready and runnable (second similarly named entry is not runnable). Prior admitted exact Luna High runs remain historical evidence. No new eligible engineering assignment with required planning and no controller-to-Codex admission exercised in this run. Child-task model parameters do not alone prove the native product, actual selected model, or entitlement. |
+| Work/Codex budget | Plus 99% of five-hour window, 34% weekly, zero credits at preflight. Exact model/effort and Standard still required at each actual send. Task-slot headroom not exercised or verified by a new allocation. |
+| Terminal receipts | Saved Chat and Work outcomes readable without browser control. No new dispatch receipt; a monitor or register entry is not one. |
+| Wake and event | Existing hourly queue, Project Watch and Liveness Watchdog observed enabled; bounded storm validation wake enabled. GitHub PR event schema discovery succeeded in this Dot; it is not a native execution completion hook. No subscription or new recurring wake was installed. No authenticated cloud-browser sign-in attempted. |
+| Stop, privacy and alert | Failed closed before sends; new stop reported to owner privately; physical iPhone receipt and elapsed delivery not verified. Pause, expiry, detection and live recovery evidence not newly qualified. |
+
+The earlier overnight chain failed at review-to-dispatch, not at assignment registration. For an actual admitted successor, the coordinator must receive the exact terminal and review receipts and own the decision to dispatch or stop; queue-only/watcher wakes cannot dispatch. Use a supported completion callback or permitted bounded coordinator wake only for a concrete admitted handoff. This run had no eligible safe admission, so did not create a new callback or claim one fired.
+
+## Roadmap and next gates
+
+- **STORM-001:** public delivery continued at 02:41:45Z ([immutable manifest](https://github.com/nycguy/saco-coast-watch/blob/43a856eed2be731070978f3f8dd39ce5c4a8cc4b/current/manifest.json)); raw capture remains stopped, no private receipts. A materially distinct eligible execution path must verify source access and private capacity before a new capture. The existing post-event validation wake remains active; public summaries do not qualify as original forecast cycles.
+- **SCI-002:** exact survey ZIP/private capacity or genuinely new authoritative vertical-control records required. **ENG-009/QA-001:** preserve private HTTPS and measured pinned-runtime gates; no equivalent local rerun. **NOTIFY/OPS:** device, QA and owner acceptance gates remain, no production changes. **FCST-002:** no recurring collector authorization. No frozen prototype reopened, and no independent candidate was admitted without fresh exact-model planning.
+- **Resume:** verify an accessible exact GPT-6.2 High native Chat composer (Mac is the previously proven fallback; not cloud qualification). Recheck live executor/model, usage, immutable baseline, authority, and exclusive writer before sending. A true Mac-independent Chat and Work control path remains a separate blocker. Do not ask the owner to relay prompts or retry suspended authentication.
+
+No change to original ORCH/LIVE dispositions or seven historical formal passes. Conditional 24-hour trial remains unapproved and ineligible until two independently accepted live cycles, safety and recovery evidence, verified notification receipt, and separate owner approval. No production, cost, access, account, schedule, or collector changes.

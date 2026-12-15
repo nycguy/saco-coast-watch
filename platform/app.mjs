@@ -655,9 +655,58 @@ function monitorView() {
     <section class="panel monitor-card">${panelHeading('Lifecycle rehearsal', 'Review safe test and deletion paths', badge('No delivery', 'unknown'))}<div class="monitor-actions"><button class="button button--outline" type="button" data-action="test-notification">Prepare test notification</button><button class="button button--quiet" type="button" data-action="disable-notifications">Disable locally</button><button class="button button--quiet" type="button" data-action="delete-subscription">Delete local review state</button></div><p class="field-note">The test is a deterministic fixture. It does not call a backend, display an OS notification, alter a subscriber, or send a real push.</p><ul class="notification-history">${history}</ul></section>`;
 }
 
+function refreshDataTableA11y() {
+  document.querySelectorAll('.data-table').forEach(wrapper => {
+    const table = wrapper.querySelector(':scope > table');
+    if (!table) return;
+    const caption = table.querySelector('caption')?.textContent?.trim() || 'Evidence table';
+    const overflowing = wrapper.scrollWidth > wrapper.clientWidth + 1;
+    let hint = wrapper.querySelector(':scope > .data-table__hint');
+    if (!hint) {
+      hint = document.createElement('p');
+      hint.className = 'data-table__hint';
+      hint.id = `data-table-hint-${document.querySelectorAll('.data-table__hint').length + 1}`;
+      wrapper.append(hint);
+    }
+    wrapper.dataset.overflowing = overflowing ? 'true' : 'false';
+    if (overflowing) {
+      wrapper.setAttribute('role', 'region');
+      wrapper.tabIndex = 0;
+      wrapper.setAttribute('aria-label', `Horizontally scrollable table: ${caption}`);
+      wrapper.setAttribute('aria-describedby', hint.id);
+      hint.textContent = 'Horizontally scrollable. Focus this region and use the Left and Right Arrow keys to review all columns.';
+      hint.hidden = false;
+    } else {
+      wrapper.removeAttribute('role');
+      wrapper.removeAttribute('tabindex');
+      wrapper.removeAttribute('aria-label');
+      wrapper.removeAttribute('aria-describedby');
+      hint.hidden = true;
+    }
+  });
+}
+
+function handleDataTableKeydown(event) {
+  const wrapper = event.target.closest('.data-table[data-overflowing="true"]');
+  if (!wrapper) return;
+  const step = Math.max(48, Math.round(wrapper.clientWidth * .72));
+  const direction = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+  if (direction) {
+    event.preventDefault();
+    wrapper.scrollLeft += direction * step;
+  } else if (event.key === 'Home') {
+    event.preventDefault();
+    wrapper.scrollLeft = 0;
+  } else if (event.key === 'End') {
+    event.preventDefault();
+    wrapper.scrollLeft = wrapper.scrollWidth;
+  }
+}
+
 function renderView() {
   if (!VIEWS.has(state.view)) state.view = 'signal';
   $('#viewRoot').innerHTML = state.view === 'signal' ? signalView() : state.view === 'outlook' ? outlookView() : state.view === 'atlas' ? atlasView() : state.view === 'ledger' ? ledgerView() : state.view === 'science' ? scienceView() : monitorView();
+  refreshDataTableA11y();
   wireIslandViewStreetImages();
   renderNavigation();
   if (state.view === 'atlas' && !state.mapFailed) requestAnimationFrame(initMap);
@@ -756,6 +805,9 @@ document.addEventListener('input', event => {
   const search = event.target.closest('[data-extension-viii-search]');
   if (search) { state.extensionViiiQuery = search.value; renderView(); const input = $('#extensionViiiSearch'); if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); } }
 });
+
+document.addEventListener('keydown', handleDataTableKeydown);
+window.addEventListener('resize', () => requestAnimationFrame(refreshDataTableA11y));
 
 async function authenticateIslandViewStreetAsset(assetName, generation) {
   const expected = ISLAND_VIEW_STREET_IMAGES[assetName];

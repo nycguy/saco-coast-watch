@@ -22,24 +22,26 @@ def table_state(page, selector: str) -> dict:
           tabIndex: node.getAttribute('tabindex'),
           role: node.getAttribute('role'),
           label: node.getAttribute('aria-label'),
-          hintVisible: !node.querySelector('.data-table__hint')?.hidden,
+          hintId: node.getAttribute('aria-describedby'),
+          hintVisible: Boolean(node.querySelector('.data-table__hint') && !node.querySelector('.data-table__hint').hidden && getComputedStyle(node.querySelector('.data-table__hint')).display !== 'none'),
           caption: node.querySelector('caption')?.textContent.trim(),
           tableRows: node.querySelectorAll('tbody tr').length,
         })"""
     )
 
 
-def tab_order(page, limit: int = 140) -> list[str]:
-    page.evaluate("document.activeElement?.blur()")
-    seen = []
-    for _ in range(limit):
-        page.keyboard.press("Tab")
-        seen.append(
-            page.evaluate(
-                """document.activeElement?.className || document.activeElement?.id || document.activeElement?.tagName || ''"""
-            )
-        )
-    return seen
+def tab_to_exact_wrapper(page, selector: str) -> None:
+    page.locator(selector).evaluate(
+        """node => {
+          const focusable = [...document.querySelectorAll('a[href],button,input,select,textarea,[tabindex]')]
+            .filter(item => !item.disabled && item.tabIndex >= 0 && item.offsetParent !== null);
+          const index = focusable.indexOf(node);
+          if (index < 1) throw new Error('no preceding focusable control for table');
+          focusable[index - 1].focus();
+        }"""
+    )
+    page.keyboard.press("Tab")
+    assert page.locator(selector).evaluate("node => document.activeElement === node")
 
 
 def main() -> int:
@@ -60,6 +62,8 @@ def main() -> int:
         assert narrow["role"] == "region"
         assert narrow["label"].startswith("Horizontally scrollable table: Island View Street")
         assert narrow["hintVisible"]
+        assert narrow["hintId"]
+        assert page.locator(f"#{narrow['hintId']}").is_visible()
         assert narrow["caption"] == "Island View Street verified measurements · EPSG:26919 / NAVD88"
         assert narrow["tableRows"] == 2
         assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
@@ -78,8 +82,7 @@ def main() -> int:
         page.keyboard.press("Home")
         assert table_state(page, island)["scrollLeft"] == 0
 
-        narrow_tabs = tab_order(page)
-        assert any("data-table" in value for value in narrow_tabs)
+        tab_to_exact_wrapper(page, island)
 
         for width in (390, 768):
             page.set_viewport_size({"width": width, "height": 900})
@@ -96,17 +99,25 @@ def main() -> int:
         assert wide["tabIndex"] is None
         assert wide["role"] is None
         assert not wide["hintVisible"]
-        wide_tabs = tab_order(page)
-        assert not any("data-table" in value for value in wide_tabs)
+        assert wide["hintId"] is None
 
+        page.set_viewport_size({"width": 320, "height": 900})
         page.goto(f"{args.base_url}?view=ledger", wait_until="networkidle", timeout=60000)
         page.locator(".ledger-detail .data-table").wait_for(state="visible", timeout=60000)
-        ledger_before = table_state(page, ".ledger-detail .data-table")
-        page.locator(".event-row").last.click()
+        historical_rows = page.locator(".event-panel .event-row")
+        selected_name = historical_rows.first.locator("strong").inner_text()
+        selected_before = page.locator(".event-panel .event-row.is-selected").get_attribute("data-event")
+        first_event = historical_rows.first.get_attribute("data-event")
+        assert selected_before != first_event
+        historical_rows.first.click()
         page.locator(".ledger-detail .data-table").wait_for(state="visible", timeout=60000)
         ledger_after = table_state(page, ".ledger-detail .data-table")
-        assert ledger_after["caption"] == ledger_before["caption"]
-        assert ledger_after["tableRows"] == ledger_before["tableRows"]
+        assert ledger_after["caption"].startswith(selected_name)
+        assert ledger_after["tableRows"] > 0
+        assert page.locator(".event-panel .event-row.is-selected").get_attribute("data-event") == first_event
+        assert ledger_after["scrollWidth"] > ledger_after["clientWidth"]
+        assert ledger_after["tabIndex"] == "0"
+        tab_to_exact_wrapper(page, ".ledger-detail .data-table")
 
         failing_context = browser.new_context(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
         failing = failing_context.new_page()

@@ -688,7 +688,7 @@ function refreshDataTableA11y() {
 
 function handleDataTableKeydown(event) {
   const wrapper = event.target.closest('.data-table[data-overflowing="true"]');
-  if (!wrapper) return;
+  if (!wrapper || event.target !== wrapper || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   const step = Math.max(48, Math.round(wrapper.clientWidth * .72));
   const direction = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
   if (direction) {

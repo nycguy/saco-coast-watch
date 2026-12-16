@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-16T21:30:23Z",
+  "generated_at": "2026-12-16T21:45:28Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "station": "8418150",
   "thresholds_ft_mllw": {
@@ -589851,7 +589851,7 @@
       }
     },
     {
-      "snapshot_at": "2026-12-16T21:30:23Z",
+      "snapshot_at": "2026-12-16T21:45:28Z",
       "snapshot_kind": "realtime",
       "provenance": {
         "forecast": "live_noaa_ofs_capture",
@@ -589869,16 +589869,16 @@
           "forecast": null,
           "predictions": null
         },
-        "latest_observed_ft": 9.71,
-        "latest_observed_at": "2026-12-16T21:24:00Z",
+        "latest_observed_ft": 9.57,
+        "latest_observed_at": "2026-12-16T21:36:00Z",
         "observed_24h_max_ft": 9.77,
         "observed_24h_max_time": "2026-12-16T20:12:00Z",
-        "residual_current_ft": 1.3,
-        "residual_current_at": "2026-12-16T21:24:00Z",
+        "residual_current_ft": 1.27,
+        "residual_current_at": "2026-12-16T21:36:00Z",
         "residual_24h_max_ft": 1.42,
         "residual_24h_max_time": "2026-12-16T14:00:00Z",
-        "forecast_peak_24h_ft": 9.4,
-        "forecast_peak_24h_time": "2026-12-16T21:24:00Z",
+        "forecast_peak_24h_ft": 9.15,
+        "forecast_peak_24h_time": "2026-12-16T21:36:00Z",
         "forecast_peak_72h_ft": 9.55,
         "forecast_peak_72h_time": "2026-12-19T11:12:00Z",
         "astronomical_tide_at_peak_ft": 9.27,
@@ -589941,13 +589941,21 @@
       },
       "hazards": {
         "schema_version": 1,
-        "generated_at": "2026-12-16T21:30:23.665218Z",
+        "generated_at": "2026-12-16T21:45:28.975759Z",
         "location": {
           "name": "Saco Bay coastal reference",
           "lat": 43.472,
           "lon": -70.385
         },
         "active_modes": [
+          {
+            "code": "winter",
+            "label": "Winter Storm",
+            "basis": [
+              "NWS snowfall/ice guidance or winter weather alert"
+            ],
+            "impact_rank": 1
+          },
           {
             "code": "marine_hazard",
             "label": "Marine Hazard",
@@ -589979,6 +589987,14 @@
           },
           "event_identity": null,
           "active_hazards": [
+            {
+              "code": "winter",
+              "label": "Winter Storm",
+              "basis": [
+                "NWS snowfall/ice guidance or winter weather alert"
+              ],
+              "impact_rank": 1
+            },
             {
               "code": "marine_hazard",
               "label": "Marine Hazard",
@@ -590054,6 +590070,7 @@
             }
           ],
           "reasons": [
+            "NWS snowfall/ice guidance or winter weather alert",
             "NWS marine warning for coastal waters",
             "NWS Gale Warning"
           ],
@@ -590062,7 +590079,7 @@
             "peak_at": "2026-12-19T11:12:00Z",
             "window_start": null,
             "window_end": null,
-            "hours_until_peak": 61.7,
+            "hours_until_peak": 61.4,
             "basis": "NOAA OFS modeled total-water peak"
           },
           "coastal_impact": {
@@ -590291,7 +590308,7 @@
                 }
               ]
             },
-            "hours_until_peak": 11.9,
+            "hours_until_peak": 11.7,
             "data_coverage": {
               "available": 4,
               "assessed": 5,
@@ -590425,17 +590442,17 @@
           "source": "https://api.weather.gov/products/types/SRF/locations/GYX/latest"
         },
         "winter": {
-          "active": false,
-          "snowfall_24h_in": null,
-          "snowfall_72h_in": null,
-          "ice_72h_in": null,
-          "max_average_snow_rate_24h_in_hr": null,
-          "min_visibility_24h_mi": null,
+          "active": true,
+          "snowfall_24h_in": 1.3,
+          "snowfall_72h_in": 1.3,
+          "ice_72h_in": 0.0,
+          "max_average_snow_rate_24h_in_hr": 0.22,
+          "min_visibility_24h_mi": 1.0,
           "precip_transition_24h": "Rain to Snow"
         },
         "rain": {
-          "qpf_24h_in": null,
-          "qpf_72h_in": null
+          "qpf_24h_in": 0.37,
+          "qpf_72h_in": 0.37
         },
         "wind": {
           "max_sustained_24h_mph": 20.0,
@@ -591363,7 +591380,6 @@
           }
         ],
         "errors": {
-          "nws_grid": "upstream unavailable: The read operation timed out",
           "nws_surf_zone": "upstream returned HTTP 500"
         },
         "sources": {
@@ -591379,19 +591395,19 @@
       "marine": {
         "stations": {
           "44007": {
-            "observed_at": "2026-12-16T21:00:00Z",
-            "speed_mph": 17.9,
-            "gust_mph": 29.1,
+            "observed_at": "2026-12-16T21:10:00Z",
+            "speed_mph": 24.6,
+            "gust_mph": 33.6,
             "direction_deg": 340,
             "wave_height_ft": 6.2,
             "wave_height_supported": true,
             "dominant_period_sec": 11.0,
             "average_period_sec": 6.2,
             "wave_direction_deg": 152,
-            "pressure_mb": 987.1,
-            "pressure_tendency_mb": -5.9,
+            "pressure_mb": 986.8,
+            "pressure_tendency_mb": null,
             "water_temp_f": 48.4,
-            "air_temp_f": 48.6,
+            "air_temp_f": 46.8,
             "wave_observed_at": "2026-12-16T20:50:00Z",
             "source": "https://www.ndbc.noaa.gov/data/realtime2/44007.txt",
             "max_24h_speed_mph": 24.6,
@@ -591468,6 +591484,14 @@
         "event_identity": null,
         "active_hazards": [
           {
+            "code": "winter",
+            "label": "Winter Storm",
+            "basis": [
+              "NWS snowfall/ice guidance or winter weather alert"
+            ],
+            "impact_rank": 1
+          },
+          {
             "code": "marine_hazard",
             "label": "Marine Hazard",
             "basis": [
@@ -591542,6 +591566,7 @@
           }
         ],
         "reasons": [
+          "NWS snowfall/ice guidance or winter weather alert",
           "NWS marine warning for coastal waters",
           "NWS Gale Warning"
         ],
@@ -591550,7 +591575,7 @@
           "peak_at": "2026-12-19T11:12:00Z",
           "window_start": null,
           "window_end": null,
-          "hours_until_peak": 61.7,
+          "hours_until_peak": 61.4,
           "basis": "NOAA OFS modeled total-water peak"
         },
         "coastal_impact": {
@@ -591779,7 +591804,7 @@
               }
             ]
           },
-          "hours_until_peak": 11.9,
+          "hours_until_peak": 11.7,
           "data_coverage": {
             "available": 4,
             "assessed": 5,
@@ -592490,7 +592515,7 @@
       "snapshot_count": 22,
       "max_observed_ft": 9.77,
       "max_forecast_peak_ft": 9.84,
-      "max_gust_mph": 29.1
+      "max_gust_mph": 33.6
     }
   ],
   "alert_events": [
@@ -594879,6 +594904,16 @@
       "to_impact": "Significant",
       "from_display": "Marine Hazard",
       "to_display": "Marine Hazard"
+    },
+    {
+      "at": "2026-12-16T21:45:28Z",
+      "type": "event_state_transition",
+      "from_phase": "Approaching",
+      "to_phase": "Ongoing",
+      "from_impact": "Significant",
+      "to_impact": "Significant",
+      "from_display": "Marine Hazard",
+      "to_display": "Marine Hazard"
     }
   ],
   "local_events": [
@@ -595973,7 +596008,7 @@
     }
   ],
   "source_health": {
-    "checked_at": "2026-12-16T21:30:23Z",
+    "checked_at": "2026-12-16T21:45:28Z",
     "feeds": [
       {
         "name": "Local news search",

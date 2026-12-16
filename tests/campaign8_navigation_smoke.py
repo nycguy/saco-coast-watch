@@ -30,9 +30,10 @@ def assert_context(page) -> None:
     url = page.url
     assert f"location={LOCATION}" in url
     assert f"event={EVENT}" in url
+    assert page.locator("#locationName").inner_text() == "Ferry Beach"
 
 
-def exercise(page, base_url: str, width: int) -> None:
+def exercise(page, browser, base_url: str, width: int) -> None:
     page.set_viewport_size({"width": width, "height": 900})
 
     # Query-form bookmarks win over a simultaneous legacy hash, while the
@@ -51,6 +52,25 @@ def exercise(page, base_url: str, width: int) -> None:
     assert "#" not in page.url
     assert_context(page)
     assert page.locator("#main").evaluate("node => document.activeElement === node")
+
+    # Reload the actual canonical URL in a fresh document. The panel, active
+    # link, visible nondefault location, and retained event context must all
+    # restore before any same-document history assertions run.
+    reload_context = browser.new_context(viewport={"width": width, "height": 900}, device_scale_factor=1)
+    reload_page = reload_context.new_page()
+    open_ready(reload_page, f"{base_url}?view=outlook&location={LOCATION}&event={EVENT}#science")
+    reload_page.locator('[data-view="science"]').click()
+    canonical_url = reload_page.url
+    reload_page.reload(wait_until="networkidle", timeout=60_000)
+    reload_page.locator("#viewRoot .view-intro").wait_for(state="visible", timeout=60_000)
+    assert reload_page.url == canonical_url
+    assert visible_panel(reload_page) == "Science"
+    assert_active(reload_page, "science")
+    assert_context(reload_page)
+    reload_page.locator('[data-view="ledger"]').click()
+    assert reload_page.locator(".event-panel .event-row.is-selected").get_attribute("data-event") == EVENT
+    assert_context(reload_page)
+    reload_context.close()
 
     # Re-activating the current panel normalizes at most the URL and does not
     # add another history entry.
@@ -101,7 +121,7 @@ def main() -> int:
         browser = launch_configured_browser(playwright, "campaign-8-navigation")
         page = browser.new_page(viewport={"width": 390, "height": 900}, device_scale_factor=1)
         for width in (390, 1440):
-            exercise(page, args.base_url, width)
+            exercise(page, browser, args.base_url, width)
         browser.close()
     print("PASS: Campaign VIII canonical navigation, bookmarks, history, context, keyboard and focus at 390/1440")
     return 0

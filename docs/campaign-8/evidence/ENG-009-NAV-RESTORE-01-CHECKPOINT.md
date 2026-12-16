@@ -63,6 +63,46 @@ fail 0
 
 The navigation smoke exercised the actual assembled candidate entry point at 390 and 1440 CSS px: query precedence over a simultaneous hash, legacy hash bookmarks, invalid selectors, query-plus-panel reload, context retention, two distinct Back/Forward transitions, same-panel no-duplicate history, active link state, keyboard activation, and focus restoration.
 
+## Bounded corrective turn
+
+- Independent Package 2 review: `0fcd09ebcebf53cd61be7a9fbe82887fcb9564dd`.
+- Corrective baseline and required remote head: `bc2f61fa4ecdd0acb33565fa815c44292fd3cbab`.
+- Pre-edit readback: local `HEAD` and remote `implementation/coastal-platform-campaign-8` both matched that SHA; the target-branch open-PR search returned no results.
+- Corrective commit: the new fast-forward commit containing this test/evidence update; its exact SHA is reported with the final remote readback.
+- Product code was not changed. Only this regression test and this checkpoint were changed.
+
+The regression now opens a separate browser context, activates Science from a query-plus-hash bookmark, records the resulting canonical URL, performs `page.reload()` against that exact URL, and asserts the restored Science panel, `aria-current="page"` link, visible Ferry Beach location, and retained `location`/`event` query parameters. It then opens the ledger and asserts the retained event row is selected. The existing same-document Back/Forward scenario remains in its original page and continues to run at both widths.
+
+Corrective commands and results:
+
+```text
+python3 scripts/qualify_campaign8_release.py /tmp/eng009-nav-candidate
+candidate_id=sacocast-campaign8-08408919714e
+datasets=99
+status=qualified
+
+node --check platform/app.mjs
+python3 -m py_compile tests/campaign8_navigation_smoke.py
+git diff --check
+
+env -u SACOCAST_LIVE_SMOKE PLAYWRIGHT_BROWSERS_PATH=/tmp/eng009-playwright \
+  /tmp/eng009-browser-venv/bin/python tests/campaign8_navigation_smoke.py \
+  --base-url http://127.0.0.1:8766/
+PASS: Campaign VIII canonical navigation, bookmarks, history, context, keyboard and focus at 390/1440
+
+env -u SACOCAST_LIVE_SMOKE PLAYWRIGHT_BROWSERS_PATH=/tmp/eng009-playwright \
+  /tmp/eng009-browser-venv/bin/python tests/campaign8_a11y_tables.py \
+  --base-url http://127.0.0.1:8766/
+PASS: overflow focus/arrow behavior, fit-table tab exclusion, resize/rerender, and failing catalog control
+
+env -u SACOCAST_LIVE_SMOKE PLAYWRIGHT_BROWSERS_PATH=/tmp/eng009-playwright \
+  /tmp/eng009-browser-venv/bin/python tests/campaign8_final_readiness_smoke.py \
+  --base-url http://127.0.0.1:8766/
+PASS: final readiness science interaction and responsive widths 320/375/390/430/768/1440
+```
+
+Pinned runtime remained Playwright `1.60.0`, Chromium revision `1223`, Chrome for Testing `148.0.7778.96`; `SACOCAST_LIVE_SMOKE` was unset. The first attempted corrective test invocation exposed only a Playwright test-harness API incompatibility (`BrowserContext.new_page()` cannot take viewport arguments); the test was corrected to use a new browser context, with no product change or scope expansion.
+
 ## Boundaries and unverified gates
 
 This is a tested nonproduction checkpoint only. No Safari, physical device, owner HTTPS preview, legacy root/EastCast route rewrite, production endpoint, Worker/D1 state, release, deployment, notification, credentials, or optional live smoke was used or claimed. The prescribed legacy remote-tile limitation and unrelated release gates remain unchanged.

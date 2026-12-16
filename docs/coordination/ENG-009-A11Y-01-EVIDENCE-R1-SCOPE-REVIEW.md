@@ -1,0 +1,3 @@
+# ENG-009-A11Y-01 evidence-only scope review
+
+Separate GPT-6.2 Astra High technical review **approved scope** at `58d77174ce605b430b4836179199c6d28572ec0a` on December 16, 2026. Current checkpoint `4997cb359da61ccdddafa3e7947817162331051a` has forward keyboard entry but no reverse traversal or controlled immutable screenshots. This is not duplicate implementation. Keep product code untouched. Prove real keyboard entry and exit in both directions, no added stop for fitting tables, pinned runtime and four widths, and both comparison SHAs. Limit writes to the test and bounded evidence paths in the assignment. Any product defect is stop/report, not a scope expansion. Final evidence review, original formal A11Y closure and physical-device/release gates remain separate.

@@ -74,7 +74,7 @@ const STORAGE = 'cip:verified-publication:v1';
 const PREFERENCES = 'cip:notification-preferences:v1';
 const NOTIFICATION_HISTORY = 'cip:notification-history:v1';
 const state = {
-  data: {}, failures: {}, view: window.location.hash.replace('#', '') || 'signal',
+  data: {}, failures: {}, view: 'signal',
   selectedLocation: 'ferry-beach-saco', selectedEvent: null, selectedFeature: null,
   extensionViiWindow: 'january_2024_fixed_window',
   extensionViiiQuery: '', extensionViiiSeverity: 'all', selectedExtensionViiiEvent: null,
@@ -120,13 +120,48 @@ function readStoredJson(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key) || 'null') || fallback; } catch { return fallback; }
 }
 
-function routeState() {
-  const query = new URLSearchParams(window.location.search);
+function routeState(url = window.location) {
+  const query = new URLSearchParams(url.search);
   return {
-    view: query.get('view') || window.location.hash.replace('#', '') || 'signal',
+    // Query-form panel links are the canonical route. Hash-form links remain
+    // a supported legacy bookmark and are used only when `view` is absent.
+    view: query.get('view') || url.hash.replace(/^#/, '') || 'signal',
     location: query.get('location') || null,
     event: query.get('event') || null,
   };
+}
+
+function canonicalViewUrl(view, current = window.location) {
+  const url = new URL(current.href);
+  url.searchParams.set('view', view);
+  url.hash = '';
+  return url;
+}
+
+function navigateToView(view) {
+  if (!VIEWS.has(view)) return false;
+  const current = new URL(window.location.href);
+  const route = routeState(current);
+  const canonical = canonicalViewUrl(view, current);
+  if (route.view === view) {
+    // A legacy hash bookmark for the current panel is normalized without
+    // creating a duplicate Back/Forward entry.
+    if (current.href !== canonical.href) history.replaceState(null, '', canonical);
+    state.view = view;
+    return false;
+  }
+  history.pushState(null, '', canonical);
+  state.view = view;
+  return true;
+}
+
+function syncRouteFromLocation({ focus = false } = {}) {
+  const route = routeState();
+  state.view = VIEWS.has(route.view) ? route.view : 'signal';
+  if (route.location && allowedLocationIds().includes(route.location)) state.selectedLocation = route.location;
+  if (route.event) state.selectedEvent = route.event;
+  renderView();
+  if (focus) $('#main').focus({ preventScroll: true });
 }
 
 function allowedLocationIds() { return (state.data.locationRegistry?.locations || []).map(item => item.id); }
@@ -744,7 +779,13 @@ function openDialog(id, body = '') { const dialog = document.getElementById(id);
 function closeDialogs() { document.querySelectorAll('dialog[open]').forEach(dialog => dialog.close ? dialog.close() : dialog.removeAttribute('open')); }
 document.addEventListener('click', event => {
   const viewButton = event.target.closest('[data-view]');
-  if (viewButton) { event.preventDefault(); state.view = viewButton.dataset.view; history.replaceState(null, '', `#${state.view}`); renderView(); $('#main').focus({ preventScroll: true }); return; }
+  if (viewButton) {
+    event.preventDefault();
+    navigateToView(viewButton.dataset.view);
+    renderView();
+    $('#main').focus({ preventScroll: true });
+    return;
+  }
   const action = event.target.closest('[data-action]')?.dataset.action;
   if (action === 'open-source') { openDialog('sourceDialog', sourceDialogBody()); return; }
   if (action === 'open-location') { const options = state.data.locationRegistry?.locations || []; $('#locationOptions').innerHTML = options.map(item => `<button type="button" class="location-option${item.id === state.selectedLocation ? ' is-selected' : ''}" data-location="${esc(item.id)}"><span><strong>${esc(item.display_name)}</strong><small>${esc(item.group || 'Public reference')} · ${item.reference?.latitude ? 'coarse coordinates available' : 'coordinates unavailable'}</small></span><span aria-hidden="true">${item.id === state.selectedLocation ? '✓' : '→'}</span></button>`).join(''); openDialog('locationDialog'); return; }
@@ -868,12 +909,13 @@ function verifyIslandViewStreetAssets() {
 window.addEventListener('pagehide', event => { if (!event.persisted) releaseIslandViewStreetAssets(); });
 window.addEventListener('pageshow', event => { if (event.persisted && state.view === 'atlas') renderView(); });
 
-window.addEventListener('hashchange', () => { state.view = routeState().view; renderView(); });
+window.addEventListener('popstate', () => syncRouteFromLocation());
+window.addEventListener('hashchange', () => syncRouteFromLocation());
 
 async function boot() {
   await loadData();
   const route = routeState();
-  if (VIEWS.has(route.view)) state.view = route.view;
+  state.view = VIEWS.has(route.view) ? route.view : 'signal';
   if (route.location && state.data.locationRegistry?.locations?.some(item => item.id === route.location)) state.selectedLocation = route.location;
   state.localMonitor = normalizeNotificationPreferences(readStoredJson(PREFERENCES, DEFAULT_NOTIFICATION_PREFERENCES), allowedLocationIds());
   state.notificationHistory = readStoredJson(NOTIFICATION_HISTORY, []).filter(item => item && item.title && item.at).slice(-10);

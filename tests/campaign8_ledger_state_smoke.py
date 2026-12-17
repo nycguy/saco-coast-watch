@@ -9,7 +9,9 @@ import datetime as dt
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import sys
+import tempfile
 from urllib.parse import urljoin
 
 from playwright.sync_api import Browser, Page, sync_playwright
@@ -20,7 +22,8 @@ from browser_runtime import launch_configured_browser
 SCRIPT_ROOT = Path(__file__).resolve().parents[1] / "scripts"
 if str(SCRIPT_ROOT) not in sys.path:
     sys.path.insert(0, str(SCRIPT_ROOT))
-from build_full_historical_intelligence import build_episode_catalog
+from build_full_historical_intelligence import build as build_full_historical
+from build_platform_artifact import build as build_platform
 
 
 LEDGER_PATHS = {
@@ -47,43 +50,61 @@ def pin_bodies(manifest: dict, bodies: dict[str, bytes]) -> None:
         manifest["datasets"][path]["sha256"] = hashlib.sha256(body).hexdigest()
 
 
-def empty_fixture(manifest: dict, catalog: dict, statistics: dict) -> tuple[dict, dict[str, bytes]]:
-    """Assemble v2 JSON around the unchanged producer's below-threshold output."""
+def producer_empty_fixture(manifest: dict) -> tuple[dict, dict[str, bytes]]:
+    """Return the unchanged bytes emitted by the full historical producer."""
     empty_manifest = copy.deepcopy(manifest)
-    empty_catalog = copy.deepcopy(catalog)
-    empty_statistics = copy.deepcopy(statistics)
+    with tempfile.TemporaryDirectory(prefix="eng009-ledger-producer-") as directory:
+        root = Path(directory)
+        noaa_root = root / "noaa"
+        noaa_archive = noaa_root / "raw-archive/2026/01"
+        noaa_archive.mkdir(parents=True)
+        timestamps = [dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc) + dt.timedelta(minutes=6 * index) for index in range(4)]
+        noaa_payload = {"data": [{"t": stamp.strftime("%Y-%m-%d %H:%M"), "v": f"{11.0 + index / 10:.1f}", "q": "v", "f": "0,0,0,0"} for index, stamp in enumerate(timestamps)]}
+        prediction_payload = {"predictions": [{"t": stamp.strftime("%Y-%m-%d %H:%M"), "v": "4.0"} for stamp in timestamps]}
+        (noaa_archive / "water_level.json").write_text(json.dumps(noaa_payload), encoding="utf-8")
+        (noaa_archive / "predictions.json").write_text(json.dumps(prediction_payload), encoding="utf-8")
 
-    start = dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc)
-    qualified = {start + dt.timedelta(minutes=6 * index): {"value": 11.0 + index / 10} for index in range(4)}
-    episodes, clusters, cadence = build_episode_catalog(
-        {"qualified": qualified, "predictions": {}},
-        {"qualified": {}},
-    )
-    assert episodes == [] and clusters == [], "fixture inputs must remain below threshold in the producer"
-    end = start + dt.timedelta(minutes=18)
-    coverage = empty_catalog["coverage"]
-    coverage.update({
-        "raw_observation_count": len(qualified),
-        "unique_observation_count": len(qualified),
-        "qualified_observation_count": len(qualified),
-        "prediction_count": len(qualified),
-        "start_at": start.isoformat().replace("+00:00", "Z"),
-        "end_at": end.isoformat().replace("+00:00", "Z"),
-        "nominal_sample_interval_seconds": cadence,
-        "threshold_episode_count": len(episodes),
-        "descriptive_cluster_count": len(clusters),
-    })
-    empty_catalog["episodes"] = episodes
-    empty_catalog["clusters"] = clusters
-    empty_statistics["coverage"] = copy.deepcopy(coverage)
-    empty_statistics["observation_period"] = {"start_at": coverage["start_at"], "end_at": coverage["end_at"]}
-    empty_statistics["annual"] = {"2026": {"observation_count": len(qualified), "qualified_observation_count": len(qualified), "maximum_observed_ft_mllw": 11.3, "threshold_episode_count": 0, "cluster_count": 0}}
-    empty_statistics["monthly_qualified_sample_counts"] = {"1": len(qualified)}
-    empty_statistics["seasonal_qualified_sample_counts"] = {"winter": len(qualified)}
-    bodies = {"catalog": encoded_json(empty_catalog), "statistics": encoded_json(empty_statistics)}
+        camp_root = root / "camp"
+        camp_archive = camp_root / "raw-archive"
+        camp_archive.mkdir(parents=True)
+        camp_payload = {"features": [{"properties": {"time": "2026-01-01T00:00:00Z", "value": 2.0, "approval_status": "Approved", "qualifier": None, "parameter_code": "62610", "statistic_id": "00003", "unit_of_measure": "ft", "monitoring_location_id": "USGS-432742070225401", "time_series_id": "62610"}}]}
+        (camp_archive / "2026.json").write_text(json.dumps(camp_payload), encoding="utf-8")
+        ndbc_root = root / "ndbc"
+        (ndbc_root / "raw-archive").mkdir(parents=True)
+        output = root / "output"
+        result = build_full_historical(argparse.Namespace(noaa_root=noaa_root, camp_root=camp_root, ndbc_root=ndbc_root, output=output, generated_at="2026-12-12T00:00:00Z", noaa_sha256="692bac8b369e1a0853112103bee0d0cbb522e14643f43b8d0c1480e6f26ff69b", camp_sha256="ee1c70f8f5a2995597a04da3e84785055de6851e84f87662a3c057d8bf3452d7", ndbc_sha256="49294e65fe3cf1628bfcc3bb85eea9e008ee2f47daa503a3f2b498ee33ba20e8"))
+        assert result["episodes"] == 0 and result["clusters"] == 0 and result["portland_qualified"] == 4
+        bodies = {key: (output / Path(LEDGER_PATHS[key]).name).read_bytes() for key in LEDGER_PATHS}
+    assert json.loads(bodies["catalog"])["episodes"] == []
+    assert json.loads(bodies["catalog"])["clusters"] == []
     pin_bodies(empty_manifest, bodies)
     empty_manifest["publication_id"] = "eng009-ledger-empty-offline"
     return empty_manifest, bodies
+
+
+def missing_source_v1_fixture(manifest: dict) -> tuple[dict, dict[str, bytes]]:
+    """Return the unchanged v1 fallback bytes from the platform builder."""
+    fallback_manifest = copy.deepcopy(manifest)
+    with tempfile.TemporaryDirectory(prefix="eng009-ledger-fallback-") as directory:
+        root = Path(directory)
+        shutil.copytree(Path(__file__).resolve().parents[1] / "platform", root / "platform")
+        shutil.copy2(Path(__file__).resolve().parents[1] / "time-format.mjs", root / "time-format.mjs")
+        for name in ("apple-touch-icon.png", "sacocast-app-icon-192.png", "sacocast-app-icon-512.png", "sacocast-maskable-192.png", "sacocast-maskable-512.png"):
+            shutil.copy2(Path(__file__).resolve().parents[1] / name, root / name)
+        shutil.copytree(Path(__file__).resolve().parents[1] / "data/regions", root / "data/regions")
+        output = root / "output"
+        original_root = __import__("build_platform_artifact").ROOT
+        __import__("build_platform_artifact").ROOT = root
+        try:
+            build_platform(output, offline=True, now=dt.datetime(2026, 12, 12, tzinfo=dt.timezone.utc))
+        finally:
+            __import__("build_platform_artifact").ROOT = original_root
+        bodies = {key: (output / LEDGER_PATHS[key]).read_bytes() for key in LEDGER_PATHS}
+    assert json.loads(bodies["catalog"])["schema_version"] == 1
+    assert json.loads(bodies["statistics"])["schema_version"] == 1
+    pin_bodies(fallback_manifest, bodies)
+    fallback_manifest["publication_id"] = "eng009-ledger-v1-missing-source-fallback"
+    return fallback_manifest, bodies
 
 
 def route_fixture(page: Page, manifest: dict, bodies: dict[str, bytes] | None = None, *, catalog_status: int | None = None) -> None:
@@ -173,9 +194,24 @@ def main() -> int:
     parser.add_argument("--candidate-dir", type=Path, required=True)
     parser.add_argument("--metrics-output", type=Path)
     args = parser.parse_args()
-    manifest, catalog, statistics = body_and_manifest(args.candidate_dir)
-    empty_manifest, empty_bodies = empty_fixture(manifest, catalog, statistics)
+    manifest, _, _ = body_and_manifest(args.candidate_dir)
+    empty_manifest, empty_bodies = producer_empty_fixture(manifest)
+    v1_manifest, v1_bodies = missing_source_v1_fixture(manifest)
     metrics = {"scenarios": [], "browser": {}}
+    metrics["producer_fixture"] = {
+        "builder": "scripts/build_full_historical_intelligence.py::build",
+        "catalog_bytes": len(empty_bodies["catalog"]),
+        "catalog_sha256": hashlib.sha256(empty_bodies["catalog"]).hexdigest(),
+        "statistics_bytes": len(empty_bodies["statistics"]),
+        "statistics_sha256": hashlib.sha256(empty_bodies["statistics"]).hexdigest(),
+    }
+    metrics["v1_fallback_fixture"] = {
+        "builder": "scripts/build_platform_artifact.py::build",
+        "catalog_bytes": len(v1_bodies["catalog"]),
+        "catalog_sha256": hashlib.sha256(v1_bodies["catalog"]).hexdigest(),
+        "statistics_bytes": len(v1_bodies["statistics"]),
+        "statistics_sha256": hashlib.sha256(v1_bodies["statistics"]).hexdigest(),
+    }
 
     with sync_playwright() as playwright:
         browser = launch_configured_browser(playwright, "campaign-8-ledger-state")
@@ -193,17 +229,6 @@ def main() -> int:
         run_scenario(browser, args.base_url, empty_manifest, empty_bodies, "empty")
         metrics["scenarios"].append("verified-producer-shaped-empty-v2")
 
-        v1_manifest = copy.deepcopy(empty_manifest)
-        v1_bodies = copy.deepcopy(empty_bodies)
-        v1_catalog = json.loads(v1_bodies["catalog"])
-        v1_statistics = json.loads(v1_bodies["statistics"])
-        v1_catalog["schema_version"] = 1
-        v1_catalog["catalog_id"] = "portland-full-historical-v1"
-        v1_statistics["schema_version"] = 1
-        v1_statistics["statistics_id"] = "portland-full-descriptive-v1"
-        v1_bodies["catalog"] = encoded_json(v1_catalog)
-        v1_bodies["statistics"] = encoded_json(v1_statistics)
-        pin_bodies(v1_manifest, v1_bodies)
         run_scenario(browser, args.base_url, v1_manifest, v1_bodies, "unavailable")
         metrics["scenarios"].append("hashed-v1-unavailable")
 
@@ -219,10 +244,11 @@ def main() -> int:
         same_length_manifest = copy.deepcopy(empty_manifest)
         same_length_bodies = copy.deepcopy(empty_bodies)
         altered = bytearray(same_length_bodies["catalog"])
-        marker = altered.find(b"portland-full-historical-v2")
+        marker = altered.find(b"\n  \"schema_version\"")
         assert marker >= 0
-        altered[marker] = ord("P")
+        altered[marker + 1] = ord("\t")
         same_length_bodies["catalog"] = bytes(altered)
+        assert json.loads(same_length_bodies["catalog"]) == json.loads(empty_bodies["catalog"])
         run_scenario(browser, args.base_url, same_length_manifest, same_length_bodies, "unavailable")
         metrics["scenarios"].append("same-length-wrong-digest")
 
@@ -286,6 +312,7 @@ def main() -> int:
         lkg_page = populated_context.new_page()
         lkg_page.route("**/data/historical-catalog.json", lambda route: route.fulfill(status=503, body="unavailable"))
         open_ledger(lkg_page, args.base_url)
+        assert "last-known-good" in lkg_page.locator("#publicationStatus").inner_text().lower()
         assert lkg_page.locator(".event-panel .event-row").count() > 0
         assert lkg_page.locator(".event-panel .empty-state").count() == 0
         assert lkg_page.locator(".ledger-detail .data-table").count() == 1
@@ -297,7 +324,7 @@ def main() -> int:
     if args.metrics_output:
         args.metrics_output.parent.mkdir(parents=True, exist_ok=True)
         args.metrics_output.write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
-    print("PASS: Ledger original-byte manifest binding, verified-empty receipt, populated/LKG behavior, negative controls, navigation, A11Y and readiness")
+    print("PASS: Ledger original-byte manifest binding, producer-emitted empty/fallback fixtures, parsed-reference receipt, populated/LKG behavior, negative controls, navigation, A11Y and readiness")
     return 0
 
 

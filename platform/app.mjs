@@ -385,9 +385,10 @@ async function verifyCachedBundle(rawDatasets, manifest) {
     const relative = DATA[key].replace(/^\.\//, '');
     const expected = manifest?.datasets?.[relative];
     if (!expected) continue;
-    if (dataset.text.length > Number(expected.max_bytes || Infinity)) failures[key] = 'bounded byte cap exceeded';
+    const bytes = dataset.bytes instanceof Uint8Array ? dataset.bytes : new TextEncoder().encode(dataset.text);
+    if (bytes.byteLength > Number(expected.max_bytes || Infinity)) failures[key] = 'bounded byte cap exceeded';
     if (globalThis.crypto?.subtle) {
-      const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(dataset.text)))].map(byte => byte.toString(16).padStart(2, '0')).join('');
+      const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(byte => byte.toString(16).padStart(2, '0')).join('');
       if (digest !== expected.sha256) failures[key] = 'publication hash mismatch';
     }
   }

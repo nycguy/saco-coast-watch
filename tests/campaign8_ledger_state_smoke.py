@@ -153,6 +153,10 @@ def run_scenario(browser: Browser, base_url: str, manifest: dict, bodies: dict[s
         route_fixture(page, scenario_manifest, scenario_bodies, catalog_status=catalog_status)
     else:
         page.route("**/data/publication-manifest.json", lambda route: route.fulfill(status=404, body="missing manifest"))
+    if init_script:
+        # The existing Island View Street verifier also uses Web Crypto during
+        # boot. Keep that unrelated path out of this isolated Ledger probe.
+        page.route("**/data/research/sci-002-full-backlog/island-view-street-identity-consumer.json", lambda route: route.fulfill(status=503, body="isolated unrelated asset"))
     open_ledger(page, base_url)
     if expectation == "empty":
         assert_verified_empty(page)
@@ -261,7 +265,7 @@ def main() -> int:
             empty_manifest,
             empty_bodies,
             "unavailable",
-            init_script="Object.defineProperty(globalThis, 'crypto', { value: undefined, configurable: true });",
+            init_script="Object.defineProperty(globalThis.crypto, 'subtle', { value: undefined, configurable: true });",
         )
         metrics["scenarios"].append("no-web-crypto-ledger-isolated")
 

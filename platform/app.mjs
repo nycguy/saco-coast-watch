@@ -73,6 +73,11 @@ const PRODUCT = 'coastal-intelligence-platform';
 const STORAGE = 'cip:verified-publication:v1';
 const PREFERENCES = 'cip:notification-preferences:v1';
 const NOTIFICATION_HISTORY = 'cip:notification-history:v1';
+const LEDGER_DATASET_KEYS = Object.freeze(['catalog', 'statistics']);
+const LEDGER_DATASET_SPECS = Object.freeze({
+  catalog: { path: 'data/historical-catalog.json', identity: 'portland-full-historical-v2' },
+  statistics: { path: 'data/historical-statistics.json', identity: 'portland-full-descriptive-v2' },
+});
 const state = {
   data: {}, failures: {}, view: 'signal',
   selectedLocation: 'ferry-beach-saco', selectedEvent: null, selectedFeature: null,
@@ -85,6 +90,9 @@ const state = {
   notification: { permission: 'default', serviceWorker: 'not_registered', install: 'manual', message: '' },
   notificationHistory: [],
   lkgKeys: [],
+  ledgerVerification: null,
+  ledgerReceipt: null,
+  ledgerRenderGeneration: 0,
   islandViewStreetAssetState: 'pending',
   islandViewStreetIntegrity: null,
   islandViewStreetVerifiedAssets: {},
@@ -219,6 +227,75 @@ async function verifyIslandViewStreetPublication(rawDatasets, manifest) {
     verified[datasetKey] = { bytes: bytes.byteLength, sha256: digest };
   }
   return { ok: true, source: rawDatasets === state.data ? 'current' : 'cached', publicationId: manifest.publication_id, datasets: verified };
+}
+
+function ledgerInteger(value, { positive = false } = {}) {
+  return typeof value === 'number' && Number.isInteger(value) && (positive ? value > 0 : value >= 0);
+}
+
+function ledgerTimestamp(value) {
+  return typeof value === 'string' && Number.isFinite(Date.parse(value));
+}
+
+function ledgerSourceIdentity(source) {
+  return source && typeof source === 'object'
+    && source.provider === 'NOAA CO-OPS'
+    && source.station_id === '8418150'
+    && source.datum === 'MLLW'
+    && source.role === 'qualified historical observed water levels and astronomical predictions'
+    && typeof source.archive_sha256 === 'string'
+    && /^[0-9a-f]{64}$/i.test(source.archive_sha256);
+}
+
+function ledgerCoverage(value) {
+  const countKeys = ['raw_observation_count', 'unique_observation_count', 'qualified_observation_count', 'prediction_count', 'nominal_sample_interval_seconds', 'threshold_episode_count', 'descriptive_cluster_count'];
+  if (!value || typeof value !== 'object' || !countKeys.every(key => ledgerInteger(value[key]))) return false;
+  if (!ledgerInteger(value.raw_observation_count, { positive: true }) || !ledgerInteger(value.unique_observation_count, { positive: true }) || !ledgerInteger(value.qualified_observation_count, { positive: true }) || !ledgerInteger(value.prediction_count, { positive: true }) || !ledgerInteger(value.nominal_sample_interval_seconds, { positive: true })) return false;
+  if (value.unique_observation_count > value.raw_observation_count || value.qualified_observation_count > value.unique_observation_count) return false;
+  return ledgerTimestamp(value.start_at) && ledgerTimestamp(value.end_at) && Date.parse(value.start_at) < Date.parse(value.end_at);
+}
+
+async function verifyLedgerPublication(rawDatasets, manifest) {
+  if (!manifest || manifest.product_id !== PRODUCT || !manifest.datasets) return { ok: false, reason: 'publication manifest evidence is missing' };
+  const datasets = {};
+  for (const key of LEDGER_DATASET_KEYS) {
+    const spec = LEDGER_DATASET_SPECS[key];
+    const dataset = rawDatasets?.[key];
+    const entry = manifest.datasets[spec.path];
+    if (!dataset || !(dataset.bytes instanceof Uint8Array) || !entry || entry.path !== spec.path || !ledgerInteger(Number(entry.bytes), { positive: true }) || typeof entry.sha256 !== 'string' || !/^[0-9a-f]{64}$/i.test(entry.sha256)) return { ok: false, reason: `ledger manifest evidence is missing or malformed: ${spec.path}` };
+    let digest;
+    try { digest = await sha256Hex(dataset.bytes); } catch (error) { return { ok: false, reason: error?.message || 'Web Crypto SHA-256 is unavailable' }; }
+    if (dataset.bytes.byteLength !== Number(entry.bytes) || digest !== entry.sha256) return { ok: false, reason: `ledger bytes or digest mismatch: ${spec.path}` };
+    datasets[key] = { path: spec.path, bytes: dataset.bytes.byteLength, sha256: digest };
+  }
+
+  const catalog = rawDatasets.catalog.value;
+  const statistics = rawDatasets.statistics.value;
+  if (!catalog || typeof catalog !== 'object' || !statistics || typeof statistics !== 'object' || catalog.schema_version !== 2 || statistics.schema_version !== 2 || catalog.product_id !== PRODUCT || statistics.product_id !== PRODUCT || catalog.catalog_id !== LEDGER_DATASET_SPECS.catalog.identity || statistics.statistics_id !== LEDGER_DATASET_SPECS.statistics.identity) return { ok: false, reason: 'ledger v2 identities are missing or mismatched' };
+  if (!ledgerSourceIdentity(catalog.source) || !ledgerSourceIdentity(statistics.source) || catalog.source.provider !== statistics.source.provider || catalog.source.station_id !== statistics.source.station_id || catalog.source.datum !== statistics.source.datum || catalog.source.archive_sha256 !== statistics.source.archive_sha256) return { ok: false, reason: 'ledger source identities are missing or mismatched' };
+  if (!ledgerCoverage(catalog.coverage) || !ledgerCoverage(statistics.coverage)) return { ok: false, reason: 'ledger coverage is not typed positive validated coverage' };
+  const coverageKeys = ['raw_observation_count', 'unique_observation_count', 'qualified_observation_count', 'prediction_count', 'start_at', 'end_at', 'nominal_sample_interval_seconds', 'threshold_episode_count', 'descriptive_cluster_count'];
+  if (!coverageKeys.every(key => catalog.coverage[key] === statistics.coverage[key]) || !statistics.observation_period || statistics.observation_period.start_at !== statistics.coverage.start_at || statistics.observation_period.end_at !== statistics.coverage.end_at) return { ok: false, reason: 'ledger coverage is not coherent across catalog and statistics' };
+  if (!Array.isArray(catalog.episodes) || catalog.coverage.threshold_episode_count !== catalog.episodes.length) return { ok: false, reason: 'ledger episode rows are malformed or incoherent' };
+  const empty = catalog.episodes.length === 0;
+  if (empty && (catalog.coverage.threshold_episode_count !== 0 || catalog.coverage.descriptive_cluster_count !== 0)) return { ok: false, reason: 'ledger empty state lacks explicit coherent zero counts' };
+  if (!empty && (catalog.coverage.threshold_episode_count === 0 || catalog.coverage.descriptive_cluster_count === 0)) return { ok: false, reason: 'ledger populated state has incoherent zero counts' };
+  return { ok: true, mode: empty ? 'verified-empty' : 'populated', publicationId: manifest.publication_id, datasets };
+}
+
+function ledgerRenderReceipt(groups, selected, stats) {
+  state.ledgerReceipt = null;
+  const verification = state.ledgerVerification;
+  if (!verification || verification.mode !== 'verified-empty' || groups.length !== 0 || selected || !stats) return null;
+  const rendered = Object.freeze({ catalog: state.data.catalog, statistics: state.data.statistics, groups, selected, stats });
+  const receipt = Object.freeze({
+    generation: ++state.ledgerRenderGeneration,
+    publicationId: verification.publicationId,
+    datasets: verification.datasets,
+    rendered,
+  });
+  state.ledgerReceipt = receipt;
+  return receipt;
 }
 
 function cachedRawDatasets(cached) {
@@ -392,10 +469,27 @@ async function loadData() {
   const manifestResult = await fetch(DATA.publicationManifest, { cache: 'no-store' }).then(response => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.json(); }).catch(error => { state.failures.publicationManifest = error.message; return null; });
   if (manifestResult) state.data.publication = manifestResult;
   const rawDatasets = {};
-  const results = await Promise.allSettled(entries.map(([key, path]) => fetch(path, { cache: 'no-store' }).then(response => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.text(); }).then(text => ({ key, text, value: path.endsWith('.csv') ? text : JSON.parse(text) }))));
+  const results = await Promise.allSettled(entries.map(([key, path]) => fetch(path, { cache: 'no-store' }).then(async response => {
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (LEDGER_DATASET_KEYS.includes(key)) {
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+      return { key, text, bytes, value: JSON.parse(text) };
+    }
+    const text = await response.text();
+    return { key, text, value: path.endsWith('.csv') ? text : JSON.parse(text) };
+  })));
   results.forEach((result, index) => { const key = entries[index][0]; if (result.status === 'fulfilled') { rawDatasets[key] = result.value; state.data[key] = result.value.value; } else state.failures[key] = result.reason?.message || 'Unavailable'; });
   if (Object.keys(rawDatasets).length !== entries.length) state.failures.publication = 'one or more publication datasets could not be loaded';
   Object.assign(state.failures, await verifyCachedBundle(rawDatasets, manifestResult));
+  state.ledgerVerification = null;
+  state.ledgerReceipt = null;
+  const ledgerVerification = await verifyLedgerPublication(rawDatasets, manifestResult);
+  if (ledgerVerification.ok) state.ledgerVerification = ledgerVerification;
+  else LEDGER_DATASET_KEYS.forEach(key => {
+    if (!state.failures[key]) state.failures[key] = `Ledger verification failed: ${ledgerVerification.reason}`;
+    delete state.data[key];
+  });
   const currentIslandIntegrity = await verifyIslandViewStreetPublication(rawDatasets, manifestResult);
   if (currentIslandIntegrity.ok) state.islandViewStreetIntegrity = currentIslandIntegrity;
   const verified = !Object.keys(state.failures).length;
@@ -662,9 +756,14 @@ function continuationSciencePanel() {
 
 function ledgerView() {
   const groups = eventGroups(), selected = selectedEvent(), stats = state.data.statistics?.coverage;
+  const receipt = ledgerRenderReceipt(groups, selected, stats);
+  const verifiedEmpty = Boolean(receipt && receipt.rendered.catalog === state.data.catalog && receipt.rendered.statistics === state.data.statistics && receipt.rendered.groups === groups && receipt.rendered.selected === selected && receipt.rendered.stats === stats);
+  const eventRows = groups.map(event => { const max = classifyEpisode(event.maximumPeak); return `<button type="button" class="event-row${selected?.id === event.id ? ' is-selected' : ''}" data-event="${esc(event.id)}"><span class="event-year">${esc((event.name || '').slice(0, 4))}</span><span><strong>${esc(event.name)}</strong><small>${event.episodes.length} threshold episode${event.episodes.length === 1 ? '' : 's'} · category and maximum kept separate</small></span><span class="event-peak">${number(event.maximumPeak?.peak_ft_mllw, 3)} ft<br><small>${esc(max.maxSeverity)} max</small></span></button>`; }).join('');
+  const catalogRows = verifiedEmpty ? '<div class="empty-state">No historical events in this catalog.</div>' : eventRows;
+  const detail = selected ? panelHeading('Selected event', selected.name, badge('Fixed window', 'observed')) : panelHeading('Selected event', 'Unavailable');
   return `<section class="view-intro"><div><span class="section-label">04 / historical and scientific evidence</span><h1>Evidence Ledger</h1><p>Compare captured events while keeping category, maximum severity, gaps and provenance distinct.</p></div><div class="intro-actions"><button class="button button--quiet" type="button" data-action="open-source">Catalog provenance</button></div></section>
-    <div class="ledger-summary"><div><span>Qualified observations</span><strong>${stats?.qualified_observation_count || 'Unavailable'}</strong><small>Portland 8418150 · ft MLLW</small></div><div><span>Retained event windows</span><strong>${groups.length || 'Unavailable'}</strong><small>${stats ? `${shortDate(stats.start_at)} — ${shortDate(stats.end_at)}` : 'Coverage unavailable'}</small></div><div><span>Interpretation</span><strong>Descriptive</strong><small>Not a trend or return-period estimate</small></div></div>
-    <div class="ledger-layout"><section class="panel event-panel">${panelHeading('Event catalog', 'Select a captured window', badge('Observed evidence', 'observed'))}<div class="event-list">${groups.map(event => { const max = classifyEpisode(event.maximumPeak); return `<button type="button" class="event-row${selected?.id === event.id ? ' is-selected' : ''}" data-event="${esc(event.id)}"><span class="event-year">${esc((event.name || '').slice(0, 4))}</span><span><strong>${esc(event.name)}</strong><small>${event.episodes.length} threshold episode${event.episodes.length === 1 ? '' : 's'} · category and maximum kept separate</small></span><span class="event-peak">${number(event.maximumPeak?.peak_ft_mllw, 3)} ft<br><small>${esc(max.maxSeverity)} max</small></span></button>`; }).join('')}</div></section><section class="panel ledger-detail">${selected ? panelHeading('Selected event', selected.name, badge('Fixed window', 'observed')) : panelHeading('Selected event', 'Unavailable')}${selected ? `<p class="panel-lede">The event catalog records threshold episodes. The highest observed value is a separate maximum-severity summary, not a replacement for episode category.</p><div class="comparison-callout"><div><span>Episode categories</span><strong>${[...new Set(selected.episodes.map(item => item.severity))].join(' · ')}</strong><small>${selected.episodes.map(item => `${item.severity} ≥ ${number(item.threshold_ft_mllw, 1)} ft`).join(' · ')}</small></div><div><span>Highest observed value</span><strong>${number(selected.maximumPeak?.peak_ft_mllw, 3)} ft</strong><small>${esc(classifyEpisode(selected.maximumPeak).maximumSeverity)} threshold band · ${esc(date(selected.maximumPeak?.peak_at))}</small></div></div>${ledgerChart(selected)}<div class="data-table"><table><caption>${esc(selected.name)} · threshold episodes</caption><thead><tr><th>Category</th><th>Peak</th><th>Sampled duration</th><th>Window</th></tr></thead><tbody>${selected.episodes.map(item => `<tr><td>${badge(item.severity[0].toUpperCase() + item.severity.slice(1), item.severity)}<br><small>threshold category</small></td><td>${number(item.peak_ft_mllw, 3)} ft</td><td>${number(item.sampled_duration_hours, 1)} h</td><td>${esc(date(item.start_at))} → ${esc(date(item.end_at))}</td></tr>`).join('')}</tbody></table></div><p class="limitation">Missing observations terminate an episode. No gaps are filled or interpolated; documented impacts remain source-linked narratives rather than local measurements.</p>` : '<div class="empty-state">Historical catalog unavailable.</div>'}</section></div>${extensionViiiCatalogPanel()}${impactEvidencePanel()}`;
+    <div class="ledger-summary"><div><span>Qualified observations</span><strong>${stats?.qualified_observation_count || 'Unavailable'}</strong><small>Portland 8418150 · ft MLLW</small></div><div><span>Retained event windows</span><strong>${verifiedEmpty ? '0' : groups.length || 'Unavailable'}</strong><small>${stats ? `${shortDate(stats.start_at)} — ${shortDate(stats.end_at)}` : 'Coverage unavailable'}</small></div><div><span>Interpretation</span><strong>Descriptive</strong><small>Not a trend or return-period estimate</small></div></div>
+    <div class="ledger-layout"><section class="panel event-panel">${panelHeading('Event catalog', 'Select a captured window', badge('Observed evidence', 'observed'))}<div class="event-list">${catalogRows}</div></section><section class="panel ledger-detail">${detail}${selected ? `<p class="panel-lede">The event catalog records threshold episodes. The highest observed value is a separate maximum-severity summary, not a replacement for episode category.</p><div class="comparison-callout"><div><span>Episode categories</span><strong>${[...new Set(selected.episodes.map(item => item.severity))].join(' · ')}</strong><small>${selected.episodes.map(item => `${item.severity} ≥ ${number(item.threshold_ft_mllw, 1)} ft`).join(' · ')}</small></div><div><span>Highest observed value</span><strong>${number(selected.maximumPeak?.peak_ft_mllw, 3)} ft</strong><small>${esc(classifyEpisode(selected.maximumPeak).maximumSeverity)} threshold band · ${esc(date(selected.maximumPeak?.peak_at))}</small></div></div>${ledgerChart(selected)}<div class="data-table"><table><caption>${esc(selected.name)} · threshold episodes</caption><thead><tr><th>Category</th><th>Peak</th><th>Sampled duration</th><th>Window</th></tr></thead><tbody>${selected.episodes.map(item => `<tr><td>${badge(item.severity[0].toUpperCase() + item.severity.slice(1), item.severity)}<br><small>threshold category</small></td><td>${number(item.peak_ft_mllw, 3)} ft</td><td>${number(item.sampled_duration_hours, 1)} h</td><td>${esc(date(item.start_at))} → ${esc(date(item.end_at))}</td></tr>`).join('')}</tbody></table></div><p class="limitation">Missing observations terminate an episode. No gaps are filled or interpolated; documented impacts remain source-linked narratives rather than local measurements.</p>` : verifiedEmpty ? '<div class="empty-state">No historical events in this catalog.</div>' : '<div class="empty-state">Historical catalog unavailable.</div>'}</section></div>${extensionViiiCatalogPanel()}${impactEvidencePanel()}`;
 }
 
 function scienceView() {

@@ -1,0 +1,7 @@
+# Friday iPhone private preview: exact technical acceptance
+
+Owner-authorized GPT-6.2 Astra High independently cleared archive SHA-256 `39a1ce2f16cbcfa6d4e191480f922f87f1779f726445c8840317ee2dc7b99a43`, manifest SHA-256 `2eee9772c580b2c6e8029c331cf6977c1ccafd30b5696e130810d8bc2d9d0e2a`. Baseline `c24a5e3bc4358c0fea72c4259cc417eb68ef14d9`; 107 files and all 14 exclusions verified independently. Only the scratch wrapper's `app.mjs` changed from prior reviewed candidate; 106 file bytes match. The archive, not a change to the implementation branch, is the accepted preview overlay.
+
+Pinned Chromium 1223 and Playwright 1.60 evidence matched the manifest: Signal Board, Outlook, Atlas fallback, historical ledger, Science, Monitor, Research, both source dialogs and mobile widths; 72 same-origin requests, none external or failed. Portland observations and NWS guidance are accurately unavailable in the snapshot. Camp Ellis shows a dated provisional source-native observation; no wrapper timestamp is presented as source retrieval. No producer/scientific data was altered, and sources and excluded diagnostics were not deployed. Notification configuration is a preview only; permission, subscription and delivery remain disabled.
+
+This is **not** live coastal guidance or a production acceptance. Physical iPhone/Safari, VoiceOver, Home Screen launch and separate production/full release gates are outstanding. The owner-only isolated preview route is not a production deployment; the private address is intentionally omitted.

@@ -276,26 +276,33 @@ async function verifyLedgerPublication(rawDatasets, manifest) {
   if (!ledgerCoverage(catalog.coverage) || !ledgerCoverage(statistics.coverage)) return { ok: false, reason: 'ledger coverage is not typed positive validated coverage' };
   const coverageKeys = ['raw_observation_count', 'unique_observation_count', 'qualified_observation_count', 'prediction_count', 'start_at', 'end_at', 'nominal_sample_interval_seconds', 'threshold_episode_count', 'descriptive_cluster_count'];
   if (!coverageKeys.every(key => catalog.coverage[key] === statistics.coverage[key]) || !statistics.observation_period || statistics.observation_period.start_at !== statistics.coverage.start_at || statistics.observation_period.end_at !== statistics.coverage.end_at) return { ok: false, reason: 'ledger coverage is not coherent across catalog and statistics' };
-  if (!Array.isArray(catalog.episodes) || catalog.coverage.threshold_episode_count !== catalog.episodes.length) return { ok: false, reason: 'ledger episode rows are malformed or incoherent' };
+  if (!Array.isArray(catalog.episodes) || !Array.isArray(catalog.clusters) || catalog.coverage.threshold_episode_count !== catalog.episodes.length || catalog.coverage.descriptive_cluster_count !== catalog.clusters.length) return { ok: false, reason: 'ledger episode or cluster rows are malformed or incoherent' };
   const empty = catalog.episodes.length === 0;
   if (empty && (catalog.coverage.threshold_episode_count !== 0 || catalog.coverage.descriptive_cluster_count !== 0)) return { ok: false, reason: 'ledger empty state lacks explicit coherent zero counts' };
   if (!empty && (catalog.coverage.threshold_episode_count === 0 || catalog.coverage.descriptive_cluster_count === 0)) return { ok: false, reason: 'ledger populated state has incoherent zero counts' };
-  return { ok: true, mode: empty ? 'verified-empty' : 'populated', publicationId: manifest.publication_id, datasets };
+  const mode = empty ? 'verified-empty' : 'populated';
+  const receipt = mode === 'verified-empty' ? Object.freeze({
+    generation: ++state.ledgerRenderGeneration,
+    publicationId: manifest.publication_id,
+    datasets,
+    parsed: Object.freeze({ catalog, statistics }),
+  }) : null;
+  return { ok: true, mode, publicationId: manifest.publication_id, datasets, receipt };
 }
 
-function ledgerRenderReceipt(groups, selected, stats) {
-  state.ledgerReceipt = null;
-  const verification = state.ledgerVerification;
-  if (!verification || verification.mode !== 'verified-empty' || groups.length !== 0 || selected || !stats) return null;
-  const rendered = Object.freeze({ catalog: state.data.catalog, statistics: state.data.statistics, groups, selected, stats });
-  const receipt = Object.freeze({
-    generation: ++state.ledgerRenderGeneration,
-    publicationId: verification.publicationId,
-    datasets: verification.datasets,
-    rendered,
-  });
-  state.ledgerReceipt = receipt;
-  return receipt;
+function ledgerReceiptMatches(groups, selected, stats) {
+  const receipt = state.ledgerReceipt;
+  return Boolean(receipt
+    && state.ledgerVerification?.mode === 'verified-empty'
+    && receipt.parsed?.catalog === state.data.catalog
+    && receipt.parsed?.statistics === state.data.statistics
+    && !state.lkgKeys.includes('catalog')
+    && !state.lkgKeys.includes('statistics')
+    && !state.failures.catalog
+    && !state.failures.statistics
+    && groups.length === 0
+    && !selected
+    && stats === state.data.statistics?.coverage);
 }
 
 function cachedRawDatasets(cached) {
@@ -385,10 +392,9 @@ async function verifyCachedBundle(rawDatasets, manifest) {
     const relative = DATA[key].replace(/^\.\//, '');
     const expected = manifest?.datasets?.[relative];
     if (!expected) continue;
-    const bytes = dataset.bytes instanceof Uint8Array ? dataset.bytes : new TextEncoder().encode(dataset.text);
-    if (bytes.byteLength > Number(expected.max_bytes || Infinity)) failures[key] = 'bounded byte cap exceeded';
+    if (dataset.text.length > Number(expected.max_bytes || Infinity)) failures[key] = 'bounded byte cap exceeded';
     if (globalThis.crypto?.subtle) {
-      const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(byte => byte.toString(16).padStart(2, '0')).join('');
+      const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(dataset.text)))].map(byte => byte.toString(16).padStart(2, '0')).join('');
       if (digest !== expected.sha256) failures[key] = 'publication hash mismatch';
     }
   }
@@ -486,7 +492,10 @@ async function loadData() {
   state.ledgerVerification = null;
   state.ledgerReceipt = null;
   const ledgerVerification = await verifyLedgerPublication(rawDatasets, manifestResult);
-  if (ledgerVerification.ok) state.ledgerVerification = ledgerVerification;
+  if (ledgerVerification.ok) {
+    state.ledgerVerification = ledgerVerification;
+    state.ledgerReceipt = ledgerVerification.receipt;
+  }
   else LEDGER_DATASET_KEYS.forEach(key => {
     if (!state.failures[key]) state.failures[key] = `Ledger verification failed: ${ledgerVerification.reason}`;
     delete state.data[key];
@@ -757,8 +766,7 @@ function continuationSciencePanel() {
 
 function ledgerView() {
   const groups = eventGroups(), selected = selectedEvent(), stats = state.data.statistics?.coverage;
-  const receipt = ledgerRenderReceipt(groups, selected, stats);
-  const verifiedEmpty = Boolean(receipt && receipt.rendered.catalog === state.data.catalog && receipt.rendered.statistics === state.data.statistics && receipt.rendered.groups === groups && receipt.rendered.selected === selected && receipt.rendered.stats === stats);
+  const verifiedEmpty = ledgerReceiptMatches(groups, selected, stats);
   const eventRows = groups.map(event => { const max = classifyEpisode(event.maximumPeak); return `<button type="button" class="event-row${selected?.id === event.id ? ' is-selected' : ''}" data-event="${esc(event.id)}"><span class="event-year">${esc((event.name || '').slice(0, 4))}</span><span><strong>${esc(event.name)}</strong><small>${event.episodes.length} threshold episode${event.episodes.length === 1 ? '' : 's'} · category and maximum kept separate</small></span><span class="event-peak">${number(event.maximumPeak?.peak_ft_mllw, 3)} ft<br><small>${esc(max.maxSeverity)} max</small></span></button>`; }).join('');
   const catalogRows = verifiedEmpty ? '<div class="empty-state">No historical events in this catalog.</div>' : eventRows;
   const detail = selected ? panelHeading('Selected event', selected.name, badge('Fixed window', 'observed')) : panelHeading('Selected event', 'Unavailable');

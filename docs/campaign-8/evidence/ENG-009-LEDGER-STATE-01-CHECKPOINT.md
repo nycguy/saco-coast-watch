@@ -7,12 +7,12 @@ Status: bounded nonproduction code and evidence checkpoint published. Production
 - Assignment: ENG-009-LEDGER-STATE-01-ASSIGNMENT.md at 5f55b8eaa7f7ef21766e76e846e4e0f2cc730721.
 - Independent scope review: ENG-009-LEDGER-STATE-01-SCOPE-REVIEW.md at 4b20172a4c2f1dd0ed9d486450853e833cdc42e3.
 - Required baseline and pre-edit remote head: 5b378e8ba7297f90e93677d278b72c0adbf939c8.
-- Code checkpoint: 76d8b59e99c30a5701ffede28b77f1762749a7af.
+- Code checkpoints: 76d8b59e99c30a5701ffede28b77f1762749a7af (implementation) and e55c9df1a443d43dbc5a4144317e2cd8654740f2 (byte-exact correction).
 - Named branch: implementation/coastal-platform-campaign-8.
 - Pre-edit git status: clean; git ls-remote origin refs/heads/implementation/coastal-platform-campaign-8 returned the required baseline.
 - Pre-edit open-PR query for head:implementation/coastal-platform-campaign-8: no results.
 - Post-validation, pre-publication remote head: 5b378e8ba7297f90e93677d278b72c0adbf939c8; the same open-PR query returned no results.
-- Code publication: ordinary fast-forward push from 5b378e8… to 76d8b59…; no force, PR, merge, main, deployment, or other branch write.
+- Code publication: ordinary fast-forward pushes from 5b378e8… to 76d8b59… and then to e55c9df…; no force, PR, merge, main, deployment, or other branch write.
 
 Only the registered paths were changed:
 
@@ -35,12 +35,12 @@ The Ledger consumer now:
 
 The actual user-facing entry point was the assembled offline candidate:
 
-- Candidate: sacocast-campaign8-76d8b59e99c3.
-- Source: 76d8b59e99c30a5701ffede28b77f1762749a7af.
+- Candidate: sacocast-campaign8-e55c9df1a443.
+- Source: e55c9df1a443d43dbc5a4144317e2cd8654740f2.
 - Assembly: 99 datasets; scripts/qualify_campaign8_release.py returned status=qualified.
 - Entry point: http://127.0.0.1:8768/?view=ledger.
-- Candidate app.mjs SHA-256: 11ef392e7344b55d78087701cfccf7daa50d79f44f0f1d0ce1cdc296f3040a92.
-- Candidate data/publication-manifest.json SHA-256: 3efbcc077d7e2a6a1927b13075b57fb15c317b4cb858b7406c9827254c67e288.
+- Candidate app.mjs SHA-256: c2e0c4132f13f77327cc561643f4c1bfc2c1a1bf07415f8f4b88daaf541a9f49.
+- Candidate data/publication-manifest.json SHA-256: b847c12d9be3db69d4a41c96665066687f9b7fd8dc7754430139a1a013dc9a0f.
 - Playwright: 1.60.0.
 - Chromium revision: 1223, Chrome for Testing 148.0.7778.96.
 - Chromium executable SHA-256: adc1c21ceed5c2a67184766376fe816ac03e556cc0ca3f782e8212235fe05c6f.
@@ -54,9 +54,9 @@ git ls-remote origin refs/heads/implementation/coastal-platform-campaign-8
 
 python3 scripts/build_campaign8_candidate.py --offline \
   --output /workspace/eng009-ledger-candidate \
-  --commit 76d8b59e99c30a5701ffede28b77f1762749a7af \
+  --commit e55c9df1a443d43dbc5a4144317e2cd8654740f2 \
   --branch implementation/coastal-platform-campaign-8
-candidate_id=sacocast-campaign8-76d8b59e99c3 datasets=99 offline=true
+candidate_id=sacocast-campaign8-e55c9df1a443 datasets=99 offline=true
 
 python3 scripts/qualify_campaign8_release.py /workspace/eng009-ledger-candidate
 status=qualified; datasets=99; locations=8; failures=[]
@@ -108,5 +108,5 @@ The dedicated smoke exercised the actual assembled entry point and recorded all 
 
 This is a nonproduction checkpoint only. Physical Safari/iPhone/VoiceOver, hosted HTTPS, live external smoke, production deployment, owner release authorization, and the unchanged legacy remote-map gate were not claimed. The full repository validator was not rerun because this scoped checkpoint used the exact assembled candidate and its targeted pinned browser controls; the inherited A11Y, navigation, and final-readiness suites passed as listed above.
 
-Review handoff: independently inspect code commit 76d8b59e99c30a5701ffede28b77f1762749a7af and this evidence commit, then decide whether the bounded nonproduction fix is accepted. Do not accept this result as its executor or open a successor from this task.
+Review handoff: independently inspect code commit e55c9df1a443d43dbc5a4144317e2cd8654740f2 and the superseding evidence commit, then decide whether the bounded nonproduction fix is accepted. Do not accept this result as its executor or open a successor from this task.
 

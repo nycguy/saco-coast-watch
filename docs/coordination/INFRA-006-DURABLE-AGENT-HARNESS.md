@@ -1,0 +1,18 @@
+# INFRA-006 | Durable agent harness engineering
+Owner-directed December 17 ET; separate workstream under PM-001, incorporating, not repeating, INFRA-005-LIVE evidence. Application and science keep their existing queues, writer limits and gates. Project Watch and Liveness Watchdog remain enabled. No paid API, new hosting/account, local-browser dependency, credentials transfer, private Actions, unattended production change, or weakening of regular independent GPT-6.2 High Chat review.
+
+| Phase | Assignment | Initial disposition and exit |
+|---|---|---|
+| 1 | INFRA-006-A: baseline and failure audit | Started; compare saved native receipts to GitHub; distinguish completed/failed/unknown, old callback recovery vs hosted interruption. |
+| 2–3 | INFRA-006-B: tool and integration comparison | Started; primary-source architecture research split into workflow engines and native OpenAI interfaces, including workshop and Harness². No paid execution. |
+| 4 | INFRA-006-C: architecture and contracts | Select event/state schema, supported adapters, approved funding and verification route. Publish evidence and obtain exact independent regular Chat review before live implementation dispatch. |
+| 5 | INFRA-006-D: minimum viable control plane | Held behind C; native Codex first, same preferred Luna High, included Standard only. Isolated test branch, no product writer overlap, no production or scientific writes. |
+| 6–7 | INFRA-006-E: end-to-end and recovery | Held behind D review. Distinguish deliberately withheld callback, controller/process restart and actual interrupted hosted execution. Verify no duplicate when admission is ambiguous. A terminal or unknown run is not permission to resend. |
+| 8–9 | INFRA-006-F: SacoCast integration and reusable package | Held until evidence and independent acceptance. Generic task/evidence schema and separately configured project adapters. No existing monitor retirement in scope before replacement parity is proven. |
+
+Acceptance: at least 20 consecutive admitted successor transitions with no owner prompts, live authorized providers (never count simulations or reads), exact model/effort, independently verified terminal evidence and acceptance, no duplicate/conflicting assignments, at least one demonstrated interruption recovery, and continued execution while owner is offline. Report Codex, regular Chat and Work capability individually; a Codex-only run or one ignored callback does not prove the whole system. Report the reproducible audit log, model provenance, branch/baseline and test receipts, retry/expiry behavior, budget and coverage. Twenty counted transitions are not a request to bypass existing execution windows or model gates.
+
+## Starting architecture constraints
+Separate policy (task decomposition, priority, dependencies, permission/model/cost/writer checks) from deterministic execution state. Use stable assignment identity and scope revision; serialize per writer lane, journal intent before admission, retain provider receipt, reconcile callbacks/polling before retry, verify immutable output, record distinct independent review, then release successors. Persist blocked/unknown states; lease expiry is not permission to re-dispatch. Repository records stay authoritative for decisions, accepted outputs and task intent; avoid treating a GitHub commit as a transaction spanning external admission. Secrets, task internals and model payloads stay in their authorized stores.
+
+Starting evidence: [bounded Codex pilot](INFRA-005-LIVE-CODEX-FIRST-PILOT-RESULT.md) proves one automatic successor; [poll recovery candidate](INFRA-005-LIVE-POLL-RECOVERY-CANDIDATE.md) is not yet approved or run. No 24-hour trial, native Work/Chat admission or full recovery claim.

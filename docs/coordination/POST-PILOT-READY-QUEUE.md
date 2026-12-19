@@ -35,3 +35,7 @@ Coordination baseline at queue preparation: `14c9dbd711f2415d8521055174bc8417f3b
 
 ## December 18 ET | RQ1 result reconciliation
 - RQ1: 19/19 blinded cases and independent synthetic fixture reproduced, formal HOLD (actual model/Standard/identity provenance unavailable). See [result](INFRA-006-D1-RQ1-RESULT.md). No repeat of the completed case test. D1 still held; H1 Work independent.
+
+## December 18 ET | v2.5 owner-approved evidence-based engineering
+- INFRA-006-D1-RQ1: bounded technical capability accepted for D1-only prospective use; original 19/19 evidence and historical provenance HOLD retained; no rerun.
+- INFRA-006-D1: independent technical scope cleared; ready for fresh included-only native preflight and one separate Codex implementation launch. Exact original branch/base/paths and independent result acceptance unchanged. No Oracle/Jarvis dependency. H1 Work independent; E1/E2/F1 unchanged. No live admission claimed.

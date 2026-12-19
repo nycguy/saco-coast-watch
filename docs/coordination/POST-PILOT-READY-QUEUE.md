@@ -58,3 +58,6 @@ Coordination baseline at queue preparation: `14c9dbd711f2415d8521055174bc8417f3b
 
 ## December 19 ET | H1 actual toolchain pass and remaining security closure
 - H1 report 58c017140c6bddd89dd782d81ee7b7e12ad9371d: actual x86 Elixir/Mix toolchain, security patch and dependency upgrades built; 27 targeted and 293 non-live tests reported passed. Audit exit 1, five package groups remain. Resume retained H1 runtime to resolve advisories, validate actual patched dependency graph and publish complete reproducible patch/lock evidence. No host qualification or live authority. D1 R1–R4 corrective assignment remains unchanged; no duplicate launch.
+
+## December 19 ET | Second corrective implementation published
+- D1 exact candidate eac1436107509308191b9a090694da9539238b8f, code 8861af296b57fa369a3cbfef6e0bae66b7099606, evidence 474e6ba384d2f6965150c3292e93033929fb3a24; 40/40 tests reported across five runs, structured checkpoint updated. Fresh independent review of R1–R4 and prior invariants required; inspect RESULTS.md encoding and exact evidence binding. No live qualification. H1 dependency closure unchanged.

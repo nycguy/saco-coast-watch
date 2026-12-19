@@ -48,9 +48,28 @@ positive safety controls, real subprocess crash/restart after intent and after
 receipt, forked process expiry/admission/renewal fencing, and forked duplicate
 completion with one budget effect.
 
-The full repository suite, artifact checks and browser stage remain separate
-qualification work. No preview or browser service was started for this isolated
-non-production correction.
+Repository deterministic qualification was also run:
+
+\`\`\`text
+python3 -m unittest discover -s tests -v
+Ran 194 tests ... OK
+
+node --test tests/*.mjs alerts/test/*.test.mjs
+31 passed, 0 failed
+
+node --check js/*.js js/*.mjs alerts/src/*.mjs
+node --check push-sw.js
+PASS
+
+python3 scripts/build_validation_artifact.py dist
+python3 scripts/verify_site_artifact.py dist
+PASS
+\`\`\`
+
+The prescribed \`bash scripts/validate-local.sh\` was not run because its final
+stage starts a local preview service and browser smoke suite, which this
+assignment explicitly forbids. No preview or browser service was started for
+this isolated non-production correction.
 
 ## Gate disposition
 

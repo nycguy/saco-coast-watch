@@ -39,3 +39,7 @@ Coordination baseline at queue preparation: `14c9dbd711f2415d8521055174bc8417f3b
 ## December 18 ET | v2.5 owner-approved evidence-based engineering
 - INFRA-006-D1-RQ1: bounded technical capability accepted for D1-only prospective use; original 19/19 evidence and historical provenance HOLD retained; no rerun.
 - INFRA-006-D1: independent technical scope cleared; ready for fresh included-only native preflight and one separate Codex implementation launch. Exact original branch/base/paths and independent result acceptance unchanged. No Oracle/Jarvis dependency. H1 Work independent; E1/E2/F1 unchanged. No live admission claimed.
+
+## December 19 ET | Post-implementation parallel assignments
+- D1 published 6dee54764edf60da5b851db9cd93cc236de03a8b, 10 targeted/194 Python/31 Node tests reported; full validation partial, path discrepancy and independent acceptance pending. [Review continuation](INFRA-006-DURABLE-AGENT-HARNESS.md): distinct Codex reviewer, read-only actual candidate, publish verdict, no repairs or live dispatch.
+- H1 build report at 33680248645813dd46e36c7e9907b96f04e71d04: 293 non-live upstream tests reported passed. [Security/integration continuation](INFRA-006-H1-ASSIGNMENT.md): Work scratch tests, advisories, tracker restrictions and integration seam. No host, no trial, no production.

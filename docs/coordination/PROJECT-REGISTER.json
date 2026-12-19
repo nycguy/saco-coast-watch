@@ -68,7 +68,7 @@
   "tasks": [
     {
       "id": "INFRA-006",
-      "status": "architecture_evidence_published_regular_chat_review_held",
+      "status": "codex_first_redesign_registered_controller_implementation_held_for_regular_chat",
       "architecture_evidence_commit": "89479f19e7308536cb4dbfab17d4717c05160571",
       "architecture_evidence_path": "docs/coordination/INFRA-006-BASELINE-AND-ARCHITECTURE.md",
       "assignment": "Durable agent harness engineering",
@@ -81,7 +81,78 @@
         "INFRA-005-LIVE"
       ],
       "production_eligible": false,
-      "next": "Obtain required independent regular GPT-6.2 High Chat scope review, then qualify one bounded native Codex callback-holdout. The current cloud route to that reviewer cannot send; do not substitute or launch. Separately qualify newer CLI only if its supported build, authenticated path, pinned model and included usage are verified."
+      "next": "Obtain exact independent regular GPT-6.2 High scope review for isolated controller kernel and native callback holdout. No substitute; no current cloud send to reviewer.",
+      "redesign_commit": "fcd17dc290740435856d17327b8b349b50ec295a",
+      "architecture_preflight_commit": "1bbb884b9d5d56cdd741b6bc20742819c720709f",
+      "architecture_preflight_path": "docs/coordination/INFRA-006-C1-INTEGRATION-PREFLIGHT.md",
+      "qualifying_new_live_transitions": 0
+    },
+    {
+      "id": "INFRA-006-C1",
+      "parent": "INFRA-006",
+      "assignment": "Integration/account capability preflight",
+      "status": "actual_read_only_probes_recorded",
+      "depends_on": [],
+      "assignment_path": "docs/coordination/INFRA-006-DURABLE-AGENT-HARNESS.md",
+      "assignment_ref": "ops/project-coordination",
+      "assignment_commit": "fcd17dc290740435856d17327b8b349b50ec295a",
+      "production_eligible": false,
+      "evidence_commit": "1bbb884b9d5d56cdd741b6bc20742819c720709f"
+    },
+    {
+      "id": "INFRA-006-D1",
+      "parent": "INFRA-006",
+      "assignment": "Deterministic journal, dependency and admission kernel",
+      "status": "scope_registered_regular_chat_review_held",
+      "depends_on": [
+        "INFRA-006-C1"
+      ],
+      "assignment_path": "docs/coordination/INFRA-006-DURABLE-AGENT-HARNESS.md",
+      "assignment_ref": "ops/project-coordination",
+      "assignment_commit": "fcd17dc290740435856d17327b8b349b50ec295a",
+      "production_eligible": false,
+      "branch": "research/infra-006-durable-orchestration",
+      "baseline": "11cc6e8dd9fed2aee27cb59988388113ed7c9b6a"
+    },
+    {
+      "id": "INFRA-006-E1",
+      "parent": "INFRA-006",
+      "assignment": "Native Codex callback holdout and interruption modes",
+      "status": "held_kernel_review_and_native_gates",
+      "depends_on": [
+        "INFRA-006-D1"
+      ],
+      "assignment_path": "docs/coordination/INFRA-006-DURABLE-AGENT-HARNESS.md",
+      "assignment_ref": "ops/project-coordination",
+      "assignment_commit": "fcd17dc290740435856d17327b8b349b50ec295a",
+      "production_eligible": false
+    },
+    {
+      "id": "INFRA-006-E2",
+      "parent": "INFRA-006",
+      "assignment": "Codex helper roles and independent Work/Chat lane qualification",
+      "status": "held_kernel_review_and_native_gates",
+      "depends_on": [
+        "INFRA-006-D1"
+      ],
+      "assignment_path": "docs/coordination/INFRA-006-DURABLE-AGENT-HARNESS.md",
+      "assignment_ref": "ops/project-coordination",
+      "assignment_commit": "fcd17dc290740435856d17327b8b349b50ec295a",
+      "production_eligible": false
+    },
+    {
+      "id": "INFRA-006-F1",
+      "parent": "INFRA-006",
+      "assignment": "Twenty-transition owner-offline trial and bounded integration",
+      "status": "held_native_qualification_and_trial_gates",
+      "depends_on": [
+        "INFRA-006-E1",
+        "INFRA-006-E2"
+      ],
+      "assignment_path": "docs/coordination/INFRA-006-DURABLE-AGENT-HARNESS.md",
+      "assignment_ref": "ops/project-coordination",
+      "assignment_commit": "fcd17dc290740435856d17327b8b349b50ec295a",
+      "production_eligible": false
     },
     {
       "id": "OPS-001",

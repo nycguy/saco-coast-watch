@@ -23,8 +23,9 @@ SCHEMA_VERSION = 2
 CONTROL_RUNNING = "running"
 CONTROL_PAUSED = "paused"
 CONTROL_EMERGENCY_STOP = "emergency_stop"
+MIGRATION_QUARANTINED = "migration-quarantined"
 TERMINAL_STATES = {"terminal_evidence", "independently_accepted", "successor_eligible"}
-HOLD_STATES = {"admission_unknown", "held", "failed", "lease_expired", "budget_blocked"}
+HOLD_STATES = {"admission_unknown", "held", "failed", "lease_expired", "budget_blocked", MIGRATION_QUARANTINED}
 ACTIVE_LEASE_STATES = {"intent-recorded", "admitted", "running"}
 
 # All public task mutators use this graph. There is no generic caller-supplied
@@ -38,6 +39,7 @@ TRANSITIONS = {
     "running": {"terminal_evidence", "lease_expired", "held", "failed"},
     "admission_unknown": {"admitted", "held", "lease_expired"},
     "lease_expired": {"admitted", "held"},
+    MIGRATION_QUARANTINED: {"review-cleared", "admission_unknown", "admitted", "held"},
     "terminal_evidence": {"independently_accepted"},
     "independently_accepted": {"successor_eligible"},
     "successor_eligible": set(),
@@ -101,10 +103,18 @@ class DurableKernel:
     durable database that production adapters would use later.
     """
 
-    def __init__(self, database: str | Path, *, read_attempts: int = 3, read_backoff: float = 0.01):
+    def __init__(
+        self,
+        database: str | Path,
+        *,
+        read_attempts: int = 3,
+        read_backoff: float = 0.01,
+        trusted_verifier: Callable[[str, Mapping[str, Any]], bool] | None = None,
+    ):
         self.database = str(database)
         self.read_attempts = max(1, int(read_attempts))
         self.read_backoff = max(0.0, float(read_backoff))
+        self.trusted_verifier = trusted_verifier
         if self.database != ":memory:":
             Path(self.database).parent.mkdir(parents=True, exist_ok=True)
         self._initialize()
@@ -127,6 +137,9 @@ class DurableKernel:
 
     def _initialize(self) -> None:
         with self._connection() as db:
+            existing_tasks_table = db.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='tasks'"
+            ).fetchone() is not None
             db.executescript(
                 """
                 CREATE TABLE IF NOT EXISTS kernel_meta (
@@ -219,13 +232,27 @@ class DurableKernel:
                     payload_digest TEXT NOT NULL,
                     created_at TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS migration_quarantine (
+                    task_key TEXT PRIMARY KEY REFERENCES tasks(task_key) ON DELETE RESTRICT,
+                    reason TEXT NOT NULL,
+                    status_at_migration TEXT NOT NULL,
+                    quarantined_at TEXT NOT NULL,
+                    resolved_at TEXT,
+                    resolution TEXT
+                );
                 CREATE INDEX IF NOT EXISTS events_task_idx ON events(task_key, sequence);
                 CREATE INDEX IF NOT EXISTS tasks_lane_idx ON tasks(writer_lane, status);
-                INSERT OR IGNORE INTO kernel_meta(key, value) VALUES ('schema_version', '2');
                 INSERT OR IGNORE INTO controls(id, state, reason, updated_at)
                     VALUES (1, 'running', 'initial state', '1970-01-01T00:00:00.000Z');
                 """
             )
+            db.execute("BEGIN IMMEDIATE")
+            version_row = db.execute("SELECT value FROM kernel_meta WHERE key='schema_version'").fetchone()
+            version = int(version_row[0]) if version_row is not None else (0 if existing_tasks_table else SCHEMA_VERSION)
+            if version_row is None:
+                db.execute("INSERT INTO kernel_meta(key, value) VALUES ('schema_version', ?)", (str(version),))
+            if version > SCHEMA_VERSION:
+                raise KernelError(f"unsupported schema version: {version}")
             columns = {row[1] for row in db.execute("PRAGMA table_info(tasks)")}
             legacy = {
                 "scope_digest": "TEXT NOT NULL DEFAULT ''",
@@ -238,7 +265,76 @@ class DurableKernel:
             for name, definition in legacy.items():
                 if name not in columns:
                     db.execute(f"ALTER TABLE tasks ADD COLUMN {name} {definition}")
-            db.execute("UPDATE kernel_meta SET value='2' WHERE key='schema_version'")
+            if version < SCHEMA_VERSION:
+                self._quarantine_legacy_tasks(db)
+                db.execute("UPDATE kernel_meta SET value=? WHERE key='schema_version'", (str(SCHEMA_VERSION),))
+                db.execute(
+                    "INSERT INTO kernel_meta(key, value) VALUES ('migration_v2', 'complete') "
+                    "ON CONFLICT(key) DO UPDATE SET value=excluded.value"
+                )
+
+    def _quarantine_legacy_tasks(self, db: sqlite3.Connection) -> None:
+        """Record incomplete v1 rows without rewriting history or releasing fences."""
+        now = _utc()
+        for row in db.execute("SELECT * FROM tasks ORDER BY task_key").fetchall():
+            if self._policy_evidence_complete(row) and row["review_receipt"]:
+                continue
+            reason = "legacy schema requires explicit current-scope re-review"
+            db.execute(
+                """INSERT OR IGNORE INTO migration_quarantine(
+                    task_key, reason, status_at_migration, quarantined_at
+                ) VALUES (?, ?, ?, ?)""",
+                (row["task_key"], reason, row["status"], now),
+            )
+            self._event(
+                db,
+                f"migration-quarantine:{row['task_key']}",
+                row["task_key"],
+                "legacy_task_quarantined",
+                {"reason_code": "legacy_scope_revalidation_required"},
+            )
+
+    @staticmethod
+    def _policy_evidence_complete(task: Mapping[str, Any]) -> bool:
+        def value(field: str) -> Any:
+            try:
+                return task[field]
+            except (KeyError, IndexError):
+                return None
+
+        required = ("project", "task_id", "scope_revision", "baseline_commit", "required_model", "budget_name")
+        if any(not isinstance(value(field), str) or not value(field).strip() for field in required):
+            return False
+        if value("usage_tier") != "standard-included" or not isinstance(value("scope_digest"), str):
+            return False
+        expected = DurableKernel._expected_scope_digest(
+            project=value("project"), task_id=value("task_id"), scope_revision=value("scope_revision"),
+            attempt=value("attempt"), writer_lane=value("writer_lane"), baseline_commit=value("baseline_commit"),
+            required_model=value("required_model"), usage_tier=value("usage_tier"), budget_name=value("budget_name"),
+        )
+        return bool(value("scope_digest")) and value("scope_digest") == expected
+
+    def _migration_quarantined(self, db: sqlite3.Connection, task_key: str) -> bool:
+        row = db.execute(
+            "SELECT 1 FROM migration_quarantine WHERE task_key=? AND resolved_at IS NULL", (task_key,)
+        ).fetchone()
+        return row is not None
+
+    def _verify_trusted(self, purpose: str, evidence: Mapping[str, Any] | None, **binding: Any) -> None:
+        """Cross an explicitly configured trusted boundary; never trust caller flags alone."""
+        if self.trusted_verifier is None:
+            raise AdmissionBlocked("trusted verifier is not configured")
+        if not isinstance(evidence, Mapping):
+            raise AdmissionBlocked("trusted evidence must be structured")
+        envelope = dict(evidence)
+        envelope.update(binding)
+        envelope["purpose"] = purpose
+        try:
+            verified = self.trusted_verifier(purpose, envelope)
+        except Exception as error:
+            raise AdmissionBlocked("trusted evidence verification failed") from error
+        if verified is not True:
+            raise AdmissionBlocked("trusted evidence verification failed")
 
     def _run_read(self, operation: Callable[[sqlite3.Connection], Any]) -> Any:
         last_error: Exception | None = None
@@ -455,30 +551,67 @@ class DurableKernel:
             _required_text(receipt.get(field), f"review receipt {field}")
         if receipt["task_key"] != task["task_key"] or receipt["scope_revision"] != task["scope_revision"]:
             raise AdmissionBlocked("review receipt task or scope mismatch")
-        if receipt["scope_digest"] != task["scope_digest"] or receipt["baseline_commit"] != task["baseline_commit"]:
+        expected_scope_digest = task["scope_digest"] or DurableKernel._expected_scope_digest(
+            project=task["project"], task_id=task["task_id"], scope_revision=task["scope_revision"],
+            attempt=task["attempt"], writer_lane=task["writer_lane"], baseline_commit=task["baseline_commit"],
+            required_model=task["required_model"], usage_tier=task["usage_tier"], budget_name=task["budget_name"],
+        )
+        if receipt["scope_digest"] != expected_scope_digest or receipt["baseline_commit"] != task["baseline_commit"]:
             raise AdmissionBlocked("review receipt scope/base mismatch")
         if receipt["usage_tier"] != task["usage_tier"] or receipt["usage_tier"] != "standard-included":
             raise AdmissionBlocked("review receipt usage tier mismatch")
-        if receipt["decision"] != "GO" or receipt.get("independent") is False:
+        if receipt["decision"] != "GO" or receipt.get("independent") is not True:
             raise AdmissionBlocked("review receipt is not an independent GO")
         observed = receipt.get("observed_model")
         if observed is not None and observed != "unknown":
             _required_text(observed, "observed_model")
         return _digest(dict(receipt))
 
-    def mark_review_cleared(self, task_key: str, *, review_receipt: str) -> None:
+    def mark_review_cleared(
+        self,
+        task_key: str,
+        *,
+        review_receipt: Mapping[str, Any],
+        trusted_evidence: Mapping[str, Any] | None = None,
+    ) -> None:
         with self._connection() as db:
             db.execute("BEGIN IMMEDIATE")
             row = self._task_row(db, task_key)
             receipt_digest = self._validate_scope_receipt(review_receipt, row)
+            self._verify_trusted(
+                "scope_review",
+                trusted_evidence,
+                task_key=task_key,
+                attempt=row["attempt"],
+                scope_revision=row["scope_revision"],
+                scope_digest=review_receipt["scope_digest"],
+                baseline_commit=row["baseline_commit"],
+                reviewer_identity=review_receipt["reviewer_identity"],
+                review_commit=review_receipt["review_commit"],
+            )
+            quarantined = self._migration_quarantined(db, task_key)
+            if quarantined and (
+                row["lease_owner"] is not None
+                or db.execute("SELECT 1 FROM intents WHERE task_key=?", (task_key,)).fetchone() is not None
+            ):
+                raise AdmissionBlocked("legacy task with durable activity requires reconciliation before re-review")
             if row["status"] == "review-cleared":
                 if row["review_receipt"] == receipt_digest:
                     return
-                raise KernelError("conflicting review receipt")
-            if row["status"] not in {"proposed", "scoped", "review-cleared"}:
+                if not quarantined:
+                    raise KernelError("conflicting review receipt")
+            if row["status"] not in {"proposed", "scoped", "review-cleared", MIGRATION_QUARANTINED}:
                 raise AdmissionBlocked(f"cannot review-clear task in state {row['status']}")
             now = _utc()
-            db.execute("UPDATE tasks SET status='review-cleared', review_receipt=?, updated_at=? WHERE task_key=?", (receipt_digest, now, task_key))
+            db.execute(
+                "UPDATE tasks SET status='review-cleared', scope_digest=?, review_receipt=?, hold_reason=NULL, updated_at=? WHERE task_key=?",
+                (review_receipt["scope_digest"], receipt_digest, now, task_key),
+            )
+            if quarantined:
+                db.execute(
+                    "UPDATE migration_quarantine SET resolved_at=?, resolution=? WHERE task_key=? AND resolved_at IS NULL",
+                    (now, "explicit current-scope re-review", task_key),
+                )
             self._event(db, f"review:{task_key}:{receipt_digest}", task_key, "review_cleared", {"receipt_digest": receipt_digest})
 
     def _set_status(self, task_key: str, status: str, payload: Mapping[str, Any]) -> None:
@@ -499,6 +632,8 @@ class DurableKernel:
     def eligible(self, task_key: str) -> bool:
         def read(db: sqlite3.Connection) -> bool:
             task = self._task_row(db, task_key)
+            if self._migration_quarantined(db, task_key) or not self._policy_evidence_complete(task) or not task["review_receipt"]:
+                return False
             control = db.execute("SELECT state FROM controls WHERE id=1").fetchone()[0]
             budget = db.execute("SELECT * FROM budgets WHERE name=?", (task["budget_name"],)).fetchone()
             return bool(
@@ -544,11 +679,15 @@ class DurableKernel:
         with self._connection() as db:
             db.execute("BEGIN IMMEDIATE")
             task = self._task_row(db, task_key)
+            if self._migration_quarantined(db, task_key):
+                raise AdmissionBlocked("task is quarantined pending explicit legacy re-review")
             control = db.execute("SELECT state FROM controls WHERE id=1").fetchone()[0]
             if control != CONTROL_RUNNING:
                 raise AdmissionBlocked(f"controller is {control}")
             if task["status"] != "review-cleared":
                 raise AdmissionBlocked(f"task is not eligible from {task['status']}")
+            if not self._policy_evidence_complete(task) or not task["review_receipt"]:
+                raise AdmissionBlocked("complete immutable policy evidence is required")
             if not self._dependencies_ready(db, task_key):
                 raise AdmissionBlocked("dependencies are not independently accepted")
             budget = db.execute("SELECT * FROM budgets WHERE name=?", (task["budget_name"],)).fetchone()
@@ -581,7 +720,14 @@ class DurableKernel:
             self._event(db, f"intent:{intent_id}", task_key, "admission_intent_recorded", {"intent_id": intent_id, "writer_epoch": epoch, "idempotency_key": idempotency_key})
             return intent_id
 
-    def record_provider_admission(self, task_key: str, *, intent_id: str, provider_receipt_id: str) -> None:
+    def record_provider_admission(
+        self,
+        task_key: str,
+        *,
+        intent_id: str,
+        provider_receipt_id: str,
+        trusted_evidence: Mapping[str, Any] | None = None,
+    ) -> None:
         _required_text(intent_id, "intent_id")
         provider_receipt_id = _required_text(provider_receipt_id, "provider_receipt_id")
         now = _utc()
@@ -592,6 +738,17 @@ class DurableKernel:
             intent = db.execute("SELECT * FROM intents WHERE intent_id=? AND task_key=?", (intent_id, task_key)).fetchone()
             if intent is None:
                 raise AdmissionBlocked("unknown admission intent")
+            if self._migration_quarantined(db, task_key):
+                raise AdmissionBlocked("legacy task is quarantined pending explicit current-scope re-review")
+            self._verify_trusted(
+                "provider_admission",
+                trusted_evidence,
+                task_key=task_key,
+                attempt=task["attempt"],
+                intent_id=intent_id,
+                writer_epoch=task["lease_epoch"],
+                provider_receipt_id=provider_receipt_id,
+            )
             existing = db.execute("SELECT task_key FROM provider_receipts WHERE provider_receipt_id=?", (provider_receipt_id,)).fetchone()
             if existing and existing[0] != task_key:
                 raise KernelError("provider receipt is already bound to another task")
@@ -648,7 +805,14 @@ class DurableKernel:
             db.execute("UPDATE tasks SET status='admission_unknown', hold_reason=?, updated_at=? WHERE task_key=?", (reason, now, task_key))
             self._event(db, f"unknown:{task_key}:{intent_id}", task_key, "admission_unknown", {"intent_id": intent_id, "reason_digest": _digest(reason)})
 
-    def reconcile_unknown(self, task_key: str, *, provider_receipt_id: str | None, authoritative_non_admission: bool = False) -> str:
+    def reconcile_unknown(
+        self,
+        task_key: str,
+        *,
+        provider_receipt_id: str | None,
+        authoritative_non_admission: bool = False,
+        trusted_evidence: Mapping[str, Any] | None = None,
+    ) -> str:
         """Resolve an unknown only with an authoritative provider answer.
 
         A receipt resumes the existing intent; an authoritative non-admission
@@ -668,6 +832,17 @@ class DurableKernel:
                 raise AdmissionBlocked("reconciliation must choose receipt or non-admission")
             self._lane_guard(db, task, now=_utc(), allow_expired_provider_receipt=True)
             if provider_receipt_id:
+                if self._migration_quarantined(db, task_key) or not self._policy_evidence_complete(task):
+                    raise AdmissionBlocked("legacy task requires explicit current-scope re-review before admission")
+                self._verify_trusted(
+                    "provider_reconciliation",
+                    trusted_evidence,
+                    task_key=task_key,
+                    attempt=task["attempt"],
+                    intent_id=intent["intent_id"],
+                    writer_epoch=task["lease_epoch"],
+                    provider_receipt_id=provider_receipt_id,
+                )
                 digest = hashlib.sha256(provider_receipt_id.encode("utf-8")).hexdigest()
                 existing = db.execute("SELECT task_key FROM provider_receipts WHERE provider_receipt_id=?", (provider_receipt_id,)).fetchone()
                 if existing and existing[0] != task_key:
@@ -686,6 +861,15 @@ class DurableKernel:
                 self._event(db, f"reconciled:{task_key}:{digest}", task_key, "admission_reconciled", {"receipt_digest": digest})
                 return "admitted"
             if authoritative_non_admission:
+                self._verify_trusted(
+                    "authoritative_non_admission",
+                    trusted_evidence,
+                    task_key=task_key,
+                    attempt=task["attempt"],
+                    intent_id=intent["intent_id"],
+                    writer_epoch=task["lease_epoch"],
+                    authoritative_non_admission=True,
+                )
                 db.execute("UPDATE intents SET state='quarantined', updated_at=? WHERE task_key=?", (_utc(), task_key))
                 now = _utc()
                 self._transition(task["status"], "held")
@@ -743,12 +927,31 @@ class DurableKernel:
                         {"evidence_hash": evidence_hash, "actual_units": actual_units,
                          "usage_receipt_digest": _digest(usage_receipt_id)})
 
-    def independently_accept(self, task_key: str, *, review_receipt: Mapping[str, Any], artifact_hash: str) -> None:
+    def independently_accept(
+        self,
+        task_key: str,
+        *,
+        review_receipt: Mapping[str, Any],
+        artifact_hash: str,
+        trusted_evidence: Mapping[str, Any] | None = None,
+    ) -> None:
         artifact_hash = _required_text(artifact_hash, "artifact_hash")
         with self._connection() as db:
             db.execute("BEGIN IMMEDIATE")
             task = self._task_row(db, task_key)
             receipt_digest = self._validate_acceptance_receipt(review_receipt, task, artifact_hash)
+            self._verify_trusted(
+                "result_review",
+                trusted_evidence,
+                task_key=task_key,
+                attempt=task["attempt"],
+                scope_revision=task["scope_revision"],
+                scope_digest=task["scope_digest"],
+                baseline_commit=task["baseline_commit"],
+                artifact_hash=artifact_hash,
+                reviewer_identity=review_receipt["reviewer_identity"],
+                review_commit=review_receipt["review_commit"],
+            )
             if task["status"] == "independently_accepted":
                 if task["acceptance_receipt_digest"] == receipt_digest:
                     return
@@ -927,7 +1130,17 @@ class DurableKernel:
                 }}
                 item["dependencies"] = [r[0] for r in db.execute("SELECT depends_on FROM dependencies WHERE task_key=? ORDER BY depends_on", (row["task_key"],))]
                 tasks.append(item)
-            events = [dict(row) for row in db.execute("SELECT sequence, event_id, task_key, event_type, payload_digest, created_at FROM events ORDER BY sequence")]
+            events = [
+                {
+                    "sequence": row["sequence"],
+                    "event_id_digest": hashlib.sha256(row["event_id"].encode("utf-8")).hexdigest(),
+                    "task_key": row["task_key"],
+                    "event_type": row["event_type"],
+                    "payload_digest": row["payload_digest"],
+                    "created_at": row["created_at"],
+                }
+                for row in db.execute("SELECT sequence, event_id, task_key, event_type, payload_digest, created_at FROM events ORDER BY sequence")
+            ]
             return {
                 "schema_version": SCHEMA_VERSION,
                 "control": control,

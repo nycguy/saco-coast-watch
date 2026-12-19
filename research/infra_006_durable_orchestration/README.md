@@ -22,9 +22,18 @@ Worker/D1, a hosted runtime, or any model provider.
   attempt, scope digest, baseline and exact artifact. Direct self-acceptance is
   rejected; observed backend model "unknown" remains the v2.5 isolated-
   engineering exception, not a substitute for policy evidence.
+- Existing schema-v1 databases migrate transactionally to schema v2. Incomplete
+  or ambiguous legacy rows are quarantined without deleting task history,
+  fences, intents, receipts or budgets; they cannot create new attempts until
+  an explicit trusted revalidation or authoritative reconciliation completes.
+- Review, provider-receipt, non-admission and result-review claims cross an
+  injected trusted-verifier boundary. The default is deny, exact task/attempt/
+  scope/baseline/intent/epoch/artifact/reviewer bindings are checked, and tests
+  use only an offline synthetic verifier fixture.
 - Provider receipt uniqueness and allowlisted audit export. Provider IDs, raw
   review text, owner fields, and free-form control/lane reasons are not
-  included in the exported audit.
+  included in the exported audit; arbitrary internal event identifiers are
+  replaced by deterministic public digests.
 - `admission_unknown` recovery that accepts only an authoritative receipt or an
   authoritative non-admission; it never blindly re-dispatches after a timeout,
   lease expiry, or process restart.
@@ -42,7 +51,10 @@ python3 -m unittest discover -s research/infra_006_durable_orchestration -t . -v
 The test suite covers DAG release, duplicate identity and receipts, concurrent
 same-lane writers, independent-lane progress, budget limits, controls, lease
 expiry, redacted JSON audit, crash/restart after intent and after receipt in a
-real subprocess, and forked concurrent-process fencing/completion races.
+real subprocess, forked concurrent-process fencing/completion races, actual
+schema-v1 migration for active/unknown/terminal rows, strict boolean
+independence, trusted-verifier forgery rejection, audit identifier hashing and
+the original 13-case adversarial matrix.
 
 This checkpoint is D1 kernel evidence only. It does not qualify native Codex,
 Work, regular Chat, an external adapter, hosted interruption recovery, the

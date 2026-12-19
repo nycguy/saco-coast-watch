@@ -13,6 +13,11 @@ import os
 from .kernel import DurableKernel
 
 
+def _offline_trusted_verifier(_purpose, evidence) -> bool:
+    """Synthetic verifier used only by local crash tests; never a production authority."""
+    return evidence.get("fixture") == "offline-process" and evidence.get("verified_by") == "process-test"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("database")
@@ -22,7 +27,7 @@ def main() -> int:
     parser.add_argument("--crash-after-intent", action="store_true")
     parser.add_argument("--crash-after-receipt", action="store_true")
     args = parser.parse_args()
-    kernel = DurableKernel(args.database)
+    kernel = DurableKernel(args.database, trusted_verifier=_offline_trusted_verifier)
     if args.action == "recover":
         print(json.dumps(kernel.recover_after_restart(), sort_keys=True))
         return 0
@@ -36,7 +41,12 @@ def main() -> int:
     if args.crash_after_intent:
         os._exit(17)
     if args.action == "admit":
-        kernel.record_provider_admission(args.task, intent_id=intent_id, provider_receipt_id=f"local:{args.task}")
+        kernel.record_provider_admission(
+            args.task,
+            intent_id=intent_id,
+            provider_receipt_id=f"local:{args.task}",
+            trusted_evidence={"fixture": "offline-process", "verified_by": "process-test"},
+        )
         print(json.dumps({"admitted": True}, sort_keys=True), flush=True)
         if args.crash_after_receipt:
             os._exit(17)

@@ -47,3 +47,7 @@ Coordination baseline at queue preparation: `14c9dbd711f2415d8521055174bc8417f3b
 ## December 19 ET | D1 rework and H1 hardening
 - Independent D1 REWORK/HOLD and H1 security report published at ff74f92b6f235cdccc9b5cdb420db7204c251c77. D1: resume original implementer at 6dee54764edf60da5b851db9cd93cc236de03a8b, seven defect groups/ten failed assertions; existing underscore package explicitly permitted for corrective continuation, preserve historical discrepancy; fresh independent review required.
 - H1: continue host-independent Work, source-level least-privilege patch and extended mock integration cases, dependency upgrades only when actual compatible runtime available. No host or live qualification. E1/E2/F1 held.
+
+## December 19 ET | Corrective checkpoint and next independent work
+- D1 corrected HEAD 25fde6887a7276904cbd78018e1cf03538af8f92, 21 targeted tests reported passed; fresh independent result review required, exact original adversarial cases and seven repairs. No live acceptance.
+- H1 hardening report 6b75f654b55017caf309abbc58511eed4e94b1ce, 17 mock tests passed; actual Elixir patch/dependency upgrade verification missing. One bounded materially different toolchain qualification attempt; stop on unchanged blocker. No further mock-only loop. E1/E2/F1 remain held.

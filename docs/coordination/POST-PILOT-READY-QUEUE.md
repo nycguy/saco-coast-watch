@@ -51,3 +51,7 @@ Coordination baseline at queue preparation: `14c9dbd711f2415d8521055174bc8417f3b
 ## December 19 ET | Corrective checkpoint and next independent work
 - D1 corrected HEAD 25fde6887a7276904cbd78018e1cf03538af8f92, 21 targeted tests reported passed; fresh independent result review required, exact original adversarial cases and seven repairs. No live acceptance.
 - H1 hardening report 6b75f654b55017caf309abbc58511eed4e94b1ce, 17 mock tests passed; actual Elixir patch/dependency upgrade verification missing. One bounded materially different toolchain qualification attempt; stop on unchanged blocker. No further mock-only loop. E1/E2/F1 remain held.
+
+## December 19 ET | Second corrective continuation
+- D1 review at 55cce663329ed7f5977847d9d18d19c41873ea0d: 21/21 kernel tests (five runs), 13/13 original adversarial assertions, seven original defect groups independently verified; four residual findings, REWORK/HOLD. Resume original implementation at 25fde6887a7276904cbd78018e1cf03538af8f92 for R1–R4, then distinct review. No new live or trial authority.
+- H1 toolchain qualification report absent at checked HEAD. Existing assignment unchanged; resume same session only if actually stopped, no duplicate launch or repeated unchanged probes.

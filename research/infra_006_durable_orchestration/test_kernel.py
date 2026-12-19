@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -154,6 +155,24 @@ class KernelTests(KernelFixture):
         report = json.loads(content)
         self.assertEqual(report["schema_version"], 1)
         self.assertTrue(any(event["event_type"] == "provider_admitted" for event in report["events"]))
+
+    def test_bounded_read_retries_transient_lock(self) -> None:
+        kernel = DurableKernel(self.db, read_attempts=3, read_backoff=0)
+        calls = 0
+
+        def flaky_read(_db):
+            nonlocal calls
+            calls += 1
+            if calls < 3:
+                raise sqlite3.OperationalError("database is locked")
+            return "read-after-retry"
+
+        self.assertEqual(kernel._run_read(flaky_read), "read-after-retry")
+        self.assertEqual(calls, 3)
+
+        duplicate_id = "duplicate-event"
+        self.assertTrue(kernel.append_event(duplicate_id, "test_event", {"safe": True}))
+        self.assertFalse(kernel.append_event(duplicate_id, "test_event", {"safe": True}))
 
     def test_concurrent_writers_have_one_winner(self) -> None:
         task_a = self.add("race-a", lane="race")

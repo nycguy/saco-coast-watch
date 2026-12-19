@@ -28,3 +28,7 @@ Controlled, nonproduction lane. The owner asked Jarvis to create and advance eac
 Coordination baseline at queue preparation: `14c9dbd711f2415d8521055174bc8417f3bc5da4`. Exact mandatory model allocation remains regular GPT-6.2 High and native Codex/Work GPT-5.6 Luna High, Standard included only.
 
 | [INFRA-006-H1 Symphony virtual host qualification](INFRA-006-H1-ASSIGNMENT.md) | Owner-approved migration; desktop screening complete, live host unqualified | OCI Always Free A1 first; verify account/capacity/actual cost and supported login; one read-only task and restart/resume without Dot. MacBook fallback only. No provisioning or launch claimed. |
+
+## December 18 ET | Tonight's parallel work (Oracle deferred)
+- INFRA-006-D1-RQ1: 19 blinded controls and actual synthetic probe prepared; native Codex reviewer not admitted. Score independent verdict before D1.
+- INFRA-006-H1: host-independent Work segment pinned to upstream Symphony SHA be10a1b79df723d6d7612b5651c8522704dafb2e; actual upstream runtime/config/test evidence and install runbook, no host provisioning. Neither counts toward live trial.

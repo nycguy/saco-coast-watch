@@ -6,6 +6,10 @@ Baseline: `11cc6e8dd9fed2aee27cb59988388113ed7c9b6a`
 Approved scope checkpoint: `c50a6a971f301aac77c1dc2021e87f10a9fd3132`  
 Implementation commit: `9a7f0cb22dfecf967085a529d46e14c2e50b2a17`
 
+Remote publication branch head: `656749421f3e3cc1bc9de76e7540862e4502d145`.
+The shell push path was unavailable; GitHub repository API publication produced
+equivalent file commits, all of which were read back by the explicit branch ref.
+
 ## Result
 
 The isolated deterministic kernel is implemented and locally tested. It does

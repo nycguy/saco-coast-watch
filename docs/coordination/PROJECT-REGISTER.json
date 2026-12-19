@@ -70,6 +70,15 @@
         "No owner relay"
       ],
       "production_change_authorized": false
+    },
+    {
+      "id": "D1-REVIEWER-QUALIFICATION-2026-12-18",
+      "authorized_at": "2026-12-18",
+      "decision": "Qualify and conditionally adopt distinct native Codex reviewer for D1 isolated nonproduction scope/result review only, upon successful qualification.",
+      "record": "docs/coordination/INFRA-006-D1-RQ1-ASSIGNMENT.md",
+      "qualification_required": true,
+      "production_change_authorized": false,
+      "other_review_requirements_unchanged": true
     }
   ],
   "requirements_records": {
@@ -85,7 +94,8 @@
     "time_display": "docs/coordination/TIME-DISPLAY-REQUIREMENTS.md",
     "autonomous_orchestration_test_plan": "docs/coordination/AUTONOMOUS-ORCHESTRATION-TEST-PLAN.md",
     "coastal_intelligence_roadmap": "docs/coordination/COASTAL-INTELLIGENCE-ROADMAP.md",
-    "adaptive_reasoning": "docs/coordination/SOFTWARE-DEVELOPMENT-APPROACH.md"
+    "adaptive_reasoning": "docs/coordination/SOFTWARE-DEVELOPMENT-APPROACH.md",
+    "d1_reviewer_qualification": "docs/coordination/INFRA-006-D1-RQ1-ASSIGNMENT.md"
   },
   "tasks": [
     {
@@ -103,7 +113,7 @@
         "INFRA-005-LIVE"
       ],
       "production_eligible": false,
-      "next": "D1 scope GO recovered from regular Chat without new relay; actual reviewer model provenance is not exposed by the available readers. Effort is not a blocker. Verify actual reviewer model then reconfirm native admission, writer and baseline. E1 held.",
+      "next": "Execute owner-authorized D1-RQ1 bounded reviewer qualification on existing native Codex; if passed, use qualified D1-only review route and admit D1 after remaining preflights. E1 and other gates unchanged.",
       "redesign_commit": "fcd17dc290740435856d17327b8b349b50ec295a",
       "architecture_preflight_commit": "edee7a91cdb95d4085ddb72e0571d05e0cc15291",
       "architecture_preflight_path": "docs/coordination/INFRA-006-C1-INTEGRATION-PREFLIGHT.md",
@@ -111,7 +121,8 @@
       "no_owner_relay_directive_commit": "b32a6ee17e48e224669ed2dd98f6c1203bfab9e4",
       "authoritative_handoff": "github_pinned_assignments_results_and_execution_state",
       "reasoning_effort_policy": "REASONING-EFFORT-2026-12-18",
-      "v2_4_acknowledgment_commit": "2f9716e1f0b3d2f178960288641ff3ebbbae6189"
+      "v2_4_acknowledgment_commit": "2f9716e1f0b3d2f178960288641ff3ebbbae6189",
+      "reviewer_qualification_assignment": "INFRA-006-D1-RQ1"
     },
     {
       "id": "INFRA-006-C1",
@@ -141,10 +152,12 @@
       "branch": "research/infra-006-durable-orchestration",
       "baseline": "11cc6e8dd9fed2aee27cb59988388113ed7c9b6a",
       "no_owner_relay_directive_commit": "b32a6ee17e48e224669ed2dd98f6c1203bfab9e4",
-      "review_gate": "regular_gpt_6_2_chat_actual_model_required_effort_adaptive",
-      "review_alternative": "proposed_not_approved_or_qualified_separate_read_only_native_codex_luna_standard_d1_only",
+      "review_gate": "regular_gpt_6_2_chat_or_qualified_distinct_native_codex_d1_only",
+      "review_alternative": "owner_authorized_conditional_d1_only_pending_qualification",
       "reasoning_effort_policy": "REASONING-EFFORT-2026-12-18",
-      "v2_4_acknowledgment_commit": "2f9716e1f0b3d2f178960288641ff3ebbbae6189"
+      "v2_4_acknowledgment_commit": "2f9716e1f0b3d2f178960288641ff3ebbbae6189",
+      "review_qualification_assignment": "INFRA-006-D1-RQ1",
+      "next": "Prioritize D1-RQ1 qualification; D1 remains held until valid independent scope acceptance and native preflight."
     },
     {
       "id": "INFRA-006-E1",
@@ -3714,6 +3727,21 @@
       "production_eligible": false,
       "acceptance": "Preserve original release order, OPS/QA/NOTIFY/science/rights gates; propose staged release, monitoring and rollback. Only separately authorized production release may merge/deploy; verify Actions and live assets/rendered site. Track post-release usefulness and event-specific defects.",
       "next": "Jarvis reconciles existing evidence, publishes exact bounded scope and obtains required independent review before admission."
+    },
+    {
+      "id": "INFRA-006-D1-RQ1",
+      "parent": "INFRA-006",
+      "assignment": "Independent read-only native Codex reviewer qualification for D1 only",
+      "assignment_ref": "ops/project-coordination",
+      "assignment_path": "docs/coordination/INFRA-006-D1-RQ1-ASSIGNMENT.md",
+      "status": "owner_authorized_qualification_pending_native_preflight",
+      "depends_on": [
+        "INFRA-006-C1"
+      ],
+      "owner_decision": "D1-REVIEWER-QUALIFICATION-2026-12-18",
+      "production_eligible": false,
+      "reasoning_effort_policy": "REASONING-EFFORT-2026-12-18",
+      "next": "Verify native route, distinct identity, actual Luna Standard included usage; run blinded objective qualification once; publish evidence; conditional D1-only adoption on pass."
     }
   ],
   "last_reconciliation": {

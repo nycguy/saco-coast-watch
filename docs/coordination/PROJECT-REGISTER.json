@@ -79,6 +79,16 @@
       "qualification_required": true,
       "production_change_authorized": false,
       "other_review_requirements_unchanged": true
+    },
+    {
+      "id": "SYMPHONY-MIGRATION-2026-12-18",
+      "authorized_at": "2026-12-18",
+      "decision": "Approve Symphony-first orchestration migration; explore virtual hosts first; MacBook fallback only if necessary.",
+      "record": "docs/coordination/SYMPHONY-ORCHESTRATION-MIGRATION-PROPOSAL.md",
+      "host_qualification": "docs/coordination/INFRA-006-H1-ASSIGNMENT.md",
+      "new_spend_authorized": false,
+      "production_change_authorized": false,
+      "cutover_requires_verified_acceptance": true
     }
   ],
   "requirements_records": {
@@ -95,7 +105,9 @@
     "autonomous_orchestration_test_plan": "docs/coordination/AUTONOMOUS-ORCHESTRATION-TEST-PLAN.md",
     "coastal_intelligence_roadmap": "docs/coordination/COASTAL-INTELLIGENCE-ROADMAP.md",
     "adaptive_reasoning": "docs/coordination/SOFTWARE-DEVELOPMENT-APPROACH.md",
-    "d1_reviewer_qualification": "docs/coordination/INFRA-006-D1-RQ1-ASSIGNMENT.md"
+    "d1_reviewer_qualification": "docs/coordination/INFRA-006-D1-RQ1-ASSIGNMENT.md",
+    "symphony_migration": "docs/coordination/SYMPHONY-ORCHESTRATION-MIGRATION-PROPOSAL.md",
+    "symphony_host_qualification": "docs/coordination/INFRA-006-H1-ASSIGNMENT.md"
   },
   "tasks": [
     {
@@ -113,7 +125,7 @@
         "INFRA-005-LIVE"
       ],
       "production_eligible": false,
-      "next": "Execute owner-authorized D1-RQ1 bounded reviewer qualification on existing native Codex; if passed, use qualified D1-only review route and admit D1 after remaining preflights. E1 and other gates unchanged.",
+      "next": "Owner-approved Symphony migration. Prioritize H1 actual virtual host and authenticated execution substrate qualification; preserve D1-RQ1 and D1 independent gates. No Dot-specific workaround expansion or duplicate dispatch; other eligible lanes continue. E1/E2/F1 unchanged.",
       "redesign_commit": "fcd17dc290740435856d17327b8b349b50ec295a",
       "architecture_preflight_commit": "edee7a91cdb95d4085ddb72e0571d05e0cc15291",
       "architecture_preflight_path": "docs/coordination/INFRA-006-C1-INTEGRATION-PREFLIGHT.md",
@@ -122,7 +134,9 @@
       "authoritative_handoff": "github_pinned_assignments_results_and_execution_state",
       "reasoning_effort_policy": "REASONING-EFFORT-2026-12-18",
       "v2_4_acknowledgment_commit": "2f9716e1f0b3d2f178960288641ff3ebbbae6189",
-      "reviewer_qualification_assignment": "INFRA-006-D1-RQ1"
+      "reviewer_qualification_assignment": "INFRA-006-D1-RQ1",
+      "migration_plan": "docs/coordination/SYMPHONY-ORCHESTRATION-MIGRATION-PROPOSAL.md",
+      "host_qualification_assignment": "INFRA-006-H1"
     },
     {
       "id": "INFRA-006-C1",
@@ -3742,6 +3756,22 @@
       "production_eligible": false,
       "reasoning_effort_policy": "REASONING-EFFORT-2026-12-18",
       "next": "Verify native route, distinct identity, actual Luna Standard included usage; run blinded objective qualification once; publish evidence; conditional D1-only adoption on pass."
+    },
+    {
+      "id": "INFRA-006-H1",
+      "parent": "INFRA-006",
+      "assignment": "Symphony host and execution substrate qualification",
+      "assignment_ref": "ops/project-coordination",
+      "assignment_path": "docs/coordination/INFRA-006-H1-ASSIGNMENT.md",
+      "status": "owner_approved_desktop_host_screening_complete_live_host_unqualified",
+      "depends_on": [
+        "INFRA-006-C1"
+      ],
+      "owner_decision": "SYMPHONY-MIGRATION-2026-12-18",
+      "production_eligible": false,
+      "preferred_host": "OCI Always Free A1 ARM Linux",
+      "fallback": "existing authorized host, MacBook only if necessary",
+      "next": "Confirm existing authorized OCI account, capacity and free allocation; obtain genuine owner setup action only if needed; verify isolated host and actual subscription-backed Codex task/restart without Dot."
     }
   ],
   "last_reconciliation": {

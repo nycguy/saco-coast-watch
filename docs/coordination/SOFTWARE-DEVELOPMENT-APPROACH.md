@@ -52,3 +52,6 @@ Jarvis is AI Project Director, accountable for planning, priorities, scoped assi
 
 ## December 18 ET | Bounded D1 reviewer exception
 Owner authorizes qualification and conditional adoption of a distinct read-only native Codex reviewer for INFRA-006-D1 only, per [INFRA-006-D1-RQ1](INFRA-006-D1-RQ1-ASSIGNMENT.md). The default independent regular GPT-6.2 Chat rule remains in force elsewhere. Until the qualification passes with trusted runtime provenance and all blinded controls, it cannot clear D1. No additional authorization is required to use the qualified D1-only route after verified passage. This does not change designated execution models, adaptive effort, science, cost or release safeguards.
+
+## December 18 ET | Approved Symphony-first migration
+The owner approved [Symphony-first orchestration migration](SYMPHONY-ORCHESTRATION-MIGRATION-PROPOSAL.md) and virtual-host-first qualification [INFRA-006-H1](INFRA-006-H1-ASSIGNMENT.md), MacBook only if required. Move deterministic execution ownership off Dot upon verified cutover; no parallel dispatch owners. Existing controls and designated reviewers remain in force until their qualified replacements are approved. No new cost, production change or account provisioning without applicable approval. Continue independently eligible product/science work.

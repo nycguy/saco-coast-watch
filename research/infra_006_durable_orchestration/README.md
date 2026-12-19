@@ -22,10 +22,14 @@ Worker/D1, a hosted runtime, or any model provider.
   attempt, scope digest, baseline and exact artifact. Direct self-acceptance is
   rejected; observed backend model "unknown" remains the v2.5 isolated-
   engineering exception, not a substitute for policy evidence.
-- Existing schema-v1 databases migrate transactionally to schema v2. Incomplete
-  or ambiguous legacy rows are quarantined without deleting task history,
-  fences, intents, receipts or budgets; they cannot create new attempts until
-  an explicit trusted revalidation or authoritative reconciliation completes.
+- Existing schema-v1 databases migrate transactionally to schema v2. Every
+  legacy row is quarantined without deleting task history, fences, intents,
+  receipts or budgets; even a populated or structured-looking legacy review
+  value is not trusted. Quarantined tasks cannot create new attempts until an
+  explicit trusted revalidation or authoritative reconciliation completes.
+- Persisted v2 review evidence must have the kernel's exact digest form before
+  eligibility or admission; malformed or opaque state fails closed and can be
+  replaced only by a fresh trusted re-review.
 - Review, provider-receipt, non-admission and result-review claims cross an
   injected trusted-verifier boundary. The default is deny, exact task/attempt/
   scope/baseline/intent/epoch/artifact/reviewer bindings are checked, and tests

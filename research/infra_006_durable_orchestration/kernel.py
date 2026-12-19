@@ -277,8 +277,6 @@ class DurableKernel:
         """Record incomplete v1 rows without rewriting history or releasing fences."""
         now = _utc()
         for row in db.execute("SELECT * FROM tasks ORDER BY task_key").fetchall():
-            if self._policy_evidence_complete(row) and row["review_receipt"]:
-                continue
             reason = "legacy schema requires explicit current-scope re-review"
             db.execute(
                 """INSERT OR IGNORE INTO migration_quarantine(
@@ -293,6 +291,10 @@ class DurableKernel:
                 "legacy_task_quarantined",
                 {"reason_code": "legacy_scope_revalidation_required"},
             )
+
+    @staticmethod
+    def _stored_review_receipt_valid(value: Any) -> bool:
+        return isinstance(value, str) and len(value) == 64 and all(char in "0123456789abcdef" for char in value)
 
     @staticmethod
     def _policy_evidence_complete(task: Mapping[str, Any]) -> bool:
@@ -456,6 +458,12 @@ class DurableKernel:
             db.execute("BEGIN IMMEDIATE")
             if db.execute("SELECT 1 FROM budgets WHERE name = ?", (budget_name,)).fetchone() is None:
                 raise AdmissionBlocked(f"budget is not configured: {budget_name}")
+            if db.execute(
+                """SELECT 1 FROM tasks t JOIN migration_quarantine q ON q.task_key=t.task_key
+                   WHERE t.project=? AND t.task_id=? AND q.resolved_at IS NULL""",
+                (project, task_id),
+            ).fetchone() is not None:
+                raise AdmissionBlocked("an earlier task attempt remains quarantined")
             if db.execute("SELECT 1 FROM tasks WHERE task_key = ?", (task_key,)).fetchone() is not None:
                 raise KernelError(f"duplicate task identity: {task_key}")
             for dependency in deps:
@@ -598,7 +606,7 @@ class DurableKernel:
             if row["status"] == "review-cleared":
                 if row["review_receipt"] == receipt_digest:
                     return
-                if not quarantined:
+                if not quarantined and self._stored_review_receipt_valid(row["review_receipt"]):
                     raise KernelError("conflicting review receipt")
             if row["status"] not in {"proposed", "scoped", "review-cleared", MIGRATION_QUARANTINED}:
                 raise AdmissionBlocked(f"cannot review-clear task in state {row['status']}")
@@ -632,7 +640,7 @@ class DurableKernel:
     def eligible(self, task_key: str) -> bool:
         def read(db: sqlite3.Connection) -> bool:
             task = self._task_row(db, task_key)
-            if self._migration_quarantined(db, task_key) or not self._policy_evidence_complete(task) or not task["review_receipt"]:
+            if self._migration_quarantined(db, task_key) or not self._policy_evidence_complete(task) or not self._stored_review_receipt_valid(task["review_receipt"]):
                 return False
             control = db.execute("SELECT state FROM controls WHERE id=1").fetchone()[0]
             budget = db.execute("SELECT * FROM budgets WHERE name=?", (task["budget_name"],)).fetchone()
@@ -686,7 +694,7 @@ class DurableKernel:
                 raise AdmissionBlocked(f"controller is {control}")
             if task["status"] != "review-cleared":
                 raise AdmissionBlocked(f"task is not eligible from {task['status']}")
-            if not self._policy_evidence_complete(task) or not task["review_receipt"]:
+            if not self._policy_evidence_complete(task) or not self._stored_review_receipt_valid(task["review_receipt"]):
                 raise AdmissionBlocked("complete immutable policy evidence is required")
             if not self._dependencies_ready(db, task_key):
                 raise AdmissionBlocked("dependencies are not independently accepted")

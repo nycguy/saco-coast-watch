@@ -528,6 +528,87 @@ class KernelTests(KernelFixture):
         with sqlite3.connect(legacy_db) as db:
             self.assertEqual(db.execute("SELECT resolved_at IS NOT NULL FROM migration_quarantine WHERE task_key=?", (keys["review"],)).fetchone()[0], 1)
 
+    def test_legacy_receipt_truthiness_never_bypasses_quarantine_or_new_attempt_block(self) -> None:
+        legacy_db = Path(self.tempdir.name) / "legacy-cross-product.sqlite3"
+        keys = _create_schema_v1(legacy_db)
+        kernel = DurableKernel(legacy_db, trusted_verifier=_offline_trusted_verifier)
+        with sqlite3.connect(legacy_db) as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM migration_quarantine WHERE resolved_at IS NULL").fetchone()[0], 4)
+        for key in keys.values():
+            self.assertFalse(kernel.eligible(key))
+        with self.assertRaises(AdmissionBlocked):
+            kernel.add_task(project="p", task_id="review", scope_revision="scope-v1", attempt=2,
+                            writer_lane="new-lane", baseline_commit="baseline", required_model="required-model",
+                            budget_name="included", estimate_units=1)
+
+        row = kernel.task(keys["review"])
+        review = {
+            "receipt_id": "explicit-legacy-review", "task_key": keys["review"],
+            "scope_revision": row["scope_revision"],
+            "scope_digest": DurableKernel._expected_scope_digest(
+                project=row["project"], task_id=row["task_id"], scope_revision=row["scope_revision"],
+                attempt=row["attempt"], writer_lane=row["writer_lane"], baseline_commit=row["baseline_commit"],
+                required_model=row["required_model"], usage_tier=row["usage_tier"], budget_name=row["budget_name"],
+            ),
+            "baseline_commit": row["baseline_commit"], "reviewer_identity": "trusted-reviewer",
+            "reviewer_model": "GPT-5.6 Luna", "usage_tier": "standard-included",
+            "review_commit": "explicit-legacy-review-commit", "decision": "GO", "independent": True,
+        }
+        kernel.mark_review_cleared(keys["review"], review_receipt=review, trusted_evidence=self.trust())
+        self.assertTrue(kernel.eligible(keys["review"]))
+        kernel.add_task(project="p", task_id="review", scope_revision="scope-v1", attempt=2,
+                        writer_lane="new-lane", baseline_commit="baseline", required_model="required-model",
+                        budget_name="included", estimate_units=1)
+
+        for name in ("active", "unknown", "terminal"):
+            task = kernel.task(keys[name])
+            blocked = dict(review, receipt_id=f"re-review-{name}", task_key=keys[name],
+                           scope_revision=task["scope_revision"], baseline_commit=task["baseline_commit"],
+                           scope_digest=DurableKernel._expected_scope_digest(
+                               project=task["project"], task_id=task["task_id"], scope_revision=task["scope_revision"],
+                               attempt=task["attempt"], writer_lane=task["writer_lane"], baseline_commit=task["baseline_commit"],
+                               required_model=task["required_model"], usage_tier=task["usage_tier"], budget_name=task["budget_name"],
+                           ))
+            with self.assertRaises(AdmissionBlocked):
+                kernel.mark_review_cleared(keys[name], review_receipt=blocked, trusted_evidence=self.trust())
+
+    def test_version_two_opaque_review_is_not_eligible_until_trusted_revalidation(self) -> None:
+        task = self.add("opaque-v2")
+        with sqlite3.connect(self.db) as db:
+            db.execute("UPDATE tasks SET status='review-cleared', review_receipt='opaque-review' WHERE task_key=?", (task,))
+            db.commit()
+        kernel = DurableKernel(self.db, trusted_verifier=_offline_trusted_verifier)
+        self.assertFalse(kernel.eligible(task))
+        with self.assertRaises(AdmissionBlocked):
+            kernel.prepare_admission(task, owner="must-not-admit")
+        row = kernel.task(task)
+        receipt = {
+            "receipt_id": "v2-revalidation", "task_key": task, "scope_revision": row["scope_revision"],
+            "scope_digest": row["scope_digest"], "baseline_commit": row["baseline_commit"],
+            "reviewer_identity": "trusted-reviewer", "reviewer_model": "GPT-5.6 Luna",
+            "usage_tier": "standard-included", "review_commit": "v2-revalidation-commit",
+            "decision": "GO", "independent": True,
+        }
+        kernel.mark_review_cleared(task, review_receipt=receipt, trusted_evidence=self.trust())
+        self.assertTrue(kernel.eligible(task))
+
+    def test_interrupted_legacy_migration_rolls_back_and_retries(self) -> None:
+        legacy_db = Path(self.tempdir.name) / "legacy-interrupted.sqlite3"
+        _create_schema_v1(legacy_db)
+        with sqlite3.connect(legacy_db) as db:
+            db.execute("CREATE TRIGGER fail_legacy_quarantine BEFORE INSERT ON events WHEN NEW.event_type='legacy_task_quarantined' BEGIN SELECT RAISE(ABORT, 'synthetic interruption'); END")
+            db.commit()
+        with self.assertRaises(sqlite3.DatabaseError):
+            DurableKernel(legacy_db, trusted_verifier=_offline_trusted_verifier)
+        with sqlite3.connect(legacy_db) as db:
+            self.assertEqual(db.execute("SELECT value FROM kernel_meta WHERE key='schema_version'").fetchone()[0], "1")
+            db.execute("DROP TRIGGER fail_legacy_quarantine")
+            db.commit()
+        DurableKernel(legacy_db, trusted_verifier=_offline_trusted_verifier)
+        with sqlite3.connect(legacy_db) as db:
+            self.assertEqual(db.execute("SELECT value FROM kernel_meta WHERE key='schema_version'").fetchone()[0], "2")
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM migration_quarantine").fetchone()[0], 4)
+
     def test_incomplete_schema_metadata_migrates_fail_closed_and_future_schema_rolls_back(self) -> None:
         missing_meta_db = Path(self.tempdir.name) / "missing-meta.sqlite3"
         _create_schema_v1(missing_meta_db)

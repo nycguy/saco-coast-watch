@@ -65,3 +65,7 @@ Coordination baseline at queue preparation: `14c9dbd711f2415d8521055174bc8417f3b
 ## December 19 ET | D1 residual migration correction and H1 independent security review
 - Review and closure reports at 3adc1fc4257043d29572ff9f320b63a858f7d4c4. D1 40/40 and 13/13 independently reproduced; ten correction groups verified, R1 legacy opaque receipt bypass and base64 RESULTS.md defect remain. Resume original implementer at eac1436107509308191b9a090694da9539238b8f; fresh review after repair.
 - H1 clean audit, 297 non-live/31 targeted tests reported; distinct Work technical security reviewer verifies exact patch/lock and package availability, adversarial security and actual reproducibility, no acceptance by implementer. Coordinator reconciliation and applicable separate acceptance remain required; ARM64/host/live/production unqualified.
+
+## December 19 ET | Third D1 corrective review and H1 security rework
+- D1 candidate 73888f15d868539f1250cd857b9c3a44031ef6b6, reported 43/43 five runs, UTF-8 evidence verified. Resume distinct reviewer against exact code/evidence and independently challenge migration/admission invariants.
+- H1 review at 4e96e54afe8982bd1f711065605f877f101b1658: REWORK/HOLD, assigned-issue identity, error-path redaction, retrievable package, independent executable test gaps. Resume original H1 implementer; permitted package input path docs/coordination/infra-006-h1-package/** plus named report, remote hashes/reconstruction, actual security tests. No live/host/production or trial authority.

@@ -38,7 +38,7 @@ The journal covers:
 
 ```text
 python3 -m unittest discover -s research/infra_006_durable_orchestration -t . -v
-Ran 9 tests ... OK
+Ran 10 tests ... OK
 
 python3 -m py_compile research/infra_006_durable_orchestration/*.py
 git diff --check

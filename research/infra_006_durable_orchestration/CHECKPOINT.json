@@ -2,18 +2,24 @@
   "schema_version": 2,
   "task_id": "INFRA-006-D1",
   "parent_task": "INFRA-006",
-  "status": "corrective_implementation_tested_independent_review_required",
+  "status": "third_corrective_implementation_tested_independent_review_required",
   "scope": "persistent SQLite orchestration kernel only",
   "branch": "research/infra-006-durable-orchestration",
   "baseline": "11cc6e8dd9fed2aee27cb59988388113ed7c9b6a",
-  "prior_corrected_checkpoint": "25fde6887a7276904cbd78018e1cf03538af8f92",
-  "repaired_head": "8861af296b57fa369a3cbfef6e0bae66b7099606",
-  "remote_code_commit": "8861af296b57fa369a3cbfef6e0bae66b7099606",
-  "remote_evidence_commit": "474e6ba384d2f6965150c3292e93033929fb3a24",
+  "prior_corrective_checkpoint": "eac1436107509308191b9a090694da9539238b8f",
+  "repaired_head": "b88b130151a35409b06b7286bf31bed01f930891",
+  "remote_code_commit": "d9e65241df231f528cc4020f1ab13cd32aaa7380",
+  "remote_evidence_commit": "b88b130151a35409b06b7286bf31bed01f930891",
+  "remote_results_encoding": "utf-8-markdown",
   "implementation_commits": [
     "c8d12631bf981b5733e3126cc8c04f00b32f0bb0",
     "76d578aee4b886351dad3c60ea1e5a49949bff63",
-    "8861af296b57fa369a3cbfef6e0bae66b7099606"
+    "8861af296b57fa369a3cbfef6e0bae66b7099606",
+    "d9e65241df231f528cc4020f1ab13cd32aaa7380"
+  ],
+  "evidence_commits": [
+    "474e6ba384d2f6965150c3292e93033929fb3a24",
+    "b88b130151a35409b06b7286bf31bed01f930891"
   ],
   "scope_disposition": "underscore_package_explicitly_permitted_for_continuation",
   "implementation_files": [
@@ -26,43 +32,37 @@
     "research/infra_006_durable_orchestration/CHECKPOINT.json"
   ],
   "corrected": [
-    "occupied lane fencing across expiry and restart with owner/task/attempt/epoch/lane checks",
-    "atomic single-use completion and exact duplicate idempotence with one budget effect",
-    "structured artifact-bound independent acceptance with self-acceptance rejection",
-    "explicit monotonic task transition table",
-    "immutable validated scope, baseline, model and included-usage evidence",
-    "conflicting duplicate event detection",
-    "allowlisted audit redaction of free-form reasons and operational owner fields",
-    "atomic idempotent schema-v1 migration with quarantine for incomplete or ambiguous legacy rows",
-    "explicit boolean independent review validation",
-    "default-deny trusted verification for review, provider, non-admission and result claims",
-    "exact authorization bindings for task, attempt, scope, baseline, intent, epoch, artifact and reviewer",
-    "deterministic public audit event-ID digests while preserving private conflict identity"
+    "all schema-v1 rows quarantine regardless of legacy receipt truthiness or shape",
+    "legacy quarantines preserve history, fences, intents, receipts and budgets",
+    "unresolved legacy tasks cannot create new attempts",
+    "malformed or opaque persisted v2 review evidence fails closed",
+    "fresh trusted revalidation is required to replace malformed review state",
+    "interrupted migration data phase rolls back and retry is idempotent",
+    "explicit boolean independent review and trusted authorization remain enforced",
+    "all seven prior correction groups remain preserved"
   ],
   "tests": {
     "compile_command": "python3 -m py_compile research/infra_006_durable_orchestration/*.py",
     "compile_status": "passed",
     "targeted_command": "python3 -m unittest discover -s research/infra_006_durable_orchestration -t . -q",
-    "targeted_passed": 40,
+    "targeted_passed": 43,
     "targeted_failed": 0,
     "repeat_runs": 5,
-    "original_kernel_tests_reproduced": 21,
-    "kernel_suite_total": 27,
     "original_adversarial_matrix_cases": 13,
     "repository_python_tests": 194,
     "repository_node_tests": 31,
+    "artifact_status": "build and verify passed in scratch",
     "coverage": [
-      "actual schema-v1 active, unknown and terminal migration",
-      "interrupted migration and second-init idempotence",
-      "explicit revalidation before a quarantined task can proceed",
-      "strict boolean independent review and forged reviewer rejection",
-      "trusted provider receipt, authoritative non-admission and result bindings",
-      "original 13-case adversarial matrix reconstructed independently",
-      "forked-process expiry/admission/renewal race",
-      "forked-process duplicate completion race",
-      "subprocess crash after intent persistence",
-      "subprocess crash after provider-receipt persistence",
-      "transactional budget, transition, duplicate and redaction checks"
+      "legacy review-cleared, active, unknown and terminal cross-product",
+      "missing, opaque and structured-looking legacy review evidence",
+      "valid and missing scope digest migration states",
+      "blocked new attempt until quarantine resolution",
+      "trusted positive revalidation and negative active/unknown/terminal controls",
+      "interrupted migration rollback, restart and second initialization",
+      "strict stale, wrong-binding and replayed trusted evidence",
+      "causal subprocess crash and multiprocess fencing/completion races",
+      "original 13-case adversarial matrix",
+      "audit event/payload/reason redaction and private conflict identity"
     ]
   },
   "safeguards": {
@@ -73,16 +73,17 @@
     "paid_services_or_api": false,
     "oracle_macbook_jarvis_dependency": false,
     "included_only_usage": true,
-    "trusted_verifier": "offline synthetic fixture only",
-    "independent_result_review": "required before D1 acceptance",
+    "trusted_verifier": "offline synthetic fixtures only",
     "self_acceptance": false,
-    "preview_started": false
+    "preview_started": false,
+    "independent_result_review": "required before D1 acceptance"
   },
   "open_scope": [
-    "independent result review against repaired exact HEAD",
+    "fresh independent result review against repaired exact HEAD",
+    "external verifier/provider credential qualification",
     "native Codex, Work and regular Chat adapter qualification",
     "hosted interruption recovery",
     "20-transition trial and any integration"
   ],
-  "next_action": "Fresh independent reviewer to inspect implementation commit 8861af296b57fa369a3cbfef6e0bae66b7099606 and evidence commit 474e6ba384d2f6965150c3292e93033929fb3a24. Do not dispatch, deploy, self-accept or start a successor."
+  "next_action": "Fresh independent reviewer to inspect code commit d9e65241df231f528cc4020f1ab13cd32aaa7380, UTF-8 evidence commit b88b130151a35409b06b7286bf31bed01f930891 and this checkpoint. Do not dispatch, deploy, self-accept or start a successor."
 }

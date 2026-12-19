@@ -43,3 +43,7 @@ Coordination baseline at queue preparation: `14c9dbd711f2415d8521055174bc8417f3b
 ## December 19 ET | Post-implementation parallel assignments
 - D1 published 6dee54764edf60da5b851db9cd93cc236de03a8b, 10 targeted/194 Python/31 Node tests reported; full validation partial, path discrepancy and independent acceptance pending. [Review continuation](INFRA-006-DURABLE-AGENT-HARNESS.md): distinct Codex reviewer, read-only actual candidate, publish verdict, no repairs or live dispatch.
 - H1 build report at 33680248645813dd46e36c7e9907b96f04e71d04: 293 non-live upstream tests reported passed. [Security/integration continuation](INFRA-006-H1-ASSIGNMENT.md): Work scratch tests, advisories, tracker restrictions and integration seam. No host, no trial, no production.
+
+## December 19 ET | D1 rework and H1 hardening
+- Independent D1 REWORK/HOLD and H1 security report published at ff74f92b6f235cdccc9b5cdb420db7204c251c77. D1: resume original implementer at 6dee54764edf60da5b851db9cd93cc236de03a8b, seven defect groups/ten failed assertions; existing underscore package explicitly permitted for corrective continuation, preserve historical discrepancy; fresh independent review required.
+- H1: continue host-independent Work, source-level least-privilege patch and extended mock integration cases, dependency upgrades only when actual compatible runtime available. No host or live qualification. E1/E2/F1 held.

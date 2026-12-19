@@ -7,7 +7,13 @@ This is a documentation-only coordination branch. Do not merge it to main or dep
 
 ## Repository-first development method
 
-The [software development approach, version 2.0](SOFTWARE-DEVELOPMENT-APPROACH.md) is the governing execution workflow for new and resumed assignments. Publish full requirements in GitHub before dispatch; use short launch prompts and recover from verified branch checkpoints rather than chat history. Consolidate compatible research into Work and engineering into Codex, with distinct branch ownership, incremental handoffs and original task IDs retained. Do not start a second session for the same work. Existing assignments continue under their current scope and gates; apply this method at the next checkpoint or resume.
+The [software development approach, version 2.4](SOFTWARE-DEVELOPMENT-APPROACH.md) is the governing execution workflow for new and resumed assignments. Publish full requirements in GitHub before dispatch; use short launch prompts and recover from verified branch checkpoints rather than chat history. Consolidate compatible research into Work and engineering into Codex, with distinct branch ownership, incremental handoffs and original task IDs retained. Do not start a second session for the same work. Existing assignments continue under their current scope and gates; apply this method at the next checkpoint or resume.
+
+## Owner-authorized adaptive reasoning decision
+
+Owner decision, 2026-12-18 ET: reasoning effort is adaptive, not an admission or acceptance gate. GPT-5.6 Luna remains required for Codex and Work; GPT-6.2 remains required for regular Chat planning and independent review. High is preferred for difficult engineering, science and review when available and appropriate; automatic/default or another supported effort is permitted. Record observed effort when available, otherwise record unknown; neither a different effort nor missing effort telemetry alone is a HOLD. Verify actual required model, authorized environment, Standard included usage (no paid fallback), session identity, independent review, scope, writer and all other existing gates. This prospective amendment supersedes conflicting fixed-effort clauses in earlier pinned assignments, preflights, test plans and register notes for new/resumed autonomous work and its independent reviews; preserve historical evidence and do not retroactively count or relabel prior trials. No model substitution, reviewer substitution, new dispatch authority, hosting, spend or production permission is granted.
+
+See [Software Development Approach v2.4](SOFTWARE-DEVELOPMENT-APPROACH.md) and the register decision `REASONING-EFFORT-2026-12-18`. Historical pinned evidence remains unchanged; follow the current policy on every autonomous admission/resume.
 
 ## Owner-authorized online-first PWA decision
 

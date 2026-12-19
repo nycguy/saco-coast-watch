@@ -49,6 +49,27 @@
       "authorized_at": "2026-12-18",
       "record": "docs/coordination/COASTAL-INTELLIGENCE-ROADMAP.md",
       "production_change_authorized": false
+    },
+    {
+      "id": "REASONING-EFFORT-2026-12-18",
+      "authorized_at": "2026-12-18",
+      "decision": "Adaptive reasoning effort for autonomous work and independent reviews; High preferred for complex tasks, not mandatory or an admission gate.",
+      "record": "docs/coordination/SOFTWARE-DEVELOPMENT-APPROACH.md",
+      "required_models": {
+        "codex": "GPT-5.6 Luna",
+        "work": "GPT-5.6 Luna",
+        "regular_chat": "GPT-6.2"
+      },
+      "effort_telemetry": "record when available; otherwise unknown; do not hold solely for effort",
+      "supersedes": "Earlier fixed reasoning-effort requirements prospectively, including pinned assignments and preflights; historical evidence unchanged.",
+      "preserves": [
+        "Actual model verification",
+        "Independent regular Chat review",
+        "Standard included usage only and no paid fallback",
+        "Scope, writer, scientific, testing, production and trial gates",
+        "No owner relay"
+      ],
+      "production_change_authorized": false
     }
   ],
   "requirements_records": {
@@ -63,7 +84,8 @@
     "notify_001_roadmap": "docs/coordination/NOTIFY-001-ROADMAP.md",
     "time_display": "docs/coordination/TIME-DISPLAY-REQUIREMENTS.md",
     "autonomous_orchestration_test_plan": "docs/coordination/AUTONOMOUS-ORCHESTRATION-TEST-PLAN.md",
-    "coastal_intelligence_roadmap": "docs/coordination/COASTAL-INTELLIGENCE-ROADMAP.md"
+    "coastal_intelligence_roadmap": "docs/coordination/COASTAL-INTELLIGENCE-ROADMAP.md",
+    "adaptive_reasoning": "docs/coordination/SOFTWARE-DEVELOPMENT-APPROACH.md"
   },
   "tasks": [
     {
@@ -81,13 +103,14 @@
         "INFRA-005-LIVE"
       ],
       "production_eligible": false,
-      "next": "No owner relay. Prioritize D1 without waiting for Work or hosted adapter. Existing regular Chat review gate stays in force; consider a bounded, owner-approved equivalence qualification for a separate native Codex reviewer on D1 only.",
+      "next": "Apply owner adaptive-effort amendment. Record verified independent regular GPT-6.2 scope review and fresh native GPT-5.6 Luna Standard included-use admission preflight; prioritize isolated D1 without waiting for Work or hosted adapter. No owner relay. E1 remains gated; separate Codex reviewer alternative not approved.",
       "redesign_commit": "fcd17dc290740435856d17327b8b349b50ec295a",
       "architecture_preflight_commit": "edee7a91cdb95d4085ddb72e0571d05e0cc15291",
       "architecture_preflight_path": "docs/coordination/INFRA-006-C1-INTEGRATION-PREFLIGHT.md",
       "qualifying_new_live_transitions": 0,
       "no_owner_relay_directive_commit": "b32a6ee17e48e224669ed2dd98f6c1203bfab9e4",
-      "authoritative_handoff": "github_pinned_assignments_results_and_execution_state"
+      "authoritative_handoff": "github_pinned_assignments_results_and_execution_state",
+      "reasoning_effort_policy": "REASONING-EFFORT-2026-12-18"
     },
     {
       "id": "INFRA-006-C1",
@@ -99,7 +122,8 @@
       "assignment_ref": "ops/project-coordination",
       "assignment_commit": "fcd17dc290740435856d17327b8b349b50ec295a",
       "production_eligible": false,
-      "evidence_commit": "edee7a91cdb95d4085ddb72e0571d05e0cc15291"
+      "evidence_commit": "edee7a91cdb95d4085ddb72e0571d05e0cc15291",
+      "reasoning_effort_policy": "REASONING-EFFORT-2026-12-18"
     },
     {
       "id": "INFRA-006-D1",
@@ -116,8 +140,9 @@
       "branch": "research/infra-006-durable-orchestration",
       "baseline": "11cc6e8dd9fed2aee27cb59988388113ed7c9b6a",
       "no_owner_relay_directive_commit": "b32a6ee17e48e224669ed2dd98f6c1203bfab9e4",
-      "review_gate": "regular_gpt_6_2_high_chat_unchanged",
-      "review_alternative": "proposed_not_approved_or_qualified_separate_read_only_native_codex_luna_high_standard_d1_only"
+      "review_gate": "independent_regular_gpt_6_2_chat_model_verified_effort_adaptive",
+      "review_alternative": "proposed_not_approved_or_qualified_separate_read_only_native_codex_luna_standard_d1_only",
+      "reasoning_effort_policy": "REASONING-EFFORT-2026-12-18"
     },
     {
       "id": "INFRA-006-E1",
@@ -130,7 +155,8 @@
       "assignment_path": "docs/coordination/INFRA-006-DURABLE-AGENT-HARNESS.md",
       "assignment_ref": "ops/project-coordination",
       "assignment_commit": "fcd17dc290740435856d17327b8b349b50ec295a",
-      "production_eligible": false
+      "production_eligible": false,
+      "reasoning_effort_policy": "REASONING-EFFORT-2026-12-18"
     },
     {
       "id": "INFRA-006-E2",
@@ -143,7 +169,8 @@
       "assignment_path": "docs/coordination/INFRA-006-DURABLE-AGENT-HARNESS.md",
       "assignment_ref": "ops/project-coordination",
       "assignment_commit": "fcd17dc290740435856d17327b8b349b50ec295a",
-      "production_eligible": false
+      "production_eligible": false,
+      "reasoning_effort_policy": "REASONING-EFFORT-2026-12-18"
     },
     {
       "id": "INFRA-006-F1",
@@ -160,7 +187,8 @@
       "production_eligible": false,
       "no_owner_relay_directive_commit": "b32a6ee17e48e224669ed2dd98f6c1203bfab9e4",
       "manual_owner_steps_allowed_during_trial": 0,
-      "acceptance_evidence": "github_pinned_scope_result_review_successor_and_verified_provider_receipts"
+      "acceptance_evidence": "github_pinned_scope_result_review_successor_and_verified_provider_receipts",
+      "reasoning_effort_policy": "REASONING-EFFORT-2026-12-18"
     },
     {
       "id": "OPS-001",
@@ -3701,7 +3729,7 @@
     "monitor": "Hourly ChatGPT project watch configured; verify actual scheduled runs rather than presume success.",
     "policy": "Notify owner only for new verified milestone, cleared dependency, concrete decision or actionable assignment. No manual status relay; missing session history is not proof of failure. Fresh sessions recover assignments from register. Coordinator does not automatically launch Work or Codex.",
     "development_approach": "docs/coordination/SOFTWARE-DEVELOPMENT-APPROACH.md",
-    "development_approach_version": "2.2",
+    "development_approach_version": "2.4",
     "dispatch": "Publish and verify detailed assignment in GitHub; launch or resume with short task ID/ref/path prompt; consolidate compatible Work and Codex campaigns without duplicate sessions.",
     "handoff": "Incremental verified task-specific checkpoints; preserve original IDs, branch ownership, scientific and production gates.",
     "current_parallel_campaigns": {
@@ -4059,6 +4087,14 @@
         "production": false,
         "parallel_to_release_gate": true
       }
+    },
+    "reasoning_effort_policy": {
+      "decision_id": "REASONING-EFFORT-2026-12-18",
+      "required_models_unchanged": true,
+      "effort_gate": false,
+      "high_preferred_for_complex_tasks": true,
+      "record_observed_or_unknown": true,
+      "independent_review_unchanged": true
     }
   },
   "continuation_dispatch": {

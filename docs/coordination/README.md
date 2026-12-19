@@ -46,3 +46,6 @@ This protocol does not provide a platform-level view of all Work/Codex sessions,
 ## Launch and resume convention
 
 Publish and verify the full assignment first, then register its ID, ref/path, target branch, dependencies, status and next action. Use the same short prompt to start or resume: "Read the latest SacoCast register on ops/project-coordination in nycguy/saco-coast-watch. Execute [TASK-ID] using [assignment ref/path] on [assigned branch]. Recover current checkpoints, complete independently executable scope, test, publish verified results and update the register. Preserve cost and production restrictions." Include any active execution budget in the prompt. A new session is not a new assignment. Do not infer dispatch or execution state from a GitHub commit. The owner can request a status check without providing a report.
+
+## December 18 coastal intelligence program
+Owner-directed [roadmap](COASTAL-INTELLIGENCE-ROADMAP.md) and [Jarvis directive](INTEL-JARVIS-01-ASSIGNMENT.md) establish 32 tracked packages, consolidated into [Work research](INTEL-WORK-01-ASSIGNMENT.md) and [Codex engineering](INTEL-CODEX-01-ASSIGNMENT.md) campaigns. Start with INTEL-001 decision audit and independently reviewed first eligible scopes; preserve existing release order, active writer limits and model/admission gates. This is registered planning, not dispatch evidence.

@@ -4,18 +4,27 @@ This is an isolated, provider-neutral SQLite kernel for the registered D1
 assignment. It is not wired to SacoCast application code, GitHub Actions,
 Worker/D1, a hosted runtime, or any model provider.
 
-## Guarantees in this checkpoint
+## Guarantees in this corrective checkpoint
 
-- SQLite WAL mode, foreign keys, busy timeout, and append-only idempotent event
-  journal.
+- SQLite WAL mode, foreign keys, busy timeout, and append-only event journal
+  with exact duplicate identity/content checking.
 - Stable `project/task/scope-revision/attempt` identities and a dependency DAG
   with atomic cycle rejection.
-- Review, baseline, model, included Standard budget, and dependency checks before
-  a write-ahead admission intent is committed.
+- Structured, immutable scope/review/baseline/model/usage evidence before a
+  write-ahead admission intent is committed.
 - Fenced writer lanes with epochs, leases, renewal, persisted expiry holds, and
-  independent-lane progress.
-- Provider receipt uniqueness and digest-only audit export. Provider IDs, raw
-  review text, and event payloads are not included in the exported audit.
+  independent-lane progress. Expiry never steals a lane; every callback checks
+  owner, task, attempt, epoch, intent and lane identity.
+- A monotonic task transition table. Terminal evidence cannot be reopened, and
+  completion is a single-use atomic budget operation. Exact duplicate terminal
+  callbacks are no-ops; conflicting repeats fail.
+- Independent acceptance is a distinct structured receipt bound to the task,
+  attempt, scope digest, baseline and exact artifact. Direct self-acceptance is
+  rejected; observed backend model "unknown" remains the v2.5 isolated-
+  engineering exception, not a substitute for policy evidence.
+- Provider receipt uniqueness and allowlisted audit export. Provider IDs, raw
+  review text, owner fields, and free-form control/lane reasons are not
+  included in the exported audit.
 - `admission_unknown` recovery that accepts only an authoritative receipt or an
   authoritative non-admission; it never blindly re-dispatches after a timeout,
   lease expiry, or process restart.
@@ -32,8 +41,10 @@ python3 -m unittest discover -s research/infra_006_durable_orchestration -t . -v
 
 The test suite covers DAG release, duplicate identity and receipts, concurrent
 same-lane writers, independent-lane progress, budget limits, controls, lease
-expiry, redacted JSON audit, and crash/restart recovery in a real subprocess.
+expiry, redacted JSON audit, crash/restart after intent and after receipt in a
+real subprocess, and forked concurrent-process fencing/completion races.
 
 This checkpoint is D1 kernel evidence only. It does not qualify native Codex,
 Work, regular Chat, an external adapter, hosted interruption recovery, the
 20-transition trial, or production use.
+

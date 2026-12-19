@@ -1,63 +1,61 @@
-# INFRA-006-D1 implementation evidence
+# INFRA-006-D1 corrective implementation evidence
 
-Task: `INFRA-006-D1`  
-Branch: `research/infra-006-durable-orchestration`  
-Baseline: `11cc6e8dd9fed2aee27cb59988388113ed7c9b6a`  
-Approved scope checkpoint: `c50a6a971f301aac77c1dc2021e87f10a9fd3132`  
-Implementation commit: `9a7f0cb22dfecf967085a529d46e14c2e50b2a17`
+Task: `INFRA-006-D1`
+Branch: `research/infra-006-durable-orchestration`
+Baseline: `11cc6e8dd9fed2aee27cb59988388113ed7c9b6a`
+Reviewed candidate repaired in this continuation: `6dee54764edf60da5b851db9cd93cc236de03a8b`
 
-Remote publication branch head: `656749421f3e3cc1bc9de76e7540862e4502d145`.
-The shell push path was unavailable; GitHub repository API publication produced
-equivalent file commits, all of which were read back by the explicit branch ref.
-The final bounded-read-retry and duplicate-event test was published at remote
-commit `a1dd4f9b07e17e7efdd1600de16dbbc237e36e12` and matches local blob
-`a78ceb82bf3a8a1acc1af1d23ca0afbc54d739e1`.
+## Scope
 
-## Result
+The isolated, importable package under `research/infra_006_durable_orchestration/**`
+is the explicitly permitted scope disposition for this corrective continuation.
+It remains provider-neutral and local-process-only. No SacoCast application,
+Worker/D1, GitHub Actions, schedule, subscriber, production, provider, preview,
+Oracle, MacBook, Jarvis, or paid-service change was made.
 
-The isolated deterministic kernel is implemented and locally tested. It does
-not make network calls or dispatch providers. A caller must explicitly submit a
-committed intent to an external provider and then record the provider receipt;
-timeouts become `admission_unknown`, and process restart/lease expiry never
-releases permission to retry.
+## Repairs
 
-The journal covers:
+- Fenced occupied writer lanes remain occupied across expiry and restart until
+  authoritative reconciliation; callbacks require task, owner, intent, epoch and
+  lane identity to match.
+- Completion is atomic and single-use. Identical terminal callbacks are durable
+  no-ops; conflicting repeats fail; reservations and actual usage are accounted
+  exactly once against the complete budget.
+- Direct self-acceptance is removed. Independent acceptance requires a structured
+  receipt bound to task, attempt, scope digest, baseline, artifact, reviewer,
+  review commit, model and included usage tier.
+- A single monotonic task transition table rejects terminal regressions and
+  stale callbacks.
+- Required policy/scope/baseline/model/usage evidence is non-empty and immutable.
+  Only observed backend model telemetry may be recorded as unknown under the
+  v2.5 isolated-engineering exception.
+- Duplicate event IDs compare task, event type and payload digest; conflicts fail.
+- Sanitized audit output is allowlisted and excludes raw reviews, owners, provider
+  IDs and free-form control/lane reasons.
 
-- SQLite WAL persistence, foreign keys, bounded read retries and an append-only
-  idempotent event trail.
-- Stable task/scope/attempt identities, dependency DAG checks and successor
-  release only after independently accepted dependencies.
-- Review/baseline/model/included-budget admission checks, budget reservation and
-  actual-use accounting.
-- Write-ahead intent, provider receipt uniqueness and digest-only sanitized JSON
-  audit export.
-- Fenced writer lanes, lease epochs, renewal, persisted expiry holds and
-  independent-lane progress.
-- Pause/resume/emergency stop and stopped-lane escalation records.
-- Unknown admission reconciliation, duplicate receipt prevention and real local
-  subprocess crash recovery.
-
-## Reproducible receipts
+## Tests
 
 ```text
-python3 -m unittest discover -s research/infra_006_durable_orchestration -t . -v
-Ran 10 tests ... OK
-
 python3 -m py_compile research/infra_006_durable_orchestration/*.py
-git diff --check
-passed
+PASS
+
+python3 -m unittest discover -s research/infra_006_durable_orchestration -t . -v
+Ran 21 tests ... OK
 ```
 
-The repository-prescribed `bash scripts/validate-local.sh` also passed its
-deterministic portions: 194 Python tests, 31 Node tests, artifact assembly and
-contract checks. Its final preview/browser stage exited 7 because the managed
-preview port `127.0.0.1:8765` refused connections. No preview service was
-started or changed for this isolated kernel.
+The package tests include the ten previously failed adversarial assertions, three
+positive safety controls, real subprocess crash/restart after intent and after
+receipt, forked process expiry/admission/renewal fencing, and forked duplicate
+completion with one budget effect.
+
+The full repository suite, artifact checks and browser stage remain separate
+qualification work. No preview or browser service was started for this isolated
+non-production correction.
 
 ## Gate disposition
 
-This is a tested D1 implementation checkpoint, not live qualification. The
-independent result review remains required and must bind to the exact
-implementation commit and test evidence. Native provider adapters, hosted
-interruption recovery, the 20-transition trial, and production integration are
-not claimed and were not changed.
+This is a tested corrective implementation checkpoint, not independent
+acceptance. A fresh independent D1 result review must bind to the repaired exact
+HEAD. E1, E2, F1, hosted interruption recovery, the 20-transition trial and all
+production/release gates remain held.
+

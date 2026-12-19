@@ -16,10 +16,11 @@ from .kernel import DurableKernel
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("database")
-    parser.add_argument("action", choices=("prepare", "recover", "audit"))
+    parser.add_argument("action", choices=("prepare", "admit", "recover", "audit"))
     parser.add_argument("--task")
     parser.add_argument("--owner", default="process-test")
     parser.add_argument("--crash-after-intent", action="store_true")
+    parser.add_argument("--crash-after-receipt", action="store_true")
     args = parser.parse_args()
     kernel = DurableKernel(args.database)
     if args.action == "recover":
@@ -34,8 +35,14 @@ def main() -> int:
     print(json.dumps({"intent_id": intent_id}, sort_keys=True), flush=True)
     if args.crash_after_intent:
         os._exit(17)
+    if args.action == "admit":
+        kernel.record_provider_admission(args.task, intent_id=intent_id, provider_receipt_id=f"local:{args.task}")
+        print(json.dumps({"admitted": True}, sort_keys=True), flush=True)
+        if args.crash_after_receipt:
+            os._exit(17)
     return 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

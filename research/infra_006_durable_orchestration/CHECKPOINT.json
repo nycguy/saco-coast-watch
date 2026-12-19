@@ -1,72 +1,50 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "task_id": "INFRA-006-D1",
   "parent_task": "INFRA-006",
-  "status": "checkpoint_completed_partial_scope",
+  "status": "corrective_implementation_tested_independent_review_required",
   "scope": "persistent SQLite orchestration kernel only",
   "branch": "research/infra-006-durable-orchestration",
   "baseline": "11cc6e8dd9fed2aee27cb59988388113ed7c9b6a",
-  "approved_checkpoint": "c50a6a971f301aac77c1dc2021e87f10a9fd3132",
-  "implementation_commit": "9a7f0cb22dfecf967085a529d46e14c2e50b2a17",
-  "test_hardening_commit": "822e0bbbf624b5de2783e2869a96b984df8f8c1c",
-  "remote_publication": {
-    "initial_code_evidence_head": "656749421f3e3cc1bc9de76e7540862e4502d145",
-    "file_commits": {
-      "research/infra_006_durable_orchestration/__init__.py": "cd3cdeb1ec713c228fdc2ff090fca7b786842010",
-      "research/infra_006_durable_orchestration/kernel.py": "e5af20041da8bb0b6841252aaf0fce0436a06276",
-      "research/infra_006_durable_orchestration/process.py": "2f5151098806054fb23fef8b99f6bba2d32440d6",
-      "research/infra_006_durable_orchestration/test_kernel.py": "663a78324bbc7c5b1f45370bc1372a5f7dc53859",
-      "research/infra_006_durable_orchestration/README.md": "00f4f5047c031ee265461da4caf53785cc53a75f",
-      "research/infra_006_durable_orchestration/CHECKPOINT.json": "b7af34e2885866b5f5cc0862d340e551fe7ce594",
-      "research/infra_006_durable_orchestration/RESULTS.md": "656749421f3e3cc1bc9de76e7540862e4502d145"
-    },
-    "final_test_hardening": {
-      "test_file_commit": "a1dd4f9b07e17e7efdd1600de16dbbc237e36e12",
-      "test_file_blob": "a78ceb82bf3a8a1acc1af1d23ca0afbc54d739e1",
-      "checkpoint_update_commit": "672f145358a0ea00e4c93d136970abac7a7a6b69",
-      "results_update_commit": "2dac5506a46e368b419cd98f4a0c0b4e3f4f8948"
-    },
-    "retrieval": "all current implementation and evidence files fetched by explicit branch ref; local Git blob hashes match remote blobs"
-  },
+  "reviewed_candidate": "6dee54764edf60da5b851db9cd93cc236de03a8b",
+  "repaired_head": "f83b0b35dd13008ddd35a4a3a7088cd031d50c57",
+  "remote_code_commit": "f83b0b35dd13008ddd35a4a3a7088cd031d50c57",
+  "implementation_commits": [
+    "c8d12631bf981b5733e3126cc8c04f00b32f0bb0",
+    "76d578aee4b886351dad3c60ea1e5a49949bff63"
+  ],
+  "scope_disposition": "underscore_package_explicitly_permitted_for_continuation",
   "implementation_files": [
     "research/infra_006_durable_orchestration/kernel.py",
     "research/infra_006_durable_orchestration/process.py",
     "research/infra_006_durable_orchestration/test_kernel.py",
-    "research/infra_006_durable_orchestration/README.md"
+    "research/infra_006_durable_orchestration/README.md",
+    "research/infra_006_durable_orchestration/RESULTS.md"
   ],
-  "implemented": [
-    "persistent SQLite WAL journal with foreign keys and append-only idempotent events",
-    "stable task identity, dependency DAG and atomic cycle rejection",
-    "review, baseline, included-only budget and dependency admission controls",
-    "write-ahead admission intent with no network dispatch in the kernel",
-    "provider receipt uniqueness, digest-only audit export and duplicate event suppression",
-    "fenced writer lanes, lease renewal, persisted lease expiry and independent lane isolation",
-    "admission_unknown reconciliation and crash/restart recovery without blind retry",
-    "pause, resume, emergency stop and stopped-lane escalation records",
-    "budget reservation and actual usage accounting",
-    "real local subprocess crash test against the persisted journal"
+  "corrected": [
+    "occupied lane fencing across expiry and restart with owner/task/attempt/epoch/lane checks",
+    "atomic single-use completion and exact duplicate idempotence with one budget effect",
+    "structured artifact-bound independent acceptance with self-acceptance rejection",
+    "explicit monotonic task transition table",
+    "immutable validated scope, baseline, model and included-usage evidence",
+    "conflicting duplicate event detection",
+    "allowlisted audit redaction of free-form reasons and operational owner fields"
   ],
   "tests": {
-    "d1_targeted": {
-      "command": "python3 -m unittest discover -s research/infra_006_durable_orchestration -t . -v",
-      "passed": 10,
-      "failed": 0
-    },
-    "compile_and_diff": {
-      "commands": [
-        "python3 -m py_compile research/infra_006_durable_orchestration/*.py",
-        "git diff --check"
-      ],
-      "status": "passed"
-    },
-    "repository_validation": {
-      "command": "bash scripts/validate-local.sh",
-      "deterministic_python_passed": 194,
-      "node_passed": 31,
-      "artifact_and_contract_checks": "passed",
-      "final_exit_code": 7,
-      "limitation": "managed preview port 127.0.0.1:8765 refused connection during preview/browser stage"
-    }
+    "targeted_command": "python3 -m unittest discover -s research/infra_006_durable_orchestration -t . -v",
+    "targeted_passed": 21,
+    "targeted_failed": 0,
+    "compile_command": "python3 -m py_compile research/infra_006_durable_orchestration/*.py",
+    "compile_status": "passed",
+    "coverage": [
+      "ten failed adversarial assertions reproduced as regressions",
+      "three prior positive adversarial controls retained",
+      "forked-process expiry/admission/renewal race",
+      "forked-process duplicate completion race",
+      "subprocess crash after intent persistence",
+      "subprocess crash after provider-receipt persistence",
+      "transactional budget, transition, duplicate and redaction checks"
+    ]
   },
   "safeguards": {
     "network_dispatch": false,
@@ -79,10 +57,11 @@
     "independent_result_review": "required before D1 acceptance"
   },
   "open_scope": [
-    "independent result review against exact implementation commit and test evidence",
+    "independent result review against repaired exact HEAD",
     "native Codex, Work and regular Chat adapter qualification",
     "hosted interruption recovery",
     "20-transition live trial and any integration"
   ],
-  "next_action": "Publish this checkpoint to the assigned branch, verify remote retrieval, then await independent D1 result review; do not dispatch or deploy."
+  "next_action": "Commit tested code, commit this checkpoint separately, publish both to the assigned branch, verify remote retrieval, then await fresh independent D1 review. Do not dispatch, deploy, self-accept or start a successor."
 }
+

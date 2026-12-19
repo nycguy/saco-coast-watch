@@ -9,6 +9,9 @@ Implementation commit: `9a7f0cb22dfecf967085a529d46e14c2e50b2a17`
 Remote publication branch head: `656749421f3e3cc1bc9de76e7540862e4502d145`.
 The shell push path was unavailable; GitHub repository API publication produced
 equivalent file commits, all of which were read back by the explicit branch ref.
+The final bounded-read-retry and duplicate-event test was published at remote
+commit `a1dd4f9b07e17e7efdd1600de16dbbc237e36e12` and matches local blob
+`a78ceb82bf3a8a1acc1af1d23ca0afbc54d739e1`.
 
 ## Result
 

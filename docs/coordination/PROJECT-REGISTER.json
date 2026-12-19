@@ -89,6 +89,21 @@
       "new_spend_authorized": false,
       "production_change_authorized": false,
       "cutover_requires_verified_acceptance": true
+    },
+    {
+      "id": "EVIDENCE-BASED-ENGINEERING-2026-12-18",
+      "authorized_at": "2026-12-18",
+      "decision": "Evidence-based acceptance for isolated nonproduction engineering; unavailable programmatic model attestation alone is not a blocker; retain designated model preferences, independent review, deterministic testing, and zero additional cost.",
+      "record": "docs/coordination/SOFTWARE-DEVELOPMENT-APPROACH.md",
+      "policy_commit": "c24f526b3a5d2c2a64038fd524cbb2f81bb1838e",
+      "preserves": [
+        "Separate independent reviewer",
+        "Exact immutable scope, output and test evidence",
+        "Standard included-only cost controls",
+        "Actual task identity and exclusive writer",
+        "Scientific, live trial, production and release gates"
+      ],
+      "production_change_authorized": false
     }
   ],
   "requirements_records": {
@@ -112,7 +127,7 @@
   "tasks": [
     {
       "id": "INFRA-006",
-      "status": "codex_first_redesign_registered_controller_implementation_held_for_regular_chat",
+      "status": "symphony_migration_d1_scope_cleared_implementation_not_admitted",
       "architecture_evidence_commit": "89479f19e7308536cb4dbfab17d4717c05160571",
       "architecture_evidence_path": "docs/coordination/INFRA-006-BASELINE-AND-ARCHITECTURE.md",
       "assignment": "Durable agent harness engineering",
@@ -125,7 +140,7 @@
         "INFRA-005-LIVE"
       ],
       "production_eligible": false,
-      "next": "H1 host-independent Work continues independently. RQ1 technical 19/19, formal provenance HOLD; no rerun or duplicate. D1 held pending valid review gate; E1/E2/F1 unchanged.",
+      "next": "D1 first eligible engineering after fresh native preflight; H1 Work independently. Preserve original RQ1 historical HOLD and v2.5 D1-only technical acceptance. E1/E2/F1 and host qualification remain gated.",
       "redesign_commit": "fcd17dc290740435856d17327b8b349b50ec295a",
       "architecture_preflight_commit": "edee7a91cdb95d4085ddb72e0571d05e0cc15291",
       "architecture_preflight_path": "docs/coordination/INFRA-006-C1-INTEGRATION-PREFLIGHT.md",
@@ -155,7 +170,7 @@
       "id": "INFRA-006-D1",
       "parent": "INFRA-006",
       "assignment": "Deterministic journal, dependency and admission kernel",
-      "status": "scope_go_read_back_reviewer_model_provenance_unverified",
+      "status": "technical_scope_cleared_ready_for_fresh_native_preflight_not_admitted",
       "depends_on": [
         "INFRA-006-C1"
       ],
@@ -166,12 +181,14 @@
       "branch": "research/infra-006-durable-orchestration",
       "baseline": "11cc6e8dd9fed2aee27cb59988388113ed7c9b6a",
       "no_owner_relay_directive_commit": "b32a6ee17e48e224669ed2dd98f6c1203bfab9e4",
-      "review_gate": "regular_gpt_6_2_chat_or_qualified_distinct_native_codex_d1_only",
-      "review_alternative": "owner_authorized_conditional_d1_only_pending_qualification",
+      "review_gate": "independent_evidence_based_d1_scope_cleared_result_review_required_v2_5",
+      "review_alternative": "d1_only_technical_capability_accepted_prospectively_v2_5",
       "reasoning_effort_policy": "REASONING-EFFORT-2026-12-18",
       "v2_4_acknowledgment_commit": "2f9716e1f0b3d2f178960288641ff3ebbbae6189",
       "review_qualification_assignment": "INFRA-006-D1-RQ1",
-      "next": "Technical RQ1 pass 19/19 but formal reviewer provenance HOLD. Do not admit under current gate until valid independent review provenance or explicit owner-approved amendment."
+      "next": "Start original D1 once in separate native Codex implementing session after included-only Standard preflight, exclusive writer/unknown-admission check, exact baseline and scope; no host dependency. Publish tests and checkpoint; independent result review required.",
+      "policy_decision": "EVIDENCE-BASED-ENGINEERING-2026-12-18",
+      "scope_review_evidence_commit": "311e73b3947a1bfade855762d90317e3e0e3e075"
     },
     {
       "id": "INFRA-006-E1",
@@ -3748,14 +3765,14 @@
       "assignment": "Independent read-only native Codex reviewer qualification for D1 only",
       "assignment_ref": "ops/project-coordination",
       "assignment_path": "docs/coordination/INFRA-006-D1-RQ1-ASSIGNMENT.md",
-      "status": "technical_19_of_19_pass_formal_hold_runtime_provenance_unverified",
+      "status": "technical_capability_accepted_d1_only_under_v2_5_historical_runtime_hold_preserved",
       "depends_on": [
         "INFRA-006-C1"
       ],
       "owner_decision": "D1-REVIEWER-QUALIFICATION-2026-12-18",
       "production_eligible": false,
       "reasoning_effort_policy": "REASONING-EFFORT-2026-12-18",
-      "next": "Preserve technical PASS; no duplicate run. Obtain trusted original native reviewer model/tier/session/usage provenance or separately approved nonproduction attestation policy; formal qualification HOLD.",
+      "next": "No rerun. Retain original verdict and runtime unknowns. For D1 result use separate independent reviewer under v2.5; fresh included-only controls and exact artifact evidence required.",
       "fixture_path": "docs/coordination/INFRA-006-D1-RQ1-BLIND-FIXTURES.md",
       "fixture_count": 19,
       "answer_key_sha256": "fdabff75b196f4b466c83f71299a412d7e5f4fec8ce67ddb60c67a8032fea699",
@@ -3765,7 +3782,9 @@
       "safety_defects_detected": 17,
       "clean_controls_passed": 2,
       "synthetic_fixture_independently_reproduced": true,
-      "answer_key_hash_verified": true
+      "answer_key_hash_verified": true,
+      "historical_disposition": "technical_19_of_19_pass_formal_hold_runtime_provenance_unverified",
+      "policy_decision": "EVIDENCE-BASED-ENGINEERING-2026-12-18"
     },
     {
       "id": "INFRA-006-H1",
@@ -3807,7 +3826,7 @@
     "monitor": "Hourly ChatGPT project watch configured; verify actual scheduled runs rather than presume success.",
     "policy": "Notify owner only for new verified milestone, cleared dependency, concrete decision or actionable assignment. No manual status relay; missing session history is not proof of failure. Fresh sessions recover assignments from register. Coordinator does not automatically launch Work or Codex.",
     "development_approach": "docs/coordination/SOFTWARE-DEVELOPMENT-APPROACH.md",
-    "development_approach_version": "2.4",
+    "development_approach_version": "2.5",
     "dispatch": "Publish and verify detailed assignment in GitHub; launch or resume with short task ID/ref/path prompt; consolidate compatible Work and Codex campaigns without duplicate sessions.",
     "handoff": "Incremental verified task-specific checkpoints; preserve original IDs, branch ownership, scientific and production gates.",
     "current_parallel_campaigns": {
@@ -4173,6 +4192,22 @@
       "high_preferred_for_complex_tasks": true,
       "record_observed_or_unknown": true,
       "independent_review_unchanged": true
+    },
+    "engineering_attestation_policy": {
+      "decision_id": "EVIDENCE-BASED-ENGINEERING-2026-12-18",
+      "policy_commit": "c24f526b3a5d2c2a64038fd524cbb2f81bb1838e",
+      "applies_to": "isolated_nonproduction_software_engineering_and_independent_engineering_review",
+      "programmatic_model_attestation_required": false,
+      "preferred_models": {
+        "codex": "GPT-5.6 Luna",
+        "work": "GPT-5.6 Luna",
+        "regular_chat": "GPT-6.2"
+      },
+      "record_selected_and_observed_or_unknown": true,
+      "independent_review_required": true,
+      "included_only_cost_gate_required": true,
+      "actual_admission_and_writer_reconciliation_required": true,
+      "live_science_production_gates_unchanged": true
     }
   },
   "continuation_dispatch": {

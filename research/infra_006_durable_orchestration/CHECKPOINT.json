@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "task_id": "INFRA-006-D1",
+  "parent_task": "INFRA-006",
+  "status": "checkpoint_completed_partial_scope",
+  "scope": "persistent SQLite orchestration kernel only",
+  "branch": "research/infra-006-durable-orchestration",
+  "baseline": "11cc6e8dd9fed2aee27cb59988388113ed7c9b6a",
+  "approved_checkpoint": "c50a6a971f301aac77c1dc2021e87f10a9fd3132",
+  "implementation_commit": "9a7f0cb22dfecf967085a529d46e14c2e50b2a17",
+  "implementation_files": [
+    "research/infra_006_durable_orchestration/kernel.py",
+    "research/infra_006_durable_orchestration/process.py",
+    "research/infra_006_durable_orchestration/test_kernel.py",
+    "research/infra_006_durable_orchestration/README.md"
+  ],
+  "implemented": [
+    "persistent SQLite WAL journal with foreign keys and append-only idempotent events",
+    "stable task identity, dependency DAG and atomic cycle rejection",
+    "review, baseline, included-only budget and dependency admission controls",
+    "write-ahead admission intent with no network dispatch in the kernel",
+    "provider receipt uniqueness, digest-only audit export and duplicate event suppression",
+    "fenced writer lanes, lease renewal, persisted lease expiry and independent lane isolation",
+    "admission_unknown reconciliation and crash/restart recovery without blind retry",
+    "pause, resume, emergency stop and stopped-lane escalation records",
+    "budget reservation and actual usage accounting",
+    "real local subprocess crash test against the persisted journal"
+  ],
+  "tests": {
+    "d1_targeted": {
+      "command": "python3 -m unittest discover -s research/infra_006_durable_orchestration -t . -v",
+      "passed": 9,
+      "failed": 0
+    },
+    "compile_and_diff": {
+      "commands": [
+        "python3 -m py_compile research/infra_006_durable_orchestration/*.py",
+        "git diff --check"
+      ],
+      "status": "passed"
+    },
+    "repository_validation": {
+      "command": "bash scripts/validate-local.sh",
+      "deterministic_python_passed": 194,
+      "node_passed": 31,
+      "artifact_and_contract_checks": "passed",
+      "final_exit_code": 7,
+      "limitation": "managed preview port 127.0.0.1:8765 refused connection during preview/browser stage"
+    }
+  },
+  "safeguards": {
+    "network_dispatch": false,
+    "production_changes": false,
+    "worker_or_d1_changes": false,
+    "workflow_changes": false,
+    "paid_services_or_api": false,
+    "oracle_macbook_jarvis_dependency": false,
+    "included_only_usage": true,
+    "independent_result_review": "required before D1 acceptance"
+  },
+  "open_scope": [
+    "independent result review against exact implementation commit and test evidence",
+    "native Codex, Work and regular Chat adapter qualification",
+    "hosted interruption recovery",
+    "20-transition live trial and any integration"
+  ],
+  "next_action": "Publish this checkpoint to the assigned branch, verify remote retrieval, then await independent D1 result review; do not dispatch or deploy."
+}

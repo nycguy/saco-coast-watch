@@ -69,3 +69,8 @@ Coordination baseline at queue preparation: `14c9dbd711f2415d8521055174bc8417f3b
 ## December 19 ET | Third D1 corrective review and H1 security rework
 - D1 candidate 73888f15d868539f1250cd857b9c3a44031ef6b6, reported 43/43 five runs, UTF-8 evidence verified. Resume distinct reviewer against exact code/evidence and independently challenge migration/admission invariants.
 - H1 review at 4e96e54afe8982bd1f711065605f877f101b1658: REWORK/HOLD, assigned-issue identity, error-path redaction, retrievable package, independent executable test gaps. Resume original H1 implementer; permitted package input path docs/coordination/infra-006-h1-package/** plus named report, remote hashes/reconstruction, actual security tests. No live/host/production or trial authority.
+
+## December 19 ET | D1 isolated acceptance and parallel next segments
+- D1 ACCEPT at 063821c04780ed0ce45b6c37f2d6674c09ccf811, exact 73888f15d868539f1250cd857b9c3a44031ef6b6: 43/43 five runs, 13/13 independent matrix, 194/31 repository tests, artifact pass; freeze accepted kernel, no live authority.
+- E1 remains live HOLD; one bounded scratch integration prototype against actual accepted D1 and durable fake subprocess provider, no network/real admission, report only, no trial credit. Independent scope/review required before source integration.
+- H1 corrected patch and ten actual package files published at 205e5534a1486c00bcfb38ecfcaeda76e219fad1; latest patch uncompiled, prior clean audit not fresh evidence. Distinct independent reviewer to validate remote package/security and actual executable gates with secure toolchain where possible. No host/live/production authority.

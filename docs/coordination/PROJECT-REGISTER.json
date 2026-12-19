@@ -127,7 +127,7 @@
   "tasks": [
     {
       "id": "INFRA-006",
-      "status": "d1_third_correction_published_review_pending_h1_security_rework_ready",
+      "status": "d1_isolated_accepted_h1_corrective_review_e1_offline_preparation_ready",
       "architecture_evidence_commit": "89479f19e7308536cb4dbfab17d4717c05160571",
       "architecture_evidence_path": "docs/coordination/INFRA-006-BASELINE-AND-ARCHITECTURE.md",
       "assignment": "Durable agent harness engineering",
@@ -140,7 +140,7 @@
         "INFRA-005-LIVE"
       ],
       "production_eligible": false,
-      "next": "Parallel independent D1 third review and original H1 security correction/package delivery. No live or production gate cleared.",
+      "next": "Parallel E1 offline integration preparation and independent H1 corrective executable/security package review; no live/production gate cleared.",
       "redesign_commit": "fcd17dc290740435856d17327b8b349b50ec295a",
       "architecture_preflight_commit": "edee7a91cdb95d4085ddb72e0571d05e0cc15291",
       "architecture_preflight_path": "docs/coordination/INFRA-006-C1-INTEGRATION-PREFLIGHT.md",
@@ -170,7 +170,7 @@
       "id": "INFRA-006-D1",
       "parent": "INFRA-006",
       "assignment": "Deterministic journal, dependency and admission kernel",
-      "status": "third_corrective_implementation_published_independent_review_pending",
+      "status": "isolated_kernel_independently_accepted",
       "depends_on": [
         "INFRA-006-C1"
       ],
@@ -186,7 +186,7 @@
       "reasoning_effort_policy": "REASONING-EFFORT-2026-12-18",
       "v2_4_acknowledgment_commit": "2f9716e1f0b3d2f178960288641ff3ebbbae6189",
       "review_qualification_assignment": "INFRA-006-D1-RQ1",
-      "next": "Resume independent D1 reviewer at exact third corrective checkpoint; reproduce 43 tests and independently challenge legacy/current admission invariants, verify UTF-8 evidence. No live qualification.",
+      "next": "Freeze accepted kernel; no further D1 implementation or review absent new material defect. External verifier/live provider and integration remain separate.",
       "policy_decision": "EVIDENCE-BASED-ENGINEERING-2026-12-18",
       "scope_review_evidence_commit": "311e73b3947a1bfade855762d90317e3e0e3e075",
       "implementation_checkpoint": "6dee54764edf60da5b851db9cd93cc236de03a8b",
@@ -200,10 +200,7 @@
       "corrective_review_evidence_commit": "55cce663329ed7f5977847d9d18d19c41873ea0d",
       "original_seven_defects_independently_verified": true,
       "original_adversarial_assertions_passed": 13,
-      "residual_findings": [
-        "R1 legacy opaque receipt with valid scope digest bypasses quarantine",
-        "RESULTS.md stored as base64 text"
-      ],
+      "residual_findings": [],
       "second_corrective_checkpoint": "eac1436107509308191b9a090694da9539238b8f",
       "second_corrective_code_commit": "8861af296b57fa369a3cbfef6e0bae66b7099606",
       "second_corrective_evidence_commit": "474e6ba384d2f6965150c3292e93033929fb3a24",
@@ -212,13 +209,16 @@
       "third_corrective_checkpoint": "73888f15d868539f1250cd857b9c3a44031ef6b6",
       "third_corrective_code_commit": "d9e65241df231f528cc4020f1ab13cd32aaa7380",
       "third_corrective_evidence_commit": "b88b130151a35409b06b7286bf31bed01f930891",
-      "third_corrective_review_path": "docs/coordination/INFRA-006-D1-THIRD-CORRECTIVE-REVIEW.md"
+      "third_corrective_review_path": "docs/coordination/INFRA-006-D1-THIRD-CORRECTIVE-REVIEW.md",
+      "third_corrective_review_evidence_commit": "063821c04780ed0ce45b6c37f2d6674c09ccf811",
+      "accepted_checkpoint": "73888f15d868539f1250cd857b9c3a44031ef6b6",
+      "acceptance_scope": "isolated nonproduction kernel only"
     },
     {
       "id": "INFRA-006-E1",
       "parent": "INFRA-006",
       "assignment": "Native Codex callback holdout and interruption modes",
-      "status": "held_kernel_review_and_native_gates",
+      "status": "held_live_native_gates_offline_integration_preparation_ready",
       "depends_on": [
         "INFRA-006-D1"
       ],
@@ -226,7 +226,10 @@
       "assignment_ref": "ops/project-coordination",
       "assignment_commit": "fcd17dc290740435856d17327b8b349b50ec295a",
       "production_eligible": false,
-      "reasoning_effort_policy": "REASONING-EFFORT-2026-12-18"
+      "reasoning_effort_policy": "REASONING-EFFORT-2026-12-18",
+      "offline_preparation_path": "docs/coordination/INFRA-006-E1-OFFLINE-INTEGRATION-PREP.md",
+      "offline_accepted_kernel": "73888f15d868539f1250cd857b9c3a44031ef6b6",
+      "next": "Host-independent scratch prototype using accepted D1 and durable fake provider subprocess; exact API mapping and reproducible tests, no live provider or source branch edits. Original E1 live admission/recovery gates and holdout unchanged."
     },
     {
       "id": "INFRA-006-E2",
@@ -3816,7 +3819,7 @@
       "assignment": "Symphony host and execution substrate qualification",
       "assignment_ref": "ops/project-coordination",
       "assignment_path": "docs/coordination/INFRA-006-H1-ASSIGNMENT.md",
-      "status": "independent_security_review_rework_two_security_findings_package_delivery_ready",
+      "status": "corrective_package_published_independent_executable_review_pending",
       "depends_on": [
         "INFRA-006-C1"
       ],
@@ -3824,7 +3827,7 @@
       "production_eligible": false,
       "preferred_host": "OCI Always Free A1 ARM Linux",
       "fallback": "existing authorized host, MacBook only if necessary",
-      "next": "Resume original H1 implementer; correct assigned-issue authorization and all error-path secret handling, publish verified retrievable package inputs and rerun actual security/build/audit tests. Fresh independent review required.",
+      "next": "Resume independent H1 reviewer; verify exact remotely retrievable corrective package, actual assigned-issue/secret security tests and Mix audit/build/non-live gates where secure runtime permits.",
       "host_independent_report_path": "docs/coordination/INFRA-006-H1-HOST-INDEPENDENT-REPORT.md",
       "host_independent_evidence_commit": "33680248645813dd46e36c7e9907b96f04e71d04",
       "security_integration_report_path": "docs/coordination/INFRA-006-H1-SECURITY-INTEGRATION-REPORT.md",
@@ -3841,13 +3844,16 @@
       "independent_security_review_path": "docs/coordination/INFRA-006-H1-INDEPENDENT-SECURITY-REVIEW.md",
       "independent_security_review_evidence_commit": "4e96e54afe8982bd1f711065605f877f101b1658",
       "residual_findings": [
-        "H1-SEC-01 issue authorization binding",
-        "H1-SEC-02 error-path secret exposure",
-        "H1-PKG-01 missing retrievable package inputs",
-        "independent executable audit/build/tests not reproduced"
+        "H1-SEC-01 and H1-SEC-02 corrected source pending independent review and compilation",
+        "H1-PKG-01 ten inputs published pending independent hash/readback",
+        "corrected package executable audit/build/tests unexecuted"
       ],
       "security_corrections_path": "docs/coordination/INFRA-006-H1-SECURITY-CORRECTIONS.md",
-      "permitted_package_path": "docs/coordination/infra-006-h1-package/**"
+      "permitted_package_path": "docs/coordination/infra-006-h1-package/**",
+      "security_corrections_evidence_commit": "063821c04780ed0ce45b6c37f2d6674c09ccf811",
+      "package_publication_commit": "205e5534a1486c00bcfb38ecfcaeda76e219fad1",
+      "corrected_patch_sha256": "32d197e4bff92f201cce59c5ab0503eb2295c007a95c56f834824ff9f901f38b",
+      "corrective_security_review_path": "docs/coordination/INFRA-006-H1-CORRECTIVE-SECURITY-REVIEW.md"
     }
   ],
   "last_reconciliation": {

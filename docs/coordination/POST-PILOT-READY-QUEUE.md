@@ -32,3 +32,6 @@ Coordination baseline at queue preparation: `14c9dbd711f2415d8521055174bc8417f3b
 ## December 18 ET | Tonight's parallel work (Oracle deferred)
 - INFRA-006-D1-RQ1: 19 blinded controls and actual synthetic probe prepared; native Codex reviewer not admitted. Score independent verdict before D1.
 - INFRA-006-H1: host-independent Work segment pinned to upstream Symphony SHA be10a1b79df723d6d7612b5651c8522704dafb2e; actual upstream runtime/config/test evidence and install runbook, no host provisioning. Neither counts toward live trial.
+
+## December 18 ET | RQ1 result reconciliation
+- RQ1: 19/19 blinded cases and independent synthetic fixture reproduced, formal HOLD (actual model/Standard/identity provenance unavailable). See [result](INFRA-006-D1-RQ1-RESULT.md). No repeat of the completed case test. D1 still held; H1 Work independent.

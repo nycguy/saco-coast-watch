@@ -61,3 +61,7 @@ Coordination baseline at queue preparation: `14c9dbd711f2415d8521055174bc8417f3b
 
 ## December 19 ET | Second corrective implementation published
 - D1 exact candidate eac1436107509308191b9a090694da9539238b8f, code 8861af296b57fa369a3cbfef6e0bae66b7099606, evidence 474e6ba384d2f6965150c3292e93033929fb3a24; 40/40 tests reported across five runs, structured checkpoint updated. Fresh independent review of R1–R4 and prior invariants required; inspect RESULTS.md encoding and exact evidence binding. No live qualification. H1 dependency closure unchanged.
+
+## December 19 ET | D1 residual migration correction and H1 independent security review
+- Review and closure reports at 3adc1fc4257043d29572ff9f320b63a858f7d4c4. D1 40/40 and 13/13 independently reproduced; ten correction groups verified, R1 legacy opaque receipt bypass and base64 RESULTS.md defect remain. Resume original implementer at eac1436107509308191b9a090694da9539238b8f; fresh review after repair.
+- H1 clean audit, 297 non-live/31 targeted tests reported; distinct Work technical security reviewer verifies exact patch/lock and package availability, adversarial security and actual reproducibility, no acceptance by implementer. Coordinator reconciliation and applicable separate acceptance remain required; ARM64/host/live/production unqualified.

@@ -6,21 +6,24 @@
   "scope": "persistent SQLite orchestration kernel only",
   "branch": "research/infra-006-durable-orchestration",
   "baseline": "11cc6e8dd9fed2aee27cb59988388113ed7c9b6a",
-  "reviewed_candidate": "6dee54764edf60da5b851db9cd93cc236de03a8b",
-  "repaired_head": "f83b0b35dd13008ddd35a4a3a7088cd031d50c57",
-  "remote_code_commit": "f83b0b35dd13008ddd35a4a3a7088cd031d50c57",
-  "remote_evidence_commit": "21d9a97a68e4b0e9afc99476dd096ef71d6d3e47",
+  "prior_corrected_checkpoint": "25fde6887a7276904cbd78018e1cf03538af8f92",
+  "repaired_head": "8861af296b57fa369a3cbfef6e0bae66b7099606",
+  "remote_code_commit": "8861af296b57fa369a3cbfef6e0bae66b7099606",
+  "remote_evidence_commit": "474e6ba384d2f6965150c3292e93033929fb3a24",
   "implementation_commits": [
     "c8d12631bf981b5733e3126cc8c04f00b32f0bb0",
-    "76d578aee4b886351dad3c60ea1e5a49949bff63"
+    "76d578aee4b886351dad3c60ea1e5a49949bff63",
+    "8861af296b57fa369a3cbfef6e0bae66b7099606"
   ],
   "scope_disposition": "underscore_package_explicitly_permitted_for_continuation",
   "implementation_files": [
     "research/infra_006_durable_orchestration/kernel.py",
     "research/infra_006_durable_orchestration/process.py",
     "research/infra_006_durable_orchestration/test_kernel.py",
+    "research/infra_006_durable_orchestration/test_adversarial.py",
     "research/infra_006_durable_orchestration/README.md",
-    "research/infra_006_durable_orchestration/RESULTS.md"
+    "research/infra_006_durable_orchestration/RESULTS.md",
+    "research/infra_006_durable_orchestration/CHECKPOINT.json"
   ],
   "corrected": [
     "occupied lane fencing across expiry and restart with owner/task/attempt/epoch/lane checks",
@@ -29,17 +32,32 @@
     "explicit monotonic task transition table",
     "immutable validated scope, baseline, model and included-usage evidence",
     "conflicting duplicate event detection",
-    "allowlisted audit redaction of free-form reasons and operational owner fields"
+    "allowlisted audit redaction of free-form reasons and operational owner fields",
+    "atomic idempotent schema-v1 migration with quarantine for incomplete or ambiguous legacy rows",
+    "explicit boolean independent review validation",
+    "default-deny trusted verification for review, provider, non-admission and result claims",
+    "exact authorization bindings for task, attempt, scope, baseline, intent, epoch, artifact and reviewer",
+    "deterministic public audit event-ID digests while preserving private conflict identity"
   ],
   "tests": {
-    "targeted_command": "python3 -m unittest discover -s research/infra_006_durable_orchestration -t . -v",
-    "targeted_passed": 21,
-    "targeted_failed": 0,
     "compile_command": "python3 -m py_compile research/infra_006_durable_orchestration/*.py",
     "compile_status": "passed",
+    "targeted_command": "python3 -m unittest discover -s research/infra_006_durable_orchestration -t . -q",
+    "targeted_passed": 40,
+    "targeted_failed": 0,
+    "repeat_runs": 5,
+    "original_kernel_tests_reproduced": 21,
+    "kernel_suite_total": 27,
+    "original_adversarial_matrix_cases": 13,
+    "repository_python_tests": 194,
+    "repository_node_tests": 31,
     "coverage": [
-      "ten failed adversarial assertions reproduced as regressions",
-      "three prior positive adversarial controls retained",
+      "actual schema-v1 active, unknown and terminal migration",
+      "interrupted migration and second-init idempotence",
+      "explicit revalidation before a quarantined task can proceed",
+      "strict boolean independent review and forged reviewer rejection",
+      "trusted provider receipt, authoritative non-admission and result bindings",
+      "original 13-case adversarial matrix reconstructed independently",
       "forked-process expiry/admission/renewal race",
       "forked-process duplicate completion race",
       "subprocess crash after intent persistence",
@@ -55,14 +73,16 @@
     "paid_services_or_api": false,
     "oracle_macbook_jarvis_dependency": false,
     "included_only_usage": true,
-    "independent_result_review": "required before D1 acceptance"
+    "trusted_verifier": "offline synthetic fixture only",
+    "independent_result_review": "required before D1 acceptance",
+    "self_acceptance": false,
+    "preview_started": false
   },
   "open_scope": [
     "independent result review against repaired exact HEAD",
     "native Codex, Work and regular Chat adapter qualification",
     "hosted interruption recovery",
-    "20-transition live trial and any integration"
+    "20-transition trial and any integration"
   ],
-  "next_action": "Commit tested code, commit this checkpoint separately, publish both to the assigned branch, verify remote retrieval, then await fresh independent D1 review. Do not dispatch, deploy, self-accept or start a successor."
+  "next_action": "Fresh independent reviewer to inspect implementation commit 8861af296b57fa369a3cbfef6e0bae66b7099606 and evidence commit 474e6ba384d2f6965150c3292e93033929fb3a24. Do not dispatch, deploy, self-accept or start a successor."
 }
-

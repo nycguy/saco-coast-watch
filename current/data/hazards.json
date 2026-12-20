@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T21:00:55.087160Z",
+  "generated_at": "2026-12-20T21:10:57.803565Z",
   "location": {
     "name": "Saco Bay coastal reference",
     "lat": 43.472,
@@ -14,21 +14,30 @@
         "NWS snowfall/ice guidance or winter weather alert"
       ],
       "impact_rank": 1
+    },
+    {
+      "code": "marine_hazard",
+      "label": "Marine Hazard",
+      "basis": [
+        "NWS marine warning for coastal waters",
+        "NWS Gale Warning"
+      ],
+      "impact_rank": 2
     }
   ],
   "severity": {
-    "rank": 1,
-    "level": "yellow",
-    "label": "Elevated"
+    "rank": 2,
+    "level": "orange",
+    "label": "Significant"
   },
   "event_state": {
-    "phase": "Outlook",
+    "phase": "Approaching",
     "show_focus": true,
-    "primary_display": "Winter Storm",
+    "primary_display": "Marine Hazard",
     "impact": {
-      "rank": 1,
-      "level": "yellow",
-      "label": "Elevated"
+      "rank": 2,
+      "level": "orange",
+      "label": "Significant"
     },
     "recent_impact": {
       "rank": 0,
@@ -44,14 +53,39 @@
           "NWS snowfall/ice guidance or winter weather alert"
         ],
         "impact_rank": 1
+      },
+      {
+        "code": "marine_hazard",
+        "label": "Marine Hazard",
+        "basis": [
+          "NWS marine warning for coastal waters",
+          "NWS Gale Warning"
+        ],
+        "impact_rank": 2
       }
     ],
-    "official_alerts": [],
+    "official_alerts": [
+      {
+        "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc4b594ff7241afe4d5c76566a86ccb1e48a2476.001.2",
+        "event": "Gale Warning",
+        "severity": "Moderate",
+        "urgency": "Expected",
+        "certainty": "Likely",
+        "headline": "Gale Warning issued December 20 at 2:06PM EST until December 21 at 7:00PM EST by NWS Gray ME",
+        "onset": "2026-12-21T10:00:00-05:00",
+        "ends": "2026-12-21T19:00:00-05:00",
+        "expires": "2026-12-21T04:15:00-05:00",
+        "area": "Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc4b594ff7241afe4d5c76566a86ccb1e48a2476.001.2"
+      }
+    ],
     "recent_impacts": [],
     "reasons": [
-      "NWS snowfall/ice guidance or winter weather alert"
+      "NWS snowfall/ice guidance or winter weather alert",
+      "NWS marine warning for coastal waters",
+      "NWS Gale Warning"
     ],
-    "summary": "Winter Storm is outlook with elevated local impact potential.",
+    "summary": "Marine Hazard is approaching with significant local impact potential.",
     "event_timing": null,
     "coastal_impact": {
       "method": "SacoCast combines available official forecasts and observations into a local coastal-impact rating. The rating is not an official NOAA/NWS forecast. Source coverage describes available inputs, not forecast confidence.",
@@ -128,7 +162,21 @@
     }
   },
   "alerts": [],
-  "marine_alerts": [],
+  "marine_alerts": [
+    {
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc4b594ff7241afe4d5c76566a86ccb1e48a2476.001.2",
+      "event": "Gale Warning",
+      "severity": "Moderate",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "headline": "Gale Warning issued December 20 at 2:06PM EST until December 21 at 7:00PM EST by NWS Gray ME",
+      "onset": "2026-12-21T10:00:00-05:00",
+      "ends": "2026-12-21T19:00:00-05:00",
+      "expires": "2026-12-21T04:15:00-05:00",
+      "area": "Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM",
+      "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc4b594ff7241afe4d5c76566a86ccb1e48a2476.001.2"
+    }
+  ],
   "surf": {
     "available": false,
     "zone": "Coastal York",
@@ -1088,7 +1136,6 @@
     }
   ],
   "errors": {
-    "nws_marine_alerts": "upstream unavailable: The read operation timed out",
     "nws_surf_zone": "upstream returned HTTP 500"
   },
   "sources": {

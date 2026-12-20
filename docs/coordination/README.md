@@ -7,7 +7,7 @@ This is a documentation-only coordination branch. Do not merge it to main or dep
 
 ## Repository-first development method
 
-The [software development approach, version 2.4](SOFTWARE-DEVELOPMENT-APPROACH.md) is the governing execution workflow for new and resumed assignments. Publish full requirements in GitHub before dispatch; use short launch prompts and recover from verified branch checkpoints rather than chat history. Consolidate compatible research into Work and engineering into Codex, with distinct branch ownership, incremental handoffs and original task IDs retained. Do not start a second session for the same work. Existing assignments continue under their current scope and gates; apply this method at the next checkpoint or resume.
+The [software development approach, version 2.5](SOFTWARE-DEVELOPMENT-APPROACH.md) is the governing execution workflow for new and resumed assignments. Publish full requirements in GitHub before dispatch; use short launch prompts and recover from verified branch checkpoints rather than chat history. Consolidate compatible research into Work and engineering into Codex, with distinct branch ownership, incremental handoffs and original task IDs retained. Do not start a second session for the same work. Existing assignments continue under their current scope and gates; apply this method at the next checkpoint or resume.
 
 ## Owner-authorized adaptive reasoning decision
 
@@ -55,3 +55,10 @@ Publish and verify the full assignment first, then register its ID, ref/path, ta
 
 ## December 18 coastal intelligence program
 Owner-directed [roadmap](COASTAL-INTELLIGENCE-ROADMAP.md) and [Jarvis directive](INTEL-JARVIS-01-ASSIGNMENT.md) establish 32 tracked packages, consolidated into [Work research](INTEL-WORK-01-ASSIGNMENT.md) and [Codex engineering](INTEL-CODEX-01-ASSIGNMENT.md) campaigns. Start with INTEL-001 decision audit and independently reviewed first eligible scopes; preserve existing release order, active writer limits and model/admission gates. This is registered planning, not dispatch evidence.
+
+
+## Software Development Approach v2.5 and INFRA-006 Symphony roadmap
+
+The governing standard is [Software Development Approach v2.5](SOFTWARE-DEVELOPMENT-APPROACH.md). It separates discretionary model guidance from deterministic enforcement and requires executable acceptance evidence, event-driven successor handling, isolated worktrees, fresh restricted reviewers, functional application validation and external security/cost/production controls.
+
+INFRA-006 is tracked through the [Symphony architecture gap analysis](INFRA-006-SYMPHONY-ARCHITECTURE-GAP-ANALYSIS.md), [v2.5 roadmap](INFRA-006-ROADMAP-V2.5.md) and [prioritized assignments](INFRA-006-PRIORITIZED-ASSIGNMENTS-V2.5.md). These documents are coordination records only. They do not provision infrastructure, start a provider, activate a workflow or authorize production. Existing D1, E1, E2, F1 and H1 assignments retain their original identity and gates.

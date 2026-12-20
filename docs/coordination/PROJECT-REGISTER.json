@@ -122,7 +122,13 @@
     "adaptive_reasoning": "docs/coordination/SOFTWARE-DEVELOPMENT-APPROACH.md",
     "d1_reviewer_qualification": "docs/coordination/INFRA-006-D1-RQ1-ASSIGNMENT.md",
     "symphony_migration": "docs/coordination/SYMPHONY-ORCHESTRATION-MIGRATION-PROPOSAL.md",
-    "symphony_host_qualification": "docs/coordination/INFRA-006-H1-ASSIGNMENT.md"
+    "symphony_host_qualification": "docs/coordination/INFRA-006-H1-ASSIGNMENT.md",
+    "software_development_approach_v25": "docs/coordination/SOFTWARE-DEVELOPMENT-APPROACH.md",
+    "infra_006_gap_analysis": "docs/coordination/INFRA-006-SYMPHONY-ARCHITECTURE-GAP-ANALYSIS.md",
+    "infra_006_roadmap_v25": "docs/coordination/INFRA-006-ROADMAP-V2.5.md",
+    "infra_006_prioritized_assignments_v25": "docs/coordination/INFRA-006-PRIORITIZED-ASSIGNMENTS-V2.5.md",
+    "claude_code_benchmark": "https://code.claude.com/docs/en/best-practices",
+    "native_codex_capability_evaluation": "docs/coordination/INFRA-006-SYMPHONY-ARCHITECTURE-GAP-ANALYSIS.md"
   },
   "tasks": [
     {
@@ -140,7 +146,7 @@
         "INFRA-005-LIVE"
       ],
       "production_eligible": false,
-      "next": "Parallel E1 real offline process fault recovery extension and H1 pinned-source reconstruction repair; all live/production gates held.",
+      "next": "Execute or independently assess G0 contract first; preserve H1 corrective HOLD and E1/E2/F1 gates. No live or production credit.",
       "redesign_commit": "fcd17dc290740435856d17327b8b349b50ec295a",
       "architecture_preflight_commit": "edee7a91cdb95d4085ddb72e0571d05e0cc15291",
       "architecture_preflight_path": "docs/coordination/INFRA-006-C1-INTEGRATION-PREFLIGHT.md",
@@ -151,7 +157,13 @@
       "v2_4_acknowledgment_commit": "2f9716e1f0b3d2f178960288641ff3ebbbae6189",
       "reviewer_qualification_assignment": "INFRA-006-D1-RQ1",
       "migration_plan": "docs/coordination/SYMPHONY-ORCHESTRATION-MIGRATION-PROPOSAL.md",
-      "host_qualification_assignment": "INFRA-006-H1"
+      "host_qualification_assignment": "INFRA-006-H1",
+      "architecture_standard": "Software Development Approach v2.5",
+      "architecture_standard_commit": "fba1cfd9163c379e65b7697c8d43161cb9e00df9",
+      "architecture_gap_analysis": "docs/coordination/INFRA-006-SYMPHONY-ARCHITECTURE-GAP-ANALYSIS.md",
+      "roadmap_v25": "docs/coordination/INFRA-006-ROADMAP-V2.5.md",
+      "prioritized_assignments_v25": "docs/coordination/INFRA-006-PRIORITIZED-ASSIGNMENTS-V2.5.md",
+      "roadmap_status": "offline_kernel_accepted_live_provider_host_and_event_dispatch_unqualified"
     },
     {
       "id": "INFRA-006-C1",
@@ -3859,6 +3871,113 @@
       "corrective_security_review_path": "docs/coordination/INFRA-006-H1-CORRECTIVE-SECURITY-REVIEW.md",
       "corrective_security_review_evidence_commit": "5fed7e8822cf9b4a917d6f6a63df7ae923452cb8",
       "pinned_package_repair_path": "docs/coordination/INFRA-006-H1-PINNED-PACKAGE-REPAIR.md"
+    },
+    {
+      "id": "INFRA-006-G0",
+      "parent": "INFRA-006",
+      "assignment": "Event, evidence and acceptance contract",
+      "status": "ready_not_dispatched",
+      "depends_on": [],
+      "assignment_path": "docs/coordination/INFRA-006-PRIORITIZED-ASSIGNMENTS-V2.5.md",
+      "assignment_ref": "ops/project-coordination",
+      "production_eligible": false,
+      "architecture_standard": "v2.5",
+      "next": "G0 schemas and validators are independently accepted before G1."
+    },
+    {
+      "id": "INFRA-006-G1",
+      "parent": "INFRA-006",
+      "assignment": "Deterministic enforcement wrapper and journal integration",
+      "status": "blocked_by_G0_and_D1_BASELINE",
+      "depends_on": [
+        "INFRA-006-G0",
+        "INFRA-006-D1"
+      ],
+      "assignment_path": "docs/coordination/INFRA-006-PRIORITIZED-ASSIGNMENTS-V2.5.md",
+      "assignment_ref": "ops/project-coordination",
+      "production_eligible": false,
+      "architecture_standard": "v2.5",
+      "next": "Do not modify accepted D1 in place; isolated implementation only."
+    },
+    {
+      "id": "INFRA-006-G2",
+      "parent": "INFRA-006",
+      "assignment": "Native executor adapter qualification",
+      "status": "blocked_by_G1_and_H1_SECURITY_CLOSURE",
+      "depends_on": [
+        "INFRA-006-G1",
+        "INFRA-006-H1"
+      ],
+      "assignment_path": "docs/coordination/INFRA-006-PRIORITIZED-ASSIGNMENTS-V2.5.md",
+      "assignment_ref": "ops/project-coordination",
+      "production_eligible": false,
+      "architecture_standard": "v2.5",
+      "next": "Qualify one real nonproduction route; no paid fallback."
+    },
+    {
+      "id": "INFRA-006-G3",
+      "parent": "INFRA-006",
+      "assignment": "Worktree and permission broker",
+      "status": "blocked_by_G1",
+      "depends_on": [
+        "INFRA-006-G0",
+        "INFRA-006-G1"
+      ],
+      "assignment_path": "docs/coordination/INFRA-006-PRIORITIZED-ASSIGNMENTS-V2.5.md",
+      "assignment_ref": "ops/project-coordination",
+      "production_eligible": false,
+      "architecture_standard": "v2.5",
+      "next": "External enforcement required; prompt-only controls do not qualify."
+    },
+    {
+      "id": "INFRA-006-G4",
+      "parent": "INFRA-006",
+      "assignment": "Independent reviewer and functional verifier",
+      "status": "blocked_by_G1",
+      "depends_on": [
+        "INFRA-006-G0",
+        "INFRA-006-G1"
+      ],
+      "assignment_path": "docs/coordination/INFRA-006-PRIORITIZED-ASSIGNMENTS-V2.5.md",
+      "assignment_ref": "ops/project-coordination",
+      "production_eligible": false,
+      "architecture_standard": "v2.5",
+      "next": "Fresh read-only reviewer and application behavior checks."
+    },
+    {
+      "id": "INFRA-006-G5",
+      "parent": "INFRA-006",
+      "assignment": "Event-driven successor loop",
+      "status": "blocked_by_G2_G3_G4",
+      "depends_on": [
+        "INFRA-006-G2",
+        "INFRA-006-G3",
+        "INFRA-006-G4"
+      ],
+      "assignment_path": "docs/coordination/INFRA-006-PRIORITIZED-ASSIGNMENTS-V2.5.md",
+      "assignment_ref": "ops/project-coordination",
+      "production_eligible": false,
+      "architecture_standard": "v2.5",
+      "next": "Exactly-once successor event behavior and independent-lane continuation."
+    },
+    {
+      "id": "INFRA-006-G6",
+      "parent": "INFRA-006",
+      "assignment": "Original E1/F1 qualification",
+      "status": "held_original_live_and_reviewer_gates",
+      "depends_on": [
+        "INFRA-006-G2",
+        "INFRA-006-G3",
+        "INFRA-006-G4",
+        "INFRA-006-G5",
+        "INFRA-006-E1",
+        "INFRA-006-E2"
+      ],
+      "assignment_path": "docs/coordination/INFRA-006-PRIORITIZED-ASSIGNMENTS-V2.5.md",
+      "assignment_ref": "ops/project-coordination",
+      "production_eligible": false,
+      "architecture_standard": "v2.5",
+      "next": "Original E1/F1 criteria remain authoritative; zero trial credit before gates."
     }
   ],
   "last_reconciliation": {
@@ -3884,7 +4003,7 @@
     "policy": "Notify owner only for new verified milestone, cleared dependency, concrete decision or actionable assignment. No manual status relay; missing session history is not proof of failure. Fresh sessions recover assignments from register. Coordinator does not automatically launch Work or Codex.",
     "development_approach": "docs/coordination/SOFTWARE-DEVELOPMENT-APPROACH.md",
     "development_approach_version": "2.5",
-    "dispatch": "Publish and verify detailed assignment in GitHub; launch or resume with short task ID/ref/path prompt; consolidate compatible Work and Codex campaigns without duplicate sessions.",
+    "dispatch": "Event-driven dispatch is a target capability, not currently authorized. Until INFRA-006 G0-G6 acceptance, publish detailed assignments and use existing controlled launch/resume rules; no conversational relay or automatic production authority.",
     "handoff": "Incremental verified task-specific checkpoints; preserve original IDs, branch ownership, scientific and production gates.",
     "current_parallel_campaigns": {
       "codex": "ENG-009",
@@ -4265,6 +4384,14 @@
       "included_only_cost_gate_required": true,
       "actual_admission_and_writer_reconciliation_required": true,
       "live_science_production_gates_unchanged": true
+    },
+    "development_approach_commit": "fba1cfd9163c379e65b7697c8d43161cb9e00df9",
+    "infra_006_v25": {
+      "gap_analysis": "docs/coordination/INFRA-006-SYMPHONY-ARCHITECTURE-GAP-ANALYSIS.md",
+      "roadmap": "docs/coordination/INFRA-006-ROADMAP-V2.5.md",
+      "assignments": "docs/coordination/INFRA-006-PRIORITIZED-ASSIGNMENTS-V2.5.md",
+      "status": "registered_ready_queue_no_live_dispatch_authority",
+      "parallel_codex_assessment": "must publish against G0-G6 and exact baselines; no duplicate controller or provider dispatch"
     }
   },
   "continuation_dispatch": {

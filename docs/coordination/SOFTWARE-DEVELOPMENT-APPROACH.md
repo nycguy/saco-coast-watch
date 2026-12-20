@@ -1,67 +1,152 @@
-# SacoCast software development approach: repository-first coordinated execution
+# SacoCast software development approach: deterministic, repository-first execution
 
-Version 2.5 | Owner-directed evidence-based engineering acceptance, 2026-12-18 ET
+Version 2.5 | Consolidated deterministic-control-plane standard | 2026-12-20 ET
 
-## Principle
-GitHub, not conversation history, is the durable source of task instructions, software, decisions and completion evidence. The canonical control plane is ops/project-coordination:docs/coordination/PROJECT-REGISTER.json and README.md. Application code remains in the same repository; the coordination branch is documentation-only and must never be merged wholesale into main or deployed. This approach supplements, not replaces, the pinned engineering-recovery skill and existing production, cost, scientific and test safeguards.
+## Authority and scope
 
-## Roles and campaign structure
-- Coordinating Chat: inspect actual branch heads and reports, publish versioned detailed assignments before launch, register scope/dependencies/branch/environment/acceptance, reconcile evidence and give the owner short launch/resume prompts. Existing hourly Project Watch reports verified milestones, actionable dependencies and decisions, not presumed session state.
-- ChatGPT Work: scientific research, authoritative data acquisition, GIS and numerical experiments, validation, rights qualification, technical research and implementation-ready contracts; preserve private datasets and publish incremental usable evidence.
-- Codex: software implementation, integration, security, automated tests, independent release qualification, and separately authorized production release. Use qualified research contracts, not speculative science.
-- Owner: product direction, sensitive external actions, account provisioning/charges, physical-device acceptance, and explicit release authorization when required.
-Prefer one substantial engineering campaign and one substantial research campaign running in parallel when their scopes can be cleanly separated. Preserve original task IDs and evidence under umbrella campaigns; avoid overlapping writes, duplicate sessions, repeated acquisition and unnecessary small prompts. Use smaller assignments when isolation, independent review, external approvals or genuinely independent execution demand it. Production incidents and monitoring remain separate. A campaign does not authorize its dependent production gates.
+GitHub is the durable control plane for SacoCast assignments, decisions, dependencies, accepted evidence and recovery. The canonical coordination ref is `ops/project-coordination`; its register is `docs/coordination/PROJECT-REGISTER.json`. The coordination branch is documentation-only and must not be merged wholesale or deployed.
 
-## Owner-mandated model allocation and adaptive reasoning (amended 2026-12-18 ET)
-- Coordinating Chat: GPT-6.2, for roadmap analysis, assignment and prompt authoring, result review, reconciliation and continuation planning.
-- Codex and ChatGPT Work: GPT-5.6 Luna, for all SacoCast execution sessions, including new launches and resumed work.
-- Select and verify the actual required model through supported runtime evidence. A prompt or saved default alone is not evidence of the actual runtime configuration. Record requested and observed model, and reasoning effort if exposed; mark unobservable effort as unknown.
-- Do not knowingly substitute another model without owner approval. If the required model is unavailable, unobservable or cannot be enforced, hold admission and preserve checkpoints. Do not purchase credits or use paid API routes without approval.
+This version consolidates the prior v2.4 rules and the December 18 evidence-based engineering amendment. It preserves all existing scientific, security, cost, reviewer, device, release and production gates. A documentation update does not authorize a provider, host, workflow, subscription, credential, production or release change.
 
-Owner decision, 2026-12-18 ET: reasoning effort is adaptive, not an admission or acceptance gate. GPT-5.6 Luna remains required for Codex and Work; GPT-6.2 remains required for regular Chat planning and independent review. High is preferred for difficult engineering, science and review when available and appropriate; automatic/default or another supported effort is permitted. Record observed effort when available, otherwise record unknown; neither a different effort nor missing effort telemetry alone is a HOLD. Verify actual required model, authorized environment, Standard included usage (no paid fallback), session identity, independent review, scope, writer and all other existing gates. This prospective amendment supersedes conflicting fixed-effort clauses in earlier pinned assignments, preflights, test plans and register notes for new/resumed autonomous work and its independent reviews; preserve historical evidence and do not retroactively count or relabel prior trials. No model substitution, reviewer substitution, new dispatch authority, hosting, spend or production permission is granted.
-- Autonomous orchestration must honor these requirements; the coordinator must not claim it can launch or configure sessions unless that capability has been verified. Existing scientific, testing, release and cost restrictions remain unchanged.
+## The enforcement boundary
 
-## Autonomous orchestration acceptance (pilot only)
-The registered [autonomous orchestration test plan](AUTONOMOUS-ORCHESTRATION-TEST-PLAN.md) defines the prerequisites for replacing owner-mediated launch with Jarvis-managed dispatch across regular Chat, Codex and Work. Require independent regular GPT-6.2 Chat planning and review, verified Luna execution, existing-session follow-up and fresh-session continuation, durable evidence, safe recovery, pause/stop and at least two result-driven cycles without owner relay. Choose scope by actual remaining deliverables and dependencies, not requested session duration. No automatic dispatch or production authority is granted by this testing-plan update; existing manual workflow remains until verified and owner-authorized transition. Independent Project Watch remains separate.
+Every requirement must be classified before an assignment is admitted.
 
-## Assignment publication and dispatch
-1. Inspect latest register, actual task branches, main, relevant reports, tests, workflow and current architecture. Determine completed, partial, blocked and independently executable scope before assigning.
-2. Publish a complete Markdown assignment to docs/coordination/<TASK-ID>-ASSIGNMENT.md on ops/project-coordination (or a clearly registered task-specific path/ref). Include objective, environment, baseline/assigned branch, scope, dependencies and whether they gate all work or only features, non-goals, owner approvals, cost limits, acceptance criteria, tests, outputs, handoffs, stop/resume rules and production restrictions. Commit and retrieve exact file to verify. Never rely on long pasted prompts as the sole specification.
-3. Register unique ID, assignment ref/path, assigned branch, dependencies, status and next action. Record source commit and task evidence as available. Use latest blob and reconcile conflicts; prefer one coordinating writer. Never mark dispatched merely because a prompt exists.
-4. Give owner a compact launch prompt identifying repository, coordination ref, assignment ID/path, target branch, active execution budget if applicable, and publish/test/protection requirements. Owner launches in the named environment when platform requires. Neither coordinator nor automation may pretend to launch sessions. Do not launch duplicates; if already running, continue same session with updated reference.
-5. Agents fetch current remote instructions explicitly (do not assume checkout contains coordination files). For a local Git checkout, e.g. git fetch origin ops/project-coordination; git show FETCH_HEAD:docs/coordination/PROJECT-REGISTER.json; git show FETCH_HEAD:docs/coordination/<TASK-ID>-ASSIGNMENT.md. Connector reads by explicit ref also qualify. Read relevant task branch AGENTS.md, PROJECT_STATE.json, pinned recovery instructions and current HEAD before editing. Resolve divergent checkpoints by inspecting history, never resetting others' work. Create assigned branch from verified baseline only if absent. No edits outside assigned ownership unless expressly coordinated.
+### Discretionary model guidance
 
-## Execution, handoffs and recovery
-Implement independently executable scope while dependencies are blocked; preserve scientific feature gates. Publish after meaningful tested milestones, before context exhaustion and before stopping, even if partial. Each checkpoint records task ID, branch, exact code commit, report/resume commit where separate, acceptance achieved/open, actual test commands/results/skips, artifact location/verification, blockers, decisions and exact next action. Use existing PROJECT_STATE.json and pinned recovery procedure where applicable; code commit then checkpoint commit. Verify remote retrieval and branch head; unpublished local work is explicitly unpublished. No assumed running/completed state from elapsed time or timestamps.
-Research handoffs additionally record data/source identity, source dates and coverage, CRS/datum, units/QC/uncertainty, permissions, maturity, schema, integration and release eligibility; large private artifacts use qualified <=20 MiB chunks with each size/SHA-256, full hash, independent retrieval/reassembly and private provider IDs only in controlled manifests. Public code/products must be permission-cleared.
-Consumer verifies the exact handoff before integration. Do not wait for whole research campaign to finish; accept qualified subsets and maintain explicit gates for unresolved features. Report per original task, not just umbrella progress.
-On context exhaustion or environment interruption, a fresh session receives the same short prompt and reads latest assignment, branch HEAD, report and resume record. No manual relay of chat history or large prompts. A new session is not a new assignment. Do not overwrite concurrently changed scope; publish amendment with rationale and owner authorization where necessary.
+Prompts, `AGENTS.md`, scoped rules, skills, task descriptions and reviewer instructions give an agent context and preferences. They are useful, but the model may misunderstand, omit or reinterpret them. They may not be the only control for:
 
-## Engineering and acceptance
-Preserve existing architecture and functionality. Before committing functional changes run relevant deterministic unit/regression/integration/security/science tests and prescribed validate-local.sh, build and verify assembled deployment artifact, and browser smoke/visual/accessibility checks for UI (desktop and mobile widths). Actual map rendering and assets, stale/missing/malformed/boundary cases, scientific labels and permissions must be checked. Record unavailable tests and use qualified CI where permitted. Do not call emulation physical iPhone acceptance. For documentation-only changes validate Markdown references, register JSON and consistency; no unnecessary production CI or deployment.
-Online-first iPhone PWA: Home Screen, standalone branding and configurable Web Push while closed; offline data/maps/sync not required. Preserve accurate freshness. Existing scientific thresholds, independent source degradation, authoritative free sources, and no invented observations or unsupported model/datum/impact claims remain mandatory.
-Independent QA and owner review precede gated release. No merge/main, production deployment, Worker/D1, schedules, subscribers, notification or acceptance cohort changes authorized by a research/isolated engineering assignment. For separately authorized release, run required tests, verify GitHub Actions completion, assembled artifact and live production (including actual assets and rendered UI where relevant); obtain physical-device verification where required. Never report fixed/deployed/working without applicable evidence. Zero recurring cost unless owner approves.
+- production, Worker/D1, schedule, subscriber or notification changes;
+- credential access, secret handling or external data transfer;
+- spending, paid APIs, paid runners or quota exhaustion;
+- branch ownership, worktree isolation or merge authority;
+- assignment admission, dependency satisfaction, retry or recovery;
+- test completion, independent acceptance or release readiness.
 
-## December 15 owner direction: product-first program management
+Keep `AGENTS.md` concise. It should contain only repository facts, commands, durable decisions and repeated gotchas that an agent cannot reliably infer. Put reusable procedures in task-specific skills. Scope rules to the smallest relevant path. Side-effectful skills must require explicit authorization. Do not turn a large project plan into startup context.
 
-Jarvis is AI Project Director, accountable for planning, priorities, scoped assignments, dependencies, scientific integrity, independent review and owner communications, not the sole executor. Judge progress by tested application improvements and qualified science handoffs. Keep three independent tracks:
+### Deterministic enforcement
 
-1. **Core application first.** Use the existing ordered roadmap and immutable branch evidence to scope genuine product improvements. Admit eligible native Codex work through supported controls; a failure in INFRA-005, SCI-002 or another unrelated lane is not a product veto. [First scoped candidate](ENG-009-A11Y-01-CANDIDATE.md). Preserve exact regular Chat planning/review and executor models, nonproduction branches, user/device acceptance and all release gates.
-2. **Coastal science and data.** Advance independent eligible research, GIS, historical validation, qualified acquisitions and STORM-001. Publish small verified engineering handoffs with provenance, datum, rights and explicit missingness; no speculative science promotions or raw-to-public transfers.
-3. **Orchestration architecture.** [INFRA-005-LIVE](INFRA-005-LIVE-ORCHESTRATION-ASSIGNMENT.md) supports tracks 1 and 2, not the reverse. Assess GitHub Actions as deterministic state/test infrastructure and supported Codex cloud delegation, CLI and SDK for execution and recovery. No Skydive, desktop/Chrome automation, paid API, repeated offline simulations, private Actions minutes or new workflow activation. Preserve independent Project Watch and Liveness Watchdog. Distinguish documented support from real entitlement and tested admission; report genuine blockers and do not leave eligible work idle.
+The controller, repository policy and execution environment must enforce non-negotiable outcomes. The minimum deterministic boundary is:
 
-## December 18 ET | Bounded D1 reviewer exception
-Owner authorizes qualification and conditional adoption of a distinct read-only native Codex reviewer for INFRA-006-D1 only, per [INFRA-006-D1-RQ1](INFRA-006-D1-RQ1-ASSIGNMENT.md). The default independent regular GPT-6.2 Chat rule remains in force elsewhere. Until the qualification passes with trusted runtime provenance and all blinded controls, it cannot clear D1. No additional authorization is required to use the qualified D1-only route after verified passage. This does not change designated execution models, adaptive effort, science, cost or release safeguards.
+- immutable assignment ID, scope revision, baseline and acceptance contract;
+- append-only event journal with idempotency keys and fenced writer epochs;
+- dependency and writer-lane checks before admission;
+- worktree creation and path ownership outside the model;
+- allowlisted tools, repositories, paths and network destinations;
+- deny-by-default secret and credential boundaries;
+- included-only budget and turn/time limits;
+- pause, emergency stop and lease-expiry behavior;
+- reconciliation of an ambiguous external submission before any retry;
+- executable tests, artifact checks and functional application validation;
+- independent reviewer identity, permissions, context and exact artifact binding;
+- branch protection, merge approval and production release gates.
 
-## December 18 ET | Approved Symphony-first migration
-The owner approved [Symphony-first orchestration migration](SYMPHONY-ORCHESTRATION-MIGRATION-PROPOSAL.md) and virtual-host-first qualification [INFRA-006-H1](INFRA-006-H1-ASSIGNMENT.md), MacBook only if required. Move deterministic execution ownership off Dot upon verified cutover; no parallel dispatch owners. Existing controls and designated reviewers remain in force until their qualified replacements are approved. No new cost, production change or account provisioning without applicable approval. Continue independently eligible product/science work.
+A prompt can request these checks. Only deterministic software, repository policy or an explicitly authorized human decision can enforce them.
 
-## December 18 ET | Evidence-based acceptance for isolated nonproduction engineering (v2.5)
+## Roles and lanes
 
-Owner decision EVIDENCE-BASED-ENGINEERING-2026-12-18: missing programmatic backend model attestation alone is no longer an admission or acceptance blocker for isolated nonproduction software engineering and its independent engineering review. Prefer GPT-5.6 Luna in Codex/Work and GPT-6.2 in regular Chat; choose the designated model where available, adaptive effort, record selected and actually observed model separately, unknown where not exposed. Do not claim verified runtime from prompts or intentionally substitute unapproved models/environments. Report known mismatches and respect assignment-specific restrictions. Do not repeat completed technical tests solely for missing metadata.
+- Coordinating Chat maintains the roadmap, publishes assignments, reconciles evidence and identifies the next eligible work. It does not pretend to launch sessions or replace a reviewer.
+- Codex is the primary engineering executor for implementation, integration, security and deterministic tests.
+- ChatGPT Work is used for research, authoritative data acquisition, GIS, numerical validation and implementation-ready contracts.
+- A separate reviewer receives a fresh context, exact scope and restricted permissions. It must not be the implementer, a helper within the implementation session or a reviewer that can silently edit the candidate.
+- The owner decides product direction, sensitive external actions, account provisioning, charges, physical-device acceptance and explicitly gated release actions.
+- A deterministic controller, once qualified, evaluates readiness and dispatches successors. Until that controller is qualified, the existing owner-mediated workflow remains in force.
 
-Zero additional cost remains a hard constraint: existing Standard included subscription usage, Fast off, no paid fallback, purchased credits or new services. Confirm included-only controls through available account/native settings or owner-selected included-only launch; stop on exhausted allowance or uncertain included-use eligibility. Per-turn billing telemetry may be unknown if included-only controls were established. No unsupported credential routes. Use distinct session/task identity and immutable GitHub evidence sufficient to establish independence and prevent duplicate work; missing opaque provider metadata alone does not block, but genuinely unknown admission, competing writer or uncertain independence does. A GitHub commit alone is not proof of identity or usage.
+Product, science, orchestration and monitoring are separate lanes. A blocked orchestration experiment must not idle an independently eligible product or science assignment. No lane may write another lane's branch or artifacts without a registered handoff.
 
-Require independent reviewer, exact scope/base/artifact, reproducible deterministic tests and review findings, evidence integrity, scope and QA gates. No implementer self-acceptance. Accept existing RQ1 19/19 technical cases and synthetic fixture evidence for D1-only prospective review capability; preserve the original formal HOLD and historical unknown runtime/usage unchanged. Existing independent regular Chat D1 technical scope GO, corroborated by Codex review and exact input reconciliation at 311e73b3947a1bfade855762d90317e3e0e3e075, clears technical scope under v2.5. Before one separate implementing session, verify exact current baseline, no competing writer/unknown admission, included-only settings and scope. D1 result still needs separate read-only qualified Codex reviewer or independent regular Chat review against exact code/tests. Other assignments retain existing reviewer roles unless separately approved; no broader Codex reviewer equivalence claim.
+## Event-driven execution contract
 
-This supersedes conflicting programmatic attestation clauses in pinned assignments/preflights prospectively only for isolated nonproduction engineering. Science/data validation, H1 live host proof, E1/E2 live provider qualification, F1 measured trial, production/device/release gates, actual cost controls and independent review unchanged. No historical trial credit. One-time owner launch of existing registered assignment outside measured trial when native dispatch unavailable is permitted; no new autonomous dispatch, hosting, spend or release authority. D1 does not require Jarvis or Oracle.
+Conversation is not a queue. A successor is created from a durable event and a verified repository record, not from a person copying a completion message into a new prompt.
+
+The required lifecycle is:
+
+`proposed -> scoped -> review-cleared -> eligible -> intent-recorded -> admitted -> running -> terminal-evidence -> independently-accepted -> successor-eligible`
+
+Failure, hold, unknown, paused and stopped are first-class states. They do not automatically advance the graph.
+
+Each admission is keyed by:
+
+`project / task ID / scope revision / attempt / writer lane / provider idempotency key`
+
+The controller must:
+
+1. read the current assignment and register ref;
+2. verify baseline, allowed paths, dependencies, review, model, included usage, cost, writer lane and stop state;
+3. write an admission intent before any external submission;
+4. submit exactly once or use a provider-supported idempotency key;
+5. persist the provider receipt and correlate task, scope, baseline and intent;
+6. reconcile a timeout or lost response against the original provider identity;
+7. quarantine an unresolved admission as `admission_unknown`;
+8. accept only immutable evidence bound to the admitted scope and artifact;
+9. dispatch a registered successor only after independent acceptance.
+
+Lease expiry is not permission to resubmit. A missing callback is not proof that a provider task never started. A GitHub commit is evidence of repository state, not proof of an external provider transaction.
+
+The controller must emit machine-readable events and a human-readable audit projection. GitHub remains authoritative for task intent, accepted decisions and evidence links; private provider receipts, sensitive prompts and credentials remain in approved private storage.
+
+## Assignments, context and parallelism
+
+Publish the full assignment in GitHub before admission. It must identify objective, exact baseline, allowed writes, non-goals, dependencies, cost and security boundaries, executable acceptance criteria, required evidence, reviewer route, stop conditions and next action. A short launch prompt may point to that assignment but is never the specification.
+
+Use one fresh context per materially independent assignment. Resume the same assignment from its latest checkpoint; do not create a duplicate because a session appears quiet. Parallel engineering work must use separate Git worktrees created by the controller or executor wrapper, with an explicit branch and path ownership record. No two writers may share a worktree or mutable output path.
+
+Use concise root `AGENTS.md` files and reusable skills for procedures such as recovery, browser validation, security review and release preparation. A skill describes how to perform a task; it does not grant permission to perform side effects. Path-scoped instructions should load only for the relevant code.
+
+## Acceptance and evidence
+
+Acceptance criteria must be executable wherever technically possible. Each criterion has a command, fixture or deterministic observation, expected result, artifact path, artifact hash or immutable commit and reviewer disposition. “Tests passed” without commands and output is not evidence.
+
+For application work, acceptance includes functional validation of the assembled application, not just compilation or unit tests:
+
+- deterministic unit, regression, integration and security tests;
+- build and assembled deployment-artifact verification;
+- missing, stale, malformed and boundary data cases;
+- browser smoke, rendered UI, accessibility and desktop/mobile checks for UI changes;
+- actual route, asset, manifest, icon, data and API reachability checks;
+- production verification after an authorized deployment;
+- physical iPhone acceptance where the release gate requires it.
+
+For orchestration work, acceptance additionally proves state transitions, duplicate suppression, crash and restart recovery, dependency isolation, pause/stop behavior, secret non-disclosure, budget enforcement, reviewer independence and evidence integrity. Offline fixtures can qualify deterministic code paths but never receive live-provider or 20-transition trial credit.
+
+The reviewer publishes a verdict against the exact candidate commit and acceptance contract. The implementer cannot self-accept. The owner approves only the decisions reserved to the owner. No status is called fixed, complete, deployed or working without applicable evidence.
+
+## Security, cost and production controls
+
+Security and cost are properties of the harness and repository, not aspirations in a prompt. Use least-privilege credentials, deny-by-default tool and path access, secret redaction, isolated worktrees, private provider receipts, bounded retries, included-only usage and explicit spend ceilings. A missing or failed security check blocks the transition when the check is mandatory. Do not copy tokens, device codes or auth files between hosts or publish private provider IDs.
+
+No additional spending, paid API, paid runner, new account, new host, production deployment, Worker/D1 mutation, schedule, subscriber, notification or acceptance-cohort change is authorized by this standard. Existing approved work may continue only within its registered scope. Production release still requires the existing independent review, GitHub Actions completion, assembled-artifact verification, live verification and owner approval.
+
+## Models and reasoning effort
+
+Use the designated SacoCast model routes when they are available and actually verified: GPT-5.6 Luna for Codex and Work, and GPT-6.2 for coordinating Chat and the default independent regular-Chat review. Record requested model, observed model and reasoning effort separately. Unknown effort is not a failure by itself. Agents may choose reasoning effort autonomously within the available supported setting; effort preference never overrides model identity, usage tier, scope, reviewer independence, security or release gates. Do not purchase credits or use a paid fallback.
+
+## Capability benchmark and current disposition
+
+Anthropic’s Claude Code best-practices guidance is a useful architectural benchmark because it explicitly separates non-deterministic instructions from deterministic hooks, deny rules and managed settings; recommends short instruction files and reusable skills; asks agents to run pass/fail checks and provide evidence; uses restricted fresh reviewers; supports event or scheduled starts; and isolates parallel work with Git worktrees. Those ideas are adopted as control-plane requirements here, without adopting Claude Code or changing providers.
+
+Current Symphony evidence is narrower:
+
+- Demonstrated: pinned upstream inspection, a durable D1 SQLite kernel, intent/receipt correlation, dependency and writer-lane logic, pause/stop state, offline subprocess/JSONL fixture testing, and one historical automatic successor in a separate bounded pilot.
+- Not demonstrated: a restartable Symphony host, authenticated native provider adapter, real event-driven successor dispatch, provider-side idempotency, crash recovery after a real external admission, automated worktree provisioning, external budget/secret/production enforcement, fresh restricted reviewer execution, or a live no-owner transition chain.
+- Therefore: Symphony is an implementation candidate and migration target, not an accepted autonomous control plane. E1 remains held at the native/live gate, H1 remains under corrective security/package review, and F1 has no trial credit.
+
+## Native Codex and Claude Code evaluation
+
+Native Codex capabilities may reduce custom orchestration if the account and route are verified without additional cost. The relevant candidates are `codex exec` with structured JSON output and resume, the Codex app-server lifecycle/event interface, the official Codex SDK for programmatic start/resume/streaming, and the Codex GitHub Action for bounded CI work. These are adapters or execution surfaces, not permission to use a paid API or to infer subscription-native Chat/Work equivalence. Qualify one route at a time and keep the controller provider-neutral.
+
+Claude Code is a credible alternative execution engine for a future comparison because its documented hooks, deny rules, sandbox, effort control, fresh read-only subagents, `claude -p` JSON/stream output, scheduled/event starts and worktrees map well to the requirements above. Its documented unattended workflow still needs an external SacoCast controller for GitHub authority, dependency state, provider admission ambiguity, cost policy, reviewer provenance and production restrictions. No Claude provider change, account, API, host or spend is approved by this document.
+
+## Priority order
+
+1. Preserve and independently re-review the accepted D1 kernel; do not duplicate it.
+2. Complete H1 reproducible security/package closure or publish a precise blocker.
+3. Define and test the provider-neutral event and evidence contract.
+4. Qualify one native Codex adapter or Symphony adapter with real receipts, beginning with read-only and no-production scope.
+5. Add deterministic worktree, permissions, budget, reviewer and functional-application gates.
+6. Run the measured E1/F1 transitions only after their existing independent gates clear.
+7. Keep application and science work moving on their own registered lanes.
+
+## Existing safeguards retained
+
+The online-first iPhone PWA requirement remains authoritative: Home Screen installation, standalone branding and configurable Web Push are required; offline data, maps and synchronization are not. Scientific provenance, authoritative free sources, threshold definitions, data freshness and uncertainty rules remain unchanged. The pinned engineering-recovery and SacoCast campaign-recovery skills remain mandatory.

@@ -230,7 +230,7 @@
       "id": "INFRA-006-E1",
       "parent": "INFRA-006",
       "assignment": "Native Codex callback holdout and interruption modes",
-      "status": "held_live_native_gates_offline_prototype_reported_pass_process_fault_continuation_ready",
+      "status": "offline_process_recovery_pass_independent_review_required_native_hold",
       "depends_on": [
         "INFRA-006-D1"
       ],
@@ -241,10 +241,17 @@
       "reasoning_effort_policy": "REASONING-EFFORT-2026-12-18",
       "offline_preparation_path": "docs/coordination/INFRA-006-E1-OFFLINE-INTEGRATION-PREP.md",
       "offline_accepted_kernel": "73888f15d868539f1250cd857b9c3a44031ef6b6",
-      "next": "Resume original E1 offline prototype; test actual controller process kill after fake-provider durable acceptance, restart provider/controller, bounded IPC, strict fixture authority, no duplicate. Separate independent preparation/scope review before integration; live gates held.",
+      "next": "Independent review of exact E1 head d8b291496c596375af65783d5db9f406cd5fb3f0 is required. Keep native/live E1, E2, F1, H1 host qualification, production and release gates closed.",
       "offline_preparation_evidence_commit": "5fed7e8822cf9b4a917d6f6a63df7ae923452cb8",
       "offline_reported_checks": 14,
-      "offline_process_recovery_path": "docs/coordination/INFRA-006-E1-OFFLINE-PROCESS-RECOVERY.md"
+      "offline_process_recovery_path": "docs/coordination/INFRA-006-E1-OFFLINE-PROCESS-RECOVERY.md",
+      "offline_process_recovery_branch": "research/infra-006-e1-process-recovery",
+      "offline_process_recovery_commit": "d8b291496c596375af65783d5db9f406cd5fb3f0",
+      "offline_process_recovery_pr": "https://github.com/nycguy/saco-coast-watch/pull/13",
+      "offline_process_recovery_results_path": "research/infra_006_durable_orchestration/E1-RESULTS.md",
+      "offline_process_recovery_checkpoint_path": "research/infra_006_durable_orchestration/E1-CHECKPOINT.json",
+      "offline_process_recovery_tests": "45 package tests; repository deterministic Python 194 and Node 248 plus artifact verification passed; browser workflow held for missing managed Chromium",
+      "native_live_gate": "HOLD"
     },
     {
       "id": "INFRA-006-E2",

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "task_id": "INFRA-006-E1",
+  "parent_task": "INFRA-006",
+  "status": "offline_process_recovery_pass_independent_review_required_native_hold",
+  "scope": "real local controller/provider process kill and restart fixture only",
+  "base_commit": "73888f15d868539f1250cd857b9c3a44031ef6b6",
+  "implementation_files": [
+    "research/infra_006_durable_orchestration/e1_process_recovery.py",
+    "research/infra_006_durable_orchestration/test_e1_process_recovery.py",
+    "research/infra_006_durable_orchestration/E1-RESULTS.md",
+    "research/infra_006_durable_orchestration/CAPABILITY-OBSERVATIONS.md",
+    "research/infra_006_durable_orchestration/E1-CHECKPOINT.json"
+  ],
+  "tests": {
+    "compile": "python3 -m py_compile research/infra_006_durable_orchestration/*.py",
+    "package_suite": "python3 -m unittest discover -s research/infra_006_durable_orchestration -t . -q",
+    "package_suite_result": "45 passed",
+    "diff_check": "git diff --check passed",
+    "repository_validation": {
+      "python_tests": "194 passed",
+      "node_tests": "248 passed",
+      "artifact": "assembled and verified",
+      "browser_workflows": "HOLD: managed Chromium executable missing after local server bind succeeded only partially; no browser dependency was installed"
+    },
+    "process_kill_after_provider_acceptance": true,
+    "provider_restart_lookup_only": true,
+    "duplicate_submit_count": 1,
+    "bounded_timeout_records_unknown": true
+  },
+  "safeguards": {
+    "network_dispatch": false,
+    "production_changes": false,
+    "worker_or_d1_changes": false,
+    "workflow_changes": false,
+    "paid_services_or_api": false,
+    "native_codex_or_symphony_started": false,
+    "synthetic_fixture_verifier_only": true,
+    "independent_review": "required",
+    "native_live_e1": "HOLD"
+  },
+  "open_scope": [
+    "independent review of exact E1 branch HEAD",
+    "native Codex/app-server provider qualification",
+    "hosted interruption recovery",
+    "E2 role qualification",
+    "F1 twenty-transition trial"
+  ],
+  "next_action": "Publish branch and request independent review; do not dispatch a native or production successor."
+}

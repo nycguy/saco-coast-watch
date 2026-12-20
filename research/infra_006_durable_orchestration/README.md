@@ -64,3 +64,13 @@ This checkpoint is D1 kernel evidence only. It does not qualify native Codex,
 Work, regular Chat, an external adapter, hosted interruption recovery, the
 20-transition trial, or production use.
 
+## E1 offline process-recovery extension
+
+`e1_process_recovery.py` and `test_e1_process_recovery.py` are a separate,
+non-production E1 fixture. They start a real controller and fake-provider
+process, use bounded JSONL IPC, kill the controller after durable provider
+acceptance, restart both processes, and reconcile by lookup without resubmitting
+the idempotency key. See `E1-RESULTS.md` and `E1-CHECKPOINT.json` for exact
+evidence. This does not qualify native Codex, app-server, Symphony, a hosted
+runtime, or any live transition.
+

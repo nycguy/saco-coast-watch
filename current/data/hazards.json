@@ -1,12 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T22:01:02.017215Z",
+  "generated_at": "2026-12-20T22:20:59.356074Z",
   "location": {
     "name": "Saco Bay coastal reference",
     "lat": 43.472,
     "lon": -70.385
   },
   "active_modes": [
+    {
+      "code": "winter",
+      "label": "Winter Storm",
+      "basis": [
+        "NWS snowfall/ice guidance or winter weather alert"
+      ],
+      "impact_rank": 1
+    },
     {
       "code": "marine_hazard",
       "label": "Marine Hazard",
@@ -39,6 +47,14 @@
     "event_identity": null,
     "active_hazards": [
       {
+        "code": "winter",
+        "label": "Winter Storm",
+        "basis": [
+          "NWS snowfall/ice guidance or winter weather alert"
+        ],
+        "impact_rank": 1
+      },
+      {
         "code": "marine_hazard",
         "label": "Marine Hazard",
         "basis": [
@@ -65,6 +81,7 @@
     ],
     "recent_impacts": [],
     "reasons": [
+      "NWS snowfall/ice guidance or winter weather alert",
       "NWS marine warning for coastal waters",
       "NWS Gale Warning"
     ],
@@ -170,17 +187,17 @@
     "source": "https://api.weather.gov/products/types/SRF/locations/GYX/latest"
   },
   "winter": {
-    "active": false,
-    "snowfall_24h_in": null,
-    "snowfall_72h_in": null,
-    "ice_72h_in": null,
-    "max_average_snow_rate_24h_in_hr": null,
-    "min_visibility_24h_mi": null,
+    "active": true,
+    "snowfall_24h_in": 1.1,
+    "snowfall_72h_in": 1.1,
+    "ice_72h_in": 0.0,
+    "max_average_snow_rate_24h_in_hr": 0.12,
+    "min_visibility_24h_mi": 2.9,
     "precip_transition_24h": "Snow"
   },
   "rain": {
-    "qpf_24h_in": null,
-    "qpf_72h_in": null
+    "qpf_24h_in": 0.25,
+    "qpf_72h_in": 0.25
   },
   "wind": {
     "max_sustained_24h_mph": 10.0,
@@ -1108,7 +1125,6 @@
     }
   ],
   "errors": {
-    "nws_grid": "upstream unavailable: The read operation timed out",
     "nws_surf_zone": "upstream returned HTTP 500"
   },
   "sources": {

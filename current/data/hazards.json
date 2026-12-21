@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T14:01:02.160849Z",
+  "generated_at": "2026-12-21T14:11:03.135295Z",
   "location": {
     "name": "Saco Bay coastal reference",
     "lat": 43.472,
@@ -11,7 +11,8 @@
       "code": "winter",
       "label": "Winter Storm",
       "basis": [
-        "NWS snowfall/ice guidance or winter weather alert"
+        "NWS snowfall/ice guidance or winter weather alert",
+        "NWS Winter Weather Advisory"
       ],
       "impact_rank": 1
     },
@@ -50,7 +51,8 @@
         "code": "winter",
         "label": "Winter Storm",
         "basis": [
-          "NWS snowfall/ice guidance or winter weather alert"
+          "NWS snowfall/ice guidance or winter weather alert",
+          "NWS Winter Weather Advisory"
         ],
         "impact_rank": 1
       },
@@ -65,6 +67,19 @@
       }
     ],
     "official_alerts": [
+      {
+        "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.85139f737b9233d48899c6455b5cc25b92d8c8e4.001.1",
+        "event": "Winter Weather Advisory",
+        "severity": "Moderate",
+        "urgency": "Expected",
+        "certainty": "Likely",
+        "headline": "Winter Weather Advisory issued December 21 at 1:57AM EST until December 21 at 4:00PM EST by NWS Gray ME",
+        "onset": "2026-12-21T06:00:00-05:00",
+        "ends": "2026-12-21T16:00:00-05:00",
+        "expires": "2026-12-21T10:00:00-05:00",
+        "area": "Northern Oxford; Southern Oxford; Interior York; Central Interior Cumberland; Androscoggin; Kennebec; Coastal York; Coastal Cumberland; Sagadahoc; Lincoln; Knox; Interior Cumberland Highlands; Northern Coos; Southern Coos; Northern Grafton; Northern Carroll; Southern Grafton; Southern Carroll; Belknap; Strafford",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.85139f737b9233d48899c6455b5cc25b92d8c8e4.001.1"
+      },
       {
         "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc4b594ff7241afe4d5c76566a86ccb1e48a2476.001.2",
         "event": "Gale Warning",
@@ -82,6 +97,7 @@
     "recent_impacts": [],
     "reasons": [
       "NWS snowfall/ice guidance or winter weather alert",
+      "NWS Winter Weather Advisory",
       "NWS marine warning for coastal waters",
       "NWS Gale Warning"
     ],
@@ -161,7 +177,21 @@
       }
     }
   },
-  "alerts": [],
+  "alerts": [
+    {
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.85139f737b9233d48899c6455b5cc25b92d8c8e4.001.1",
+      "event": "Winter Weather Advisory",
+      "severity": "Moderate",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "headline": "Winter Weather Advisory issued December 21 at 1:57AM EST until December 21 at 4:00PM EST by NWS Gray ME",
+      "onset": "2026-12-21T06:00:00-05:00",
+      "ends": "2026-12-21T16:00:00-05:00",
+      "expires": "2026-12-21T10:00:00-05:00",
+      "area": "Northern Oxford; Southern Oxford; Interior York; Central Interior Cumberland; Androscoggin; Kennebec; Coastal York; Coastal Cumberland; Sagadahoc; Lincoln; Knox; Interior Cumberland Highlands; Northern Coos; Southern Coos; Northern Grafton; Northern Carroll; Southern Grafton; Southern Carroll; Belknap; Strafford",
+      "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.85139f737b9233d48899c6455b5cc25b92d8c8e4.001.1"
+    }
+  ],
   "marine_alerts": [
     {
       "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc4b594ff7241afe4d5c76566a86ccb1e48a2476.001.2",
@@ -188,8 +218,8 @@
   },
   "winter": {
     "active": true,
-    "snowfall_24h_in": 1.13,
-    "snowfall_72h_in": 1.13,
+    "snowfall_24h_in": 1.08,
+    "snowfall_72h_in": 1.08,
     "ice_72h_in": 0.0,
     "max_average_snow_rate_24h_in_hr": 0.28,
     "min_visibility_24h_mi": 0.5,
@@ -1125,7 +1155,6 @@
     }
   ],
   "errors": {
-    "nws_alerts": "upstream unavailable: The read operation timed out",
     "nws_surf_zone": "upstream returned HTTP 500"
   },
   "sources": {

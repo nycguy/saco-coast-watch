@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-22T14:00:22Z",
+  "generated_at": "2026-12-22T14:25:51Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "station": "8418150",
   "thresholds_ft_mllw": {
@@ -815177,7 +815177,7 @@
       }
     },
     {
-      "snapshot_at": "2026-12-22T14:00:22Z",
+      "snapshot_at": "2026-12-22T14:25:51Z",
       "snapshot_kind": "realtime",
       "provenance": {
         "forecast": "live_noaa_ofs_capture",
@@ -815195,16 +815195,16 @@
           "forecast": null,
           "predictions": null
         },
-        "latest_observed_ft": 10.56,
-        "latest_observed_at": "2026-12-22T13:54:00Z",
+        "latest_observed_ft": 10.33,
+        "latest_observed_at": "2026-12-22T14:18:00Z",
         "observed_24h_max_ft": 10.56,
         "observed_24h_max_time": "2026-12-22T13:54:00Z",
-        "residual_current_ft": -0.2,
-        "residual_current_at": "2026-12-22T13:54:00Z",
-        "residual_24h_max_ft": 1.08,
-        "residual_24h_max_time": "2026-12-21T14:12:00Z",
-        "forecast_peak_24h_ft": 11.25,
-        "forecast_peak_24h_time": "2026-12-23T14:00:00Z",
+        "residual_current_ft": -0.24,
+        "residual_current_at": "2026-12-22T14:18:00Z",
+        "residual_24h_max_ft": 1.0,
+        "residual_24h_max_time": "2026-12-21T14:30:00Z",
+        "forecast_peak_24h_ft": 11.58,
+        "forecast_peak_24h_time": "2026-12-23T14:24:00Z",
         "forecast_peak_72h_ft": 12.61,
         "forecast_peak_72h_time": "2026-12-24T15:36:00Z",
         "astronomical_tide_at_peak_ft": 11.49,
@@ -815215,13 +815215,6 @@
           "major": 1.39
         },
         "high_tides": [
-          {
-            "time": "2026-12-22T13:42:00Z",
-            "astronomical_ft": 10.79,
-            "modeled_total_ft": 10.58,
-            "modeled_time": "2026-12-22T13:48:00Z",
-            "modeled_uplift_ft": -0.21
-          },
           {
             "time": "2026-12-23T02:26:00Z",
             "astronomical_ft": 9.2,
@@ -815274,7 +815267,7 @@
       },
       "hazards": {
         "schema_version": 1,
-        "generated_at": "2026-12-22T14:00:22.533915Z",
+        "generated_at": "2026-12-22T14:25:51.786999Z",
         "location": {
           "name": "Saco Bay coastal reference",
           "lat": 43.472,
@@ -815296,6 +815289,15 @@
               "NWS precipitation guidance or excessive-rain product"
             ],
             "impact_rank": 2
+          },
+          {
+            "code": "flooding",
+            "label": "Flooding",
+            "basis": [
+              "Active NWS inland or flash-flood product",
+              "NWS Flood Watch"
+            ],
+            "impact_rank": 1
           },
           {
             "code": "coastal_flood",
@@ -815342,6 +815344,15 @@
                 "NWS precipitation guidance or excessive-rain product"
               ],
               "impact_rank": 2
+            },
+            {
+              "code": "flooding",
+              "label": "Flooding",
+              "basis": [
+                "Active NWS inland or flash-flood product",
+                "NWS Flood Watch"
+              ],
+              "impact_rank": 1
             },
             {
               "code": "coastal_flood",
@@ -815435,8 +815446,8 @@
             {
               "code": "residual",
               "label": "Portland water-level residual",
-              "at": "2026-12-21T14:12:00Z",
-              "value": 1.08,
+              "at": "2026-12-21T14:30:00Z",
+              "value": 1.0,
               "unit": "ft",
               "impact_rank": 1
             }
@@ -815444,6 +815455,8 @@
           "reasons": [
             "NWS land-wind guidance or land-wind alert",
             "NWS precipitation guidance or excessive-rain product",
+            "Active NWS inland or flash-flood product",
+            "NWS Flood Watch",
             "Portland observed or NOAA forecast water reaches Minor Flood"
           ],
           "summary": "Coastal Storm is approaching with significant local impact potential.",
@@ -815451,7 +815464,7 @@
             "peak_at": "2026-12-24T15:36:00Z",
             "window_start": null,
             "window_end": null,
-            "hours_until_peak": 49.6,
+            "hours_until_peak": 49.2,
             "basis": "NOAA OFS modeled total-water peak"
           },
           "coastal_impact": {
@@ -815463,42 +815476,6 @@
               "label": "Routine"
             },
             "windows": [
-              {
-                "high_tide_at": "2026-12-22T13:42:00Z",
-                "window_start": "2026-12-22T12:12:00Z",
-                "window_end": "2026-12-22T15:12:00Z",
-                "astronomical_ft": 10.79,
-                "modeled_total_ft": 10.58,
-                "modeled_time": "2026-12-22T13:48:00Z",
-                "modeled_uplift_ft": -0.21,
-                "forecast_wind_mph": 5.0,
-                "forecast_wind_direction": "W",
-                "onshore_component_mph": 0.0,
-                "surf_context_ft": null,
-                "impact": {
-                  "score": 0,
-                  "rank": 0,
-                  "level": "green",
-                  "label": "Routine"
-                },
-                "drivers": [
-                  {
-                    "label": "NOAA forecast water level",
-                    "value": "10.58 ft MLLW",
-                    "source": "NOAA OFS"
-                  },
-                  {
-                    "label": "Predicted high tide",
-                    "value": "10.79 ft MLLW",
-                    "source": "NOAA CO-OPS tide prediction"
-                  },
-                  {
-                    "label": "Wind pushing toward shore",
-                    "value": "0 mph",
-                    "source": "Calculated from NWS hourly wind direction and speed"
-                  }
-                ]
-              },
               {
                 "high_tide_at": "2026-12-23T02:26:00Z",
                 "window_start": "2026-12-23T00:56:00Z",
@@ -815711,7 +815688,7 @@
                 }
               ]
             },
-            "hours_until_peak": 49.5,
+            "hours_until_peak": 49.1,
             "data_coverage": {
               "available": 4,
               "assessed": 5,
@@ -815739,8 +815716,8 @@
                 },
                 {
                   "name": "NWS surf forecast",
-                  "status": "stale",
-                  "message": "The latest reading is older than the freshness window."
+                  "status": "unavailable",
+                  "message": "The source request failed; this input is unavailable."
                 },
                 {
                   "name": "NWS wind forecast",
@@ -815779,12 +815756,12 @@
               },
               {
                 "label": "Latest offshore wave observation",
-                "value": "1.3 ft at 12.0 sec dominant period",
+                "value": "1.6 ft at 12.0 sec dominant period",
                 "source": "NDBC 44007"
               },
               {
                 "label": "Wave energy estimate",
-                "value": "0.9 kW/m estimate",
+                "value": "1.4 kW/m estimate",
                 "source": "Estimated from NDBC wave height and dominant period"
               },
               {
@@ -815794,10 +815771,10 @@
               }
             ],
             "wave_context": {
-              "height_ft": 1.3,
+              "height_ft": 1.6,
               "dominant_period_sec": 12.0,
-              "direction_deg": 113.0,
-              "power_proxy_kw_m": 0.9
+              "direction_deg": 81.0,
+              "power_proxy_kw_m": 1.4
             },
             "onshore_reference": {
               "shore_normal_from_deg": 120.0,
@@ -815805,7 +815782,21 @@
             }
           }
         },
-        "alerts": [],
+        "alerts": [
+          {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0b4511a84b7de792f91f4992121bddf818f4e630.001.1",
+            "event": "Flood Watch",
+            "severity": "Severe",
+            "urgency": "Future",
+            "certainty": "Possible",
+            "headline": "Flood Watch issued December 22 at 2:07AM EST until December 25 at 7:00PM EST by NWS Gray ME",
+            "onset": "2026-12-24T07:00:00-05:00",
+            "ends": "2026-12-25T19:00:00-05:00",
+            "expires": "2026-12-22T16:00:00-05:00",
+            "area": "Northern Oxford; Northern Franklin; Central Somerset; Southern Oxford; Southern Franklin; Southern Somerset; Interior York; Central Interior Cumberland; Androscoggin; Kennebec; Interior Waldo; Coastal York; Coastal Cumberland; Sagadahoc; Lincoln; Knox; Coastal Waldo; Interior Cumberland Highlands; Northern Coos; Southern Coos; Northern Grafton; Northern Carroll; Southern Grafton; Southern Carroll; Sullivan; Merrimack; Belknap; Strafford; Cheshire; Eastern Hillsborough; Interior Rockingham; Coastal Rockingham; Western And Central Hillsborough",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0b4511a84b7de792f91f4992121bddf818f4e630.001.1"
+          }
+        ],
         "marine_alerts": [
           {
             "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3c3233ff1757316211b778ad32c98dcb0c8c0bd6.001.1",
@@ -815835,12 +815826,12 @@
           }
         ],
         "surf": {
-          "available": true,
+          "available": false,
           "zone": "Coastal York",
-          "max_surf_height_ft": 5.0,
-          "rip_current_risk": "Moderate",
-          "issued_at": "2026-10-12T18:41:00+00:00",
-          "product_id": "69d552fe-182d-4bbd-922c-6b8509f542be",
+          "max_surf_height_ft": null,
+          "rip_current_risk": null,
+          "issued_at": null,
+          "product_id": null,
           "source": "https://api.weather.gov/products/types/SRF/locations/GYX/latest"
         },
         "winter": {
@@ -816782,7 +816773,7 @@
           }
         ],
         "errors": {
-          "nws_alerts": "upstream returned HTTP 502"
+          "nws_surf_zone": "upstream returned HTTP 500"
         },
         "sources": {
           "nws_point": "https://api.weather.gov/points/43.472,-70.385",
@@ -816797,20 +816788,20 @@
       "marine": {
         "stations": {
           "44007": {
-            "observed_at": "2026-12-22T13:30:00Z",
-            "speed_mph": 13.4,
-            "gust_mph": 15.7,
-            "direction_deg": 310,
-            "wave_height_ft": 1.3,
+            "observed_at": "2026-12-22T14:00:00Z",
+            "speed_mph": 11.2,
+            "gust_mph": 13.4,
+            "direction_deg": 320,
+            "wave_height_ft": 1.6,
             "wave_height_supported": true,
             "dominant_period_sec": 12.0,
-            "average_period_sec": 4.5,
-            "wave_direction_deg": 113,
-            "pressure_mb": 1022.4,
-            "pressure_tendency_mb": null,
+            "average_period_sec": 4.0,
+            "wave_direction_deg": 81,
+            "pressure_mb": 1022.8,
+            "pressure_tendency_mb": 3.8,
             "water_temp_f": 45.7,
-            "air_temp_f": 34.9,
-            "wave_observed_at": "2026-12-22T13:20:00Z",
+            "air_temp_f": 35.1,
+            "wave_observed_at": "2026-12-22T13:50:00Z",
             "source": "https://www.ndbc.noaa.gov/data/realtime2/44007.txt",
             "max_24h_speed_mph": 20.1,
             "max_24h_speed_at": "2026-12-22T07:30:00Z",
@@ -816930,6 +816921,15 @@
             "impact_rank": 2
           },
           {
+            "code": "flooding",
+            "label": "Flooding",
+            "basis": [
+              "Active NWS inland or flash-flood product",
+              "NWS Flood Watch"
+            ],
+            "impact_rank": 1
+          },
+          {
             "code": "coastal_flood",
             "label": "Coastal Flood",
             "basis": [
@@ -817021,8 +817021,8 @@
           {
             "code": "residual",
             "label": "Portland water-level residual",
-            "at": "2026-12-21T14:12:00Z",
-            "value": 1.08,
+            "at": "2026-12-21T14:30:00Z",
+            "value": 1.0,
             "unit": "ft",
             "impact_rank": 1
           }
@@ -817030,6 +817030,8 @@
         "reasons": [
           "NWS land-wind guidance or land-wind alert",
           "NWS precipitation guidance or excessive-rain product",
+          "Active NWS inland or flash-flood product",
+          "NWS Flood Watch",
           "Portland observed or NOAA forecast water reaches Minor Flood"
         ],
         "summary": "Coastal Storm is approaching with significant local impact potential.",
@@ -817037,7 +817039,7 @@
           "peak_at": "2026-12-24T15:36:00Z",
           "window_start": null,
           "window_end": null,
-          "hours_until_peak": 49.6,
+          "hours_until_peak": 49.2,
           "basis": "NOAA OFS modeled total-water peak"
         },
         "coastal_impact": {
@@ -817049,42 +817051,6 @@
             "label": "Routine"
           },
           "windows": [
-            {
-              "high_tide_at": "2026-12-22T13:42:00Z",
-              "window_start": "2026-12-22T12:12:00Z",
-              "window_end": "2026-12-22T15:12:00Z",
-              "astronomical_ft": 10.79,
-              "modeled_total_ft": 10.58,
-              "modeled_time": "2026-12-22T13:48:00Z",
-              "modeled_uplift_ft": -0.21,
-              "forecast_wind_mph": 5.0,
-              "forecast_wind_direction": "W",
-              "onshore_component_mph": 0.0,
-              "surf_context_ft": null,
-              "impact": {
-                "score": 0,
-                "rank": 0,
-                "level": "green",
-                "label": "Routine"
-              },
-              "drivers": [
-                {
-                  "label": "NOAA forecast water level",
-                  "value": "10.58 ft MLLW",
-                  "source": "NOAA OFS"
-                },
-                {
-                  "label": "Predicted high tide",
-                  "value": "10.79 ft MLLW",
-                  "source": "NOAA CO-OPS tide prediction"
-                },
-                {
-                  "label": "Wind pushing toward shore",
-                  "value": "0 mph",
-                  "source": "Calculated from NWS hourly wind direction and speed"
-                }
-              ]
-            },
             {
               "high_tide_at": "2026-12-23T02:26:00Z",
               "window_start": "2026-12-23T00:56:00Z",
@@ -817297,7 +817263,7 @@
               }
             ]
           },
-          "hours_until_peak": 49.5,
+          "hours_until_peak": 49.1,
           "data_coverage": {
             "available": 4,
             "assessed": 5,
@@ -817325,8 +817291,8 @@
               },
               {
                 "name": "NWS surf forecast",
-                "status": "stale",
-                "message": "The latest reading is older than the freshness window."
+                "status": "unavailable",
+                "message": "The source request failed; this input is unavailable."
               },
               {
                 "name": "NWS wind forecast",
@@ -817365,12 +817331,12 @@
             },
             {
               "label": "Latest offshore wave observation",
-              "value": "1.3 ft at 12.0 sec dominant period",
+              "value": "1.6 ft at 12.0 sec dominant period",
               "source": "NDBC 44007"
             },
             {
               "label": "Wave energy estimate",
-              "value": "0.9 kW/m estimate",
+              "value": "1.4 kW/m estimate",
               "source": "Estimated from NDBC wave height and dominant period"
             },
             {
@@ -817380,10 +817346,10 @@
             }
           ],
           "wave_context": {
-            "height_ft": 1.3,
+            "height_ft": 1.6,
             "dominant_period_sec": 12.0,
-            "direction_deg": 113.0,
-            "power_proxy_kw_m": 0.9
+            "direction_deg": 81.0,
+            "power_proxy_kw_m": 1.4
           },
           "onshore_reference": {
             "shore_normal_from_deg": 120.0,
@@ -822121,7 +822087,7 @@
     }
   ],
   "source_health": {
-    "checked_at": "2026-12-22T14:00:22Z",
+    "checked_at": "2026-12-22T14:25:51Z",
     "feeds": [
       {
         "name": "Local news search",

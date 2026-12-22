@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T18:31:00.441206Z",
+  "generated_at": "2026-12-22T18:41:01.671072Z",
   "location": {
     "name": "Saco Bay coastal reference",
     "lat": 43.472,
@@ -16,6 +16,14 @@
       "impact_rank": 1
     },
     {
+      "code": "heavy_rain",
+      "label": "Heavy Rain",
+      "basis": [
+        "NWS precipitation guidance or excessive-rain product"
+      ],
+      "impact_rank": 2
+    },
+    {
       "code": "flooding",
       "label": "Flooding",
       "basis": [
@@ -26,18 +34,18 @@
     }
   ],
   "severity": {
-    "rank": 1,
-    "level": "yellow",
-    "label": "Elevated"
+    "rank": 2,
+    "level": "orange",
+    "label": "Significant"
   },
   "event_state": {
     "phase": "Approaching",
     "show_focus": true,
     "primary_display": "Flooding",
     "impact": {
-      "rank": 1,
-      "level": "yellow",
-      "label": "Elevated"
+      "rank": 2,
+      "level": "orange",
+      "label": "Significant"
     },
     "recent_impact": {
       "rank": 0,
@@ -53,6 +61,14 @@
           "NWS land-wind guidance or land-wind alert"
         ],
         "impact_rank": 1
+      },
+      {
+        "code": "heavy_rain",
+        "label": "Heavy Rain",
+        "basis": [
+          "NWS precipitation guidance or excessive-rain product"
+        ],
+        "impact_rank": 2
       },
       {
         "code": "flooding",
@@ -95,10 +111,11 @@
     "recent_impacts": [],
     "reasons": [
       "NWS land-wind guidance or land-wind alert",
+      "NWS precipitation guidance or excessive-rain product",
       "Active NWS inland or flash-flood product",
       "NWS Flood Watch"
     ],
-    "summary": "Flooding is approaching with elevated local impact potential.",
+    "summary": "Flooding is approaching with significant local impact potential.",
     "event_timing": null,
     "coastal_impact": {
       "method": "SacoCast combines available official forecasts and observations into a local coastal-impact rating. The rating is not an official NOAA/NWS forecast. Source coverage describes available inputs, not forecast confidence.",
@@ -139,8 +156,8 @@
           },
           {
             "name": "NWS surf forecast",
-            "status": "unavailable",
-            "message": "The source request failed; this input is unavailable."
+            "status": "stale",
+            "message": "The latest reading is older than the freshness window."
           },
           {
             "name": "NWS wind forecast",
@@ -205,26 +222,26 @@
     }
   ],
   "surf": {
-    "available": false,
+    "available": true,
     "zone": "Coastal York",
-    "max_surf_height_ft": null,
-    "rip_current_risk": null,
-    "issued_at": null,
-    "product_id": null,
+    "max_surf_height_ft": 5.0,
+    "rip_current_risk": "Moderate",
+    "issued_at": "2026-10-12T18:41:00+00:00",
+    "product_id": "69d552fe-182d-4bbd-922c-6b8509f542be",
     "source": "https://api.weather.gov/products/types/SRF/locations/GYX/latest"
   },
   "winter": {
     "active": false,
-    "snowfall_24h_in": null,
-    "snowfall_72h_in": null,
-    "ice_72h_in": null,
-    "max_average_snow_rate_24h_in_hr": null,
-    "min_visibility_24h_mi": null,
+    "snowfall_24h_in": 0.0,
+    "snowfall_72h_in": 0.0,
+    "ice_72h_in": 0.0,
+    "max_average_snow_rate_24h_in_hr": 0.0,
+    "min_visibility_24h_mi": 10.0,
     "precip_transition_24h": "No wintry or rainy precipitation signal in hourly guidance"
   },
   "rain": {
-    "qpf_24h_in": null,
-    "qpf_72h_in": null
+    "qpf_24h_in": 0.0,
+    "qpf_72h_in": 2.63
   },
   "wind": {
     "max_sustained_24h_mph": 10.0,
@@ -1151,10 +1168,7 @@
       "precip_type": "Rain"
     }
   ],
-  "errors": {
-    "nws_grid": "upstream returned HTTP 502",
-    "nws_surf_zone": "upstream returned HTTP 500"
-  },
+  "errors": {},
   "sources": {
     "nws_point": "https://api.weather.gov/points/43.472,-70.385",
     "nws_hourly": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",

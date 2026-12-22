@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-22T22:00:23Z",
+  "generated_at": "2026-12-22T22:15:29Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "station": "8418150",
   "thresholds_ft_mllw": {
@@ -830303,7 +830303,7 @@
       }
     },
     {
-      "snapshot_at": "2026-12-22T22:00:23Z",
+      "snapshot_at": "2026-12-22T22:15:29Z",
       "snapshot_kind": "realtime",
       "provenance": {
         "forecast": "live_noaa_ofs_capture",
@@ -830321,14 +830321,14 @@
           "forecast": null,
           "predictions": null
         },
-        "latest_observed_ft": 1.32,
-        "latest_observed_at": "2026-12-22T21:54:00Z",
+        "latest_observed_ft": 1.77,
+        "latest_observed_at": "2026-12-22T22:06:00Z",
         "observed_24h_max_ft": 10.56,
         "observed_24h_max_time": "2026-12-22T13:54:00Z",
-        "residual_current_ft": 0.55,
-        "residual_current_at": "2026-12-22T21:54:00Z",
-        "residual_24h_max_ft": 0.81,
-        "residual_24h_max_time": "2026-12-21T22:06:00Z",
+        "residual_current_ft": 0.59,
+        "residual_current_at": "2026-12-22T22:06:00Z",
+        "residual_24h_max_ft": 0.78,
+        "residual_24h_max_time": "2026-12-21T22:18:00Z",
         "forecast_peak_24h_ft": 11.72,
         "forecast_peak_24h_time": "2026-12-23T14:42:00Z",
         "forecast_peak_72h_ft": 12.74,
@@ -830400,7 +830400,7 @@
       },
       "hazards": {
         "schema_version": 1,
-        "generated_at": "2026-12-22T22:00:23.719580Z",
+        "generated_at": "2026-12-22T22:15:29.291203Z",
         "location": {
           "name": "Saco Bay coastal reference",
           "lat": 43.472,
@@ -830411,7 +830411,8 @@
             "code": "high_wind",
             "label": "High Wind",
             "basis": [
-              "NWS land-wind guidance or land-wind alert"
+              "NWS land-wind guidance or land-wind alert",
+              "NWS Wind Advisory"
             ],
             "impact_rank": 1
           },
@@ -830422,6 +830423,15 @@
               "NWS precipitation guidance or excessive-rain product"
             ],
             "impact_rank": 2
+          },
+          {
+            "code": "flooding",
+            "label": "Flooding",
+            "basis": [
+              "Active NWS inland or flash-flood product",
+              "NWS Flood Watch"
+            ],
+            "impact_rank": 1
           },
           {
             "code": "coastal_flood",
@@ -830457,7 +830467,8 @@
               "code": "high_wind",
               "label": "High Wind",
               "basis": [
-                "NWS land-wind guidance or land-wind alert"
+                "NWS land-wind guidance or land-wind alert",
+                "NWS Wind Advisory"
               ],
               "impact_rank": 1
             },
@@ -830468,6 +830479,15 @@
                 "NWS precipitation guidance or excessive-rain product"
               ],
               "impact_rank": 2
+            },
+            {
+              "code": "flooding",
+              "label": "Flooding",
+              "basis": [
+                "Active NWS inland or flash-flood product",
+                "NWS Flood Watch"
+              ],
+              "impact_rank": 1
             },
             {
               "code": "coastal_flood",
@@ -830525,7 +830545,10 @@
           "recent_impacts": [],
           "reasons": [
             "NWS land-wind guidance or land-wind alert",
+            "NWS Wind Advisory",
             "NWS precipitation guidance or excessive-rain product",
+            "Active NWS inland or flash-flood product",
+            "NWS Flood Watch",
             "Portland observed or NOAA forecast water reaches Minor Flood"
           ],
           "summary": "Coastal Storm is approaching with significant local impact potential.",
@@ -830533,7 +830556,7 @@
             "peak_at": "2026-12-24T15:42:00Z",
             "window_start": null,
             "window_end": null,
-            "hours_until_peak": 41.7,
+            "hours_until_peak": 41.4,
             "basis": "NOAA OFS modeled total-water peak"
           },
           "coastal_impact": {
@@ -830793,7 +830816,7 @@
                 }
               ]
             },
-            "hours_until_peak": 41.5,
+            "hours_until_peak": 41.2,
             "data_coverage": {
               "available": 4,
               "assessed": 5,
@@ -830887,7 +830910,34 @@
             }
           }
         },
-        "alerts": [],
+        "alerts": [
+          {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bf1eefa86864181c8a3d8e5549ba13fd2015bf7c.001.1",
+            "event": "Wind Advisory",
+            "severity": "Moderate",
+            "urgency": "Expected",
+            "certainty": "Likely",
+            "headline": "Wind Advisory issued December 22 at 2:24PM EST until December 25 at 7:00AM EST by NWS Gray ME",
+            "onset": "2026-12-24T10:00:00-05:00",
+            "ends": "2026-12-25T07:00:00-05:00",
+            "expires": "2026-12-23T02:30:00-05:00",
+            "area": "Interior York; Central Interior Cumberland; Androscoggin; Kennebec; Interior Waldo; Coastal York; Coastal Cumberland; Sagadahoc; Lincoln; Knox; Coastal Waldo; Coastal Rockingham",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bf1eefa86864181c8a3d8e5549ba13fd2015bf7c.001.1"
+          },
+          {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b4ca742f86818eb807599c64ff0ff9bc58c9efe1.001.1",
+            "event": "Flood Watch",
+            "severity": "Severe",
+            "urgency": "Future",
+            "certainty": "Possible",
+            "headline": "Flood Watch issued December 22 at 1:48PM EST until December 25 at 7:00PM EST by NWS Gray ME",
+            "onset": "2026-12-24T07:00:00-05:00",
+            "ends": "2026-12-25T19:00:00-05:00",
+            "expires": "2026-12-23T02:00:00-05:00",
+            "area": "Northern Oxford; Northern Franklin; Central Somerset; Southern Oxford; Southern Franklin; Southern Somerset; Interior York; Central Interior Cumberland; Androscoggin; Kennebec; Interior Waldo; Coastal York; Coastal Cumberland; Sagadahoc; Lincoln; Knox; Coastal Waldo; Interior Cumberland Highlands; Northern Coos; Southern Coos; Northern Grafton; Northern Carroll; Southern Grafton; Southern Carroll; Sullivan; Merrimack; Belknap; Strafford; Cheshire; Eastern Hillsborough; Interior Rockingham; Coastal Rockingham; Western And Central Hillsborough",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b4ca742f86818eb807599c64ff0ff9bc58c9efe1.001.1"
+          }
+        ],
         "marine_alerts": [
           {
             "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.44f2147dc016eefaac6bf1f3b540e6e072f3635f.001.1",
@@ -831851,7 +831901,6 @@
           }
         ],
         "errors": {
-          "nws_alerts": "upstream unavailable: The read operation timed out",
           "nws_surf_zone": "upstream returned HTTP 500"
         },
         "sources": {
@@ -831867,16 +831916,16 @@
       "marine": {
         "stations": {
           "44007": {
-            "observed_at": "2026-12-22T21:20:00Z",
-            "speed_mph": 4.5,
-            "gust_mph": 11.2,
-            "direction_deg": 20,
+            "observed_at": "2026-12-22T21:40:00Z",
+            "speed_mph": 6.7,
+            "gust_mph": 8.9,
+            "direction_deg": 10,
             "wave_height_ft": 1.3,
             "wave_height_supported": true,
             "dominant_period_sec": 12.0,
             "average_period_sec": 5.6,
             "wave_direction_deg": 109,
-            "pressure_mb": 1026.2,
+            "pressure_mb": 1026.4,
             "pressure_tendency_mb": null,
             "water_temp_f": 45.7,
             "air_temp_f": 37.6,
@@ -831965,7 +832014,8 @@
             "code": "high_wind",
             "label": "High Wind",
             "basis": [
-              "NWS land-wind guidance or land-wind alert"
+              "NWS land-wind guidance or land-wind alert",
+              "NWS Wind Advisory"
             ],
             "impact_rank": 1
           },
@@ -831976,6 +832026,15 @@
               "NWS precipitation guidance or excessive-rain product"
             ],
             "impact_rank": 2
+          },
+          {
+            "code": "flooding",
+            "label": "Flooding",
+            "basis": [
+              "Active NWS inland or flash-flood product",
+              "NWS Flood Watch"
+            ],
+            "impact_rank": 1
           },
           {
             "code": "coastal_flood",
@@ -832033,7 +832092,10 @@
         "recent_impacts": [],
         "reasons": [
           "NWS land-wind guidance or land-wind alert",
+          "NWS Wind Advisory",
           "NWS precipitation guidance or excessive-rain product",
+          "Active NWS inland or flash-flood product",
+          "NWS Flood Watch",
           "Portland observed or NOAA forecast water reaches Minor Flood"
         ],
         "summary": "Coastal Storm is approaching with significant local impact potential.",
@@ -832041,7 +832103,7 @@
           "peak_at": "2026-12-24T15:42:00Z",
           "window_start": null,
           "window_end": null,
-          "hours_until_peak": 41.7,
+          "hours_until_peak": 41.4,
           "basis": "NOAA OFS modeled total-water peak"
         },
         "coastal_impact": {
@@ -832301,7 +832363,7 @@
               }
             ]
           },
-          "hours_until_peak": 41.5,
+          "hours_until_peak": 41.2,
           "data_coverage": {
             "available": 4,
             "assessed": 5,
@@ -837183,7 +837245,7 @@
     }
   ],
   "source_health": {
-    "checked_at": "2026-12-22T22:00:23Z",
+    "checked_at": "2026-12-22T22:15:29Z",
     "feeds": [
       {
         "name": "Local news search",

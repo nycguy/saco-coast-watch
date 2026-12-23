@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-23T13:00:21Z",
+  "generated_at": "2026-12-23T13:15:21Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "station": "8418150",
   "thresholds_ft_mllw": {
@@ -858561,7 +858561,7 @@
       }
     },
     {
-      "snapshot_at": "2026-12-23T13:00:21Z",
+      "snapshot_at": "2026-12-23T13:15:21Z",
       "snapshot_kind": "realtime",
       "provenance": {
         "forecast": "live_noaa_ofs_capture",
@@ -858579,12 +858579,12 @@
           "forecast": null,
           "predictions": null
         },
-        "latest_observed_ft": 10.04,
-        "latest_observed_at": "2026-12-23T12:54:00Z",
+        "latest_observed_ft": 10.37,
+        "latest_observed_at": "2026-12-23T13:06:00Z",
         "observed_24h_max_ft": 10.56,
         "observed_24h_max_time": "2026-12-22T13:54:00Z",
-        "residual_current_ft": 0.66,
-        "residual_current_at": "2026-12-23T12:54:00Z",
+        "residual_current_ft": 0.59,
+        "residual_current_at": "2026-12-23T13:06:00Z",
         "residual_24h_max_ft": 0.93,
         "residual_24h_max_time": "2026-12-23T09:24:00Z",
         "forecast_peak_24h_ft": 11.72,
@@ -858658,7 +858658,7 @@
       },
       "hazards": {
         "schema_version": 1,
-        "generated_at": "2026-12-23T13:00:21.280169Z",
+        "generated_at": "2026-12-23T13:15:21.261532Z",
         "location": {
           "name": "Saco Bay coastal reference",
           "lat": 43.472,
@@ -858666,10 +858666,20 @@
         },
         "active_modes": [
           {
+            "code": "marine_hazard",
+            "label": "Marine Hazard",
+            "basis": [
+              "NWS marine warning for coastal waters",
+              "NWS Storm Warning"
+            ],
+            "impact_rank": 3
+          },
+          {
             "code": "high_wind",
             "label": "High Wind",
             "basis": [
-              "NWS land-wind guidance or land-wind alert"
+              "NWS land-wind guidance or land-wind alert",
+              "NWS Wind Advisory"
             ],
             "impact_rank": 1
           },
@@ -858682,6 +858692,15 @@
             "impact_rank": 2
           },
           {
+            "code": "flooding",
+            "label": "Flooding",
+            "basis": [
+              "Active NWS inland or flash-flood product",
+              "NWS Flood Watch"
+            ],
+            "impact_rank": 1
+          },
+          {
             "code": "coastal_flood",
             "label": "Coastal Flood",
             "basis": [
@@ -858691,18 +858710,18 @@
           }
         ],
         "severity": {
-          "rank": 2,
-          "level": "orange",
-          "label": "Significant"
+          "rank": 3,
+          "level": "red",
+          "label": "High Impact"
         },
         "event_state": {
           "phase": "Approaching",
           "show_focus": true,
           "primary_display": "Coastal Storm",
           "impact": {
-            "rank": 2,
-            "level": "orange",
-            "label": "Significant"
+            "rank": 3,
+            "level": "red",
+            "label": "High Impact"
           },
           "recent_impact": {
             "rank": 0,
@@ -858712,10 +858731,20 @@
           "event_identity": null,
           "active_hazards": [
             {
+              "code": "marine_hazard",
+              "label": "Marine Hazard",
+              "basis": [
+                "NWS marine warning for coastal waters",
+                "NWS Storm Warning"
+              ],
+              "impact_rank": 3
+            },
+            {
               "code": "high_wind",
               "label": "High Wind",
               "basis": [
-                "NWS land-wind guidance or land-wind alert"
+                "NWS land-wind guidance or land-wind alert",
+                "NWS Wind Advisory"
               ],
               "impact_rank": 1
             },
@@ -858726,6 +858755,15 @@
                 "NWS precipitation guidance or excessive-rain product"
               ],
               "impact_rank": 2
+            },
+            {
+              "code": "flooding",
+              "label": "Flooding",
+              "basis": [
+                "Active NWS inland or flash-flood product",
+                "NWS Flood Watch"
+              ],
+              "impact_rank": 1
             },
             {
               "code": "coastal_flood",
@@ -858752,20 +858790,38 @@
               "area": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Penobscot Bay; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM; Casco Bay; Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM; Waters from Stonington ME to Port Clyde ME from 25 to 60 NM; Waters from Port Clyde ME to Cape Elizabeth ME from 25 to 60 NM; Waters from Cape Elizabeth ME to Merrimack River MA from 25 to 60 NM",
               "message_type": "Alert",
               "references": []
+            },
+            {
+              "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46aee5029b806fccb0a89b59f59c77b5b5db96eb.001.2",
+              "event": "Storm Warning",
+              "severity": "Severe",
+              "urgency": "Immediate",
+              "certainty": "Observed",
+              "headline": "Storm Warning issued December 23 at 2:47AM EST until December 25 at 7:00AM EST by NWS Gray ME",
+              "onset": "2026-12-24T13:00:00-05:00",
+              "ends": "2026-12-25T07:00:00-05:00",
+              "expires": "2026-12-23T17:00:00-05:00",
+              "area": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Penobscot Bay; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM; Casco Bay; Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM; Waters from Stonington ME to Port Clyde ME from 25 to 60 NM; Waters from Port Clyde ME to Cape Elizabeth ME from 25 to 60 NM; Waters from Cape Elizabeth ME to Merrimack River MA from 25 to 60 NM",
+              "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46aee5029b806fccb0a89b59f59c77b5b5db96eb.001.2"
             }
           ],
           "recent_impacts": [],
           "reasons": [
+            "NWS marine warning for coastal waters",
+            "NWS Storm Warning",
             "NWS land-wind guidance or land-wind alert",
+            "NWS Wind Advisory",
             "NWS precipitation guidance or excessive-rain product",
+            "Active NWS inland or flash-flood product",
+            "NWS Flood Watch",
             "Portland observed or NOAA forecast water reaches Minor Flood"
           ],
-          "summary": "Coastal Storm is approaching with significant local impact potential.",
+          "summary": "Coastal Storm is approaching with high impact local impact potential.",
           "event_timing": {
             "peak_at": "2026-12-24T15:42:00Z",
             "window_start": null,
             "window_end": null,
-            "hours_until_peak": 26.7,
+            "hours_until_peak": 26.4,
             "basis": "NOAA OFS modeled total-water peak"
           },
           "coastal_impact": {
@@ -859030,7 +859086,7 @@
                 }
               ]
             },
-            "hours_until_peak": 26.5,
+            "hours_until_peak": 26.2,
             "data_coverage": {
               "available": 4,
               "assessed": 5,
@@ -859124,8 +859180,49 @@
             }
           }
         },
-        "alerts": [],
-        "marine_alerts": [],
+        "alerts": [
+          {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1b39b7f3b3c52b4e0dcb2b78d724abb4f2af88e5.002.1",
+            "event": "Wind Advisory",
+            "severity": "Moderate",
+            "urgency": "Expected",
+            "certainty": "Likely",
+            "headline": "Wind Advisory issued December 23 at 2:37AM EST until December 25 at 7:00AM EST by NWS Gray ME",
+            "onset": "2026-12-24T10:00:00-05:00",
+            "ends": "2026-12-25T07:00:00-05:00",
+            "expires": "2026-12-23T14:45:00-05:00",
+            "area": "Interior York; Central Interior Cumberland; Androscoggin; Kennebec; Interior Waldo; Coastal York; Coastal Cumberland; Coastal Rockingham",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1b39b7f3b3c52b4e0dcb2b78d724abb4f2af88e5.002.1"
+          },
+          {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.19d3ad42124151838c2f804c0474df87419a9cb6.001.1",
+            "event": "Flood Watch",
+            "severity": "Severe",
+            "urgency": "Future",
+            "certainty": "Possible",
+            "headline": "Flood Watch issued December 23 at 2:36AM EST until December 25 at 7:00PM EST by NWS Gray ME",
+            "onset": "2026-12-24T07:00:00-05:00",
+            "ends": "2026-12-25T19:00:00-05:00",
+            "expires": "2026-12-23T14:45:00-05:00",
+            "area": "Northern Oxford; Northern Franklin; Central Somerset; Southern Oxford; Southern Franklin; Southern Somerset; Interior York; Central Interior Cumberland; Androscoggin; Kennebec; Interior Waldo; Coastal York; Coastal Cumberland; Sagadahoc; Lincoln; Knox; Coastal Waldo; Interior Cumberland Highlands; Northern Coos; Southern Coos; Northern Grafton; Northern Carroll; Southern Grafton; Southern Carroll; Sullivan; Merrimack; Belknap; Strafford; Cheshire; Eastern Hillsborough; Interior Rockingham; Coastal Rockingham; Western And Central Hillsborough",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.19d3ad42124151838c2f804c0474df87419a9cb6.001.1"
+          }
+        ],
+        "marine_alerts": [
+          {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46aee5029b806fccb0a89b59f59c77b5b5db96eb.001.2",
+            "event": "Storm Warning",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "certainty": "Observed",
+            "headline": "Storm Warning issued December 23 at 2:47AM EST until December 25 at 7:00AM EST by NWS Gray ME",
+            "onset": "2026-12-24T13:00:00-05:00",
+            "ends": "2026-12-25T07:00:00-05:00",
+            "expires": "2026-12-23T17:00:00-05:00",
+            "area": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Penobscot Bay; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM; Casco Bay; Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM; Waters from Stonington ME to Port Clyde ME from 25 to 60 NM; Waters from Port Clyde ME to Cape Elizabeth ME from 25 to 60 NM; Waters from Cape Elizabeth ME to Merrimack River MA from 25 to 60 NM",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46aee5029b806fccb0a89b59f59c77b5b5db96eb.001.2"
+          }
+        ],
         "surf": {
           "available": true,
           "zone": "Coastal York",
@@ -859145,7 +859242,7 @@
           "precip_transition_24h": "Rain"
         },
         "rain": {
-          "qpf_24h_in": 0.04,
+          "qpf_24h_in": 0.05,
           "qpf_72h_in": 2.88
         },
         "wind": {
@@ -860084,10 +860181,7 @@
             "precip_type": "Dry / Clouds"
           }
         ],
-        "errors": {
-          "nws_alerts": "upstream returned HTTP 500",
-          "nws_marine_alerts": "upstream unavailable: The read operation timed out"
-        },
+        "errors": {},
         "sources": {
           "nws_point": "https://api.weather.gov/points/43.472,-70.385",
           "nws_hourly": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",
@@ -860101,19 +860195,19 @@
       "marine": {
         "stations": {
           "44007": {
-            "observed_at": "2026-12-23T12:30:00Z",
+            "observed_at": "2026-12-23T12:40:00Z",
             "speed_mph": 4.5,
-            "gust_mph": 8.9,
-            "direction_deg": 290,
+            "gust_mph": 6.7,
+            "direction_deg": 280,
             "wave_height_ft": 2.3,
             "wave_height_supported": true,
             "dominant_period_sec": 4.0,
             "average_period_sec": 3.8,
             "wave_direction_deg": 192,
-            "pressure_mb": 1030.8,
+            "pressure_mb": 1030.9,
             "pressure_tendency_mb": null,
             "water_temp_f": 45.7,
-            "air_temp_f": 38.3,
+            "air_temp_f": 38.5,
             "wave_observed_at": "2026-12-23T12:20:00Z",
             "source": "https://www.ndbc.noaa.gov/data/realtime2/44007.txt",
             "max_24h_speed_mph": 15.7,
@@ -860171,9 +860265,9 @@
         "show_focus": true,
         "primary_display": "Coastal Storm",
         "impact": {
-          "rank": 2,
-          "level": "orange",
-          "label": "Significant"
+          "rank": 3,
+          "level": "red",
+          "label": "High Impact"
         },
         "recent_impact": {
           "rank": 0,
@@ -860183,10 +860277,20 @@
         "event_identity": null,
         "active_hazards": [
           {
+            "code": "marine_hazard",
+            "label": "Marine Hazard",
+            "basis": [
+              "NWS marine warning for coastal waters",
+              "NWS Storm Warning"
+            ],
+            "impact_rank": 3
+          },
+          {
             "code": "high_wind",
             "label": "High Wind",
             "basis": [
-              "NWS land-wind guidance or land-wind alert"
+              "NWS land-wind guidance or land-wind alert",
+              "NWS Wind Advisory"
             ],
             "impact_rank": 1
           },
@@ -860197,6 +860301,15 @@
               "NWS precipitation guidance or excessive-rain product"
             ],
             "impact_rank": 2
+          },
+          {
+            "code": "flooding",
+            "label": "Flooding",
+            "basis": [
+              "Active NWS inland or flash-flood product",
+              "NWS Flood Watch"
+            ],
+            "impact_rank": 1
           },
           {
             "code": "coastal_flood",
@@ -860223,20 +860336,38 @@
             "area": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Penobscot Bay; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM; Casco Bay; Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM; Waters from Stonington ME to Port Clyde ME from 25 to 60 NM; Waters from Port Clyde ME to Cape Elizabeth ME from 25 to 60 NM; Waters from Cape Elizabeth ME to Merrimack River MA from 25 to 60 NM",
             "message_type": "Alert",
             "references": []
+          },
+          {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46aee5029b806fccb0a89b59f59c77b5b5db96eb.001.2",
+            "event": "Storm Warning",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "certainty": "Observed",
+            "headline": "Storm Warning issued December 23 at 2:47AM EST until December 25 at 7:00AM EST by NWS Gray ME",
+            "onset": "2026-12-24T13:00:00-05:00",
+            "ends": "2026-12-25T07:00:00-05:00",
+            "expires": "2026-12-23T17:00:00-05:00",
+            "area": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Penobscot Bay; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM; Casco Bay; Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM; Waters from Stonington ME to Port Clyde ME from 25 to 60 NM; Waters from Port Clyde ME to Cape Elizabeth ME from 25 to 60 NM; Waters from Cape Elizabeth ME to Merrimack River MA from 25 to 60 NM",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46aee5029b806fccb0a89b59f59c77b5b5db96eb.001.2"
           }
         ],
         "recent_impacts": [],
         "reasons": [
+          "NWS marine warning for coastal waters",
+          "NWS Storm Warning",
           "NWS land-wind guidance or land-wind alert",
+          "NWS Wind Advisory",
           "NWS precipitation guidance or excessive-rain product",
+          "Active NWS inland or flash-flood product",
+          "NWS Flood Watch",
           "Portland observed or NOAA forecast water reaches Minor Flood"
         ],
-        "summary": "Coastal Storm is approaching with significant local impact potential.",
+        "summary": "Coastal Storm is approaching with high impact local impact potential.",
         "event_timing": {
           "peak_at": "2026-12-24T15:42:00Z",
           "window_start": null,
           "window_end": null,
-          "hours_until_peak": 26.7,
+          "hours_until_peak": 26.4,
           "basis": "NOAA OFS modeled total-water peak"
         },
         "coastal_impact": {
@@ -860501,7 +860632,7 @@
               }
             ]
           },
-          "hours_until_peak": 26.5,
+          "hours_until_peak": 26.2,
           "data_coverage": {
             "available": 4,
             "assessed": 5,
@@ -865489,7 +865620,7 @@
     }
   ],
   "source_health": {
-    "checked_at": "2026-12-23T13:00:21Z",
+    "checked_at": "2026-12-23T13:15:21Z",
     "feeds": [
       {
         "name": "Local news search",

@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-23T07:21:01Z",
+  "generated_at": "2026-12-23T07:31:06Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "past_24h": {
-    "text": "Over the past 24 hours, the Portland gauge reached 10.56 ft MLLW around Tue, Dec 22 at 8:54 AM ET, 1.44 ft below the 12.0 ft Minor Flood threshold. Marine observations: 44007 gusted to 24.6 mph; WEXM1 reached 5.8 mph sustained. Portland water reached +0.74 ft above the predicted astronomical tide around Tue, Dec 22 at 6:18 PM ET. The latest barometric pressure at NOAA/NDBC offshore buoy 44007 was 1030.1 mb, rose from 1012.0 mb in the compatible snapshot nearest 24 hours earlier. NWS alert changes: Storm Watch ended; Storm Watch ended; Storm Watch ended; Storm Watch ended.",
+    "text": "Over the past 24 hours, the Portland gauge reached 10.56 ft MLLW around Tue, Dec 22 at 8:54 AM ET, 1.44 ft below the 12.0 ft Minor Flood threshold. Marine observations: 44007 gusted to 24.6 mph; WEXM1 reached 5.8 mph sustained. Portland water reached +0.74 ft above the predicted astronomical tide around Tue, Dec 22 at 6:18 PM ET. The latest offshore significant wave height at NOAA/NDBC offshore buoy 44007 was 1.3 ft, fell from 2.6 ft in the compatible snapshot nearest 24 hours earlier. This offshore buoy reading is not a local surf measurement. The latest barometric pressure at NOAA/NDBC offshore buoy 44007 was 1030.1 mb, rose from 1012.0 mb in the compatible snapshot nearest 24 hours earlier. NWS alert changes: Storm Watch ended; Storm Watch ended; Storm Watch ended; Storm Watch ended.",
     "dashboard_text": "Portland gauge peak: 10.56 ft MLLW (1.44 ft below Minor Flood). Water ran as much as +0.74 ft above predicted tide. Marine: 44007 gusted to 24.6 mph.",
     "observed_peak_ft": 10.56,
     "observed_peak_time": "2026-12-22T13:54:00Z",
@@ -14,10 +14,19 @@
     "marine_changes": [
       {
         "station": "44007",
+        "metric": "wave_height_ft",
+        "current": 1.3,
+        "previous": 2.6,
+        "current_at": "2026-12-23T06:50:00Z",
+        "previous_at": "2026-12-22T04:10:00Z",
+        "text": "The latest offshore significant wave height at NOAA/NDBC offshore buoy 44007 was 1.3 ft, fell from 2.6 ft in the compatible snapshot nearest 24 hours earlier. This offshore buoy reading is not a local surf measurement."
+      },
+      {
+        "station": "44007",
         "metric": "pressure_mb",
         "current": 1030.1,
         "previous": 1012.0,
-        "current_at": "2026-12-23T06:40:00Z",
+        "current_at": "2026-12-23T06:50:00Z",
         "previous_at": "2026-12-22T04:10:00Z",
         "text": "The latest barometric pressure at NOAA/NDBC offshore buoy 44007 was 1030.1 mb, rose from 1012.0 mb in the compatible snapshot nearest 24 hours earlier."
       }
@@ -130,7 +139,7 @@
       "44007": {
         "speed_delta_mph": 0.0,
         "gust_delta_mph": -2.2,
-        "current_direction_deg": 170,
+        "current_direction_deg": 180,
         "previous_direction_deg": 280
       },
       "WEXM1": {
@@ -200,7 +209,7 @@
       {
         "label": "Now",
         "target_hours_ago": 0,
-        "snapshot_at": "2026-12-23T07:21:01Z",
+        "snapshot_at": "2026-12-23T07:31:06Z",
         "peak_ft": 12.66,
         "peak_time": "2026-12-24T15:42:00Z",
         "minor_margin_ft": -0.66,
@@ -318,7 +327,7 @@
       "peak_at": "2026-12-24T15:42:00Z",
       "window_start": null,
       "window_end": null,
-      "hours_until_peak": 32.3,
+      "hours_until_peak": 32.2,
       "basis": "NOAA OFS modeled total-water peak"
     },
     "coastal_impact": {
@@ -578,19 +587,19 @@
           }
         ]
       },
-      "hours_until_peak": 32.1,
+      "hours_until_peak": 32.0,
       "data_coverage": {
-        "available": 3,
+        "available": 4,
         "assessed": 5,
         "total": 5,
         "available_sources": [
           "NOAA forecast water level",
           "NOAA tide predictions",
-          "NWS wind forecast"
+          "NWS wind forecast",
+          "NDBC 44007 wave observation"
         ],
         "missing": [
-          "NWS surf forecast",
-          "NDBC 44007 wave observation"
+          "NWS surf forecast"
         ],
         "unassessed": [],
         "sources": [
@@ -616,8 +625,8 @@
           },
           {
             "name": "NDBC 44007 wave observation",
-            "status": "stale",
-            "message": "The latest reading is older than the freshness window."
+            "status": "available",
+            "message": "Current source data is available."
           }
         ],
         "observations": [
@@ -646,25 +655,25 @@
         },
         {
           "label": "Latest offshore wave observation",
-          "value": "1.3 ft at 11.0 sec dominant period",
+          "value": "1.3 ft at 9.0 sec dominant period",
           "source": "NDBC 44007"
         },
         {
           "label": "Wave energy estimate",
-          "value": "0.8 kW/m estimate",
+          "value": "0.7 kW/m estimate",
           "source": "Estimated from NDBC wave height and dominant period"
         },
         {
           "label": "Latest buoy onshore-wind component",
-          "value": "10 mph",
+          "value": "8 mph",
           "source": "Derived from NDBC 44007"
         }
       ],
       "wave_context": {
         "height_ft": 1.3,
-        "dominant_period_sec": 11.0,
-        "direction_deg": 118.0,
-        "power_proxy_kw_m": 0.8
+        "dominant_period_sec": 9.0,
+        "direction_deg": 142.0,
+        "power_proxy_kw_m": 0.7
       },
       "onshore_reference": {
         "shore_normal_from_deg": 120.0,
@@ -1047,9 +1056,9 @@
     {
       "title": "Coastal Storm",
       "started_at": "2026-12-20T08:45:20Z",
-      "ended_at": "2026-12-23T07:21:01Z",
-      "captured_coverage_hours": 70.6,
-      "duration_hours": 70.6,
+      "ended_at": "2026-12-23T07:31:06Z",
+      "captured_coverage_hours": 70.8,
+      "duration_hours": 70.8,
       "coverage_basis": "This is how much of the event SacoCast captured, not how long the storm itself lasted.",
       "phase": "Approaching",
       "highest_impact": {
@@ -1259,7 +1268,7 @@
   },
   "impact_timeline": [
     {
-      "at": "2026-12-22T07:30:00Z",
+      "at": "2026-12-22T07:40:00Z",
       "type": "wind",
       "title": "Buoy 44007 gust reached 24.6 mph",
       "source": "NOAA/NDBC buoy 44007",
@@ -1596,7 +1605,7 @@
     }
   ],
   "current_snapshot": {
-    "snapshot_at": "2026-12-23T07:21:01Z",
+    "snapshot_at": "2026-12-23T07:31:06Z",
     "snapshot_kind": "realtime",
     "provenance": {
       "forecast": "live_noaa_ofs_capture",
@@ -1614,12 +1623,12 @@
         "forecast": null,
         "predictions": null
       },
-      "latest_observed_ft": 1.46,
-      "latest_observed_at": "2026-12-23T07:12:00Z",
+      "latest_observed_ft": 1.3,
+      "latest_observed_at": "2026-12-23T07:24:00Z",
       "observed_24h_max_ft": 10.56,
       "observed_24h_max_time": "2026-12-22T13:54:00Z",
-      "residual_current_ft": 0.59,
-      "residual_current_at": "2026-12-23T07:12:00Z",
+      "residual_current_ft": 0.7,
+      "residual_current_at": "2026-12-23T07:24:00Z",
       "residual_24h_max_ft": 0.74,
       "residual_24h_max_time": "2026-12-22T23:18:00Z",
       "forecast_peak_24h_ft": 11.73,
@@ -1692,7 +1701,7 @@
     },
     "hazards": {
       "schema_version": 1,
-      "generated_at": "2026-12-23T07:21:01.619889Z",
+      "generated_at": "2026-12-23T07:31:06.382483Z",
       "location": {
         "name": "Saco Bay coastal reference",
         "lat": 43.472,
@@ -1848,7 +1857,7 @@
           "peak_at": "2026-12-24T15:42:00Z",
           "window_start": null,
           "window_end": null,
-          "hours_until_peak": 32.3,
+          "hours_until_peak": 32.2,
           "basis": "NOAA OFS modeled total-water peak"
         },
         "coastal_impact": {
@@ -2108,19 +2117,19 @@
               }
             ]
           },
-          "hours_until_peak": 32.1,
+          "hours_until_peak": 32.0,
           "data_coverage": {
-            "available": 3,
+            "available": 4,
             "assessed": 5,
             "total": 5,
             "available_sources": [
               "NOAA forecast water level",
               "NOAA tide predictions",
-              "NWS wind forecast"
+              "NWS wind forecast",
+              "NDBC 44007 wave observation"
             ],
             "missing": [
-              "NWS surf forecast",
-              "NDBC 44007 wave observation"
+              "NWS surf forecast"
             ],
             "unassessed": [],
             "sources": [
@@ -2146,8 +2155,8 @@
               },
               {
                 "name": "NDBC 44007 wave observation",
-                "status": "stale",
-                "message": "The latest reading is older than the freshness window."
+                "status": "available",
+                "message": "Current source data is available."
               }
             ],
             "observations": [
@@ -2176,25 +2185,25 @@
             },
             {
               "label": "Latest offshore wave observation",
-              "value": "1.3 ft at 11.0 sec dominant period",
+              "value": "1.3 ft at 9.0 sec dominant period",
               "source": "NDBC 44007"
             },
             {
               "label": "Wave energy estimate",
-              "value": "0.8 kW/m estimate",
+              "value": "0.7 kW/m estimate",
               "source": "Estimated from NDBC wave height and dominant period"
             },
             {
               "label": "Latest buoy onshore-wind component",
-              "value": "10 mph",
+              "value": "8 mph",
               "source": "Derived from NDBC 44007"
             }
           ],
           "wave_context": {
             "height_ft": 1.3,
-            "dominant_period_sec": 11.0,
-            "direction_deg": 118.0,
-            "power_proxy_kw_m": 0.8
+            "dominant_period_sec": 9.0,
+            "direction_deg": 142.0,
+            "power_proxy_kw_m": 0.7
           },
           "onshore_reference": {
             "shore_normal_from_deg": 120.0,
@@ -3208,30 +3217,30 @@
     "marine": {
       "stations": {
         "44007": {
-          "observed_at": "2026-12-23T06:40:00Z",
+          "observed_at": "2026-12-23T06:50:00Z",
           "speed_mph": 13.4,
           "gust_mph": 15.7,
-          "direction_deg": 170,
+          "direction_deg": 180,
           "wave_height_ft": 1.3,
           "wave_height_supported": true,
-          "dominant_period_sec": 11.0,
-          "average_period_sec": 4.7,
-          "wave_direction_deg": 118,
+          "dominant_period_sec": 9.0,
+          "average_period_sec": 4.0,
+          "wave_direction_deg": 142,
           "pressure_mb": 1030.1,
           "pressure_tendency_mb": null,
           "water_temp_f": 45.5,
-          "air_temp_f": 41.2,
-          "wave_observed_at": "2026-12-23T06:20:00Z",
+          "air_temp_f": 41.4,
+          "wave_observed_at": "2026-12-23T06:50:00Z",
           "source": "https://www.ndbc.noaa.gov/data/realtime2/44007.txt",
           "max_24h_speed_mph": 20.1,
-          "max_24h_speed_at": "2026-12-22T07:30:00Z",
+          "max_24h_speed_at": "2026-12-22T07:40:00Z",
           "max_24h_gust_mph": 24.6,
-          "max_24h_gust_at": "2026-12-22T07:30:00Z",
+          "max_24h_gust_at": "2026-12-22T07:40:00Z",
           "max_24h_wave_height_ft": 2.6,
           "max_24h_wave_at": "2026-12-22T07:50:00Z"
         },
         "WEXM1": {
-          "observed_at": "2026-12-23T06:00:00Z",
+          "observed_at": "2026-12-23T07:00:00Z",
           "speed_mph": 3.4,
           "gust_mph": null,
           "direction_deg": 320,
@@ -3243,11 +3252,11 @@
           "pressure_mb": null,
           "pressure_tendency_mb": null,
           "water_temp_f": null,
-          "air_temp_f": 29.1,
+          "air_temp_f": 28.8,
           "wave_observed_at": null,
           "source": "https://www.ndbc.noaa.gov/data/realtime2/WEXM1.txt",
           "max_24h_speed_mph": 5.8,
-          "max_24h_speed_at": "2026-12-22T07:30:00Z",
+          "max_24h_speed_at": "2026-12-22T15:30:00Z",
           "max_24h_gust_mph": null,
           "max_24h_gust_at": null,
           "max_24h_wave_height_ft": null,
@@ -3395,7 +3404,7 @@
         "peak_at": "2026-12-24T15:42:00Z",
         "window_start": null,
         "window_end": null,
-        "hours_until_peak": 32.3,
+        "hours_until_peak": 32.2,
         "basis": "NOAA OFS modeled total-water peak"
       },
       "coastal_impact": {
@@ -3655,19 +3664,19 @@
             }
           ]
         },
-        "hours_until_peak": 32.1,
+        "hours_until_peak": 32.0,
         "data_coverage": {
-          "available": 3,
+          "available": 4,
           "assessed": 5,
           "total": 5,
           "available_sources": [
             "NOAA forecast water level",
             "NOAA tide predictions",
-            "NWS wind forecast"
+            "NWS wind forecast",
+            "NDBC 44007 wave observation"
           ],
           "missing": [
-            "NWS surf forecast",
-            "NDBC 44007 wave observation"
+            "NWS surf forecast"
           ],
           "unassessed": [],
           "sources": [
@@ -3693,8 +3702,8 @@
             },
             {
               "name": "NDBC 44007 wave observation",
-              "status": "stale",
-              "message": "The latest reading is older than the freshness window."
+              "status": "available",
+              "message": "Current source data is available."
             }
           ],
           "observations": [
@@ -3723,25 +3732,25 @@
           },
           {
             "label": "Latest offshore wave observation",
-            "value": "1.3 ft at 11.0 sec dominant period",
+            "value": "1.3 ft at 9.0 sec dominant period",
             "source": "NDBC 44007"
           },
           {
             "label": "Wave energy estimate",
-            "value": "0.8 kW/m estimate",
+            "value": "0.7 kW/m estimate",
             "source": "Estimated from NDBC wave height and dominant period"
           },
           {
             "label": "Latest buoy onshore-wind component",
-            "value": "10 mph",
+            "value": "8 mph",
             "source": "Derived from NDBC 44007"
           }
         ],
         "wave_context": {
           "height_ft": 1.3,
-          "dominant_period_sec": 11.0,
-          "direction_deg": 118.0,
-          "power_proxy_kw_m": 0.8
+          "dominant_period_sec": 9.0,
+          "direction_deg": 142.0,
+          "power_proxy_kw_m": 0.7
         },
         "onshore_reference": {
           "shore_normal_from_deg": 120.0,

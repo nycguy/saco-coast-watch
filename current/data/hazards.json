@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T09:31:03.900717Z",
+  "generated_at": "2026-12-23T09:40:57.157691Z",
   "location": {
     "name": "Saco Bay coastal reference",
     "lat": 43.472,
@@ -192,8 +192,8 @@
           },
           {
             "name": "NWS surf forecast",
-            "status": "unavailable",
-            "message": "The source request failed; this input is unavailable."
+            "status": "stale",
+            "message": "The latest reading is older than the freshness window."
           },
           {
             "name": "NWS wind forecast",
@@ -271,12 +271,12 @@
     }
   ],
   "surf": {
-    "available": false,
+    "available": true,
     "zone": "Coastal York",
-    "max_surf_height_ft": null,
-    "rip_current_risk": null,
-    "issued_at": null,
-    "product_id": null,
+    "max_surf_height_ft": 5.0,
+    "rip_current_risk": "Moderate",
+    "issued_at": "2026-10-12T18:41:00+00:00",
+    "product_id": "69d552fe-182d-4bbd-922c-6b8509f542be",
     "source": "https://api.weather.gov/products/types/SRF/locations/GYX/latest"
   },
   "winter": {
@@ -1228,9 +1228,7 @@
       "precip_type": "Dry / Clouds"
     }
   ],
-  "errors": {
-    "nws_surf_zone": "upstream returned HTTP 500"
-  },
+  "errors": {},
   "sources": {
     "nws_point": "https://api.weather.gov/points/43.472,-70.385",
     "nws_hourly": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",

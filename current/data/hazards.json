@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T00:01:18.308028Z",
+  "generated_at": "2026-12-23T00:11:04.657822Z",
   "location": {
     "name": "Saco Bay coastal reference",
     "lat": 43.472,
@@ -11,7 +11,8 @@
       "code": "high_wind",
       "label": "High Wind",
       "basis": [
-        "NWS land-wind guidance or land-wind alert"
+        "NWS land-wind guidance or land-wind alert",
+        "NWS Wind Advisory"
       ],
       "impact_rank": 1
     },
@@ -22,6 +23,15 @@
         "NWS precipitation guidance or excessive-rain product"
       ],
       "impact_rank": 2
+    },
+    {
+      "code": "flooding",
+      "label": "Flooding",
+      "basis": [
+        "Active NWS inland or flash-flood product",
+        "NWS Flood Watch"
+      ],
+      "impact_rank": 1
     }
   ],
   "severity": {
@@ -30,9 +40,9 @@
     "label": "Significant"
   },
   "event_state": {
-    "phase": "Outlook",
+    "phase": "Approaching",
     "show_focus": true,
-    "primary_display": "Heavy Rain",
+    "primary_display": "Flooding",
     "impact": {
       "rank": 2,
       "level": "orange",
@@ -49,7 +59,8 @@
         "code": "high_wind",
         "label": "High Wind",
         "basis": [
-          "NWS land-wind guidance or land-wind alert"
+          "NWS land-wind guidance or land-wind alert",
+          "NWS Wind Advisory"
         ],
         "impact_rank": 1
       },
@@ -60,15 +71,67 @@
           "NWS precipitation guidance or excessive-rain product"
         ],
         "impact_rank": 2
+      },
+      {
+        "code": "flooding",
+        "label": "Flooding",
+        "basis": [
+          "Active NWS inland or flash-flood product",
+          "NWS Flood Watch"
+        ],
+        "impact_rank": 1
       }
     ],
-    "official_alerts": [],
+    "official_alerts": [
+      {
+        "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bf1eefa86864181c8a3d8e5549ba13fd2015bf7c.001.1",
+        "event": "Wind Advisory",
+        "severity": "Moderate",
+        "urgency": "Expected",
+        "certainty": "Likely",
+        "headline": "Wind Advisory issued December 22 at 2:24PM EST until December 25 at 7:00AM EST by NWS Gray ME",
+        "onset": "2026-12-24T10:00:00-05:00",
+        "ends": "2026-12-25T07:00:00-05:00",
+        "expires": "2026-12-23T02:30:00-05:00",
+        "area": "Interior York; Central Interior Cumberland; Androscoggin; Kennebec; Interior Waldo; Coastal York; Coastal Cumberland; Sagadahoc; Lincoln; Knox; Coastal Waldo; Coastal Rockingham",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bf1eefa86864181c8a3d8e5549ba13fd2015bf7c.001.1"
+      },
+      {
+        "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b4ca742f86818eb807599c64ff0ff9bc58c9efe1.001.1",
+        "event": "Flood Watch",
+        "severity": "Severe",
+        "urgency": "Future",
+        "certainty": "Possible",
+        "headline": "Flood Watch issued December 22 at 1:48PM EST until December 25 at 7:00PM EST by NWS Gray ME",
+        "onset": "2026-12-24T07:00:00-05:00",
+        "ends": "2026-12-25T19:00:00-05:00",
+        "expires": "2026-12-23T02:00:00-05:00",
+        "area": "Northern Oxford; Northern Franklin; Central Somerset; Southern Oxford; Southern Franklin; Southern Somerset; Interior York; Central Interior Cumberland; Androscoggin; Kennebec; Interior Waldo; Coastal York; Coastal Cumberland; Sagadahoc; Lincoln; Knox; Coastal Waldo; Interior Cumberland Highlands; Northern Coos; Southern Coos; Northern Grafton; Northern Carroll; Southern Grafton; Southern Carroll; Sullivan; Merrimack; Belknap; Strafford; Cheshire; Eastern Hillsborough; Interior Rockingham; Coastal Rockingham; Western And Central Hillsborough",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b4ca742f86818eb807599c64ff0ff9bc58c9efe1.001.1"
+      },
+      {
+        "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.44f2147dc016eefaac6bf1f3b540e6e072f3635f.001.1",
+        "event": "Storm Watch",
+        "severity": "Severe",
+        "urgency": "Future",
+        "certainty": "Possible",
+        "headline": "Storm Watch issued December 22 at 1:45PM EST until December 25 at 7:00AM EST by NWS Gray ME",
+        "onset": "2026-12-24T13:00:00-05:00",
+        "ends": "2026-12-25T07:00:00-05:00",
+        "expires": "2026-12-23T04:00:00-05:00",
+        "area": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Penobscot Bay; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM; Casco Bay; Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM; Waters from Stonington ME to Port Clyde ME from 25 to 60 NM; Waters from Port Clyde ME to Cape Elizabeth ME from 25 to 60 NM; Waters from Cape Elizabeth ME to Merrimack River MA from 25 to 60 NM",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.44f2147dc016eefaac6bf1f3b540e6e072f3635f.001.1"
+      }
+    ],
     "recent_impacts": [],
     "reasons": [
       "NWS land-wind guidance or land-wind alert",
-      "NWS precipitation guidance or excessive-rain product"
+      "NWS Wind Advisory",
+      "NWS precipitation guidance or excessive-rain product",
+      "Active NWS inland or flash-flood product",
+      "NWS Flood Watch"
     ],
-    "summary": "Heavy Rain is outlook with significant local impact potential.",
+    "summary": "Flooding is approaching with significant local impact potential.",
     "event_timing": null,
     "coastal_impact": {
       "method": "SacoCast combines available official forecasts and observations into a local coastal-impact rating. The rating is not an official NOAA/NWS forecast. Source coverage describes available inputs, not forecast confidence.",
@@ -109,8 +172,8 @@
           },
           {
             "name": "NWS surf forecast",
-            "status": "unavailable",
-            "message": "The source request failed; this input is unavailable."
+            "status": "stale",
+            "message": "The latest reading is older than the freshness window."
           },
           {
             "name": "NWS wind forecast",
@@ -144,15 +207,56 @@
       }
     }
   },
-  "alerts": [],
-  "marine_alerts": [],
+  "alerts": [
+    {
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bf1eefa86864181c8a3d8e5549ba13fd2015bf7c.001.1",
+      "event": "Wind Advisory",
+      "severity": "Moderate",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "headline": "Wind Advisory issued December 22 at 2:24PM EST until December 25 at 7:00AM EST by NWS Gray ME",
+      "onset": "2026-12-24T10:00:00-05:00",
+      "ends": "2026-12-25T07:00:00-05:00",
+      "expires": "2026-12-23T02:30:00-05:00",
+      "area": "Interior York; Central Interior Cumberland; Androscoggin; Kennebec; Interior Waldo; Coastal York; Coastal Cumberland; Sagadahoc; Lincoln; Knox; Coastal Waldo; Coastal Rockingham",
+      "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bf1eefa86864181c8a3d8e5549ba13fd2015bf7c.001.1"
+    },
+    {
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b4ca742f86818eb807599c64ff0ff9bc58c9efe1.001.1",
+      "event": "Flood Watch",
+      "severity": "Severe",
+      "urgency": "Future",
+      "certainty": "Possible",
+      "headline": "Flood Watch issued December 22 at 1:48PM EST until December 25 at 7:00PM EST by NWS Gray ME",
+      "onset": "2026-12-24T07:00:00-05:00",
+      "ends": "2026-12-25T19:00:00-05:00",
+      "expires": "2026-12-23T02:00:00-05:00",
+      "area": "Northern Oxford; Northern Franklin; Central Somerset; Southern Oxford; Southern Franklin; Southern Somerset; Interior York; Central Interior Cumberland; Androscoggin; Kennebec; Interior Waldo; Coastal York; Coastal Cumberland; Sagadahoc; Lincoln; Knox; Coastal Waldo; Interior Cumberland Highlands; Northern Coos; Southern Coos; Northern Grafton; Northern Carroll; Southern Grafton; Southern Carroll; Sullivan; Merrimack; Belknap; Strafford; Cheshire; Eastern Hillsborough; Interior Rockingham; Coastal Rockingham; Western And Central Hillsborough",
+      "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b4ca742f86818eb807599c64ff0ff9bc58c9efe1.001.1"
+    }
+  ],
+  "marine_alerts": [
+    {
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.44f2147dc016eefaac6bf1f3b540e6e072f3635f.001.1",
+      "event": "Storm Watch",
+      "severity": "Severe",
+      "urgency": "Future",
+      "certainty": "Possible",
+      "headline": "Storm Watch issued December 22 at 1:45PM EST until December 25 at 7:00AM EST by NWS Gray ME",
+      "onset": "2026-12-24T13:00:00-05:00",
+      "ends": "2026-12-25T07:00:00-05:00",
+      "expires": "2026-12-23T04:00:00-05:00",
+      "area": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Penobscot Bay; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM; Casco Bay; Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM; Waters from Stonington ME to Port Clyde ME from 25 to 60 NM; Waters from Port Clyde ME to Cape Elizabeth ME from 25 to 60 NM; Waters from Cape Elizabeth ME to Merrimack River MA from 25 to 60 NM",
+      "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.44f2147dc016eefaac6bf1f3b540e6e072f3635f.001.1"
+    }
+  ],
   "surf": {
-    "available": false,
+    "available": true,
     "zone": "Coastal York",
-    "max_surf_height_ft": null,
-    "rip_current_risk": null,
-    "issued_at": null,
-    "product_id": null,
+    "max_surf_height_ft": 5.0,
+    "rip_current_risk": "Moderate",
+    "issued_at": "2026-10-12T18:41:00+00:00",
+    "product_id": "69d552fe-182d-4bbd-922c-6b8509f542be",
     "source": "https://api.weather.gov/products/types/SRF/locations/GYX/latest"
   },
   "winter": {
@@ -1093,11 +1197,7 @@
       "precip_type": "Dry / Clouds"
     }
   ],
-  "errors": {
-    "nws_alerts": "upstream returned HTTP 502",
-    "nws_marine_alerts": "upstream returned HTTP 502",
-    "nws_surf_zone": "upstream returned HTTP 502"
-  },
+  "errors": {},
   "sources": {
     "nws_point": "https://api.weather.gov/points/43.472,-70.385",
     "nws_hourly": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-24T10:21:10Z",
+  "generated_at": "2026-12-24T10:31:04Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "station": "8418150",
   "thresholds_ft_mllw": {
@@ -326699,7 +326699,7 @@
       }
     },
     {
-      "snapshot_at": "2026-12-24T10:21:10Z",
+      "snapshot_at": "2026-12-24T10:31:04Z",
       "snapshot_kind": "realtime",
       "provenance": {
         "forecast": "live_noaa_ofs_capture",
@@ -326717,12 +326717,12 @@
           "forecast": null,
           "predictions": null
         },
-        "latest_observed_ft": 0.92,
-        "latest_observed_at": "2026-12-24T10:12:00Z",
+        "latest_observed_ft": 1.22,
+        "latest_observed_at": "2026-12-24T10:24:00Z",
         "observed_24h_max_ft": 11.69,
         "observed_24h_max_time": "2026-12-23T14:30:00Z",
-        "residual_current_ft": 0.48,
-        "residual_current_at": "2026-12-24T10:12:00Z",
+        "residual_current_ft": 0.49,
+        "residual_current_at": "2026-12-24T10:24:00Z",
         "residual_24h_max_ft": 0.89,
         "residual_24h_max_time": "2026-12-23T11:00:00Z",
         "forecast_peak_24h_ft": 12.72,
@@ -326796,7 +326796,7 @@
       },
       "hazards": {
         "schema_version": 1,
-        "generated_at": "2026-12-24T10:21:10.547205Z",
+        "generated_at": "2026-12-24T10:31:04.954652Z",
         "location": {
           "name": "Saco Bay coastal reference",
           "lat": 43.472,
@@ -326855,7 +326855,7 @@
           "label": "High Impact"
         },
         "event_state": {
-          "phase": "Ongoing",
+          "phase": "Approaching",
           "show_focus": true,
           "primary_display": "Coastal Storm",
           "impact": {
@@ -326965,12 +326965,12 @@
             "NWS precipitation guidance or excessive-rain product",
             "Active NWS inland or flash-flood product"
           ],
-          "summary": "Coastal Storm is ongoing with high impact local impact potential.",
+          "summary": "Coastal Storm is approaching with high impact local impact potential.",
           "event_timing": {
             "peak_at": "2026-12-24T15:36:00Z",
             "window_start": null,
             "window_end": null,
-            "hours_until_peak": 5.2,
+            "hours_until_peak": 5.1,
             "basis": "NOAA OFS modeled total-water peak"
           },
           "coastal_impact": {
@@ -327235,7 +327235,7 @@
                 }
               ]
             },
-            "hours_until_peak": 5.1,
+            "hours_until_peak": 5.0,
             "data_coverage": {
               "available": 4,
               "assessed": 5,
@@ -327263,8 +327263,8 @@
                 },
                 {
                   "name": "NWS surf forecast",
-                  "status": "stale",
-                  "message": "The latest reading is older than the freshness window."
+                  "status": "unavailable",
+                  "message": "The source request failed; this input is unavailable."
                 },
                 {
                   "name": "NWS wind forecast",
@@ -327386,12 +327386,12 @@
           }
         ],
         "surf": {
-          "available": true,
+          "available": false,
           "zone": "Coastal York",
-          "max_surf_height_ft": 5.0,
-          "rip_current_risk": "Moderate",
-          "issued_at": "2026-10-12T18:41:00+00:00",
-          "product_id": "69d552fe-182d-4bbd-922c-6b8509f542be",
+          "max_surf_height_ft": null,
+          "rip_current_risk": null,
+          "issued_at": null,
+          "product_id": null,
           "source": "https://api.weather.gov/products/types/SRF/locations/GYX/latest"
         },
         "winter": {
@@ -327404,8 +327404,8 @@
           "precip_transition_24h": "Rain"
         },
         "rain": {
-          "qpf_24h_in": 2.67,
-          "qpf_72h_in": 3.27
+          "qpf_24h_in": 2.69,
+          "qpf_72h_in": 3.26
         },
         "wind": {
           "max_sustained_24h_mph": 30.0,
@@ -328332,7 +328332,9 @@
             "precip_type": "Dry / Clouds"
           }
         ],
-        "errors": {},
+        "errors": {
+          "nws_surf_zone": "upstream returned HTTP 500"
+        },
         "sources": {
           "nws_point": "https://api.weather.gov/points/43.472,-70.385",
           "nws_hourly": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",
@@ -328346,8 +328348,8 @@
       "marine": {
         "stations": {
           "44007": {
-            "observed_at": "2026-12-24T09:50:00Z",
-            "speed_mph": 26.8,
+            "observed_at": "2026-12-24T10:00:00Z",
+            "speed_mph": 24.6,
             "gust_mph": 31.3,
             "direction_deg": 150,
             "wave_height_ft": 5.9,
@@ -328356,9 +328358,9 @@
             "average_period_sec": 4.7,
             "wave_direction_deg": 153,
             "pressure_mb": 1022.9,
-            "pressure_tendency_mb": null,
+            "pressure_tendency_mb": -1.8,
             "water_temp_f": 46.6,
-            "air_temp_f": 51.1,
+            "air_temp_f": 51.3,
             "wave_observed_at": "2026-12-24T09:50:00Z",
             "source": "https://www.ndbc.noaa.gov/data/realtime2/44007.txt",
             "max_24h_speed_mph": 26.8,
@@ -328419,7 +328421,7 @@
         }
       ],
       "event_state": {
-        "phase": "Ongoing",
+        "phase": "Approaching",
         "show_focus": true,
         "primary_display": "Coastal Storm",
         "impact": {
@@ -328529,12 +328531,12 @@
           "NWS precipitation guidance or excessive-rain product",
           "Active NWS inland or flash-flood product"
         ],
-        "summary": "Coastal Storm is ongoing with high impact local impact potential.",
+        "summary": "Coastal Storm is approaching with high impact local impact potential.",
         "event_timing": {
           "peak_at": "2026-12-24T15:36:00Z",
           "window_start": null,
           "window_end": null,
-          "hours_until_peak": 5.2,
+          "hours_until_peak": 5.1,
           "basis": "NOAA OFS modeled total-water peak"
         },
         "coastal_impact": {
@@ -328799,7 +328801,7 @@
               }
             ]
           },
-          "hours_until_peak": 5.1,
+          "hours_until_peak": 5.0,
           "data_coverage": {
             "available": 4,
             "assessed": 5,
@@ -328827,8 +328829,8 @@
               },
               {
                 "name": "NWS surf forecast",
-                "status": "stale",
-                "message": "The latest reading is older than the freshness window."
+                "status": "unavailable",
+                "message": "The source request failed; this input is unavailable."
               },
               {
                 "name": "NWS wind forecast",

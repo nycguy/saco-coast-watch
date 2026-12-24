@@ -54,7 +54,7 @@ function observationWindMph(measurement){
  if(value===null||value<0)return null;
  if(unit.includes('km_h'))return value*0.621371192237334;
  if(unit.includes('m_s'))return value*2.2369362920544;
- if(unit.includes('kn'))return value*1.150779448;
+ if(/(?:^|:)kn(?:$|-)/.test(unit))return value*1.150779448;
  if(unit.includes('mi_h'))return value;
  return null; // Unknown units must not be silently interpreted as m/s.
 }

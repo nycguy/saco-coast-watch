@@ -60,3 +60,19 @@ test('forecast rejects malformed periods and converts Celsius without inventing 
  assert.equal(p.wind,20);
  assert.equal(p.gust,null);
 });
+
+test('final weather display rejects stale, malformed and out-of-range values',()=>{
+ const display=call('weatherObservationDisplay');
+ const t=fixedNow-30*60000;
+ assert.equal(display({t:fixedNow-2*3600000-1,wind:24}).fresh,false);
+ assert.equal(display({t:fixedNow+11*60000,wind:24}).fresh,false);
+ assert.equal(display({t,wind:87,gust:128,temp:40,humidity:60,direction:160}).wind,87);
+ const bad=display({t,wind:Infinity,gust:-1,temp:999,humidity:101,direction:361});
+ assert.equal(bad.fresh,false);
+ assert.equal(bad.wind,null);
+ const zero=display({t,wind:0,gust:0,temp:0,humidity:0,direction:0});
+ assert.equal(zero.fresh,true);
+ assert.equal(zero.wind,0);
+ assert.equal(zero.gust,0);
+ assert.equal(zero.temp,0);
+});

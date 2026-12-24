@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-24T21:31:02Z",
+  "generated_at": "2026-12-24T21:34:36Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "past_24h": {
     "text": "Over the past 24 hours, the Portland gauge reached 12.37 ft MLLW around Thu, Dec 24 at 10:36 AM ET, 0.37 ft above the 12.0 ft Minor Flood threshold. Marine observations: 44007 gusted to 51.4 mph; WEXM1 reached 15.0 mph sustained. Portland water reached +1.24 ft above the predicted astronomical tide around Thu, Dec 24 at 4:24 PM ET. The latest sustained wind at NOAA/NDBC offshore buoy 44007 was 35.8 mph, rose from 15.7 mph in the compatible snapshot nearest 24 hours earlier. The latest wind gust at NOAA/NDBC offshore buoy 44007 was 44.7 mph, rose from 20.1 mph in the compatible snapshot nearest 24 hours earlier. The latest offshore significant wave height at NOAA/NDBC offshore buoy 44007 was 11.8 ft, rose from 3.3 ft in the compatible snapshot nearest 24 hours earlier. This offshore buoy reading is not a local surf measurement. The latest dominant wave period at NOAA/NDBC offshore buoy 44007 was 8.0 seconds, rose from 5.0 seconds in the compatible snapshot nearest 24 hours earlier. The latest barometric pressure at NOAA/NDBC offshore buoy 44007 was 1010.3 mb, fell from 1028.7 mb in the compatible snapshot nearest 24 hours earlier. The latest sustained wind at NOAA/NDBC Wells station WEXM1 was 13.9 mph, rose from 4.7 mph in the compatible snapshot nearest 24 hours earlier. Local reporting noted: Biddeford safeguards memorial ahead of Christmas storm - newscentermaine.com.",
@@ -206,7 +206,7 @@
       {
         "label": "Now",
         "target_hours_ago": 0,
-        "snapshot_at": "2026-12-24T21:31:02Z",
+        "snapshot_at": "2026-12-24T21:34:36Z",
         "peak_ft": 11.97,
         "peak_time": "2026-12-25T16:18:00Z",
         "minor_margin_ft": 0.03,
@@ -359,7 +359,7 @@
       "peak_at": "2026-12-25T16:18:00Z",
       "window_start": null,
       "window_end": null,
-      "hours_until_peak": 18.8,
+      "hours_until_peak": 18.7,
       "basis": "NOAA OFS modeled total-water peak"
     },
     "coastal_impact": {
@@ -652,8 +652,8 @@
           },
           {
             "name": "NWS surf forecast",
-            "status": "unavailable",
-            "message": "The source request failed; this input is unavailable."
+            "status": "stale",
+            "message": "The latest reading is older than the freshness window."
           },
           {
             "name": "NWS wind forecast",
@@ -1144,13 +1144,23 @@
       "to_impact": "High Impact",
       "from_display": "Coastal Storm",
       "to_display": "Marine Hazard"
+    },
+    {
+      "at": "2026-12-24T21:30:22Z",
+      "type": "event_state_transition",
+      "from_phase": "Ongoing",
+      "to_phase": "Ongoing",
+      "from_impact": "High Impact",
+      "to_impact": "High Impact",
+      "from_display": "Coastal Storm",
+      "to_display": "Marine Hazard"
     }
   ],
   "event_history": [
     {
       "title": "Coastal Storm",
       "started_at": "2026-12-20T08:45:20Z",
-      "ended_at": "2026-12-24T21:31:02Z",
+      "ended_at": "2026-12-24T21:34:36Z",
       "captured_coverage_hours": 108.8,
       "duration_hours": 108.8,
       "coverage_basis": "This is how much of the event SacoCast captured, not how long the storm itself lasted.",
@@ -1598,7 +1608,7 @@
   "local_pulse": {
     "summary": "3 weather/coastal public reports retained in the past 7 days (3 news/other public, 0 community). Source check: Public community search temporarily unavailable. An empty scan is not proof that no local impacts occurred. Community reports are labeled anecdotal. Public Facebook coverage is not assumed comprehensive because indexing and access are inconsistent.",
     "dashboard_summary": "3 weather/coastal public reports found; community posts are anecdotal. A source feed is temporarily unavailable.",
-    "updated_at": "2026-12-24T21:15:21Z",
+    "updated_at": "2026-12-24T21:30:22Z",
     "items": [
       {
         "type": "news",
@@ -1692,7 +1702,7 @@
     }
   ],
   "current_snapshot": {
-    "snapshot_at": "2026-12-24T21:31:02Z",
+    "snapshot_at": "2026-12-24T21:34:36Z",
     "snapshot_kind": "realtime",
     "provenance": {
       "forecast": "live_noaa_ofs_capture",
@@ -1789,7 +1799,7 @@
     },
     "hazards": {
       "schema_version": 1,
-      "generated_at": "2026-12-24T21:31:02.416023Z",
+      "generated_at": "2026-12-24T21:34:36.286839Z",
       "location": {
         "name": "Saco Bay coastal reference",
         "lat": 43.472,
@@ -1981,7 +1991,7 @@
           "peak_at": "2026-12-25T16:18:00Z",
           "window_start": null,
           "window_end": null,
-          "hours_until_peak": 18.8,
+          "hours_until_peak": 18.7,
           "basis": "NOAA OFS modeled total-water peak"
         },
         "coastal_impact": {
@@ -2274,8 +2284,8 @@
               },
               {
                 "name": "NWS surf forecast",
-                "status": "unavailable",
-                "message": "The source request failed; this input is unavailable."
+                "status": "stale",
+                "message": "The latest reading is older than the freshness window."
               },
               {
                 "name": "NWS wind forecast",
@@ -2384,12 +2394,12 @@
         }
       ],
       "surf": {
-        "available": false,
+        "available": true,
         "zone": "Coastal York",
-        "max_surf_height_ft": null,
-        "rip_current_risk": null,
-        "issued_at": null,
-        "product_id": null,
+        "max_surf_height_ft": 5.0,
+        "rip_current_risk": "Moderate",
+        "issued_at": "2026-10-12T18:41:00+00:00",
+        "product_id": "69d552fe-182d-4bbd-922c-6b8509f542be",
         "source": "https://api.weather.gov/products/types/SRF/locations/GYX/latest"
       },
       "winter": {
@@ -2402,8 +2412,8 @@
         "precip_transition_24h": "Rain to Snow"
       },
       "rain": {
-        "qpf_24h_in": 2.39,
-        "qpf_72h_in": 2.4
+        "qpf_24h_in": 2.38,
+        "qpf_72h_in": 2.39
       },
       "wind": {
         "max_sustained_24h_mph": 30.0,
@@ -3330,9 +3340,7 @@
           "precip_type": "Dry / Clouds"
         }
       ],
-      "errors": {
-        "nws_surf_zone": "upstream returned HTTP 500"
-      },
+      "errors": {},
       "sources": {
         "nws_point": "https://api.weather.gov/points/43.472,-70.385",
         "nws_hourly": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",
@@ -3568,7 +3576,7 @@
         "peak_at": "2026-12-25T16:18:00Z",
         "window_start": null,
         "window_end": null,
-        "hours_until_peak": 18.8,
+        "hours_until_peak": 18.7,
         "basis": "NOAA OFS modeled total-water peak"
       },
       "coastal_impact": {
@@ -3861,8 +3869,8 @@
             },
             {
               "name": "NWS surf forecast",
-              "status": "unavailable",
-              "message": "The source request failed; this input is unavailable."
+              "status": "stale",
+              "message": "The latest reading is older than the freshness window."
             },
             {
               "name": "NWS wind forecast",

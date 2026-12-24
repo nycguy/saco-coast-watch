@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-24T21:31:02Z",
+  "generated_at": "2026-12-24T21:34:36Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "station": "8418150",
   "thresholds_ft_mllw": {
@@ -328701,7 +328701,7 @@
       }
     },
     {
-      "snapshot_at": "2026-12-24T21:31:02Z",
+      "snapshot_at": "2026-12-24T21:34:36Z",
       "snapshot_kind": "realtime",
       "provenance": {
         "forecast": "live_noaa_ofs_capture",
@@ -328798,7 +328798,7 @@
       },
       "hazards": {
         "schema_version": 1,
-        "generated_at": "2026-12-24T21:31:02.416023Z",
+        "generated_at": "2026-12-24T21:34:36.286839Z",
         "location": {
           "name": "Saco Bay coastal reference",
           "lat": 43.472,
@@ -328990,7 +328990,7 @@
             "peak_at": "2026-12-25T16:18:00Z",
             "window_start": null,
             "window_end": null,
-            "hours_until_peak": 18.8,
+            "hours_until_peak": 18.7,
             "basis": "NOAA OFS modeled total-water peak"
           },
           "coastal_impact": {
@@ -329283,8 +329283,8 @@
                 },
                 {
                   "name": "NWS surf forecast",
-                  "status": "unavailable",
-                  "message": "The source request failed; this input is unavailable."
+                  "status": "stale",
+                  "message": "The latest reading is older than the freshness window."
                 },
                 {
                   "name": "NWS wind forecast",
@@ -329393,12 +329393,12 @@
           }
         ],
         "surf": {
-          "available": false,
+          "available": true,
           "zone": "Coastal York",
-          "max_surf_height_ft": null,
-          "rip_current_risk": null,
-          "issued_at": null,
-          "product_id": null,
+          "max_surf_height_ft": 5.0,
+          "rip_current_risk": "Moderate",
+          "issued_at": "2026-10-12T18:41:00+00:00",
+          "product_id": "69d552fe-182d-4bbd-922c-6b8509f542be",
           "source": "https://api.weather.gov/products/types/SRF/locations/GYX/latest"
         },
         "winter": {
@@ -329411,8 +329411,8 @@
           "precip_transition_24h": "Rain to Snow"
         },
         "rain": {
-          "qpf_24h_in": 2.39,
-          "qpf_72h_in": 2.4
+          "qpf_24h_in": 2.38,
+          "qpf_72h_in": 2.39
         },
         "wind": {
           "max_sustained_24h_mph": 30.0,
@@ -330339,9 +330339,7 @@
             "precip_type": "Dry / Clouds"
           }
         ],
-        "errors": {
-          "nws_surf_zone": "upstream returned HTTP 500"
-        },
+        "errors": {},
         "sources": {
           "nws_point": "https://api.weather.gov/points/43.472,-70.385",
           "nws_hourly": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",
@@ -330577,7 +330575,7 @@
           "peak_at": "2026-12-25T16:18:00Z",
           "window_start": null,
           "window_end": null,
-          "hours_until_peak": 18.8,
+          "hours_until_peak": 18.7,
           "basis": "NOAA OFS modeled total-water peak"
         },
         "coastal_impact": {
@@ -330870,8 +330868,8 @@
               },
               {
                 "name": "NWS surf forecast",
-                "status": "unavailable",
-                "message": "The source request failed; this input is unavailable."
+                "status": "stale",
+                "message": "The latest reading is older than the freshness window."
               },
               {
                 "name": "NWS wind forecast",
@@ -330993,7 +330991,7 @@
       "snapshot_count": 22,
       "max_observed_ft": 12.37,
       "max_forecast_peak_ft": 12.76,
-      "max_gust_mph": 47.0
+      "max_gust_mph": 44.7
     }
   ],
   "alert_events": [
@@ -331779,6 +331777,16 @@
       "to_impact": "High Impact",
       "from_display": "Coastal Storm",
       "to_display": "Marine Hazard"
+    },
+    {
+      "at": "2026-12-24T21:30:22Z",
+      "type": "event_state_transition",
+      "from_phase": "Ongoing",
+      "to_phase": "Ongoing",
+      "from_impact": "High Impact",
+      "to_impact": "High Impact",
+      "from_display": "Coastal Storm",
+      "to_display": "Marine Hazard"
     }
   ],
   "local_events": [
@@ -331839,7 +331847,7 @@
     }
   ],
   "source_health": {
-    "checked_at": "2026-12-24T21:15:21Z",
+    "checked_at": "2026-12-24T21:30:22Z",
     "feeds": [
       {
         "name": "Local news search",

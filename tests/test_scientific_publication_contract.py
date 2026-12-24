@@ -18,8 +18,8 @@ hazards = load("fetch_hazards")
 
 class ScientificPublicationContract(unittest.TestCase):
     def test_ndbc_source_to_published_units(self):
-        raw = ("#YY MM DD hh mm WDIR WSPD GST WVHT DPD APD MWD PRES PTDY ATMP WTMP\\n"
-               "2026 12 24 20 10 150 14.0 20.0 3.5 8 6 136 1011.5 0.0 11.7 8.7\\n")
+        raw = ("#YY MM DD hh mm WDIR WSPD GST WVHT DPD APD MWD PRES PTDY ATMP WTMP\n"
+               "2026 12 24 20 10 150 14.0 20.0 3.5 8 6 136 1011.5 0.0 11.7 8.7\n")
         result = wind.parse(raw, "44007")
         # The pipeline must preserve source time, wind direction and physical units.
         station = result[0] if isinstance(result, tuple) else result

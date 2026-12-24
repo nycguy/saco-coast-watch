@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-24T20:52:49Z",
+  "generated_at": "2026-12-24T20:56:45Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "station": "8418150",
   "thresholds_ft_mllw": {
@@ -920201,7 +920201,7 @@
       }
     },
     {
-      "snapshot_at": "2026-12-24T20:52:49Z",
+      "snapshot_at": "2026-12-24T20:56:45Z",
       "snapshot_kind": "realtime",
       "provenance": {
         "forecast": "live_noaa_ofs_capture",
@@ -920219,14 +920219,14 @@
           "forecast": null,
           "predictions": null
         },
-        "latest_observed_ft": 0.76,
-        "latest_observed_at": "2026-12-24T20:42:00Z",
+        "latest_observed_ft": 0.63,
+        "latest_observed_at": "2026-12-24T20:48:00Z",
         "observed_24h_max_ft": 12.37,
         "observed_24h_max_time": "2026-12-24T15:36:00Z",
-        "residual_current_ft": 1.14,
-        "residual_current_at": "2026-12-24T20:42:00Z",
-        "residual_24h_max_ft": 1.14,
-        "residual_24h_max_time": "2026-12-24T20:42:00Z",
+        "residual_current_ft": 1.19,
+        "residual_current_at": "2026-12-24T20:48:00Z",
+        "residual_24h_max_ft": 1.19,
+        "residual_24h_max_time": "2026-12-24T20:48:00Z",
         "forecast_peak_24h_ft": 12.05,
         "forecast_peak_24h_time": "2026-12-25T16:30:00Z",
         "forecast_peak_72h_ft": 12.05,
@@ -920297,7 +920297,7 @@
       },
       "hazards": {
         "schema_version": 1,
-        "generated_at": "2026-12-24T20:52:49.499207Z",
+        "generated_at": "2026-12-24T20:56:45.729470Z",
         "location": {
           "name": "Saco Bay coastal reference",
           "lat": 43.472,
@@ -920485,8 +920485,8 @@
             {
               "code": "residual",
               "label": "Portland water-level residual",
-              "at": "2026-12-24T20:42:00Z",
-              "value": 1.14,
+              "at": "2026-12-24T20:48:00Z",
+              "value": 1.19,
               "unit": "ft",
               "impact_rank": 1
             }
@@ -920794,8 +920794,8 @@
                 },
                 {
                   "name": "NWS surf forecast",
-                  "status": "stale",
-                  "message": "The latest reading is older than the freshness window."
+                  "status": "unavailable",
+                  "message": "The source request failed; this input is unavailable."
                 },
                 {
                   "name": "NWS wind forecast",
@@ -920904,12 +920904,12 @@
           }
         ],
         "surf": {
-          "available": true,
+          "available": false,
           "zone": "Coastal York",
-          "max_surf_height_ft": 5.0,
-          "rip_current_risk": "Moderate",
-          "issued_at": "2026-10-12T18:41:00+00:00",
-          "product_id": "69d552fe-182d-4bbd-922c-6b8509f542be",
+          "max_surf_height_ft": null,
+          "rip_current_risk": null,
+          "issued_at": null,
+          "product_id": null,
           "source": "https://api.weather.gov/products/types/SRF/locations/GYX/latest"
         },
         "winter": {
@@ -920922,8 +920922,8 @@
           "precip_transition_24h": "Rain"
         },
         "rain": {
-          "qpf_24h_in": 2.48,
-          "qpf_72h_in": 2.48
+          "qpf_24h_in": 2.47,
+          "qpf_72h_in": 2.47
         },
         "wind": {
           "max_sustained_24h_mph": 30.0,
@@ -921850,7 +921850,9 @@
             "precip_type": "Dry / Clouds"
           }
         ],
-        "errors": {},
+        "errors": {
+          "nws_surf_zone": "upstream returned HTTP 500"
+        },
         "sources": {
           "nws_point": "https://api.weather.gov/points/43.472,-70.385",
           "nws_hourly": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",
@@ -922074,8 +922076,8 @@
           {
             "code": "residual",
             "label": "Portland water-level residual",
-            "at": "2026-12-24T20:42:00Z",
-            "value": 1.14,
+            "at": "2026-12-24T20:48:00Z",
+            "value": 1.19,
             "unit": "ft",
             "impact_rank": 1
           }
@@ -922383,8 +922385,8 @@
               },
               {
                 "name": "NWS surf forecast",
-                "status": "stale",
-                "message": "The latest reading is older than the freshness window."
+                "status": "unavailable",
+                "message": "The source request failed; this input is unavailable."
               },
               {
                 "name": "NWS wind forecast",
@@ -927525,7 +927527,7 @@
     }
   ],
   "source_health": {
-    "checked_at": "2026-12-24T20:52:49Z",
+    "checked_at": "2026-12-24T20:56:45Z",
     "feeds": [
       {
         "name": "Local news search",

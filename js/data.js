@@ -47,13 +47,24 @@ function health(id,ok,label){$(id).textContent=label|| (ok?'Connected':'Unavaila
 
 function metricNumber(id,n,unit,decimals=0){$(id).innerHTML=(Number.isFinite(n)?Number(n).toFixed(decimals):'--')+'<em> '+unit+'</em>';}
 function validMeasurement(measurement){const value=measurement?.value;return typeof value==='number'&&Number.isFinite(value)?value:null;}
+// NWS station observations carry explicit units. Most wind readings are km/h,
+// not m/s; multiplying km/h by the m/s factor inflated KPWM by 3.6x.
+function observationWindMph(measurement){
+ const value=validMeasurement(measurement),unit=String(measurement?.unitCode||'');
+ if(value===null||value<0)return null;
+ if(unit.includes('km_h'))return value*0.621371192237334;
+ if(unit.includes('m_s-1'))return value*2.2369362920544;
+ if(unit.includes('kn'))return value*1.150779448;
+ if(unit.includes('mi_h'))return value;
+ return null; // Unknown units must not be silently interpreted as m/s.
+}
 function observationFromNWS(data,station){
  const p=data?.properties||{},rawTime=Date.parse(p.timestamp||'');
  if(!Number.isFinite(rawTime)||now()-rawTime>2*3600000||rawTime>now()+10*60000)throw new Error('Station observation is missing, future-dated, or older than 2 hours');
  const wind=validMeasurement(p.windSpeed),gust=validMeasurement(p.windGust),temp=validMeasurement(p.temperature);
  const humidityRaw=validMeasurement(p.relativeHumidity),humidity=humidityRaw!==null&&humidityRaw>=0&&humidityRaw<=100?humidityRaw:null;
  if(wind===null&&gust===null&&temp===null&&humidity===null)throw new Error('Station did not provide valid wind, air temperature, gust, or relative humidity');
- return {station,t:rawTime,wind:wind===null?null:wind*2.236936,gust:gust===null?null:gust*2.236936,temp:temp===null?null:temp*9/5+32,humidity,direction:validMeasurement(p.windDirection)};
+ return {station,t:rawTime,wind:wind===null?null:observationWindMph(p.windSpeed),gust:gust===null?null:observationWindMph(p.windGust),temp:temp===null?null:temp*9/5+32,humidity,direction:validMeasurement(p.windDirection)};
 }
 function weatherObservationDisplay(observation,at=now(),maxAgeMs=2*3600000){
  const t=Number(observation?.t),age=at-t,base={fresh:false,age:null,wind:null,gust:null,temp:null,humidity:null,direction:null};

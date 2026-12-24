@@ -208,7 +208,7 @@ def parse_speed(value):
             return speed * 0.621371
         if "m_s" in unit:
             return speed * 2.236936
-        if "kn" in unit:
+        if re.search(r"(?:^|:)kn(?:$|-)", unit):
             return speed * 1.150779448
         if "mi_h" in unit:
             return speed

@@ -53,7 +53,7 @@ function observationWindMph(measurement){
  const value=validMeasurement(measurement),unit=String(measurement?.unitCode||'');
  if(value===null||value<0)return null;
  if(unit.includes('km_h'))return value*0.621371192237334;
- if(unit.includes('m_s-1'))return value*2.2369362920544;
+ if(unit.includes('m_s'))return value*2.2369362920544;
  if(unit.includes('kn'))return value*1.150779448;
  if(unit.includes('mi_h'))return value;
  return null; // Unknown units must not be silently interpreted as m/s.
@@ -87,7 +87,7 @@ function usableWeatherForecast(rows,at=now(),hours=72,sourceAt=at,maxSourceAgeMs
 }
 function hasUsefulWeatherContent({marine=false,observation=false,forecast=false}={}){return Boolean(marine||observation||forecast);}
 function parseWindSpeed(text){
- if(typeof text==='object'&&text!==null){const v=validMeasurement(text);return v===null?null:(String(text.unitCode||'').includes('km_h')?v*.621371:String(text.unitCode||'').includes('m_s-1')?v*2.236936:v);}
+ if(typeof text==='object'&&text!==null)return observationWindMph(text);
  const m=String(text||'').match(/(\d+(?:\.\d+)?)(?:\s*(?:to|-|–)\s*(\d+(?:\.\d+)?))?/i);
  return m?Number(m[2]??m[1]):null; // upper end for a forecast range, not a gust
 }
@@ -96,5 +96,5 @@ function forecastPeriod(p){
  const begin=Date.parse(p.startTime||''),end=Date.parse(p.endTime||'');
  if(!Number.isFinite(begin)||!Number.isFinite(end)||end<=begin)return null;
  const rawTemp=numericValue(p.temperature),temp=rawTemp===null?null:(p.temperatureUnit==='C'?rawTemp*9/5+32:rawTemp);
- const pop=numericValue(p.probabilityOfPrecipitation?.value);return {t:begin,end,wind:parseWindSpeed(p.windSpeed),gust:typeof p.windGust?.value==='number'&&Number.isFinite(p.windGust.value)?(String(p.windGust.unitCode||'').includes('km_h')?p.windGust.value*.621371:String(p.windGust.unitCode||'').includes('m_s')?p.windGust.value*2.236936:p.windGust.value):null,dir:String(p.windDirection||'—'),temp,pop,summary:String(p.shortForecast||'')};
+ const pop=numericValue(p.probabilityOfPrecipitation?.value);return {t:begin,end,wind:parseWindSpeed(p.windSpeed),gust:observationWindMph(p.windGust),dir:String(p.windDirection||'—'),temp,pop,summary:String(p.shortForecast||'')};
 }

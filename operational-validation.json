@@ -516057,21 +516057,70 @@
           }
         }
       }
+    },
+    {
+      "checked_at": "2026-12-25T16:40:44Z",
+      "trigger": "repository_dispatch",
+      "workflow_run_id": "51816104348",
+      "status": "unavailable",
+      "manifest": {
+        "publication_id": null,
+        "published_at": null,
+        "age_minutes": null
+      },
+      "datasets": {},
+      "source_health": {},
+      "violations": [
+        "HTTPError: HTTP Error 503: Backend.max_conn reached"
+      ],
+      "recovery_event": null,
+      "check_interval_minutes": 9.99,
+      "publication_interval_minutes": null,
+      "external_source_limitations": {},
+      "integrity_verified": false,
+      "protocol": "authoritative-ref-v2",
+      "services": {
+        "application": {
+          "available": true,
+          "release_available": true
+        },
+        "worker": {
+          "available": true,
+          "configuration_ready": true,
+          "cron": {
+            "available": true,
+            "channels": {
+              "email": {
+                "status": "healthy",
+                "lastCompletedAt": "2026-12-25T16:40:36.000Z"
+              },
+              "threshold_push": {
+                "status": "healthy",
+                "lastCompletedAt": "2026-12-25T16:40:37.000Z"
+              },
+              "event_push": {
+                "status": "healthy",
+                "lastCompletedAt": "2026-12-25T16:40:36.000Z"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "assessment": {
     "status": "review_required",
     "started_at": "2026-12-10T02:00:52Z",
-    "elapsed_hours": 374.5,
+    "elapsed_hours": 374.66,
     "slot_basis": "utc_cron_targets_v2",
     "initial_partial_window_samples": 3,
-    "expected_10_minute_opportunities": 2247,
+    "expected_10_minute_opportunities": 2248,
     "verified_healthy_slots": 2239,
-    "missing_or_unhealthy_slots": 8,
-    "observed_delivery_success_fraction": 0.9964396973742768,
+    "missing_or_unhealthy_slots": 9,
+    "observed_delivery_success_fraction": 0.9959964412811388,
     "longest_observed_publication_interval_minutes": 32.35,
-    "consecutive_failed_samples": 0,
-    "failed_samples": 9,
+    "consecutive_failed_samples": 1,
+    "failed_samples": 10,
     "automatic_acceptance": false,
     "limitations": [
       "User-device LKG usage is local only; no subscriber telemetry collected.",
@@ -516144,23 +516193,30 @@
     "slot_basis": "utc_cron_targets_v2",
     "initial_partial_window_runs": 0,
     "conclusions": {
-      "queued": 1,
+      "in_progress": 1,
       "success": 976,
       "failure": 12,
       "cancelled": 11
     },
     "events": {
-      "repository_dispatch": 948,
-      "schedule": 30,
+      "repository_dispatch": 949,
+      "schedule": 29,
       "push": 22
     },
     "observed_slots": 949,
     "successful_run_slots": 937,
     "runs": [
       {
+        "id": 51816104428,
+        "created_at": "2026-12-25T16:40:37Z",
+        "conclusion": "in_progress",
+        "event": "repository_dispatch",
+        "head_sha": "d5a55a59ab7872b186f785ace5118bce7c876465"
+      },
+      {
         "id": 51814864667,
         "created_at": "2026-12-25T16:30:38Z",
-        "conclusion": "queued",
+        "conclusion": "success",
         "event": "repository_dispatch",
         "head_sha": "d5a55a59ab7872b186f785ace5118bce7c876465"
       },
@@ -523148,13 +523204,6 @@
         "created_at": "2026-12-19T02:40:37Z",
         "conclusion": "success",
         "event": "repository_dispatch",
-        "head_sha": "11cc6e8dd9fed2aee27cb59988388113ed7c9b6a"
-      },
-      {
-        "id": 50432892673,
-        "created_at": "2026-12-19T02:39:10Z",
-        "conclusion": "success",
-        "event": "schedule",
         "head_sha": "11cc6e8dd9fed2aee27cb59988388113ed7c9b6a"
       }
     ],

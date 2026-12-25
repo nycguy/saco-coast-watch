@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-25T08:11:03Z",
+  "generated_at": "2026-12-25T08:20:59Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "station": "8418150",
   "thresholds_ft_mllw": {
@@ -331971,7 +331971,7 @@
       }
     },
     {
-      "snapshot_at": "2026-12-25T08:11:03Z",
+      "snapshot_at": "2026-12-25T08:20:59Z",
       "snapshot_kind": "realtime",
       "provenance": {
         "forecast": "live_noaa_ofs_capture",
@@ -331989,12 +331989,12 @@
           "forecast": null,
           "predictions": null
         },
-        "latest_observed_ft": 3.78,
-        "latest_observed_at": "2026-12-25T08:00:00Z",
+        "latest_observed_ft": 3.3,
+        "latest_observed_at": "2026-12-25T08:12:00Z",
         "observed_24h_max_ft": 12.37,
         "observed_24h_max_time": "2026-12-24T15:36:00Z",
-        "residual_current_ft": 1.19,
-        "residual_current_at": "2026-12-25T08:00:00Z",
+        "residual_current_ft": 1.2,
+        "residual_current_at": "2026-12-25T08:12:00Z",
         "residual_24h_max_ft": 1.67,
         "residual_24h_max_time": "2026-12-25T06:06:00Z",
         "forecast_peak_24h_ft": 12.03,
@@ -332068,7 +332068,7 @@
       },
       "hazards": {
         "schema_version": 1,
-        "generated_at": "2026-12-25T08:11:03.400241Z",
+        "generated_at": "2026-12-25T08:20:59.346836Z",
         "location": {
           "name": "Saco Bay coastal reference",
           "lat": 43.472,
@@ -332260,7 +332260,7 @@
             "peak_at": "2026-12-25T16:30:00Z",
             "window_start": null,
             "window_end": null,
-            "hours_until_peak": 8.3,
+            "hours_until_peak": 8.2,
             "basis": "NOAA OFS modeled total-water peak"
           },
           "coastal_impact": {
@@ -332520,19 +332520,19 @@
                 }
               ]
             },
-            "hours_until_peak": 8.2,
+            "hours_until_peak": 8.1,
             "data_coverage": {
-              "available": 4,
+              "available": 3,
               "assessed": 5,
               "total": 5,
               "available_sources": [
                 "NOAA forecast water level",
                 "NOAA tide predictions",
-                "NWS wind forecast",
-                "NDBC 44007 wave observation"
+                "NWS wind forecast"
               ],
               "missing": [
-                "NWS surf forecast"
+                "NWS surf forecast",
+                "NDBC 44007 wave observation"
               ],
               "unassessed": [],
               "sources": [
@@ -332558,8 +332558,8 @@
                 },
                 {
                   "name": "NDBC 44007 wave observation",
-                  "status": "available",
-                  "message": "Current source data is available."
+                  "status": "stale",
+                  "message": "The latest reading is older than the freshness window."
                 }
               ],
               "observations": [
@@ -332676,8 +332676,8 @@
           "precip_transition_24h": "Rain"
         },
         "rain": {
-          "qpf_24h_in": 0.71,
-          "qpf_72h_in": 0.87
+          "qpf_24h_in": 0.69,
+          "qpf_72h_in": 0.86
         },
         "wind": {
           "max_sustained_24h_mph": 15.0,
@@ -333620,7 +333620,7 @@
       "marine": {
         "stations": {
           "44007": {
-            "observed_at": "2026-12-25T07:30:00Z",
+            "observed_at": "2026-12-25T07:40:00Z",
             "speed_mph": 29.1,
             "gust_mph": 38.0,
             "direction_deg": 170,
@@ -333629,10 +333629,10 @@
             "dominant_period_sec": 11.0,
             "average_period_sec": 7.6,
             "wave_direction_deg": 154,
-            "pressure_mb": 996.2,
+            "pressure_mb": 995.9,
             "pressure_tendency_mb": null,
             "water_temp_f": null,
-            "air_temp_f": 53.6,
+            "air_temp_f": 53.8,
             "wave_observed_at": "2026-12-25T07:20:00Z",
             "source": "https://www.ndbc.noaa.gov/data/realtime2/44007.txt",
             "max_24h_speed_mph": 42.5,
@@ -333842,7 +333842,7 @@
           "peak_at": "2026-12-25T16:30:00Z",
           "window_start": null,
           "window_end": null,
-          "hours_until_peak": 8.3,
+          "hours_until_peak": 8.2,
           "basis": "NOAA OFS modeled total-water peak"
         },
         "coastal_impact": {
@@ -334102,19 +334102,19 @@
               }
             ]
           },
-          "hours_until_peak": 8.2,
+          "hours_until_peak": 8.1,
           "data_coverage": {
-            "available": 4,
+            "available": 3,
             "assessed": 5,
             "total": 5,
             "available_sources": [
               "NOAA forecast water level",
               "NOAA tide predictions",
-              "NWS wind forecast",
-              "NDBC 44007 wave observation"
+              "NWS wind forecast"
             ],
             "missing": [
-              "NWS surf forecast"
+              "NWS surf forecast",
+              "NDBC 44007 wave observation"
             ],
             "unassessed": [],
             "sources": [
@@ -334140,8 +334140,8 @@
               },
               {
                 "name": "NDBC 44007 wave observation",
-                "status": "available",
-                "message": "Current source data is available."
+                "status": "stale",
+                "message": "The latest reading is older than the freshness window."
               }
             ],
             "observations": [
@@ -334476,16 +334476,6 @@
     }
   ],
   "event_events": [
-    {
-      "at": "2026-12-18T08:15:27Z",
-      "type": "event_state_transition",
-      "from_phase": "Recent",
-      "to_phase": "Routine",
-      "from_impact": "Routine",
-      "to_impact": "Routine",
-      "from_display": "Routine Coastal Conditions",
-      "to_display": "Routine Coastal Conditions"
-    },
     {
       "at": "2026-12-18T08:30:26Z",
       "type": "event_state_transition",
@@ -335125,7 +335115,7 @@
     }
   ],
   "source_health": {
-    "checked_at": "2026-12-25T08:00:20Z",
+    "checked_at": "2026-12-25T08:15:19Z",
     "feeds": [
       {
         "name": "Local news search",

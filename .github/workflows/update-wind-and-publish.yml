@@ -103,6 +103,8 @@ jobs:
           cp -R eastcast dist/eastcast
           mkdir -p dist/eastcast/data
           python3 scripts/fetch_eastcast.py --output dist/eastcast/data/snapshot.json
+      - name: Audit independent KPWM and Portland NOAA observations
+        run: python3 scripts/audit_nws_noaa.py
       - name: Independently reconcile NDBC source units and timestamps
         run: python3 scripts/reconcile_ndbc_publication.py dist/data/wind.json
       - name: Build independently delivered data manifest

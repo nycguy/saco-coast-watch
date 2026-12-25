@@ -76,3 +76,18 @@ test('final weather display rejects stale, malformed and out-of-range values',()
  assert.equal(zero.gust,0);
  assert.equal(zero.temp,0);
 });
+
+test('station temperature respects explicit Celsius, Fahrenheit and Kelvin units',()=>{
+ const convert=call('observationTemperatureF');
+ assert.equal(convert({value:0,unitCode:'wmoUnit:degC'}),32);
+ assert.equal(convert({value:50,unitCode:'wmoUnit:degF'}),50);
+ assert.ok(Math.abs(convert({value:273.15,unitCode:'wmoUnit:K'})-32)<0.00001);
+ for(const unit of ['', 'unknown', 'wmoUnit:km_h-1'])assert.equal(convert({value:20,unitCode:unit}),null);
+ assert.equal(convert({value:null,unitCode:'wmoUnit:degC'}),null);
+ const parse=call('observationFromNWS');
+ const obs=reading('2026-12-24T19:00:00Z');
+ obs.properties.temperature={value:50,unitCode:'wmoUnit:degF'};
+ assert.equal(parse(obs,'KPWM').temp,50);
+ obs.properties.temperature={value:20,unitCode:'unknown'};
+ assert.equal(parse(obs,'KPWM').temp,null);
+});

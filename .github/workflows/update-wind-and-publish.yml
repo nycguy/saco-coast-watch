@@ -103,6 +103,8 @@ jobs:
           cp -R eastcast dist/eastcast
           mkdir -p dist/eastcast/data
           python3 scripts/fetch_eastcast.py --output dist/eastcast/data/snapshot.json
+      - name: Independently reconcile NDBC source units and timestamps
+        run: python3 scripts/reconcile_ndbc_publication.py dist/data/wind.json
       - name: Build independently delivered data manifest
         run: python3 scripts/build_data_manifest.py --data-root dist --output dist/data/manifest.json --history-root .history-store
       - name: Summarize source freshness and validate durable history health

@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-25T16:01:04Z",
+  "generated_at": "2026-12-25T16:10:59Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "past_24h": {
-    "text": "Over the past 24 hours, the Portland gauge reached 12.21 ft MLLW around Thu, Dec 24 at 11:06 AM ET, 0.21 ft above the 12.0 ft Minor Flood threshold. Marine observations: 44007 gusted to 58.2 mph; WEXM1 reached 16.1 mph sustained. Portland water reached +1.67 ft above the predicted astronomical tide around Fri, Dec 25 at 1:06 AM ET. The latest sustained wind at NOAA/NDBC offshore buoy 44007 was 11.2 mph, fell from 29.1 mph in the compatible snapshot nearest 24 hours earlier. The latest wind gust at NOAA/NDBC offshore buoy 44007 was 17.9 mph, fell from 35.8 mph in the compatible snapshot nearest 24 hours earlier. The latest offshore significant wave height at NOAA/NDBC offshore buoy 44007 was 11.5 ft, rose from 8.5 ft in the compatible snapshot nearest 24 hours earlier. This offshore buoy reading is not a local surf measurement. The latest barometric pressure at NOAA/NDBC offshore buoy 44007 was 996.9 mb, fell from 1019.3 mb in the compatible snapshot nearest 24 hours earlier. NWS alert changes: Gale Warning issued; Storm Warning ended. Local reporting noted: Memorial to man shot by ICE in Biddeford removed due to impending storm - WMTW.",
-    "dashboard_text": "Portland gauge peak: 12.21 ft MLLW (0.21 ft above Minor Flood). Water ran as much as +1.67 ft above predicted tide. Marine: 44007 gusted to 58.2 mph.",
-    "observed_peak_ft": 12.21,
-    "observed_peak_time": "2026-12-24T16:06:00Z",
+    "text": "Over the past 24 hours, the Portland gauge reached 12.11 ft MLLW around Thu, Dec 24 at 11:12 AM ET, 0.11 ft above the 12.0 ft Minor Flood threshold. Marine observations: 44007 gusted to 58.2 mph; WEXM1 reached 16.1 mph sustained. Portland water reached +1.67 ft above the predicted astronomical tide around Fri, Dec 25 at 1:06 AM ET. The latest sustained wind at NOAA/NDBC offshore buoy 44007 was 11.2 mph, fell from 29.1 mph in the compatible snapshot nearest 24 hours earlier. The latest wind gust at NOAA/NDBC offshore buoy 44007 was 17.9 mph, fell from 35.8 mph in the compatible snapshot nearest 24 hours earlier. The latest offshore significant wave height at NOAA/NDBC offshore buoy 44007 was 11.5 ft, rose from 8.5 ft in the compatible snapshot nearest 24 hours earlier. This offshore buoy reading is not a local surf measurement. The latest barometric pressure at NOAA/NDBC offshore buoy 44007 was 996.9 mb, fell from 1019.3 mb in the compatible snapshot nearest 24 hours earlier. NWS alert changes: Gale Warning issued; Storm Warning ended. Local reporting noted: Memorial to man shot by ICE in Biddeford removed due to impending storm - WMTW.",
+    "dashboard_text": "Portland gauge peak: 12.11 ft MLLW (0.11 ft above Minor Flood). Water ran as much as +1.67 ft above predicted tide. Marine: 44007 gusted to 58.2 mph.",
+    "observed_peak_ft": 12.11,
+    "observed_peak_time": "2026-12-24T16:12:00Z",
     "strongest_marine": [
       "44007 gusted to 58.2 mph",
       "WEXM1 reached 16.1 mph sustained"
@@ -183,7 +183,7 @@
       {
         "label": "Now",
         "target_hours_ago": 0,
-        "snapshot_at": "2026-12-25T16:01:04Z",
+        "snapshot_at": "2026-12-25T16:10:59Z",
         "peak_ft": 11.83,
         "peak_time": "2026-12-25T16:30:00Z",
         "minor_margin_ft": 0.17,
@@ -195,7 +195,7 @@
   "event_state": {
     "phase": "Ongoing",
     "show_focus": true,
-    "primary_display": "Marine Hazard",
+    "primary_display": "Coastal Storm",
     "impact": {
       "rank": 2,
       "level": "orange",
@@ -223,6 +223,14 @@
         "basis": [
           "Active NWS inland or flash-flood product",
           "NWS Flood Watch"
+        ],
+        "impact_rank": 1
+      },
+      {
+        "code": "coastal_flood",
+        "label": "Coastal Flood",
+        "basis": [
+          "Portland observed or NOAA forecast water reaches Minor Flood"
         ],
         "impact_rank": 1
       }
@@ -262,8 +270,8 @@
       {
         "code": "coastal_flood",
         "label": "Portland observed high water",
-        "at": "2026-12-24T16:06:00Z",
-        "value": 12.21,
+        "at": "2026-12-24T16:12:00Z",
+        "value": 12.11,
         "unit": "ft MLLW",
         "impact_rank": 1
       },
@@ -296,14 +304,15 @@
       "NWS marine warning for coastal waters",
       "NWS Gale Warning",
       "Active NWS inland or flash-flood product",
-      "NWS Flood Watch"
+      "NWS Flood Watch",
+      "Portland observed or NOAA forecast water reaches Minor Flood"
     ],
-    "summary": "Marine Hazard is ongoing with significant local impact potential.",
+    "summary": "Coastal Storm is ongoing with significant local impact potential.",
     "event_timing": {
       "peak_at": "2026-12-25T16:30:00Z",
       "window_start": null,
       "window_end": null,
-      "hours_until_peak": 0.5,
+      "hours_until_peak": 0.3,
       "basis": "NOAA OFS modeled total-water peak"
     },
     "coastal_impact": {
@@ -568,7 +577,7 @@
           }
         ]
       },
-      "hours_until_peak": 0.4,
+      "hours_until_peak": 0.2,
       "data_coverage": {
         "available": 4,
         "assessed": 5,
@@ -596,8 +605,8 @@
           },
           {
             "name": "NWS surf forecast",
-            "status": "stale",
-            "message": "The latest reading is older than the freshness window."
+            "status": "unavailable",
+            "message": "The source request failed; this input is unavailable."
           },
           {
             "name": "NWS wind forecast",
@@ -679,7 +688,7 @@
   ],
   "event_briefing": {
     "active": true,
-    "title": "Marine Hazard Briefing",
+    "title": "Coastal Storm Briefing",
     "modes": [
       {
         "code": "marine_hazard",
@@ -698,6 +707,14 @@
           "NWS Flood Watch"
         ],
         "impact_rank": 1
+      },
+      {
+        "code": "coastal_flood",
+        "label": "Coastal Flood",
+        "basis": [
+          "Portland observed or NOAA forecast water reaches Minor Flood"
+        ],
+        "impact_rank": 1
       }
     ],
     "severity": {
@@ -706,7 +723,7 @@
       "label": "Significant"
     },
     "phase": "Ongoing",
-    "summary": "Marine Hazard: Significant · Ongoing. Active NWS products: Gale Warning.",
+    "summary": "Coastal Storm: Significant · Ongoing. Active NWS products: Gale Warning.",
     "change_text": "Compared with forecast guidance captured around 24 hours earlier, NWS 72-hour snowfall guidance increased by 0.1 in, from 0.0 to 0.1 in; NWS 72-hour precipitation guidance decreased by 2.6 in, from 3.1 to 0.5 in. Compared with coastal conditions around 24 hours ago, SacoCast's local impact rating moved from High Impact to Significant.",
     "next24_text": "NWS grid precipitation guidance totals 0.1 in in the next 24 hours.",
     "next72_text": "NWS grid precipitation guidance totals 0.5 in in the next 72 hours."
@@ -1037,9 +1054,9 @@
     {
       "title": "Coastal Storm",
       "started_at": "2026-12-20T08:45:20Z",
-      "ended_at": "2026-12-25T16:01:04Z",
-      "captured_coverage_hours": 127.3,
-      "duration_hours": 127.3,
+      "ended_at": "2026-12-25T16:10:59Z",
+      "captured_coverage_hours": 127.4,
+      "duration_hours": 127.4,
       "coverage_basis": "This is how much of the event SacoCast captured, not how long the storm itself lasted.",
       "phase": "Ongoing",
       "highest_impact": {
@@ -1240,9 +1257,9 @@
   },
   "impact_timeline": [
     {
-      "at": "2026-12-24T16:06:00Z",
+      "at": "2026-12-24T16:12:00Z",
       "type": "water",
-      "title": "Portland observed water level reached 12.21 ft MLLW",
+      "title": "Portland observed water level reached 12.11 ft MLLW",
       "source": "NOAA CO-OPS station 8418150",
       "source_type": "official_observation",
       "url": null,
@@ -1460,7 +1477,7 @@
   "local_pulse": {
     "summary": "3 weather/coastal public reports retained in the past 7 days (3 news/other public, 0 community). Source check: Public community search temporarily unavailable. An empty scan is not proof that no local impacts occurred. Community reports are labeled anecdotal. Public Facebook coverage is not assumed comprehensive because indexing and access are inconsistent.",
     "dashboard_summary": "3 weather/coastal public reports found; community posts are anecdotal. A source feed is temporarily unavailable.",
-    "updated_at": "2026-12-25T15:45:21Z",
+    "updated_at": "2026-12-25T16:00:21Z",
     "items": [
       {
         "type": "news",
@@ -1541,7 +1558,7 @@
     }
   ],
   "current_snapshot": {
-    "snapshot_at": "2026-12-25T16:01:04Z",
+    "snapshot_at": "2026-12-25T16:10:59Z",
     "snapshot_kind": "realtime",
     "provenance": {
       "forecast": "live_noaa_ofs_capture",
@@ -1559,12 +1576,12 @@
         "forecast": null,
         "predictions": null
       },
-      "latest_observed_ft": 11.92,
-      "latest_observed_at": "2026-12-25T15:54:00Z",
-      "observed_24h_max_ft": 12.21,
-      "observed_24h_max_time": "2026-12-24T16:06:00Z",
-      "residual_current_ft": 0.5,
-      "residual_current_at": "2026-12-25T15:54:00Z",
+      "latest_observed_ft": 12.04,
+      "latest_observed_at": "2026-12-25T16:00:00Z",
+      "observed_24h_max_ft": 12.11,
+      "observed_24h_max_time": "2026-12-24T16:12:00Z",
+      "residual_current_ft": 0.57,
+      "residual_current_at": "2026-12-25T16:00:00Z",
       "residual_24h_max_ft": 1.67,
       "residual_24h_max_time": "2026-12-25T06:06:00Z",
       "forecast_peak_24h_ft": 11.83,
@@ -1638,7 +1655,7 @@
     },
     "hazards": {
       "schema_version": 1,
-      "generated_at": "2026-12-25T16:01:04.068429Z",
+      "generated_at": "2026-12-25T16:10:59.381468Z",
       "location": {
         "name": "Saco Bay coastal reference",
         "lat": 43.472,
@@ -1662,6 +1679,14 @@
             "NWS Flood Watch"
           ],
           "impact_rank": 1
+        },
+        {
+          "code": "coastal_flood",
+          "label": "Coastal Flood",
+          "basis": [
+            "Portland observed or NOAA forecast water reaches Minor Flood"
+          ],
+          "impact_rank": 1
         }
       ],
       "severity": {
@@ -1672,7 +1697,7 @@
       "event_state": {
         "phase": "Ongoing",
         "show_focus": true,
-        "primary_display": "Marine Hazard",
+        "primary_display": "Coastal Storm",
         "impact": {
           "rank": 2,
           "level": "orange",
@@ -1700,6 +1725,14 @@
             "basis": [
               "Active NWS inland or flash-flood product",
               "NWS Flood Watch"
+            ],
+            "impact_rank": 1
+          },
+          {
+            "code": "coastal_flood",
+            "label": "Coastal Flood",
+            "basis": [
+              "Portland observed or NOAA forecast water reaches Minor Flood"
             ],
             "impact_rank": 1
           }
@@ -1739,8 +1772,8 @@
           {
             "code": "coastal_flood",
             "label": "Portland observed high water",
-            "at": "2026-12-24T16:06:00Z",
-            "value": 12.21,
+            "at": "2026-12-24T16:12:00Z",
+            "value": 12.11,
             "unit": "ft MLLW",
             "impact_rank": 1
           },
@@ -1773,14 +1806,15 @@
           "NWS marine warning for coastal waters",
           "NWS Gale Warning",
           "Active NWS inland or flash-flood product",
-          "NWS Flood Watch"
+          "NWS Flood Watch",
+          "Portland observed or NOAA forecast water reaches Minor Flood"
         ],
-        "summary": "Marine Hazard is ongoing with significant local impact potential.",
+        "summary": "Coastal Storm is ongoing with significant local impact potential.",
         "event_timing": {
           "peak_at": "2026-12-25T16:30:00Z",
           "window_start": null,
           "window_end": null,
-          "hours_until_peak": 0.5,
+          "hours_until_peak": 0.3,
           "basis": "NOAA OFS modeled total-water peak"
         },
         "coastal_impact": {
@@ -2045,7 +2079,7 @@
               }
             ]
           },
-          "hours_until_peak": 0.4,
+          "hours_until_peak": 0.2,
           "data_coverage": {
             "available": 4,
             "assessed": 5,
@@ -2073,8 +2107,8 @@
               },
               {
                 "name": "NWS surf forecast",
-                "status": "stale",
-                "message": "The latest reading is older than the freshness window."
+                "status": "unavailable",
+                "message": "The source request failed; this input is unavailable."
               },
               {
                 "name": "NWS wind forecast",
@@ -2170,12 +2204,12 @@
         }
       ],
       "surf": {
-        "available": true,
+        "available": false,
         "zone": "Coastal York",
-        "max_surf_height_ft": 5.0,
-        "rip_current_risk": "Moderate",
-        "issued_at": "2026-10-12T18:41:00+00:00",
-        "product_id": "69d552fe-182d-4bbd-922c-6b8509f542be",
+        "max_surf_height_ft": null,
+        "rip_current_risk": null,
+        "issued_at": null,
+        "product_id": null,
         "source": "https://api.weather.gov/products/types/SRF/locations/GYX/latest"
       },
       "winter": {
@@ -2188,8 +2222,8 @@
         "precip_transition_24h": "Rain"
       },
       "rain": {
-        "qpf_24h_in": 0.1,
-        "qpf_72h_in": 0.5
+        "qpf_24h_in": 0.09,
+        "qpf_72h_in": 0.49
       },
       "wind": {
         "max_sustained_24h_mph": 15.0,
@@ -3116,7 +3150,9 @@
           "precip_type": "Rain"
         }
       ],
-      "errors": {},
+      "errors": {
+        "nws_surf_zone": "upstream returned HTTP 500"
+      },
       "sources": {
         "nws_point": "https://api.weather.gov/points/43.472,-70.385",
         "nws_hourly": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",
@@ -3198,7 +3234,7 @@
     "event_state": {
       "phase": "Ongoing",
       "show_focus": true,
-      "primary_display": "Marine Hazard",
+      "primary_display": "Coastal Storm",
       "impact": {
         "rank": 2,
         "level": "orange",
@@ -3226,6 +3262,14 @@
           "basis": [
             "Active NWS inland or flash-flood product",
             "NWS Flood Watch"
+          ],
+          "impact_rank": 1
+        },
+        {
+          "code": "coastal_flood",
+          "label": "Coastal Flood",
+          "basis": [
+            "Portland observed or NOAA forecast water reaches Minor Flood"
           ],
           "impact_rank": 1
         }
@@ -3265,8 +3309,8 @@
         {
           "code": "coastal_flood",
           "label": "Portland observed high water",
-          "at": "2026-12-24T16:06:00Z",
-          "value": 12.21,
+          "at": "2026-12-24T16:12:00Z",
+          "value": 12.11,
           "unit": "ft MLLW",
           "impact_rank": 1
         },
@@ -3299,14 +3343,15 @@
         "NWS marine warning for coastal waters",
         "NWS Gale Warning",
         "Active NWS inland or flash-flood product",
-        "NWS Flood Watch"
+        "NWS Flood Watch",
+        "Portland observed or NOAA forecast water reaches Minor Flood"
       ],
-      "summary": "Marine Hazard is ongoing with significant local impact potential.",
+      "summary": "Coastal Storm is ongoing with significant local impact potential.",
       "event_timing": {
         "peak_at": "2026-12-25T16:30:00Z",
         "window_start": null,
         "window_end": null,
-        "hours_until_peak": 0.5,
+        "hours_until_peak": 0.3,
         "basis": "NOAA OFS modeled total-water peak"
       },
       "coastal_impact": {
@@ -3571,7 +3616,7 @@
             }
           ]
         },
-        "hours_until_peak": 0.4,
+        "hours_until_peak": 0.2,
         "data_coverage": {
           "available": 4,
           "assessed": 5,
@@ -3599,8 +3644,8 @@
             },
             {
               "name": "NWS surf forecast",
-              "status": "stale",
-              "message": "The latest reading is older than the freshness window."
+              "status": "unavailable",
+              "message": "The source request failed; this input is unavailable."
             },
             {
               "name": "NWS wind forecast",

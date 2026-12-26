@@ -30,6 +30,11 @@ test('normal supported board keeps source roles and fixed windows',()=>{
   assert.equal(board.forecast24.peak.v,11.2);
   assert.equal(board.forecast72.peak.v,11.7);
   assert.equal(board.comparison24.delta,1.1);
+  assert.equal(board.evaluation_at,AT);
+  assert.equal(board.provenance.forecast_windows.next24.start_exclusive,AT);
+  assert.equal(board.provenance.forecast_windows.next24.end_inclusive,AT+24*3600000);
+  assert.equal(board.provenance.fixed_baseline_at,Date.parse('2026-03-07T12:10:00Z'));
+  assert.equal(board.provenance.quality.find(row=>row.key==='model').status,'available');
   assert.match(board.drivers.find(row=>row.label==='Astronomical tide at the observation').role,/astronomical/);
   assert.match(board.notes.join(' '),/Camp Ellis/);
 });

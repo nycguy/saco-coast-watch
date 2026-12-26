@@ -69,6 +69,10 @@ def main():
             page.wait_for_function("document.querySelector('#signalBoardState').textContent==='SUPPORTED'",timeout=5000)
             page.locator('.signal-board-evidence summary').click()
             assert page.locator('#signalBoardNotes').is_visible()
+            assert page.locator('#signalBoardQuality li').count()==6
+            assert page.locator('#signalBoardProvenance li').count()==4
+            assert 'Evaluation anchor' in page.locator('#signalBoardProvenance').inner_text()
+            assert 'Next 24h window' in page.locator('#signalBoardProvenance').inner_text()
             path=OUT/f'signal-board-{width}.png'
             page.screenshot(path=str(path),full_page=True,animations='disabled')
             print(f'PASS Signal Board browser viewport {width}px -> {path}',flush=True)

@@ -171,6 +171,25 @@ function signalDrivers(input,current,forecast24,forecast72){
   if(Array.isArray(modes))for(const mode of modes.slice(0,3))if(mode?.label)drivers.push({label:String(mode.label),detail:'Official hazard guidance',role:SIGNAL_BOARD_ROLES.forecast});
   return drivers;
 }
+function signalProvenance(at,current,comparison,forecast24,forecast72,quality){
+  return{
+    evaluation_at:at,
+    observation_at:current.at,
+    fixed_baseline_at:comparison.previousAt??null,
+    forecast_windows:{
+      next24:{start_exclusive:at,end_inclusive:at+24*SIGNAL_HOUR},
+      next72:{start_exclusive:at,end_inclusive:at+72*SIGNAL_HOUR}
+    },
+    quality:[
+      {key:'observation',label:'Portland gauge observation',role:SIGNAL_BOARD_ROLES.observation,status:quality.observation,at:current.at},
+      {key:'tide',label:'Astronomical tide prediction',role:SIGNAL_BOARD_ROLES.tide,status:quality.tide,at:current.at},
+      {key:'model',label:'Operational model guidance',role:SIGNAL_BOARD_ROLES.model,status:quality.model,at:null},
+      {key:'briefing',label:'Published briefing snapshot',role:SIGNAL_BOARD_ROLES.history,status:quality.briefing,at:null},
+      {key:'comparison',label:'Fixed 24-hour comparison',role:SIGNAL_BOARD_ROLES.history,status:quality.comparison,at:comparison.previousAt},
+      {key:'alerts',label:'Official NWS alerts',role:SIGNAL_BOARD_ROLES.alert,status:quality.alerts,at:null}
+    ]
+  };
+}
 function buildSignalBoard(input={},at=Date.now()){
   const briefing=input.briefing&&typeof input.briefing==='object'?input.briefing:{};
   const lastKnownGood=input.lastKnownGood?.briefing&&typeof input.lastKnownGood.briefing==='object'?input.lastKnownGood.briefing:(input.lastKnownGood&&typeof input.lastKnownGood==='object'?input.lastKnownGood:{});
@@ -227,7 +246,9 @@ function buildSignalBoard(input={},at=Date.now()){
     alerts,drivers:signalDrivers({briefing:sourceBriefing,tide:input.tide},current,forecast24,forecast72),
     source_roles:[SIGNAL_BOARD_ROLES.observation,SIGNAL_BOARD_ROLES.tide,SIGNAL_BOARD_ROLES.model,SIGNAL_BOARD_ROLES.forecast,SIGNAL_BOARD_ROLES.alert,SIGNAL_BOARD_ROLES.history,SIGNAL_BOARD_ROLES.anecdotal],
     notes:['Portland thresholds are Minor 12.0 ft, Moderate 13.0 ft, Major 14.0 ft MLLW.','Camp Ellis RR9 retains its source-native total-water meaning; it is not converted into a Portland threshold or a local impact rule.','Public/anecdotal reports are context only and never determine the status.','Local property, road, closure, routing, splashover and overwash claims are outside this candidate.',...(lkg?['Data delivery is using browser/session last-known-good data; treat freshness and source availability as degraded.']:[])],
-    quality:{observation:observationQuality,tide:tideQuality,model:modelQuality,briefing:input.briefingError?'unavailable':snapshotFreshness.status},
+    evaluation_at:at,
+    quality:{observation:observationQuality,tide:tideQuality,model:modelQuality,briefing:input.briefingError?'unavailable':snapshotFreshness.status,comparison:comparison.status,alerts:alerts.status},
+    provenance:signalProvenance(at,current,comparison,forecast24,forecast72,{observation:observationQuality,tide:tideQuality,model:modelQuality,briefing:input.briefingError?'unavailable':snapshotFreshness.status,comparison:comparison.status,alerts:alerts.status}),
     freshness:{briefing:snapshotFreshness,observation:signalFreshness(current.at,at,45*60000)},
     contradictions
   };
@@ -242,7 +263,7 @@ function renderSignalBoard(){
   const root=typeof $==='function'?$('signalBoard'):null;if(!root||typeof buildSignalBoard!=='function')return null;
   const at=Date.now(),board=buildSignalBoard(signalBoardInputFromState(at),at);
   root.dataset.state=board.state.toLowerCase().replace(/\s+/g,'-');
-  const stateNode=$('signalBoardState'),conclusion=$('signalBoardConclusion'),comparison=$('signalBoardComparison'),current=$('signalBoardCurrent'),next24=$('signalBoardNext24'),next72=$('signalBoardNext72'),alerts=$('signalBoardAlerts'),drivers=$('signalBoardDrivers'),sources=$('signalBoardSources'),notes=$('signalBoardNotes'),updated=$('signalBoardUpdated');
+  const stateNode=$('signalBoardState'),conclusion=$('signalBoardConclusion'),comparison=$('signalBoardComparison'),current=$('signalBoardCurrent'),next24=$('signalBoardNext24'),next72=$('signalBoardNext72'),alerts=$('signalBoardAlerts'),drivers=$('signalBoardDrivers'),sources=$('signalBoardSources'),notes=$('signalBoardNotes'),quality=$('signalBoardQuality'),provenance=$('signalBoardProvenance'),updated=$('signalBoardUpdated');
   if(stateNode){stateNode.textContent=board.display_state;stateNode.className='signal-board-state signal-board-state--'+board.state.toLowerCase().replace(/\s+/g,'-');}
   if(conclusion)conclusion.textContent=board.conclusion;
   if(current)current.textContent=board.current.label+' · '+signalStatusLabel(board.current.status);
@@ -253,6 +274,8 @@ function renderSignalBoard(){
   if(drivers){drivers.replaceChildren();for(const driver of board.drivers){const item=document.createElement('li');item.innerHTML='<strong></strong><span></span><small></small>';item.querySelector('strong').textContent=driver.label;item.querySelector('span').textContent=driver.detail;item.querySelector('small').textContent=driver.role;drivers.append(item);}}
   if(sources){sources.replaceChildren();for(const role of board.source_roles){const item=document.createElement('li');item.textContent=role;sources.append(item);}}
   if(notes){notes.replaceChildren();for(const note of board.notes){const item=document.createElement('li');item.textContent=note;notes.append(item);}}
+  if(quality){quality.replaceChildren();for(const row of board.provenance.quality){const item=document.createElement('li');item.textContent=row.label+' · '+signalStatusLabel(row.status)+(row.at?' · '+signalTimeLabel(row.at):'');quality.append(item);}}
+  if(provenance){provenance.replaceChildren();const rows=[['Evaluation anchor',signalTimeLabel(board.evaluation_at)],['Next 24h window',signalTimeLabel(board.provenance.forecast_windows.next24.start_exclusive)+' < t ≤ '+signalTimeLabel(board.provenance.forecast_windows.next24.end_inclusive)],['Next 72h window',signalTimeLabel(board.provenance.forecast_windows.next72.start_exclusive)+' < t ≤ '+signalTimeLabel(board.provenance.forecast_windows.next72.end_inclusive)],['Fixed baseline',board.provenance.fixed_baseline_at?signalTimeLabel(board.provenance.fixed_baseline_at):'Unavailable']];for(const [label,value] of rows){const item=document.createElement('li');item.textContent=label+' · '+value;provenance.append(item);}}
   if(updated)updated.textContent='Fixed windows · evaluated '+signalTimeLabel(at);
   return board;
 }

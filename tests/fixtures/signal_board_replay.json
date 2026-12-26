@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "base": {
+    "briefing": {
+      "generated_at": "2026-03-08T11:55:00Z",
+      "current_snapshot": {
+        "snapshot_at": "2026-03-08T11:55:00Z",
+        "water": {
+          "latest_observed_ft": 10.5,
+          "latest_observed_at": "2026-03-08T11:55:00Z"
+        }
+      },
+      "forecast_change_24h": {
+        "comparison": {
+          "baseline_at": "2026-03-07T12:10:00Z",
+          "previous_peak_ft": 10.1,
+          "current_peak_ft": 11.2,
+          "current_snapshot_at": "2026-03-08T11:55:00Z"
+        }
+      }
+    },
+    "observations": [
+      {"t": "2026-03-08T11:58:00Z", "v": 10.5}
+    ],
+    "forecast": [
+      {"t": "2026-03-08T12:00:00Z", "v": 10.2},
+      {"t": "2026-03-08T13:00:00Z", "v": 11.2},
+      {"t": "2026-03-09T12:00:00Z", "v": 11.9},
+      {"t": "2026-03-11T12:00:00Z", "v": 12.9}
+    ],
+    "tide": [
+      {"t": "2026-03-08T11:55:00Z", "v": 9.9}
+    ],
+    "alerts": [],
+    "alertsFetched": true
+  },
+  "scenarios": [
+    {
+      "id": "supported-baseline",
+      "description": "All required official source roles are fresh and consistent.",
+      "at": "2026-03-08T12:00:00Z",
+      "expect": {"state": "SUPPORTED", "currentStatus": "available", "comparisonStatus": "available", "forecast24Status": "available", "forecast72Status": "available", "alertsStatus": "available", "modelQuality": "available", "currentBand": "below_minor"}
+    },
+    {
+      "id": "stale-observation",
+      "description": "Gauge observation is older than the 45-minute freshness limit.",
+      "at": "2026-03-08T12:00:00Z",
+      "input": {"observations": [{"t": "2026-03-08T09:00:00Z", "v": 9.8}]},
+      "expect": {"state": "LIMITED DATA", "currentStatus": "stale", "currentQuality": "available"}
+    },
+    {
+      "id": "malformed-observation",
+      "description": "Malformed observation data is visible and cannot become an all-clear.",
+      "at": "2026-03-08T12:00:00Z",
+      "input": {"observations": [{"t": "not-a-time", "v": "   "}]},
+      "expect": {"state": "LIMITED DATA", "currentStatus": "malformed", "currentQuality": "malformed"}
+    },
+    {
+      "id": "future-only-observation",
+      "description": "A future-only observation is rejected from current conditions.",
+      "at": "2026-03-08T12:00:00Z",
+      "input": {"observations": [{"t": "2026-03-08T13:00:00Z", "v": 14}]},
+      "expect": {"state": "LIMITED DATA", "currentStatus": "future", "currentQuality": "future"}
+    },
+    {
+      "id": "empty-model",
+      "description": "An empty model feed is missing, not supported.",
+      "at": "2026-03-08T12:00:00Z",
+      "input": {"forecast": []},
+      "expect": {"state": "LIMITED DATA", "modelQuality": "missing", "forecast24Status": "missing", "forecast72Status": "missing"}
+    },
+    {
+      "id": "model-transport-failure",
+      "description": "Model transport failure makes forecast cards unavailable.",
+      "at": "2026-03-08T12:00:00Z",
+      "input": {"forecast": [], "modelError": "HTTP 503"},
+      "expect": {"state": "LIMITED DATA", "modelQuality": "unavailable", "forecast24Status": "unavailable", "forecast72Status": "unavailable"}
+    },
+    {
+      "id": "contradictory-model",
+      "description": "Conflicting model values at one timestamp produce mixed evidence.",
+      "at": "2026-03-08T12:00:00Z",
+      "input": {"forecast": [{"t": "2026-03-08T13:00:00Z", "v": 11.2}, {"t": "2026-03-08T13:00:00Z", "v": 12.0}]},
+      "expect": {"state": "MIXED EVIDENCE", "modelQuality": "available", "contradictionsAtLeast": 1}
+    },
+    {
+      "id": "alerts-pending",
+      "description": "An empty alert array before fetch completion is missing.",
+      "at": "2026-03-08T12:00:00Z",
+      "input": {"alerts": [], "alertsFetched": false},
+      "expect": {"state": "LIMITED DATA", "alertsStatus": "missing"}
+    },
+    {
+      "id": "partial-lkg",
+      "description": "Complete last-known-good briefing content is used but remains degraded.",
+      "at": "2026-03-08T12:00:00Z",
+      "input": {
+        "briefing": {"generated_at": "2026-03-08T11:59:00Z", "current_snapshot": null},
+        "lastKnownGood": {
+          "generated_at": "2026-03-08T11:50:00Z",
+          "current_snapshot": {"snapshot_at": "2026-03-08T11:50:00Z", "water": {"latest_observed_ft": 10.4, "latest_observed_at": "2026-03-08T11:50:00Z"}},
+          "forecast_change_24h": {"comparison": {"baseline_at": "2026-03-07T12:10:00Z", "previous_peak_ft": 10.1, "current_peak_ft": 11.2, "current_snapshot_at": "2026-03-08T11:50:00Z"}}
+        },
+        "deliveryMode": "browser-last-known-good"
+      },
+      "expect": {"state": "LIMITED DATA", "comparisonStatus": "available", "briefingQuality": "available"}
+    },
+    {
+      "id": "stale-snapshot-wrapper",
+      "description": "A fresh wrapper cannot mask a seven-day-old current snapshot.",
+      "at": "2026-03-08T12:00:00Z",
+      "input": {
+        "briefing": {
+          "generated_at": "2026-03-08T11:59:00Z",
+          "current_snapshot": {"snapshot_at": "2026-03-01T11:55:00Z", "water": {"latest_observed_ft": 10.5, "latest_observed_at": "2026-03-01T11:55:00Z"}},
+          "forecast_change_24h": {"comparison": {"baseline_at": "2026-03-07T12:10:00Z", "previous_peak_ft": 10.1, "current_peak_ft": 11.2, "current_snapshot_at": "2026-03-01T11:55:00Z"}}
+        }
+      },
+      "expect": {"state": "LIMITED DATA", "comparisonStatus": "missing", "briefingQuality": "stale"},
+      "browser_expect": {"provenanceTimeCount": 5}
+    },
+    {
+      "id": "missing-snapshot-timestamp",
+      "description": "Missing current snapshot timestamp remains missing despite a fresh wrapper.",
+      "at": "2026-03-08T12:00:00Z",
+      "input": {"briefing": {"generated_at": "2026-03-08T11:59:00Z", "current_snapshot": {"snapshot_at": null, "water": {"latest_observed_ft": 10.5, "latest_observed_at": "2026-03-08T11:55:00Z"}}}},
+      "expect": {"state": "LIMITED DATA", "briefingQuality": "missing"}
+    },
+    {
+      "id": "threshold-boundary",
+      "description": "Portland Minor Flood threshold remains an exact 12.0 ft boundary.",
+      "at": "2026-03-08T12:00:00Z",
+      "input": {"observations": [{"t": "2026-03-08T11:58:00Z", "v": 12.0}], "briefing": {"current_snapshot": {"snapshot_at": "2026-03-08T11:58:00Z", "water": {"latest_observed_ft": 12.0, "latest_observed_at": "2026-03-08T11:58:00Z"}}}},
+      "expect": {"state": "SUPPORTED", "currentBand": "minor"}
+    }
+  ]
+}

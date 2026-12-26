@@ -1,0 +1,32 @@
+# INTEL-PRODUCT-REVIEW-01 | Feature and decision-utility matrix
+
+Review baseline: main d5a55a59ab7872b186f785ace5118bce7c876465; live observation 2026-12-26 ET. Utility means decision usefulness under the current evidence boundary, not a quality score.
+
+| Capability | Production state | NG state | Resident question | Utility now | Evidence boundary | Disposition |
+|---|---|---|---|---|---|---|
+| Current Portland water observation | Published and live-rendered with source time | Prototype value shown in stale feed | What is measured now? | High | Portland 8418150 regional reference, not Saco property water | Preserve; promote in Signal Board |
+| Tide prediction and next highs | Published, interactive and time-labelled | No high-water windows visible in live prototype | When is the next high water? | High | Astronomical prediction, not storm impact | Preserve; simplify presentation |
+| NOAA/OFS water guidance | Published through 72 hours with threshold context | Stale prototype summary | How high may regional water get? | High | Model guidance, Portland scope, no local depth | Preserve; show issue/retrieval/valid coverage |
+| Portland 12/13/14 ft thresholds | Published and clearly scoped | Water card is less complete | What does the gauge threshold mean? | High | NWS category at station 8418150 only | Preserve exactly |
+| Camp Ellis total-water forecast | Published and explicitly labelled official forecast point | Not meaningfully represented | What official local-point guidance exists? | Moderate to high | Forecast point, not beach observation or property depth | Preserve; improve prominence |
+| Fixed 24-hour briefing | Published, including past/current/next windows | Prototype has short generic briefing | What changed since the fixed reference? | High | Fixed windows; no visitor-last-open comparisons | Preserve; make headline concise |
+| Event focus and hazard modes | Published with derived reasons and source availability | Prototype shows alert-count notice | Is this an approaching, ongoing or recovering event? | Moderate | Derived navigation aid, not official warning or local impact forecast | Retain with stricter language and trigger trace |
+| Official NWS alerts | Published with links and expiry text | Generic placeholders in live NG state | Is there an official product to read? | High | Official source remains authoritative | Preserve; remove duplicate placeholder implementation |
+| Offshore wind/waves from NDBC 44007 | Published, age withheld when stale | Prototype exposed 2230-minute-old value | What offshore context is measured? | Moderate | Offshore proxy, not shoreline or breaking wave | Preserve; fail closed in NG |
+| Nearby KPWM observation/forecast | Published and labelled nearby, not coastal point | Simplified weather card | What nearby weather is measured or forecast? | Moderate | Airport is not Saco shoreline | Preserve distinction |
+| NWS hourly impact timeline | Published next 24 hours with tide alignment | NG marine chart is static/stale | What conditions occur during the next day? | High | NWS guidance plus tide timing, not impact certainty | Preserve as Signal Board timeline |
+| Ferry Beach live camera | Published with official source link | Prototype loading/fallback | What does the shoreline visibly look like? | Moderate | Visual context, not a measurement | Preserve; expose camera state |
+| Ferry Beach event image history | Published when archive exists | NG says temporarily unavailable | What did the shoreline look like during the event? | Moderate | Captured frames only; not full storm record | Preserve; summarize coverage |
+| Abellona live camera | Published live-only | Prototype adapter | Is another local view available? | Low to moderate | No reliable still archive | Keep on demand |
+| Recent event history | Published with capture coverage and source summaries | Prototype has three stale forecast entries | What happened recently? | Moderate to high | Captured event, not complete event reconstruction | Preserve; add evidence link |
+| Full historical library | Published via history tools/data | Not represented | How does this compare with prior events? | Moderate | Qualified records only; no forecast skill implied | Integrate as Evidence Ledger |
+| Coastal alert map | Published with official zones and fallback behavior | Prototype points to production map | Where are official zones and cameras? | Moderate | Alert polygons are not floodwater footprints | Use Atlas; no schematic hazard polygons |
+| Source/evidence panel | Published across sections | NG has an evidence trail but stale times | Can I verify each claim? | High | Source role, time, units and status required | Make global and consistent |
+| Web Push enrollment/settings | Implemented boundary and mocked tests; physical acceptance open | Not integrated meaningfully | Can I be notified? | Partial | Transport does not qualify hazard content | Continue separately under NOTIFY gates |
+| Last-known-good/degraded delivery | Implemented and tested | NG did not show equivalent resilience | Is this current or degraded? | High | Never present cached data as current | Preserve; require same contract |
+| PWA install/standalone branding | Manifest/assets implemented; physical iPhone open | Prototype route inherits hosting, not acceptance | Can I use this as an installed app? | Partial | Physical Home Screen and safe-area evidence required | Finish independently |
+| Road/access impacts | Research only, not operational | Not qualified | Can I travel or access a location? | Not operational | Requires local exposure, datum, impact and validation | Do not build into headline |
+| Property/flood depth | Research-only concepts | Not qualified | Is my property safe or flooded? | Not operational | No unsupported local prediction | Explicitly exclude |
+| Wave runup/splashover | Official Camp Ellis guidance exists; local interpretation gated | Not qualified | How severe is shoreline wave impact? | Partial | No conversion from offshore wave to local runup without science gate | Keep source-native guidance |
+| Forecast skill/comparison | No eligible skill claim reported | No evidence | How accurate is this forecast? | Not available | Requires as-issued forecasts paired with observations | Do not expose score |
+| Generic composite rating | Derived event focus exists | Alert count/notice exists | How concerned should I be? | Ambiguous | Composite can hide source roles and regional/local limits | Replace with explainable status chips |

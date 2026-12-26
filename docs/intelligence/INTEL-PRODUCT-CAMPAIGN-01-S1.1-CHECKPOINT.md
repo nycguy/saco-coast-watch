@@ -10,12 +10,15 @@ Production effect: none; no deployment, Worker/D1, schedule, notification, acqui
 S1.1 hardened the nonproduction Signal Board contract over existing sources without adding acquisition or a durable schema.
 
 - `b3e634723f739c49b7ea5ed75578239e7c17745e` — `Harden Signal Board quality diagnostics`.
+- `ed85043f2e9febc410d378ccf79173fc932e96d1` — `Label degraded Signal Board cards`.
+- `a4c49e85c1ff5bee435ffda0503410d688d1b8bc` — `Expose unavailable Signal Board card states`.
 - Malformed whitespace/object numeric coercion now fails closed instead of becoming zero.
 - Model, observation, tide, briefing, and alert transport errors are represented as degraded quality; model snapshot fallback cannot claim `SUPPORTED` after model transport failure.
 - Observation/tide duplicate conflicts are surfaced as `MIXED EVIDENCE`; malformed-plus-conflicting feeds retain the contradiction.
 - Fixed 24-hour comparison requires a current snapshot within the 45-minute freshness window; a fresh wrapper timestamp cannot mask a stale current snapshot.
 - Partial live briefings can fall back to complete last-known-good briefing content while remaining degraded.
 - Empty alerts are distinguishable from an alert feed that has not completed; official alert rendering is deterministic by event and URL.
+- Degraded fallback cards explicitly render `Malformed`, `Future-dated`, `Stale`, or `Unavailable` rather than `Supported` or an ambiguous `Unknown` label.
 - The rendered state badge and official-alert area are polite live regions, and the render path uses one fixed evaluation timestamp for all board windows.
 - Portland thresholds remain exactly Minor `12.0`, Moderate `13.0`, Major `14.0` ft MLLW. Source roles, Camp Ellis RR9 meaning, and the no-local-impact boundary remain unchanged.
 
@@ -35,8 +38,8 @@ S1.1 hardened the nonproduction Signal Board contract over existing sources with
 
 The dedicated Signal Board smoke served the assembled `dist` artifact and exercised 1440px desktop and 390px mobile viewports. It checked supported rendering, source roles, Portland boundaries, no horizontal overflow, live-region attributes, and a browser-rendered malformed-observation transition to `LIMITED DATA` before restoring the supported fixture.
 
-- [Desktop 1440px evidence](evidence/signal-board-1440.png) — SHA-256 `366208cb2dcbfde0c413d6a657d2dd2aeaa96f88930e537ba4e30524134ba395`.
-- [Mobile 390px evidence](evidence/signal-board-390.png) — SHA-256 `d59f5be486b3977686ebb0815f3beb896b8731fe646d7f05c6a4fad78e7ff3f9`.
+- [Desktop 1440px evidence](evidence/signal-board-1440.png) — SHA-256 `162d1df0ce575365442e16f5adb7d06c0be92acf9cea31eb301631011845b0df`.
+- [Mobile 390px evidence](evidence/signal-board-390.png) — SHA-256 `82f799a0127a561f665d82df4a59fbf9bb0685e46869e1701149ed6cda6558fe`.
 
 The evidence is deterministic fixture evidence, not live-production acceptance.
 

@@ -89,6 +89,38 @@ test('official alerts retain links and role separation',()=>{
   assert.notEqual(board.alerts.rows[0].source,'NOAA operational model guidance');
 });
 
+test('GeoJSON NWS alerts normalize event, id link, and properties role',()=>{
+  const board=fixture({alerts:[{id:'https://api.weather.gov/alerts/123',properties:{event:'Coastal Flood Advisory'}}]});
+  assert.equal(board.alerts.status,'available');
+  assert.equal(board.alerts.rows[0].event,'Coastal Flood Advisory');
+  assert.equal(board.alerts.rows[0].url,'https://api.weather.gov/alerts/123');
+});
+
+test('alert transport failure is unavailable rather than no-alert',()=>{
+  const board=fixture({alertError:'HTTP 503'});
+  assert.equal(board.alerts.status,'unavailable');
+  assert.equal(board.state,'LIMITED DATA');
+  assert.match(board.conclusion,/limited data|not an all-clear/i);
+});
+
+test('stale briefing and partially malformed forecast force limited data',()=>{
+  const stale=fixture({briefing:{generated_at:'2026-03-08T08:00:00Z'},forecast:[{t:'2026-03-08T13:00:00Z',v:11.2},{t:'bad',v:11.3}]});
+  assert.equal(stale.state,'LIMITED DATA');
+  assert.equal(stale.forecast24.status,'malformed');
+});
+
+test('decoder-reported contradictory model data produces mixed evidence',()=>{
+  const board=fixture({modelError:'Contradictory model guidance at one or more timestamps'});
+  assert.equal(board.state,'MIXED EVIDENCE');
+  assert.match(board.contradictions.join(' '),/decoder rejected contradictory/i);
+});
+
+test('last-known-good delivery is labeled and limits status',()=>{
+  const board=fixture({deliveryMode:'browser-last-known-good'});
+  assert.equal(board.state,'LIMITED DATA');
+  assert.match(board.notes.join(' '),/last-known-good/);
+});
+
 test('last-known-good input is visible as stale rather than discarded or promoted',()=>{
   const board=buildSignalBoard({briefing:{},lastKnownGood:{generated_at:'2026-03-08T08:00:00Z',current_snapshot:{snapshot_at:'2026-03-08T08:00:00Z',water:{latest_observed_ft:10,latest_observed_at:'2026-03-08T08:00:00Z'}}},observations:[],forecast:[],alerts:[]},AT);
   assert.equal(board.current.status,'stale');

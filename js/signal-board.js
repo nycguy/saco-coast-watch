@@ -58,7 +58,7 @@ function signalTimeLabel(value){
   return new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(time)+' ET';
 }
 function signalWindowPeak(rows,start,end){
-  const valid=rows.filter(row=>row.t>=start&&row.t<=end&&row.v!==null);
+  const valid=rows.filter(row=>row.t>start&&row.t<=end&&row.v!==null);
   return valid.reduce((best,row)=>!best||row.v>best.v?row:best,null);
 }
 function signalNormalizeForecast(rows){
@@ -80,7 +80,7 @@ function signalSnapshotPeak(briefing,key,at,windowHours){
   const snapshot=briefing?.current_snapshot?.water||{};
   const value=signalNumber(snapshot[key+'_ft']??briefing?.[key]?.peak_ft);
   const time=signalTime(snapshot[key+'_time']??briefing?.[key]?.peak_time);
-  if(value===null||time===null||time<at||time>at+windowHours*SIGNAL_HOUR)return null;
+  if(value===null||time===null||time<=at||time>at+windowHours*SIGNAL_HOUR)return null;
   return{t:time,v:value,source:SIGNAL_BOARD_ROLES.model};
 }
 function signalFixedComparison(briefing,at){
@@ -94,14 +94,17 @@ function signalFixedComparison(briefing,at){
   return{status:'available',previous,current,delta:Math.round((current-previous)*100)/100,previousAt,currentAt,source:SIGNAL_BOARD_ROLES.history};
 }
 function signalAlertRows(input){
+  if(input.alertError)return{status:'unavailable',rows:[]};
   const rows=input.alerts??input.briefing?.alerts??input.briefing?.current_snapshot?.alerts;
   if(rows===undefined||rows===null)return{status:'missing',rows:[]};
   if(!Array.isArray(rows))return{status:'malformed',rows:[]};
   const valid=[];let malformed=false;
   for(const row of rows){
-    if(!row||typeof row!=='object'||!String(row.event||row.title||'').trim()){malformed=true;continue;}
-    const url=String(row.url||row.link||'');
-    valid.push({event:String(row.event||row.title),url:/^https?:\/\//i.test(url)?url:null,source:SIGNAL_BOARD_ROLES.alert});
+    const properties=row?.properties&&typeof row.properties==='object'?row.properties:{};
+    const event=row?.event||row?.title||properties.event||properties.title;
+    if(!row||typeof row!=='object'||!String(event||'').trim()){malformed=true;continue;}
+    const url=String(row.url||row.link||row.id||properties.url||properties.link||properties['@id']||'');
+    valid.push({event:String(event),url:/^https?:\/\//i.test(url)?url:null,source:SIGNAL_BOARD_ROLES.alert});
   }
   return{status:malformed?'malformed':'available',rows:valid};
 }
@@ -140,23 +143,26 @@ function buildSignalBoard(input={},at=Date.now()){
   const sourceBriefing=briefing.current_snapshot||briefing.generated_at?briefing:lastKnownGood;
   const current=signalCurrent({briefing:sourceBriefing,observations:input.observations},at);
   const normalized=signalNormalizeForecast(input.forecast);
-  const usable=normalized.rows.filter(row=>row.t>=at-10*60000&&row.t<=at+72*SIGNAL_HOUR);
+  const usable=normalized.rows.filter(row=>row.t>at&&row.t<=at+72*SIGNAL_HOUR);
   const snapshotGenerated=signalTime(sourceBriefing.generated_at||sourceBriefing.current_snapshot?.snapshot_at);
   const snapshotFreshness=signalFreshness(snapshotGenerated,at,45*60000);
   const forecast24={peak:signalWindowPeak(usable,at,at+24*SIGNAL_HOUR),status:'available'};
   const forecast72={peak:signalWindowPeak(usable,at,at+72*SIGNAL_HOUR),status:'available'};
   if(!forecast24.peak)forecast24.peak=signalSnapshotPeak(sourceBriefing,'forecast_peak_24h',at,24);
   if(!forecast72.peak)forecast72.peak=signalSnapshotPeak(sourceBriefing,'forecast_peak_72h',at,72);
-  if(!forecast24.peak)forecast24.status=normalized.malformed?'malformed':'missing';
-  if(!forecast72.peak)forecast72.status=normalized.malformed?'malformed':'missing';
-  if((!usable.length||snapshotFreshness.status==='stale')&&forecast24.peak)forecast24.status=snapshotFreshness.status==='stale'?'stale':'available';
-  if((!usable.length||snapshotFreshness.status==='stale')&&forecast72.peak)forecast72.status=snapshotFreshness.status==='stale'?'stale':'available';
+  if(normalized.malformed){forecast24.status='malformed';forecast72.status='malformed';}
+  if(!forecast24.peak&&forecast24.status==='available')forecast24.status='missing';
+  if(!forecast72.peak&&forecast72.status==='available')forecast72.status='missing';
+  if((!usable.length||snapshotFreshness.status==='stale')&&forecast24.peak&&forecast24.status==='available')forecast24.status=snapshotFreshness.status==='stale'?'stale':'available';
+  if((!usable.length||snapshotFreshness.status==='stale')&&forecast72.peak&&forecast72.status==='available')forecast72.status=snapshotFreshness.status==='stale'?'stale':'available';
   const comparison=signalFixedComparison(briefing,at);
   const alerts=signalAlertRows(input);
   const contradictions=[];
   if(current.contradictory)contradictions.push('The live observation and captured current snapshot disagree by more than 0.25 ft.');
   if(normalized.contradictory.length)contradictions.push('Model guidance contains conflicting values for the same timestamp.');
-  const statuses=[current.status,forecast24.status,forecast72.status,comparison.status,alerts.status];
+  if(/contradict/i.test(String(input.modelError||'')))contradictions.push('The model decoder rejected contradictory values for the same timestamp.');
+  const lkg=/last-known-good/i.test(String(input.deliveryMode||''));
+  const statuses=[current.status,forecast24.status,forecast72.status,comparison.status,alerts.status,snapshotFreshness.status,...(lkg?['stale']:[])];
   let state='SUPPORTED';
   if(contradictions.length)state='MIXED EVIDENCE';
   else if(current.value===null&&forecast24.peak===null&&forecast72.peak===null)state='UNKNOWN';
@@ -176,7 +182,7 @@ function buildSignalBoard(input={},at=Date.now()){
     forecast72:{...forecast72,band:next72Band,label:forecast72.peak?signalFt(forecast72.peak.v)+' · '+signalTimeLabel(forecast72.peak.t):'Next 72-hour forecast unavailable'},
     alerts,drivers:signalDrivers({briefing,tide:input.tide},current,forecast24,forecast72),
     source_roles:[SIGNAL_BOARD_ROLES.observation,SIGNAL_BOARD_ROLES.tide,SIGNAL_BOARD_ROLES.model,SIGNAL_BOARD_ROLES.forecast,SIGNAL_BOARD_ROLES.alert,SIGNAL_BOARD_ROLES.history,SIGNAL_BOARD_ROLES.anecdotal],
-    notes:['Portland thresholds are Minor 12.0 ft, Moderate 13.0 ft, Major 14.0 ft MLLW.','Camp Ellis RR9 retains its source-native total-water meaning; it is not converted into a Portland threshold or a local impact rule.','Public/anecdotal reports are context only and never determine the status.','Local property, road, closure, routing, splashover and overwash claims are outside this candidate.'],
+    notes:['Portland thresholds are Minor 12.0 ft, Moderate 13.0 ft, Major 14.0 ft MLLW.','Camp Ellis RR9 retains its source-native total-water meaning; it is not converted into a Portland threshold or a local impact rule.','Public/anecdotal reports are context only and never determine the status.','Local property, road, closure, routing, splashover and overwash claims are outside this candidate.',...(lkg?['Data delivery is using browser/session last-known-good data; treat freshness and source availability as degraded.']:[])],
     freshness:{briefing:snapshotFreshness,observation:signalFreshness(current.at,at,45*60000)},
     contradictions
   };
@@ -184,7 +190,8 @@ function buildSignalBoard(input={},at=Date.now()){
 
 function signalBoardInputFromState(at=Date.now()){
   const briefing=typeof state!=='undefined'?state.briefing:null;
-  return{at,briefing,observations:typeof state!=='undefined'?state.obs:[],forecast:typeof state!=='undefined'?state.model:[],tide:typeof state!=='undefined'?state.pred:[],alerts:typeof state!=='undefined'?state.alerts:[]};
+  const delivery=typeof getDataDeliveryStatus==='function'?getDataDeliveryStatus():{};
+  return{at,briefing,observations:typeof state!=='undefined'?state.obs:[],forecast:typeof state!=='undefined'?state.model:[],tide:typeof state!=='undefined'?state.pred:[],alerts:typeof state!=='undefined'?state.alerts:[],alertError:typeof state!=='undefined'?state.errors?.alerts:null,modelError:typeof state!=='undefined'?state.errors?.model:null,deliveryMode:delivery.mode};
 }
 function renderSignalBoard(){
   const root=typeof $==='function'?$('signalBoard'):null;if(!root||typeof buildSignalBoard!=='function')return null;

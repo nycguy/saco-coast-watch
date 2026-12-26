@@ -25,6 +25,8 @@ def main():
               state.briefing.forecast_change_24h={comparison:{baseline_at:new Date(at-24*3600000+10*60000).toISOString(),previous_peak_ft:10.1,current_peak_ft:11.2}};
               state.obs=[{t:at-2*60000,v:10.5}];
               state.alerts=[];
+              state.errors.alerts=null;
+              state.errors.model=null;
               renderSignalBoard();
             }""")
             page.wait_for_function("document.querySelector('#signalBoardState').textContent==='SUPPORTED'",timeout=5000)

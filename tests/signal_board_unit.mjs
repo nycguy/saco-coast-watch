@@ -139,6 +139,7 @@ test('malformed tide rows and source errors are not treated as healthy support',
   const unavailable=fixture({tide:[],tideError:'HTTP 503',observationError:'HTTP 503',briefingError:'HTTP 503'});
   assert.equal(unavailable.quality.tide,'unavailable');
   assert.equal(unavailable.quality.observation,'unavailable');
+  assert.equal(unavailable.current.status,'unavailable');
   assert.equal(unavailable.quality.briefing,'unavailable');
   assert.equal(unavailable.state,'LIMITED DATA');
 });
@@ -150,6 +151,8 @@ test('model transport failure limits snapshot fallback instead of claiming suppo
     briefing:{current_snapshot:{snapshot_at:'2026-03-08T11:55:00Z',water:{latest_observed_ft:10.5,latest_observed_at:'2026-03-08T11:55:00Z',forecast_peak_24h_ft:11.2,forecast_peak_24h_time:'2026-03-08T13:00:00Z',forecast_peak_72h_ft:11.7,forecast_peak_72h_time:'2026-03-10T11:00:00Z'}}}
   });
   assert.equal(board.quality.model,'unavailable');
+  assert.equal(board.forecast24.status,'unavailable');
+  assert.equal(board.forecast72.status,'unavailable');
   assert.equal(board.state,'LIMITED DATA');
 });
 

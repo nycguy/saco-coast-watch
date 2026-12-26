@@ -45,11 +45,27 @@ def main():
             }""")
             page.wait_for_function("document.querySelector('#signalBoardState').textContent==='LIMITED DATA'",timeout=5000)
             assert 'limited data' in page.locator('#signalBoardConclusion').inner_text().lower()
+            assert 'Malformed' in page.locator('#signalBoardCurrent').inner_text()
             page.evaluate("""(at)=>{
               state.obs=[{t:at-2*60000,v:10.5}];
               state.errors.observed=null;
               renderSignalBoard();
             }""", page.evaluate('Date.now()'))
+            page.wait_for_function("document.querySelector('#signalBoardState').textContent==='SUPPORTED'",timeout=5000)
+            page.evaluate("""()=>{
+              window.__signalBoardModelFixture=state.model;
+              state.model=[];
+              state.errors.model='fixture HTTP 503';
+              renderSignalBoard();
+            }""")
+            page.wait_for_function("document.querySelector('#signalBoardState').textContent==='LIMITED DATA'",timeout=5000)
+            assert 'Unavailable' in page.locator('#signalBoardNext24').inner_text()
+            assert 'Unavailable' in page.locator('#signalBoardNext72').inner_text()
+            page.evaluate("""()=>{
+              state.model=window.__signalBoardModelFixture;
+              state.errors.model=null;
+              renderSignalBoard();
+            }""")
             page.wait_for_function("document.querySelector('#signalBoardState').textContent==='SUPPORTED'",timeout=5000)
             page.locator('.signal-board-evidence summary').click()
             assert page.locator('#signalBoardNotes').is_visible()

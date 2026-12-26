@@ -150,10 +150,11 @@ function signalCurrent(input,at){
     const freshness=signalFreshness(latest.t,at,45*60000);
     const snapshotValue=signalNumber(snapshot.latest_observed_ft),snapshotAt=signalTime(snapshot.latest_observed_at);
     const contradiction=snapshotValue!==null&&snapshotAt!==null&&Math.abs(snapshotValue-latest.v)>0.25&&Math.abs(snapshotAt-latest.t)<=2*SIGNAL_HOUR;
-    return{value:latest.v,at:latest.t,status:freshness.status,quality:observationQuality.status,source:SIGNAL_BOARD_ROLES.observation,contradictory:contradiction,feedContradictory:observationQuality.contradictory.length>0,snapshotValue,snapshotAt};
+    return{value:latest.v,at:latest.t,status:observationQuality.status==='available'?freshness.status:observationQuality.status,quality:observationQuality.status,source:SIGNAL_BOARD_ROLES.observation,contradictory:contradiction,feedContradictory:observationQuality.contradictory.length>0,snapshotValue,snapshotAt};
   }
   const value=signalNumber(snapshot.latest_observed_ft),time=signalTime(snapshot.latest_observed_at),freshness=signalFreshness(time,at,45*60000);
-  return{value,at:time,status:value===null?(time===null?'missing':'malformed'):freshness.status,quality:observationQuality.status,source:SIGNAL_BOARD_ROLES.observation,contradictory:false,feedContradictory:observationQuality.contradictory.length>0,snapshotValue:value,snapshotAt:time};
+  const displayStatus=observationQuality.status==='available'||(observationQuality.status==='missing'&&freshness.status==='stale')?(value===null?(time===null?'missing':'malformed'):freshness.status):observationQuality.status;
+  return{value,at:time,status:displayStatus,quality:observationQuality.status,source:SIGNAL_BOARD_ROLES.observation,contradictory:false,feedContradictory:observationQuality.contradictory.length>0,snapshotValue:value,snapshotAt:time};
 }
 function signalDrivers(input,current,forecast24,forecast72){
   const drivers=[];
@@ -192,6 +193,10 @@ function buildSignalBoard(input={},at=Date.now()){
   if(!forecast72.peak&&forecast72.status==='available')forecast72.status='missing';
   if((!usable.length||snapshotFreshness.status==='stale')&&forecast24.peak&&forecast24.status==='available')forecast24.status=snapshotFreshness.status==='stale'?'stale':'available';
   if((!usable.length||snapshotFreshness.status==='stale')&&forecast72.peak&&forecast72.status==='available')forecast72.status=snapshotFreshness.status==='stale'?'stale':'available';
+  if(modelQuality!=='available'){
+    if(forecast24.peak)forecast24.status=modelQuality;
+    if(forecast72.peak)forecast72.status=modelQuality;
+  }
   const comparison=signalFixedComparison(sourceBriefing,at);
   const alerts=signalAlertRows(input);
   const contradictions=[];

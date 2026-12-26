@@ -1,6 +1,6 @@
 # INTEL-PRODUCT-CAMPAIGN-01-S1 checkpoint
 
-Status: implementation and validation complete; awaiting final independent fresh-context review of the evidence-bearing commit  
+Status: implementation, validation, and independent review complete; production gates remain closed
 Task: `INTEL-PRODUCT-CAMPAIGN-01-S1`  
 Engineering branch: `implementation/coastal-intelligence-product-campaign-1`  
 Production effect: none; no deployment, Worker/D1, schedule, notification, acquisition, or main-branch change was made.
@@ -15,6 +15,10 @@ Production effect: none; no deployment, Worker/D1, schedule, notification, acqui
 - Worktree remained `/workspace/saco-coast-watch`; the engineering branch was created locally and no unrelated worktree changes were present.
 
 The first independent review of `5d83964775196d404c6cb3e7de930c7fad20e0aa` blocked the candidate on GeoJSON alert normalization, alert transport failure handling, stale/malformed fail-closed behavior, strict future-window bounds, production decoder contradiction visibility, LKG labeling, and missing durable evidence. The code findings were fixed in `c492063f7f33860e72add920ba90b72791330223`; the evidence gate is being completed in the checkpoint commit that contains this file.
+
+## Independent review
+
+Fresh-context independent review of exact evidence-bearing commit `d3baffc541dc553f7b4a134eff09326ff23051c3` returned `PASS`. The reviewer confirmed the tracked checkpoint and screenshot hashes, candidate SHA, focused/full test evidence, artifact checks, and desktop/mobile Chromium evidence. No S1 acceptance gates remain; production deployment and physical-device acceptance remain out of scope.
 
 ## Implementation
 
@@ -60,9 +64,9 @@ The dedicated smoke test ran with deterministic fixtures at 1440px desktop and 3
 - This is a nonproduction candidate only. It has not been deployed or tested against a live production release, and no production acceptance is implied.
 - No physical iPhone Home Screen/PWA acceptance was performed.
 - The board is a browser presentation contract over existing published/current state; it does not add a new durable data schema or historical archive acquisition.
-- Independent review of the code-bearing commit passed the repaired code paths but blocked because evidence was not yet durable; final re-review is required against the evidence-bearing commit.
+- Independent review passed on `d3baffc541dc553f7b4a134eff09326ff23051c3`.
 - Rollback is the branch-local revert of `c492063f7f33860e72add920ba90b72791330223`; the synchronized baseline commit `56c2146` preserves the current-main tree used for this segment.
 
 ## Next action
 
-Obtain and record the independent fresh-context review of the evidence-bearing engineering commit. If it passes, leave production gates closed and hand the exact branch, commits, evidence, and limitations to the coordinator/owner for disposition. If it finds a material defect, patch only within this assignment, rerun the focused and full checks, and issue a successor checkpoint.
+Hand the exact published engineering branch, commits, evidence, and limitations to the coordinator/owner for disposition. No production action is authorized by this checkpoint.

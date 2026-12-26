@@ -27,14 +27,30 @@ def main():
               state.alerts=[];
               state.errors.alerts=null;
               state.errors.model=null;
+              state.lastFetched.alerts=at;
               renderSignalBoard();
             }""")
             page.wait_for_function("document.querySelector('#signalBoardState').textContent==='SUPPORTED'",timeout=5000)
             assert page.locator('#signalBoardConclusion').inner_text()
             assert page.locator('#signalBoardDrivers li').count()>=2
             assert page.locator('#signalBoardSources li').count()==7
+            assert page.locator('#signalBoardState').get_attribute('aria-live')=='polite'
+            assert page.locator('#signalBoardAlerts').get_attribute('aria-live')=='polite'
             assert 'Unknown is not an all-clear' not in page.locator('#signalBoardConclusion').inner_text()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), 'Signal Board overflows viewport'
+            page.evaluate("""()=>{
+              state.obs=[{t:'not-a-time',v:10.5}];
+              state.errors.observed='fixture malformed observation';
+              renderSignalBoard();
+            }""")
+            page.wait_for_function("document.querySelector('#signalBoardState').textContent==='LIMITED DATA'",timeout=5000)
+            assert 'limited data' in page.locator('#signalBoardConclusion').inner_text().lower()
+            page.evaluate("""(at)=>{
+              state.obs=[{t:at-2*60000,v:10.5}];
+              state.errors.observed=null;
+              renderSignalBoard();
+            }""", page.evaluate('Date.now()'))
+            page.wait_for_function("document.querySelector('#signalBoardState').textContent==='SUPPORTED'",timeout=5000)
             page.locator('.signal-board-evidence summary').click()
             assert page.locator('#signalBoardNotes').is_visible()
             path=OUT/f'signal-board-{width}.png'

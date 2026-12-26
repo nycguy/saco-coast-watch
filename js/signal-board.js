@@ -22,7 +22,10 @@ const SIGNAL_HOUR=3600000;
 function signalNumber(value){
   if(value===null||value===undefined||value==='')return null;
   if(typeof value==='boolean')return null;
-  const number=typeof value==='number'?value:Number(value);
+  if(typeof value!=='number'&&typeof value!=='string')return null;
+  const text=typeof value==='string'?value.trim():value;
+  if(text==='')return null;
+  const number=typeof text==='number'?text:Number(text);
   return Number.isFinite(number)?number:null;
 }
 function signalTime(value){
@@ -76,6 +79,34 @@ function signalNormalizeForecast(rows){
   for(let i=1;i<valid.length;i++)if(valid[i].t===valid[i-1].t&&Math.abs(valid[i].v-valid[i-1].v)>0.2)contradictory.push(valid[i].t);
   return{rows:valid,malformed,contradictory};
 }
+function signalNormalizeSeries(rows){
+  if(!Array.isArray(rows))return{rows:[],malformed:false,contradictory:[],missing:true};
+  let malformed=false;
+  const valid=[];
+  for(const row of rows){
+    if(!row||typeof row!=='object'){malformed=true;continue;}
+    const t=signalTime(row.t??row.time??row.at),v=signalNumber(row.v??row.value??row.water_level_ft);
+    if(t===null||v===null){malformed=true;continue;}
+    valid.push({t,v});
+  }
+  valid.sort((a,b)=>a.t-b.t);
+  const contradictory=[];
+  for(let i=1;i<valid.length;i++)if(valid[i].t===valid[i-1].t&&Math.abs(valid[i].v-valid[i-1].v)>0.2)contradictory.push(valid[i].t);
+  return{rows:valid,malformed,contradictory,missing:!rows.length};
+}
+function signalQualityStatus(rows,error){
+  if(error)return'unavailable';
+  if(rows.missing)return'missing';
+  if(rows.contradictory.length)return'contradictory';
+  if(rows.malformed)return'malformed';
+  return'available';
+}
+function signalObservationQuality(rows,error,at){
+  const normalized=signalNormalizeSeries(rows);
+  const future=normalized.rows.some(row=>row.t>at+10*60000);
+  const status=error?'unavailable':normalized.missing?'missing':normalized.malformed?'malformed':future?'future':normalized.contradictory.length?'contradictory':'available';
+  return{...normalized,rows:normalized.rows.filter(row=>row.t<=at+10*60000),future,status};
+}
 function signalSnapshotPeak(briefing,key,at,windowHours){
   const snapshot=briefing?.current_snapshot?.water||{};
   const value=signalNumber(snapshot[key+'_ft']??briefing?.[key]?.peak_ft);
@@ -89,7 +120,7 @@ function signalFixedComparison(briefing,at){
   const previous=signalNumber(comparison.previous_peak_ft),current=signalNumber(comparison.current_peak_ft);
   const previousAt=signalTime(comparison.previous_snapshot_at??comparison.baseline_at),currentAt=signalTime(comparison.current_snapshot_at??briefing.current_snapshot?.snapshot_at??briefing.generated_at);
   if(previous===null||current===null||previousAt===null||currentAt===null)return{status:'malformed',previous:null,current:null,delta:null};
-  const fixed=Math.abs((at-24*SIGNAL_HOUR)-previousAt)<=3.1*SIGNAL_HOUR&&currentAt<=at+10*60000;
+  const fixed=Math.abs((at-24*SIGNAL_HOUR)-previousAt)<=3.1*SIGNAL_HOUR&&currentAt>=at-45*60000&&currentAt<=at+10*60000;
   if(!fixed)return{status:'missing',previous:null,current:null,delta:null};
   return{status:'available',previous,current,delta:Math.round((current-previous)*100)/100,previousAt,currentAt,source:SIGNAL_BOARD_ROLES.history};
 }
@@ -98,6 +129,7 @@ function signalAlertRows(input){
   const rows=input.alerts??input.briefing?.alerts??input.briefing?.current_snapshot?.alerts;
   if(rows===undefined||rows===null)return{status:'missing',rows:[]};
   if(!Array.isArray(rows))return{status:'malformed',rows:[]};
+  if(!rows.length&&input.alertsFetched===false)return{status:'missing',rows:[]};
   const valid=[];let malformed=false;
   for(const row of rows){
     const properties=row?.properties&&typeof row.properties==='object'?row.properties:{};
@@ -106,21 +138,22 @@ function signalAlertRows(input){
     const url=String(row.url||row.link||row.id||properties.url||properties.link||properties['@id']||'');
     valid.push({event:String(event),url:/^https?:\/\//i.test(url)?url:null,source:SIGNAL_BOARD_ROLES.alert});
   }
+  valid.sort((a,b)=>a.event.localeCompare(b.event)||String(a.url||'').localeCompare(String(b.url||'')));
   return{status:malformed?'malformed':'available',rows:valid};
 }
 function signalCurrent(input,at){
   const snapshot=input.briefing?.current_snapshot?.water||{};
-  const observations=Array.isArray(input.observations)?input.observations:[];
-  const valid=observations.map(row=>({t:signalTime(row?.t??row?.time),v:signalNumber(row?.v??row?.value)})).filter(row=>row.t!==null&&row.v!==null&&row.t<=at+10*60000).sort((a,b)=>a.t-b.t);
+  const observationQuality=signalObservationQuality(input.observations,input.observationError,at);
+  const valid=observationQuality.rows;
   const latest=valid.at(-1);
   if(latest){
     const freshness=signalFreshness(latest.t,at,45*60000);
     const snapshotValue=signalNumber(snapshot.latest_observed_ft),snapshotAt=signalTime(snapshot.latest_observed_at);
     const contradiction=snapshotValue!==null&&snapshotAt!==null&&Math.abs(snapshotValue-latest.v)>0.25&&Math.abs(snapshotAt-latest.t)<=2*SIGNAL_HOUR;
-    return{value:latest.v,at:latest.t,status:freshness.status,source:SIGNAL_BOARD_ROLES.observation,contradictory:contradiction,snapshotValue,snapshotAt};
+    return{value:latest.v,at:latest.t,status:freshness.status,quality:observationQuality.status,source:SIGNAL_BOARD_ROLES.observation,contradictory:contradiction,feedContradictory:observationQuality.contradictory.length>0,snapshotValue,snapshotAt};
   }
   const value=signalNumber(snapshot.latest_observed_ft),time=signalTime(snapshot.latest_observed_at),freshness=signalFreshness(time,at,45*60000);
-  return{value,at:time,status:value===null?(time===null?'missing':'malformed'):freshness.status,source:SIGNAL_BOARD_ROLES.observation,contradictory:false,snapshotValue:value,snapshotAt:time};
+  return{value,at:time,status:value===null?(time===null?'missing':'malformed'):freshness.status,quality:observationQuality.status,source:SIGNAL_BOARD_ROLES.observation,contradictory:false,feedContradictory:observationQuality.contradictory.length>0,snapshotValue:value,snapshotAt:time};
 }
 function signalDrivers(input,current,forecast24,forecast72){
   const drivers=[];
@@ -140,12 +173,16 @@ function signalDrivers(input,current,forecast24,forecast72){
 function buildSignalBoard(input={},at=Date.now()){
   const briefing=input.briefing&&typeof input.briefing==='object'?input.briefing:{};
   const lastKnownGood=input.lastKnownGood?.briefing&&typeof input.lastKnownGood.briefing==='object'?input.lastKnownGood.briefing:(input.lastKnownGood&&typeof input.lastKnownGood==='object'?input.lastKnownGood:{});
-  const sourceBriefing=briefing.current_snapshot||briefing.generated_at?briefing:lastKnownGood;
-  const current=signalCurrent({briefing:sourceBriefing,observations:input.observations},at);
+  const briefingNeedsFallback=!briefing.current_snapshot||!briefing.forecast_change_24h;
+  const sourceBriefing=briefingNeedsFallback&&lastKnownGood.current_snapshot?lastKnownGood:(briefing.current_snapshot||briefing.generated_at?briefing:lastKnownGood);
+  const current=signalCurrent({briefing:sourceBriefing,observations:input.observations,observationError:input.observationError},at);
   const normalized=signalNormalizeForecast(input.forecast);
   const usable=normalized.rows.filter(row=>row.t>at&&row.t<=at+72*SIGNAL_HOUR);
-  const snapshotGenerated=signalTime(sourceBriefing.generated_at||sourceBriefing.current_snapshot?.snapshot_at);
+  const snapshotGenerated=signalTime(sourceBriefing.current_snapshot?.snapshot_at||sourceBriefing.generated_at);
   const snapshotFreshness=signalFreshness(snapshotGenerated,at,45*60000);
+  const tideQuality=signalQualityStatus(signalNormalizeSeries(input.tide),input.tideError);
+  const observationQuality=current.quality;
+  const modelQuality=input.modelError?(/contradict/i.test(String(input.modelError))?'contradictory':'unavailable'):(normalized.malformed?'malformed':'available');
   const forecast24={peak:signalWindowPeak(usable,at,at+24*SIGNAL_HOUR),status:'available'};
   const forecast72={peak:signalWindowPeak(usable,at,at+72*SIGNAL_HOUR),status:'available'};
   if(!forecast24.peak)forecast24.peak=signalSnapshotPeak(sourceBriefing,'forecast_peak_24h',at,24);
@@ -155,14 +192,16 @@ function buildSignalBoard(input={},at=Date.now()){
   if(!forecast72.peak&&forecast72.status==='available')forecast72.status='missing';
   if((!usable.length||snapshotFreshness.status==='stale')&&forecast24.peak&&forecast24.status==='available')forecast24.status=snapshotFreshness.status==='stale'?'stale':'available';
   if((!usable.length||snapshotFreshness.status==='stale')&&forecast72.peak&&forecast72.status==='available')forecast72.status=snapshotFreshness.status==='stale'?'stale':'available';
-  const comparison=signalFixedComparison(briefing,at);
+  const comparison=signalFixedComparison(sourceBriefing,at);
   const alerts=signalAlertRows(input);
   const contradictions=[];
   if(current.contradictory)contradictions.push('The live observation and captured current snapshot disagree by more than 0.25 ft.');
+  if(current.feedContradictory)contradictions.push('The observation feed contains conflicting values for the same timestamp.');
+  if(tideQuality==='contradictory')contradictions.push('The tide prediction feed contains conflicting values for the same timestamp.');
   if(normalized.contradictory.length)contradictions.push('Model guidance contains conflicting values for the same timestamp.');
   if(/contradict/i.test(String(input.modelError||'')))contradictions.push('The model decoder rejected contradictory values for the same timestamp.');
   const lkg=/last-known-good/i.test(String(input.deliveryMode||''));
-  const statuses=[current.status,forecast24.status,forecast72.status,comparison.status,alerts.status,snapshotFreshness.status,...(lkg?['stale']:[])];
+  const statuses=[current.status,current.quality,forecast24.status,forecast72.status,comparison.status,alerts.status,snapshotFreshness.status,tideQuality,modelQuality,...(input.briefingError?['unavailable']:[]),...(lkg?['stale']:[])];
   let state='SUPPORTED';
   if(contradictions.length)state='MIXED EVIDENCE';
   else if(current.value===null&&forecast24.peak===null&&forecast72.peak===null)state='UNKNOWN';
@@ -180,9 +219,10 @@ function buildSignalBoard(input={},at=Date.now()){
     comparison24:{...comparison,label:comparison.status==='available'?(comparison.delta>=0?'+':'')+comparison.delta.toFixed(2)+' ft versus fixed 24-hour baseline':'Fixed 24-hour comparison '+signalStatusLabel(comparison.status).toLowerCase()},
     forecast24:{...forecast24,band:next24Band,label:forecast24.peak?signalFt(forecast24.peak.v)+' · '+signalTimeLabel(forecast24.peak.t):'Next 24-hour forecast unavailable'},
     forecast72:{...forecast72,band:next72Band,label:forecast72.peak?signalFt(forecast72.peak.v)+' · '+signalTimeLabel(forecast72.peak.t):'Next 72-hour forecast unavailable'},
-    alerts,drivers:signalDrivers({briefing,tide:input.tide},current,forecast24,forecast72),
+    alerts,drivers:signalDrivers({briefing:sourceBriefing,tide:input.tide},current,forecast24,forecast72),
     source_roles:[SIGNAL_BOARD_ROLES.observation,SIGNAL_BOARD_ROLES.tide,SIGNAL_BOARD_ROLES.model,SIGNAL_BOARD_ROLES.forecast,SIGNAL_BOARD_ROLES.alert,SIGNAL_BOARD_ROLES.history,SIGNAL_BOARD_ROLES.anecdotal],
     notes:['Portland thresholds are Minor 12.0 ft, Moderate 13.0 ft, Major 14.0 ft MLLW.','Camp Ellis RR9 retains its source-native total-water meaning; it is not converted into a Portland threshold or a local impact rule.','Public/anecdotal reports are context only and never determine the status.','Local property, road, closure, routing, splashover and overwash claims are outside this candidate.',...(lkg?['Data delivery is using browser/session last-known-good data; treat freshness and source availability as degraded.']:[])],
+    quality:{observation:observationQuality,tide:tideQuality,model:modelQuality,briefing:input.briefingError?'unavailable':snapshotFreshness.status},
     freshness:{briefing:snapshotFreshness,observation:signalFreshness(current.at,at,45*60000)},
     contradictions
   };
@@ -191,11 +231,11 @@ function buildSignalBoard(input={},at=Date.now()){
 function signalBoardInputFromState(at=Date.now()){
   const briefing=typeof state!=='undefined'?state.briefing:null;
   const delivery=typeof getDataDeliveryStatus==='function'?getDataDeliveryStatus():{};
-  return{at,briefing,observations:typeof state!=='undefined'?state.obs:[],forecast:typeof state!=='undefined'?state.model:[],tide:typeof state!=='undefined'?state.pred:[],alerts:typeof state!=='undefined'?state.alerts:[],alertError:typeof state!=='undefined'?state.errors?.alerts:null,modelError:typeof state!=='undefined'?state.errors?.model:null,deliveryMode:delivery.mode};
+  return{at,briefing,observations:typeof state!=='undefined'?state.obs:[],forecast:typeof state!=='undefined'?state.model:[],tide:typeof state!=='undefined'?state.pred:[],alerts:typeof state!=='undefined'?state.alerts:[],alertsFetched:typeof state!=='undefined'?Boolean(state.lastFetched?.alerts):false,observationError:typeof state!=='undefined'?state.errors?.observed:null,tideError:typeof state!=='undefined'?state.errors?.predicted:null,briefingError:typeof state!=='undefined'?state.briefingError:null,alertError:typeof state!=='undefined'?state.errors?.alerts:null,modelError:typeof state!=='undefined'?state.errors?.model:null,deliveryMode:delivery.mode};
 }
 function renderSignalBoard(){
   const root=typeof $==='function'?$('signalBoard'):null;if(!root||typeof buildSignalBoard!=='function')return null;
-  const board=buildSignalBoard(signalBoardInputFromState(),Date.now());
+  const at=Date.now(),board=buildSignalBoard(signalBoardInputFromState(at),at);
   root.dataset.state=board.state.toLowerCase().replace(/\s+/g,'-');
   const stateNode=$('signalBoardState'),conclusion=$('signalBoardConclusion'),comparison=$('signalBoardComparison'),current=$('signalBoardCurrent'),next24=$('signalBoardNext24'),next72=$('signalBoardNext72'),alerts=$('signalBoardAlerts'),drivers=$('signalBoardDrivers'),sources=$('signalBoardSources'),notes=$('signalBoardNotes'),updated=$('signalBoardUpdated');
   if(stateNode){stateNode.textContent=board.display_state;stateNode.className='signal-board-state signal-board-state--'+board.state.toLowerCase().replace(/\s+/g,'-');}
@@ -208,7 +248,7 @@ function renderSignalBoard(){
   if(drivers){drivers.replaceChildren();for(const driver of board.drivers){const item=document.createElement('li');item.innerHTML='<strong></strong><span></span><small></small>';item.querySelector('strong').textContent=driver.label;item.querySelector('span').textContent=driver.detail;item.querySelector('small').textContent=driver.role;drivers.append(item);}}
   if(sources){sources.replaceChildren();for(const role of board.source_roles){const item=document.createElement('li');item.textContent=role;sources.append(item);}}
   if(notes){notes.replaceChildren();for(const note of board.notes){const item=document.createElement('li');item.textContent=note;notes.append(item);}}
-  if(updated)updated.textContent='Fixed windows · evaluated '+signalTimeLabel(Date.now());
+  if(updated)updated.textContent='Fixed windows · evaluated '+signalTimeLabel(at);
   return board;
 }
 

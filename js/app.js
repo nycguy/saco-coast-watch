@@ -22,7 +22,8 @@ function arrangeDashboard(){
  const intro=document.querySelector('.intro'),notice=$('notice'),focus=$('stormModePanel'),timeline=$('impactTimelinePanel'),winter=$('winterWeatherPanel'),tropical=$('tropicalPanel');
  // Current conditions are the first substantive dashboard content. Keep
  // official alerts prominent, but after users can orient themselves.
- for(const section of [intro,notice,focus,timeline,winter,tropical,status,metrics,campEllis,brief,chart,intel,alerts,hub,weather,history,tools])if(section)main.append(section);
+ const signalBoard=$('signalBoard');
+ for(const section of [intro,notice,signalBoard,focus,timeline,winter,tropical,status,metrics,campEllis,brief,chart,intel,alerts,hub,weather,history,tools])if(section)main.append(section);
  const toolGrid=tools?.querySelector('.coastal-tools-grid');
  const groups=[['tideTools','Tides & Calendar',['.tablepanel','.calendar-panel']],['mapTools','Coastal Alert Map',['.coastal-map-panel']],['comparisonTools','January 2024 Gauge Reference',['.comparison-panel']],['sourceTools','Data Sources',['.sources']]];
  for(const [id,label,selectors] of groups){
@@ -77,7 +78,7 @@ function updateClock(){
  const availability=$('sourceAvailability');if(availability){availability.hidden=!extra.length||missing.length>0;availability.textContent='Some sources are unavailable or delayed. Check Data Sources for individual status.';}
 }
 
-function render(){renderSummary();renderHistoricalComparison();renderMarine();renderWeather();renderTable();renderCalendar();renderCoastalIntelligence();renderAlerts();renderChart();renderBriefing();renderHazards();renderCampEllisForecast();updateNotice();updateDeliveryStatus();updateClock();}
+function render(){renderSummary();renderHistoricalComparison();renderMarine();renderWeather();renderTable();renderCalendar();renderCoastalIntelligence();renderAlerts();renderChart();renderBriefing();renderHazards();renderCampEllisForecast();if(typeof renderSignalBoard==='function')renderSignalBoard();updateNotice();updateDeliveryStatus();updateClock();}
 async function load(){
 if(state.loading)return;state.loading=true;try{const {delivery}=await getPublicationModule();await delivery.refresh();}catch(_){/* Existing publication remains available and reports its age. */}state.lastAttempt=now();updateClock();const t=now(),start=ymd(t-3*86400000),end=ymd(t+4*86400000);
 const calls=[

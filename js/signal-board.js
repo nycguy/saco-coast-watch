@@ -45,7 +45,7 @@ function signalFreshness(value,at,maxAgeMs){
   return{status:'available',time,age};
 }
 function signalStatusLabel(status){
-  return({available:'Supported',missing:'Missing',stale:'Stale',malformed:'Malformed',future:'Future-dated',contradictory:'Contradictory'}[status]||'Unknown');
+  return({available:'Supported',missing:'Missing',stale:'Stale',malformed:'Malformed',future:'Future-dated',contradictory:'Contradictory',unavailable:'Unavailable'}[status]||'Unknown');
 }
 function signalThresholdBand(value){
   const number=signalNumber(value);
@@ -194,8 +194,8 @@ function buildSignalBoard(input={},at=Date.now()){
   if((!usable.length||snapshotFreshness.status==='stale')&&forecast24.peak&&forecast24.status==='available')forecast24.status=snapshotFreshness.status==='stale'?'stale':'available';
   if((!usable.length||snapshotFreshness.status==='stale')&&forecast72.peak&&forecast72.status==='available')forecast72.status=snapshotFreshness.status==='stale'?'stale':'available';
   if(modelQuality!=='available'){
-    if(forecast24.peak)forecast24.status=modelQuality;
-    if(forecast72.peak)forecast72.status=modelQuality;
+    forecast24.status=modelQuality;
+    forecast72.status=modelQuality;
   }
   const comparison=signalFixedComparison(sourceBriefing,at);
   const alerts=signalAlertRows(input);

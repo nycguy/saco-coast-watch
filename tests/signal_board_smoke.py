@@ -40,12 +40,12 @@ def main():
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), 'Signal Board overflows viewport'
             page.evaluate("""()=>{
               state.obs=[{t:'not-a-time',v:10.5}];
-              state.errors.observed='fixture malformed observation';
+              state.errors.observed=null;
               renderSignalBoard();
             }""")
             page.wait_for_function("document.querySelector('#signalBoardState').textContent==='LIMITED DATA'",timeout=5000)
             assert 'limited data' in page.locator('#signalBoardConclusion').inner_text().lower()
-            assert 'Malformed' in page.locator('#signalBoardCurrent').inner_text()
+            assert 'Malformed' in page.locator('#signalBoardCurrent').inner_text(), page.locator('#signalBoardCurrent').inner_text()
             page.evaluate("""(at)=>{
               state.obs=[{t:at-2*60000,v:10.5}];
               state.errors.observed=null;

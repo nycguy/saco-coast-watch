@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-26T06:30:25Z",
+  "generated_at": "2026-12-26T06:45:23Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "station": "8418150",
   "thresholds_ft_mllw": {
@@ -987321,7 +987321,7 @@
       }
     },
     {
-      "snapshot_at": "2026-12-26T06:30:25Z",
+      "snapshot_at": "2026-12-26T06:45:23Z",
       "snapshot_kind": "realtime",
       "provenance": {
         "forecast": "live_noaa_ofs_capture",
@@ -987339,14 +987339,14 @@
           "forecast": null,
           "predictions": null
         },
-        "latest_observed_ft": 8.25,
-        "latest_observed_at": "2026-12-26T06:24:00Z",
+        "latest_observed_ft": 7.98,
+        "latest_observed_at": "2026-12-26T06:36:00Z",
         "observed_24h_max_ft": 12.38,
         "observed_24h_max_time": "2026-12-25T16:36:00Z",
-        "residual_current_ft": -0.52,
-        "residual_current_at": "2026-12-26T06:24:00Z",
-        "residual_24h_max_ft": 1.52,
-        "residual_24h_max_time": "2026-12-25T06:36:00Z",
+        "residual_current_ft": -0.44,
+        "residual_current_at": "2026-12-26T06:36:00Z",
+        "residual_24h_max_ft": 1.36,
+        "residual_24h_max_time": "2026-12-25T06:48:00Z",
         "forecast_peak_24h_ft": 11.44,
         "forecast_peak_24h_time": "2026-12-26T17:24:00Z",
         "forecast_peak_72h_ft": 13.05,
@@ -987411,7 +987411,7 @@
       },
       "hazards": {
         "schema_version": 1,
-        "generated_at": "2026-12-26T06:30:25.503960Z",
+        "generated_at": "2026-12-26T06:45:23.825942Z",
         "location": {
           "name": "Saco Bay coastal reference",
           "lat": 43.472,
@@ -987431,7 +987431,8 @@
             "code": "high_wind",
             "label": "High Wind",
             "basis": [
-              "NWS land-wind guidance or land-wind alert"
+              "NWS land-wind guidance or land-wind alert",
+              "NWS High Wind Watch"
             ],
             "impact_rank": 1
           },
@@ -987486,7 +987487,8 @@
               "code": "high_wind",
               "label": "High Wind",
               "basis": [
-                "NWS land-wind guidance or land-wind alert"
+                "NWS land-wind guidance or land-wind alert",
+                "NWS High Wind Watch"
               ],
               "impact_rank": 1
             },
@@ -987555,17 +987557,9 @@
             {
               "code": "residual",
               "label": "Portland water-level residual",
-              "at": "2026-12-25T06:36:00Z",
-              "value": 1.52,
+              "at": "2026-12-25T06:48:00Z",
+              "value": 1.36,
               "unit": "ft",
-              "impact_rank": 2
-            },
-            {
-              "code": "marine_wind",
-              "label": "Buoy 44007 gust",
-              "at": "2026-12-25T06:40:00Z",
-              "value": 40.3,
-              "unit": "mph",
               "impact_rank": 1
             },
             {
@@ -987575,6 +987569,14 @@
               "value": 17.4,
               "unit": "ft",
               "impact_rank": 3
+            },
+            {
+              "code": "marine_wind",
+              "label": "Buoy 44007 gust",
+              "at": "2026-12-25T09:00:00Z",
+              "value": 40.3,
+              "unit": "mph",
+              "impact_rank": 1
             },
             {
               "code": "coastal_flood",
@@ -987589,6 +987591,7 @@
             "NWS marine warning for coastal waters",
             "NWS Gale Warning",
             "NWS land-wind guidance or land-wind alert",
+            "NWS High Wind Watch",
             "NWS precipitation guidance or excessive-rain product",
             "Portland observed or NOAA forecast water reaches Minor Flood"
           ],
@@ -987597,7 +987600,7 @@
             "peak_at": "2026-12-28T19:36:00Z",
             "window_start": null,
             "window_end": null,
-            "hours_until_peak": 61.1,
+            "hours_until_peak": 60.8,
             "basis": "NOAA OFS modeled total-water peak"
           },
           "coastal_impact": {
@@ -987821,7 +987824,7 @@
                 }
               ]
             },
-            "hours_until_peak": 60.7,
+            "hours_until_peak": 60.4,
             "data_coverage": {
               "available": 4,
               "assessed": 5,
@@ -987915,7 +987918,21 @@
             }
           }
         },
-        "alerts": [],
+        "alerts": [
+          {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1d7673666e9d54aa761f9d6cee2dd2f677e67ecf.001.1",
+            "event": "High Wind Watch",
+            "severity": "Severe",
+            "urgency": "Future",
+            "certainty": "Possible",
+            "headline": "High Wind Watch issued December 26 at 1:40AM EST until December 28 at 10:00PM EST by NWS Gray ME",
+            "onset": "2026-12-28T13:00:00-05:00",
+            "ends": "2026-12-28T22:00:00-05:00",
+            "expires": "2026-12-26T13:45:00-05:00",
+            "area": "Coastal York; Coastal Rockingham",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1d7673666e9d54aa761f9d6cee2dd2f677e67ecf.001.1"
+          }
+        ],
         "marine_alerts": [
           {
             "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.001233e3b020b97f758f7d852f8eeab4dd8eb8bc.001.1",
@@ -988910,9 +988927,9 @@
             "wave_observed_at": "2026-12-26T05:50:00Z",
             "source": "https://www.ndbc.noaa.gov/data/realtime2/44007.txt",
             "max_24h_speed_mph": 31.3,
-            "max_24h_speed_at": "2026-12-25T06:40:00Z",
+            "max_24h_speed_at": "2026-12-25T07:50:00Z",
             "max_24h_gust_mph": 40.3,
-            "max_24h_gust_at": "2026-12-25T06:40:00Z",
+            "max_24h_gust_at": "2026-12-25T09:00:00Z",
             "max_24h_wave_height_ft": 17.4,
             "max_24h_wave_at": "2026-12-25T06:50:00Z"
           },
@@ -988933,7 +988950,7 @@
             "wave_observed_at": null,
             "source": "https://www.ndbc.noaa.gov/data/realtime2/WEXM1.txt",
             "max_24h_speed_mph": 13.9,
-            "max_24h_speed_at": "2026-12-25T06:45:00Z",
+            "max_24h_speed_at": "2026-12-25T07:00:00Z",
             "max_24h_gust_mph": null,
             "max_24h_gust_at": null,
             "max_24h_wave_height_ft": null,
@@ -989001,7 +989018,8 @@
             "code": "high_wind",
             "label": "High Wind",
             "basis": [
-              "NWS land-wind guidance or land-wind alert"
+              "NWS land-wind guidance or land-wind alert",
+              "NWS High Wind Watch"
             ],
             "impact_rank": 1
           },
@@ -989070,17 +989088,9 @@
           {
             "code": "residual",
             "label": "Portland water-level residual",
-            "at": "2026-12-25T06:36:00Z",
-            "value": 1.52,
+            "at": "2026-12-25T06:48:00Z",
+            "value": 1.36,
             "unit": "ft",
-            "impact_rank": 2
-          },
-          {
-            "code": "marine_wind",
-            "label": "Buoy 44007 gust",
-            "at": "2026-12-25T06:40:00Z",
-            "value": 40.3,
-            "unit": "mph",
             "impact_rank": 1
           },
           {
@@ -989090,6 +989100,14 @@
             "value": 17.4,
             "unit": "ft",
             "impact_rank": 3
+          },
+          {
+            "code": "marine_wind",
+            "label": "Buoy 44007 gust",
+            "at": "2026-12-25T09:00:00Z",
+            "value": 40.3,
+            "unit": "mph",
+            "impact_rank": 1
           },
           {
             "code": "coastal_flood",
@@ -989104,6 +989122,7 @@
           "NWS marine warning for coastal waters",
           "NWS Gale Warning",
           "NWS land-wind guidance or land-wind alert",
+          "NWS High Wind Watch",
           "NWS precipitation guidance or excessive-rain product",
           "Portland observed or NOAA forecast water reaches Minor Flood"
         ],
@@ -989112,7 +989131,7 @@
           "peak_at": "2026-12-28T19:36:00Z",
           "window_start": null,
           "window_end": null,
-          "hours_until_peak": 61.1,
+          "hours_until_peak": 60.8,
           "basis": "NOAA OFS modeled total-water peak"
         },
         "coastal_impact": {
@@ -989336,7 +989355,7 @@
               }
             ]
           },
-          "hours_until_peak": 60.7,
+          "hours_until_peak": 60.4,
           "data_coverage": {
             "available": 4,
             "assessed": 5,
@@ -994768,7 +994787,7 @@
     }
   ],
   "source_health": {
-    "checked_at": "2026-12-26T06:30:25Z",
+    "checked_at": "2026-12-26T06:45:23Z",
     "feeds": [
       {
         "name": "Local news search",

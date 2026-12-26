@@ -74,6 +74,11 @@ test('caller windows are clamped to the 30-minute contract',()=>{
   assert.equal(joined.sources.camp_ellis.capture_status,'missing');
 });
 
+test('rollover-invalid capture timestamps are not joined',()=>{
+  const joined=joinEnvironmentalContext(valid,{camp_ellis:[{capture_status:'captured',valid_time_utc:'2026-02-30T19:20:00Z'}],portland_8418150:[{capture_status:'captured',valid_time_utc:'2026-12-26T19:30:00Z'}]});
+  assert.equal(joined.sources.camp_ellis.capture_status,'missing');
+});
+
 test('public compact projection excludes private fields and unsupported impact claims',()=>{
   const joined=joinEnvironmentalContext(valid,{}),rule=evaluateOnsetRule(valid,joined),compact=toPublicCompact(valid,joined,rule);
   assert.equal(compact.location.spatial_radius_ft,15);
@@ -88,6 +93,14 @@ test('environmental context keeps only safe source fields',()=>{
   assert.equal(record.environmental_context.camp_ellis[0].native_value,13.5);
   assert.equal('raw_narrative' in record.environmental_context.camp_ellis[0],false);
   assert.equal('unexpected' in record.environmental_context,false);
+});
+
+test('derived rule keeps only the reviewed rule contract',()=>{
+  const record=normalizeEvidenceRecord({...valid,derived_rule:{rule_type:'location_specific_water_level_onset',candidate_status:'eligible_preliminary',private_note:'secret',applicability:{location_id:'eastern-ave-corner',spatial_radius_ft:15,private_field:'secret'}}});
+  assert.equal(record.derived_rule.rule_type,'location_specific_water_level_onset');
+  assert.equal(record.derived_rule.applicability.spatial_radius_ft,15);
+  assert.equal('private_note' in record.derived_rule,false);
+  assert.equal('private_field' in record.derived_rule.applicability,false);
 });
 
 test('normalization never changes owner-curated provenance or known location',()=>{

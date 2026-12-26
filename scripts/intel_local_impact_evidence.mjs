@@ -46,6 +46,24 @@ function safeEnvironmentalContext(input={}){
   }
   return safe;
 }
+function safeDerivedRule(input){
+  if(!input||typeof input!=='object')return null;
+  const thresholdDatum=input.threshold_units_and_datum&&typeof input.threshold_units_and_datum==='object'?Object.fromEntries(['camp_ellis','portland_8418150'].filter(key=>typeof input.threshold_units_and_datum[key]==='string').map(key=>[key,input.threshold_units_and_datum[key]])):{};
+  const applicability=input.applicability&&typeof input.applicability==='object'?{location_id:typeof input.applicability.location_id==='string'?input.applicability.location_id:'',spatial_radius_ft:Number(input.applicability.spatial_radius_ft)}:{};
+  return{
+    rule_type:typeof input.rule_type==='string'?input.rule_type:'',
+    trigger_sources:Array.isArray(input.trigger_sources)?input.trigger_sources.filter(key=>Object.hasOwn(SOURCE_CONTRACT,key)):[],
+    trigger_mode:typeof input.trigger_mode==='string'?input.trigger_mode:'',
+    modifiers:Array.isArray(input.modifiers)?input.modifiers.filter(value=>typeof value==='string'):[],
+    threshold_value:input.threshold_value===null||Number.isFinite(input.threshold_value)?input.threshold_value:null,
+    threshold_units_and_datum:thresholdDatum,
+    threshold_is_approximate:Boolean(input.threshold_is_approximate),
+    rule_status:typeof input.rule_status==='string'?input.rule_status:'',
+    applicability,
+    candidate_status:typeof input.candidate_status==='string'?input.candidate_status:'',
+    missing_sources:Array.isArray(input.missing_sources)?input.missing_sources.filter(key=>Object.hasOwn(SOURCE_CONTRACT,key)):[]
+  };
+}
 
 export function intakeQuestions(draft={}){
   const questions=[];
@@ -82,7 +100,7 @@ export function normalizeEvidenceRecord(input={}){
     evidence_maturity:stringValue(input.evidence_maturity)||'reported',
     public_release_status:stringValue(input.public_release_status)||'private',
     environmental_context:safeEnvironmentalContext(input.environmental_context),
-    derived_rule:input.derived_rule&&typeof input.derived_rule==='object'?input.derived_rule:null
+    derived_rule:safeDerivedRule(input.derived_rule)
   };
 }
 
@@ -108,7 +126,7 @@ export function validateEvidenceRecord(input={},options={}){
   return{ok:errors.length===0,errors,record,follow_up_questions:errors.length?intakeQuestions(input):[]};
 }
 
-function captureTime(capture){return Date.parse(capture?.valid_time_utc||capture?.observation_time_utc||capture?.frame_time_utc||'');}
+function captureTime(capture){const value=capture?.valid_time_utc||capture?.observation_time_utc||capture?.frame_time_utc||'';return validIso(value)?Date.parse(value):NaN;}
 function sourceCapture(source_key,captures,at,windowMinutes){
   const rows=Array.isArray(captures?.[source_key])?captures[source_key]:[];
   const matches=rows.filter(row=>row&&row.capture_status==='captured'&&Number.isFinite(captureTime(row))&&Math.abs(captureTime(row)-at)<=windowMinutes*60000).sort((a,b)=>Math.abs(captureTime(a)-at)-Math.abs(captureTime(b)-at));

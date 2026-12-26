@@ -21,7 +21,7 @@ S1.2 adds provenance and replay hardening to the nonproduction Signal Board pres
 
 ## Verification
 
-- `node tests/signal_board_unit.mjs`: 30 Signal Board cases passed.
+- `node tests/signal_board_unit.mjs`: 31 Signal Board cases passed.
 - `node --test tests/signal_board_unit.mjs tests/hazard_modes_unit.mjs tests/event_consolidation_unit.mjs tests/publication.test.mjs`: 4 files passed.
 - Full `node --test tests/*.mjs alerts/test/*.test.mjs`: 293 tests passed.
 - Full `python3 -m unittest discover -s tests -v`: 205 tests passed.

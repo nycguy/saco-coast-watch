@@ -118,7 +118,7 @@ function signalFixedComparison(briefing,at){
   const comparison=briefing?.forecast_change_24h?.comparison;
   if(!comparison||typeof comparison!=='object')return{status:'missing',previous:null,current:null,delta:null};
   const previous=signalNumber(comparison.previous_peak_ft),current=signalNumber(comparison.current_peak_ft);
-  const previousAt=signalTime(comparison.previous_snapshot_at??comparison.baseline_at),currentAt=signalTime(comparison.current_snapshot_at??briefing.current_snapshot?.snapshot_at??briefing.generated_at);
+  const previousAt=signalTime(comparison.previous_snapshot_at??comparison.baseline_at),currentAt=signalTime(comparison.current_snapshot_at??briefing.current_snapshot?.snapshot_at);
   if(previous===null||current===null||previousAt===null||currentAt===null)return{status:'malformed',previous:null,current:null,delta:null};
   const fixed=Math.abs((at-24*SIGNAL_HOUR)-previousAt)<=3.1*SIGNAL_HOUR&&currentAt>=at-45*60000&&currentAt<=at+10*60000;
   if(!fixed)return{status:'missing',previous:null,current:null,delta:null};
@@ -176,6 +176,7 @@ function signalProvenance(at,current,comparison,forecast24,forecast72,quality){
     evaluation_at:at,
     observation_at:current.at,
     fixed_baseline_at:comparison.previousAt??null,
+    comparison_current_at:comparison.currentAt??null,
     forecast_windows:{
       next24:{start_exclusive:at,end_inclusive:at+24*SIGNAL_HOUR},
       next72:{start_exclusive:at,end_inclusive:at+72*SIGNAL_HOUR}
@@ -190,7 +191,8 @@ function signalProvenance(at,current,comparison,forecast24,forecast72,quality){
     ]
   };
 }
-function buildSignalBoard(input={},at=Date.now()){
+function buildSignalBoard(input={},at){
+  at=signalTime(at??input.at)??Date.now();
   const briefing=input.briefing&&typeof input.briefing==='object'?input.briefing:{};
   const lastKnownGood=input.lastKnownGood?.briefing&&typeof input.lastKnownGood.briefing==='object'?input.lastKnownGood.briefing:(input.lastKnownGood&&typeof input.lastKnownGood==='object'?input.lastKnownGood:{});
   const briefingNeedsFallback=!briefing.current_snapshot||!briefing.forecast_change_24h;
@@ -202,7 +204,7 @@ function buildSignalBoard(input={},at=Date.now()){
   const snapshotFreshness=signalFreshness(snapshotGenerated,at,45*60000);
   const tideQuality=signalQualityStatus(signalNormalizeSeries(input.tide),input.tideError);
   const observationQuality=current.quality;
-  const modelQuality=input.modelError?(/contradict/i.test(String(input.modelError))?'contradictory':'unavailable'):(normalized.malformed?'malformed':'available');
+  const modelQuality=input.modelError?(/contradict/i.test(String(input.modelError))?'contradictory':'unavailable'):(normalized.malformed?'malformed':normalized.rows.length?'available':'missing');
   const forecast24={peak:signalWindowPeak(usable,at,at+24*SIGNAL_HOUR),status:'available'};
   const forecast72={peak:signalWindowPeak(usable,at,at+72*SIGNAL_HOUR),status:'available'};
   if(!forecast24.peak)forecast24.peak=signalSnapshotPeak(sourceBriefing,'forecast_peak_24h',at,24);
@@ -275,7 +277,7 @@ function renderSignalBoard(){
   if(sources){sources.replaceChildren();for(const role of board.source_roles){const item=document.createElement('li');item.textContent=role;sources.append(item);}}
   if(notes){notes.replaceChildren();for(const note of board.notes){const item=document.createElement('li');item.textContent=note;notes.append(item);}}
   if(quality){quality.replaceChildren();for(const row of board.provenance.quality){const item=document.createElement('li');item.textContent=row.label+' · '+signalStatusLabel(row.status)+(row.at?' · '+signalTimeLabel(row.at):'');quality.append(item);}}
-  if(provenance){provenance.replaceChildren();const rows=[['Evaluation anchor',signalTimeLabel(board.evaluation_at)],['Next 24h window',signalTimeLabel(board.provenance.forecast_windows.next24.start_exclusive)+' < t ≤ '+signalTimeLabel(board.provenance.forecast_windows.next24.end_inclusive)],['Next 72h window',signalTimeLabel(board.provenance.forecast_windows.next72.start_exclusive)+' < t ≤ '+signalTimeLabel(board.provenance.forecast_windows.next72.end_inclusive)],['Fixed baseline',board.provenance.fixed_baseline_at?signalTimeLabel(board.provenance.fixed_baseline_at):'Unavailable']];for(const [label,value] of rows){const item=document.createElement('li');item.textContent=label+' · '+value;provenance.append(item);}}
+  if(provenance){provenance.replaceChildren();const rows=[['Evaluation anchor',board.evaluation_at],['Next 24h window',board.provenance.forecast_windows.next24.start_exclusive,board.provenance.forecast_windows.next24.end_inclusive],['Next 72h window',board.provenance.forecast_windows.next72.start_exclusive,board.provenance.forecast_windows.next72.end_inclusive],['Fixed baseline',board.provenance.fixed_baseline_at],['Comparison current',board.provenance.comparison_current_at]];provenance.dataset.evaluationAt=new Date(board.evaluation_at).toISOString();provenance.dataset.comparisonCurrentAt=board.provenance.comparison_current_at?new Date(board.provenance.comparison_current_at).toISOString():'';for(const [label,start,end] of rows){const item=document.createElement('li');item.append(label+' · ');if(start){const first=document.createElement('time');first.dateTime=new Date(start).toISOString();first.textContent=signalTimeLabel(start);item.append(first);}else item.append('Unavailable');if(end){item.append(' < t ≤ ');const last=document.createElement('time');last.dateTime=new Date(end).toISOString();last.textContent=signalTimeLabel(end);item.append(last);}provenance.append(item);}}
   if(updated)updated.textContent='Fixed windows · evaluated '+signalTimeLabel(at);
   return board;
 }

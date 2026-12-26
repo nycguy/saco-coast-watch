@@ -13,7 +13,7 @@ def main():
     OUT.mkdir(parents=True,exist_ok=True)
     with sync_playwright() as playwright:
         browser=launch_configured_browser(playwright,'signal-board-candidate')
-        for width in (1440,390):
+        for width in (1440,390,375,320):
             page=browser.new_page(viewport={'width':width,'height':900},has_touch=width<500,is_mobile=width<500)
             install_noaa_fixture(page)
             page.goto(BASE,wait_until='domcontentloaded',timeout=30000)
@@ -67,15 +67,23 @@ def main():
               renderSignalBoard();
             }""")
             page.wait_for_function("document.querySelector('#signalBoardState').textContent==='SUPPORTED'",timeout=5000)
-            page.locator('.signal-board-evidence summary').click()
+            summary=page.locator('.signal-board-evidence summary')
+            summary.focus()
+            page.keyboard.press('Enter')
+            assert page.locator('.signal-board-evidence').get_attribute('open') is not None
             assert page.locator('#signalBoardNotes').is_visible()
             assert page.locator('#signalBoardQuality li').count()==6
-            assert page.locator('#signalBoardProvenance li').count()==4
+            assert page.locator('#signalBoardProvenance li').count()==5
+            assert page.locator('#signalBoardProvenance time').count()==7
+            assert page.locator('#signalBoardProvenance time').first.get_attribute('datetime').endswith('Z')
             assert 'Evaluation anchor' in page.locator('#signalBoardProvenance').inner_text()
             assert 'Next 24h window' in page.locator('#signalBoardProvenance').inner_text()
-            path=OUT/f'signal-board-{width}.png'
-            page.screenshot(path=str(path),full_page=True,animations='disabled')
-            print(f'PASS Signal Board browser viewport {width}px -> {path}',flush=True)
+            if width in (1440,390):
+                path=OUT/f'signal-board-{width}.png'
+                page.screenshot(path=str(path),full_page=True,animations='disabled')
+                print(f'PASS Signal Board browser viewport {width}px -> {path}',flush=True)
+            else:
+                print(f'PASS Signal Board browser viewport {width}px',flush=True)
         browser.close()
 
 if __name__=='__main__':

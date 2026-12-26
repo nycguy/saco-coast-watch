@@ -46,6 +46,33 @@ test('elapsed forecast values are excluded from both future windows',()=>{
   assert.notEqual(board.forecast24.peak.v,14);
 });
 
+test('replay input anchor is honored when no second argument is supplied',()=>{
+  const input={
+    at:AT,
+    briefing:{generated_at:'2026-03-08T11:55:00Z',current_snapshot:{snapshot_at:'2026-03-08T11:55:00Z',water:{latest_observed_ft:10.5,latest_observed_at:'2026-03-08T11:55:00Z'}},forecast_change_24h:{comparison:{baseline_at:'2026-03-07T12:10:00Z',previous_peak_ft:10.1,current_peak_ft:11.2}}},
+    observations:[{t:'2026-03-08T11:58:00Z',v:10.5}],
+    forecast:[{t:'2026-03-08T12:00:00Z',v:20},{t:'2026-03-09T12:00:00Z',v:11.9},{t:'2026-03-11T12:00:00Z',v:12.9},{t:'2026-03-11T12:01:00Z',v:15}],
+    tide:[{t:'2026-03-08T11:55:00Z',v:9.9}],
+    alerts:[]
+  };
+  const board=buildSignalBoard(input);
+  assert.equal(board.evaluation_at,AT);
+  assert.equal(board.forecast24.peak.v,11.9);
+  assert.equal(board.forecast72.peak.v,12.9);
+});
+
+test('forecast fenceposts include upper bounds but exclude the evaluation instant and beyond',()=>{
+  const board=buildSignalBoard({
+    briefing:{generated_at:'2026-03-08T11:55:00Z',current_snapshot:{snapshot_at:'2026-03-08T11:55:00Z',water:{latest_observed_ft:10.5,latest_observed_at:'2026-03-08T11:55:00Z'}},forecast_change_24h:{comparison:{baseline_at:'2026-03-07T12:10:00Z',previous_peak_ft:10.1,current_peak_ft:11.2}}},
+    observations:[{t:'2026-03-08T11:58:00Z',v:10.5}],
+    forecast:[{t:AT,v:20},{t:AT+24*3600000,v:11.9},{t:AT+72*3600000,v:12.9},{t:AT+72*3600000+1,v:15}],
+    tide:[{t:'2026-03-08T11:55:00Z',v:9.9}],
+    alerts:[]
+  },AT);
+  assert.equal(board.forecast24.peak.v,11.9);
+  assert.equal(board.forecast72.peak.v,12.9);
+});
+
 test('stale current data is limited and never becomes an all-clear',()=>{
   const board=fixture({observations:[{t:'2026-03-08T09:00:00Z',v:9.8}]});
   assert.equal(board.state,'LIMITED DATA');
@@ -112,6 +139,13 @@ test('stale briefing and partially malformed forecast force limited data',()=>{
   const stale=fixture({briefing:{generated_at:'2026-03-08T08:00:00Z'},forecast:[{t:'2026-03-08T13:00:00Z',v:11.2},{t:'bad',v:11.3}]});
   assert.equal(stale.state,'LIMITED DATA');
   assert.equal(stale.forecast24.status,'malformed');
+});
+
+test('empty model input is missing rather than supported',()=>{
+  const board=fixture({forecast:[]});
+  assert.equal(board.quality.model,'missing');
+  assert.equal(board.provenance.quality.find(row=>row.key==='model').status,'missing');
+  assert.equal(board.state,'LIMITED DATA');
 });
 
 test('malformed observation rows are visible as limited quality even with a fallback snapshot',()=>{

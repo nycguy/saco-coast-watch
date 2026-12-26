@@ -178,3 +178,35 @@ These are measurements to collect, not current claims:
 - percentage of users who can reach official evidence within 30 seconds in review;
 - production source freshness and degraded-state visibility;
 - notification deduplication and expired-subscription handling after device qualification.
+
+
+## Owner-approved amendment | Local Impact Evidence
+
+Recorded 2026-12-26 ET. This amendment reflects owner-approved product direction from the INTEL-PRODUCT-REVIEW-01 review conversation. It is a planning and data-contract decision only. It does not authorize production, main-branch, notification, Worker/D1 or public raw-data changes.
+
+The first local-impact capability will be data-gated and absent from the UI until real structured evidence exists. The initial data source is owner-curated chat-based reporting. The assistant will extract structured observations, ask for missing required fields and join available SacoCast captures.
+
+The first objective is onset timing at a named location:
+
+- preserve onset, peak and recovery times;
+- use exact WGS84 coordinates and a provisional spatial radius;
+- distinguish splashover, overwash, roadway flooding, standing water and erosion/debris;
+- use Camp Ellis and Portland water-level or tide information together for the first simple rule;
+- keep source-native values and references; do not make an unsupported datum conversion;
+- allow one well-documented observation to establish a preliminary documented precedent;
+- defer wind, wave and other conditional modifiers until more observations exist;
+- produce conditional analogue statements about likely onset timing when current or forecast conditions resemble the documented precedent;
+- keep raw reports, media and identities private;
+- expose only reviewed compact derived evidence.
+
+Initial candidate location:
+
+- Eastern Ave corner;
+- latitude 43.465036;
+- longitude -70.381060;
+- WGS84;
+- provisional impact radius 15 feet.
+
+This work is a future local-evidence package, not a reason to delay the Signal Board minimum useful release. It should be planned alongside the baseline and evidence-contract work, then activated when the first real report is available.
+
+Suggested package treatment: expand INTEL-007, INTEL-008, INTEL-018 and INTEL-026 with the model and intake contract; do not create a public reporting UI in the initial phase.

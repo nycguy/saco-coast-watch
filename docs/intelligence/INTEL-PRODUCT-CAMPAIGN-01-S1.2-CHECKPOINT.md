@@ -11,6 +11,7 @@ S1.2 adds provenance and replay hardening to the nonproduction Signal Board pres
 
 - `f367f0d5237bea21b1f58626b86181c2ac72b24e` — `Add Signal Board provenance disclosure`.
 - `05e7b24164fcf48b6b335568744735dc11b23f25` — `Harden Signal Board replay provenance`.
+- `158d3d7ddcb03c1ae7c00d77f29d818a0eb9a762` — `Require explicit Signal Board snapshot freshness`.
 - The evidence disclosure now shows source quality at the evaluation anchor and a timing contract for the fixed anchor, 24-hour window, 72-hour window, baseline, and comparison-current timestamps.
 - `buildSignalBoard({at})` now honors a captured replay anchor when no second argument is supplied; all windows and comparisons use that single anchor.
 - Empty model input is explicitly `missing`, and wrapper-only publication timestamps cannot make a stale or unspecified current snapshot appear fresh.
@@ -22,7 +23,7 @@ S1.2 adds provenance and replay hardening to the nonproduction Signal Board pres
 
 - `node tests/signal_board_unit.mjs`: 30 Signal Board cases passed.
 - `node --test tests/signal_board_unit.mjs tests/hazard_modes_unit.mjs tests/event_consolidation_unit.mjs tests/publication.test.mjs`: 4 files passed.
-- Full `node --test tests/*.mjs alerts/test/*.test.mjs`: 292 tests passed.
+- Full `node --test tests/*.mjs alerts/test/*.test.mjs`: 293 tests passed.
 - Full `python3 -m unittest discover -s tests -v`: 205 tests passed.
 - JavaScript syntax checks and `git diff --check`: passed.
 - `python3 scripts/build_validation_artifact.py dist`: assembled the validation artifact.
@@ -34,8 +35,8 @@ S1.2 adds provenance and replay hardening to the nonproduction Signal Board pres
 
 The dedicated Signal Board smoke served the assembled `dist` artifact. It verified supported rendering, source roles, Portland boundaries, no horizontal overflow, live-region attributes, machine-readable timestamps, keyboard disclosure opening, malformed/model-error transitions, and provenance layout at 1440px, 390px, 375px, and 320px.
 
-- [Desktop 1440px evidence](evidence/signal-board-1440.png) — SHA-256 `32dbbc4d74f13bda07bd3241dc4aec8db75a3a5adf9d344e7c363c9dd1a4a744`.
-- [Mobile 390px evidence](evidence/signal-board-390.png) — SHA-256 `11f4218b6a860cb82dfacff2c65103d232eff0249205d25ec11b0f1e949950fa`.
+- [Desktop 1440px evidence](evidence/signal-board-1440.png) — SHA-256 `98258767706aa6b3e08f101324825414a87eb92c0a1707cb5ed26809f2b193ea`.
+- [Mobile 390px evidence](evidence/signal-board-390.png) — SHA-256 `76401887e0a773db2563331ff1c741840032badd410167b730d89cf72e19bc54`.
 
 The evidence is deterministic fixture evidence, not live-production acceptance.
 

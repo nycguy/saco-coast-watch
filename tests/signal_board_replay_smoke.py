@@ -36,6 +36,7 @@ def main():
             data['at']=scenario['at']
             page.evaluate("""({data})=>{
               state.briefing=data.briefing||{};
+              state.lastKnownGood=data.lastKnownGood||null;
               state.obs=data.observations||[];
               state.model=data.forecast||[];
               state.pred=data.tide||[];
@@ -43,7 +44,7 @@ def main():
               state.errors={...(state.errors||{}),observed:data.observationError||null,predicted:data.tideError||null,model:data.modelError||null,alerts:data.alertError||null};
               state.briefingError=data.briefingError||null;
               state.lastFetched={...(state.lastFetched||{}),alerts:data.alertsFetched?Date.now():null};
-              renderSignalBoard(Date.parse(data.at));
+              renderSignalBoard(Date.parse(data.at),data.deliveryMode||null);
             }""",{'data':data})
             page.evaluate("document.querySelector('.signal-board-evidence').open=false")
             expected=scenario['expect']

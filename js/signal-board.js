@@ -256,14 +256,14 @@ function buildSignalBoard(input={},at){
   };
 }
 
-function signalBoardInputFromState(at=Date.now()){
+function signalBoardInputFromState(at=Date.now(),deliveryModeOverride=null){
   const briefing=typeof state!=='undefined'?state.briefing:null;
   const delivery=typeof getDataDeliveryStatus==='function'?getDataDeliveryStatus():{};
-  return{at,briefing,observations:typeof state!=='undefined'?state.obs:[],forecast:typeof state!=='undefined'?state.model:[],tide:typeof state!=='undefined'?state.pred:[],alerts:typeof state!=='undefined'?state.alerts:[],alertsFetched:typeof state!=='undefined'?Boolean(state.lastFetched?.alerts):false,observationError:typeof state!=='undefined'?state.errors?.observed:null,tideError:typeof state!=='undefined'?state.errors?.predicted:null,briefingError:typeof state!=='undefined'?state.briefingError:null,alertError:typeof state!=='undefined'?state.errors?.alerts:null,modelError:typeof state!=='undefined'?state.errors?.model:null,deliveryMode:delivery.mode};
+  return{at,briefing,lastKnownGood:typeof state!=='undefined'?state.lastKnownGood:null,observations:typeof state!=='undefined'?state.obs:[],forecast:typeof state!=='undefined'?state.model:[],tide:typeof state!=='undefined'?state.pred:[],alerts:typeof state!=='undefined'?state.alerts:[],alertsFetched:typeof state!=='undefined'?Boolean(state.lastFetched?.alerts):false,observationError:typeof state!=='undefined'?state.errors?.observed:null,tideError:typeof state!=='undefined'?state.errors?.predicted:null,briefingError:typeof state!=='undefined'?state.briefingError:null,alertError:typeof state!=='undefined'?state.errors?.alerts:null,modelError:typeof state!=='undefined'?state.errors?.model:null,deliveryMode:deliveryModeOverride||delivery.mode};
 }
-function renderSignalBoard(at=Date.now()){
+function renderSignalBoard(at=Date.now(),deliveryModeOverride=null){
   const root=typeof $==='function'?$('signalBoard'):null;if(!root||typeof buildSignalBoard!=='function')return null;
-  const board=buildSignalBoard(signalBoardInputFromState(at),at);
+  const board=buildSignalBoard(signalBoardInputFromState(at,deliveryModeOverride),at);
   root.dataset.state=board.state.toLowerCase().replace(/\s+/g,'-');
   const stateNode=$('signalBoardState'),conclusion=$('signalBoardConclusion'),comparison=$('signalBoardComparison'),current=$('signalBoardCurrent'),next24=$('signalBoardNext24'),next72=$('signalBoardNext72'),alerts=$('signalBoardAlerts'),drivers=$('signalBoardDrivers'),sources=$('signalBoardSources'),notes=$('signalBoardNotes'),quality=$('signalBoardQuality'),provenance=$('signalBoardProvenance'),updated=$('signalBoardUpdated');
   if(stateNode){stateNode.textContent=board.display_state;stateNode.className='signal-board-state signal-board-state--'+board.state.toLowerCase().replace(/\s+/g,'-');}

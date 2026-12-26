@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T13:01:00.971591Z",
+  "generated_at": "2026-12-26T13:11:01.622392Z",
   "location": {
     "name": "Saco Bay coastal reference",
     "lat": 43.472,
@@ -11,7 +11,8 @@
       "code": "high_wind",
       "label": "High Wind",
       "basis": [
-        "NWS land-wind guidance or land-wind alert"
+        "NWS land-wind guidance or land-wind alert",
+        "NWS High Wind Watch"
       ],
       "impact_rank": 1
     },
@@ -49,7 +50,8 @@
         "code": "high_wind",
         "label": "High Wind",
         "basis": [
-          "NWS land-wind guidance or land-wind alert"
+          "NWS land-wind guidance or land-wind alert",
+          "NWS High Wind Watch"
         ],
         "impact_rank": 1
       },
@@ -63,6 +65,19 @@
       }
     ],
     "official_alerts": [
+      {
+        "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1d7673666e9d54aa761f9d6cee2dd2f677e67ecf.001.1",
+        "event": "High Wind Watch",
+        "severity": "Severe",
+        "urgency": "Future",
+        "certainty": "Possible",
+        "headline": "High Wind Watch issued December 26 at 1:40AM EST until December 28 at 10:00PM EST by NWS Gray ME",
+        "onset": "2026-12-28T13:00:00-05:00",
+        "ends": "2026-12-28T22:00:00-05:00",
+        "expires": "2026-12-26T13:45:00-05:00",
+        "area": "Coastal York; Coastal Rockingham",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1d7673666e9d54aa761f9d6cee2dd2f677e67ecf.001.1"
+      },
       {
         "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e0c51691635d767db2e8a15e6bc9d5c47c990dd8.001.3",
         "event": "Gale Watch",
@@ -93,6 +108,7 @@
     "recent_impacts": [],
     "reasons": [
       "NWS land-wind guidance or land-wind alert",
+      "NWS High Wind Watch",
       "NWS precipitation guidance or excessive-rain product"
     ],
     "summary": "Heavy Rain is approaching with significant local impact potential.",
@@ -171,7 +187,21 @@
       }
     }
   },
-  "alerts": [],
+  "alerts": [
+    {
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1d7673666e9d54aa761f9d6cee2dd2f677e67ecf.001.1",
+      "event": "High Wind Watch",
+      "severity": "Severe",
+      "urgency": "Future",
+      "certainty": "Possible",
+      "headline": "High Wind Watch issued December 26 at 1:40AM EST until December 28 at 10:00PM EST by NWS Gray ME",
+      "onset": "2026-12-28T13:00:00-05:00",
+      "ends": "2026-12-28T22:00:00-05:00",
+      "expires": "2026-12-26T13:45:00-05:00",
+      "area": "Coastal York; Coastal Rockingham",
+      "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1d7673666e9d54aa761f9d6cee2dd2f677e67ecf.001.1"
+    }
+  ],
   "marine_alerts": [
     {
       "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e0c51691635d767db2e8a15e6bc9d5c47c990dd8.001.3",
@@ -1148,7 +1178,6 @@
     }
   ],
   "errors": {
-    "nws_alerts": "upstream unavailable: The read operation timed out",
     "nws_surf_zone": "upstream returned HTTP 500"
   },
   "sources": {

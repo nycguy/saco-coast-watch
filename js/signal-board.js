@@ -200,7 +200,7 @@ function buildSignalBoard(input={},at){
   const current=signalCurrent({briefing:sourceBriefing,observations:input.observations,observationError:input.observationError},at);
   const normalized=signalNormalizeForecast(input.forecast);
   const usable=normalized.rows.filter(row=>row.t>at&&row.t<=at+72*SIGNAL_HOUR);
-  const snapshotGenerated=signalTime(sourceBriefing.current_snapshot?.snapshot_at||sourceBriefing.generated_at);
+  const snapshotGenerated=signalTime(sourceBriefing.current_snapshot?.snapshot_at);
   const snapshotFreshness=signalFreshness(snapshotGenerated,at,45*60000);
   const tideQuality=signalQualityStatus(signalNormalizeSeries(input.tide),input.tideError);
   const observationQuality=current.quality;

@@ -148,6 +148,13 @@ test('empty model input is missing rather than supported',()=>{
   assert.equal(board.state,'LIMITED DATA');
 });
 
+test('missing current snapshot timestamp remains missing despite a fresh wrapper',()=>{
+  const board=fixture({briefing:{generated_at:'2026-03-08T11:59:00Z',current_snapshot:{water:{latest_observed_ft:10.5,latest_observed_at:'2026-03-08T11:55:00Z'}}}});
+  assert.equal(board.quality.briefing,'missing');
+  assert.equal(board.provenance.quality.find(row=>row.key==='briefing').status,'missing');
+  assert.notEqual(board.state,'SUPPORTED');
+});
+
 test('malformed observation rows are visible as limited quality even with a fallback snapshot',()=>{
   const board=fixture({observations:[{t:'not-a-time',v:10.5}]});
   assert.equal(board.quality.observation,'malformed');

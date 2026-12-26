@@ -19,17 +19,32 @@ export const SOURCE_CONTRACT=Object.freeze({
   cameras:{role:'Official camera capture',native_measurement:'Visual context, not a measurement'}
 });
 
-const ISO=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{3})?)?Z$/;
+const ISO=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{3}))?)?Z$/;
 const PRIVATE_KEYS=new Set(['observation_text_private','raw_report_ref','media_refs','location_notes','reviewer_notes','identity','contact','private_media']);
+const SAFE_CAPTURE_KEYS=new Set(['capture_status','native_value','native_units','native_datum','observation_or_forecast','issue_time_utc','valid_time_utc','retrieval_time_utc','observation_time_utc','frame_time_utc','source_url','alert_identity','alert_status','camera_identity','frame_ref','wave_height','wave_period','wave_direction','wind_speed','gust']);
 const has=(object,key)=>Object.prototype.hasOwnProperty.call(object||{},key);
 const stringValue=(value)=>typeof value==='string'?value.trim():'';
-const validIso=(value)=>typeof value==='string'&&ISO.test(value)&&Number.isFinite(Date.parse(value));
+function validIso(value){
+  if(typeof value!=='string')return false;
+  const match=value.match(ISO);if(!match)return false;
+  const [,year,month,day,hour,minute,second='0',millisecond='0']=match;
+  const date=new Date(Date.UTC(Number(year),Number(month)-1,Number(day),Number(hour),Number(minute),Number(second),Number(millisecond)));
+  return Number.isFinite(date.getTime())&&date.getUTCFullYear()===Number(year)&&date.getUTCMonth()===Number(month)-1&&date.getUTCDate()===Number(day)&&date.getUTCHours()===Number(hour)&&date.getUTCMinutes()===Number(minute)&&date.getUTCSeconds()===Number(second)&&date.getUTCMilliseconds()===Number(millisecond);
+}
 const unique=(values)=>[...new Set(values)];
 function easternTime(utc){
   if(!validIso(utc))return'';
   const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(Date.parse(utc));
   const values=Object.fromEntries(parts.filter(part=>part.type!=='literal').map(part=>[part.type,part.value]));
   return `${values.year}-${values.month}-${values.day} ${values.hour}:${values.minute} ET`;
+}
+function safeEnvironmentalContext(input={}){
+  const safe={};
+  for(const source_key of Object.keys(SOURCE_CONTRACT)){
+    const rows=Array.isArray(input[source_key])?input[source_key]:[];
+    safe[source_key]=rows.filter(row=>row&&typeof row==='object').map(row=>Object.fromEntries(Object.entries(row).filter(([key])=>SAFE_CAPTURE_KEYS.has(key))));
+  }
+  return safe;
 }
 
 export function intakeQuestions(draft={}){
@@ -66,7 +81,7 @@ export function normalizeEvidenceRecord(input={}){
     follow_up_questions:Array.isArray(input.follow_up_questions)?input.follow_up_questions.map(stringValue).filter(Boolean):[],
     evidence_maturity:stringValue(input.evidence_maturity)||'reported',
     public_release_status:stringValue(input.public_release_status)||'private',
-    environmental_context:input.environmental_context&&typeof input.environmental_context==='object'?input.environmental_context:{},
+    environmental_context:safeEnvironmentalContext(input.environmental_context),
     derived_rule:input.derived_rule&&typeof input.derived_rule==='object'?input.derived_rule:null
   };
 }
@@ -101,10 +116,10 @@ function sourceCapture(source_key,captures,at,windowMinutes){
 }
 export function joinEnvironmentalContext(record,captures={},options={}){
   const at=Date.parse(record?.onset_time_utc||'');
-  const windowMinutes=Number.isFinite(options.window_minutes)?options.window_minutes:30;
+  const requestedWindow=Number(options.window_minutes),windowMinutes=Number.isFinite(requestedWindow)?Math.min(30,Math.max(0,requestedWindow)):30;
   const joined={};
   for(const source_key of Object.keys(SOURCE_CONTRACT))joined[source_key]=sourceCapture(source_key,captures,at,windowMinutes);
-  return{join_status:Number.isFinite(at)&&joined.camp_ellis.capture_status==='captured'&&joined.portland_8418150.capture_status==='captured'?'matched':'partial',window_minutes:windowMinutes,anchor_time_utc:Number.isFinite(at)?new Date(at).toISOString():null,sources:joined};
+  return{join_status:Number.isFinite(at)&&joined.camp_ellis.capture_status==='captured'&&joined.portland_8418150.capture_status==='captured'?'matched':'partial',window_minutes:windowMinutes,window_clamped:Number.isFinite(requestedWindow)&&requestedWindow!==windowMinutes,anchor_time_utc:Number.isFinite(at)?new Date(at).toISOString():null,sources:joined};
 }
 
 export function evaluateOnsetRule(record,joined){

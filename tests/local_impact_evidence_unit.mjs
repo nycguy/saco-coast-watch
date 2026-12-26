@@ -30,6 +30,12 @@ test('wrong coordinate or non-provisional radius cannot be accepted as the initi
   assert.match(result.errors.join(' '),/provisional 15 ft/);
 });
 
+test('calendar-rollover timestamps are rejected instead of normalized by Date.parse',()=>{
+  const result=validateEvidenceRecord({...valid,onset_time_utc:'2026-02-30T19:30:00Z'});
+  assert.equal(result.ok,false);
+  assert.match(result.errors.join(' '),/onset_time_utc/);
+});
+
 test('source-native captures join by onset time and keep missing sources explicit',()=>{
   const joined=joinEnvironmentalContext(valid,{camp_ellis:[{capture_status:'captured',valid_time_utc:'2026-12-26T19:20:00Z',native_value:13.5,native_units:'ft MLLW',native_datum:'Camp Ellis source datum'}],portland_8418150:[{capture_status:'captured',valid_time_utc:'2026-12-26T19:35:00Z',native_value:12.1,native_units:'ft MLLW',native_datum:'MLLW'}],ndbc_44007:[]});
   assert.equal(joined.join_status,'matched');
@@ -61,6 +67,13 @@ test('source joins use the inclusive 30-minute bound and exclude older captures'
   assert.equal(joined.sources.portland_8418150.capture_status,'captured');
 });
 
+test('caller windows are clamped to the 30-minute contract',()=>{
+  const joined=joinEnvironmentalContext(valid,{camp_ellis:[{capture_status:'captured',valid_time_utc:'2026-12-26T18:45:00Z'}],portland_8418150:[{capture_status:'captured',valid_time_utc:'2026-12-26T19:30:00Z'}]},{window_minutes:60});
+  assert.equal(joined.window_minutes,30);
+  assert.equal(joined.window_clamped,true);
+  assert.equal(joined.sources.camp_ellis.capture_status,'missing');
+});
+
 test('public compact projection excludes private fields and unsupported impact claims',()=>{
   const joined=joinEnvironmentalContext(valid,{}),rule=evaluateOnsetRule(valid,joined),compact=toPublicCompact(valid,joined,rule);
   assert.equal(compact.location.spatial_radius_ft,15);
@@ -68,6 +81,13 @@ test('public compact projection excludes private fields and unsupported impact c
   assert.equal('raw_report_ref' in compact,false);
   assert.equal('media_refs' in compact,false);
   assert.match(compact.limitations.join(' '),/not a universally validated relationship/);
+});
+
+test('environmental context keeps only safe source fields',()=>{
+  const record=normalizeEvidenceRecord({...valid,environmental_context:{camp_ellis:[{native_value:13.5,raw_narrative:'private'}],unexpected:[{native_value:99}]}});
+  assert.equal(record.environmental_context.camp_ellis[0].native_value,13.5);
+  assert.equal('raw_narrative' in record.environmental_context.camp_ellis[0],false);
+  assert.equal('unexpected' in record.environmental_context,false);
 });
 
 test('normalization never changes owner-curated provenance or known location',()=>{

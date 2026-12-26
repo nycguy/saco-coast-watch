@@ -19,10 +19,10 @@ This segment implements only a private-schema and chat-intake contract. It does 
 | Package | Scope | State | Acceptance |
 |---|---|---|---|
 | S3-E0 | Recover Phase 3 authority, baseline and allowed paths | tested | coordination head and S2 checkpoint recorded |
-| S3-E1 | Private structured evidence record normalizer/validator | in_progress | exact location, radius, phenomenon, timing, maturity and private-reference boundary |
-| S3-E2 | Focused chat-intake follow-up questions | not_started | missing fields produce targeted questions; no raw narrative persistence |
-| S3-E3 | Source-native environmental joins and preliminary onset contract | not_started | Camp Ellis + Portland 8418150 join, explicit missing captures, no datum conversion or wind/wave modifier |
-| S3-E4 | Public-artifact boundary, deterministic tests, artifact/browser regression and independent review | not_started | no private model in `dist`; full validation and review |
+| S3-E1 | Private structured evidence record normalizer/validator | tested | exact location, radius, phenomenon, timing, maturity and private-reference boundary |
+| S3-E2 | Focused chat-intake follow-up questions | tested | missing fields produce targeted questions; no raw narrative persistence |
+| S3-E3 | Source-native environmental joins and preliminary onset contract | tested | Camp Ellis + Portland 8418150 join, explicit missing captures, no datum conversion or wind/wave modifier |
+| S3-E4 | Public-artifact boundary, deterministic tests, artifact/browser regression and independent review | tested | no private model in `dist`; full validation and review |
 
 ## Restart command
 

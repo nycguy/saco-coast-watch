@@ -14,7 +14,7 @@ function hazardSeverity(){return normalizedEventState().impact||{level:'green',l
 function eventDisplayTitle(eventState=normalizedEventState()){return eventState?.event_identity?.label||eventState?.primary_display||'Adaptive Event';}
 function formatDataCoverage(coverage={}){const missing=coverage.missing||[],unassessed=coverage.unassessed||[];if(!Number.isFinite(coverage.available)||!Number.isFinite(coverage.total))return 'Data coverage unavailable';const assessed=Number.isFinite(coverage.assessed)?coverage.assessed:coverage.total;let text=`Data available: ${coverage.available} of ${coverage.total} source types`;if(assessed<coverage.total)text+=` · ${coverage.total-assessed} not checked in this feed`;if(missing.length)text+=` · No current data: ${missing.slice(0,2).join(', ')}`;if(unassessed.length&&assessed===coverage.total)text+=` · Not checked: ${unassessed.slice(0,2).join(', ')}`;return text;}
 function eventMetric(label,value,detail){const node=document.createElement('div');node.className='event-metric';const caption=document.createElement('span');caption.textContent=label;const strong=document.createElement('strong');strong.textContent=value||'--';node.append(caption,strong);if(detail){const small=document.createElement('small');small.textContent=detail;node.append(small);}return node;}
-function fmtHaz(value,digits=1,suffix=''){const n=Number(value);return Number.isFinite(n)?n.toFixed(digits)+suffix:'--';}
+function fmtHaz(value,digits=1,suffix=''){if(value===null||value===undefined||value==='')return '--';const n=typeof value==='number'?value:typeof value==='string'?Number(value):NaN;return Number.isFinite(n)?n.toFixed(digits)+suffix:'--';}
 
 function renderEventFocus(){
  const panel=$('stormModePanel');if(!panel)return;

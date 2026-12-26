@@ -47,13 +47,33 @@ function health(id,ok,label){$(id).textContent=label|| (ok?'Connected':'Unavaila
 
 function metricNumber(id,n,unit,decimals=0){$(id).innerHTML=(Number.isFinite(n)?Number(n).toFixed(decimals):'--')+'<em> '+unit+'</em>';}
 function validMeasurement(measurement){const value=measurement?.value;return typeof value==='number'&&Number.isFinite(value)?value:null;}
+// NWS station observations carry explicit units. Most wind readings are km/h,
+// not m/s; multiplying km/h by the m/s factor inflated KPWM by 3.6x.
+function observationWindMph(measurement){
+ const value=validMeasurement(measurement),unit=String(measurement?.unitCode||'');
+ if(value===null||value<0)return null;
+ if(unit.includes('km_h'))return value*0.621371192237334;
+ if(unit.includes('m_s'))return value*2.2369362920544;
+ if(/(?:^|:)kn(?:$|-)/.test(unit))return value*1.150779448;
+ if(unit.includes('mi_h'))return value;
+ return null; // Unknown units must not be silently interpreted as m/s.
+}
+// Station temperatures also carry explicit units; never interpret unknown units as Celsius.
+function observationTemperatureF(measurement){
+ const value=validMeasurement(measurement),unit=String(measurement?.unitCode||'');
+ if(value===null)return null;
+ if(unit==='wmoUnit:degC')return value*9/5+32;
+ if(unit==='wmoUnit:degF')return value;
+ if(unit==='wmoUnit:K')return (value-273.15)*9/5+32;
+ return null;
+}
 function observationFromNWS(data,station){
  const p=data?.properties||{},rawTime=Date.parse(p.timestamp||'');
  if(!Number.isFinite(rawTime)||now()-rawTime>2*3600000||rawTime>now()+10*60000)throw new Error('Station observation is missing, future-dated, or older than 2 hours');
  const wind=validMeasurement(p.windSpeed),gust=validMeasurement(p.windGust),temp=validMeasurement(p.temperature);
  const humidityRaw=validMeasurement(p.relativeHumidity),humidity=humidityRaw!==null&&humidityRaw>=0&&humidityRaw<=100?humidityRaw:null;
  if(wind===null&&gust===null&&temp===null&&humidity===null)throw new Error('Station did not provide valid wind, air temperature, gust, or relative humidity');
- return {station,t:rawTime,wind:wind===null?null:wind*2.236936,gust:gust===null?null:gust*2.236936,temp:temp===null?null:temp*9/5+32,humidity,direction:validMeasurement(p.windDirection)};
+ return {station,t:rawTime,wind:wind===null?null:observationWindMph(p.windSpeed),gust:gust===null?null:observationWindMph(p.windGust),temp:temp===null?null:observationTemperatureF(p.temperature),humidity,direction:validMeasurement(p.windDirection)};
 }
 function weatherObservationDisplay(observation,at=now(),maxAgeMs=2*3600000){
  const t=Number(observation?.t),age=at-t,base={fresh:false,age:null,wind:null,gust:null,temp:null,humidity:null,direction:null};
@@ -76,7 +96,7 @@ function usableWeatherForecast(rows,at=now(),hours=72,sourceAt=at,maxSourceAgeMs
 }
 function hasUsefulWeatherContent({marine=false,observation=false,forecast=false}={}){return Boolean(marine||observation||forecast);}
 function parseWindSpeed(text){
- if(typeof text==='object'&&text!==null){const v=validMeasurement(text);return v===null?null:(String(text.unitCode||'').includes('km_h')?v*.621371:String(text.unitCode||'').includes('m_s-1')?v*2.236936:v);}
+ if(typeof text==='object'&&text!==null)return observationWindMph(text);
  const m=String(text||'').match(/(\d+(?:\.\d+)?)(?:\s*(?:to|-|–)\s*(\d+(?:\.\d+)?))?/i);
  return m?Number(m[2]??m[1]):null; // upper end for a forecast range, not a gust
 }
@@ -85,5 +105,5 @@ function forecastPeriod(p){
  const begin=Date.parse(p.startTime||''),end=Date.parse(p.endTime||'');
  if(!Number.isFinite(begin)||!Number.isFinite(end)||end<=begin)return null;
  const rawTemp=numericValue(p.temperature),temp=rawTemp===null?null:(p.temperatureUnit==='C'?rawTemp*9/5+32:rawTemp);
- const pop=numericValue(p.probabilityOfPrecipitation?.value);return {t:begin,end,wind:parseWindSpeed(p.windSpeed),gust:typeof p.windGust?.value==='number'&&Number.isFinite(p.windGust.value)?(String(p.windGust.unitCode||'').includes('km_h')?p.windGust.value*.621371:String(p.windGust.unitCode||'').includes('m_s')?p.windGust.value*2.236936:p.windGust.value):null,dir:String(p.windDirection||'—'),temp,pop,summary:String(p.shortForecast||'')};
+ const pop=numericValue(p.probabilityOfPrecipitation?.value);return {t:begin,end,wind:parseWindSpeed(p.windSpeed),gust:observationWindMph(p.windGust),dir:String(p.windDirection||'—'),temp,pop,summary:String(p.shortForecast||'')};
 }

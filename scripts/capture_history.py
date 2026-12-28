@@ -139,7 +139,7 @@ def nws_hourly_forecast():
     data=fetch_json(url); out=[]
     for p in ((data.get("properties") or {}).get("periods") or [])[:72]:
         pop=((p.get("probabilityOfPrecipitation") or {}).get("value"))
-        out.append({"start":p.get("startTime"),"temperature_f":p.get("temperature") if p.get("temperatureUnit")=="F" else None,"wind_mph":parse_speed(p.get("windSpeed")),"wind_direction":p.get("windDirection"),"precip_probability_pct":pop,"summary":p.get("shortForecast")})
+        out.append({"start":p.get("startTime"),"temperature_f":p.get("temperature") if p.get("temperatureUnit")=="F" else None,"wind_mph":parse_speed(p.get("windSpeed")),"gust_mph":parse_speed(p.get("windGust")),"wind_direction":p.get("windDirection"),"precip_probability_pct":pop,"summary":p.get("shortForecast")})
     return {"source":url,"periods":out}
 def summarize_forecast(doc,now):
     periods=[]
@@ -154,15 +154,20 @@ def summarize_forecast(doc,now):
         s=p.get("summary")
         if s and s not in summaries: summaries.append(s)
         if len(summaries)>=4: break
-    return {"source":doc.get("source"),"next24_max_sustained_wind_mph":mx(p24,"wind_mph"),"next72_max_sustained_wind_mph":mx(periods,"wind_mph"),"next24_max_precip_probability_pct":mx(p24,"precip_probability_pct"),"next72_max_precip_probability_pct":mx(periods,"precip_probability_pct"),"next24_summaries":summaries}
+    return {"source":doc.get("source"),"next24_max_sustained_wind_mph":mx(p24,"wind_mph"),"next72_max_sustained_wind_mph":mx(periods,"wind_mph"),"next24_max_gust_mph":mx(p24,"gust_mph"),"next72_max_gust_mph":mx(periods,"gust_mph"),"next24_max_precip_probability_pct":mx(p24,"precip_probability_pct"),"next72_max_precip_probability_pct":mx(periods,"precip_probability_pct"),"next24_summaries":summaries}
 
 def normalize_alert(f):
     p=f.get("properties") or f
-    return {"id":f.get("id") or p.get("id") or p.get("@id"),"event":p.get("event"),"severity":p.get("severity"),"certainty":p.get("certainty"),"urgency":p.get("urgency"),"sent":p.get("sent"),"effective":p.get("effective"),"onset":p.get("onset"),"expires":p.get("expires"),"ends":p.get("ends"),"headline":p.get("headline"),"area":p.get("areaDesc"),"message_type":p.get("messageType"),"references":p.get("references")}
+    return {"id":f.get("id") or p.get("id") or p.get("@id"),"event":p.get("event"),"severity":p.get("severity"),"certainty":p.get("certainty"),"urgency":p.get("urgency"),"status":p.get("status"),"sent":p.get("sent"),"effective":p.get("effective"),"onset":p.get("onset"),"expires":p.get("expires"),"ends":p.get("ends"),"headline":p.get("headline"),"description":p.get("description"),"instruction":p.get("instruction"),"area":p.get("areaDesc"),"url":p.get("@id") or f.get("id"),"message_type":p.get("messageType"),"references":p.get("references"),"source":"NWS point alert feed","applicability":"Saco Bay reference point"}
 def alert_relevant(a): return any(k in (a.get("event") or "").lower() for k in RELEVANT_ALERT)
-def active_alerts():
-    d=safe_json(f"https://api.weather.gov/alerts/active?point={POINT}") or {}
-    return [a for a in (normalize_alert(f) for f in d.get("features") or []) if alert_relevant(a)]
+def active_alerts_report(now=None):
+    d,error=fetch_json_report(f"https://api.weather.gov/alerts/active?point={POINT}")
+    if error: return [],error
+    d=d if isinstance(d,dict) else {}
+    rows=[a for a in (normalize_alert(f) for f in d.get("features") or []) if alert_relevant(a)]
+    filtered,rejected=fh.filter_current_alerts(rows,now or now_utc())
+    return filtered, (f"{len(rejected)} products were excluded by validity checks" if rejected else None)
+def active_alerts(now=None): return active_alerts_report(now)[0]
 def historical_alerts(now,days=7):
     q=urllib.parse.urlencode({"point":POINT,"start":hc.iso(now-dt.timedelta(days=days)),"end":hc.iso(now),"limit":500})
     d=fetch_json("https://api.weather.gov/alerts?"+q)
@@ -305,7 +310,7 @@ def current_snapshot(now=None):
         if tide: residuals.append((ot,ov-tide[1]))
     residual_latest=nearest(residuals,latest[0],15) if latest else None
     residual24=peak(residuals,now-dt.timedelta(hours=24),now)
-    alerts=active_alerts(); marine={}
+    alerts,alert_error=active_alerts_report(now); marine={}
     for station in NDBC:
         try:
             rows,url=ndbc_rows(station); recent=[r for r in rows if (hc.parse_iso(r["observed_at"]) or now)>=now-dt.timedelta(hours=24)]; last=rows[-1] if rows else None
@@ -322,7 +327,7 @@ def current_snapshot(now=None):
     try: hazards=fh.build_snapshot(now)
     except Exception as exc: hazards={"schema_version":1,"generated_at":hc.iso(now),"active_modes":[],"error":str(exc)[:220]}
     p72ft=round(p72[1],2) if p72 else None; astroft=round(astro[1],2) if astro else None
-    snapshot={"snapshot_at":hc.iso(now),"snapshot_kind":"realtime","provenance":{"forecast":"live_noaa_ofs_capture","observations":"NOAA CO-OPS station 8418150","astronomical_tide":"NOAA CO-OPS predictions","marine":"NDBC realtime2","alerts":"NWS API active alerts","weather_forecast":"NWS hourly point forecast","hazards":"NWS forecast grid + Surf Zone Forecast + marine alerts + NHC CurrentStorms and GIS products"},"water":{"station":STATION,"source_errors":{"observations":obs_error,"forecast":model_error,"predictions":pred_error or highs_error},"latest_observed_ft":round(latest[1],2) if latest else None,"latest_observed_at":hc.iso(latest[0]) if latest else None,"observed_24h_max_ft":round(obs24[1],2) if obs24 else None,"observed_24h_max_time":hc.iso(obs24[0]) if obs24 else None,"residual_current_ft":round(residual_latest[1],2) if residual_latest else None,"residual_current_at":hc.iso(residual_latest[0]) if residual_latest else None,"residual_24h_max_ft":round(residual24[1],2) if residual24 else None,"residual_24h_max_time":hc.iso(residual24[0]) if residual24 else None,"forecast_peak_24h_ft":round(p24[1],2) if p24 else None,"forecast_peak_24h_time":hc.iso(p24[0]) if p24 else None,"forecast_peak_72h_ft":p72ft,"forecast_peak_72h_time":hc.iso(p72[0]) if p72 else None,"astronomical_tide_at_peak_ft":astroft,"model_uplift_ft":round(p72ft-astroft,2) if p72ft is not None and astroft is not None else None,"threshold_margins_ft":hc.threshold_margins(p72ft),"high_tides":high_tides},"forecast_conditions":forecast,"hazards":hazards,"marine":{"stations":marine},"alerts":alerts}
+    snapshot={"snapshot_at":hc.iso(now),"snapshot_kind":"realtime","provenance":{"forecast":"live_noaa_ofs_capture","observations":"NOAA CO-OPS station 8418150","astronomical_tide":"NOAA CO-OPS predictions","marine":"NDBC realtime2","alerts":"NWS API active alerts","weather_forecast":"NWS hourly point forecast","hazards":"NWS forecast grid + Surf Zone Forecast + marine alerts + NHC CurrentStorms and GIS products"},"errors":{"alerts":alert_error},"water":{"station":STATION,"datum":"MLLW","thresholds_ft_mllw":hc.THRESHOLDS_FT_MLLW,"forecast_source":"NOAA CO-OPS Gulf of Maine Operational Forecast System","forecast_product":"ofs_water_level","forecast_kind":"total-water guidance","forecast_context_note":"NOAA OFS total-water guidance is not tide-only. Comparing it with the astronomical tide is context, not a validated storm-surge decomposition or local flood-depth estimate.","source_errors":{"observations":obs_error,"forecast":model_error,"predictions":pred_error or highs_error},"latest_observed_ft":round(latest[1],2) if latest else None,"latest_observed_at":hc.iso(latest[0]) if latest else None,"observed_24h_max_ft":round(obs24[1],2) if obs24 else None,"observed_24h_max_time":hc.iso(obs24[0]) if obs24 else None,"residual_current_ft":round(residual_latest[1],2) if residual_latest else None,"residual_current_at":hc.iso(residual_latest[0]) if residual_latest else None,"residual_24h_max_ft":round(residual24[1],2) if residual24 else None,"residual_24h_max_time":hc.iso(residual24[0]) if residual24 else None,"forecast_peak_24h_ft":round(p24[1],2) if p24 else None,"forecast_peak_24h_time":hc.iso(p24[0]) if p24 else None,"forecast_peak_72h_ft":p72ft,"forecast_peak_72h_time":hc.iso(p72[0]) if p72 else None,"astronomical_tide_at_peak_ft":astroft,"model_uplift_ft":round(p72ft-astroft,2) if p72ft is not None and astroft is not None else None,"threshold_margins_ft":hc.threshold_margins(p72ft),"high_tides":high_tides},"forecast_conditions":forecast,"hazards":hazards,"marine":{"stations":marine},"alerts":alerts}
     event_state=fh.derive_event_state(hazards,water=snapshot["water"],marine=snapshot["marine"],alerts=alerts,now=now); hazards["event_state"]=event_state; hazards["severity"]=event_state["impact"]; hazards["active_modes"]=event_state["active_hazards"]; snapshot["event_state"]=event_state
     return snapshot
 

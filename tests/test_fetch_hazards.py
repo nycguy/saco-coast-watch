@@ -30,6 +30,36 @@ class HazardTests(unittest.TestCase):
   codes=[m["code"] for m in h.detect_modes(alerts,{"snowfall_72h_in":0,"ice_72h_in":0},{"max_gust_72h_mph":20,"max_sustained_72h_mph":15},{"qpf_72h_in":0.2},{"min_temp_24h_f":30},{"active":False},{"max_surf_height_ft":8,"rip_current_risk":"High"},marine)]
   for code in ("coastal_flood","high_surf","beach_hazard","marine_hazard"): self.assertIn(code,codes)
   self.assertNotIn("high_wind",codes)
+ def test_alert_filter_rejects_expired_future_malformed_and_canceled_products(self):
+  now=dt.datetime(2026,9,29,12,tzinfo=UTC)
+  def alert(event,start,end,**extra): return {"event":event,"effective":start,"ends":end,**extra}
+  alerts=[alert("Coastal Flood Warning","2026-09-29T10:00:00Z","2026-09-29T16:00:00Z"),alert("Coastal Flood Watch","2026-09-29T13:00:00Z","2026-09-29T18:00:00Z"),alert("Expired Warning","2026-09-28T10:00:00Z","2026-09-29T11:00:00Z"),alert("Future Warning","2026-09-29T13:00:00Z","2026-09-29T18:00:00Z"),alert("Malformed Warning","not-a-time","2026-09-29T18:00:00Z"),alert("Canceled Warning","2026-09-29T10:00:00Z","2026-09-29T16:00:00Z",message_type="Cancel"),alert("Neighbor Warning","2026-09-29T10:00:00Z","2026-09-29T16:00:00Z",applicability=False)]
+  current,rejected=h.filter_current_alerts(alerts,now)
+  self.assertEqual([item["event"] for item in current],["Coastal Flood Warning"]); self.assertEqual(len(rejected),6)
+  untimed,_=h.filter_current_alerts([{"event":"Untimed Warning"}],now); self.assertEqual(untimed,[])
+ def test_malformed_alert_envelope_is_not_silent(self):
+  original=h.safe_json
+  try:
+   h.safe_json=lambda url: ({"unexpected":[]},None) if 'alerts/active?point' in url else ({"features":[]},None)
+   snapshot=h.build_snapshot(dt.datetime(2026,9,29,12,tzinfo=UTC)); self.assertIn('malformed response: features must be a list',snapshot['errors']['nws_alerts'])
+  finally: h.safe_json=original
+ def test_malformed_alert_feature_does_not_crash_snapshot(self):
+  original=h.safe_json
+  try:
+   h.safe_json=lambda url: ({"features":[None]},None) if 'alerts/active?point' in url else ({"features":[]},None)
+   snapshot=h.build_snapshot(dt.datetime(2026,9,29,12,tzinfo=UTC)); self.assertIn('alert feature must be an object',snapshot['errors']['nws_alerts'])
+  finally: h.safe_json=original
+ def test_gust_guidance_distinguishes_available_missing_and_unavailable(self):
+  now=dt.datetime(2026,9,29,12,tzinfo=UTC); rows=[{"start":"2026-09-29T13:00:00Z","end":"2026-09-29T14:00:00Z","gust_mph":None}]
+  self.assertEqual(h.gust_guidance_status(rows,None,now,"https://api.weather.gov/hourly")["status"],"missing")
+  rows[0]["gust_mph"]=31; self.assertEqual(h.gust_guidance_status(rows,None,now,"url")["status"],"available")
+  rows[0]["gust_mph"]=None; self.assertEqual(h.gust_guidance_status([],"upstream unavailable",now,None)["status"],"unavailable")
+ def test_coastal_warning_remains_authoritative_below_portland_threshold(self):
+  now=dt.datetime(2026,9,29,12,tzinfo=UTC); warning={"event":"Coastal Flood Warning","effective":"2026-09-29T10:00:00Z","ends":"2026-09-29T16:00:00Z"}
+  modes=h.detect_modes([warning],{}, {}, {}, {}, {"active":False},{},[],now)
+  hazards={"active_modes":modes,"alerts":[warning],"marine_alerts":[],"winter":{},"rain":{},"wind":{},"cold":{},"tropical":{},"surf":{}}
+  state=h.derive_event_state(hazards,water={"forecast_peak_24h_ft":11.74,"forecast_peak_72h_ft":11.74},marine={"stations":{}},now=now)
+  self.assertIn("coastal_flood",[item["code"] for item in state["active_hazards"]]); self.assertIn("active NWS coastal warning",state["summary"])
  def test_heavy_rain_and_flooding_are_distinct(self):
   codes=[m["code"] for m in h.detect_modes([{"event":"Flood Watch"}],{"snowfall_72h_in":0,"ice_72h_in":0},{"max_gust_72h_mph":10,"max_sustained_72h_mph":10},{"qpf_72h_in":2.1},{"min_temp_24h_f":40},{"active":False},{},[])]
   self.assertIn("heavy_rain",codes); self.assertIn("flooding",codes)

@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "assignment": "ISSUE-014",
+  "issue_url": "https://github.com/nycguy/saco-coast-watch/issues/14",
+  "baseline": "d5a55a59ab7872b186f785ace5118bce7c876465",
+  "captured_at": "2026-12-28T13:34:05Z",
+  "retrieval_policy": "Repository evidence is authoritative for this checkpoint. External sources are not marked verified unless bytes or a directly retrieved primary page are available. No private identifiers, signed URLs or restricted raw data are published.",
+  "environment_limitations": [
+    {
+      "observed_at": "2026-12-28T13:34:05Z",
+      "operation": "public web retrieval",
+      "result": "blocked",
+      "evidence": "Cloud browser navigation returned ERR_TUNNEL_CONNECTION_FAILED",
+      "disposition": "No external source is claimed as retrieved in this checkpoint."
+    }
+  ],
+  "repository_sources": [
+    {
+      "id": "ISSUE-14",
+      "publisher": "GitHub",
+      "title": "Research proposal: Maine coastal flood models, NOAA forecast skill, and January 2024 forensic verification",
+      "url": "https://github.com/nycguy/saco-coast-watch/issues/14",
+      "ref": "issue/14",
+      "retrieval": "GitHub connector",
+      "eligibility": "scope authority",
+      "quality": "primary task record"
+    },
+    {
+      "id": "FCST-001-SOURCE-REGISTER",
+      "publisher": "SacoCast",
+      "title": "Issued forecast source register",
+      "url": "https://github.com/nycguy/saco-coast-watch/blob/research/coastal-forecast-verification/docs/forecast-verification/FCST-001-SOURCE-REGISTER.json",
+      "ref": "research/coastal-forecast-verification",
+      "path": "docs/forecast-verification/FCST-001-SOURCE-REGISTER.json",
+      "blob_sha": "unknown_in_report_output",
+      "retrieval": "GitHub connector",
+      "eligibility": "qualified repository evidence",
+      "quality": "reproducible secondary evidence; original bytes remain private"
+    },
+    {
+      "id": "FCST-001-PAIR-INVENTORY",
+      "publisher": "SacoCast",
+      "title": "Issued forecast pair inventory",
+      "url": "https://github.com/nycguy/saco-coast-watch/blob/research/coastal-forecast-verification/docs/forecast-verification/FCST-001-PAIR-INVENTORY.json",
+      "ref": "research/coastal-forecast-verification",
+      "path": "docs/forecast-verification/FCST-001-PAIR-INVENTORY.json",
+      "retrieval": "GitHub connector",
+      "eligibility": "forecast-gate evidence",
+      "quality": "deterministic inventory"
+    },
+    {
+      "id": "FCST-002-REPORT",
+      "publisher": "SacoCast",
+      "title": "Authorized bounded prospective forecast collection report",
+      "url": "https://github.com/nycguy/saco-coast-watch/blob/research/coastal-prospective-capture/docs/forecast-verification/FCST-002-INFRASTRUCTURE-OWNER-REPORT.md",
+      "ref": "research/coastal-prospective-capture",
+      "path": "docs/forecast-verification/FCST-002-INFRASTRUCTURE-OWNER-REPORT.md",
+      "retrieval": "GitHub connector",
+      "eligibility": "infrastructure/gate evidence",
+      "quality": "deterministic report; activation not authorized"
+    },
+    {
+      "id": "GIS-004-REPORT",
+      "publisher": "SacoCast",
+      "title": "Saco Pilot 01 Phase IV owner report",
+      "url": "https://github.com/nycguy/saco-coast-watch/blob/research/coastal-terrain-and-flood-modeling/research/coastal-terrain-and-flood-modeling/43-PHASE-IV-OWNER-REPORT.md",
+      "ref": "research/coastal-terrain-and-flood-modeling",
+      "path": "research/coastal-terrain-and-flood-modeling/43-PHASE-IV-OWNER-REPORT.md",
+      "retrieval": "GitHub connector",
+      "eligibility": "terrain/bathymetry/datum gate evidence",
+      "quality": "deterministic report"
+    },
+    {
+      "id": "GIS-004-SOURCE-METADATA",
+      "publisher": "SacoCast",
+      "title": "Phase IV source retrieval metadata",
+      "url": "https://github.com/nycguy/saco-coast-watch/blob/research/coastal-terrain-and-flood-modeling/research/coastal-terrain-and-flood-modeling/metadata/phase4-source-retrieval.json",
+      "ref": "research/coastal-terrain-and-flood-modeling",
+      "path": "research/coastal-terrain-and-flood-modeling/metadata/phase4-source-retrieval.json",
+      "retrieval": "GitHub connector",
+      "eligibility": "source retrieval evidence",
+      "quality": "hash-bearing manifest"
+    },
+    {
+      "id": "SCI-002-ASSIGNMENT",
+      "publisher": "SacoCast",
+      "title": "Integrated coastal science, data intelligence and research campaign",
+      "url": "https://github.com/nycguy/saco-coast-watch/blob/ops/project-coordination/docs/coordination/SCI-002-ASSIGNMENT.md",
+      "ref": "ops/project-coordination",
+      "path": "docs/coordination/SCI-002-ASSIGNMENT.md",
+      "retrieval": "GitHub connector",
+      "eligibility": "scientific gate authority",
+      "quality": "coordination assignment"
+    },
+    {
+      "id": "PROJECT-REGISTER",
+      "publisher": "SacoCast",
+      "title": "Project coordination register",
+      "url": "https://github.com/nycguy/saco-coast-watch/blob/ops/project-coordination/docs/coordination/PROJECT-REGISTER.json",
+      "ref": "ops/project-coordination",
+      "path": "docs/coordination/PROJECT-REGISTER.json",
+      "retrieval": "GitHub connector",
+      "eligibility": "assignment authority",
+      "quality": "current register at branch head b7058da3184473537a41049fb79188d94fe4c97a"
+    }
+  ],
+  "public_source_candidates": [
+    {
+      "id": "NWS-GYX-GRID",
+      "publisher": "National Weather Service / Gray",
+      "url": "https://api.weather.gov/gridpoints/GYX/70,49",
+      "role": "operational grid guidance",
+      "retrieved_in_checkpoint": false,
+      "repository_evidence": "FCST-001 captured one current run; 0 eligible pairs",
+      "limitations": "grid point is not Portland gauge or Camp Ellis beach forecast"
+    },
+    {
+      "id": "NWS-GYX-RR9",
+      "publisher": "National Weather Service / Gray",
+      "url": "https://api.weather.gov/products/types/RR9/locations/GYX/latest",
+      "role": "issued Camp Ellis total-water guidance",
+      "retrieved_in_checkpoint": false,
+      "repository_evidence": "FCST-001 captured one current RR9 product; point-specific evidence only",
+      "limitations": "no component decomposition; no compatible Camp Ellis observation pair"
+    },
+    {
+      "id": "NOAA-COOPS",
+      "publisher": "NOAA CO-OPS",
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter",
+      "role": "Portland observations and astronomical predictions",
+      "retrieved_in_checkpoint": false,
+      "repository_evidence": "FCST-001 reports 367 observations and 480 predictions; predictions excluded from issued-forecast skill",
+      "limitations": "observations and predictions are different source roles"
+    },
+    {
+      "id": "NDBC-44007",
+      "publisher": "NOAA NDBC",
+      "url": "https://www.ndbc.noaa.gov/data/realtime2/44007.txt",
+      "role": "offshore observation",
+      "retrieved_in_checkpoint": false,
+      "repository_evidence": "FCST-001 direct request returned HTTP 403",
+      "limitations": "no bytes or statistics claimed"
+    },
+    {
+      "id": "USGS-SIR-2020-5048",
+      "publisher": "USGS",
+      "url": "https://pubs.usgs.gov/publication/sir20205048",
+      "role": "historical high-water-mark/inundation context",
+      "retrieved_in_checkpoint": false,
+      "repository_evidence": "SCI-001 cites Table 1 as historical datum context",
+      "limitations": "not a substitute for January 2024 observations or current sensor tie"
+    },
+    {
+      "id": "USGS-3DHP",
+      "publisher": "USGS",
+      "url": "https://hydro.nationalmap.gov/arcgis/rest/services/3DHP_all/MapServer/60",
+      "role": "waterbody geometry",
+      "retrieved_in_checkpoint": false,
+      "repository_evidence": "GIS-004 source metadata reports 155 polygons",
+      "limitations": "not complete ocean coverage or surveyed banklines"
+    },
+    {
+      "id": "NOAA-ENC-HARBOUR",
+      "publisher": "NOAA ENC Direct to GIS",
+      "url": "https://encdirect.noaa.gov/arcgis/rest/services/encdirect/enc_harbour/MapServer/227",
+      "role": "charted depth areas",
+      "retrieved_in_checkpoint": false,
+      "repository_evidence": "GIS-004 reports 287 depth areas and native chart datum",
+      "limitations": "not a continuous elevation raster; no vertical transformation"
+    },
+    {
+      "id": "ME-CFRM",
+      "publisher": "Maine public agencies / project sources named in Issue 14",
+      "url": null,
+      "role": "state-sponsored scenario/model provenance",
+      "retrieved_in_checkpoint": false,
+      "repository_evidence": "No verified ME-CFRM primary-source record was present in inspected repository artifacts",
+      "limitations": "sponsor, contractor, ADCIRC/SWAN configuration, domain, resolution, license, downloads, maintenance and release status remain unknown"
+    }
+  ],
+  "numerical_claims": [
+    {
+      "claim": "Portland January 10, 2024 observed peak was 13.834 ft MLLW",
+      "source": "GIS-003 Phase III owner report",
+      "status": "repository-reported; not independently reacquired in this checkpoint",
+      "datum": "Portland MLLW",
+      "units": "ft"
+    },
+    {
+      "claim": "Portland January 13, 2024 observed peak was 14.572 ft MLLW",
+      "source": "GIS-003 Phase III owner report",
+      "status": "repository-reported; not independently reacquired in this checkpoint",
+      "datum": "Portland MLLW",
+      "units": "ft"
+    },
+    {
+      "claim": "Camp Ellis January 10 and January 13 values reported as 8.53 ft and 9.43 ft",
+      "source": "GIS-003 Phase III owner report",
+      "status": "repository-reported native radar reference; no Portland conversion",
+      "datum": "native USGS/NAVD88 context unresolved at sensor-zero",
+      "units": "ft"
+    },
+    {
+      "claim": "FCST-002 reports 278 candidate comparisons and 0 eligible pairs",
+      "source": "FCST-002 register/report",
+      "status": "qualified repository evidence",
+      "datum": "pair eligibility gate",
+      "units": "count"
+    }
+  ],
+  "jan_2024_forensic_timeline": [
+    {
+      "event_date": "2024-01-10",
+      "portland_peak": "13.834 ft MLLW (repository-reported)",
+      "peak_timestamp_utc": null,
+      "forecast_snapshots_before_peak": [],
+      "forecast_status": "unknown/unavailable in this checkpoint",
+      "reason": "No original issue-time snapshot was retrieved; do not reconstruct from retrospective products or current endpoints."
+    },
+    {
+      "event_date": "2024-01-13",
+      "portland_peak": "14.572 ft MLLW (repository-reported)",
+      "peak_timestamp_utc": null,
+      "forecast_snapshots_before_peak": [],
+      "forecast_status": "unknown/unavailable in this checkpoint",
+      "reason": "No original issue-time snapshot was retrieved; do not reconstruct from retrospective products or current endpoints."
+    }
+  ],
+  "operational_comparison_status": [
+    {
+      "model": "ME-CFRM",
+      "kind": "scenario/risk model",
+      "status": "unverified",
+      "decision": "not an operational forecast until primary provenance and release/access records are retrieved"
+    },
+    {
+      "model": "STOFS",
+      "kind": "operational model",
+      "status": "not assessed live",
+      "decision": "requires versioned release notes, coverage, datum, cadence and skill evidence"
+    },
+    {
+      "model": "ETSS",
+      "kind": "operational guidance",
+      "status": "not assessed live",
+      "decision": "requires station coverage, issuance identity, lead time, datum and validation evidence"
+    },
+    {
+      "model": "GoMOFS",
+      "kind": "operational model",
+      "status": "not assessed live",
+      "decision": "requires version/versioned archive, coverage, datum, cadence and skill evidence"
+    },
+    {
+      "model": "NWPS/NWS coastal products",
+      "kind": "operational guidance",
+      "status": "partially evidenced",
+      "decision": "NWS GYX grid and RR9 endpoints are real current sources, but no eligible Portland/Camp Ellis skill cohort exists"
+    },
+    {
+      "model": "NOS tide predictions",
+      "kind": "astronomical prediction",
+      "status": "partially evidenced",
+      "decision": "baseline only; not an issued meteorological or total-water forecast"
+    }
+  ],
+  "rights_and_cost": [
+    {
+      "item": "public GitHub repository evidence",
+      "status": "usable",
+      "cost": "$0",
+      "restriction": "compact permission-cleared records only"
+    },
+    {
+      "item": "private forecast/terrain archives",
+      "status": "existing handoffs only",
+      "cost": "$0 recurring target",
+      "restriction": "do not copy private IDs or restricted bytes into public GitHub"
+    },
+    {
+      "item": "new public/paid API or runner",
+      "status": "not authorized",
+      "cost": "prohibited",
+      "restriction": "zero-cost policy"
+    }
+  ],
+  "reproducibility": {
+    "github_api_examples": [
+      "curl -L https://api.github.com/repos/nycguy/saco-coast-watch/contents/docs/forecast-verification/FCST-001-SOURCE-REGISTER.json?ref=research/coastal-forecast-verification",
+      "curl -L https://api.github.com/repos/nycguy/saco-coast-watch/contents/research/coastal-terrain-and-flood-modeling/metadata/phase4-source-retrieval.json?ref=research/coastal-terrain-and-flood-modeling"
+    ],
+    "verification": "Record the returned blob SHA, save UTF-8 content, run sha256sum on the saved bytes, and compare against any hash-bearing source manifest. These commands retrieve repository evidence only; they do not prove that an external URL is currently reachable.",
+    "external_retrieval_status": "not executed successfully in this checkpoint because browser network returned ERR_TUNNEL_CONNECTION_FAILED"
+  }
+}

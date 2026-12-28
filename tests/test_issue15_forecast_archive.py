@@ -29,6 +29,7 @@ def run(issue_hour: int, value: float, product: str = "RR9-20240110"):
     issued = f"2024-01-09T{issue_hour:02d}:00:00Z"
     return {
         "source": "NWS-GYX-RR9",
+        "source_role": "operational_forecast",
         "product_id": product,
         "station_id": STATION,
         "variable": VARIABLE,
@@ -41,13 +42,13 @@ def run(issue_hour: int, value: float, product: str = "RR9-20240110"):
     }
 
 
-def obs(value=13.0):
+def obs(value=13.0, observed_at=PEAK):
     return {
         "station_id": STATION,
         "variable": VARIABLE,
         "unit": UNIT,
         "datum": DATUM,
-        "observed_at": PEAK,
+        "observed_at": observed_at,
         "value": value,
         "quality": "verified",
     }
@@ -57,6 +58,7 @@ def populated_archive():
     archive = new_archive()
     for issue_hour, value in ((0, 12.0), (4, 12.2), (6, 12.6), (8, 12.8), (10, 12.9)):
         append_forecast(archive, run(issue_hour, value))
+    append_observation(archive, obs(12.8, "2024-01-10T11:00:00Z"))
     append_observation(archive, obs())
     return archive
 
@@ -85,6 +87,28 @@ def test_duplicate_is_suppressed_and_changed_payload_is_versioned():
     assert archive["forecasts"][1]["revision_of"] == archive["forecasts"][0]["archive_key"]
 
 
+def test_non_operational_forecast_roles_are_rejected():
+    bad = run(0, 12.0)
+    bad["source_role"] = "astronomical_prediction"
+    with unittest.TestCase().assertRaisesRegex(ValueError, "source_role"):
+        validate_forecast_run(bad)
+
+
+def test_malformed_forecast_records_are_ignored_by_selection():
+    assert select_latest_available(
+        [{}], cutoff="2024-01-09T23:00:00Z", station_id=STATION,
+        variable=VARIABLE, unit=UNIT, datum=DATUM,
+        window_start="2024-01-10T00:00:00Z", window_end="2024-01-10T23:59:59Z",
+    ) is None
+
+
+def test_naive_datetime_objects_are_rejected():
+    bad = obs()
+    bad["observed_at"] = datetime(2024, 1, 10, 12)
+    with unittest.TestCase().assertRaisesRegex(ValueError, "UTC offset"):
+        append_observation(new_archive(), bad)
+
+
 def test_fixed_lead_cutoff_selects_latest_available_without_lookahead():
     archive = populated_archive()
     selected = select_latest_available(
@@ -101,6 +125,7 @@ def test_fixed_lead_cutoff_selects_latest_available_without_lookahead():
 
 def test_verification_has_24_12_6_3_cutoffs_and_no_synthetic_fill():
     empty_forecast_archive = new_archive()
+    append_observation(empty_forecast_archive, obs(12.8, "2024-01-10T11:00:00Z"))
     append_observation(empty_forecast_archive, obs())
     result = verify_event(empty_forecast_archive, event_id="jan-10", station_id=STATION, variable=VARIABLE, unit=UNIT, datum=DATUM, event_start="2024-01-10T00:00:00Z", event_end="2024-01-10T23:59:59Z")
     assert result["status"] == "ok"
@@ -108,6 +133,7 @@ def test_verification_has_24_12_6_3_cutoffs_and_no_synthetic_fill():
     assert all(row["status"] == "missing_forecast" for row in result["lead_results"])
 
     archive = new_archive()
+    append_observation(archive, obs(12.8, "2024-01-10T11:00:00Z"))
     append_observation(archive, obs())
     # Only a 6-hour capture exists. It is valid for the 6-hour and 3-hour
     # cutoffs, but must not be backfilled into the 24-hour or 12-hour rows.
@@ -141,8 +167,33 @@ def test_exact_identity_blocks_cross_station_variable_unit_or_datum_matches():
     )["status"] == "missing_observation"
 
 
+def test_out_of_window_peak_is_rejected():
+    archive = new_archive()
+    append_observation(archive, obs(12.8, "2024-01-10T11:00:00Z"))
+    append_observation(archive, obs())
+    with unittest.TestCase().assertRaisesRegex(ValueError, "event window"):
+        verify_event(
+            archive, event_id="out-of-window", station_id=STATION, variable=VARIABLE,
+            unit=UNIT, datum=DATUM, event_start="2024-01-10T00:00:00Z",
+            event_end="2024-01-10T23:59:59Z", peak_at="2024-01-11T00:00:00Z",
+        )
+
+
+def test_single_observation_is_explicitly_insufficient():
+    archive = new_archive()
+    append_observation(archive, obs())
+    result = verify_event(
+        archive, event_id="insufficient", station_id=STATION, variable=VARIABLE,
+        unit=UNIT, datum=DATUM, event_start="2024-01-10T00:00:00Z",
+        event_end="2024-01-10T23:59:59Z",
+    )
+    assert result["status"] == "insufficient_sample"
+    assert result["lead_results"] == []
+
+
 def test_metrics_are_deterministic_and_do_not_report_missing_rows():
     archive = new_archive()
+    append_observation(archive, obs(12.8, "2024-01-10T11:00:00Z"))
     append_observation(archive, obs())
     result = verify_event(archive, event_id="jan-10", station_id=STATION, variable=VARIABLE, unit=UNIT, datum=DATUM, event_start="2024-01-10T00:00:00Z", event_end="2024-01-10T23:59:59Z")
     assert metrics([result]) == {"schema_version": 1, "leads": {}}

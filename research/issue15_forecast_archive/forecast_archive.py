@@ -16,8 +16,11 @@ from typing import Any, Iterable
 
 
 LEAD_HOURS = (24, 12, 6, 3)
+MIN_OBSERVATION_SAMPLES = 2
+ALLOWED_FORECAST_SOURCE_ROLES = {"operational_forecast"}
 REQUIRED_FORECAST_FIELDS = (
     "source",
+    "source_role",
     "product_id",
     "station_id",
     "variable",
@@ -48,7 +51,12 @@ def parse_utc(value: str) -> datetime:
 
 
 def iso_utc(value: str | datetime) -> str:
-    parsed = parse_utc(value) if isinstance(value, str) else value.astimezone(timezone.utc)
+    if isinstance(value, str):
+        parsed = parse_utc(value)
+    else:
+        if value.tzinfo is None or value.utcoffset() is None:
+            raise ValueError("timestamp must include a UTC offset")
+        parsed = value.astimezone(timezone.utc)
     return parsed.isoformat().replace("+00:00", "Z")
 
 
@@ -79,6 +87,8 @@ def validate_forecast_run(run: dict[str, Any]) -> dict[str, Any]:
     missing = [field for field in REQUIRED_FORECAST_FIELDS if field not in run]
     if missing:
         raise ValueError(f"forecast run missing fields: {', '.join(missing)}")
+    if run["source_role"] not in ALLOWED_FORECAST_SOURCE_ROLES:
+        raise ValueError("source_role must be operational_forecast")
     if not isinstance(run["values"], list) or not run["values"]:
         raise ValueError("forecast run values must be a non-empty list")
     issued = parse_utc(run["issued_at"])
@@ -215,12 +225,17 @@ def select_latest_available(
     start_at, end_at = parse_utc(window_start), parse_utc(window_end)
     candidates = []
     for run in forecasts:
-        issued_at = parse_utc(run["issued_at"])
-        if issued_at > cutoff_at or not _compatible(run, station_id=station_id, variable=variable, unit=unit, datum=datum):
+        try:
+            if not isinstance(run, dict) or run.get("source_role") not in ALLOWED_FORECAST_SOURCE_ROLES:
+                continue
+            issued_at = parse_utc(run["issued_at"])
+            if issued_at > cutoff_at or not _compatible(run, station_id=station_id, variable=variable, unit=unit, datum=datum):
+                continue
+            points = _points_in_window(run, start_at, end_at)
+            if points and run.get("archive_key"):
+                candidates.append((issued_at, parse_utc(run["fetched_at"]), run, points))
+        except (KeyError, TypeError, ValueError):
             continue
-        points = _points_in_window(run, start_at, end_at)
-        if points:
-            candidates.append((issued_at, parse_utc(run["fetched_at"]), run, points))
     if not candidates:
         return None
     _, _, run, points = max(candidates, key=lambda item: (item[0], item[1], item[2]["archive_key"]))
@@ -257,6 +272,16 @@ def verify_event(
     if actual is None:
         return result
     actual_at = parse_utc(peak_at) if peak_at else parse_utc(actual["observed_at"])
+    event_start_at, event_end_at = parse_utc(event_start), parse_utc(event_end)
+    if not event_start_at <= actual_at <= event_end_at:
+        raise ValueError("peak_at must fall within the event window")
+    if actual["sample_count"] < MIN_OBSERVATION_SAMPLES:
+        return {
+            "event_id": event_id,
+            "status": "insufficient_sample",
+            "actual_peak": actual,
+            "lead_results": [],
+        }
     result.update({"status": "ok", "actual_peak": actual, "lead_results": []})
     for lead in lead_hours:
         cutoff = actual_at - timedelta(hours=lead)

@@ -24,10 +24,11 @@ scientific limits, not test fixtures to be promoted.
 
 ## Immutable record contract
 
-Each forecast run must preserve `source`, `product_id`, `station_id`,
+Each forecast run must preserve `source`, `source_role`, `product_id`, `station_id`,
 `variable`, `unit`, `datum`, `issued_at`, `fetched_at`, the complete native
-`values[]` series, and the SHA-256 of the exact raw response. Times are aware
-UTC ISO-8601 values. A valid time before issuance is rejected. A duplicate raw
+`values[]` series, and the SHA-256 of the exact raw response. `source_role` must
+be `operational_forecast`; synthetic forecasts and astronomical predictions are
+rejected before archival. Times are aware UTC ISO-8601 values. A valid time before issuance is rejected. A duplicate raw
 hash for the same source/product/issue is suppressed. A changed payload with
 the same source/product/issue is appended as a revision with `revision_of`; it
 never overwrites the earlier record.
@@ -40,6 +41,10 @@ archived but do not silently enter the metric sample.
 The package is deliberately side-effect free. It does not fetch NOAA, write a
 schedule, publish data, or alter a Worker/D1 path. An approved collector may
 call it only after preserving the original response bytes and source metadata.
+Malformed archived records are ignored by selection rather than allowed to
+crash verification. A supplied event peak must remain inside the declared event
+window, and fewer than two approved/verified observations return
+`insufficient_sample` without producing lead metrics.
 
 ## Fixed-lead verification
 

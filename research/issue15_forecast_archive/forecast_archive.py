@@ -29,6 +29,7 @@ REQUIRED_FORECAST_FIELDS = (
     "issued_at",
     "fetched_at",
     "values",
+    "raw_payload",
     "raw_payload_sha256",
 )
 
@@ -95,9 +96,18 @@ def validate_forecast_run(run: dict[str, Any]) -> dict[str, Any]:
     fetched = parse_utc(run["fetched_at"])
     if fetched < issued:
         raise ValueError("fetched_at cannot precede issued_at")
+    raw_payload = run["raw_payload"]
+    if isinstance(raw_payload, str):
+        raw_bytes = raw_payload.encode("utf-8")
+    elif isinstance(raw_payload, bytes):
+        raw_bytes = raw_payload
+    else:
+        raise ValueError("raw_payload must be UTF-8 text or bytes")
     raw_hash = str(run["raw_payload_sha256"])
     if len(raw_hash) != 64 or any(char not in "0123456789abcdef" for char in raw_hash.lower()):
         raise ValueError("raw_payload_sha256 must be a hexadecimal SHA-256")
+    if sha256_bytes(raw_bytes) != raw_hash.lower():
+        raise ValueError("raw_payload_sha256 does not match raw_payload")
     normalized_values: list[dict[str, Any]] = []
     seen_times: set[str] = set()
     for point in run["values"]:
@@ -254,16 +264,26 @@ def select_latest_available(
             if not isinstance(run, dict) or run.get("source_role") not in ALLOWED_FORECAST_SOURCE_ROLES:
                 continue
             issued_at = parse_utc(run["issued_at"])
-            if issued_at > cutoff_at or not _compatible(run, station_id=station_id, variable=variable, unit=unit, datum=datum):
+            fetched_at = parse_utc(run["fetched_at"])
+            if fetched_at < issued_at or issued_at > cutoff_at or not _compatible(run, station_id=station_id, variable=variable, unit=unit, datum=datum):
+                continue
+            values = run.get("values")
+            if not isinstance(values, list) or any(
+                not isinstance(point, dict) or "valid_at" not in point or parse_utc(point["valid_at"]) < issued_at
+                for point in values
+            ):
                 continue
             points = _points_in_window(run, start_at, end_at)
             if points and run.get("archive_key"):
-                candidates.append((issued_at, parse_utc(run["fetched_at"]), run, points))
+                revision = int(run.get("revision", 0))
+                if revision < 0:
+                    continue
+                candidates.append((issued_at, fetched_at, revision, run, points))
         except (KeyError, TypeError, ValueError):
             continue
     if not candidates:
         return None
-    _, _, run, points = max(candidates, key=lambda item: (item[0], item[1], item[2]["archive_key"]))
+    _, _, _, run, points = max(candidates, key=lambda item: (item[0], item[1], item[2], item[3]["archive_key"]))
     peak = _peak(points)
     assert peak is not None
     return {
@@ -296,8 +316,14 @@ def verify_event(
     result: dict[str, Any] = {"event_id": event_id, "status": "missing_observation", "lead_results": []}
     if actual is None:
         return result
-    actual_at = parse_utc(peak_at) if peak_at else parse_utc(actual["observed_at"])
     event_start_at, event_end_at = parse_utc(event_start), parse_utc(event_end)
+    actual_at = parse_utc(actual["observed_at"])
+    if peak_at:
+        supplied_peak_at = parse_utc(peak_at)
+        if not event_start_at <= supplied_peak_at <= event_end_at:
+            raise ValueError("peak_at must fall within the event window")
+        if supplied_peak_at != actual_at:
+            raise ValueError("peak_at does not match the deterministic observed peak")
     if not event_start_at <= actual_at <= event_end_at:
         raise ValueError("peak_at must fall within the event window")
     if actual["sample_count"] < MIN_OBSERVATION_SAMPLES:

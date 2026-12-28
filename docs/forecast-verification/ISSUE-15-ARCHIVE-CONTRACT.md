@@ -26,7 +26,7 @@ scientific limits, not test fixtures to be promoted.
 
 Each forecast run must preserve `source`, `source_role`, `product_id`, `station_id`,
 `variable`, `unit`, `datum`, `issued_at`, `fetched_at`, the complete native
-`values[]` series, and the SHA-256 of the exact raw response. `source_role` must
+`values[]` series, the exact raw response body, and its matching SHA-256. `source_role` must
 be `operational_forecast`; synthetic forecasts and astronomical predictions are
 rejected before archival. Times are aware UTC ISO-8601 values. A valid time before issuance is rejected. A duplicate raw
 hash for the same source/product/issue is suppressed. A changed payload with
@@ -42,8 +42,9 @@ The package is deliberately side-effect free. It does not fetch NOAA, write a
 schedule, publish data, or alter a Worker/D1 path. An approved collector may
 call it only after preserving the original response bytes and source metadata.
 Malformed archived records are ignored by selection rather than allowed to
-crash verification. A supplied event peak must remain inside the declared event
-window, and fewer than two approved/verified observations return
+crash verification. Selection re-applies issue-before-valid, fetched-after-issued
+and revision-number gates. A supplied event peak must equal the deterministic
+observed peak inside the declared event window, and fewer than two approved/verified observations return
 `insufficient_sample` without producing lead metrics.
 
 ## Fixed-lead verification
@@ -70,8 +71,9 @@ python3 -m py_compile research/issue15_forecast_archive/forecast_archive.py
 git diff --check
 ```
 
-The focused suite has six passing deterministic tests covering UTC and
-issue/valid ordering, duplicate/revision behavior, no-look-ahead cutoff
+The focused suite has passing deterministic tests covering UTC and
+issue/valid ordering, duplicate/revision behavior, raw-payload integrity,
+no-look-ahead cutoff
 selection, missing snapshots, identity/datum rejection and deterministic
 metrics. These tests qualify the contract only; they do not qualify NOAA
 coverage, an operational schedule, forecast skill, a Camp Ellis datum

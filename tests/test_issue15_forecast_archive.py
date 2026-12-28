@@ -27,6 +27,7 @@ PEAK = "2024-01-10T12:00:00Z"
 
 def run(issue_hour: int, value: float, product: str = "RR9-20240110"):
     issued = f"2024-01-09T{issue_hour:02d}:00:00Z"
+    payload = f"{issued}:{value}"
     return {
         "source": "NWS-GYX-RR9",
         "source_role": "operational_forecast",
@@ -38,7 +39,8 @@ def run(issue_hour: int, value: float, product: str = "RR9-20240110"):
         "issued_at": issued,
         "fetched_at": "2024-01-09T23:00:00Z",
         "values": [{"valid_at": PEAK, "value": value}],
-        "raw_payload_sha256": hashlib.sha256(f"{issued}:{value}".encode()).hexdigest(),
+        "raw_payload": payload,
+        "raw_payload_sha256": hashlib.sha256(payload.encode()).hexdigest(),
     }
 
 
@@ -104,6 +106,29 @@ def test_malformed_forecast_records_are_ignored_by_selection():
     ) is None
 
 
+def test_selection_rejects_preissue_values_and_fetches_before_issue():
+    preissue = run(0, 12.0)
+    preissue["values"] = [{"valid_at": "2024-01-08T23:00:00Z", "value": 12.0}]
+    preissue["raw_payload"] = "preissue"
+    preissue["raw_payload_sha256"] = hashlib.sha256(b"preissue").hexdigest()
+    early_fetch = run(0, 12.1)
+    early_fetch["fetched_at"] = "2024-01-08T23:00:00Z"
+    early_fetch["raw_payload"] = "early-fetch"
+    early_fetch["raw_payload_sha256"] = hashlib.sha256(b"early-fetch").hexdigest()
+    assert select_latest_available(
+        [preissue, early_fetch], cutoff="2024-01-09T23:00:00Z", station_id=STATION,
+        variable=VARIABLE, unit=UNIT, datum=DATUM,
+        window_start="2024-01-10T00:00:00Z", window_end="2024-01-10T23:59:59Z",
+    ) is None
+
+
+def test_raw_payload_hash_must_match_payload():
+    bad = run(0, 12.0)
+    bad["raw_payload_sha256"] = hashlib.sha256(b"different").hexdigest()
+    with unittest.TestCase().assertRaisesRegex(ValueError, "does not match"):
+        validate_forecast_run(bad)
+
+
 def test_malformed_observations_are_ignored_by_verification():
     archive = new_archive()
     append_observation(archive, obs())
@@ -155,6 +180,7 @@ def test_verification_has_24_12_6_3_cutoffs_and_no_synthetic_fill():
         item = run(0, value, product=issue_at)
         item["issued_at"] = issue_at
         item["fetched_at"] = "2024-01-10T12:01:00Z"
+        item["raw_payload"] = issue_at
         item["raw_payload_sha256"] = hashlib.sha256(issue_at.encode()).hexdigest()
         item["values"] = [{"valid_at": PEAK, "value": value}]
         append_forecast(archive, item)
@@ -191,6 +217,35 @@ def test_out_of_window_peak_is_rejected():
             unit=UNIT, datum=DATUM, event_start="2024-01-10T00:00:00Z",
             event_end="2024-01-10T23:59:59Z", peak_at="2024-01-11T00:00:00Z",
         )
+
+
+def test_supplied_peak_must_match_deterministic_observed_peak():
+    archive = new_archive()
+    append_observation(archive, obs(12.8, "2024-01-10T11:00:00Z"))
+    append_observation(archive, obs(12.7, "2024-01-10T10:00:00Z"))
+    with unittest.TestCase().assertRaisesRegex(ValueError, "deterministic observed peak"):
+        verify_event(
+            archive, event_id="peak-mismatch", station_id=STATION, variable=VARIABLE,
+            unit=UNIT, datum=DATUM, event_start="2024-01-10T00:00:00Z",
+            event_end="2024-01-10T23:59:59Z", peak_at="2024-01-10T12:00:00Z",
+        )
+
+
+def test_revision_number_breaks_issue_and_fetch_ties():
+    archive = new_archive()
+    first = run(0, 12.0)
+    revised = run(0, 12.1)
+    revised["raw_payload"] = "revision-1"
+    revised["raw_payload_sha256"] = hashlib.sha256(b"revision-1").hexdigest()
+    first_key = append_forecast(archive, first)
+    revised_key = append_forecast(archive, revised)
+    assert revised_key != first_key
+    selected = select_latest_available(
+        archive["forecasts"], cutoff="2024-01-09T23:00:00Z", station_id=STATION,
+        variable=VARIABLE, unit=UNIT, datum=DATUM,
+        window_start="2024-01-10T00:00:00Z", window_end="2024-01-10T23:59:59Z",
+    )
+    assert selected["forecast_value"] == 12.1
 
 
 def test_single_observation_is_explicitly_insufficient():

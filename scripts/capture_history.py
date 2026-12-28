@@ -157,14 +157,18 @@ def summarize_forecast(doc,now):
     return {"source":doc.get("source"),"next24_max_sustained_wind_mph":mx(p24,"wind_mph"),"next72_max_sustained_wind_mph":mx(periods,"wind_mph"),"next24_max_gust_mph":mx(p24,"gust_mph"),"next72_max_gust_mph":mx(periods,"gust_mph"),"next24_max_precip_probability_pct":mx(p24,"precip_probability_pct"),"next72_max_precip_probability_pct":mx(periods,"precip_probability_pct"),"next24_summaries":summaries}
 
 def normalize_alert(f):
-    p=f.get("properties") or f
+    if not isinstance(f,dict): return None
+    p=f.get("properties")
+    if not isinstance(p,dict): return None
     return {"id":f.get("id") or p.get("id") or p.get("@id"),"event":p.get("event"),"severity":p.get("severity"),"certainty":p.get("certainty"),"urgency":p.get("urgency"),"status":p.get("status"),"sent":p.get("sent"),"effective":p.get("effective"),"onset":p.get("onset"),"expires":p.get("expires"),"ends":p.get("ends"),"headline":p.get("headline"),"description":p.get("description"),"instruction":p.get("instruction"),"area":p.get("areaDesc"),"url":p.get("@id") or f.get("id"),"message_type":p.get("messageType"),"references":p.get("references"),"source":"NWS point alert feed","applicability":"Saco Bay reference point"}
-def alert_relevant(a): return any(k in (a.get("event") or "").lower() for k in RELEVANT_ALERT)
+def alert_relevant(a): return isinstance(a,dict) and any(k in (a.get("event") or "").lower() for k in RELEVANT_ALERT)
 def active_alerts_report(now=None):
     d,error=fetch_json_report(f"https://api.weather.gov/alerts/active?point={POINT}")
     if error: return [],error
-    d=d if isinstance(d,dict) else {}
-    rows=[a for a in (normalize_alert(f) for f in d.get("features") or []) if alert_relevant(a)]
+    if not isinstance(d,dict) or not isinstance(d.get("features"),list): return [],"malformed response: features must be a list"
+    features=d["features"]
+    if any(not isinstance(f,dict) or not isinstance(f.get("properties"),dict) for f in features): return [],"malformed response: alert feature must be an object"
+    rows=[a for a in (normalize_alert(f) for f in features) if alert_relevant(a)]
     filtered,rejected=fh.filter_current_alerts(rows,now or now_utc())
     return filtered, (f"{len(rejected)} products were excluded by validity checks" if rejected else None)
 def active_alerts(now=None): return active_alerts_report(now)[0]

@@ -13,6 +13,18 @@ class CaptureTests(unittest.TestCase):
     {"id":"bad","properties":{"event":"Coastal Flood Warning","effective":"bad-time","ends":"2026-09-29T16:00:00Z"}}]},None)
    rows=c.active_alerts(dt.datetime(2026,9,29,12,tzinfo=dt.timezone.utc)); self.assertEqual([row["id"] for row in rows],["current"])
   finally: c.fetch_json_report=original
+ def test_active_alert_report_preserves_malformed_envelope(self):
+  original=c.fetch_json_report
+  try:
+   c.fetch_json_report=lambda _url: ({"features":{}},None)
+   rows,error=c.active_alerts_report(dt.datetime(2026,9,29,12,tzinfo=dt.timezone.utc)); self.assertEqual(rows,[]); self.assertIn('features must be a list',error)
+  finally: c.fetch_json_report=original
+ def test_active_alert_report_preserves_malformed_nested_properties(self):
+  original=c.fetch_json_report
+  try:
+   c.fetch_json_report=lambda _url: ({"features":[{"properties":[]} ]},None)
+   rows,error=c.active_alerts_report(dt.datetime(2026,9,29,12,tzinfo=dt.timezone.utc)); self.assertEqual(rows,[]); self.assertIn('alert feature must be an object',error)
+  finally: c.fetch_json_report=original
  def test_active_alert_report_preserves_fetch_failure(self):
   original=c.fetch_json_report
   try:

@@ -141,6 +141,20 @@ def test_malformed_observations_are_ignored_by_verification():
     assert result["status"] == "insufficient_sample"
 
 
+def test_unhashable_quality_and_missing_collections_are_safe():
+    archive = new_archive()
+    archive["observations"].append({"station_id": STATION, "quality": [], "value": 12.0})
+    result = verify_event(
+        archive, event_id="unhashable-quality", station_id=STATION,
+        variable=VARIABLE, unit=UNIT, datum=DATUM,
+        event_start="2024-01-10T00:00:00Z", event_end="2024-01-10T23:59:59Z",
+    )
+    assert result["status"] == "missing_observation"
+    assert verify_event({"observations": []}, event_id="missing-forecasts", station_id=STATION,
+                        variable=VARIABLE, unit=UNIT, datum=DATUM,
+                        event_start="2024-01-10T00:00:00Z", event_end="2024-01-10T23:59:59Z")["status"] == "missing_observation"
+
+
 def test_naive_datetime_objects_are_rejected():
     bad = obs()
     bad["observed_at"] = datetime(2024, 1, 10, 12)

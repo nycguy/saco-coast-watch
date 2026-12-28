@@ -225,8 +225,9 @@ def observed_peak(observations: Iterable[dict[str, Any]], *, start: str, end: st
     start_at, end_at = parse_utc(start), parse_utc(end)
     allowed = quality or {"approved", "verified"}
     points = []
-    for item in observations:
-        if not isinstance(item, dict) or item.get("quality") not in allowed:
+    for item in observations if isinstance(observations, (list, tuple)) else []:
+        item_quality = item.get("quality") if isinstance(item, dict) else None
+        if not isinstance(item, dict) or not isinstance(item_quality, str) or item_quality not in allowed:
             continue
         if "observed_at" not in item or "value" not in item:
             continue
@@ -259,7 +260,7 @@ def select_latest_available(
     cutoff_at = parse_utc(cutoff)
     start_at, end_at = parse_utc(window_start), parse_utc(window_end)
     candidates = []
-    for run in forecasts:
+    for run in forecasts if isinstance(forecasts, (list, tuple)) else []:
         try:
             if not isinstance(run, dict) or run.get("source_role") not in ALLOWED_FORECAST_SOURCE_ROLES:
                 continue
@@ -308,8 +309,14 @@ def verify_event(
     peak_at: str | None = None,
     lead_hours: tuple[int, ...] = LEAD_HOURS,
 ) -> dict[str, Any]:
+    if not isinstance(archive, dict):
+        return {"event_id": event_id, "status": "missing_observation", "lead_results": []}
+    observations = archive.get("observations")
+    forecasts = archive.get("forecasts")
+    if not isinstance(observations, list):
+        return {"event_id": event_id, "status": "missing_observation", "lead_results": []}
     actual = observed_peak(
-        [item for item in archive["observations"] if _compatible(item, station_id=station_id, variable=variable, unit=unit, datum=datum)],
+        [item for item in observations if _compatible(item, station_id=station_id, variable=variable, unit=unit, datum=datum)],
         start=event_start,
         end=event_end,
     )
@@ -337,7 +344,7 @@ def verify_event(
     for lead in lead_hours:
         cutoff = actual_at - timedelta(hours=lead)
         selected = select_latest_available(
-            archive["forecasts"], cutoff=iso_utc(cutoff), station_id=station_id,
+            forecasts if isinstance(forecasts, list) else [], cutoff=iso_utc(cutoff), station_id=station_id,
             variable=variable, unit=unit, datum=datum, window_start=event_start, window_end=event_end,
         )
         if selected is None:

@@ -3,6 +3,9 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT/'sc
 P=ROOT/'scripts'/'fetch_briefing.py'; S=importlib.util.spec_from_file_location('fetch_briefing',P); f=importlib.util.module_from_spec(S); S.loader.exec_module(f)
 UTC=dt.timezone.utc
 class BriefingTests(unittest.TestCase):
+ def test_warning_caveat_is_explicit_below_portland_threshold(self):
+  caveat=f._portland_warning_caveat({"forecast_peak_24h_ft":11.74},{"official_alerts":[{"event":"Coastal Flood Warning"}]})
+  self.assertIn("remains authoritative",caveat); self.assertIn("below the 12.0 ft gauge threshold",caveat); self.assertIn("local waves",caveat)
  def test_briefing_priorities_lead_with_high_water_and_forecast_change(self):
   now=dt.datetime(2026,10,14,12,tzinfo=UTC)
   state={'coastal_impact':{'windows':[

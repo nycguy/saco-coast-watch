@@ -77,6 +77,8 @@ function renderEventHistory(){
 function renderBriefing(){
  const b=state.briefing;
  if(!b){if(state.briefingError){$('briefPast').textContent='Briefing temporarily unavailable.';$('briefChange').textContent='NOAA chart remains available above.';$('briefNext').textContent='Use the live water-level outlook above.';$('briefPulse').textContent='Weather-related local scan unavailable.';$('briefUpdated').textContent='Briefing feed unavailable';}return;}
+ const generatedAt=Date.parse(b.generated_at||''),deliveryStatus=typeof getDataDeliveryStatus==='function'?getDataDeliveryStatus():{};
+ if(deliveryStatus.mode!=='independent'&&deliveryStatus.mode!=='unknown'&&(!Number.isFinite(generatedAt)||now()-generatedAt>45*60*1000||generatedAt>now()+10*60*1000)){state.briefing=null;state.briefingError='Degraded-delivery briefing is stale';return renderBriefing();}
  $('briefPast').textContent=b.past_24h?.dashboard_text||b.past_24h?.text||'Past-24-hour summary unavailable.';
  $('briefChange').textContent=b.forecast_change_24h?.dashboard_text||b.forecast_change_24h?.text||'A fixed-window forecast comparison is unavailable.';
  $('briefNext').textContent=b.next_24h?.dashboard_text||b.next_24h?.text||'Next-24-hour guidance unavailable.';

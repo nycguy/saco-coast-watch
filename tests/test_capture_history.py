@@ -3,6 +3,40 @@ import importlib.util, pathlib, sys, unittest
 ROOT=pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT/'scripts'))
 P=ROOT/'scripts'/'capture_history.py'; S=importlib.util.spec_from_file_location('capture_history',P); c=importlib.util.module_from_spec(S); S.loader.exec_module(c)
 class CaptureTests(unittest.TestCase):
+ def test_active_alerts_filter_expired_future_and_malformed_products(self):
+  original=c.fetch_json_report
+  try:
+   c.fetch_json_report=lambda _url:({"features":[
+    {"id":"current","properties":{"event":"Coastal Flood Warning","effective":"2026-09-29T10:00:00Z","ends":"2026-09-29T16:00:00Z"}},
+    {"id":"expired","properties":{"event":"Coastal Flood Warning","effective":"2026-09-28T10:00:00Z","ends":"2026-09-29T11:00:00Z"}},
+    {"id":"future","properties":{"event":"Coastal Flood Watch","effective":"2026-09-29T13:00:00Z","ends":"2026-09-29T16:00:00Z"}},
+    {"id":"bad","properties":{"event":"Coastal Flood Warning","effective":"bad-time","ends":"2026-09-29T16:00:00Z"}}]},None)
+   rows=c.active_alerts(dt.datetime(2026,9,29,12,tzinfo=dt.timezone.utc)); self.assertEqual([row["id"] for row in rows],["current"])
+  finally: c.fetch_json_report=original
+ def test_active_alert_report_preserves_malformed_envelope(self):
+  original=c.fetch_json_report
+  try:
+   c.fetch_json_report=lambda _url: ({"features":{}},None)
+   rows,error=c.active_alerts_report(dt.datetime(2026,9,29,12,tzinfo=dt.timezone.utc)); self.assertEqual(rows,[]); self.assertIn('features must be a list',error)
+  finally: c.fetch_json_report=original
+ def test_active_alert_report_preserves_malformed_nested_properties(self):
+  original=c.fetch_json_report
+  try:
+   c.fetch_json_report=lambda _url: ({"features":[{"properties":[]} ]},None)
+   rows,error=c.active_alerts_report(dt.datetime(2026,9,29,12,tzinfo=dt.timezone.utc)); self.assertEqual(rows,[]); self.assertIn('alert feature must be an object',error)
+  finally: c.fetch_json_report=original
+ def test_active_alert_report_preserves_missing_event(self):
+  original=c.fetch_json_report
+  try:
+   c.fetch_json_report=lambda _url: ({"features":[{"properties":{}}]},None)
+   rows,error=c.active_alerts_report(dt.datetime(2026,9,29,12,tzinfo=dt.timezone.utc)); self.assertEqual(rows,[]); self.assertIn('missing event',error)
+  finally: c.fetch_json_report=original
+ def test_active_alert_report_preserves_fetch_failure(self):
+  original=c.fetch_json_report
+  try:
+   c.fetch_json_report=lambda _url:(None,'upstream unavailable: timeout')
+   rows,error=c.active_alerts_report(dt.datetime(2026,9,29,12,tzinfo=dt.timezone.utc)); self.assertEqual(rows,[]); self.assertIn('timeout',error)
+  finally: c.fetch_json_report=original
  def test_secondary_source_health_distinguishes_empty_malformed_and_unavailable(self):
   rows,status=c.collect_public_source('News',lambda:[])
   self.assertEqual(rows,[]); self.assertEqual(status['status'],'available'); self.assertEqual(status['item_count'],0)

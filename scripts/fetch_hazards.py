@@ -230,21 +230,96 @@ def precip_category(summary):
     return "Dry / Clouds"
 
 
-def normalize_alert(feature):
-    props = (feature or {}).get("properties") or {}
+def normalize_alert(feature, source="NWS point alert feed", applicability="Saco Bay reference query"):
+    if not isinstance(feature, dict):
+        return None
+    props = (feature or {}).get("properties")
+    if not isinstance(props, dict):
+        return None
     return {
         "id": feature.get("id") or props.get("@id"),
         "event": props.get("event"),
         "severity": props.get("severity"),
         "urgency": props.get("urgency"),
         "certainty": props.get("certainty"),
+        "status": props.get("status"),
+        "message_type": props.get("messageType"),
+        "sent": props.get("sent"),
+        "effective": props.get("effective"),
         "headline": props.get("headline"),
+        "description": props.get("description"),
+        "instruction": props.get("instruction"),
         "onset": props.get("onset"),
         "ends": props.get("ends"),
         "expires": props.get("expires"),
         "area": props.get("areaDesc"),
         "url": props.get("@id") or feature.get("id"),
+        "source": source,
+        "applicability": applicability,
     }
+
+
+def alert_interval(alert):
+    """Return the official active interval, or ``None`` for malformed timing."""
+    start_raw = alert.get("effective") or alert.get("onset")
+    start = parse_iso(start_raw) if start_raw else None
+    if alert.get("effective") and not parse_iso(alert.get("effective")):
+        return None
+    if alert.get("onset") and not parse_iso(alert.get("onset")):
+        return None
+    end = parse_iso(alert.get("ends")) if alert.get("ends") else None
+    if not end and alert.get("expires"):
+        end = parse_iso(alert.get("expires"))
+    if not end or start_raw and not start:
+        return None
+    if start and end and end <= start:
+        return None
+    return start, end
+
+
+def filter_current_alerts(alerts, now=None):
+    """Keep only current, applicable NWS products with valid official timing.
+
+    The active NWS endpoint is expected to be current, but retaining this gate
+    keeps malformed fixtures, stale cached products and future products from
+    changing event focus or severity.
+    """
+    now = now or now_utc()
+    current, rejected = [], []
+    for alert in alerts or []:
+        if not isinstance(alert, dict) or alert.get("applicability") is False:
+            rejected.append("inapplicable")
+            continue
+        event = str(alert.get("event") or "").strip()
+        if not event:
+            rejected.append("missing event")
+            continue
+        if str(alert.get("message_type") or "").lower() == "cancel" or str(alert.get("status") or "").lower() in ("canceled", "cancelled"):
+            rejected.append("canceled")
+            continue
+        interval = alert_interval(alert)
+        if interval is None:
+            rejected.append("malformed timing")
+            continue
+        start, end = interval
+        if start and start > now or end and end <= now:
+            rejected.append("outside validity")
+            continue
+        current.append(alert)
+    return current, rejected
+
+
+def gust_guidance_status(rows, hourly_error, checked_at, source_url):
+    """Describe whether land-forecast gust guidance is present or unavailable."""
+    gust24, _ = max_field(rows, "gust_mph", 24, checked_at)
+    gust72, _ = max_field(rows, "gust_mph", 72, checked_at)
+    status = "available" if gust24 is not None or gust72 is not None else ("unavailable" if hourly_error else "missing")
+    message = {
+        "available": "NWS hourly land forecast includes gust values.",
+        "missing": "NWS returned hourly land forecast periods but no gust values.",
+        "unavailable": "NWS hourly land forecast was unavailable; gust guidance cannot be assessed.",
+    }[status]
+    return {"status": status, "message": message, "source": "NWS hourly land forecast", "source_url": source_url, "checked_at": iso(checked_at), "valid_until": rows[-1].get("end") if rows else None}
 
 
 def haversine_miles(lat1, lon1, lat2, lon2):
@@ -886,10 +961,12 @@ def derive_event_state(hazards, water=None, marine=None, alerts=None, now=None):
         event_timing={"peak_at":peak_window.get("high_tide_at"),"window_start":peak_window.get("window_start"),"window_end":peak_window.get("window_end"),"hours_until_peak":coastal_impact.get("hours_until_peak"),"basis":"Highest SacoCast compound coastal-impact window"}
     elif water.get("forecast_peak_72h_time") and forecast72 is not None:
         target=parse_iso(water.get("forecast_peak_72h_time")); event_timing={"peak_at":water.get("forecast_peak_72h_time"),"window_start":None,"window_end":None,"hours_until_peak":round((target-now).total_seconds()/3600,1) if target else None,"basis":"NOAA OFS modeled total-water peak"}
+    coastal_warning=next((alert for alert in all_alerts if re.search(r"coastal flood|storm surge",str(alert.get("event") or ""),re.I) and re.search(r"warning",str(alert.get("event") or ""),re.I)),None)
     if phase=="Recent": summary="Recent coastal impacts remain in the fixed past-24-hour window; current and forward-looking conditions are Routine."
     elif phase=="Routine": summary="No meaningful active or near-term adaptive hazard is detected."
     elif phase=="Improving": summary=f"{display} impacts are improving; recent observations remain relevant."
-    else: summary=f"{display} is {phase.lower()} with {impact['label'].lower()} local impact potential."
+    elif coastal_warning: summary=f"{display} is {phase.lower()}. An active NWS coastal warning is shown above; Portland gauge and model values are supporting context, not a local flood-depth prediction."
+    else: summary=f"{display} is {phase.lower()} with {impact['label'].lower()} impact signals."
     return {"phase":phase,"show_focus":show_focus,"primary_display":display,"impact":impact,"recent_impact":recent_impact,"event_identity":identity,"active_hazards":active_hazards,"official_alerts":all_alerts,"recent_impacts":recent_impacts,"reasons":reasons,"summary":summary,"event_timing":event_timing,"coastal_impact":coastal_impact}
 
 def severity(alerts, winter, wind, rain, tropical, modes, surf=None, marine_alerts=None, cold=None):
@@ -904,16 +981,36 @@ def build_snapshot(now=None):
     if error: errors["nws_point"] = error
     point_props = (point or {}).get("properties") or {}
     hourly_url = point_props.get("forecastHourly"); grid_url = point_props.get("forecastGridData")
-    hourly_doc, error = safe_json(hourly_url) if hourly_url else (None, "NWS point did not provide hourly forecast URL")
-    if error: errors["nws_hourly"] = error
+    hourly_doc, hourly_error = safe_json(hourly_url) if hourly_url else (None, "NWS point did not provide hourly forecast URL")
+    if hourly_error: errors["nws_hourly"] = hourly_error
     grid_doc, error = safe_json(grid_url) if grid_url else (None, "NWS point did not provide grid forecast URL")
     if error: errors["nws_grid"] = error
     alert_doc, error = safe_json("https://api.weather.gov/alerts/active?point=" + POINT)
     if error: errors["nws_alerts"] = error
-    alerts = [normalize_alert(feature) for feature in ((alert_doc or {}).get("features") or [])]
+    alert_features=(alert_doc or {}).get("features") if isinstance(alert_doc,dict) else None
+    if not isinstance(alert_features,list):
+        if not error: errors["nws_alerts"]="malformed response: features must be a list"
+        alert_features=[]
+    elif any(not isinstance(feature,dict) or not isinstance(feature.get("properties"),dict) for feature in alert_features) and not error:
+        errors["nws_alerts"]="malformed response: alert feature must be an object"
+        alert_features=[]
+    alerts, alert_rejections = filter_current_alerts(
+        [normalize_alert(feature, source="NWS point alert feed", applicability="Saco Bay reference point") for feature in alert_features], now)
+    if alert_rejections:
+        errors["nws_alerts_filtered"] = f"{len(alert_rejections)} products were excluded by validity/applicability checks"
     marine_alert_doc, error = safe_json(NWS_MARINE_ALERTS)
     if error: errors["nws_marine_alerts"] = error
-    marine_alerts = [normalize_alert(feature) for feature in ((marine_alert_doc or {}).get("features") or [])]
+    marine_features=(marine_alert_doc or {}).get("features") if isinstance(marine_alert_doc,dict) else None
+    if not isinstance(marine_features,list):
+        if not error: errors["nws_marine_alerts"]="malformed response: features must be a list"
+        marine_features=[]
+    elif any(not isinstance(feature,dict) or not isinstance(feature.get("properties"),dict) for feature in marine_features) and not error:
+        errors["nws_marine_alerts"]="malformed response: alert feature must be an object"
+        marine_features=[]
+    marine_alerts, marine_rejections = filter_current_alerts(
+        [normalize_alert(feature, source="NWS marine alert feed", applicability=f"NWS marine zone {MARINE_ZONE}") for feature in marine_features], now)
+    if marine_rejections:
+        errors["nws_marine_alerts_filtered"] = f"{len(marine_rejections)} products were excluded by validity/applicability checks"
     surf_doc, error = safe_json(NWS_SURF_LATEST)
     if error: errors["nws_surf_zone"] = error
     surf = surf_zone_snapshot(surf_doc)
@@ -925,7 +1022,7 @@ def build_snapshot(now=None):
     wind24, wind24_row = max_field(rows, "wind_mph", 24, now); wind72, _ = max_field(rows, "wind_mph", 72, now); min24, min24_row = min_field(rows, "temperature_f", 24, now)
     winter={"active":False,"snowfall_24h_in":snow24,"snowfall_72h_in":snow72,"ice_72h_in":ice72,"max_average_snow_rate_24h_in_hr":grid_max_average_rate(grid.get("snowfallAmount"),now,end24),"min_visibility_24h_mi":grid_min_visibility(grid.get("visibility"),now,end24),"precip_transition_24h":transition(rows,24,now)}
     rain={"qpf_24h_in":qpf24,"qpf_72h_in":qpf72}
-    wind={"max_sustained_24h_mph":round(wind24,1) if wind24 is not None else None,"max_sustained_24h_time":wind24_row.get("start") if wind24_row else None,"max_sustained_72h_mph":round(wind72,1) if wind72 is not None else None,"max_gust_24h_mph":round(gust24,1) if gust24 is not None else None,"max_gust_24h_time":gust24_row.get("start") if gust24_row else None,"max_gust_72h_mph":round(gust72,1) if gust72 is not None else None,"max_gust_72h_time":gust72_row.get("start") if gust72_row else None}
+    wind={"max_sustained_24h_mph":round(wind24,1) if wind24 is not None else None,"max_sustained_24h_time":wind24_row.get("start") if wind24_row else None,"max_sustained_72h_mph":round(wind72,1) if wind72 is not None else None,"max_gust_24h_mph":round(gust24,1) if gust24 is not None else None,"max_gust_24h_time":gust24_row.get("start") if gust24_row else None,"max_gust_72h_mph":round(gust72,1) if gust72 is not None else None,"max_gust_72h_time":gust72_row.get("start") if gust72_row else None,"gust_guidance":gust_guidance_status(rows, hourly_error, now, hourly_url)}
     cold={"min_temp_24h_f":round(min24,1) if min24 is not None else None,"min_temp_24h_time":min24_row.get("start") if min24_row else None}
     nhc_doc, error = safe_json(NHC_CURRENT)
     if error: errors["nhc"] = error

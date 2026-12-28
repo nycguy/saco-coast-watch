@@ -102,6 +102,11 @@ def verify(root):
     briefing = documents.get('data/coastal-briefing.json', {})
     require(briefing.get('schema_version') == 2, 'data/coastal-briefing.json -> unsupported schema version')
     require(isinstance(briefing.get('current_snapshot'), dict), 'data/coastal-briefing.json -> current_snapshot must be an object')
+    current_water = (briefing.get('current_snapshot') or {}).get('water') or {}
+    require(current_water.get('station') == '8418150', 'data/coastal-briefing.json -> current water station must be Portland 8418150')
+    require(str(current_water.get('datum') or '').upper() == 'MLLW', 'data/coastal-briefing.json -> current water datum must be MLLW')
+    require(current_water.get('forecast_kind') == 'total-water guidance', 'data/coastal-briefing.json -> current water must identify NOAA OFS total-water guidance')
+    require(current_water.get('thresholds_ft_mllw') == {'minor': 12.0, 'moderate': 13.0, 'major': 14.0}, 'data/coastal-briefing.json -> current Portland thresholds must remain 12/13/14 ft MLLW')
     history = documents.get('data/coastal-history.json', {})
     require(history.get('schema_version') == 2, 'data/coastal-history.json -> unsupported schema version')
     require(history.get('thresholds_ft_mllw') == {'minor': 12.0, 'moderate': 13.0, 'major': 14.0}, 'data/coastal-history.json -> Portland thresholds must remain 12/13/14 ft MLLW')

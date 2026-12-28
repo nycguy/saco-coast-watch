@@ -86,7 +86,7 @@ class ReliabilityTests(unittest.TestCase):
             status=200
             def __enter__(self):return self
             def __exit__(self,*args):pass
-            def read(self):return b'SacoCast 20261210-atomic-publication-2' if self.application else b'{"configurationReady":true,"cron":{"available":true}}'
+            def read(self):return b'SacoCast 20261228-coastal-alert-1' if self.application else b'{"configurationReady":true,"cron":{"available":true}}'
         def open_request(request,timeout):
             self.assertIn('SacoCast-Operations',request.get_header('User-agent'))
             response=Response();response.application=request.full_url==production_health.APP;return response

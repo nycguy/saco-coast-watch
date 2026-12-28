@@ -26,7 +26,7 @@ class ArtifactTests(unittest.TestCase):
         (self.root / 'data/coastal-alerts.json').write_text(json.dumps({'features': []}))
         (self.root / 'data/hazards.json').write_text(json.dumps({'schema_version': 1, 'active_modes': [], 'alerts': [], 'marine_alerts': [], 'hourly': [], 'hourly_full': [], 'errors': {}}))
         (self.root / 'data/wave-runup.json').write_text(json.dumps({'schema_version': 1, 'source_status': {'status': 'unavailable'}, 'measurement': {'vertical_datum': 'Mean Lower Low Water (MLLW)'}, 'series': []}))
-        (self.root / 'data/coastal-briefing.json').write_text(json.dumps({'schema_version': 2, 'current_snapshot': {}}))
+        (self.root / 'data/coastal-briefing.json').write_text(json.dumps({'schema_version': 2, 'current_snapshot': {'water': {'station': '8418150', 'datum': 'MLLW', 'forecast_kind': 'total-water guidance', 'thresholds_ft_mllw': {'minor': 12.0, 'moderate': 13.0, 'major': 14.0}}}}))
         history = {'schema_version': 2, 'thresholds_ft_mllw': {'minor': 12.0, 'moderate': 13.0, 'major': 14.0}, 'snapshots': [{'snapshot_at': '2026-10-15T12:00:00Z'}]}
         (self.root / 'data/coastal-history.json').write_text(json.dumps(history))
         (self.root / 'data/webcams/webcams.json').write_text(json.dumps({'schema_version': 1, 'cameras': {'ferry_beach': {}, 'abellona': {}}}))

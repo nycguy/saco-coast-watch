@@ -63,6 +63,11 @@ test('stale, future-dated, or malformed feed data is unavailable, not an all-cle
  assert.equal(feed([{properties:{event:'Malformed with no expiration',severity:'Extreme'}}]).status,'unavailable');
 });
 
+test('malformed effective is not masked by a valid onset',()=>{
+ const result=assess({features:[{properties:{event:'Coastal Flood Warning',effective:'bad',onset:new Date(now-1000).toISOString(),expires:new Date(now+60*60_000).toISOString()}}]},{nowMs:now,fetchedAtMs:now});
+ assert.equal(result.status,'unavailable');
+});
+
 test('a fresh valid active response restores the card after a valid empty response',()=>{
  setState();render();assert.equal(section.hidden,true);
  setState({alerts:[alert('Severe')]});render();assert.equal(section.hidden,false);assert.equal(section.classList.contains('alertpanel--severe'),true);

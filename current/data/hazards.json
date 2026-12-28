@@ -1,12 +1,21 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T21:30:56.874389Z",
+  "generated_at": "2026-12-28T21:41:00.266781Z",
   "location": {
     "name": "Saco Bay coastal reference",
     "lat": 43.472,
     "lon": -70.385
   },
   "active_modes": [
+    {
+      "code": "coastal_flood",
+      "label": "Coastal Flood",
+      "basis": [
+        "Active NWS coastal flood or storm surge alert",
+        "NWS Coastal Flood Advisory"
+      ],
+      "impact_rank": 1
+    },
     {
       "code": "marine_hazard",
       "label": "Marine Hazard",
@@ -38,6 +47,7 @@
       "label": "Flooding",
       "basis": [
         "Active NWS inland or flash-flood product",
+        "NWS Coastal Flood Advisory",
         "NWS Flood Watch"
       ],
       "impact_rank": 1
@@ -51,7 +61,7 @@
   "event_state": {
     "phase": "Ongoing",
     "show_focus": true,
-    "primary_display": "Marine Hazard",
+    "primary_display": "Coastal Storm",
     "impact": {
       "rank": 3,
       "level": "red",
@@ -64,6 +74,15 @@
     },
     "event_identity": null,
     "active_hazards": [
+      {
+        "code": "coastal_flood",
+        "label": "Coastal Flood",
+        "basis": [
+          "Active NWS coastal flood or storm surge alert",
+          "NWS Coastal Flood Advisory"
+        ],
+        "impact_rank": 1
+      },
       {
         "code": "marine_hazard",
         "label": "Marine Hazard",
@@ -95,12 +114,26 @@
         "label": "Flooding",
         "basis": [
           "Active NWS inland or flash-flood product",
+          "NWS Coastal Flood Advisory",
           "NWS Flood Watch"
         ],
         "impact_rank": 1
       }
     ],
     "official_alerts": [
+      {
+        "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ce3c3c2e4f68be6aed5b3a7eb810ee0281cb308a.001.1",
+        "event": "Coastal Flood Advisory",
+        "severity": "Minor",
+        "urgency": "Expected",
+        "certainty": "Likely",
+        "headline": "Coastal Flood Advisory issued December 28 at 4:39PM EST until December 29 at 4:00AM EST by NWS Gray ME",
+        "onset": "2026-12-28T16:39:00-05:00",
+        "ends": "2026-12-29T04:00:00-05:00",
+        "expires": "2026-12-29T00:45:00-05:00",
+        "area": "Coastal York; Coastal Rockingham",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ce3c3c2e4f68be6aed5b3a7eb810ee0281cb308a.001.1"
+      },
       {
         "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b653a78d7aebf19633b2646104069141a633eda5.001.1",
         "event": "Flood Watch",
@@ -143,15 +176,16 @@
     ],
     "recent_impacts": [],
     "reasons": [
+      "Active NWS coastal flood or storm surge alert",
+      "NWS Coastal Flood Advisory",
       "NWS marine warning for coastal waters",
       "NWS Storm Warning",
       "NWS land-wind guidance or land-wind alert",
       "NWS High Wind Warning",
       "NWS precipitation guidance or excessive-rain product",
-      "Active NWS inland or flash-flood product",
-      "NWS Flood Watch"
+      "Active NWS inland or flash-flood product"
     ],
-    "summary": "Marine Hazard is ongoing with high impact local impact potential.",
+    "summary": "Coastal Storm is ongoing with high impact local impact potential.",
     "event_timing": null,
     "coastal_impact": {
       "method": "SacoCast combines available official forecasts and observations into a local coastal-impact rating. The rating is not an official NOAA/NWS forecast. Source coverage describes available inputs, not forecast confidence.",
@@ -229,6 +263,19 @@
   },
   "alerts": [
     {
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ce3c3c2e4f68be6aed5b3a7eb810ee0281cb308a.001.1",
+      "event": "Coastal Flood Advisory",
+      "severity": "Minor",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "headline": "Coastal Flood Advisory issued December 28 at 4:39PM EST until December 29 at 4:00AM EST by NWS Gray ME",
+      "onset": "2026-12-28T16:39:00-05:00",
+      "ends": "2026-12-29T04:00:00-05:00",
+      "expires": "2026-12-29T00:45:00-05:00",
+      "area": "Coastal York; Coastal Rockingham",
+      "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ce3c3c2e4f68be6aed5b3a7eb810ee0281cb308a.001.1"
+    },
+    {
       "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b653a78d7aebf19633b2646104069141a633eda5.001.1",
       "event": "Flood Watch",
       "severity": "Severe",
@@ -289,8 +336,8 @@
     "precip_transition_24h": "Rain"
   },
   "rain": {
-    "qpf_24h_in": 1.98,
-    "qpf_72h_in": 2.06
+    "qpf_24h_in": 1.95,
+    "qpf_72h_in": 2.03
   },
   "wind": {
     "max_sustained_24h_mph": 30.0,

@@ -14,6 +14,7 @@
   if(/nor.?easter|coastal storm/.test(s))return 'coastal-storm';
   return 'other';
  };
+ const productRank=event=>{const text=String(event||'').toLowerCase();return /warning/.test(text)?4:/watch/.test(text)?3:/advisory/.test(text)?2:/statement/.test(text)?1:0;};
  const identityOf=item=>{
   const title=String(item?.title||item?.label||item?.event||'').toLowerCase()
    .replace(/potential tropical cyclone|tropical depression|tropical storm|hurricane|coastal flood(ing)?|high surf|wave impact|small craft advisory|coastal event/g,' ')
@@ -99,8 +100,10 @@
   const rows=Array.isArray(alerts)?alerts:[];
   for(const raw of rows){
    const p=raw?.properties||raw||{},label=String(p.event||'').trim();if(!label)continue;
-   const start=dateOf(p.onset||p.effective||p.sent),end=dateOf(p.ends||p.expires);
-   if((end!==null&&end<now)||(start!==null&&start>until))continue;
+   const messageType=String(p.messageType||p.message_type||'').toLowerCase(),status=String(p.status||'').toLowerCase();
+   if(messageType==='cancel'||status==='canceled'||status==='cancelled')continue;
+   const startRaw=p.onset||p.effective||p.sent,endRaw=p.ends||p.expires,start=dateOf(startRaw),end=dateOf(endRaw);
+   if((end!==null&&end<=now)||(start!==null&&start>until))continue;
    const family=familyOf(label),severity=String(p.severity||'').toLowerCase(),rank=/extreme|severe/.test(severity)?3:/moderate/.test(severity)?2:/minor/.test(severity)?1:0;
    const url=[p.web,p.uri,raw?.id].find(value=>typeof value==='string'&&/^https:\/\/(?:api\.weather\.gov|www\.weather\.gov|weather\.gov)\//i.test(value));
    candidates.push({title:label,family,location:String(p.areaDesc||'').trim(),source:'Official NWS alert',url,at:start,end,rank,severityLabel:severity?severity[0].toUpperCase()+severity.slice(1):'Severity not stated',details:[p.headline,p.description].filter(Boolean)});
@@ -117,7 +120,7 @@
    if(rank<1||at===null||at<now-30*60*1000||at>until)continue;
    candidates.push({title:(w.impact?.label||'Elevated')+' coastal-impact guidance',family:'coastal-flood',source:'SacoCast forecast synthesis',at,end:dateOf(w.window_end),rank,severityLabel:'SacoCast coastal-impact classification: '+(w.impact?.label||'Elevated'),details:[],window:w});
   }
-  candidates.sort((a,b)=>b.rank-a.rank||((a.source==='Official NWS alert'?-1:0)-(b.source==='Official NWS alert'?-1:0))||((a.at??Infinity)-(b.at??Infinity)));
+  candidates.sort((a,b)=>((b.source==='Official NWS alert'?1:0)-(a.source==='Official NWS alert'?1:0))||productRank(b.title)-productRank(a.title)||b.rank-a.rank||((a.at??Infinity)-(b.at??Infinity)));
   const chosen=[];
   for(const candidate of candidates){
    const same=chosen.find(item=>item.family===candidate.family&&rangesNear(item,candidate,18)&&(!item.location||!candidate.location||item.location.toLowerCase()===candidate.location.toLowerCase()));

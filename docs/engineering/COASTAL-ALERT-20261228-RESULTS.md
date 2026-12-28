@@ -8,7 +8,7 @@ Status: implementation complete; production release remains gated.
 - Assignment blob reviewed from `ops/project-coordination`: `633a20b8d05341e97553cd8839adc41ba802bec1`
 - Baseline: `main` at `d5a55a59ab7872b186f785ace5118bce7c876465`
 - Assigned branch: `fix/coastal-alert-20261228`
-- Final implementation: `2153d7669835712c45c2837ec266ce1797faebb1`
+- Final implementation: `56c3dc886d9b4446a2803157b8d8fa2cdf25aa22`
 - Register reconciliation: no register row exists for this direct owner-requested assignment. Active INTEL-010/014, ENG-007, and ENG-009 lanes remain on their recorded branches and were not modified.
 
 ## Implemented
@@ -28,8 +28,8 @@ Prescribed local gate, run with the installed system Chromium executable because
 SACOCAST_BROWSER_EXECUTABLE=/usr/bin/chromium bash scripts/validate-local.sh
 ```
 
-Result: passed against `2153d7669835712c45c2837ec266ce1797faebb1`. The gate completed the full Python suite, 267 JavaScript tests, syntax checks, assembled-artifact verification, map/tide/responsive accessibility/weather-alert/Camp Ellis/EastCast/push UI browser smoke suites, including desktop and iPhone-sized viewports.
+Result: passed against `56c3dc886d9b4446a2803157b8d8fa2cdf25aa22`. The gate completed the full Python suite, 268 JavaScript tests, syntax checks, assembled-artifact verification, map/tide/responsive accessibility/weather-alert/Camp Ellis/EastCast/push UI browser smoke suites, including desktop and iPhone-sized viewports.
 
 Focused scientific and assignment tests also passed for alert validity, fetch-failure transparency, gust missingness, Portland metadata, warning-below-threshold behavior, official alert presentation, and cache/release marker coherence.
 
-Independent review: multiple read-only review passes were obtained. Findings were corrected in `22e9d5e`, `104585c`, `f3b4633`, `afc1528`, `e00eb1f`, `446cd19`, `9c303a6`, `5f93d9e`, `6680b8e`, and `2153d76`; the final pass covered expiry consistency, strict effective/onset validation, missing-expiry event filtering, mixed-feed fail-closed behavior, malformed history normalization, and separate message-expiry/event-end labels. The final prescribed gate passed on `2153d76`. No production release is authorized by this assignment, so the release gate remains closed pending explicit authorization and owner-controlled production checks.
+Independent review: multiple read-only review passes were obtained. Findings were corrected in `22e9d5e`, `104585c`, `f3b4633`, `afc1528`, `e00eb1f`, `446cd19`, `9c303a6`, `5f93d9e`, `6680b8e`, `2153d76`, and `56c3dc8`; the final pass covered strict effective/onset validation in all alert consumers, fail-closed missing-start handling, expiry consistency, mixed-feed fail-closed behavior, malformed history normalization, and separate message-expiry/event-end labels. The final prescribed gate passed on `56c3dc8`. No production release is authorized by this assignment, so the release gate remains closed pending explicit authorization and owner-controlled production checks.

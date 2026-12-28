@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-28T21:30:19Z",
+  "generated_at": "2026-12-28T21:45:21Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "station": "8418150",
   "thresholds_ft_mllw": {
@@ -1105871,7 +1105871,7 @@
       }
     },
     {
-      "snapshot_at": "2026-12-28T21:30:19Z",
+      "snapshot_at": "2026-12-28T21:45:21Z",
       "snapshot_kind": "realtime",
       "provenance": {
         "forecast": "live_noaa_ofs_capture",
@@ -1105889,14 +1105889,14 @@
           "forecast": null,
           "predictions": null
         },
-        "latest_observed_ft": 9.11,
-        "latest_observed_at": "2026-12-28T21:24:00Z",
+        "latest_observed_ft": 8.69,
+        "latest_observed_at": "2026-12-28T21:36:00Z",
         "observed_24h_max_ft": 11.41,
         "observed_24h_max_time": "2026-12-28T19:06:00Z",
-        "residual_current_ft": 1.49,
-        "residual_current_at": "2026-12-28T21:24:00Z",
-        "residual_24h_max_ft": 1.49,
-        "residual_24h_max_time": "2026-12-28T21:24:00Z",
+        "residual_current_ft": 1.58,
+        "residual_current_at": "2026-12-28T21:36:00Z",
+        "residual_24h_max_ft": 1.58,
+        "residual_24h_max_time": "2026-12-28T21:36:00Z",
         "forecast_peak_24h_ft": 11.67,
         "forecast_peak_24h_time": "2026-12-29T07:12:00Z",
         "forecast_peak_72h_ft": 11.67,
@@ -1105961,13 +1105961,22 @@
       },
       "hazards": {
         "schema_version": 1,
-        "generated_at": "2026-12-28T21:30:19.675091Z",
+        "generated_at": "2026-12-28T21:45:21.378511Z",
         "location": {
           "name": "Saco Bay coastal reference",
           "lat": 43.472,
           "lon": -70.385
         },
         "active_modes": [
+          {
+            "code": "coastal_flood",
+            "label": "Coastal Flood",
+            "basis": [
+              "Active NWS coastal flood or storm surge alert",
+              "NWS Coastal Flood Advisory"
+            ],
+            "impact_rank": 1
+          },
           {
             "code": "marine_hazard",
             "label": "Marine Hazard",
@@ -1105999,6 +1106008,7 @@
             "label": "Flooding",
             "basis": [
               "Active NWS inland or flash-flood product",
+              "NWS Coastal Flood Advisory",
               "NWS Flood Watch"
             ],
             "impact_rank": 1
@@ -1106012,19 +1106022,28 @@
         "event_state": {
           "phase": "Ongoing",
           "show_focus": true,
-          "primary_display": "Marine Hazard",
+          "primary_display": "Coastal Storm",
           "impact": {
             "rank": 3,
             "level": "red",
             "label": "High Impact"
           },
           "recent_impact": {
-            "rank": 1,
-            "level": "yellow",
-            "label": "Elevated"
+            "rank": 2,
+            "level": "orange",
+            "label": "Significant"
           },
           "event_identity": null,
           "active_hazards": [
+            {
+              "code": "coastal_flood",
+              "label": "Coastal Flood",
+              "basis": [
+                "Active NWS coastal flood or storm surge alert",
+                "NWS Coastal Flood Advisory"
+              ],
+              "impact_rank": 1
+            },
             {
               "code": "marine_hazard",
               "label": "Marine Hazard",
@@ -1106056,6 +1106075,7 @@
               "label": "Flooding",
               "basis": [
                 "Active NWS inland or flash-flood product",
+                "NWS Coastal Flood Advisory",
                 "NWS Flood Watch"
               ],
               "impact_rank": 1
@@ -1106129,35 +1106149,36 @@
             {
               "code": "waves",
               "label": "Buoy 44007 significant wave height",
-              "at": "2026-12-28T20:50:00Z",
-              "value": 9.5,
+              "at": "2026-12-28T21:20:00Z",
+              "value": 9.8,
               "unit": "ft",
               "impact_rank": 1
             },
             {
               "code": "residual",
               "label": "Portland water-level residual",
-              "at": "2026-12-28T21:24:00Z",
-              "value": 1.49,
+              "at": "2026-12-28T21:36:00Z",
+              "value": 1.58,
               "unit": "ft",
-              "impact_rank": 1
+              "impact_rank": 2
             }
           ],
           "reasons": [
+            "Active NWS coastal flood or storm surge alert",
+            "NWS Coastal Flood Advisory",
             "NWS marine warning for coastal waters",
             "NWS Storm Warning",
             "NWS land-wind guidance or land-wind alert",
             "NWS High Wind Warning",
             "NWS precipitation guidance or excessive-rain product",
-            "Active NWS inland or flash-flood product",
-            "NWS Flood Watch"
+            "Active NWS inland or flash-flood product"
           ],
-          "summary": "Marine Hazard is ongoing with high impact local impact potential.",
+          "summary": "Coastal Storm is ongoing with high impact local impact potential.",
           "event_timing": {
             "peak_at": "2026-12-29T07:12:00Z",
             "window_start": null,
             "window_end": null,
-            "hours_until_peak": 9.7,
+            "hours_until_peak": 9.4,
             "basis": "NOAA OFS modeled total-water peak"
           },
           "coastal_impact": {
@@ -1106386,7 +1106407,7 @@
                 }
               ]
             },
-            "hours_until_peak": 10.4,
+            "hours_until_peak": 10.1,
             "data_coverage": {
               "available": 4,
               "assessed": 5,
@@ -1106454,12 +1106475,12 @@
               },
               {
                 "label": "Latest offshore wave observation",
-                "value": "9.5 ft at 8.0 sec dominant period",
+                "value": "9.8 ft at 8.0 sec dominant period",
                 "source": "NDBC 44007"
               },
               {
                 "label": "Wave energy estimate",
-                "value": "32.9 kW/m estimate",
+                "value": "35.0 kW/m estimate",
                 "source": "Estimated from NDBC wave height and dominant period"
               },
               {
@@ -1106469,10 +1106490,10 @@
               }
             ],
             "wave_context": {
-              "height_ft": 9.5,
+              "height_ft": 9.8,
               "dominant_period_sec": 8.0,
-              "direction_deg": 90.0,
-              "power_proxy_kw_m": 32.9
+              "direction_deg": 84.0,
+              "power_proxy_kw_m": 35.0
             },
             "onshore_reference": {
               "shore_normal_from_deg": 120.0,
@@ -1106481,6 +1106502,19 @@
           }
         },
         "alerts": [
+          {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ce3c3c2e4f68be6aed5b3a7eb810ee0281cb308a.001.1",
+            "event": "Coastal Flood Advisory",
+            "severity": "Minor",
+            "urgency": "Expected",
+            "certainty": "Likely",
+            "headline": "Coastal Flood Advisory issued December 28 at 4:39PM EST until December 29 at 4:00AM EST by NWS Gray ME",
+            "onset": "2026-12-28T16:39:00-05:00",
+            "ends": "2026-12-29T04:00:00-05:00",
+            "expires": "2026-12-29T00:45:00-05:00",
+            "area": "Coastal York; Coastal Rockingham",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ce3c3c2e4f68be6aed5b3a7eb810ee0281cb308a.001.1"
+          },
           {
             "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b653a78d7aebf19633b2646104069141a633eda5.001.1",
             "event": "Flood Watch",
@@ -1106542,8 +1106576,8 @@
           "precip_transition_24h": "Rain"
         },
         "rain": {
-          "qpf_24h_in": 1.99,
-          "qpf_72h_in": 2.07
+          "qpf_24h_in": 1.94,
+          "qpf_72h_in": 2.02
         },
         "wind": {
           "max_sustained_24h_mph": 30.0,
@@ -1107486,33 +1107520,33 @@
       "marine": {
         "stations": {
           "44007": {
-            "observed_at": "2026-12-28T20:50:00Z",
-            "speed_mph": 33.6,
+            "observed_at": "2026-12-28T21:20:00Z",
+            "speed_mph": 35.8,
             "gust_mph": 44.7,
             "direction_deg": 30,
-            "wave_height_ft": 9.5,
+            "wave_height_ft": 9.8,
             "wave_height_supported": true,
             "dominant_period_sec": 8.0,
-            "average_period_sec": 5.6,
-            "wave_direction_deg": 90,
-            "pressure_mb": 1013.1,
+            "average_period_sec": 5.7,
+            "wave_direction_deg": 84,
+            "pressure_mb": 1012.0,
             "pressure_tendency_mb": null,
             "water_temp_f": 47.7,
             "air_temp_f": 42.8,
-            "wave_observed_at": "2026-12-28T20:50:00Z",
+            "wave_observed_at": "2026-12-28T21:20:00Z",
             "source": "https://www.ndbc.noaa.gov/data/realtime2/44007.txt",
             "max_24h_speed_mph": 35.8,
             "max_24h_speed_at": "2026-12-28T20:30:00Z",
             "max_24h_gust_mph": 44.7,
             "max_24h_gust_at": "2026-12-28T20:30:00Z",
-            "max_24h_wave_height_ft": 9.5,
-            "max_24h_wave_at": "2026-12-28T20:50:00Z"
+            "max_24h_wave_height_ft": 9.8,
+            "max_24h_wave_at": "2026-12-28T21:20:00Z"
           },
           "WEXM1": {
-            "observed_at": "2026-12-28T20:00:00Z",
-            "speed_mph": 19.7,
+            "observed_at": "2026-12-28T21:00:00Z",
+            "speed_mph": 21.9,
             "gust_mph": null,
-            "direction_deg": 10,
+            "direction_deg": 20,
             "wave_height_ft": null,
             "wave_height_supported": true,
             "dominant_period_sec": null,
@@ -1107521,11 +1107555,11 @@
             "pressure_mb": null,
             "pressure_tendency_mb": null,
             "water_temp_f": null,
-            "air_temp_f": 40.5,
+            "air_temp_f": 40.1,
             "wave_observed_at": null,
             "source": "https://www.ndbc.noaa.gov/data/realtime2/WEXM1.txt",
-            "max_24h_speed_mph": 20.8,
-            "max_24h_speed_at": "2026-12-28T19:00:00Z",
+            "max_24h_speed_mph": 21.9,
+            "max_24h_speed_at": "2026-12-28T20:30:00Z",
             "max_24h_gust_mph": null,
             "max_24h_gust_at": null,
             "max_24h_wave_height_ft": null,
@@ -1107579,19 +1107613,28 @@
       "event_state": {
         "phase": "Ongoing",
         "show_focus": true,
-        "primary_display": "Marine Hazard",
+        "primary_display": "Coastal Storm",
         "impact": {
           "rank": 3,
           "level": "red",
           "label": "High Impact"
         },
         "recent_impact": {
-          "rank": 1,
-          "level": "yellow",
-          "label": "Elevated"
+          "rank": 2,
+          "level": "orange",
+          "label": "Significant"
         },
         "event_identity": null,
         "active_hazards": [
+          {
+            "code": "coastal_flood",
+            "label": "Coastal Flood",
+            "basis": [
+              "Active NWS coastal flood or storm surge alert",
+              "NWS Coastal Flood Advisory"
+            ],
+            "impact_rank": 1
+          },
           {
             "code": "marine_hazard",
             "label": "Marine Hazard",
@@ -1107623,6 +1107666,7 @@
             "label": "Flooding",
             "basis": [
               "Active NWS inland or flash-flood product",
+              "NWS Coastal Flood Advisory",
               "NWS Flood Watch"
             ],
             "impact_rank": 1
@@ -1107696,35 +1107740,36 @@
           {
             "code": "waves",
             "label": "Buoy 44007 significant wave height",
-            "at": "2026-12-28T20:50:00Z",
-            "value": 9.5,
+            "at": "2026-12-28T21:20:00Z",
+            "value": 9.8,
             "unit": "ft",
             "impact_rank": 1
           },
           {
             "code": "residual",
             "label": "Portland water-level residual",
-            "at": "2026-12-28T21:24:00Z",
-            "value": 1.49,
+            "at": "2026-12-28T21:36:00Z",
+            "value": 1.58,
             "unit": "ft",
-            "impact_rank": 1
+            "impact_rank": 2
           }
         ],
         "reasons": [
+          "Active NWS coastal flood or storm surge alert",
+          "NWS Coastal Flood Advisory",
           "NWS marine warning for coastal waters",
           "NWS Storm Warning",
           "NWS land-wind guidance or land-wind alert",
           "NWS High Wind Warning",
           "NWS precipitation guidance or excessive-rain product",
-          "Active NWS inland or flash-flood product",
-          "NWS Flood Watch"
+          "Active NWS inland or flash-flood product"
         ],
-        "summary": "Marine Hazard is ongoing with high impact local impact potential.",
+        "summary": "Coastal Storm is ongoing with high impact local impact potential.",
         "event_timing": {
           "peak_at": "2026-12-29T07:12:00Z",
           "window_start": null,
           "window_end": null,
-          "hours_until_peak": 9.7,
+          "hours_until_peak": 9.4,
           "basis": "NOAA OFS modeled total-water peak"
         },
         "coastal_impact": {
@@ -1107953,7 +1107998,7 @@
               }
             ]
           },
-          "hours_until_peak": 10.4,
+          "hours_until_peak": 10.1,
           "data_coverage": {
             "available": 4,
             "assessed": 5,
@@ -1108021,12 +1108066,12 @@
             },
             {
               "label": "Latest offshore wave observation",
-              "value": "9.5 ft at 8.0 sec dominant period",
+              "value": "9.8 ft at 8.0 sec dominant period",
               "source": "NDBC 44007"
             },
             {
               "label": "Wave energy estimate",
-              "value": "32.9 kW/m estimate",
+              "value": "35.0 kW/m estimate",
               "source": "Estimated from NDBC wave height and dominant period"
             },
             {
@@ -1108036,10 +1108081,10 @@
             }
           ],
           "wave_context": {
-            "height_ft": 9.5,
+            "height_ft": 9.8,
             "dominant_period_sec": 8.0,
-            "direction_deg": 90.0,
-            "power_proxy_kw_m": 32.9
+            "direction_deg": 84.0,
+            "power_proxy_kw_m": 35.0
           },
           "onshore_reference": {
             "shore_normal_from_deg": 120.0,
@@ -1113843,7 +1113888,7 @@
     }
   ],
   "source_health": {
-    "checked_at": "2026-12-28T21:30:19Z",
+    "checked_at": "2026-12-28T21:45:21Z",
     "feeds": [
       {
         "name": "Local news search",

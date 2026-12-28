@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-28T05:11:07Z",
+  "generated_at": "2026-12-28T05:21:02Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "station": "8418150",
   "thresholds_ft_mllw": {
@@ -351414,7 +351414,7 @@
       }
     },
     {
-      "snapshot_at": "2026-12-28T05:11:07Z",
+      "snapshot_at": "2026-12-28T05:21:02Z",
       "snapshot_kind": "realtime",
       "provenance": {
         "forecast": "live_noaa_ofs_capture",
@@ -351432,14 +351432,14 @@
           "forecast": null,
           "predictions": null
         },
-        "latest_observed_ft": 8.32,
-        "latest_observed_at": "2026-12-28T05:06:00Z",
+        "latest_observed_ft": 8.56,
+        "latest_observed_at": "2026-12-28T05:12:00Z",
         "observed_24h_max_ft": 11.3,
         "observed_24h_max_time": "2026-12-27T18:12:00Z",
-        "residual_current_ft": 0.56,
-        "residual_current_at": "2026-12-28T05:06:00Z",
-        "residual_24h_max_ft": 0.56,
-        "residual_24h_max_time": "2026-12-28T05:06:00Z",
+        "residual_current_ft": 0.6,
+        "residual_current_at": "2026-12-28T05:12:00Z",
+        "residual_24h_max_ft": 0.6,
+        "residual_24h_max_time": "2026-12-28T05:12:00Z",
         "forecast_peak_24h_ft": 11.76,
         "forecast_peak_24h_time": "2026-12-28T19:12:00Z",
         "forecast_peak_72h_ft": 11.76,
@@ -351511,7 +351511,7 @@
       },
       "hazards": {
         "schema_version": 1,
-        "generated_at": "2026-12-28T05:11:07.461772Z",
+        "generated_at": "2026-12-28T05:21:02.621433Z",
         "location": {
           "name": "Saco Bay coastal reference",
           "lat": 43.472,
@@ -351678,7 +351678,7 @@
             "peak_at": "2026-12-28T19:12:00Z",
             "window_start": null,
             "window_end": null,
-            "hours_until_peak": 14.0,
+            "hours_until_peak": 13.8,
             "basis": "NOAA OFS modeled total-water peak"
           },
           "coastal_impact": {
@@ -351943,7 +351943,7 @@
                 }
               ]
             },
-            "hours_until_peak": 26.7,
+            "hours_until_peak": 26.5,
             "data_coverage": {
               "available": 4,
               "assessed": 5,
@@ -351971,8 +351971,8 @@
                 },
                 {
                   "name": "NWS surf forecast",
-                  "status": "unavailable",
-                  "message": "The source request failed; this input is unavailable."
+                  "status": "stale",
+                  "message": "The latest reading is older than the freshness window."
                 },
                 {
                   "name": "NWS wind forecast",
@@ -352011,12 +352011,12 @@
               },
               {
                 "label": "Latest offshore wave observation",
-                "value": "2.6 ft at 8.0 sec dominant period",
+                "value": "2.3 ft at 9.0 sec dominant period",
                 "source": "NDBC 44007"
               },
               {
                 "label": "Wave energy estimate",
-                "value": "2.5 kW/m estimate",
+                "value": "2.2 kW/m estimate",
                 "source": "Estimated from NDBC wave height and dominant period"
               },
               {
@@ -352026,10 +352026,10 @@
               }
             ],
             "wave_context": {
-              "height_ft": 2.6,
-              "dominant_period_sec": 8.0,
-              "direction_deg": 137.0,
-              "power_proxy_kw_m": 2.5
+              "height_ft": 2.3,
+              "dominant_period_sec": 9.0,
+              "direction_deg": 138.0,
+              "power_proxy_kw_m": 2.2
             },
             "onshore_reference": {
               "shore_normal_from_deg": 120.0,
@@ -352094,12 +352094,12 @@
           }
         ],
         "surf": {
-          "available": false,
+          "available": true,
           "zone": "Coastal York",
-          "max_surf_height_ft": null,
-          "rip_current_risk": null,
-          "issued_at": null,
-          "product_id": null,
+          "max_surf_height_ft": 5.0,
+          "rip_current_risk": "Moderate",
+          "issued_at": "2026-10-12T18:41:00+00:00",
+          "product_id": "69d552fe-182d-4bbd-922c-6b8509f542be",
           "source": "https://api.weather.gov/products/types/SRF/locations/GYX/latest"
         },
         "winter": {
@@ -352112,7 +352112,7 @@
           "precip_transition_24h": "Rain"
         },
         "rain": {
-          "qpf_24h_in": 2.24,
+          "qpf_24h_in": 2.28,
           "qpf_72h_in": 3.27
         },
         "wind": {
@@ -353051,9 +353051,7 @@
             "precip_type": "Dry / Clouds"
           }
         ],
-        "errors": {
-          "nws_surf_zone": "upstream returned HTTP 500"
-        },
+        "errors": {},
         "sources": {
           "nws_point": "https://api.weather.gov/points/43.472,-70.385",
           "nws_hourly": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",
@@ -353067,27 +353065,27 @@
       "marine": {
         "stations": {
           "44007": {
-            "observed_at": "2026-12-28T04:40:00Z",
+            "observed_at": "2026-12-28T04:50:00Z",
             "speed_mph": 13.4,
             "gust_mph": 15.7,
-            "direction_deg": 360,
-            "wave_height_ft": 2.6,
+            "direction_deg": 10,
+            "wave_height_ft": 2.3,
             "wave_height_supported": true,
-            "dominant_period_sec": 8.0,
-            "average_period_sec": 7.0,
-            "wave_direction_deg": 137,
-            "pressure_mb": 1026.4,
+            "dominant_period_sec": 9.0,
+            "average_period_sec": 6.3,
+            "wave_direction_deg": 138,
+            "pressure_mb": 1026.2,
             "pressure_tendency_mb": null,
-            "water_temp_f": 46.4,
-            "air_temp_f": 42.3,
-            "wave_observed_at": "2026-12-28T04:20:00Z",
+            "water_temp_f": 46.6,
+            "air_temp_f": 42.6,
+            "wave_observed_at": "2026-12-28T04:50:00Z",
             "source": "https://www.ndbc.noaa.gov/data/realtime2/44007.txt",
             "max_24h_speed_mph": 22.4,
-            "max_24h_speed_at": "2026-12-27T05:20:00Z",
-            "max_24h_gust_mph": 29.1,
-            "max_24h_gust_at": "2026-12-27T05:20:00Z",
+            "max_24h_speed_at": "2026-12-27T05:30:00Z",
+            "max_24h_gust_mph": 26.8,
+            "max_24h_gust_at": "2026-12-27T05:30:00Z",
             "max_24h_wave_height_ft": 4.9,
-            "max_24h_wave_at": "2026-12-27T05:20:00Z"
+            "max_24h_wave_at": "2026-12-27T05:40:00Z"
           },
           "WEXM1": {
             "observed_at": "2026-12-28T04:00:00Z",
@@ -353241,7 +353239,7 @@
           "peak_at": "2026-12-28T19:12:00Z",
           "window_start": null,
           "window_end": null,
-          "hours_until_peak": 14.0,
+          "hours_until_peak": 13.8,
           "basis": "NOAA OFS modeled total-water peak"
         },
         "coastal_impact": {
@@ -353506,7 +353504,7 @@
               }
             ]
           },
-          "hours_until_peak": 26.7,
+          "hours_until_peak": 26.5,
           "data_coverage": {
             "available": 4,
             "assessed": 5,
@@ -353534,8 +353532,8 @@
               },
               {
                 "name": "NWS surf forecast",
-                "status": "unavailable",
-                "message": "The source request failed; this input is unavailable."
+                "status": "stale",
+                "message": "The latest reading is older than the freshness window."
               },
               {
                 "name": "NWS wind forecast",
@@ -353574,12 +353572,12 @@
             },
             {
               "label": "Latest offshore wave observation",
-              "value": "2.6 ft at 8.0 sec dominant period",
+              "value": "2.3 ft at 9.0 sec dominant period",
               "source": "NDBC 44007"
             },
             {
               "label": "Wave energy estimate",
-              "value": "2.5 kW/m estimate",
+              "value": "2.2 kW/m estimate",
               "source": "Estimated from NDBC wave height and dominant period"
             },
             {
@@ -353589,10 +353587,10 @@
             }
           ],
           "wave_context": {
-            "height_ft": 2.6,
-            "dominant_period_sec": 8.0,
-            "direction_deg": 137.0,
-            "power_proxy_kw_m": 2.5
+            "height_ft": 2.3,
+            "dominant_period_sec": 9.0,
+            "direction_deg": 138.0,
+            "power_proxy_kw_m": 2.2
           },
           "onshore_reference": {
             "shore_normal_from_deg": 120.0,
@@ -354837,7 +354835,7 @@
     }
   ],
   "source_health": {
-    "checked_at": "2026-12-28T05:00:21Z",
+    "checked_at": "2026-12-28T05:15:21Z",
     "feeds": [
       {
         "name": "Local news search",

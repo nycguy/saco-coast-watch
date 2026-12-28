@@ -95,11 +95,25 @@ def test_non_operational_forecast_roles_are_rejected():
 
 
 def test_malformed_forecast_records_are_ignored_by_selection():
+    malformed = run(0, 12.0)
+    malformed["values"] = [{"valid_at": PEAK, "value": "not-a-number"}]
     assert select_latest_available(
-        [{}], cutoff="2024-01-09T23:00:00Z", station_id=STATION,
+        [{}, malformed], cutoff="2024-01-09T23:00:00Z", station_id=STATION,
         variable=VARIABLE, unit=UNIT, datum=DATUM,
         window_start="2024-01-10T00:00:00Z", window_end="2024-01-10T23:59:59Z",
     ) is None
+
+
+def test_malformed_observations_are_ignored_by_verification():
+    archive = new_archive()
+    append_observation(archive, obs())
+    archive["observations"].append({"station_id": STATION, "quality": "verified", "value": "bad"})
+    result = verify_event(
+        archive, event_id="malformed-observation", station_id=STATION,
+        variable=VARIABLE, unit=UNIT, datum=DATUM,
+        event_start="2024-01-10T00:00:00Z", event_end="2024-01-10T23:59:59Z",
+    )
+    assert result["status"] == "insufficient_sample"
 
 
 def test_naive_datetime_objects_are_rejected():

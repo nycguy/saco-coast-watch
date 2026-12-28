@@ -176,16 +176,31 @@ def append_observation(archive: dict[str, Any], observation: dict[str, Any]) -> 
 
 
 def _compatible(run: dict[str, Any], *, station_id: str, variable: str, unit: str, datum: str) -> bool:
-    return all(run[field] == expected for field, expected in {
+    if not isinstance(run, dict):
+        return False
+    return all(run.get(field) == expected for field, expected in {
         "station_id": station_id, "variable": variable, "unit": unit, "datum": datum
     }.items())
 
 
 def _points_in_window(run: dict[str, Any], start: datetime, end: datetime) -> list[dict[str, Any]]:
-    return [
-        point for point in run["values"]
-        if start <= parse_utc(point["valid_at"]) <= end
-    ]
+    values = run.get("values")
+    if not isinstance(values, list):
+        return []
+    points = []
+    for point in values:
+        if not isinstance(point, dict) or "valid_at" not in point or "value" not in point:
+            continue
+        value = point["value"]
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+            continue
+        try:
+            valid_at = parse_utc(point["valid_at"])
+        except (TypeError, ValueError):
+            continue
+        if start <= valid_at <= end:
+            points.append({"valid_at": iso_utc(valid_at), "value": float(value)})
+    return points
 
 
 def _peak(points: Iterable[dict[str, Any]]) -> tuple[float, datetime] | None:
@@ -199,11 +214,21 @@ def _peak(points: Iterable[dict[str, Any]]) -> tuple[float, datetime] | None:
 def observed_peak(observations: Iterable[dict[str, Any]], *, start: str, end: str, quality: set[str] | None = None) -> dict[str, Any] | None:
     start_at, end_at = parse_utc(start), parse_utc(end)
     allowed = quality or {"approved", "verified"}
-    points = [
-        item for item in observations
-        if item.get("quality") in allowed
-        and start_at <= parse_utc(item["observed_at"]) <= end_at
-    ]
+    points = []
+    for item in observations:
+        if not isinstance(item, dict) or item.get("quality") not in allowed:
+            continue
+        if "observed_at" not in item or "value" not in item:
+            continue
+        value = item["value"]
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+            continue
+        try:
+            observed_at = parse_utc(item["observed_at"])
+        except (TypeError, ValueError):
+            continue
+        if start_at <= observed_at <= end_at:
+            points.append({"value": float(value), "valid_at": iso_utc(observed_at), "observed_at": iso_utc(observed_at)})
     peak = _peak([{"value": item["value"], "valid_at": item["observed_at"]} for item in points])
     if peak is None:
         return None

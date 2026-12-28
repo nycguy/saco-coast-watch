@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "retrieved_at": "2026-12-28T14:50:26Z",
+  "policy": "Zero-cost public retrieval only; no bytes are promoted to forecast-skill evidence without issue identity, valid time, datum and raw-body provenance.",
+  "retrieved_sources": [
+    {
+      "id": "NOAA-COOPS-PORTLAND-JAN-2024-PREDICTIONS",
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&datum=MLLW&station=8418150&begin_date=20240101&end_date=20240131&interval=hilo&units=english&time_zone=gmt&application=sacocast&format=json",
+      "http_status": 200,
+      "sha256": "491494811d8bca3dd88681192869f0819f1f2f5a4221d70bb649015180dbfca6",
+      "content_bytes": 6042,
+      "role": "astronomical tide prediction",
+      "eligibility": "negative control only",
+      "limitation": "No issue-time forecast identity, meteorological forcing, total-water model provenance or as-issued archive; excluded from FCST-001/003 skill pairs."
+    },
+    {
+      "id": "NOAA-STOFS-TRANSITION-NOTICE",
+      "url": "https://www.weather.gov/media/notification/pdf2/pns22-37_stofs_dec_2022_upgrade_aaa.pdf",
+      "http_status": 200,
+      "sha256": "c20a24629bdc5c352c6718d89f36c21883de5ad42786e75031b5ea27ad76d969",
+      "role": "NOAA operational-model release documentation",
+      "eligibility": "documentation lead only",
+      "limitation": "A 2022 transition notice is not a versioned January 2024 station forecast snapshot and does not establish local Camp Ellis datum compatibility or skill."
+    }
+  ],
+  "blocked_sources": [
+    {
+      "host": "www.maine.gov",
+      "result": "CONNECT tunnel HTTP 403",
+      "impact": "ME-CFRM primary provenance/access not verified"
+    },
+    {
+      "host": "services1.arcgis.com",
+      "result": "CONNECT tunnel HTTP 403",
+      "impact": "GIS/ArcGIS model service not verified"
+    },
+    {
+      "host": "nomads.ncep.noaa.gov",
+      "result": "CONNECT tunnel HTTP 403",
+      "impact": "No archived January 2024 operational forecast files retrieved"
+    }
+  ]
+}

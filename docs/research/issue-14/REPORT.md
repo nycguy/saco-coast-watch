@@ -1,6 +1,6 @@
 # ISSUE-014 research checkpoint
 
-Date: 2026-12-28T13:34:05Z  
+Date: 2026-12-28T14:50:26Z
 Issue: https://github.com/nycguy/saco-coast-watch/issues/14  
 Branch: `research/issue-14-coastal-model-evidence`  
 Baseline: `d5a55a59ab7872b186f785ace5118bce7c876465`  
@@ -16,7 +16,7 @@ Issue #14 is admitted as a bounded research-evidence assignment, not as a new mo
 - FCST-001/FCST-002 cover issued-source identity, archive rules, prospective capture design and pair eligibility.
 - STORM-001 covers the December 2026 event capture/validation boundary.
 
-The non-duplicative work completed here is a repository-first provenance and gap reconciliation. It confirms that the current record does not establish ME-CFRM provenance or an operational Maine model endpoint, does not provide original January 2024 as-issued forecast snapshots, and does not support a forecast-skill statistic. The public-source browser was unavailable with `ERR_TUNNEL_CONNECTION_FAILED`; no live external retrieval is claimed.
+The non-duplicative work completed here is a repository-first provenance and gap reconciliation plus a bounded zero-cost public retrieval attempt. NOAA CO-OPS January 2024 astronomical predictions and a NOAA/NWS STOFS transition notice were retrieved and hash-recorded, but neither is an as-issued forecast archive. Maine, ArcGIS and NOMADS hosts remained blocked by CONNECT-tunnel HTTP 403. The current record therefore still does not establish ME-CFRM provenance or an operational Maine model endpoint, does not provide original January 2024 as-issued forecast snapshots, and does not support a forecast-skill statistic.
 
 ## Reconciled ownership and overlap
 
@@ -36,7 +36,7 @@ The assignment owns only `research/issue-14/**` on this branch. It does not own 
 
 ### ME-CFRM provenance
 
-No verified ME-CFRM primary-source record was present in the inspected repository artifacts, and public web retrieval was unavailable in this run. Therefore the following remain unknown, rather than inferred:
+No verified ME-CFRM primary-source record was present in the inspected repository artifacts. Direct Maine and ArcGIS retrieval returned CONNECT-tunnel HTTP 403, and a GitHub code search found no source record in the SacoCast repository. Therefore the following remain unknown, rather than inferred:
 
 - sponsor and contractor;
 - ADCIRC/SWAN configuration, domain and resolution;
@@ -52,9 +52,9 @@ The existing FCST evidence gives the only qualified operational-source results i
 
 - NWS GYX grid `waveHeight`: one real current run; it is a model-grid value, not a Portland gauge or Camp Ellis beach forecast.
 - NWS Gray RR9 Camp Ellis: one real as-issued total-water product in ft MLLW; it is point-specific, and its component decomposition is not available.
-- NOAA Portland CO-OPS: 367 observations and 480 astronomical predictions were captured in FCST-001; predictions are not issued forecasts and were excluded from skill calculations.
+- NOAA Portland CO-OPS: 367 observations and 480 astronomical predictions were captured in FCST-001; a fresh January 2024 prediction response was also retrieved and hash-recorded in `PUBLIC-RETRIEVAL-20261228.json`. Predictions are not issued forecasts and remain excluded from skill calculations.
 - NDBC 44007: direct request returned HTTP 403 in FCST-001; no bytes or statistics are claimed.
-- STOFS, ETSS, GoMOFS and broader NWPS/NOS comparison: not live-assessed here; the required version, coverage, cadence, datum, lead-time and skill evidence remains open.
+- STOFS, ETSS, GoMOFS and broader NWPS/NOS comparison: a NOAA/NWS STOFS transition notice was retrieved as documentation only; the required version, coverage, cadence, datum, lead-time and skill evidence remains open. NOMADS archive retrieval was blocked.
 
 Decision: the existing RR9/grid sources may remain research evidence, but no source is promoted to a local hazard predictor or skill claim by this checkpoint.
 
@@ -112,11 +112,11 @@ Save the returned UTF-8 `content`, record the GitHub blob SHA, and run `sha256su
 
 Status: `checkpoint_completed_partial_scope`  
 Independent review: required and not yet performed.  
-External-source acquisition: blocked by current browser network.  
+External-source acquisition: partial; NOAA documentation/prediction endpoints retrieved, Maine/ArcGIS/NOMADS blocked.
 Forecast skill: not claimed.  
 Dynamic modeling: not run.  
 Production eligibility: false.
 
 ## Next action
 
-After public web access is available, resume this same branch and retrieve only the missing primary records: ME-CFRM provenance/data-access documents; versioned STOFS/ETSS/GoMOFS/NWPS/NOS documentation; and archived January 2024 pre-peak forecast snapshots. Preserve original bytes or page captures, UTC/ET timestamps, datum, license, URL and SHA-256. Then request independent regular-Chat review against this report. Do not reopen existing FCST/GIS/SCI/STORM assignments or change release gates.
+After the blocked hosts are reachable, resume this same branch and retrieve only the missing primary records: ME-CFRM provenance/data-access documents; versioned STOFS/ETSS/GoMOFS/NWPS/NOS documentation; and archived January 2024 pre-peak forecast snapshots. Preserve original bytes or page captures, UTC/ET timestamps, datum, license, URL and SHA-256. The retrieved CO-OPS prediction and STOFS notice are retained as non-qualifying evidence. Then request independent regular-Chat review against this report. Do not reopen existing FCST/GIS/SCI/STORM assignments or change release gates.

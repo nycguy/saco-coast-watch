@@ -178,6 +178,28 @@
       "limitations": "sponsor, contractor, ADCIRC/SWAN configuration, domain, resolution, license, downloads, maintenance and release status remain unknown"
     }
   ],
+  "retrieved_external_sources": [
+    {
+      "id": "NOAA-COOPS-PORTLAND-JAN-2024-PREDICTIONS",
+      "publisher": "NOAA CO-OPS",
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&datum=MLLW&station=8418150&begin_date=20240101&end_date=20240131&interval=hilo&units=english&time_zone=gmt&application=sacocast&format=json",
+      "retrieved": true,
+      "http_status": 200,
+      "sha256": "491494811d8bca3dd88681192869f0819f1f2f5a4221d70bb649015180dbfca6",
+      "role": "astronomical tide prediction",
+      "decision": "negative control only; excluded from issued-forecast skill"
+    },
+    {
+      "id": "NOAA-STOFS-TRANSITION-NOTICE",
+      "publisher": "NOAA / NWS",
+      "url": "https://www.weather.gov/media/notification/pdf2/pns22-37_stofs_dec_2022_upgrade_aaa.pdf",
+      "retrieved": true,
+      "http_status": 200,
+      "sha256": "c20a24629bdc5c352c6718d89f36c21883de5ad42786e75031b5ea27ad76d969",
+      "role": "operational-model release documentation",
+      "decision": "documentation lead only; not a January 2024 forecast snapshot"
+    }
+  ],
   "numerical_claims": [
     {
       "claim": "Portland January 10, 2024 observed peak was 13.834 ft MLLW",
@@ -290,6 +312,6 @@
       "curl -L https://api.github.com/repos/nycguy/saco-coast-watch/contents/research/coastal-terrain-and-flood-modeling/metadata/phase4-source-retrieval.json?ref=research/coastal-terrain-and-flood-modeling"
     ],
     "verification": "Record the returned blob SHA, save UTF-8 content, run sha256sum on the saved bytes, and compare against any hash-bearing source manifest. These commands retrieve repository evidence only; they do not prove that an external URL is currently reachable.",
-    "external_retrieval_status": "not executed successfully in this checkpoint because browser network returned ERR_TUNNEL_CONNECTION_FAILED"
+    "external_retrieval_status": "partial: NOAA CO-OPS API and weather.gov release notice retrieved and hash-recorded; Maine, ArcGIS and NOMADS hosts returned CONNECT tunnel HTTP 403"
   }
 }

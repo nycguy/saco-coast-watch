@@ -168,7 +168,9 @@ def active_alerts_report(now=None):
     if not isinstance(d,dict) or not isinstance(d.get("features"),list): return [],"malformed response: features must be a list"
     features=d["features"]
     if any(not isinstance(f,dict) or not isinstance(f.get("properties"),dict) for f in features): return [],"malformed response: alert feature must be an object"
-    rows=[a for a in (normalize_alert(f) for f in features) if alert_relevant(a)]
+    normalized=[normalize_alert(f) for f in features]
+    if any(not isinstance(a,dict) or not str(a.get("event") or "").strip() for a in normalized): return [],"malformed response: alert feature missing event"
+    rows=[a for a in normalized if alert_relevant(a)]
     filtered,rejected=fh.filter_current_alerts(rows,now or now_utc())
     return filtered, (f"{len(rejected)} products were excluded by validity checks" if rejected else None)
 def active_alerts(now=None): return active_alerts_report(now)[0]

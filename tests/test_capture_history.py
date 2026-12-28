@@ -25,6 +25,12 @@ class CaptureTests(unittest.TestCase):
    c.fetch_json_report=lambda _url: ({"features":[{"properties":[]} ]},None)
    rows,error=c.active_alerts_report(dt.datetime(2026,9,29,12,tzinfo=dt.timezone.utc)); self.assertEqual(rows,[]); self.assertIn('alert feature must be an object',error)
   finally: c.fetch_json_report=original
+ def test_active_alert_report_preserves_missing_event(self):
+  original=c.fetch_json_report
+  try:
+   c.fetch_json_report=lambda _url: ({"features":[{"properties":{}}]},None)
+   rows,error=c.active_alerts_report(dt.datetime(2026,9,29,12,tzinfo=dt.timezone.utc)); self.assertEqual(rows,[]); self.assertIn('missing event',error)
+  finally: c.fetch_json_report=original
  def test_active_alert_report_preserves_fetch_failure(self):
   original=c.fetch_json_report
   try:

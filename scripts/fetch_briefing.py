@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the fixed-window Saco Coast Watch Coastal Briefing from durable history."""
 from __future__ import annotations
-import argparse, datetime as dt, json, urllib.request
+import argparse, datetime as dt, json, re, urllib.request
 from pathlib import Path
 import history_core as hc
 import capture_history as ch
@@ -159,6 +159,8 @@ def _event_briefing(current,baseline,now):
         if rain.get("qpf_72h_in") is not None: next72.append(f"NWS grid precipitation guidance totals {rain['qpf_72h_in']:.1f} in in the next 72 hours")
     if "high_wind" in codes or "winter" in codes or "tropical" in codes:
         if wind.get("max_gust_24h_mph") is not None: next24.append(f"peak NWS hourly gust guidance is {wind['max_gust_24h_mph']:.0f} mph")
+        elif (wind.get("gust_guidance") or {}).get("status") in ("missing", "unavailable"):
+            next24.append("NWS hourly land-forecast gust guidance is unavailable in the returned periods; buoy gust observations are separate")
         if wind.get("max_gust_72h_mph") is not None: next72.append(f"peak NWS hourly gust guidance is {wind['max_gust_72h_mph']:.0f} mph")
     if "high_surf" in codes and surf.get("max_surf_height_ft") is not None: next72.append(f"NWS Coastal York Surf Zone Forecast reaches about {surf['max_surf_height_ft']:.0f} ft surf")
     if "beach_hazard" in codes and surf.get("rip_current_risk"): next24.append(f"NWS Surf Zone Forecast lists {surf['rip_current_risk']} rip-current risk")
@@ -177,6 +179,20 @@ def _event_briefing(current,baseline,now):
     transition=_event_transition_text(current,baseline); change_text=("Compared with forecast guidance captured around 24 hours earlier, "+"; ".join(changes)+".") if changes else transition
     if changes and transition: change_text+=" "+transition
     return {"active":True,"title":title,"modes":modes,"severity":state.get("impact") or {},"phase":state.get("phase"),"summary":summary,"change_text":change_text,"next24_text":(". ".join(next24)+".") if next24 else "No additional event-specific 24-hour metric is available.","next72_text":(". ".join(next72)+".") if next72 else "No additional event-specific 72-hour metric is available."}
+
+def _active_coastal_warning(state):
+    for alert in (state or {}).get("official_alerts") or []:
+        event=str(alert.get("event") or "")
+        if re.search(r"coastal flood|storm surge",event,re.I) and re.search(r"warning",event,re.I):
+            return alert
+    return None
+
+def _portland_warning_caveat(water,event_state):
+    alert=_active_coastal_warning(event_state)
+    peak=water.get("forecast_peak_24h_ft")
+    if not alert or peak is None or float(peak)>=hc.THRESHOLDS_FT_MLLW["minor"]:
+        return ""
+    return " An active NWS coastal flood warning remains authoritative even though this Portland NOAA OFS total-water value is below the 12.0 ft gauge threshold; local waves, geometry and forecast uncertainty are not represented by that comparison."
 
 def _max_value(rows,path):
     vals=[]
@@ -480,16 +496,17 @@ def build_payload(current,hist,now=None):
                 for driver in ci["drivers"][:3]: parts.append(f"{driver['label']} {'rose' if driver['delta']>0 else 'fell'} by {abs(driver['delta']):.1f} {driver['unit']}")
                 forecast_change+=" Drivers: "+", ".join(parts)+"."
 
+    warning_caveat=_portland_warning_caveat(w,event_state)
     if peak24 is not None:
         m=hc.THRESHOLDS_FT_MLLW["minor"]-float(peak24)
-        next24=f"The highest NOAA forecast water level in the next 24 hours is {fmt_ft(peak24)} ft MLLW around {fmt_time(w.get('forecast_peak_24h_time'))}, {abs(m):.2f} ft {'below' if m>=0 else 'above'} Minor Flood."
+        next24=f"The highest NOAA OFS total-water guidance for the next 24 hours is {fmt_ft(peak24)} ft MLLW around {fmt_time(w.get('forecast_peak_24h_time'))}, {abs(m):.2f} ft {'below' if m>=0 else 'above'} Portland's Minor Flood threshold."
         next24_dashboard=f"NOAA water-level guidance peaks near {fmt_ft(peak24)} ft MLLW around {fmt_time(w.get('forecast_peak_24h_time'))}, {abs(m):.2f} ft {'below' if m>=0 else 'above'} Minor Flood."
     else:
         next24="NOAA total-water guidance for the next 24 hours is temporarily unavailable."
         next24_dashboard=next24
     if peak72 is not None:
         m=hc.THRESHOLDS_FT_MLLW["minor"]-float(peak72)
-        next72=f"The highest NOAA forecast water level in the next 72 hours is {fmt_ft(peak72)} ft MLLW around {fmt_time(w.get('forecast_peak_72h_time'))}, {abs(m):.2f} ft {'below' if m>=0 else 'above'} Minor Flood."
+        next72=f"The highest NOAA OFS total-water guidance for the next 72 hours is {fmt_ft(peak72)} ft MLLW around {fmt_time(w.get('forecast_peak_72h_time'))}, {abs(m):.2f} ft {'below' if m>=0 else 'above'} Portland's Minor Flood threshold."
         if w.get("astronomical_tide_at_peak_ft") is not None:
             next72+=f" The astronomical tide at that time is {w['astronomical_tide_at_peak_ft']:.2f} ft MLLW, so NOAA's water forecast is {w.get('model_uplift_ft',0):+.2f} ft above the tide prediction."
     else:
@@ -502,6 +519,9 @@ def build_payload(current,hist,now=None):
     if event_briefing.get("active"):
         next24+=" "+event_briefing.get("next24_text","")
         next72+=" "+event_briefing.get("next72_text","")
+    if warning_caveat:
+        next24+=warning_caveat
+        next72+=warning_caveat
 
     local_items=[]
     candidates=ch.qualifying_local_reports(hist.get("local_events"),now)

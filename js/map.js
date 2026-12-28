@@ -79,6 +79,8 @@
    for(const f of json.features){
     const a=f.properties||{},name=a.prod_type||a.event||'';
     if(!approved.has(name)||!f.geometry)continue;
+    const onsetRaw=a.onset||a.issuance,endsRaw=a.ends||a.expiration,onset=Date.parse(onsetRaw||''),ends=Date.parse(endsRaw||'');
+    if(!Number.isFinite(ends)||ends<=Date.now()||(onsetRaw&&!Number.isFinite(onset))||(onsetRaw&&onset>Date.now()))continue;
     const isSurge=name.startsWith('Storm Surge'),color=getColor(name);
     const feat=L.geoJSON(f,{style:{color,weight:name.endsWith('Warning')?3:2,dashArray:name.endsWith('Warning')?null:'7 6',fillColor:color,fillOpacity:isSurge ? 0.23 : 0.17},interactive:true});
     const pop=document.createElement('div');pop.className='map-pop';

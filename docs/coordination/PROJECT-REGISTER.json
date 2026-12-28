@@ -3985,6 +3985,68 @@
       "production_eligible": false,
       "architecture_standard": "v2.5",
       "next": "Original E1/F1 criteria remain authoritative; zero trial credit before gates."
+    },
+    {
+      "id": "ISSUE-014",
+      "owner_environment": "Codex",
+      "assignment": "Maine coastal-model and January 2024 forecast evidence",
+      "status": "registered_ready_research_only",
+      "assignment_ref": "research/issue-14-coastal-model-evidence",
+      "assignment_path": "docs/coordination/ISSUE-014-ASSIGNMENT.md",
+      "assignment_commit": "2779d456fe52235fe155bf2cc5af9c03f4ab2f69",
+      "branch": "research/issue-14-coastal-model-evidence",
+      "baseline": "d5a55a59ab7872b186f785ace5118bce7c876465",
+      "depends_on": [
+        "FCST-001",
+        "FCST-002",
+        "GIS-004",
+        "SCI-002",
+        "DATA-003"
+      ],
+      "related_tasks": [
+        "FCST-001",
+        "FCST-002",
+        "GIS-004",
+        "SCI-002",
+        "DATA-003"
+      ],
+      "production_eligible": false,
+      "allowed_paths": [
+        "docs/research/issue-14/**"
+      ],
+      "review_gate": "fresh_independent_scientific_review_and_source_provenance_review_required",
+      "next": "Reconcile existing reports and publish source/evidence register, model matrix and Jan 2024 timeline; record unavailable archives without reconstruction."
+    },
+    {
+      "id": "FCST-003",
+      "owner_environment": "Codex",
+      "assignment": "Issue #15 prospective archive integration and verification contract",
+      "status": "registered_ready_engineering_only",
+      "assignment_ref": "research/issue-15-forecast-archive",
+      "assignment_path": "docs/coordination/FCST-003-ASSIGNMENT.md",
+      "assignment_commit": "8370f470e9f7740cc722cf97e469f55cfe1601bb",
+      "branch": "research/issue-15-forecast-archive",
+      "baseline": "d5a55a59ab7872b186f785ace5118bce7c876465",
+      "depends_on": [
+        "FCST-001",
+        "FCST-002",
+        "DATA-003",
+        "GIS-004"
+      ],
+      "related_tasks": [
+        "ISSUE-014",
+        "FCST-001",
+        "FCST-002"
+      ],
+      "production_eligible": false,
+      "allowed_paths": [
+        "research/issue15_forecast_archive/**",
+        "tests/test_issue15_forecast_archive.py",
+        "docs/forecast-verification/ISSUE-15-ARCHIVE-CONTRACT.md",
+        "docs/forecast-verification/ISSUE-15-RESUME.md"
+      ],
+      "review_gate": "fresh_independent_scientific_and_engineering_review_required",
+      "next": "Implement and test immutable archive, fixed-lead matching and deterministic metrics; no schedule or production path."
     }
   ],
   "last_reconciliation": {
@@ -4003,7 +4065,8 @@
     "source_checkpoint": "9cf8348035369f4a9499f7f269b07186f9601614",
     "production_state_changed": false,
     "external_correspondence_sent": 0,
-    "note": "Island View Street road-derivative identity and chainage-direction discrepancy reconciled from the private source-preserving 1 m terrain archive, independent GDAL native-TIFF cell queries and authoritative Maine E911 geometry. Pavement gate remains open."
+    "note": "ISSUE-014 and FCST-003 registered from latest main after dependency reconciliation; FCST-001/002 branches preserved and no production changes authorized.",
+    "reconciled_at": "2026-12-28"
   },
   "coordination_mode": {
     "monitor": "Hourly ChatGPT project watch configured; verify actual scheduled runs rather than presume success.",

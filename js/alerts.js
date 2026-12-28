@@ -2,6 +2,7 @@
 const NWS_ALERT_FRESH_MS=5*60*1000;
 const NWS_SEVERITY_RANK=Object.freeze({Extreme:4,Severe:3,Moderate:2,Minor:1});
 const NWS_SEVERITY_CLASS=Object.freeze({Extreme:'extreme',Severe:'severe',Moderate:'moderate',Minor:'minor'});
+const alertProductRank=event=>{const text=String(event||'').toLowerCase();return /warning/.test(text)?4:/watch/.test(text)?3:/advisory/.test(text)?2:/statement/.test(text)?1:0;};
 function validAlertTime(value){if(typeof value!=='string'||!value.trim())return null;const result=Date.parse(value);return Number.isFinite(result)?result:null;}
 function assessNwsAlertFeed(data,{nowMs=Date.now(),fetchedAtMs=null,error=null,maxAgeMs=NWS_ALERT_FRESH_MS}={}){
  if(error)return{status:'unavailable',alerts:[],severity:null,reason:'The NWS alert feed could not be retrieved.'};
@@ -22,7 +23,7 @@ function assessNwsAlertFeed(data,{nowMs=Date.now(),fetchedAtMs=null,error=null,m
   const severity=Object.keys(NWS_SEVERITY_RANK).find(value=>value.toLowerCase()===raw.toLowerCase())||null;
   active.push({feature,properties:p,severity,rank:severity?NWS_SEVERITY_RANK[severity]:0,expires,effective:effective||0});
  }
- active.sort((a,b)=>b.rank-a.rank||a.effective-b.effective||String(a.properties.event||'').localeCompare(String(b.properties.event||'')));
+ active.sort((a,b)=>alertProductRank(b.properties.event)-alertProductRank(a.properties.event)||b.rank-a.rank||a.effective-b.effective||String(a.properties.event||'').localeCompare(String(b.properties.event||'')));
  const severity=active.reduce((highest,item)=>item.rank>highest.rank?item:highest,{rank:0,severity:null}).severity;
  return{status:active.length?'active':'none',alerts:active,severity,reason:''};
 }

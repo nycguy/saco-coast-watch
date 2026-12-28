@@ -141,6 +141,15 @@ test('malformed and expired alerts do not invent an upcoming coastal event',()=>
  assert.equal(events.length,0);
 });
 
+test('upcoming alerts fail closed on masked or missing start times',()=>{
+ const now=Date.parse('2026-10-18T09:00:00Z'),end='2026-10-18T14:00:00Z';
+ const events=api.upcomingEvents({now,alerts:[
+  {event:'Coastal Flood Warning',effective:'bad',onset:'2026-10-18T10:00:00Z',ends:end},
+  {event:'Coastal Flood Warning',ends:end}
+ ]});
+ assert.equal(events.length,0);
+});
+
 test('upcoming events fail closed on missing timing and missing official severity',()=>{
  const events=api.upcomingEvents({now:Date.parse('2026-10-18T09:00:00Z'),alerts:[{event:'Coastal Flood Warning',severity:null,onset:'malformed',ends:'malformed'}]});
  assert.equal(events.length,0);

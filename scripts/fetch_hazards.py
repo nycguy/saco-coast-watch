@@ -233,7 +233,9 @@ def precip_category(summary):
 def normalize_alert(feature, source="NWS point alert feed", applicability="Saco Bay reference query"):
     if not isinstance(feature, dict):
         return None
-    props = (feature or {}).get("properties") or {}
+    props = (feature or {}).get("properties")
+    if not isinstance(props, dict):
+        return None
     return {
         "id": feature.get("id") or props.get("@id"),
         "event": props.get("event"),
@@ -259,11 +261,16 @@ def normalize_alert(feature, source="NWS point alert feed", applicability="Saco 
 
 def alert_interval(alert):
     """Return the official active interval, or ``None`` for malformed timing."""
-    start_raw = alert.get("effective") or alert.get("onset")
-    end_raw = alert.get("ends") or alert.get("expires")
-    start = parse_iso(start_raw) if start_raw else None
-    end = parse_iso(end_raw) if end_raw else None
-    if not start_raw and not end_raw or start_raw and not start or end_raw and not end:
+    def first_valid(values):
+        for value in values:
+            if value:
+                parsed = parse_iso(value)
+                if parsed:
+                    return parsed
+        return None
+    start = first_valid((alert.get("effective"), alert.get("onset")))
+    end = first_valid((alert.get("ends"), alert.get("expires")))
+    if not end or (alert.get("effective") or alert.get("onset")) and not start:
         return None
     if start and end and end <= start:
         return None
@@ -984,8 +991,9 @@ def build_snapshot(now=None):
     if not isinstance(alert_features,list):
         if not error: errors["nws_alerts"]="malformed response: features must be a list"
         alert_features=[]
-    elif any(not isinstance(feature,dict) for feature in alert_features) and not error:
+    elif any(not isinstance(feature,dict) or not isinstance(feature.get("properties"),dict) for feature in alert_features) and not error:
         errors["nws_alerts"]="malformed response: alert feature must be an object"
+        alert_features=[]
     alerts, alert_rejections = filter_current_alerts(
         [normalize_alert(feature, source="NWS point alert feed", applicability="Saco Bay reference point") for feature in alert_features], now)
     if alert_rejections:
@@ -996,8 +1004,9 @@ def build_snapshot(now=None):
     if not isinstance(marine_features,list):
         if not error: errors["nws_marine_alerts"]="malformed response: features must be a list"
         marine_features=[]
-    elif any(not isinstance(feature,dict) for feature in marine_features) and not error:
+    elif any(not isinstance(feature,dict) or not isinstance(feature.get("properties"),dict) for feature in marine_features) and not error:
         errors["nws_marine_alerts"]="malformed response: alert feature must be an object"
+        marine_features=[]
     marine_alerts, marine_rejections = filter_current_alerts(
         [normalize_alert(feature, source="NWS marine alert feed", applicability=f"NWS marine zone {MARINE_ZONE}") for feature in marine_features], now)
     if marine_rejections:

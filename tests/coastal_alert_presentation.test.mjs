@@ -22,6 +22,14 @@ test('official coastal alert presentation keeps warning/watch precedence and val
   assert.equal(rows[0].description, 'Move to higher ground.');
 });
 
+test('official alert presentation falls back to a valid expiry', () => {
+  const rows = presentation.officialAlertPresentation([
+    {event:'Coastal Flood Warning', effective:'2026-09-29T10:00:00Z', ends:'not-a-time', expires:'2026-09-29T16:00:00Z'}
+  ], Date.parse('2026-09-29T12:00:00Z'));
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].validThrough, Date.parse('2026-09-29T16:00:00Z'));
+});
+
 test('wind and Portland presentations state missing guidance and datum context', () => {
   const gust = presentation.windGustPresentation({gust_guidance:{status:'missing', message:'No gust values were returned.', checked_at:'2026-09-29T12:00:00Z'}}, Date.parse('2026-09-29T12:00:00Z'));
   assert.equal(gust.value, 'Unavailable');

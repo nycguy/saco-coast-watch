@@ -141,16 +141,15 @@ test('malformed and expired alerts do not invent an upcoming coastal event',()=>
  assert.equal(events.length,0);
 });
 
-test('upcoming events preserve missing timing and missing official severity without inventing either',()=>{
- const [event]=api.upcomingEvents({now:Date.parse('2026-10-18T09:00:00Z'),alerts:[{event:'Coastal Flood Warning',severity:null,onset:'malformed',ends:'malformed'}]});
- assert.equal(event.at,null);
- assert.equal(event.severityLabel,'Severity not stated');
+test('upcoming events fail closed on missing timing and missing official severity',()=>{
+ const events=api.upcomingEvents({now:Date.parse('2026-10-18T09:00:00Z'),alerts:[{event:'Coastal Flood Warning',severity:null,onset:'malformed',ends:'malformed'}]});
+ assert.equal(events.length,0);
 });
 
 test('official NWS alert severity maps to distinct text and hazard emphasis',()=>{
  const now=Date.parse('2026-10-18T09:00:00Z');
  for(const [severity,rank] of [['Minor',1],['Moderate',2],['Severe',3],['Extreme',3]]){
-  const [event]=api.upcomingEvents({now,alerts:[{event:'Coastal Flood Warning',severity,onset:'2026-10-18T10:00:00Z'}]});
+  const [event]=api.upcomingEvents({now,alerts:[{event:'Coastal Flood Warning',severity,onset:'2026-10-18T10:00:00Z',ends:'2026-10-18T12:00:00Z'}]});
   assert.equal(event.rank,rank);assert.equal(event.severityLabel,severity);
  }
 });

@@ -103,7 +103,7 @@
    const messageType=String(p.messageType||p.message_type||'').toLowerCase(),status=String(p.status||'').toLowerCase();
    if(messageType==='cancel'||status==='canceled'||status==='cancelled')continue;
    const startRaw=p.onset||p.effective||p.sent,endRaw=p.ends||p.expires,start=dateOf(startRaw),end=dateOf(endRaw);
-   if((end!==null&&end<=now)||(start!==null&&start>until))continue;
+   if((startRaw&&start===null)||end===null||end<=now||(start!==null&&start>until))continue;
    const family=familyOf(label),severity=String(p.severity||'').toLowerCase(),rank=/extreme|severe/.test(severity)?3:/moderate/.test(severity)?2:/minor/.test(severity)?1:0;
    const url=[p.web,p.uri,raw?.id].find(value=>typeof value==='string'&&/^https:\/\/(?:api\.weather\.gov|www\.weather\.gov|weather\.gov)\//i.test(value));
    candidates.push({title:label,family,location:String(p.areaDesc||'').trim(),source:'Official NWS alert',url,at:start,end,rank,severityLabel:severity?severity[0].toUpperCase()+severity.slice(1):'Severity not stated',details:[p.headline,p.description].filter(Boolean)});

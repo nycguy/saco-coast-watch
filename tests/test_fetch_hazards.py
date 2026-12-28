@@ -37,11 +37,19 @@ class HazardTests(unittest.TestCase):
   current,rejected=h.filter_current_alerts(alerts,now)
   self.assertEqual([item["event"] for item in current],["Coastal Flood Warning"]); self.assertEqual(len(rejected),6)
   untimed,_=h.filter_current_alerts([{"event":"Untimed Warning"}],now); self.assertEqual(untimed,[])
+  missing_end,_=h.filter_current_alerts([{"event":"Coastal Flood Warning","effective":"2026-09-29T10:00:00Z"}],now); self.assertEqual(missing_end,[])
+  fallback,_=h.filter_current_alerts([{"event":"Coastal Flood Warning","effective":"2026-09-29T10:00:00Z","ends":"not-a-time","expires":"2026-09-29T16:00:00Z"}],now); self.assertEqual([item["event"] for item in fallback],["Coastal Flood Warning"])
  def test_malformed_alert_envelope_is_not_silent(self):
   original=h.safe_json
   try:
    h.safe_json=lambda url: ({"unexpected":[]},None) if 'alerts/active?point' in url else ({"features":[]},None)
    snapshot=h.build_snapshot(dt.datetime(2026,9,29,12,tzinfo=UTC)); self.assertIn('malformed response: features must be a list',snapshot['errors']['nws_alerts'])
+  finally: h.safe_json=original
+ def test_malformed_nested_alert_properties_do_not_crash_snapshot(self):
+  original=h.safe_json
+  try:
+   h.safe_json=lambda url: ({"features":[{"properties":[]}]},None) if 'alerts/active?point' in url else ({"features":[]},None)
+   snapshot=h.build_snapshot(dt.datetime(2026,9,29,12,tzinfo=UTC)); self.assertIn('alert feature must be an object',snapshot['errors']['nws_alerts'])
   finally: h.safe_json=original
  def test_malformed_alert_feature_does_not_crash_snapshot(self):
   original=h.safe_json

@@ -30,6 +30,13 @@ test('official alert presentation falls back to a valid expiry', () => {
   assert.equal(rows[0].validThrough, Date.parse('2026-09-29T16:00:00Z'));
 });
 
+test('official alert presentation rejects a malformed supplied start', () => {
+  const rows = presentation.officialAlertPresentation([
+    {event:'Coastal Flood Warning', effective:'not-a-time', onset:'2026-09-29T10:00:00Z', ends:'2026-09-29T16:00:00Z'}
+  ], Date.parse('2026-09-29T12:00:00Z'));
+  assert.equal(rows.length, 0);
+});
+
 test('wind and Portland presentations state missing guidance and datum context', () => {
   const gust = presentation.windGustPresentation({gust_guidance:{status:'missing', message:'No gust values were returned.', checked_at:'2026-09-29T12:00:00Z'}}, Date.parse('2026-09-29T12:00:00Z'));
   assert.equal(gust.value, 'Unavailable');

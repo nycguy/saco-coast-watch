@@ -16,8 +16,8 @@ function assessNwsAlertFeed(data,{nowMs=Date.now(),fetchedAtMs=null,error=null,m
   if(messageType==='cancel'||status==='canceled'||status==='cancelled')continue;
   const ends=validAlertTime(p.ends)||validAlertTime(p.expires),messageExpires=validAlertTime(p.expires);
   if(!ends)return{status:'unavailable',alerts:[],severity:null,reason:'An NWS alert had no valid expiration time.'};
-  const effective=validAlertTime(p.effective)||validAlertTime(p.onset);
-  if((p.effective&&!effective)||(p.onset&&!validAlertTime(p.onset)))return{status:'unavailable',alerts:[],severity:null,reason:'An NWS alert had an invalid start time.'};
+  const effective=p.effective?validAlertTime(p.effective):(p.onset?validAlertTime(p.onset):null);
+  if((p.effective&&!validAlertTime(p.effective))||(p.onset&&!validAlertTime(p.onset)))return{status:'unavailable',alerts:[],severity:null,reason:'An NWS alert had an invalid start time.'};
   if(ends<=nowMs||(effective&&effective>nowMs))continue;
   const raw=typeof p.severity==='string'?p.severity.trim():'';
   const severity=Object.keys(NWS_SEVERITY_RANK).find(value=>value.toLowerCase()===raw.toLowerCase())||null;

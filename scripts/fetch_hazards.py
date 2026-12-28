@@ -261,16 +261,16 @@ def normalize_alert(feature, source="NWS point alert feed", applicability="Saco 
 
 def alert_interval(alert):
     """Return the official active interval, or ``None`` for malformed timing."""
-    def first_valid(values):
-        for value in values:
-            if value:
-                parsed = parse_iso(value)
-                if parsed:
-                    return parsed
+    start_raw = alert.get("effective") or alert.get("onset")
+    start = parse_iso(start_raw) if start_raw else None
+    if alert.get("effective") and not parse_iso(alert.get("effective")):
         return None
-    start = first_valid((alert.get("effective"), alert.get("onset")))
-    end = first_valid((alert.get("ends"), alert.get("expires")))
-    if not end or (alert.get("effective") or alert.get("onset")) and not start:
+    if alert.get("onset") and not parse_iso(alert.get("onset")):
+        return None
+    end = parse_iso(alert.get("ends")) if alert.get("ends") else None
+    if not end and alert.get("expires"):
+        end = parse_iso(alert.get("expires"))
+    if not end or start_raw and not start:
         return None
     if start and end and end <= start:
         return None

@@ -39,6 +39,7 @@ class HazardTests(unittest.TestCase):
   untimed,_=h.filter_current_alerts([{"event":"Untimed Warning"}],now); self.assertEqual(untimed,[])
   missing_end,_=h.filter_current_alerts([{"event":"Coastal Flood Warning","effective":"2026-09-29T10:00:00Z"}],now); self.assertEqual(missing_end,[])
   fallback,_=h.filter_current_alerts([{"event":"Coastal Flood Warning","effective":"2026-09-29T10:00:00Z","ends":"not-a-time","expires":"2026-09-29T16:00:00Z"}],now); self.assertEqual([item["event"] for item in fallback],["Coastal Flood Warning"])
+  mixed_start,_=h.filter_current_alerts([{"event":"Coastal Flood Warning","effective":"not-a-time","onset":"2026-09-29T10:00:00Z","ends":"2026-09-29T16:00:00Z"}],now); self.assertEqual(mixed_start,[])
  def test_malformed_alert_envelope_is_not_silent(self):
   original=h.safe_json
   try:

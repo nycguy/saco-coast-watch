@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-29T01:31:02Z",
+  "generated_at": "2026-12-29T01:41:00Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "station": "8418150",
   "thresholds_ft_mllw": {
@@ -355134,7 +355134,7 @@
       }
     },
     {
-      "snapshot_at": "2026-12-29T01:31:02Z",
+      "snapshot_at": "2026-12-29T01:41:00Z",
       "snapshot_kind": "realtime",
       "provenance": {
         "forecast": "live_noaa_ofs_capture",
@@ -355165,14 +355165,14 @@
           "forecast": null,
           "predictions": null
         },
-        "latest_observed_ft": 1.5,
-        "latest_observed_at": "2026-12-29T01:24:00Z",
+        "latest_observed_ft": 1.51,
+        "latest_observed_at": "2026-12-29T01:30:00Z",
         "observed_24h_max_ft": 11.41,
         "observed_24h_max_time": "2026-12-28T19:06:00Z",
-        "residual_current_ft": 2.32,
-        "residual_current_at": "2026-12-29T01:24:00Z",
+        "residual_current_ft": 2.35,
+        "residual_current_at": "2026-12-29T01:30:00Z",
         "residual_24h_max_ft": 2.35,
-        "residual_24h_max_time": "2026-12-29T00:06:00Z",
+        "residual_24h_max_time": "2026-12-29T01:30:00Z",
         "forecast_peak_24h_ft": 11.67,
         "forecast_peak_24h_time": "2026-12-29T07:12:00Z",
         "forecast_peak_72h_ft": 11.67,
@@ -355246,7 +355246,7 @@
       },
       "hazards": {
         "schema_version": 1,
-        "generated_at": "2026-12-29T01:31:02.249159Z",
+        "generated_at": "2026-12-29T01:41:00.334123Z",
         "location": {
           "name": "Saco Bay coastal reference",
           "lat": 43.472,
@@ -355418,18 +355418,18 @@
               "impact_rank": 2
             },
             {
-              "code": "residual",
-              "label": "Portland water-level residual",
-              "at": "2026-12-29T00:06:00Z",
-              "value": 2.35,
-              "unit": "ft",
-              "impact_rank": 2
-            },
-            {
               "code": "waves",
               "label": "Buoy 44007 significant wave height",
               "at": "2026-12-29T00:50:00Z",
               "value": 13.8,
+              "unit": "ft",
+              "impact_rank": 2
+            },
+            {
+              "code": "residual",
+              "label": "Portland water-level residual",
+              "at": "2026-12-29T01:30:00Z",
+              "value": 2.35,
               "unit": "ft",
               "impact_rank": 2
             }
@@ -355449,7 +355449,7 @@
             "peak_at": "2026-12-29T07:12:00Z",
             "window_start": null,
             "window_end": null,
-            "hours_until_peak": 5.7,
+            "hours_until_peak": 5.5,
             "basis": "NOAA OFS modeled total-water peak"
           },
           "coastal_impact": {
@@ -355709,7 +355709,7 @@
                 }
               ]
             },
-            "hours_until_peak": 6.4,
+            "hours_until_peak": 6.2,
             "data_coverage": {
               "available": 4,
               "assessed": 5,
@@ -355737,8 +355737,8 @@
                 },
                 {
                   "name": "NWS surf forecast",
-                  "status": "stale",
-                  "message": "The latest reading is older than the freshness window."
+                  "status": "unavailable",
+                  "message": "The source request failed; this input is unavailable."
                 },
                 {
                   "name": "NWS wind forecast",
@@ -355892,12 +355892,12 @@
           }
         ],
         "surf": {
-          "available": true,
+          "available": false,
           "zone": "Coastal York",
-          "max_surf_height_ft": 5.0,
-          "rip_current_risk": "Moderate",
-          "issued_at": "2026-10-12T18:41:00+00:00",
-          "product_id": "69d552fe-182d-4bbd-922c-6b8509f542be",
+          "max_surf_height_ft": null,
+          "rip_current_risk": null,
+          "issued_at": null,
+          "product_id": null,
           "source": "https://api.weather.gov/products/types/SRF/locations/GYX/latest"
         },
         "winter": {
@@ -355910,8 +355910,8 @@
           "precip_transition_24h": "Rain"
         },
         "rain": {
-          "qpf_24h_in": 1.23,
-          "qpf_72h_in": 1.31
+          "qpf_24h_in": 1.2,
+          "qpf_72h_in": 1.28
         },
         "wind": {
           "max_sustained_24h_mph": 30.0,
@@ -355926,7 +355926,7 @@
             "message": "NWS returned hourly land forecast periods but no gust values.",
             "source": "NWS hourly land forecast",
             "source_url": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",
-            "checked_at": "2026-12-29T01:31:02.249159Z",
+            "checked_at": "2026-12-29T01:41:00.334123Z",
             "valid_until": "2027-01-01T02:00:00Z"
           }
         },
@@ -356846,7 +356846,9 @@
             "precip_type": "Dry / Clouds"
           }
         ],
-        "errors": {},
+        "errors": {
+          "nws_surf_zone": "upstream returned HTTP 500"
+        },
         "sources": {
           "nws_point": "https://api.weather.gov/points/43.472,-70.385",
           "nws_hourly": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",
@@ -356860,19 +356862,19 @@
       "marine": {
         "stations": {
           "44007": {
-            "observed_at": "2026-12-29T01:00:00Z",
-            "speed_mph": 33.6,
-            "gust_mph": 47.0,
+            "observed_at": "2026-12-29T01:10:00Z",
+            "speed_mph": 38.0,
+            "gust_mph": 49.2,
             "direction_deg": 40,
             "wave_height_ft": 13.8,
             "wave_height_supported": true,
             "dominant_period_sec": 8.0,
             "average_period_sec": 6.7,
             "wave_direction_deg": 80,
-            "pressure_mb": 1003.8,
-            "pressure_tendency_mb": -6.0,
+            "pressure_mb": 1003.0,
+            "pressure_tendency_mb": null,
             "water_temp_f": 47.8,
-            "air_temp_f": 43.2,
+            "air_temp_f": 43.5,
             "wave_observed_at": "2026-12-29T00:50:00Z",
             "source": "https://www.ndbc.noaa.gov/data/realtime2/44007.txt",
             "max_24h_speed_mph": 42.5,
@@ -356883,8 +356885,8 @@
             "max_24h_wave_at": "2026-12-29T00:50:00Z"
           },
           "WEXM1": {
-            "observed_at": "2026-12-29T00:00:00Z",
-            "speed_mph": 24.2,
+            "observed_at": "2026-12-29T01:00:00Z",
+            "speed_mph": 23.0,
             "gust_mph": null,
             "direction_deg": 20,
             "wave_height_ft": null,
@@ -356895,7 +356897,7 @@
             "pressure_mb": null,
             "pressure_tendency_mb": null,
             "water_temp_f": null,
-            "air_temp_f": 39.9,
+            "air_temp_f": 40.3,
             "wave_observed_at": null,
             "source": "https://www.ndbc.noaa.gov/data/realtime2/WEXM1.txt",
             "max_24h_speed_mph": 25.3,
@@ -357066,18 +357068,18 @@
             "impact_rank": 2
           },
           {
-            "code": "residual",
-            "label": "Portland water-level residual",
-            "at": "2026-12-29T00:06:00Z",
-            "value": 2.35,
-            "unit": "ft",
-            "impact_rank": 2
-          },
-          {
             "code": "waves",
             "label": "Buoy 44007 significant wave height",
             "at": "2026-12-29T00:50:00Z",
             "value": 13.8,
+            "unit": "ft",
+            "impact_rank": 2
+          },
+          {
+            "code": "residual",
+            "label": "Portland water-level residual",
+            "at": "2026-12-29T01:30:00Z",
+            "value": 2.35,
             "unit": "ft",
             "impact_rank": 2
           }
@@ -357097,7 +357099,7 @@
           "peak_at": "2026-12-29T07:12:00Z",
           "window_start": null,
           "window_end": null,
-          "hours_until_peak": 5.7,
+          "hours_until_peak": 5.5,
           "basis": "NOAA OFS modeled total-water peak"
         },
         "coastal_impact": {
@@ -357357,7 +357359,7 @@
               }
             ]
           },
-          "hours_until_peak": 6.4,
+          "hours_until_peak": 6.2,
           "data_coverage": {
             "available": 4,
             "assessed": 5,
@@ -357385,8 +357387,8 @@
               },
               {
                 "name": "NWS surf forecast",
-                "status": "stale",
-                "message": "The latest reading is older than the freshness window."
+                "status": "unavailable",
+                "message": "The source request failed; this input is unavailable."
               },
               {
                 "name": "NWS wind forecast",
@@ -358672,7 +358674,7 @@
     }
   ],
   "source_health": {
-    "checked_at": "2026-12-29T01:15:23Z",
+    "checked_at": "2026-12-29T01:30:20Z",
     "feeds": [
       {
         "name": "Local news search",

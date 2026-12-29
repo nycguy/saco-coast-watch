@@ -40,6 +40,60 @@ class HazardTests(unittest.TestCase):
   missing_end,_=h.filter_current_alerts([{"event":"Coastal Flood Warning","effective":"2026-09-29T10:00:00Z"}],now); self.assertEqual(missing_end,[])
   fallback,_=h.filter_current_alerts([{"event":"Coastal Flood Warning","effective":"2026-09-29T10:00:00Z","ends":"not-a-time","expires":"2026-09-29T16:00:00Z"}],now); self.assertEqual([item["event"] for item in fallback],["Coastal Flood Warning"])
   mixed_start,_=h.filter_current_alerts([{"event":"Coastal Flood Warning","effective":"not-a-time","onset":"2026-09-29T10:00:00Z","ends":"2026-09-29T16:00:00Z"}],now); self.assertEqual(mixed_start,[])
+ def test_december_29_point_and_marine_small_craft_advisory_is_one_product(self):
+  start="2026-12-29T10:00:00Z"; end="2026-12-29T22:00:00Z"
+  def feature(feed_url,source):
+   return h.normalize_alert({"id":feed_url,"properties":{
+    "id":"urn:oid:2.49.0.1.840.0.duplicate-small-craft",
+    "event":"Small Craft Advisory","effective":start,"ends":end,
+    "areaDesc":"Coastal waters from Cape Elizabeth ME to Merrimack River MA out 25 NM",
+    "headline":"Small Craft Advisory until 5 PM EST",
+    "description":"WHAT...South winds 15 to 20 kt with gusts up to 25 kt. Seas 4 to 6 feet.",
+    "instruction":"Boaters should use extra caution.","@id":feed_url}},source=source,applicability="fixture")
+  point=h.normalize_alert({"id":"https://api.weather.gov/alerts/point-copy","properties":{
+   "id":"urn:oid:2.49.0.1.840.0.duplicate-small-craft","event":"Small Craft Advisory","effective":start,"ends":end,
+   "areaDesc":"Coastal waters from Cape Elizabeth ME to Merrimack River MA out 25 NM","headline":"Small Craft Advisory until 5 PM EST",
+   "description":"WHAT...South winds 15 to 20 kt with gusts up to 25 kt. Seas 4 to 6 feet.",
+   "instruction":"Boaters should use extra caution.","@id":"https://api.weather.gov/alerts/point-copy"}},"NWS point alert feed","Saco Bay reference point")
+  marine=h.normalize_alert({"id":"https://api.weather.gov/alerts/marine-copy","properties":{
+   "id":"urn:oid:2.49.0.1.840.0.duplicate-small-craft","event":"Small Craft Advisory","effective":start,"ends":end,
+   "areaDesc":"Coastal waters from Cape Elizabeth ME to Merrimack River MA out 25 NM","headline":"Small Craft Advisory until 5 PM EST",
+   "description":"WHAT...South winds 15 to 20 kt with gusts up to 25 kt. Seas 4 to 6 feet.",
+   "instruction":"Boaters should use extra caution.","@id":"https://api.weather.gov/alerts/marine-copy"}},"NWS marine alert feed","NWS marine zone ANZ154")
+  points,marines,count=h.consolidate_alerts([point],[marine])
+  self.assertEqual(count,1); self.assertEqual(len(points),1); self.assertEqual(marines,[])
+  self.assertEqual(points[0]["product_id"],"urn:oid:2.49.0.1.840.0.duplicate-small-craft")
+  self.assertEqual(points[0]["sources"],["NWS point alert feed","NWS marine alert feed"])
+  self.assertEqual(points[0]["source_urls"],["https://api.weather.gov/alerts/point-copy","https://api.weather.gov/alerts/marine-copy"])
+ def test_fallback_consolidation_requires_matching_content_and_coverage(self):
+  base={"event":"Small Craft Advisory","effective":"2026-12-29T10:00:00Z","ends":"2026-12-29T22:00:00Z","area":"ANZ154","description":"Winds 15 to 20 kt. Seas 4 to 6 feet.","headline":"Small Craft Advisory","instruction":"Use caution."}
+  same={**base,"source":"NWS marine alert feed"}
+  different_area={**base,"area":"ANZ155"}
+  different_content={**base,"description":"Winds 20 to 25 kt. Seas 6 to 8 feet."}
+  points,marines,count=h.consolidate_alerts([{**base,"source":"NWS point alert feed"}],[same,different_area,different_content])
+  self.assertEqual(count,1); self.assertEqual(len(points),1); self.assertEqual(len(marines),2)
+ def test_fallback_consolidation_keeps_distinct_machine_readable_products(self):
+  base={"event":"Small Craft Advisory","effective":"2026-12-29T10:00:00Z","ends":"2026-12-29T22:00:00Z","area":"ANZ154","description":"Winds 15 to 20 kt. Seas 4 to 6 feet.","headline":"Small Craft Advisory","instruction":"Use caution.","parameters":{"windSpeed":["15 to 20 kt"]}}
+  distinct={**base,"parameters":{"windSpeed":["20 to 25 kt"]},"source":"NWS marine alert feed"}
+  points,marines,count=h.consolidate_alerts([{**base,"source":"NWS point alert feed"}],[distinct])
+  self.assertEqual(count,0); self.assertEqual(len(points),1); self.assertEqual(len(marines),1)
+ def test_overlapping_validity_periods_are_not_consolidated(self):
+  left={"event":"Small Craft Advisory","effective":"2026-12-29T10:00:00Z","ends":"2026-12-29T22:00:00Z","area":"ANZ154","description":"Winds 15 kt","headline":"SCA","instruction":"Use caution."}
+  right={**left,"effective":"2026-12-29T12:00:00Z","ends":"2026-12-30T00:00:00Z"}
+  points,marines,count=h.consolidate_alerts([left],[right])
+  self.assertEqual(count,0); self.assertEqual(len(points),1); self.assertEqual(len(marines),1)
+ def test_consolidation_preserves_source_failure_and_missing_source_collections(self):
+  marine={"event":"Gale Warning","effective":"2026-12-29T10:00:00Z","ends":"2026-12-29T22:00:00Z","area":"ANZ154","description":"Gale force winds.","headline":"Gale Warning","instruction":"Remain in port.","source":"NWS marine alert feed"}
+  points,marines,count=h.consolidate_alerts([], [marine])
+  self.assertEqual((points,marines,count),([], [marine], 0))
+  original=h.safe_json
+  try:
+   h.safe_json=lambda url: (None,"upstream unavailable: fixture failure") if "alerts/active" in url else ({"features":[]},None)
+   snapshot=h.build_snapshot(dt.datetime(2026,9,29,12,tzinfo=UTC))
+   self.assertIn("nws_alerts",snapshot["errors"])
+   self.assertIn("nws_marine_alerts",snapshot["errors"])
+   self.assertEqual(snapshot["alerts"],[]); self.assertEqual(snapshot["marine_alerts"],[])
+  finally: h.safe_json=original
  def test_malformed_alert_envelope_is_not_silent(self):
   original=h.safe_json
   try:

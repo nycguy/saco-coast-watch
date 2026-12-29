@@ -236,12 +236,17 @@ def normalize_alert(feature, source="NWS point alert feed", applicability="Saco 
     props = (feature or {}).get("properties")
     if not isinstance(props, dict):
         return None
+    product_id = props.get("id") or props.get("identifier") or feature.get("id") or props.get("@id")
     return {
-        "id": feature.get("id") or props.get("@id"),
+        "id": feature.get("id") or props.get("@id") or product_id,
+        "product_id": product_id,
+        "identifier": product_id,
         "event": props.get("event"),
         "severity": props.get("severity"),
         "urgency": props.get("urgency"),
         "certainty": props.get("certainty"),
+        "category": props.get("category"),
+        "response": props.get("response"),
         "status": props.get("status"),
         "message_type": props.get("messageType"),
         "sent": props.get("sent"),
@@ -254,6 +259,9 @@ def normalize_alert(feature, source="NWS point alert feed", applicability="Saco 
         "expires": props.get("expires"),
         "area": props.get("areaDesc"),
         "url": props.get("@id") or feature.get("id"),
+        "geocode": props.get("geocode"),
+        "geometry": feature.get("geometry"),
+        "parameters": props.get("parameters"),
         "source": source,
         "applicability": applicability,
     }
@@ -307,6 +315,158 @@ def filter_current_alerts(alerts, now=None):
             continue
         current.append(alert)
     return current, rejected
+
+
+def _alert_text(value):
+    """Normalize comparable NWS text without changing the displayed product."""
+    return re.sub(r"\s+", " ", str(value or "")).strip().casefold()
+
+
+def _alert_interval_key(alert):
+    interval = alert_interval(alert)
+    if not interval:
+        return None
+    return tuple(iso(value) for value in interval)
+
+
+def _alert_coverage_key(alert):
+    """Return explicit coverage components for safe cross-feed comparisons."""
+    geocode = alert.get("geocode")
+    code_parts = []
+    if isinstance(geocode, dict):
+        for key in sorted(geocode):
+            values = geocode.get(key)
+            if isinstance(values, (list, tuple)):
+                values = values
+            elif values is None:
+                values = []
+            else:
+                values = [values]
+            code_parts.append((str(key).casefold(), tuple(sorted(_alert_text(value) for value in values if value is not None))))
+    elif geocode:
+        code_parts.append(("geocode", (_alert_text(geocode),)))
+    geometry = alert.get("geometry")
+    geometry_key = json.dumps(geometry, sort_keys=True, separators=(",", ":")) if geometry else ""
+    return (_alert_text(alert.get("area")), tuple(code_parts), geometry_key)
+
+
+def _alert_coverage_matches(left, right):
+    left_key, right_key = _alert_coverage_key(left), _alert_coverage_key(right)
+    left_area, left_codes, left_geometry = left_key
+    right_area, right_codes, right_geometry = right_key
+    if left_area and right_area and left_area != right_area:
+        return False
+    if left_codes and right_codes and left_codes != right_codes:
+        return False
+    if left_geometry and right_geometry and left_geometry != right_geometry:
+        return False
+    # A fallback match must have at least one shared explicit geographic signal;
+    # otherwise two same-named products could be collapsed across locations.
+    return bool((left_area and right_area and left_area == right_area)
+                or (left_codes and right_codes and left_codes == right_codes)
+                or (left_geometry and right_geometry and left_geometry == right_geometry))
+
+
+def _alert_coverage_conflicts(left, right):
+    left_key, right_key = _alert_coverage_key(left), _alert_coverage_key(right)
+    left_area, left_codes, left_geometry = left_key
+    right_area, right_codes, right_geometry = right_key
+    return bool((left_area and right_area and left_area != right_area)
+                or (left_codes and right_codes and left_codes != right_codes)
+                or (left_geometry and right_geometry and left_geometry != right_geometry))
+
+
+def _alert_content_key(alert):
+    return tuple(_alert_text(alert.get(field)) for field in ("headline", "description", "instruction"))
+
+
+def _alert_identity_conflicts(left, right):
+    """Reject fallback matches whose machine-readable product fields differ."""
+    for field in ("severity", "urgency", "certainty", "category", "response", "status", "message_type", "parameters"):
+        left_value, right_value = left.get(field), right.get(field)
+        if left_value in (None, "") or right_value in (None, ""):
+            continue
+        left_key = json.dumps(left_value, sort_keys=True, separators=(",", ":"), default=str)
+        right_key = json.dumps(right_value, sort_keys=True, separators=(",", ":"), default=str)
+        if left_key != right_key:
+            return True
+    return False
+
+
+def _same_alert_product(left, right):
+    if not isinstance(left, dict) or not isinstance(right, dict):
+        return False
+    if _alert_text(left.get("event")) != _alert_text(right.get("event")):
+        return False
+    if _alert_interval_key(left) != _alert_interval_key(right):
+        return False
+    left_id = _alert_text(left.get("product_id") or left.get("identifier") or left.get("id"))
+    right_id = _alert_text(right.get("product_id") or right.get("identifier") or right.get("id"))
+    if left_id and right_id:
+        return left_id == right_id and not _alert_coverage_conflicts(left, right)
+    if not _alert_coverage_matches(left, right):
+        return False
+    if _alert_identity_conflicts(left, right):
+        return False
+    return bool(_alert_content_key(left) == _alert_content_key(right)
+                and any(_alert_content_key(left)))
+
+
+def _merge_alert_products(primary, duplicate):
+    """Keep one product while retaining provenance from both NWS feeds."""
+    merged = dict(primary)
+    source_values = []
+    url_values = []
+    applicability_values = []
+    for alert in (primary, duplicate):
+        for value in alert.get("sources", [alert.get("source")]):
+            if value and value not in source_values:
+                source_values.append(value)
+        for value in alert.get("source_urls", [alert.get("url")]):
+            if isinstance(value, str) and value.startswith("https://") and value not in url_values:
+                url_values.append(value)
+        value = alert.get("applicability")
+        if value and value not in applicability_values:
+            applicability_values.append(value)
+    if source_values:
+        merged["sources"] = source_values
+        merged["source"] = "; ".join(source_values)
+    if url_values:
+        merged["source_urls"] = url_values
+        merged["url"] = url_values[0]
+    if applicability_values:
+        merged["applicabilities"] = applicability_values
+        merged["applicability"] = "; ".join(applicability_values)
+    # Keep the richer representation if an endpoint omitted optional content.
+    for field in ("headline", "description", "instruction", "parameters", "geocode", "geometry"):
+        if not merged.get(field) and duplicate.get(field):
+            merged[field] = duplicate[field]
+    return merged
+
+
+def consolidate_alerts(point_alerts, marine_alerts):
+    """Deduplicate the same NWS product returned by point and marine feeds.
+
+    The first feed remains the canonical collection for a cross-feed duplicate;
+    a marine-only product remains in the marine collection. This preserves the
+    existing collection contract while ensuring event focus sees one product.
+    """
+    consolidated = []
+    locations = []
+    duplicate_count = 0
+    for collection_name, alerts in (("point", point_alerts or []), ("marine", marine_alerts or [])):
+        for alert in alerts:
+            match_index = next((index for index, existing in enumerate(consolidated)
+                                if _same_alert_product(existing, alert)), None)
+            if match_index is None:
+                consolidated.append(dict(alert))
+                locations.append(collection_name)
+            else:
+                consolidated[match_index] = _merge_alert_products(consolidated[match_index], alert)
+                duplicate_count += 1
+    point = [alert for alert, location in zip(consolidated, locations) if location == "point"]
+    marine = [alert for alert, location in zip(consolidated, locations) if location == "marine"]
+    return point, marine, duplicate_count
 
 
 def gust_guidance_status(rows, hourly_error, checked_at, source_url):
@@ -1011,6 +1171,9 @@ def build_snapshot(now=None):
         [normalize_alert(feature, source="NWS marine alert feed", applicability=f"NWS marine zone {MARINE_ZONE}") for feature in marine_features], now)
     if marine_rejections:
         errors["nws_marine_alerts_filtered"] = f"{len(marine_rejections)} products were excluded by validity/applicability checks"
+    alerts, marine_alerts, duplicate_alerts = consolidate_alerts(alerts, marine_alerts)
+    if duplicate_alerts:
+        errors["nws_alerts_deduplicated"] = f"{duplicate_alerts} duplicate NWS product(s) consolidated across point and marine feeds"
     surf_doc, error = safe_json(NWS_SURF_LATEST)
     if error: errors["nws_surf_zone"] = error
     surf = surf_zone_snapshot(surf_doc)

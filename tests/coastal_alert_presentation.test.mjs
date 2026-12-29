@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const context = {Date, console, dayTime:value => new Date(value).toISOString().slice(0, 16).replace('T', ' ')};
 vm.createContext(context);
 const source = fs.readFileSync(new URL('../js/hazards.js', import.meta.url), 'utf8');
-vm.runInContext(`${source}\nthis.presentation={officialAlertPresentation,officialAlertCompact,windGustPresentation,portlandWaterPresentation};`, context);
+vm.runInContext(`${source}\nthis.presentation={officialAlertPresentation,officialAlertCompact,officialAlertFacts,officialAlertFullText,windGustPresentation,portlandWaterPresentation};`, context);
 const presentation = context.presentation;
 
 test('official coastal alert presentation keeps warning/watch precedence and validity', () => {
@@ -28,6 +28,43 @@ test('official alert presentation falls back to a valid expiry', () => {
   ], Date.parse('2026-09-29T12:00:00Z'));
   assert.equal(rows.length, 1);
   assert.equal(rows[0].validThrough, Date.parse('2026-09-29T16:00:00Z'));
+});
+
+test('same December 29 Small Craft Advisory from point and marine feeds renders once with both sources and links', () => {
+  const alert = (source, url) => ({
+    product_id: 'urn:oid:2.49.0.1.840.0.small-craft-dec-29', source, url,
+    event: 'Small Craft Advisory', effective: '2026-12-29T10:00:00Z', ends: '2026-12-29T22:00:00Z',
+    area: 'Coastal waters from Cape Elizabeth ME to Merrimack River MA out 25 NM',
+    headline: 'Small Craft Advisory until 5 PM EST',
+    description: 'WHAT...South winds 15 to 20 kt with gusts up to 25 kt. Seas 4 to 6 feet.',
+    instruction: 'Boaters should use extra caution.'
+  });
+  const rows = presentation.officialAlertPresentation([
+    alert('NWS point alert feed', 'https://api.weather.gov/alerts/point-copy'),
+    alert('NWS marine alert feed', 'https://api.weather.gov/alerts/marine-copy')
+  ], Date.parse('2026-12-29T12:00:00Z'));
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].sources.join(' / '), 'NWS point alert feed / NWS marine alert feed');
+  assert.deepEqual(Array.from(rows[0].urls), ['https://api.weather.gov/alerts/point-copy', 'https://api.weather.gov/alerts/marine-copy']);
+  assert.match(presentation.officialAlertFacts(rows[0]), /South winds/);
+  assert.equal(presentation.officialAlertFullText(rows[0]).length, 3);
+});
+
+test('same-named advisories with different boundaries, content, or overlapping periods remain separate', () => {
+  const base = {event:'Small Craft Advisory', effective:'2026-12-29T10:00:00Z', ends:'2026-12-29T22:00:00Z', area:'ANZ154', headline:'Small Craft Advisory', description:'Winds 15 kt. Seas 4 to 6 feet.', instruction:'Use caution.'};
+  const rows = presentation.officialAlertPresentation([
+    base,
+    {...base, area:'ANZ155'},
+    {...base, description:'Winds 20 kt. Seas 6 to 8 feet.'},
+    {...base, effective:'2026-12-29T12:00:00Z', ends:'2026-12-30T00:00:00Z'}
+  ], Date.parse('2026-12-29T12:00:00Z'));
+  assert.equal(rows.length, 4);
+});
+
+test('fallback dedupe keeps products with different NWS parameters separate', () => {
+  const base = {event:'Small Craft Advisory', effective:'2026-12-29T10:00:00Z', ends:'2026-12-29T22:00:00Z', area:'ANZ154', headline:'Small Craft Advisory', description:'Winds 15 to 20 kt. Seas 4 to 6 feet.', instruction:'Use caution.', parameters:{windSpeed:['15 to 20 kt']}};
+  const rows = presentation.officialAlertPresentation([base, {...base, parameters:{windSpeed:['20 to 25 kt']}}], Date.parse('2026-12-29T12:00:00Z'));
+  assert.equal(rows.length, 2);
 });
 
 test('official alert presentation rejects a malformed supplied start', () => {

@@ -300,6 +300,7 @@ def assert_common(page):
     assert "South winds 15 to 20 kt" in official.inner_text()
     assert official.locator("a").count()==2, "both official NWS source links must remain available"
     official.locator("details > summary").click()
+    page.wait_for_function("document.querySelector('#eventOfficialAlerts details > summary')?.getAttribute('aria-expanded')==='true'")
     assert official.locator("details").evaluate("el => el.open"), "full advisory disclosure did not open"
     assert official.locator("details > summary").get_attribute("aria-expanded")=="true", "advisory disclosure must expose expanded state"
     assert official.locator("details > summary .disclosure-chevron").count()==1, "advisory disclosure must use the shared accessible affordance"

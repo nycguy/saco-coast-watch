@@ -33,7 +33,9 @@ function alertPresentationRow(item){
  const p=item?.properties||item||{},feature=item?.feature||{};
  const start=Number.isFinite(item?.effective)?item.effective:Date.parse(p.effective||p.onset||p.validFrom||'');
  const end=Number.isFinite(item?.ends)?item.ends:Date.parse(p.ends||p.expires||p.validThrough||'');
- return{event:p.event||'',validFrom:Number.isFinite(start)?start:null,validThrough:Number.isFinite(end)?end:null,productId:p.product_id||p.productId||p.identifier||p.id||feature.id||p['@id']||'',area:p.areaDesc||p.area||'',geocode:p.geocode,geometry:feature.geometry||p.geometry,headline:p.headline||'',description:p.description||'',instruction:p.instruction||'',severity:p.severity,urgency:p.urgency,certainty:p.certainty,category:p.category,response:p.response,status:p.status,messageType:p.messageType||p.message_type,parameters:p.parameters};
+ const candidate=p.product_id||p.productId||p.identifier||p.id||'';
+ const productId=/^https?:\/\//i.test(String(candidate))?'':candidate;
+ return{event:p.event||'',validFrom:Number.isFinite(start)?start:null,validThrough:Number.isFinite(end)?end:null,productId,area:p.areaDesc||p.area||'',geocode:p.geocode,geometry:feature.geometry||p.geometry,headline:p.headline||'',description:p.description||'',instruction:p.instruction||'',severity:p.severity,urgency:p.urgency,certainty:p.certainty,category:p.category,response:p.response,status:p.status,messageType:p.messageType||p.message_type,parameters:p.parameters};
 }
 function alertPresentationCoverage(row){return{area:alertPresentationText(row.area),geocode:JSON.stringify(alertPresentationStable(row.geocode||'')),geometry:JSON.stringify(alertPresentationStable(row.geometry||''))};}
 function alertPresentationCoverageConflicts(left,right){const a=alertPresentationCoverage(left),b=alertPresentationCoverage(right);return Boolean(a.area&&b.area&&a.area!==b.area||a.geocode!=='""'&&b.geocode!=='""'&&a.geocode!==b.geocode||a.geometry!=='""'&&b.geometry!=='""'&&a.geometry!==b.geometry);}

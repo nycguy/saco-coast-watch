@@ -109,3 +109,10 @@ test('fallback matching suppresses a feed copy without a shared product id but p
  const changed={id:'https://api.weather.gov/alerts/different-content',properties:{...matching.properties,description:'Changed description'}};
  assert.deepEqual(filterPresented([matching,changed],[presented],true),[changed]);
 });
+
+test('a CAP product id still matches a feed-url-only copy through the safe fallback fields',()=>{
+ const start=new Date(now-60*60_000).toISOString(),end=new Date(now+60*60_000).toISOString();
+ const presented={event:'Small Craft Advisory',product_id:'urn:oid:2.49.0.1.840.0.abc',effective:start,ends:end,area:'Coastal Waters Near Saco Bay',headline:'Headline',description:'Description',instruction:'Instruction'};
+ const feedUrlOnly={id:'https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.feed-copy',properties:{event:'Small Craft Advisory',effective:start,expires:end,areaDesc:'Coastal Waters Near Saco Bay',headline:'Headline',description:'Description',instruction:'Instruction'}};
+ assert.deepEqual(filterPresented([feedUrlOnly],[presented],true),[]);
+});

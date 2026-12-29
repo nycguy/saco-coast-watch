@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T12:14:55.271600Z",
+  "generated_at": "2026-12-29T12:20:08.265132Z",
   "location": {
     "name": "Saco Bay coastal reference",
     "lat": 43.472,
@@ -268,8 +268,8 @@
           },
           {
             "name": "NWS surf forecast",
-            "status": "unavailable",
-            "message": "The source request failed; this input is unavailable."
+            "status": "stale",
+            "message": "The latest reading is older than the freshness window."
           },
           {
             "name": "NWS wind forecast",
@@ -480,12 +480,12 @@
     }
   ],
   "surf": {
-    "available": false,
+    "available": true,
     "zone": "Coastal York",
-    "max_surf_height_ft": null,
-    "rip_current_risk": null,
-    "issued_at": null,
-    "product_id": null,
+    "max_surf_height_ft": 5.0,
+    "rip_current_risk": "Moderate",
+    "issued_at": "2026-10-12T18:41:00+00:00",
+    "product_id": "69d552fe-182d-4bbd-922c-6b8509f542be",
     "source": "https://api.weather.gov/products/types/SRF/locations/GYX/latest"
   },
   "winter": {
@@ -498,8 +498,8 @@
     "precip_transition_24h": "Rain"
   },
   "rain": {
-    "qpf_24h_in": 0.1,
-    "qpf_72h_in": 0.11
+    "qpf_24h_in": 0.09,
+    "qpf_72h_in": 0.1
   },
   "wind": {
     "max_sustained_24h_mph": 10.0,
@@ -514,7 +514,7 @@
       "message": "NWS returned hourly land forecast periods but no gust values.",
       "source": "NWS hourly land forecast",
       "source_url": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",
-      "checked_at": "2026-12-29T12:14:55.271600Z",
+      "checked_at": "2026-12-29T12:20:08.265132Z",
       "valid_until": "2027-01-01T13:00:00Z"
     }
   },
@@ -532,10 +532,10 @@
     {
       "start": "2026-12-29T12:00:00Z",
       "end": "2026-12-29T13:00:00Z",
-      "temperature_f": 42.0,
+      "temperature_f": 43.0,
       "wind_mph": 10.0,
       "gust_mph": null,
-      "wind_direction": "NW",
+      "wind_direction": "N",
       "precip_probability_pct": 73,
       "summary": "Light Rain Likely",
       "precip_type": "Rain"
@@ -633,10 +633,10 @@
     {
       "start": "2026-12-29T12:00:00Z",
       "end": "2026-12-29T13:00:00Z",
-      "temperature_f": 42.0,
+      "temperature_f": 43.0,
       "wind_mph": 10.0,
       "gust_mph": null,
-      "wind_direction": "NW",
+      "wind_direction": "N",
       "precip_probability_pct": 73,
       "summary": "Light Rain Likely",
       "precip_type": "Rain"
@@ -644,7 +644,7 @@
     {
       "start": "2026-12-29T13:00:00Z",
       "end": "2026-12-29T14:00:00Z",
-      "temperature_f": 42.0,
+      "temperature_f": 44.0,
       "wind_mph": 10.0,
       "gust_mph": null,
       "wind_direction": "NW",
@@ -655,7 +655,7 @@
     {
       "start": "2026-12-29T14:00:00Z",
       "end": "2026-12-29T15:00:00Z",
-      "temperature_f": 44.0,
+      "temperature_f": 45.0,
       "wind_mph": 10.0,
       "gust_mph": null,
       "wind_direction": "NW",
@@ -1434,9 +1434,7 @@
       "precip_type": "Dry / Clouds"
     }
   ],
-  "errors": {
-    "nws_surf_zone": "upstream returned HTTP 500"
-  },
+  "errors": {},
   "sources": {
     "nws_point": "https://api.weather.gov/points/43.472,-70.385",
     "nws_hourly": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",

@@ -13,8 +13,8 @@ class Element {
 }
 const section=new Element(),list=new Element();
 const context={Date:FixedDate,Number,Math,String,Array,Object,document:{querySelector:()=>section,createElement:()=>new Element()},$:()=>list,now:()=>now,dayTime:()=> 'Oct 18, 12:00 PM'};
-vm.runInNewContext(readFileSync(new URL('../js/alerts.js',import.meta.url),'utf8')+'\nglobalThis.api={assessNwsAlertFeed,renderAlerts,NWS_SEVERITY_CLASS};',context);
-const {assessNwsAlertFeed:assess,renderAlerts:render}=context.api;
+vm.runInNewContext(readFileSync(new URL('../js/alerts.js',import.meta.url),'utf8')+'\nglobalThis.api={assessNwsAlertFeed,filterPresentedNwsAlerts,renderAlerts,NWS_SEVERITY_CLASS};',context);
+const {assessNwsAlertFeed:assess,filterPresentedNwsAlerts:filterPresented,renderAlerts:render}=context.api;
 function alert(severity='Minor',overrides={}){return{properties:{event:`${severity||'Unspecified'} alert`,severity,expires:new Date(now+60*60_000).toISOString(),effective:new Date(now-60*60_000).toISOString(),headline:'Official NWS alert headline',...overrides}};}
 function feed(features,opts={}){return assess({features},{nowMs:now,fetchedAtMs:fresh,...opts});}
 function setState({alerts=[],lastFetched=fresh,error=null}={}){context.state={alerts,lastFetched:{alerts:lastFetched},errors:error?{alerts:error}:{}};section.hidden=false;section.className='panel alertpanel';list.replaceChildren();}
@@ -85,4 +85,34 @@ test('message expiry and expected condition end retain distinct labels and offic
  assert.match(details.children[1].textContent,/Affected Area: Coastal Waters Near Saco Bay; Additional Official Marine Zones/);
  assert.match(details.children[1].textContent,/Official advisory description/);
  assert.match(details.children[1].textContent,/Official boating instruction/);
+});
+
+test('an advisory already shown in Event Focus is omitted from the separate official panel only when it is the same product',()=>{
+ const start=new Date(now-60*60_000).toISOString(),end=new Date(now+60*60_000).toISOString();
+ const presented={event:'Small Craft Advisory',product_id:'nws-sca-123',effective:start,ends:end,area:'Coastal Waters Near Saco Bay',headline:'Small craft headline',description:'Small craft description',instruction:'Small craft instruction'};
+ const exact={properties:{event:'Small Craft Advisory',id:'nws-sca-123',effective:start,expires:end,areaDesc:'Coastal Waters Near Saco Bay',headline:'Small craft headline',description:'Small craft description',instruction:'Small craft instruction'}};
+ const differentProduct={properties:{...exact.properties,id:'nws-sca-456'}};
+ const differentArea={properties:{...exact.properties,areaDesc:'Coastal Waters Far From Saco Bay'}};
+ const overlappingPeriod={properties:{...exact.properties,expires:new Date(now+2*60*60_000).toISOString()}};
+ const visible=filterPresented([exact,differentProduct,differentArea,overlappingPeriod],[presented],true);
+ assert.deepEqual(visible,[differentProduct,differentArea,overlappingPeriod]);
+ context.normalizedEventState=()=>({show_focus:true,official_alerts:[presented]});
+ setState({alerts:[exact]});render();
+ assert.equal(section.hidden,true,'the lower panel hides when its only product is already presented above');
+ delete context.normalizedEventState;
+});
+
+test('fallback matching suppresses a feed copy without a shared product id but preserves changed content',()=>{
+ const start=new Date(now-60*60_000).toISOString(),end=new Date(now+60*60_000).toISOString();
+ const presented={event:'Small Craft Advisory',effective:start,ends:end,area:'Coastal Waters Near Saco Bay',headline:'Headline',description:'Description',instruction:'Instruction'};
+ const matching={id:'https://api.weather.gov/alerts/feed-copy',properties:{event:'Small Craft Advisory',effective:start,expires:end,areaDesc:'Coastal Waters Near Saco Bay',headline:'Headline',description:'Description',instruction:'Instruction'}};
+ const changed={id:'https://api.weather.gov/alerts/different-content',properties:{...matching.properties,description:'Changed description'}};
+ assert.deepEqual(filterPresented([matching,changed],[presented],true),[changed]);
+});
+
+test('a CAP product id still matches a feed-url-only copy through the safe fallback fields',()=>{
+ const start=new Date(now-60*60_000).toISOString(),end=new Date(now+60*60_000).toISOString();
+ const presented={event:'Small Craft Advisory',product_id:'urn:oid:2.49.0.1.840.0.abc',effective:start,ends:end,area:'Coastal Waters Near Saco Bay',headline:'Headline',description:'Description',instruction:'Instruction'};
+ const feedUrlOnly={id:'https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.feed-copy',properties:{event:'Small Craft Advisory',effective:start,expires:end,areaDesc:'Coastal Waters Near Saco Bay',headline:'Headline',description:'Description',instruction:'Instruction'}};
+ assert.deepEqual(filterPresented([feedUrlOnly],[presented],true),[]);
 });

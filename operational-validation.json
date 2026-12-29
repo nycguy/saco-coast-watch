@@ -625021,21 +625021,70 @@
           }
         }
       }
+    },
+    {
+      "checked_at": "2026-12-29T07:10:49Z",
+      "trigger": "repository_dispatch",
+      "workflow_run_id": "52470488360",
+      "status": "unavailable",
+      "manifest": {
+        "publication_id": null,
+        "published_at": null,
+        "age_minutes": null
+      },
+      "datasets": {},
+      "source_health": {},
+      "violations": [
+        "TimeoutError: The read operation timed out"
+      ],
+      "recovery_event": null,
+      "check_interval_minutes": 10.09,
+      "publication_interval_minutes": null,
+      "external_source_limitations": {},
+      "integrity_verified": false,
+      "protocol": "authoritative-ref-v2",
+      "services": {
+        "application": {
+          "available": true,
+          "release_available": true
+        },
+        "worker": {
+          "available": true,
+          "configuration_ready": true,
+          "cron": {
+            "available": true,
+            "channels": {
+              "email": {
+                "status": "healthy",
+                "lastCompletedAt": "2026-12-29T07:10:38.000Z"
+              },
+              "threshold_push": {
+                "status": "healthy",
+                "lastCompletedAt": "2026-12-29T07:10:38.000Z"
+              },
+              "event_push": {
+                "status": "healthy",
+                "lastCompletedAt": "2026-12-29T07:10:44.000Z"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "assessment": {
     "status": "review_required",
     "started_at": "2026-12-10T02:00:52Z",
-    "elapsed_hours": 461.0,
+    "elapsed_hours": 461.17,
     "slot_basis": "utc_cron_targets_v2",
     "initial_partial_window_samples": 3,
-    "expected_10_minute_opportunities": 2766,
+    "expected_10_minute_opportunities": 2767,
     "verified_healthy_slots": 2736,
-    "missing_or_unhealthy_slots": 30,
-    "observed_delivery_success_fraction": 0.9891540130151844,
+    "missing_or_unhealthy_slots": 31,
+    "observed_delivery_success_fraction": 0.9887965305384894,
     "longest_observed_publication_interval_minutes": 40.28333333333333,
-    "consecutive_failed_samples": 0,
-    "failed_samples": 31,
+    "consecutive_failed_samples": 1,
+    "failed_samples": 32,
     "automatic_acceptance": false,
     "limitations": [
       "User-device LKG usage is local only; no subscriber telemetry collected.",
@@ -625108,7 +625157,7 @@
     "slot_basis": "utc_cron_targets_v2",
     "initial_partial_window_runs": 0,
     "conclusions": {
-      "queued": 1,
+      "in_progress": 1,
       "success": 947,
       "failure": 41,
       "cancelled": 11
@@ -625122,9 +625171,16 @@
     "successful_run_slots": 909,
     "runs": [
       {
+        "id": 52470488432,
+        "created_at": "2026-12-29T07:10:38Z",
+        "conclusion": "in_progress",
+        "event": "repository_dispatch",
+        "head_sha": "20d2b96703ebac3d9eeae1c2ab908c21f07e07a8"
+      },
+      {
         "id": 52469051791,
         "created_at": "2026-12-29T07:00:37Z",
-        "conclusion": "queued",
+        "conclusion": "success",
         "event": "repository_dispatch",
         "head_sha": "20d2b96703ebac3d9eeae1c2ab908c21f07e07a8"
       },
@@ -632110,13 +632166,6 @@
       {
         "id": 51119261921,
         "created_at": "2026-12-22T17:10:40Z",
-        "conclusion": "success",
-        "event": "repository_dispatch",
-        "head_sha": "11cc6e8dd9fed2aee27cb59988388113ed7c9b6a"
-      },
-      {
-        "id": 51116979482,
-        "created_at": "2026-12-22T17:00:38Z",
         "conclusion": "success",
         "event": "repository_dispatch",
         "head_sha": "11cc6e8dd9fed2aee27cb59988388113ed7c9b6a"

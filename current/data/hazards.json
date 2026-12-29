@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T15:21:06.203098Z",
+  "generated_at": "2026-12-29T15:30:58.872828Z",
   "location": {
     "name": "Saco Bay coastal reference",
     "lat": 43.472,
@@ -137,8 +137,8 @@
           },
           {
             "name": "NWS surf forecast",
-            "status": "unavailable",
-            "message": "The source request failed; this input is unavailable."
+            "status": "stale",
+            "message": "The latest reading is older than the freshness window."
           },
           {
             "name": "NWS wind forecast",
@@ -240,26 +240,26 @@
     }
   ],
   "surf": {
-    "available": false,
+    "available": true,
     "zone": "Coastal York",
-    "max_surf_height_ft": null,
-    "rip_current_risk": null,
-    "issued_at": null,
-    "product_id": null,
+    "max_surf_height_ft": 5.0,
+    "rip_current_risk": "Moderate",
+    "issued_at": "2026-10-12T18:41:00+00:00",
+    "product_id": "69d552fe-182d-4bbd-922c-6b8509f542be",
     "source": "https://api.weather.gov/products/types/SRF/locations/GYX/latest"
   },
   "winter": {
     "active": false,
-    "snowfall_24h_in": 0.0,
-    "snowfall_72h_in": 0.0,
-    "ice_72h_in": 0.0,
-    "max_average_snow_rate_24h_in_hr": 0.0,
-    "min_visibility_24h_mi": 1.0,
+    "snowfall_24h_in": null,
+    "snowfall_72h_in": null,
+    "ice_72h_in": null,
+    "max_average_snow_rate_24h_in_hr": null,
+    "min_visibility_24h_mi": null,
     "precip_transition_24h": "Rain to Snow"
   },
   "rain": {
-    "qpf_24h_in": 0.01,
-    "qpf_72h_in": 0.02
+    "qpf_24h_in": null,
+    "qpf_72h_in": null
   },
   "wind": {
     "max_sustained_24h_mph": 15.0,
@@ -274,7 +274,7 @@
       "message": "NWS returned hourly land forecast periods but no gust values.",
       "source": "NWS hourly land forecast",
       "source_url": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",
-      "checked_at": "2026-12-29T15:21:06.203098Z",
+      "checked_at": "2026-12-29T15:30:58.872828Z",
       "valid_until": "2027-01-01T16:00:00Z"
     }
   },
@@ -1206,7 +1206,7 @@
     }
   ],
   "errors": {
-    "nws_surf_zone": "upstream returned HTTP 500"
+    "nws_grid": "upstream returned HTTP 503"
   },
   "sources": {
     "nws_point": "https://api.weather.gov/points/43.472,-70.385",

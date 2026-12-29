@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-29T15:21:08Z",
+  "generated_at": "2026-12-29T15:31:00Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "station": "8418150",
   "thresholds_ft_mllw": {
@@ -368394,7 +368394,7 @@
       }
     },
     {
-      "snapshot_at": "2026-12-29T15:21:08Z",
+      "snapshot_at": "2026-12-29T15:31:00Z",
       "snapshot_kind": "realtime",
       "provenance": {
         "forecast": "live_noaa_ofs_capture",
@@ -368406,7 +368406,7 @@
         "hazards": "NWS forecast grid + Surf Zone Forecast + marine alerts + NHC CurrentStorms and GIS products"
       },
       "errors": {
-        "alerts": null
+        "alerts": "upstream returned HTTP 503"
       },
       "water": {
         "station": "8418150",
@@ -368425,12 +368425,12 @@
           "forecast": null,
           "predictions": null
         },
-        "latest_observed_ft": 2.36,
-        "latest_observed_at": "2026-12-29T15:12:00Z",
+        "latest_observed_ft": 2.6,
+        "latest_observed_at": "2026-12-29T15:24:00Z",
         "observed_24h_max_ft": 11.82,
         "observed_24h_max_time": "2026-12-29T07:30:00Z",
-        "residual_current_ft": 1.29,
-        "residual_current_at": "2026-12-29T15:12:00Z",
+        "residual_current_ft": 1.22,
+        "residual_current_at": "2026-12-29T15:24:00Z",
         "residual_24h_max_ft": 2.66,
         "residual_24h_max_time": "2026-12-29T02:00:00Z",
         "forecast_peak_24h_ft": 10.86,
@@ -368506,7 +368506,7 @@
       },
       "hazards": {
         "schema_version": 1,
-        "generated_at": "2026-12-29T15:21:08.516909Z",
+        "generated_at": "2026-12-29T15:31:00.753345Z",
         "location": {
           "name": "Saco Bay coastal reference",
           "lat": 43.472,
@@ -368555,36 +368555,43 @@
           "official_alerts": [
             {
               "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9e771eea8b9d317dc08be55e53884d9afb43715e.002.1",
+              "product_id": "urn:oid:2.49.0.1.840.0.9e771eea8b9d317dc08be55e53884d9afb43715e.002.1",
+              "identifier": "urn:oid:2.49.0.1.840.0.9e771eea8b9d317dc08be55e53884d9afb43715e.002.1",
               "event": "Small Craft Advisory",
               "severity": "Minor",
-              "certainty": "Likely",
               "urgency": "Expected",
+              "certainty": "Likely",
+              "category": "Met",
+              "response": "Avoid",
               "status": "Actual",
+              "message_type": "Alert",
               "sent": "2026-12-29T01:54:00-05:00",
               "effective": "2026-12-29T01:54:00-05:00",
-              "onset": "2026-12-29T01:54:00-05:00",
-              "expires": "2026-12-29T16:00:00-05:00",
-              "ends": "2026-12-30T07:00:00-05:00",
               "headline": "Small Craft Advisory issued December 29 at 1:54AM EST until December 30 at 7:00AM EST by NWS Gray ME",
               "description": "* WHAT...Southwest winds 20 to 30 kt with gusts up to 35 kt and\nseas 13 to 18 ft.\n\n* WHERE...Coastal Waters from Stonington, ME to Port Clyde, ME\nout 25 NM, Penobscot Bay, Coastal Waters from Port Clyde, ME\nto Cape Elizabeth, ME out 25 NM, Casco Bay and Coastal Waters\nfrom Cape Elizabeth, ME to Merrimack River, MA out 25 NM.\n\n* WHEN...Until 7 AM EST Wednesday.\n\n* IMPACTS...Conditions will be hazardous to small craft.",
               "instruction": "Inexperienced mariners, especially those operating smaller\nvessels, should avoid navigating in hazardous conditions.",
+              "onset": "2026-12-29T01:54:00-05:00",
+              "ends": "2026-12-30T07:00:00-05:00",
+              "expires": "2026-12-29T16:00:00-05:00",
               "area": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Penobscot Bay; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM; Casco Bay; Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM",
               "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9e771eea8b9d317dc08be55e53884d9afb43715e.002.1",
-              "message_type": "Alert",
-              "references": [],
-              "source": "NWS point alert feed; NWS marine alert feed",
-              "applicability": "Saco Bay reference point; NWS marine zone ANZ154",
-              "sources": [
-                "NWS point alert feed",
-                "NWS marine alert feed"
-              ],
-              "source_urls": [
-                "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9e771eea8b9d317dc08be55e53884d9afb43715e.002.1"
-              ],
-              "applicabilities": [
-                "Saco Bay reference point",
-                "NWS marine zone ANZ154"
-              ],
+              "geocode": {
+                "SAME": [
+                  "073150",
+                  "073151",
+                  "073152",
+                  "073153",
+                  "073154"
+                ],
+                "UGC": [
+                  "ANZ150",
+                  "ANZ151",
+                  "ANZ152",
+                  "ANZ153",
+                  "ANZ154"
+                ]
+              },
+              "geometry": null,
               "parameters": {
                 "AWIPSidentifier": [
                   "MWWGYX"
@@ -368607,22 +368614,8 @@
                   "2026-12-30T07:00:00-05:00"
                 ]
               },
-              "geocode": {
-                "SAME": [
-                  "073150",
-                  "073151",
-                  "073152",
-                  "073153",
-                  "073154"
-                ],
-                "UGC": [
-                  "ANZ150",
-                  "ANZ151",
-                  "ANZ152",
-                  "ANZ153",
-                  "ANZ154"
-                ]
-              }
+              "source": "NWS marine alert feed",
+              "applicability": "NWS marine zone ANZ154"
             }
           ],
           "recent_impacts": [
@@ -368659,7 +368652,7 @@
             "peak_at": "2026-12-29T20:00:00Z",
             "window_start": null,
             "window_end": null,
-            "hours_until_peak": 4.6,
+            "hours_until_peak": 4.5,
             "basis": "NOAA OFS modeled total-water peak"
           },
           "coastal_impact": {
@@ -368919,7 +368912,7 @@
                 }
               ]
             },
-            "hours_until_peak": 4.8,
+            "hours_until_peak": 4.7,
             "data_coverage": {
               "available": 4,
               "assessed": 5,
@@ -368947,8 +368940,8 @@
                 },
                 {
                   "name": "NWS surf forecast",
-                  "status": "unavailable",
-                  "message": "The source request failed; this input is unavailable."
+                  "status": "stale",
+                  "message": "The latest reading is older than the freshness window."
                 },
                 {
                   "name": "NWS wind forecast",
@@ -369081,26 +369074,26 @@
           }
         ],
         "surf": {
-          "available": false,
+          "available": true,
           "zone": "Coastal York",
-          "max_surf_height_ft": null,
-          "rip_current_risk": null,
-          "issued_at": null,
-          "product_id": null,
+          "max_surf_height_ft": 5.0,
+          "rip_current_risk": "Moderate",
+          "issued_at": "2026-10-12T18:41:00+00:00",
+          "product_id": "69d552fe-182d-4bbd-922c-6b8509f542be",
           "source": "https://api.weather.gov/products/types/SRF/locations/GYX/latest"
         },
         "winter": {
           "active": false,
-          "snowfall_24h_in": 0.0,
-          "snowfall_72h_in": 0.0,
-          "ice_72h_in": 0.0,
-          "max_average_snow_rate_24h_in_hr": 0.0,
-          "min_visibility_24h_mi": 1.0,
+          "snowfall_24h_in": null,
+          "snowfall_72h_in": null,
+          "ice_72h_in": null,
+          "max_average_snow_rate_24h_in_hr": null,
+          "min_visibility_24h_mi": null,
           "precip_transition_24h": "Rain to Snow"
         },
         "rain": {
-          "qpf_24h_in": 0.01,
-          "qpf_72h_in": 0.02
+          "qpf_24h_in": null,
+          "qpf_72h_in": null
         },
         "wind": {
           "max_sustained_24h_mph": 15.0,
@@ -369115,7 +369108,7 @@
             "message": "NWS returned hourly land forecast periods but no gust values.",
             "source": "NWS hourly land forecast",
             "source_url": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",
-            "checked_at": "2026-12-29T15:21:08.516909Z",
+            "checked_at": "2026-12-29T15:31:00.753345Z",
             "valid_until": "2027-01-01T16:00:00Z"
           }
         },
@@ -370047,7 +370040,7 @@
           }
         ],
         "errors": {
-          "nws_surf_zone": "upstream returned HTTP 500"
+          "nws_grid": "upstream returned HTTP 503"
         },
         "sources": {
           "nws_point": "https://api.weather.gov/points/43.472,-70.385",
@@ -370062,19 +370055,19 @@
       "marine": {
         "stations": {
           "44007": {
-            "observed_at": "2026-12-29T14:50:00Z",
+            "observed_at": "2026-12-29T15:00:00Z",
             "speed_mph": 17.9,
-            "gust_mph": 29.1,
+            "gust_mph": 26.8,
             "direction_deg": 320,
             "wave_height_ft": 11.2,
             "wave_height_supported": true,
             "dominant_period_sec": 12.0,
             "average_period_sec": 8.6,
             "wave_direction_deg": 101,
-            "pressure_mb": 995.7,
-            "pressure_tendency_mb": null,
+            "pressure_mb": 995.8,
+            "pressure_tendency_mb": 2.7,
             "water_temp_f": 47.3,
-            "air_temp_f": 40.6,
+            "air_temp_f": 40.5,
             "wave_observed_at": "2026-12-29T14:50:00Z",
             "source": "https://www.ndbc.noaa.gov/data/realtime2/44007.txt",
             "max_24h_speed_mph": 44.7,
@@ -370085,10 +370078,10 @@
             "max_24h_wave_at": "2026-12-29T02:50:00Z"
           },
           "WEXM1": {
-            "observed_at": "2026-12-29T14:00:00Z",
-            "speed_mph": 5.8,
+            "observed_at": "2026-12-29T15:00:00Z",
+            "speed_mph": 6.9,
             "gust_mph": null,
-            "direction_deg": 300,
+            "direction_deg": 310,
             "wave_height_ft": null,
             "wave_height_supported": true,
             "dominant_period_sec": null,
@@ -370097,7 +370090,7 @@
             "pressure_mb": null,
             "pressure_tendency_mb": null,
             "water_temp_f": null,
-            "air_temp_f": 39.0,
+            "air_temp_f": 40.1,
             "wave_observed_at": null,
             "source": "https://www.ndbc.noaa.gov/data/realtime2/WEXM1.txt",
             "max_24h_speed_mph": 25.3,
@@ -370109,30 +370102,7 @@
           }
         }
       },
-      "alerts": [
-        {
-          "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9e771eea8b9d317dc08be55e53884d9afb43715e.002.1",
-          "event": "Small Craft Advisory",
-          "severity": "Minor",
-          "certainty": "Likely",
-          "urgency": "Expected",
-          "status": "Actual",
-          "sent": "2026-12-29T01:54:00-05:00",
-          "effective": "2026-12-29T01:54:00-05:00",
-          "onset": "2026-12-29T01:54:00-05:00",
-          "expires": "2026-12-29T16:00:00-05:00",
-          "ends": "2026-12-30T07:00:00-05:00",
-          "headline": "Small Craft Advisory issued December 29 at 1:54AM EST until December 30 at 7:00AM EST by NWS Gray ME",
-          "description": "* WHAT...Southwest winds 20 to 30 kt with gusts up to 35 kt and\nseas 13 to 18 ft.\n\n* WHERE...Coastal Waters from Stonington, ME to Port Clyde, ME\nout 25 NM, Penobscot Bay, Coastal Waters from Port Clyde, ME\nto Cape Elizabeth, ME out 25 NM, Casco Bay and Coastal Waters\nfrom Cape Elizabeth, ME to Merrimack River, MA out 25 NM.\n\n* WHEN...Until 7 AM EST Wednesday.\n\n* IMPACTS...Conditions will be hazardous to small craft.",
-          "instruction": "Inexperienced mariners, especially those operating smaller\nvessels, should avoid navigating in hazardous conditions.",
-          "area": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Penobscot Bay; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM; Casco Bay; Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM",
-          "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9e771eea8b9d317dc08be55e53884d9afb43715e.002.1",
-          "message_type": "Alert",
-          "references": [],
-          "source": "NWS point alert feed",
-          "applicability": "Saco Bay reference point"
-        }
-      ],
+      "alerts": [],
       "event_state": {
         "phase": "Ongoing",
         "show_focus": true,
@@ -370161,36 +370131,43 @@
         "official_alerts": [
           {
             "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9e771eea8b9d317dc08be55e53884d9afb43715e.002.1",
+            "product_id": "urn:oid:2.49.0.1.840.0.9e771eea8b9d317dc08be55e53884d9afb43715e.002.1",
+            "identifier": "urn:oid:2.49.0.1.840.0.9e771eea8b9d317dc08be55e53884d9afb43715e.002.1",
             "event": "Small Craft Advisory",
             "severity": "Minor",
-            "certainty": "Likely",
             "urgency": "Expected",
+            "certainty": "Likely",
+            "category": "Met",
+            "response": "Avoid",
             "status": "Actual",
+            "message_type": "Alert",
             "sent": "2026-12-29T01:54:00-05:00",
             "effective": "2026-12-29T01:54:00-05:00",
-            "onset": "2026-12-29T01:54:00-05:00",
-            "expires": "2026-12-29T16:00:00-05:00",
-            "ends": "2026-12-30T07:00:00-05:00",
             "headline": "Small Craft Advisory issued December 29 at 1:54AM EST until December 30 at 7:00AM EST by NWS Gray ME",
             "description": "* WHAT...Southwest winds 20 to 30 kt with gusts up to 35 kt and\nseas 13 to 18 ft.\n\n* WHERE...Coastal Waters from Stonington, ME to Port Clyde, ME\nout 25 NM, Penobscot Bay, Coastal Waters from Port Clyde, ME\nto Cape Elizabeth, ME out 25 NM, Casco Bay and Coastal Waters\nfrom Cape Elizabeth, ME to Merrimack River, MA out 25 NM.\n\n* WHEN...Until 7 AM EST Wednesday.\n\n* IMPACTS...Conditions will be hazardous to small craft.",
             "instruction": "Inexperienced mariners, especially those operating smaller\nvessels, should avoid navigating in hazardous conditions.",
+            "onset": "2026-12-29T01:54:00-05:00",
+            "ends": "2026-12-30T07:00:00-05:00",
+            "expires": "2026-12-29T16:00:00-05:00",
             "area": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Penobscot Bay; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM; Casco Bay; Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM",
             "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9e771eea8b9d317dc08be55e53884d9afb43715e.002.1",
-            "message_type": "Alert",
-            "references": [],
-            "source": "NWS point alert feed; NWS marine alert feed",
-            "applicability": "Saco Bay reference point; NWS marine zone ANZ154",
-            "sources": [
-              "NWS point alert feed",
-              "NWS marine alert feed"
-            ],
-            "source_urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9e771eea8b9d317dc08be55e53884d9afb43715e.002.1"
-            ],
-            "applicabilities": [
-              "Saco Bay reference point",
-              "NWS marine zone ANZ154"
-            ],
+            "geocode": {
+              "SAME": [
+                "073150",
+                "073151",
+                "073152",
+                "073153",
+                "073154"
+              ],
+              "UGC": [
+                "ANZ150",
+                "ANZ151",
+                "ANZ152",
+                "ANZ153",
+                "ANZ154"
+              ]
+            },
+            "geometry": null,
             "parameters": {
               "AWIPSidentifier": [
                 "MWWGYX"
@@ -370213,22 +370190,8 @@
                 "2026-12-30T07:00:00-05:00"
               ]
             },
-            "geocode": {
-              "SAME": [
-                "073150",
-                "073151",
-                "073152",
-                "073153",
-                "073154"
-              ],
-              "UGC": [
-                "ANZ150",
-                "ANZ151",
-                "ANZ152",
-                "ANZ153",
-                "ANZ154"
-              ]
-            }
+            "source": "NWS marine alert feed",
+            "applicability": "NWS marine zone ANZ154"
           }
         ],
         "recent_impacts": [
@@ -370265,7 +370228,7 @@
           "peak_at": "2026-12-29T20:00:00Z",
           "window_start": null,
           "window_end": null,
-          "hours_until_peak": 4.6,
+          "hours_until_peak": 4.5,
           "basis": "NOAA OFS modeled total-water peak"
         },
         "coastal_impact": {
@@ -370525,7 +370488,7 @@
               }
             ]
           },
-          "hours_until_peak": 4.8,
+          "hours_until_peak": 4.7,
           "data_coverage": {
             "available": 4,
             "assessed": 5,
@@ -370553,8 +370516,8 @@
               },
               {
                 "name": "NWS surf forecast",
-                "status": "unavailable",
-                "message": "The source request failed; this input is unavailable."
+                "status": "stale",
+                "message": "The latest reading is older than the freshness window."
               },
               {
                 "name": "NWS wind forecast",
@@ -371826,7 +371789,7 @@
     }
   ],
   "source_health": {
-    "checked_at": "2026-12-29T15:15:27Z",
+    "checked_at": "2026-12-29T15:30:22Z",
     "feeds": [
       {
         "name": "Local news search",

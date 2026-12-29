@@ -298,15 +298,16 @@ def assert_common(page):
     assert page.locator("#eventFocusBadge").inner_text().strip()=="Elevated · Approaching"
     official=page.locator("#eventOfficialAlerts .event-official-alert")
     assert official.count()==2, "duplicate point/marine advisory must render once while unrelated alerts remain visible"
-    assert official.filter(has_text="Small Craft Advisory").count()==1
+    sca=official.filter(has_text="Small Craft Advisory")
+    assert sca.count()==1
     assert official.filter(has_text="High Surf Advisory").count()==1
-    assert "South winds 15 to 20 kt" in official.inner_text()
-    assert official.locator("a").count()==2, "both official NWS source links must remain available"
-    official.locator("details > summary").click()
+    assert "South winds 15 to 20 kt" in sca.inner_text()
+    assert sca.locator("a").count()==2, "both official NWS source links must remain available"
+    sca.locator("details > summary").click()
     page.wait_for_function("document.querySelector('#eventOfficialAlerts details > summary')?.getAttribute('aria-expanded')==='true'")
-    assert official.locator("details").evaluate("el => el.open"), "full advisory disclosure did not open"
-    assert official.locator("details > summary").get_attribute("aria-expanded")=="true", "advisory disclosure must expose expanded state"
-    assert official.locator("details > summary .disclosure-chevron").count()==1, "advisory disclosure must use the shared accessible affordance"
+    assert sca.locator("details").evaluate("el => el.open"), "full advisory disclosure did not open"
+    assert sca.locator("details > summary").get_attribute("aria-expanded")=="true", "advisory disclosure must expose expanded state"
+    assert sca.locator("details > summary .disclosure-chevron").count()==1, "advisory disclosure must use the shared accessible affordance"
     marine_details=page.locator("#marine44007Secondary")
     assert marine_details.is_visible(), "available secondary buoy measurements should be discoverable"
     marine_details.locator(":scope > summary").click()

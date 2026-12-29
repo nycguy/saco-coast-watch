@@ -304,7 +304,7 @@ def assert_common(page):
     assert "South winds 15 to 20 kt" in sca.inner_text()
     assert sca.locator("a").count()==2, "both official NWS source links must remain available"
     sca.locator("details > summary").click()
-    page.wait_for_function("document.querySelector('#eventOfficialAlerts details > summary')?.getAttribute('aria-expanded')==='true'")
+    page.wait_for_function("[...document.querySelectorAll('#eventOfficialAlerts .event-official-alert')].find(card=>card.textContent.includes('Small Craft Advisory'))?.querySelector('details > summary')?.getAttribute('aria-expanded')==='true'")
     assert sca.locator("details").evaluate("el => el.open"), "full advisory disclosure did not open"
     assert sca.locator("details > summary").get_attribute("aria-expanded")=="true", "advisory disclosure must expose expanded state"
     assert sca.locator("details > summary .disclosure-chevron").count()==1, "advisory disclosure must use the shared accessible affordance"

@@ -400,8 +400,10 @@ def _same_alert_product(left, right):
         return False
     if _alert_interval_key(left) != _alert_interval_key(right):
         return False
-    left_id = _alert_text(left.get("product_id") or left.get("identifier") or left.get("id"))
-    right_id = _alert_text(right.get("product_id") or right.get("identifier") or right.get("id"))
+    # ``id`` may be a feed-specific feature URL. Only CAP product identifiers
+    # are authoritative enough to short-circuit the content/coverage fallback.
+    left_id = _alert_text(left.get("product_id") or left.get("identifier"))
+    right_id = _alert_text(right.get("product_id") or right.get("identifier"))
     if left_id and right_id:
         return left_id == right_id and not _alert_coverage_conflicts(left, right)
     if not _alert_coverage_matches(left, right):
@@ -1042,6 +1044,7 @@ def derive_event_state(hazards, water=None, marine=None, alerts=None, now=None):
     now=now or now_utc(); hazards=hazards or {}; water_assessed=water is not None; marine_assessed=marine is not None; water=water or {}
     alerts=alerts if alerts is not None else hazards.get("alerts") or []
     marine_alerts=hazards.get("marine_alerts") or []
+    alerts, marine_alerts, _ = consolidate_alerts(alerts, marine_alerts)
     stations=(marine or {}).get("stations") if isinstance(marine,dict) and "stations" in marine else (marine or {})
     buoy=(stations or {}).get("44007") or {}; surf=hazards.get("surf") or {}; winter=hazards.get("winter") or {}; rain=hazards.get("rain") or {}; wind=hazards.get("wind") or {}; cold=hazards.get("cold") or {}; tropical=hazards.get("tropical") or {}
     modes=[dict(mode) for mode in hazards.get("active_modes") or []]

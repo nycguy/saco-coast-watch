@@ -50,6 +50,16 @@ test('same December 29 Small Craft Advisory from point and marine feeds renders 
   assert.equal(presentation.officialAlertFullText(rows[0]).length, 3);
 });
 
+test('feed URL id plus CAP product id still falls back to exact advisory identity', () => {
+  const base = {event:'Small Craft Advisory', effective:'2026-12-29T10:00:00Z', ends:'2026-12-29T22:00:00Z', area:'Coastal waters ANZ154', headline:'Small Craft Advisory', description:'Southwest winds 20 to 30 kt with gusts up to 35 kt and seas 13 to 18 ft.', instruction:'Use caution.'};
+  const rows = presentation.officialAlertPresentation([
+    {...base, id:'https://api.weather.gov/alerts/point-feed-copy', source:'NWS point alert feed'},
+    {...base, product_id:'urn:oid:example-cap-product', source:'NWS marine alert feed', geocode:{UGC:['ANZ154']}, parameters:{VTEC:['/O.NEW.KGYX.SC.Y.0104.']}}
+  ], Date.parse('2026-12-29T12:00:00Z'));
+  assert.equal(rows.length, 1);
+  assert.deepEqual(Array.from(rows[0].sources), ['NWS point alert feed', 'NWS marine alert feed']);
+});
+
 test('same-named advisories with different boundaries, content, or overlapping periods remain separate', () => {
   const base = {event:'Small Craft Advisory', effective:'2026-12-29T10:00:00Z', ends:'2026-12-29T22:00:00Z', area:'ANZ154', headline:'Small Craft Advisory', description:'Winds 15 kt. Seas 4 to 6 feet.', instruction:'Use caution.'};
   const rows = presentation.officialAlertPresentation([

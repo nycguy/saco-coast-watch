@@ -65,6 +65,13 @@ class HazardTests(unittest.TestCase):
   self.assertEqual(points[0]["product_id"],"urn:oid:2.49.0.1.840.0.duplicate-small-craft")
   self.assertEqual(points[0]["sources"],["NWS point alert feed","NWS marine alert feed"])
   self.assertEqual(points[0]["source_urls"],["https://api.weather.gov/alerts/point-copy","https://api.weather.gov/alerts/marine-copy"])
+ def test_event_state_dedupes_feed_url_id_against_cap_product_id(self):
+  base={"event":"Small Craft Advisory","effective":"2026-12-29T10:00:00Z","ends":"2026-12-29T22:00:00Z","area":"Coastal waters ANZ154","headline":"Small Craft Advisory","description":"Southwest winds 20 to 30 kt with gusts up to 35 kt and seas 13 to 18 ft.","instruction":"Use caution."}
+  point={**base,"id":"https://api.weather.gov/alerts/point-feed-copy","source":"NWS point alert feed"}
+  marine={**base,"product_id":"urn:oid:example-cap-product","identifier":"urn:oid:example-cap-product","source":"NWS marine alert feed","geocode":{"UGC":["ANZ154"]},"parameters":{"VTEC":["/O.NEW.KGYX.SC.Y.0104."]}}
+  state=h.derive_event_state({"active_modes":[],"alerts":[point],"marine_alerts":[marine]},now=dt.datetime(2026,12,29,12,tzinfo=UTC))
+  products=[alert for alert in state["official_alerts"] if alert.get("event")=="Small Craft Advisory"]
+  self.assertEqual(len(products),1); self.assertEqual(products[0]["sources"],["NWS point alert feed","NWS marine alert feed"])
  def test_fallback_consolidation_requires_matching_content_and_coverage(self):
   base={"event":"Small Craft Advisory","effective":"2026-12-29T10:00:00Z","ends":"2026-12-29T22:00:00Z","area":"ANZ154","description":"Winds 15 to 20 kt. Seas 4 to 6 feet.","headline":"Small Craft Advisory","instruction":"Use caution."}
   same={**base,"source":"NWS marine alert feed"}

@@ -1,5 +1,13 @@
 # UNE-002 | UNE platform benchmark and SacoCast superiority roadmap
-Scope revision: 2 | 2026-12-30 ET | Independent scope review HOLD; not dispatched
+Scope revision: 3 | 2026-12-30 ET | Owner-authorized manual admission; preflight confirmation pending
+
+## Revision 3: manual admission route (supersedes automation-only admission clauses below)
+
+Owner approved the narrow manual admission alternative on 2026-12-30 ET. Governing Software Development Approach v2.5.1: commit `00ca1fe078e5ccf7197b1a54263a300be4609e14`. The independent revision-2 review `8ec5a781bddf4543b8cbaa764c4c659220521073` found the material scope complete, with prior HOLD attributable to unavailable admission/writer-isolation evidence. Its historical HOLD is preserved; retain all substantive scope and acceptance conditions, but retire the automation-only requirements for this owner-designated manual session. No material scope change; independent result review remains mandatory.
+
+Resume the existing UNE-002 Codex session only, never launch a competing session. Recheck branch `implementation/une-benchmark` and exact baseline/dependencies against the current register. Record owner-designated manual session identity, explicit single-writer confirmation and path ownership (`docs/research/une-benchmark/**`), observed current HEAD and immutable manual admission intent before task writes. Stop on any competing activity or unexpected change. Record actual designated model and included-only/no-paid-fallback confirmation from provider UI or owner's explicit affirmation; if not visible, ask only for that confirmation. No fabricated provider receipt/fenced epoch or automated attestation; mark unavailable. Controller receipts and fenced lease are not required for this manual route and cannot be counted as passed or autonomous trial evidence. Do not repeat the completed scope review solely to retest retired automation-only criteria. If material scope/rights/security/testing changes, obtain a fresh independent scope review.
+
+Once manual checks are recorded, proceed through the complete revision-2 work packages under the unchanged 12-hour included-only ceiling. Retain all rights, privacy, data limits, scientific gates, no-production restrictions and exact acceptance tests. Separate result reviewer must independently assess exact immutable candidate. Any conflict with the historical admission wording below is resolved in favor of this narrow revision-3 route; no other clauses are changed.
 
 ## Objective
 Produce an evidence-based, implementation-ready competitive and technical roadmap for SacoCast to exceed UNE Marine and Environmental Monitoring in operational usefulness for Saco Bay residents, without duplicating its research interface or misrepresenting scientific maturity. Owner requested a Codex analysis of the entire UNE site and available data/web services, followed by a development plan. No feature implementation or deployment is authorized in this assignment.

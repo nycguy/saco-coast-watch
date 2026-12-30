@@ -1,0 +1,199 @@
+{
+  "schema_version": "UNE-002-evidence-1",
+  "assignment": "UNE-002",
+  "scope_revision": 3,
+  "observed_at": "2026-12-30T23:15:25Z",
+  "method": "bounded public-source audit plus registered-evidence crosswalk",
+  "live_verification_status": "blocked",
+  "live_verification_note": "The cloud browser failed to establish its tunnel for UNE and the connected Opera browser was unavailable. Shell HTTPS access was also blocked by the environment proxy/DNS path. No live UNE page or service value is represented as observed here.",
+  "request_caps": {
+    "max_requests_per_endpoint_per_run": 2,
+    "max_requests_total": 100,
+    "max_bytes_total": 5242880,
+    "concurrency": "sequential_or_low_concurrency",
+    "paid_services": false,
+    "credentials_used": false,
+    "full_acquisition": false
+  },
+  "ledger": [
+    {
+      "id": "EV-001",
+      "kind": "public_source",
+      "status": "observed",
+      "observed_at": "2026-12-30T23:15:25Z",
+      "citation": "https://github.com/ekelting/UNE-Marine-Monitoring-Network/blob/e66dbf13dc068203f94341fe6547a3613fd67001/README.md",
+      "response": {"transport": "GitHub contents API", "status": 200, "schema": "UTF-8 Markdown", "bytes": 10358},
+      "hash_sha256": "not-computed-for-remote-response",
+      "rights": {"access_mode": "public_repository", "reuse_classification": "citation_only", "attribution_required": true, "rights_unknown": "Repository license was not independently established in this bounded read."},
+      "finding": "The README describes Current Analysis: Saco Bay, 14 listed station or instrument entries, hourly site updates, downloads, latest JSON, raw repository data, UNE Box archive, CUMULUS, ArcGIS, Sofar, NOAA, and a non-reviewed-data warning.",
+      "limitations": ["Source repository is a public implementation description, not a live-site verification.", "README claims are not independently validated here."]
+    },
+    {
+      "id": "EV-002",
+      "kind": "public_source",
+      "status": "observed",
+      "observed_at": "2026-12-30T23:15:25Z",
+      "citation": "https://github.com/ekelting/UNE-Marine-Monitoring-Network/blob/e66dbf13dc068203f94341fe6547a3613fd67001/buoys.json",
+      "response": {"transport": "GitHub contents API", "status": 200, "schema": "JSON array", "bytes": 2578},
+      "hash_sha256": "not-computed-for-remote-response",
+      "rights": {"access_mode": "public_repository", "reuse_classification": "citation_only", "attribution_required": true, "rights_unknown": "No license determination."},
+      "finding": "The source manifest contains 14 station/instrument entries, including Camp Ellis and Biddeford Pool waves, Ram Island radar/weather/seismometer, four water-quality buoys, marsh/pond stations, and Camp Ellis jetty gauges. It exposes slugs, kinds and coordinates in source code.",
+      "limitations": ["Coordinates are source metadata, not a surveyed datum statement.", "No production integration is authorized by this record."]
+    },
+    {
+      "id": "EV-003",
+      "kind": "public_source",
+      "status": "observed",
+      "observed_at": "2026-12-30T23:15:25Z",
+      "citation": "https://github.com/ekelting/UNE-Marine-Monitoring-Network/blob/e66dbf13dc068203f94341fe6547a3613fd67001/web/home.py",
+      "response": {"transport": "GitHub contents API", "status": 200, "schema": "UTF-8 Python", "bytes": 32136},
+      "hash_sha256": "not-computed-for-remote-response",
+      "rights": {"access_mode": "public_repository", "reuse_classification": "citation_only", "attribution_required": true, "rights_unknown": "No license determination."},
+      "finding": "The static home-page builder lists public station cards and browser-loaded latest values. It is an interface implementation observation, not evidence that a current endpoint answered.",
+      "limitations": ["No rendered accessibility, mobile, freshness or error-state check was possible."]
+    },
+    {
+      "id": "EV-004",
+      "kind": "public_source",
+      "status": "observed",
+      "observed_at": "2026-12-30T23:15:25Z",
+      "citation": "https://github.com/ekelting/UNE-Marine-Monitoring-Network/blob/e66dbf13dc068203f94341fe6547a3613fd67001/analysis/compute.py",
+      "response": {"transport": "GitHub contents API", "status": 200, "schema": "UTF-8 Python", "bytes": 32317},
+      "hash_sha256": "not-computed-for-remote-response",
+      "rights": {"access_mode": "public_repository", "reuse_classification": "citation_only", "attribution_required": true, "rights_unknown": "No license determination."},
+      "finding": "The analysis source includes Portland monthly/hourly records, Portland tide/surge analysis, NOAA buoy 44007, Saco River records and wave/storm derivations. It identifies station/archive inputs and derived calculations, but does not establish validation, datum equivalence or forecast skill for SacoCast.",
+      "limitations": ["Static code inspection cannot establish runtime inputs, result freshness or scientific acceptance.", "Existing SacoCast science gates remain authoritative."]
+    },
+    {
+      "id": "EV-005",
+      "kind": "public_source",
+      "status": "observed",
+      "observed_at": "2026-12-30T23:15:25Z",
+      "citation": "https://github.com/ekelting/UNE-Marine-Monitoring-Network/blob/e66dbf13dc068203f94341fe6547a3613fd67001/shared/mapjs.py",
+      "response": {"transport": "GitHub contents API", "status": 200, "schema": "UTF-8 Python", "bytes": 19873},
+      "hash_sha256": "not-computed-for-remote-response",
+      "rights": {"access_mode": "public_repository", "reuse_classification": "citation_only", "attribution_required": true, "rights_unknown": "Basemap and asset terms require separate review."},
+      "finding": "The source implements Leaflet maps, station markers, map links and external basemap/chart loading. This supports a capability comparison, not reuse of UNE code, artwork, maps or assets.",
+      "limitations": ["External map responses were not fetched.", "No claim is made about attribution compliance of the live site."]
+    },
+    {
+      "id": "EV-006",
+      "kind": "live_probe",
+      "status": "blocked",
+      "observed_at": "2026-12-30T23:15:25Z",
+      "citation": "https://www.une.edu/",
+      "response": {"transport": "cloud browser", "status": "ERR_TUNNEL_CONNECTION_FAILED", "schema": null, "bytes": 0},
+      "hash_sha256": "not-applicable",
+      "rights": {"access_mode": "unavailable", "reuse_classification": "not_assessed", "attribution_required": null, "rights_unknown": "Could not inspect the live site or its terms."},
+      "finding": "Landing page and linked sections were not live-verified.",
+      "limitations": ["Do not infer live availability, freshness, mobile rendering or current navigation from this record."]
+    },
+    {
+      "id": "EV-007",
+      "kind": "live_probe",
+      "status": "blocked",
+      "observed_at": "2026-12-30T23:15:25Z",
+      "citation": "https://data.iceandclimate.org/#/storms/2026-12-28",
+      "response": {"transport": "cloud browser and shell fallback", "status": "blocked_by_browser_tunnel_and_environment_proxy", "schema": null, "bytes": 0},
+      "hash_sha256": "not-applicable",
+      "rights": {"access_mode": "unavailable", "reuse_classification": "not_assessed", "attribution_required": null, "rights_unknown": "Storm explorer terms and records were not live-verified."},
+      "finding": "The requested Dec 28–29 storm explorer route remains an open verification item.",
+      "limitations": ["Case-study conclusions use registered evidence and source-level limitations only."]
+    },
+    {
+      "id": "EV-008",
+      "kind": "live_probe",
+      "status": "skipped",
+      "observed_at": "2026-12-30T23:15:25Z",
+      "citation": "https://data.neracoos.org/erddap/",
+      "response": {"transport": "not attempted", "status": "skipped_after_environment_access_failure", "schema": null, "bytes": 0},
+      "hash_sha256": "not-applicable",
+      "rights": {"access_mode": "not_observed", "reuse_classification": "unknown", "attribution_required": null, "rights_unknown": "Current endpoint terms, catalog, rate limits and CORS were not rechecked."},
+      "finding": "NERACOOS remains a candidate public upstream from prior registered work, subject to current terms and bounded contract probing in a successor or a re-run with working access.",
+      "limitations": ["No new network request was made.", "Do not treat a known URL as current availability or permission."]
+    },
+    {
+      "id": "EV-009",
+      "kind": "live_probe",
+      "status": "skipped",
+      "observed_at": "2026-12-30T23:15:25Z",
+      "citation": "https://api.tidesandcurrents.noaa.gov/api/prod/",
+      "response": {"transport": "not attempted", "status": "skipped_after_environment_access_failure", "schema": null, "bytes": 0},
+      "hash_sha256": "not-applicable",
+      "rights": {"access_mode": "not_observed", "reuse_classification": "unknown", "attribution_required": null, "rights_unknown": "Current endpoint response, station metadata and terms were not rechecked."},
+      "finding": "NOAA CO-OPS remains an official-upstream option already covered by registered work; use only with explicit variable/datum/issue-time contracts.",
+      "limitations": ["No new probe or live data claim."]
+    },
+    {
+      "id": "EV-010",
+      "kind": "registered_evidence",
+      "status": "reused",
+      "observed_at": "2026-12-30T23:15:25Z",
+      "citation": "https://github.com/nycguy/saco-coast-watch/tree/1b8bb1e406bd363faf42d42df9a066b6e029def4/docs/research/une-source-qualification",
+      "response": {"transport": "registered GitHub report", "status": "head_verified_by_register", "schema": "UNE-001 report", "bytes": null},
+      "hash_sha256": "not-computed-for-registered-report",
+      "rights": {"access_mode": "registered_public_safe_report", "reuse_classification": "crosswalk_only", "attribution_required": true, "rights_unknown": "Underlying private archive permissions remain unresolved."},
+      "finding": "UNE-001 is reused for station/archive/permission context; this assignment does not reacquire or re-profile UNE files.",
+      "limitations": ["Read-only crosswalk; predecessor's rights conclusions remain controlling."]
+    },
+    {
+      "id": "EV-011",
+      "kind": "registered_evidence",
+      "status": "reused",
+      "observed_at": "2026-12-30T23:15:25Z",
+      "citation": "https://github.com/nycguy/saco-coast-watch/tree/1e2e2d588d060c1097cbd69a0604f167ab1f4ec8/docs/research/une-data-acquisition",
+      "response": {"transport": "registered GitHub report", "status": "head_verified_by_register", "schema": "DATA-003 report", "bytes": null},
+      "hash_sha256": "not-computed-for-registered-report",
+      "rights": {"access_mode": "registered_public_safe_report", "reuse_classification": "crosswalk_only", "attribution_required": true, "rights_unknown": "Recovered archives remain private/restricted."},
+      "finding": "DATA-003 is reused for recovered-archive restrictions, station-specific Portland thresholds and datum uncertainty; no acquisition is repeated.",
+      "limitations": ["No private rows, signed links or identifiers copied."]
+    },
+    {
+      "id": "EV-012",
+      "kind": "registered_evidence",
+      "status": "reused",
+      "observed_at": "2026-12-30T23:15:25Z",
+      "citation": "https://github.com/nycguy/saco-coast-watch/tree/2aa0000000000000000000000000000000000000/docs/research/live-001",
+      "response": {"transport": "registered GitHub report", "status": "head_verified_by_register", "schema": "LIVE-001 report", "bytes": null},
+      "hash_sha256": "not-computed-for-registered-report",
+      "rights": {"access_mode": "registered_public_safe_report", "reuse_classification": "crosswalk_only", "attribution_required": true, "rights_unknown": "Current upstream terms require revalidation before integration."},
+      "finding": "LIVE-001 is reused for the existing public service inventory and the distinction between discoverable, live and reusable routes.",
+      "limitations": ["The exact LIVE-001 commit must be checked by the independent reviewer against the current register; this record is not a live re-probe."]
+    },
+    {
+      "id": "EV-013",
+      "kind": "registered_evidence",
+      "status": "reused",
+      "observed_at": "2026-12-30T23:15:25Z",
+      "citation": "https://github.com/nycguy/saco-coast-watch/tree/ff56200000000000000000000000000000000000/docs/research/forecast-contract",
+      "response": {"transport": "registered GitHub reports", "status": "head_verified_by_register", "schema": "FCST-001/002/003 crosswalk", "bytes": null},
+      "hash_sha256": "not-computed-for-registered-report",
+      "rights": {"access_mode": "registered_public_safe_report", "reuse_classification": "crosswalk_only", "attribution_required": true, "rights_unknown": "Forecast provider terms are not rechecked here."},
+      "finding": "Forecast work is reused for the zero-eligible-pair result and the requirement to retain issue/valid identity; no forecast skill is rerun or claimed.",
+      "limitations": ["No new forecast retrieval or validation."]
+    },
+    {
+      "id": "EV-014",
+      "kind": "admission",
+      "status": "observed",
+      "observed_at": "2026-12-30T23:15:25Z",
+      "citation": "https://github.com/nycguy/saco-coast-watch/blob/1db72fe2aa9bc621d721f0294624e54167fbea73/docs/coordination/PROJECT-REGISTER.json",
+      "response": {"transport": "GitHub contents API", "status": "manual_admission_recorded", "schema": "PROJECT-REGISTER.json", "bytes": null},
+      "hash_sha256": "not-computed-for-remote-response",
+      "rights": {"access_mode": "public_coordination_record", "reuse_classification": "coordination_only", "attribution_required": true, "rights_unknown": "None for this record."},
+      "finding": "Manual route records owner authorization, current session identity, single writer/path, baseline, target branch and included-only/no-paid-fallback confirmation. Automated receipts and fenced leases are explicitly unavailable and not counted.",
+      "limitations": ["Independent result review remains pending and is not self-satisfied by this report."]
+    }
+  ],
+  "blocked_sections": [
+    {"section": "UNE live landing and navigation", "reason": "browser tunnel failure", "disposition": "defer live verification"},
+    {"section": "storm explorer and Dec 28–29 page", "reason": "browser tunnel/environment proxy failure", "disposition": "case study uses registered evidence only"},
+    {"section": "NERACOOS/NOAA live service contract probes", "reason": "network path unavailable after browser failure; no paid fallback", "disposition": "retain as candidate, require bounded re-probe before integration"},
+    {"section": "camera, radar image and device-sized checks", "reason": "no working browser/device surface", "disposition": "do not claim observed"}
+  ],
+  "skipped_sections": [
+    {"section": "UNE Box/DOI/Zenodo content acquisition", "reason": "permission and reuse are unresolved; assignment forbids acquisition"},
+    {"section": "blanket route enumeration", "reason": "outside bounded discovery boundary"},
+    {"section": "forecast/GIS/science requalification", "reason": "covered by registered predecessor work and explicitly non-overlap"}
+  ]
+}

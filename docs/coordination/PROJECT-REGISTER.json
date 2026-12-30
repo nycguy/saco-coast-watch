@@ -104,6 +104,20 @@
         "Scientific, live trial, production and release gates"
       ],
       "production_change_authorized": false
+    },
+    {
+      "id": "MANUAL-ADMISSION-2026-12-30",
+      "authorized_at": "2026-12-30",
+      "decision": "Owner approved narrow manual admission for low-risk isolated nonproduction assignments; UNE-002 specifically authorized for existing session. Automated provider receipt and fenced lease requirements retained for automated dispatch/trials, not treated as passed on manual route.",
+      "record": "docs/coordination/SOFTWARE-DEVELOPMENT-APPROACH.md",
+      "policy_commit": "00ca1fe078e5ccf7197b1a54263a300be4609e14",
+      "preserves": [
+        "actual designated model and included-only verification via UI or owner affirmation",
+        "manual single writer and isolated paths",
+        "independent substantive scope and result review",
+        "all cost, rights, scientific, testing and production safeguards"
+      ],
+      "production_change_authorized": false
     }
   ],
   "requirements_records": {
@@ -4120,17 +4134,17 @@
       "id": "UNE-002",
       "owner_environment": "Codex",
       "assignment": "UNE platform benchmark, service-contract audit and SacoCast superiority roadmap",
-      "status": "admission_preflight_hold_controller_evidence_unverified",
+      "status": "manual_admission_authorized_confirmation_pending",
       "branch": "implementation/une-benchmark",
       "baseline": "d0955b1bb839619ac30030e13654fabfad79b376",
       "assignment_path": "docs/coordination/UNE-002-ASSIGNMENT.md",
-      "assignment_commit": "088dda45c4d6dbfce032fb6861cb5c814d8dcc39",
+      "assignment_commit": "1c184862730e786b8660fcec6be2b79f811861ee",
       "depends_on": [
         "DATA-003",
         "UNE-001"
       ],
-      "scope": "Nonproduction technical audit and planning only. Preserve existing INTEL work; no repeat research, restricted data acquisition, production writes, or permission expansion. Scope revision 2 adds bounded discovery, explicit non-overlap, rights separation, scientific-integrity gates and executable artifact/path acceptance.",
-      "next": "HOLD: repository branch and dependency preparation are evidenced, but do not execute until the controller/owner publishes the admission intent/provider receipt, fenced exclusive writer lease with active-writer non-overlap, actual GPT-5.6 Luna attestation, and included-only usage/budget receipt.",
+      "scope": "Nonproduction technical audit and planning only. Preserve existing INTEL work; no repeat research, restricted data acquisition, production writes, or permission expansion. Scope revision 2 adds bounded discovery, explicit non-overlap, rights separation, scientific-integrity gates and executable artifact/path acceptance. Revision 3 changes admission mechanics only; material scope/acceptance remains as independently reviewed.",
+      "next": "Resume existing UNE-002 session under revision 3; record manual preflight and proceed when confirmed. Ask owner only for unavailable manual confirmation; no duplicate session, no automated receipt/fenced lease requirement, no additional cost. Publish exact result evidence for independent review.",
       "scope_review": {
         "verdict": "HOLD",
         "scope_cleared": false,
@@ -4197,6 +4211,23 @@
           "included-only usage/budget receipt with no paid fallback"
         ],
         "disposition": "HOLD; repository preparation is evidenced, execution admission is not independently verifiable"
+      },
+      "manual_admission": {
+        "owner_decision": "MANUAL-ADMISSION-2026-12-30",
+        "mode": "owner_designated_existing_codex_session",
+        "automated_receipt": "unavailable_not_required_manual",
+        "fenced_lease": "unavailable_not_required_manual",
+        "scope_review_disposition": "Revision 2 material scope found complete; original HOLD preserved, automation-only blockers superseded for manual route. No new substantive scope.",
+        "permitted_paths": [
+          "docs/research/une-benchmark/**"
+        ],
+        "pending": [
+          "confirm single designated session and no other target branch/path writer",
+          "verify current baseline/dependencies and record immutable manual intent",
+          "confirm designated actual model and included-only usage via observed UI or owner affirmation"
+        ],
+        "independent_result_review_required": true,
+        "production_change_authorized": false
       }
     }
   ],

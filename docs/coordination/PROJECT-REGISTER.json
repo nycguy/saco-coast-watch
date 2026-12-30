@@ -4130,7 +4130,7 @@
         "UNE-001"
       ],
       "scope": "Nonproduction technical audit and planning only. Preserve existing INTEL work; no repeat research, restricted data acquisition, production writes, or permission expansion. Scope revision 2 adds bounded discovery, explicit non-overlap, rights separation, scientific-integrity gates and executable artifact/path acceptance.",
-      "next": "HOLD: do not execute UNE-002. Coordinator must clear the listed admission checks and then obtain a fresh independent readiness confirmation against the exact current assignment and dependency heads; no scope clearance or production authorization is implied.",
+      "next": "Verify fenced exclusive writer and active-writer non-overlap, immutable admission intent/provider receipt and actual designated model/included-only allowance; obtain fresh independent readiness confirmation. Recheck branch/dependency heads on admission. Do not execute until cleared.",
       "scope_review": {
         "verdict": "HOLD",
         "scope_cleared": false,
@@ -4147,6 +4147,24 @@
           "actual designated model and included-usage/no-paid-fallback confirmation",
           "fresh dependency-head refresh before admission"
         ]
+      },
+      "admission_preflight": {
+        "date_et": "2026-12-30",
+        "baseline_verified": "d0955b1bb839619ac30030e13654fabfad79b376",
+        "branch_verified": "implementation/une-benchmark",
+        "branch_head": "d0955b1bb839619ac30030e13654fabfad79b376",
+        "dependencies_verified": {
+          "DATA-003": "1e2e2d588d060c1097cbd69a0604f167ab1f4ec8",
+          "UNE-001": "1b8bb1e406bd363faf42d42df9a066b6e029def4"
+        },
+        "rights_status": "UNE-001 reuse remains gated",
+        "permitted_paths": [
+          "docs/research/une-benchmark/**"
+        ],
+        "provider_receipt": "not available",
+        "writer_lease": "not verified",
+        "actual_model_and_included_usage": "not verified",
+        "disposition": "HOLD; isolated branch prepared, no execution authorization"
       }
     }
   ],

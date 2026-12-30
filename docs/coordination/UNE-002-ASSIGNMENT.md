@@ -1,5 +1,5 @@
 # UNE-002 | UNE platform benchmark and SacoCast superiority roadmap
-Scope revision: 1 | 2026-12-30 ET | Proposed, independent scope review pending; not dispatched
+Scope revision: 2 | 2026-12-30 ET | Independent scope review HOLD; not dispatched
 
 ## Objective
 Produce an evidence-based, implementation-ready competitive and technical roadmap for SacoCast to exceed UNE Marine and Environmental Monitoring in operational usefulness for Saco Bay residents, without duplicating its research interface or misrepresenting scientific maturity. Owner requested a Codex analysis of the entire UNE site and available data/web services, followed by a development plan. No feature implementation or deployment is authorized in this assignment.
@@ -9,6 +9,42 @@ Produce an evidence-based, implementation-ready competitive and technical roadma
 - Candidate output branch `implementation/une-benchmark`, absent at planning preflight; base on verified main at admission with the baseline change explicitly recorded. Independent scope review, model (GPT-5.6 Luna Codex, adaptive effort per policy), included-only budget, exclusive writer and no overlapping assignments required. Verify actual admission and lease. If prerequisites missing, stop with precise blocker and do not self-review.
 - Allowed writes solely `docs/research/une-benchmark/**` plus isolated nonproduction reproducibility scripts/tests under that same directory on target branch. No app, main, workflows, dependencies, deployment, subscriber, Worker/D1, or production edits. No writes into existing task branches. Coordinator reconciles register with immutable evidence; no wholesale coordination merge. Preserve pinned recovery skills and AGENTS.md.
 - Existing work is prerequisite evidence, not a reason to repeat it: UNE-001 (including prior permission inquiry), DATA-002/003, LIVE-001, FCST-001/002/003, WAVE-001, GIS-004/005, SCI-002, IMPACT-001/002, EXPOSURE-001, ENG-005/009, STORM-001, INTEL-001–032 and current production changes. Read their reports at verified heads; crosswalk new work and explicit non-overlap. This Codex lane covers technical interface/services audit, reproducible bounded public-contract probes, architecture and backlog planning. Any rights-sensitive acquisition, scientific calibration, data backfill or numerical qualification requiring Work belongs to separately reviewed successor scope, not this assignment.
+
+
+## Scope review clarifications (revision 2)
+
+The following controls are part of UNE-002's scope contract. They resolve review ambiguity; they do not authorize execution.
+
+### Bounded discovery boundary
+
+"Entire UNE site" means the public landing page, public navigation, public station/archive/storm/explore/forecast/map/media/geospatial/about/use/attribution/contact sections named in Work Package 1, plus one documented/publicly linked hop from each named section or service. It does not mean a blanket crawl, guessed route enumeration, or repeated probing. The evidence ledger must list discovered, skipped and blocked sections with the discovery path and reason. A newly discovered section is in scope only when it is publicly linked from that boundary and can be inspected under the same read-only rights rules.
+
+### Explicit non-overlap and reuse boundary
+
+UNE-002 may cite and crosswalk immutable, public-safe evidence from UNE-001, DATA-003, LIVE-001, FCST-001/002/003, WAVE-001, GIS-004/005, SCI-002, IMPACT-001/002, EXPOSURE-001, ENG-005/009, STORM-001 and INTEL-001–032. It must not reacquire recovered archives, re-profile the same UNE files, rerun existing forecast/GIS/science qualification, rebuild historical products, or create a parallel INTEL platform. The report must include a package-by-package non-overlap matrix with source head, reused artifact/report, incremental question, and explicit “not repeated” disposition. If a material gap cannot be answered from registered evidence or permitted public observation, record it as blocked/deferred rather than repeating the predecessor.
+
+### Rights and data handling boundary
+
+Public visibility, a browser-rendered value, an endpoint discoverable in page code, and a documented permission to automate, retain, display, redistribute or create derivatives are separate facts. Every source record must carry independent fields for access mode, rights evidence, reuse classification, attribution requirement, and unresolved rights question. UNE Box exports, Sofar service materials, Ram Island weather/radar, Marsh and BlueSonde records remain permission-gated unless new written authorization is already present in the registered evidence; UNE-002 may not send outreach or infer permission from availability. NERACOOS ERDDAP and other public upstream services may be considered only under their own published terms, attribution, rate and redistribution constraints. No private identifiers, signed links, restricted rows/media or rights-sensitive derivatives may enter GitHub.
+
+### Scientific integrity boundary
+
+All comparisons must preserve source identity, station/deployment, variable, units, native datum/sensor-zero, QC, issue time, valid time, timezone and forecast/observation/derived role. Ineligible, unmatched or unavailable comparisons are reported as “ineligible”/“unknown”, never as a zero skill result. Portland 12/13/14 ft MLLW thresholds remain Portland-specific; no Camp Ellis or local marsh value may be converted or compared without a qualified datum tie. No wave-plus-water-level arithmetic, flood probability, road/property impact, closure, routing, as-issued forecast, forecast-skill or superiority claim may be produced from unpaired, retrospective, restricted or unvalidated evidence. Existing research-only products may be linked by immutable evidence and limitations, not copied into a new public derivative.
+
+### Executable acceptance and admission boundary
+
+Before any execution, the coordinator must record an immutable admission intent, the exact current baseline, a verified target branch, an exclusive fenced writer lease/path-ownership record, no-overlap confirmation, actual designated model and included-usage confirmation, and the permitted write set. A missing candidate branch, lease, writer identity, model/usage receipt or current dependency head is a HOLD; this review is not an admission or an execution authorization.
+
+The final candidate must provide, at minimum:
+
+1. docs/research/une-benchmark/EVIDENCE.json with bounded request ledger, timestamps, exact public-safe citations, response/status/schema observations, skipped/blocked reasons, rights fields and SHA-256 values.
+2. docs/research/une-benchmark/SOURCE-INVENTORY.json where every record has status, rights_classification, citation, evidence_ref, and explicit unknowns.
+3. A deterministic validator at docs/research/une-benchmark/validate_evidence.py; python3 docs/research/une-benchmark/validate_evidence.py must exit 0 on the final artifacts and fail fixtures for missing metadata, rights ambiguity, malformed records, permissions-gated results, displaced-buoy QC and duplicate/late-alert cases.
+4. A reproducible non-overlap matrix and roadmap traceability check: every roadmap task maps to an evidence record, prerequisite, permitted path, acceptance command/fixture, reviewer route and unresolved decision.
+5. A final allowed-path check proving that the candidate diff contains only docs/research/une-benchmark/** and that no main, workflow, dependency, app, deployment, Worker/D1, subscriber, schedule, notification or production artifact changed.
+6. Independent handoff against the exact immutable candidate commit; the implementer may not review or accept the candidate, and static inspection may not be reported as live or device verification.
+
+If a required public route, browser/device check or service is unavailable, the record must preserve the failure and downgrade the affected conclusion; it may not be silently omitted or replaced with an assumption. The 12-hour included-only budget is a hard stop, not a reason to broaden access or repeat failed requests.
 
 ## Work packages
 1. **Product benchmark**: Inspect public UNE landing/live, station pages, archive and storm explorer (especially https://data.iceandclimate.org/#/storms/2026-12-28 and Dec 24), Explore & Compare, forecasts and tooltips, map/drilldowns, downloadable station/peak CSVs, radar and raw radar display, webcams/time lapse (Camp Ellis/Ferry Beach), 3D/drone/lidar/coastal change, seismometer/drifters, OOB marsh inundation and any newly discovered sections, about/site-use, attribution and contact. Compare with live SacoCast and latest isolated candidate/INTEL roadmap; actual desktop/iPhone-sized rendered checks if tools available. Inventory functionality, UX, decision support, accessibility, scientific quality, freshness, reliability, and clear evidence of parity/gaps. Distinguish what is observed in browser from assumptions and data services. Do not clone UNE UI or assets.

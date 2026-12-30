@@ -1,6 +1,6 @@
 # SacoCast software development approach: deterministic, repository-first execution
 
-Version 2.5 | Consolidated deterministic-control-plane standard | 2026-12-20 ET
+Version 2.5.1 | Consolidated deterministic-control-plane standard with owner-approved manual admission exception | 2026-12-30 ET
 
 ## Authority and scope
 
@@ -92,6 +92,19 @@ Publish the full assignment in GitHub before admission. It must identify objecti
 Use one fresh context per materially independent assignment. Resume the same assignment from its latest checkpoint; do not create a duplicate because a session appears quiet. Parallel engineering work must use separate Git worktrees created by the controller or executor wrapper, with an explicit branch and path ownership record. No two writers may share a worktree or mutable output path.
 
 Use concise root `AGENTS.md` files and reusable skills for procedures such as recovery, browser validation, security review and release preparation. A skill describes how to perform a task; it does not grant permission to perform side effects. Path-scoped instructions should load only for the relevant code.
+
+## Manual admission for low-risk isolated assignments (owner decision 2026-12-30)
+
+Until the autonomous controller is qualified, the owner may explicitly authorize a manual admission route for a bounded, nonproduction, low-risk assignment. UNE-002 is the first authorized application. This is a narrow amendment to admission mechanics, not a release, authority, provider, or scientific-policy change. The automated-control-plane requirements above remain mandatory for automatic dispatch, unattended orchestration/live trials, security-sensitive, production or privileged assignments. Do not claim automation trial credit or provider verification from manual evidence.
+
+Manual admission requires:
+- an immutable GitHub assignment, exact current baseline, dependencies, permitted paths, bounded acceptance contract and owner authorization; reuse an independent scope review that found the material scope adequate and held solely on the superseded automation admission requirements, if the substantive scope/rights/security/testing contract has not changed. Otherwise require fresh independent scope review before execution. Preserve original HOLD verdict and explain precisely why it no longer blocks the manual route.
+- one owner-designated existing session and an isolated, verified branch/worktree with exclusive documented path ownership. Owner/session confirms no concurrent writer for that branch/path; inspect remote HEAD and fail closed on unexpected change or competing activity. Record a manual assignment/session identification and admission intent before task writes. No fabricated provider receipt, fence, or programmatic attestation. Do not start duplicates.
+- actual designated model and included-only/no-paid-fallback usage verified using provider UI or explicit owner confirmation when programmatic telemetry is unavailable; note evidence source, unavailable fields and reasoning effort if visible. No paid fallback or new spending. If the owner cannot verify model or included use, pause for the narrow missing confirmation.
+- existing deterministic acceptance tests, artifact evidence, restricted independent result review, rights and privacy safeguards, no production/app/workflow/security changes beyond separately authorized scope. Stop on unexpected branch/path conflict, permission or budget uncertainty, or a material scope change. Record terminal evidence and reconcile through GitHub.
+- provider-native receipts and controller-fenced leases are not admission prerequisites for this narrow manual route; record them as unavailable, not passed. No change to the autonomous requirements for D1/E1/F1/H1, successor dispatch, retries or recovery.
+
+The distinction between manual admission and automated admission must be explicit in the register. Broader framework reconciliation and simplification are a separate future review; do not defer independently eligible product work merely because the orchestration prototype remains unqualified.
 
 ## Acceptance and evidence
 

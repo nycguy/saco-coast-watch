@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T00:20:58.593696Z",
+  "generated_at": "2026-12-30T00:31:02.574470Z",
   "location": {
     "name": "Saco Bay coastal reference",
     "lat": 43.472,
@@ -137,8 +137,8 @@
           },
           {
             "name": "NWS surf forecast",
-            "status": "stale",
-            "message": "The latest reading is older than the freshness window."
+            "status": "unavailable",
+            "message": "The source request failed; this input is unavailable."
           },
           {
             "name": "NWS wind forecast",
@@ -240,12 +240,12 @@
     }
   ],
   "surf": {
-    "available": true,
+    "available": false,
     "zone": "Coastal York",
-    "max_surf_height_ft": 5.0,
-    "rip_current_risk": "Moderate",
-    "issued_at": "2026-10-12T18:41:00+00:00",
-    "product_id": "69d552fe-182d-4bbd-922c-6b8509f542be",
+    "max_surf_height_ft": null,
+    "rip_current_risk": null,
+    "issued_at": null,
+    "product_id": null,
     "source": "https://api.weather.gov/products/types/SRF/locations/GYX/latest"
   },
   "winter": {
@@ -254,7 +254,7 @@
     "snowfall_72h_in": 0.2,
     "ice_72h_in": 0.0,
     "max_average_snow_rate_24h_in_hr": 0.02,
-    "min_visibility_24h_mi": 1.0,
+    "min_visibility_24h_mi": 6.0,
     "precip_transition_24h": "Snow"
   },
   "rain": {
@@ -274,7 +274,7 @@
       "message": "NWS returned hourly land forecast periods but no gust values.",
       "source": "NWS hourly land forecast",
       "source_url": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",
-      "checked_at": "2026-12-30T00:20:58.593696Z",
+      "checked_at": "2026-12-30T00:31:02.574470Z",
       "valid_until": "2027-01-02T01:00:00Z"
     }
   },
@@ -292,7 +292,7 @@
     {
       "start": "2026-12-30T00:00:00Z",
       "end": "2026-12-30T01:00:00Z",
-      "temperature_f": 36.0,
+      "temperature_f": 39.0,
       "wind_mph": 5.0,
       "gust_mph": null,
       "wind_direction": "W",
@@ -303,7 +303,7 @@
     {
       "start": "2026-12-30T03:00:00Z",
       "end": "2026-12-30T04:00:00Z",
-      "temperature_f": 34.0,
+      "temperature_f": 39.0,
       "wind_mph": 5.0,
       "gust_mph": null,
       "wind_direction": "NW",
@@ -314,7 +314,7 @@
     {
       "start": "2026-12-30T06:00:00Z",
       "end": "2026-12-30T07:00:00Z",
-      "temperature_f": 33.0,
+      "temperature_f": 36.0,
       "wind_mph": 5.0,
       "gust_mph": null,
       "wind_direction": "W",
@@ -404,7 +404,7 @@
     {
       "start": "2026-12-30T00:00:00Z",
       "end": "2026-12-30T01:00:00Z",
-      "temperature_f": 36.0,
+      "temperature_f": 39.0,
       "wind_mph": 5.0,
       "gust_mph": null,
       "wind_direction": "W",
@@ -415,7 +415,7 @@
     {
       "start": "2026-12-30T01:00:00Z",
       "end": "2026-12-30T02:00:00Z",
-      "temperature_f": 35.0,
+      "temperature_f": 40.0,
       "wind_mph": 5.0,
       "gust_mph": null,
       "wind_direction": "W",
@@ -426,7 +426,7 @@
     {
       "start": "2026-12-30T02:00:00Z",
       "end": "2026-12-30T03:00:00Z",
-      "temperature_f": 35.0,
+      "temperature_f": 38.0,
       "wind_mph": 5.0,
       "gust_mph": null,
       "wind_direction": "W",
@@ -437,7 +437,7 @@
     {
       "start": "2026-12-30T03:00:00Z",
       "end": "2026-12-30T04:00:00Z",
-      "temperature_f": 34.0,
+      "temperature_f": 39.0,
       "wind_mph": 5.0,
       "gust_mph": null,
       "wind_direction": "NW",
@@ -448,7 +448,7 @@
     {
       "start": "2026-12-30T04:00:00Z",
       "end": "2026-12-30T05:00:00Z",
-      "temperature_f": 34.0,
+      "temperature_f": 38.0,
       "wind_mph": 5.0,
       "gust_mph": null,
       "wind_direction": "NW",
@@ -459,7 +459,7 @@
     {
       "start": "2026-12-30T05:00:00Z",
       "end": "2026-12-30T06:00:00Z",
-      "temperature_f": 33.0,
+      "temperature_f": 36.0,
       "wind_mph": 5.0,
       "gust_mph": null,
       "wind_direction": "W",
@@ -470,7 +470,7 @@
     {
       "start": "2026-12-30T06:00:00Z",
       "end": "2026-12-30T07:00:00Z",
-      "temperature_f": 33.0,
+      "temperature_f": 36.0,
       "wind_mph": 5.0,
       "gust_mph": null,
       "wind_direction": "W",
@@ -1205,7 +1205,9 @@
       "precip_type": "Dry / Clouds"
     }
   ],
-  "errors": {},
+  "errors": {
+    "nws_surf_zone": "upstream returned HTTP 500"
+  },
   "sources": {
     "nws_point": "https://api.weather.gov/points/43.472,-70.385",
     "nws_hourly": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",

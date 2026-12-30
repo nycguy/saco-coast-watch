@@ -12,7 +12,7 @@ The assessment is complete to the evidence that was eligible in this session. Pu
 
 ## What UNE appears to provide
 
-The immutable public source snapshot describes a broad research-facing network: wave buoys, water-quality buoys, a radar, weather, marsh and pond stations, a seismometer and Camp Ellis jetty gauges. Its README describes hourly static publication, station pages with latest values and charts, CSV/XLSX downloads, raw data, a public-friendly explanation layer, comparative long-record analyses, and source families spanning Sofar, Coastal Measures/CUMULUS, UNE ArcGIS, NOAA and USGS. The source manifest lists 14 instrument/station entries.
+The immutable public source snapshot describes a broad research-facing network: wave buoys, water-quality buoys, a radar, weather, marsh and pond stations, a seismometer and Camp Ellis jetty gauges. Its README describes hourly static publication, station pages with latest values and charts, CSV/XLSX downloads, raw data, a public-friendly explanation layer, comparative long-record analyses, and source families spanning Sofar, Coastal Measures/CUMULUS, UNE ArcGIS, NOAA and USGS. The pinned source manifest lists 15 instrument/station entries; the count is a source-code observation, not a live availability claim.
 
 This is a strong breadth benchmark, not a production or scientific-validation verdict. The same README says the readings are automatically processed rather than a reviewed scientific dataset, flags optical-sensor drift and non-calibrated tryptophan, and warns that wind on wave pages is estimated. The architecture therefore demonstrates useful presentation and source aggregation while leaving source-specific rights, datum, deployment, QC and validation as separate gates.
 
@@ -20,7 +20,7 @@ This is a strong breadth benchmark, not a production or scientific-validation ve
 
 | Capability | UNE evidence | SacoCast position | Recommendation | Limitation |
 |---|---|---|---|---|
-| Station breadth | 14 entries in public source manifest | Existing project has richer registered science/operational safeguards but no permission to depend on UNE | Use a source registry and link-out strategy; do not clone UNE | Static source evidence, not live availability |
+| Station breadth | 15 entries in public source manifest | Existing project has richer registered science/operational safeguards but no permission to depend on UNE | Use a source registry and link-out strategy; do not clone UNE | Static source evidence, not live availability |
 | Current station exploration | Static station pages, latest JSON/CSV pattern and map code | SacoCast should answer current local conditions first | Add provenance, freshness and graceful failure around existing architecture | No rendered live UX check |
 | Research explanation | “Saco Bay, explained” and long-record analysis described | Existing SacoCast research packages already cover many science gates | Link to approved research evidence and expose limits, not a parallel analysis platform | No new numerical qualification |
 | Downloads/data access | README describes downloads and UNE Box archive | SacoCast can prefer documented official upstreams and immutable evidence | Treat public visibility separately from reuse rights | Terms and licenses not established |
@@ -60,15 +60,20 @@ Preferred integration order:
 - no alert test notification or acceptance-cohort operation;
 - no blanket crawl, guessed routes, repeated failed requests or bypass of access controls.
 
+## Bounded discovery coverage
+
+The evidence ledger records the discovery path and disposition for the landing/navigation, station/archive/download, Dec 28–29, Dec 24, peak CSV, Explore/Compare/forecast/map, radar/camera/geospatial, about/site-use/attribution/contact, Maine Mesonet and WebCOOS sections. Live pages and partner routes that could not be reached are explicitly blocked or candidate-not-probed. No route was guessed and no download was acquired. Maine Mesonet and WebCOOS are inventory-only candidates pending a working permitted probe and terms review.
+
 ## Genuine blockers requiring owner intervention
 
-These are real blockers for a future integration or live-verification rerun, not blockers to this bounded report:
+These are real blockers for a future integration or live-verification rerun, not blockers to documenting the bounded assessment. The actual-model item remains an admission/review blocker for final acceptance:
 
 - provide a working permitted browser/network surface if live UNE UI, storm explorer, camera, radar and device-sized verification are required;
 - establish the license/terms and reuse permission for UNE public downloads, Box, CUMULUS, ArcGIS, Sofar, media and geospatial assets;
 - identify station/deployment, datum/sensor-zero, QC and retention contracts for any source selected for automation;
 - authorize a separate science/engineering scope for forecast cohorts, marsh/geospatial validation, alerting or production changes;
 - provide an independent GPT-6.2 result reviewer against the immutable candidate commit.
+- confirm the actual model used for this attempt and whether it was included-only before task writes; the manual record currently says the provider label is unavailable and does not fabricate that fact.
 
 ## Acceptance status
 

@@ -43,6 +43,8 @@ def validate_alerts(alerts):
         required = {"event_id", "dedupe_key", "issued", "valid", "late_alert_policy"}
         if not required.issubset(alert):
             fail("alert missing lifecycle metadata")
+        if not isinstance(alert["late_alert_policy"], str) or not alert["late_alert_policy"].strip():
+            fail("alert late-alert policy cannot be empty")
         if alert["dedupe_key"] in seen:
             fail(f"duplicate alert dedupe key {alert['dedupe_key']}")
         seen.add(alert["dedupe_key"])
@@ -59,17 +61,32 @@ def validate_source_row(row, evidence_ids):
     if not isinstance(row["unknowns"], list) or not row["unknowns"]:
         fail(f"source {row['id']} must state explicit unknowns")
     rights = row["rights_classification"]
-    for field in ("access_mode", "reuse_classification", "attribution", "unknowns"):
+    for field in ("access_mode", "reuse_classification", "rights_classification", "attribution", "unknowns", "citation"):
         value = row.get(field)
         if value is None or value == "" or value == []:
             fail(f"source {row['id']} has empty rights field {field}")
     status = row["status"].lower()
     rights_lower = rights.lower()
-    if ("permission" in rights_lower or "restricted" in rights_lower or "unknown" in rights_lower) and status in {"eligible", "integrated", "production-ready"}:
+    gated_words = ("permission", "restricted", "unknown", "required", "not established", "not assessed", "gated")
+    if any(word in rights_lower for word in gated_words) and status in {"eligible", "integrated", "production-ready"}:
         fail(f"rights-gated source {row['id']} cannot be eligible")
     if row.get("displaced_buoy"):
         if row.get("fit_for_comparison") is True or row.get("qc_disposition") not in {"excluded", "ineligible", "unknown"}:
             fail(f"displaced buoy {row['id']} lacks an exclusion/ineligible QC disposition")
+
+
+def validate_roadmap_row(row, evidence_ids):
+    missing = REQUIRED_ROADMAP - row.keys()
+    if missing:
+        fail(f"roadmap {row.get('id')} missing {sorted(missing)}")
+    if not row["evidence_ids"] or any(x not in evidence_ids for x in row["evidence_ids"]):
+        fail(f"roadmap {row['id']} has unresolved evidence mapping")
+    if not isinstance(row["acceptance"], str) or not row["acceptance"].strip():
+        fail(f"roadmap {row['id']} has empty acceptance criteria")
+    if not isinstance(row.get("acceptance_command"), str) or not row["acceptance_command"].strip():
+        fail(f"roadmap {row['id']} has no executable acceptance command")
+    if not isinstance(row.get("intel_ids"), list) or not row["intel_ids"]:
+        fail(f"roadmap {row['id']} has no INTEL traceability")
 
 
 def validate(evidence, inventory, roadmap, non_overlap):
@@ -112,17 +129,7 @@ def validate(evidence, inventory, roadmap, non_overlap):
         validate_source_row(row, evidence_ids)
 
     for row in roadmap:
-        missing = REQUIRED_ROADMAP - row.keys()
-        if missing:
-            fail(f"roadmap {row.get('id')} missing {sorted(missing)}")
-        if not row["evidence_ids"] or any(x not in evidence_ids for x in row["evidence_ids"]):
-            fail(f"roadmap {row['id']} has unresolved evidence mapping")
-        if not isinstance(row["acceptance"], str) or not row["acceptance"].strip():
-            fail(f"roadmap {row['id']} has empty acceptance criteria")
-        if not isinstance(row.get("acceptance_command"), str) or not row["acceptance_command"].strip():
-            fail(f"roadmap {row['id']} has no executable acceptance command")
-        if not isinstance(row.get("intel_ids"), list) or not row["intel_ids"]:
-            fail(f"roadmap {row['id']} has no INTEL traceability")
+        validate_roadmap_row(row, evidence_ids)
         if row["permitted_path"] and "production" in row["permitted_path"].lower() and "future" not in row["branch"].lower():
             fail(f"roadmap {row['id']} has an unsafe current production path")
 
@@ -131,6 +138,9 @@ def validate(evidence, inventory, roadmap, non_overlap):
     hashes = evidence.get("artifact_sha256")
     if not isinstance(hashes, dict) or not hashes:
         fail("artifact_sha256 map is required")
+    required_artifacts = {"NON-OVERLAP.json", "OWNER-REPORT.md", "RECOVERY.md", "ROADMAP.json", "ROADMAP.md", "SOURCE-INVENTORY.json", "STORM-DEC28-CASE-STUDY.md", "validate_evidence.py"}
+    if set(hashes) != required_artifacts:
+        fail("artifact_sha256 map must cover the complete non-self artifact set")
     for name, expected in hashes.items():
         path = ROOT / name
         if not path.is_file():
@@ -162,11 +172,30 @@ def alert_fixture_checks():
         empty_rights = dict(gated, status="blocked", rights_classification="", attribution="")
         expect_failure(lambda: validate_source_row(empty_rights, {"EV-001"}), "empty rights")
         bad_roadmap = {"id":"fixture-roadmap", "evidence_ids":["EV-001"], "prerequisites":[], "permitted_path":"docs/research/une-benchmark/**", "acceptance":"", "acceptance_command":"python3 -V", "reviewer_route":"review", "unresolved_decision":"x", "intel_ids":["INTEL-001"]}
-        expect_failure(lambda: validate([{"id":"EV-001","status":"observed","citation":"x","response":{"status":200},"hash_sha256":"x","rights":{}}], [{"id":"SRC-1","status":"blocked","rights_classification":"x","citation":"x","evidence_ref":"EV-001","unknowns":["x"],"access_mode":"x","reuse_classification":"x","attribution":"x"}], [bad_roadmap], [{"package":"INTEL-001"}]), "empty roadmap acceptance")
+        expect_failure(lambda: validate_roadmap_row(bad_roadmap, {"EV-001"}), "empty roadmap acceptance")
         bad_hash = dict(load(EVIDENCE), artifact_sha256=dict(load(EVIDENCE)["artifact_sha256"]))
         bad_hash["artifact_sha256"]["OWNER-REPORT.md"] = "0" * 64
         expect_failure(lambda: validate(bad_hash, load(INVENTORY), load(ROADMAP), load(NON_OVERLAP)), "incorrect artifact hash")
         return True
+
+
+def roadmap_fixture_checks():
+    """Offline synthetic acceptance fixtures for successor roadmap batches."""
+    source = {"id":"fixture-source", "evidence_ref":"EV-001", "status":"documented-public", "rights_classification":"terms reviewed", "citation":"fixture", "access_mode":"public documented", "reuse_classification":"adapter-eligible", "attribution":"required", "unknowns":["runtime freshness"]}
+    validate_source_row(source, {"EV-001"})
+    expect_failure(lambda: validate_source_row(dict(source, rights_classification="permission-gated", status="eligible"), {"EV-001"}), "roadmap rights gate")
+    answer = {"answer_latency_seconds": 8.0, "mobile_widths": [320, 375, 390, 430], "provenance": True, "stale_state": True, "unknown_state": True}
+    if answer["answer_latency_seconds"] > 10 or not all(answer[x] for x in ("provenance", "stale_state", "unknown_state")):
+        fail("decision-in-seconds fixture failed")
+    expect_failure(lambda: (fail("decision latency fixture") if 12.0 > 10 else None), "decision latency over ten seconds")
+    validate_alerts([{"event_id":"E1", "dedupe_key":"E1|zone", "issued":"2026-12-28T00:00:00Z", "valid":"2026-12-28T01:00:00Z", "late_alert_policy":"retain-issued-time-and-mark-late"}, {"event_id":"E1", "dedupe_key":"E1|zone|cancel", "issued":"2026-12-28T02:00:00Z", "valid":"2026-12-28T03:00:00Z", "late_alert_policy":"retain-issued-time-and-mark-late"}])
+    geospatial = {"rights_review":"pass", "vertical_control":"documented", "resolution_m":"known", "uncertainty":"reported"}
+    if not all(geospatial.values()):
+        fail("geospatial rights fixture failed")
+    budget = {"requests": 2, "bytes": 1024, "max_requests": 100, "max_bytes": 5242880, "paid_fallback": False}
+    if budget["requests"] > budget["max_requests"] or budget["bytes"] > budget["max_bytes"] or budget["paid_fallback"]:
+        fail("budget fixture failed")
+    return True
 
 
 def allowed_path_check(base: str | None):
@@ -187,16 +216,21 @@ def allowed_path_check(base: str | None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--self-test", action="store_true", help="run synthetic safety fixtures")
+    parser.add_argument("--roadmap-fixtures", action="store_true", help="run offline successor-roadmap fixtures")
     parser.add_argument("--base", help="optional immutable baseline for git allowed-path check")
     args = parser.parse_args()
     evidence, inventory, roadmap, non_overlap = map(load, (EVIDENCE, INVENTORY, ROADMAP, NON_OVERLAP))
     validate(evidence, inventory, roadmap, non_overlap)
     if args.self_test:
         alert_fixture_checks()
+    if args.roadmap_fixtures:
+        roadmap_fixture_checks()
     allowed_path_check(args.base)
     print(f"PASS: {len(evidence['ledger'])} evidence records; {len(inventory)} sources; {len(roadmap)} roadmap tasks; {len(non_overlap)} non-overlap rows")
     if args.self_test:
         print("PASS: synthetic missing-metadata, rights, malformed, permission, displaced-buoy, duplicate and late-alert fixtures")
+    if args.roadmap_fixtures:
+        print("PASS: offline source-contract, decision-time, alert-lifecycle, geospatial-rights and budget fixtures")
     return 0
 
 

@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-30T12:51:08Z",
+  "generated_at": "2026-12-30T13:01:16Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "past_24h": {
-    "text": "Over the past 24 hours, the Portland gauge reached 10.47 ft MLLW around Tue, Dec 29 at 3:24 PM ET, 1.53 ft below the 12.0 ft Minor Flood threshold. Marine observations: 44007 gusted to 33.6 mph; WEXM1 reached 10.3 mph sustained. Portland water reached +1.65 ft above the predicted astronomical tide around Tue, Dec 29 at 7:54 AM ET. The latest barometric pressure at NOAA/NDBC offshore buoy 44007 was 1005.1 mb, rose from 993.3 mb in the compatible snapshot nearest 24 hours earlier. NWS alert changes: Small Craft Advisory extended; Small Craft Advisory issued; Small Craft Advisory ended. Recent coastal event: Portland water above the predicted tide, offshore wave height. Current and forward-looking conditions have returned to Routine.",
-    "dashboard_text": "Portland gauge peak: 10.47 ft MLLW (1.53 ft below Minor Flood). Water ran as much as +1.65 ft above predicted tide. Marine: 44007 gusted to 33.6 mph.",
+    "text": "Over the past 24 hours, the Portland gauge reached 10.47 ft MLLW around Tue, Dec 29 at 3:24 PM ET, 1.53 ft below the 12.0 ft Minor Flood threshold. Marine observations: 44007 gusted to 33.6 mph; WEXM1 reached 10.3 mph sustained. Portland water reached +1.63 ft above the predicted astronomical tide around Tue, Dec 29 at 8:06 AM ET. The latest barometric pressure at NOAA/NDBC offshore buoy 44007 was 1005.5 mb, rose from 993.3 mb in the compatible snapshot nearest 24 hours earlier. NWS alert changes: Small Craft Advisory extended; Small Craft Advisory issued; Small Craft Advisory ended. Recent coastal event: Portland water above the predicted tide, offshore wave height. Current and forward-looking conditions have returned to Routine.",
+    "dashboard_text": "Portland gauge peak: 10.47 ft MLLW (1.53 ft below Minor Flood). Water ran as much as +1.63 ft above predicted tide. Marine: 44007 gusted to 33.6 mph.",
     "observed_peak_ft": 10.47,
     "observed_peak_time": "2026-12-29T20:24:00Z",
     "strongest_marine": [
@@ -15,11 +15,11 @@
       {
         "station": "44007",
         "metric": "pressure_mb",
-        "current": 1005.1,
+        "current": 1005.5,
         "previous": 993.3,
-        "current_at": "2026-12-30T12:10:00Z",
+        "current_at": "2026-12-30T12:30:00Z",
         "previous_at": "2026-12-29T12:10:00Z",
-        "text": "The latest barometric pressure at NOAA/NDBC offshore buoy 44007 was 1005.1 mb, rose from 993.3 mb in the compatible snapshot nearest 24 hours earlier."
+        "text": "The latest barometric pressure at NOAA/NDBC offshore buoy 44007 was 1005.5 mb, rose from 993.3 mb in the compatible snapshot nearest 24 hours earlier."
       }
     ],
     "alert_changes": [
@@ -153,7 +153,7 @@
       {
         "label": "Now",
         "target_hours_ago": 0,
-        "snapshot_at": "2026-12-30T12:51:08Z",
+        "snapshot_at": "2026-12-30T13:01:16Z",
         "peak_ft": 9.99,
         "peak_time": "2026-12-30T20:54:00Z",
         "minor_margin_ft": 2.01,
@@ -269,8 +269,8 @@
       {
         "code": "residual",
         "label": "Portland water-level residual",
-        "at": "2026-12-29T12:54:00Z",
-        "value": 1.65,
+        "at": "2026-12-29T13:06:00Z",
+        "value": 1.63,
         "unit": "ft",
         "impact_rank": 2
       },
@@ -289,7 +289,7 @@
       "peak_at": "2026-12-30T20:54:00Z",
       "window_start": null,
       "window_end": null,
-      "hours_until_peak": 8.0,
+      "hours_until_peak": 7.9,
       "basis": "NOAA OFS modeled total-water peak"
     },
     "coastal_impact": {
@@ -539,7 +539,7 @@
           }
         ]
       },
-      "hours_until_peak": 8.4,
+      "hours_until_peak": 8.2,
       "data_coverage": {
         "available": 4,
         "assessed": 5,
@@ -567,8 +567,8 @@
           },
           {
             "name": "NWS surf forecast",
-            "status": "unavailable",
-            "message": "The source request failed; this input is unavailable."
+            "status": "stale",
+            "message": "The latest reading is older than the freshness window."
           },
           {
             "name": "NWS wind forecast",
@@ -607,8 +607,13 @@
         },
         {
           "label": "Latest offshore wave observation",
-          "value": "6.2 ft",
+          "value": "6.2 ft at 10.0 sec dominant period",
           "source": "NDBC 44007"
+        },
+        {
+          "label": "Wave energy estimate",
+          "value": "17.5 kW/m estimate",
+          "source": "Estimated from NDBC wave height and dominant period"
         },
         {
           "label": "Latest buoy onshore-wind component",
@@ -618,9 +623,9 @@
       ],
       "wave_context": {
         "height_ft": 6.2,
-        "dominant_period_sec": null,
+        "dominant_period_sec": 10.0,
         "direction_deg": 135.0,
-        "power_proxy_kw_m": null
+        "power_proxy_kw_m": 17.5
       },
       "onshore_reference": {
         "shore_normal_from_deg": 120.0,
@@ -665,8 +670,8 @@
       {
         "code": "residual",
         "label": "Portland water-level residual",
-        "at": "2026-12-29T12:54:00Z",
-        "value": 1.65,
+        "at": "2026-12-29T13:06:00Z",
+        "value": 1.63,
         "unit": "ft",
         "impact_rank": 2
       },
@@ -687,9 +692,9 @@
     "retrospective": {
       "title": "Coastal Storm",
       "started_at": "2026-12-20T08:45:20Z",
-      "ended_at": "2026-12-30T12:51:08Z",
-      "captured_coverage_hours": 244.1,
-      "duration_hours": 244.1,
+      "ended_at": "2026-12-30T13:01:16Z",
+      "captured_coverage_hours": 244.3,
+      "duration_hours": 244.3,
       "coverage_basis": "This is how much of the event SacoCast captured, not how long the storm itself lasted.",
       "phase": "Recent",
       "highest_impact": {
@@ -709,7 +714,7 @@
         "Storm Warning",
         "Gale Watch"
       ],
-      "snapshot_count": 240,
+      "snapshot_count": 241,
       "data_quality": []
     }
   },
@@ -999,9 +1004,9 @@
     {
       "title": "Coastal Storm",
       "started_at": "2026-12-20T08:45:20Z",
-      "ended_at": "2026-12-30T12:51:08Z",
-      "captured_coverage_hours": 244.1,
-      "duration_hours": 244.1,
+      "ended_at": "2026-12-30T13:01:16Z",
+      "captured_coverage_hours": 244.3,
+      "duration_hours": 244.3,
       "coverage_basis": "This is how much of the event SacoCast captured, not how long the storm itself lasted.",
       "phase": "Recent",
       "highest_impact": {
@@ -1021,7 +1026,7 @@
         "Storm Warning",
         "Gale Watch"
       ],
-      "snapshot_count": 240,
+      "snapshot_count": 241,
       "data_quality": []
     },
     {
@@ -1194,9 +1199,9 @@
   },
   "impact_timeline": [
     {
-      "at": "2026-12-29T12:54:00Z",
+      "at": "2026-12-29T13:06:00Z",
       "type": "residual",
-      "title": "Portland water ran +1.65 ft above the predicted tide",
+      "title": "Portland water ran +1.63 ft above the predicted tide",
       "source": "NOAA CO-OPS observation compared with the astronomical tide prediction",
       "source_type": "derived_official_data",
       "url": null,
@@ -1259,13 +1264,13 @@
   ],
   "impact_timeline_next24": [
     {
-      "start": "2026-12-30T12:00:00Z",
-      "end": "2026-12-30T13:00:00Z",
+      "start": "2026-12-30T13:00:00Z",
+      "end": "2026-12-30T14:00:00Z",
       "temperature_f": 35.0,
       "wind_mph": 5.0,
       "gust_mph": null,
       "wind_direction": "N",
-      "precip_probability_pct": 9,
+      "precip_probability_pct": 14,
       "summary": "Cloudy",
       "precip_type": "Dry / Clouds"
     },
@@ -1281,14 +1286,14 @@
       "precip_type": "Snow"
     },
     {
-      "start": "2026-12-30T15:00:00Z",
-      "end": "2026-12-30T16:00:00Z",
+      "start": "2026-12-30T16:00:00Z",
+      "end": "2026-12-30T17:00:00Z",
       "temperature_f": 36.0,
       "wind_mph": 10.0,
       "gust_mph": null,
       "wind_direction": "NW",
-      "precip_probability_pct": 13,
-      "summary": "Cloudy",
+      "precip_probability_pct": 9,
+      "summary": "Mostly Cloudy",
       "precip_type": "Dry / Clouds"
     },
     {
@@ -1303,20 +1308,9 @@
       "precip_type": "Snow"
     },
     {
-      "start": "2026-12-30T18:00:00Z",
-      "end": "2026-12-30T19:00:00Z",
-      "temperature_f": 37.0,
-      "wind_mph": 10.0,
-      "gust_mph": null,
-      "wind_direction": "NW",
-      "precip_probability_pct": 7,
-      "summary": "Mostly Cloudy",
-      "precip_type": "Dry / Clouds"
-    },
-    {
-      "start": "2026-12-30T21:00:00Z",
-      "end": "2026-12-30T22:00:00Z",
-      "temperature_f": 36.0,
+      "start": "2026-12-30T19:00:00Z",
+      "end": "2026-12-30T20:00:00Z",
+      "temperature_f": 38.0,
       "wind_mph": 10.0,
       "gust_mph": null,
       "wind_direction": "NW",
@@ -1325,31 +1319,42 @@
       "precip_type": "Dry / Clouds"
     },
     {
-      "start": "2026-12-31T00:00:00Z",
-      "end": "2026-12-31T01:00:00Z",
-      "temperature_f": 32.0,
-      "wind_mph": 5.0,
+      "start": "2026-12-30T22:00:00Z",
+      "end": "2026-12-30T23:00:00Z",
+      "temperature_f": 35.0,
+      "wind_mph": 10.0,
       "gust_mph": null,
       "wind_direction": "NW",
-      "precip_probability_pct": 2,
-      "summary": "Partly Cloudy",
+      "precip_probability_pct": 4,
+      "summary": "Partly Sunny",
       "precip_type": "Dry / Clouds"
     },
     {
-      "start": "2026-12-31T03:00:00Z",
-      "end": "2026-12-31T04:00:00Z",
+      "start": "2026-12-31T01:00:00Z",
+      "end": "2026-12-31T02:00:00Z",
+      "temperature_f": 31.0,
+      "wind_mph": 5.0,
+      "gust_mph": null,
+      "wind_direction": "NW",
+      "precip_probability_pct": 1,
+      "summary": "Mostly Clear",
+      "precip_type": "Dry / Clouds"
+    },
+    {
+      "start": "2026-12-31T04:00:00Z",
+      "end": "2026-12-31T05:00:00Z",
       "temperature_f": 30.0,
       "wind_mph": 5.0,
       "gust_mph": null,
       "wind_direction": "W",
       "precip_probability_pct": 0,
-      "summary": "Clear",
+      "summary": "Mostly Clear",
       "precip_type": "Dry / Clouds"
     },
     {
-      "start": "2026-12-31T06:00:00Z",
-      "end": "2026-12-31T07:00:00Z",
-      "temperature_f": 29.0,
+      "start": "2026-12-31T07:00:00Z",
+      "end": "2026-12-31T08:00:00Z",
+      "temperature_f": 28.0,
       "wind_mph": 5.0,
       "gust_mph": null,
       "wind_direction": "W",
@@ -1358,14 +1363,14 @@
       "precip_type": "Dry / Clouds"
     },
     {
-      "start": "2026-12-31T09:00:00Z",
-      "end": "2026-12-31T10:00:00Z",
-      "temperature_f": 27.0,
+      "start": "2026-12-31T10:00:00Z",
+      "end": "2026-12-31T11:00:00Z",
+      "temperature_f": 26.0,
       "wind_mph": 5.0,
       "gust_mph": null,
       "wind_direction": "W",
       "precip_probability_pct": 0,
-      "summary": "Mostly Clear",
+      "summary": "Clear",
       "precip_type": "Dry / Clouds"
     }
   ],
@@ -1545,7 +1550,7 @@
     }
   ],
   "current_snapshot": {
-    "snapshot_at": "2026-12-30T12:51:08Z",
+    "snapshot_at": "2026-12-30T13:01:16Z",
     "snapshot_kind": "realtime",
     "provenance": {
       "forecast": "live_noaa_ofs_capture",
@@ -1576,14 +1581,14 @@
         "forecast": null,
         "predictions": null
       },
-      "latest_observed_ft": 4.42,
-      "latest_observed_at": "2026-12-30T12:42:00Z",
+      "latest_observed_ft": 4.09,
+      "latest_observed_at": "2026-12-30T12:54:00Z",
       "observed_24h_max_ft": 10.47,
       "observed_24h_max_time": "2026-12-29T20:24:00Z",
-      "residual_current_ft": 1.26,
-      "residual_current_at": "2026-12-30T12:42:00Z",
-      "residual_24h_max_ft": 1.65,
-      "residual_24h_max_time": "2026-12-29T12:54:00Z",
+      "residual_current_ft": 1.35,
+      "residual_current_at": "2026-12-30T12:54:00Z",
+      "residual_24h_max_ft": 1.63,
+      "residual_24h_max_time": "2026-12-29T13:06:00Z",
       "forecast_peak_24h_ft": 9.99,
       "forecast_peak_24h_time": "2026-12-30T20:54:00Z",
       "forecast_peak_72h_ft": 9.99,
@@ -1649,15 +1654,15 @@
       "next24_max_precip_probability_pct": 20,
       "next72_max_precip_probability_pct": 20,
       "next24_summaries": [
-        "Cloudy",
         "Slight Chance Light Snow",
+        "Cloudy",
         "Mostly Cloudy",
         "Partly Sunny"
       ]
     },
     "hazards": {
       "schema_version": 1,
-      "generated_at": "2026-12-30T12:51:08.181379Z",
+      "generated_at": "2026-12-30T13:01:16.608206Z",
       "location": {
         "name": "Saco Bay coastal reference",
         "lat": 43.472,
@@ -1776,8 +1781,8 @@
           {
             "code": "residual",
             "label": "Portland water-level residual",
-            "at": "2026-12-29T12:54:00Z",
-            "value": 1.65,
+            "at": "2026-12-29T13:06:00Z",
+            "value": 1.63,
             "unit": "ft",
             "impact_rank": 2
           },
@@ -1796,7 +1801,7 @@
           "peak_at": "2026-12-30T20:54:00Z",
           "window_start": null,
           "window_end": null,
-          "hours_until_peak": 8.0,
+          "hours_until_peak": 7.9,
           "basis": "NOAA OFS modeled total-water peak"
         },
         "coastal_impact": {
@@ -2046,7 +2051,7 @@
               }
             ]
           },
-          "hours_until_peak": 8.4,
+          "hours_until_peak": 8.2,
           "data_coverage": {
             "available": 4,
             "assessed": 5,
@@ -2074,8 +2079,8 @@
               },
               {
                 "name": "NWS surf forecast",
-                "status": "unavailable",
-                "message": "The source request failed; this input is unavailable."
+                "status": "stale",
+                "message": "The latest reading is older than the freshness window."
               },
               {
                 "name": "NWS wind forecast",
@@ -2114,8 +2119,13 @@
             },
             {
               "label": "Latest offshore wave observation",
-              "value": "6.2 ft",
+              "value": "6.2 ft at 10.0 sec dominant period",
               "source": "NDBC 44007"
+            },
+            {
+              "label": "Wave energy estimate",
+              "value": "17.5 kW/m estimate",
+              "source": "Estimated from NDBC wave height and dominant period"
             },
             {
               "label": "Latest buoy onshore-wind component",
@@ -2125,9 +2135,9 @@
           ],
           "wave_context": {
             "height_ft": 6.2,
-            "dominant_period_sec": null,
+            "dominant_period_sec": 10.0,
             "direction_deg": 135.0,
-            "power_proxy_kw_m": null
+            "power_proxy_kw_m": 17.5
           },
           "onshore_reference": {
             "shore_normal_from_deg": 120.0,
@@ -2204,12 +2214,12 @@
         }
       ],
       "surf": {
-        "available": false,
+        "available": true,
         "zone": "Coastal York",
-        "max_surf_height_ft": null,
-        "rip_current_risk": null,
-        "issued_at": null,
-        "product_id": null,
+        "max_surf_height_ft": 5.0,
+        "rip_current_risk": "Moderate",
+        "issued_at": "2026-10-12T18:41:00+00:00",
+        "product_id": "69d552fe-182d-4bbd-922c-6b8509f542be",
         "source": "https://api.weather.gov/products/types/SRF/locations/GYX/latest"
       },
       "winter": {
@@ -2238,8 +2248,8 @@
           "message": "NWS returned hourly land forecast periods but no gust values.",
           "source": "NWS hourly land forecast",
           "source_url": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",
-          "checked_at": "2026-12-30T12:51:08.181379Z",
-          "valid_until": "2027-01-02T13:00:00Z"
+          "checked_at": "2026-12-30T13:01:16.608206Z",
+          "valid_until": "2027-01-02T14:00:00Z"
         }
       },
       "cold": {
@@ -2254,13 +2264,13 @@
       },
       "hourly": [
         {
-          "start": "2026-12-30T12:00:00Z",
-          "end": "2026-12-30T13:00:00Z",
+          "start": "2026-12-30T13:00:00Z",
+          "end": "2026-12-30T14:00:00Z",
           "temperature_f": 35.0,
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "N",
-          "precip_probability_pct": 9,
+          "precip_probability_pct": 14,
           "summary": "Cloudy",
           "precip_type": "Dry / Clouds"
         },
@@ -2276,14 +2286,14 @@
           "precip_type": "Snow"
         },
         {
-          "start": "2026-12-30T15:00:00Z",
-          "end": "2026-12-30T16:00:00Z",
+          "start": "2026-12-30T16:00:00Z",
+          "end": "2026-12-30T17:00:00Z",
           "temperature_f": 36.0,
           "wind_mph": 10.0,
           "gust_mph": null,
           "wind_direction": "NW",
-          "precip_probability_pct": 13,
-          "summary": "Cloudy",
+          "precip_probability_pct": 9,
+          "summary": "Mostly Cloudy",
           "precip_type": "Dry / Clouds"
         },
         {
@@ -2298,20 +2308,9 @@
           "precip_type": "Snow"
         },
         {
-          "start": "2026-12-30T18:00:00Z",
-          "end": "2026-12-30T19:00:00Z",
-          "temperature_f": 37.0,
-          "wind_mph": 10.0,
-          "gust_mph": null,
-          "wind_direction": "NW",
-          "precip_probability_pct": 7,
-          "summary": "Mostly Cloudy",
-          "precip_type": "Dry / Clouds"
-        },
-        {
-          "start": "2026-12-30T21:00:00Z",
-          "end": "2026-12-30T22:00:00Z",
-          "temperature_f": 36.0,
+          "start": "2026-12-30T19:00:00Z",
+          "end": "2026-12-30T20:00:00Z",
+          "temperature_f": 38.0,
           "wind_mph": 10.0,
           "gust_mph": null,
           "wind_direction": "NW",
@@ -2320,62 +2319,62 @@
           "precip_type": "Dry / Clouds"
         },
         {
-          "start": "2026-12-31T00:00:00Z",
-          "end": "2026-12-31T01:00:00Z",
-          "temperature_f": 32.0,
+          "start": "2026-12-30T22:00:00Z",
+          "end": "2026-12-30T23:00:00Z",
+          "temperature_f": 35.0,
+          "wind_mph": 10.0,
+          "gust_mph": null,
+          "wind_direction": "NW",
+          "precip_probability_pct": 4,
+          "summary": "Partly Sunny",
+          "precip_type": "Dry / Clouds"
+        },
+        {
+          "start": "2026-12-31T01:00:00Z",
+          "end": "2026-12-31T02:00:00Z",
+          "temperature_f": 31.0,
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "NW",
-          "precip_probability_pct": 2,
-          "summary": "Partly Cloudy",
+          "precip_probability_pct": 1,
+          "summary": "Mostly Clear",
           "precip_type": "Dry / Clouds"
         },
         {
-          "start": "2026-12-31T03:00:00Z",
-          "end": "2026-12-31T04:00:00Z",
+          "start": "2026-12-31T04:00:00Z",
+          "end": "2026-12-31T05:00:00Z",
           "temperature_f": 30.0,
-          "wind_mph": 5.0,
-          "gust_mph": null,
-          "wind_direction": "W",
-          "precip_probability_pct": 0,
-          "summary": "Clear",
-          "precip_type": "Dry / Clouds"
-        },
-        {
-          "start": "2026-12-31T06:00:00Z",
-          "end": "2026-12-31T07:00:00Z",
-          "temperature_f": 29.0,
-          "wind_mph": 5.0,
-          "gust_mph": null,
-          "wind_direction": "W",
-          "precip_probability_pct": 0,
-          "summary": "Partly Cloudy",
-          "precip_type": "Dry / Clouds"
-        },
-        {
-          "start": "2026-12-31T09:00:00Z",
-          "end": "2026-12-31T10:00:00Z",
-          "temperature_f": 27.0,
           "wind_mph": 5.0,
           "gust_mph": null,
           "wind_direction": "W",
           "precip_probability_pct": 0,
           "summary": "Mostly Clear",
           "precip_type": "Dry / Clouds"
+        },
+        {
+          "start": "2026-12-31T07:00:00Z",
+          "end": "2026-12-31T08:00:00Z",
+          "temperature_f": 28.0,
+          "wind_mph": 5.0,
+          "gust_mph": null,
+          "wind_direction": "W",
+          "precip_probability_pct": 0,
+          "summary": "Partly Cloudy",
+          "precip_type": "Dry / Clouds"
+        },
+        {
+          "start": "2026-12-31T10:00:00Z",
+          "end": "2026-12-31T11:00:00Z",
+          "temperature_f": 26.0,
+          "wind_mph": 5.0,
+          "gust_mph": null,
+          "wind_direction": "W",
+          "precip_probability_pct": 0,
+          "summary": "Clear",
+          "precip_type": "Dry / Clouds"
         }
       ],
       "hourly_full": [
-        {
-          "start": "2026-12-30T12:00:00Z",
-          "end": "2026-12-30T13:00:00Z",
-          "temperature_f": 35.0,
-          "wind_mph": 5.0,
-          "gust_mph": null,
-          "wind_direction": "N",
-          "precip_probability_pct": 9,
-          "summary": "Cloudy",
-          "precip_type": "Dry / Clouds"
-        },
         {
           "start": "2026-12-30T13:00:00Z",
           "end": "2026-12-30T14:00:00Z",
@@ -3167,11 +3166,20 @@
           "precip_probability_pct": 14,
           "summary": "Mostly Cloudy",
           "precip_type": "Dry / Clouds"
+        },
+        {
+          "start": "2027-01-02T13:00:00Z",
+          "end": "2027-01-02T14:00:00Z",
+          "temperature_f": 30.0,
+          "wind_mph": 5.0,
+          "gust_mph": null,
+          "wind_direction": "N",
+          "precip_probability_pct": 16,
+          "summary": "Slight Chance Light Snow",
+          "precip_type": "Snow"
         }
       ],
-      "errors": {
-        "nws_surf_zone": "upstream returned HTTP 500"
-      },
+      "errors": {},
       "sources": {
         "nws_point": "https://api.weather.gov/points/43.472,-70.385",
         "nws_hourly": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",
@@ -3185,23 +3193,23 @@
     "marine": {
       "stations": {
         "44007": {
-          "observed_at": "2026-12-30T12:10:00Z",
+          "observed_at": "2026-12-30T12:30:00Z",
           "speed_mph": 17.9,
           "gust_mph": 24.6,
           "direction_deg": 350,
           "wave_height_ft": 6.2,
           "wave_height_supported": true,
-          "dominant_period_sec": null,
+          "dominant_period_sec": 10.0,
           "average_period_sec": 7.0,
           "wave_direction_deg": 135,
-          "pressure_mb": 1005.1,
+          "pressure_mb": 1005.5,
           "pressure_tendency_mb": null,
-          "water_temp_f": 46.9,
-          "air_temp_f": 35.8,
-          "wave_observed_at": "2026-12-30T12:10:00Z",
+          "water_temp_f": 46.8,
+          "air_temp_f": 35.2,
+          "wave_observed_at": "2026-12-30T12:20:00Z",
           "source": "https://www.ndbc.noaa.gov/data/realtime2/44007.txt",
           "max_24h_speed_mph": 22.4,
-          "max_24h_speed_at": "2026-12-29T13:00:00Z",
+          "max_24h_speed_at": "2026-12-29T13:10:00Z",
           "max_24h_gust_mph": 33.6,
           "max_24h_gust_at": "2026-12-29T13:30:00Z",
           "max_24h_wave_height_ft": 13.5,
@@ -3224,7 +3232,7 @@
           "wave_observed_at": null,
           "source": "https://www.ndbc.noaa.gov/data/realtime2/WEXM1.txt",
           "max_24h_speed_mph": 10.3,
-          "max_24h_speed_at": "2026-12-29T13:00:00Z",
+          "max_24h_speed_at": "2026-12-29T13:15:00Z",
           "max_24h_gust_mph": null,
           "max_24h_gust_at": null,
           "max_24h_wave_height_ft": null,
@@ -3376,8 +3384,8 @@
         {
           "code": "residual",
           "label": "Portland water-level residual",
-          "at": "2026-12-29T12:54:00Z",
-          "value": 1.65,
+          "at": "2026-12-29T13:06:00Z",
+          "value": 1.63,
           "unit": "ft",
           "impact_rank": 2
         },
@@ -3396,7 +3404,7 @@
         "peak_at": "2026-12-30T20:54:00Z",
         "window_start": null,
         "window_end": null,
-        "hours_until_peak": 8.0,
+        "hours_until_peak": 7.9,
         "basis": "NOAA OFS modeled total-water peak"
       },
       "coastal_impact": {
@@ -3646,7 +3654,7 @@
             }
           ]
         },
-        "hours_until_peak": 8.4,
+        "hours_until_peak": 8.2,
         "data_coverage": {
           "available": 4,
           "assessed": 5,
@@ -3674,8 +3682,8 @@
             },
             {
               "name": "NWS surf forecast",
-              "status": "unavailable",
-              "message": "The source request failed; this input is unavailable."
+              "status": "stale",
+              "message": "The latest reading is older than the freshness window."
             },
             {
               "name": "NWS wind forecast",
@@ -3714,8 +3722,13 @@
           },
           {
             "label": "Latest offshore wave observation",
-            "value": "6.2 ft",
+            "value": "6.2 ft at 10.0 sec dominant period",
             "source": "NDBC 44007"
+          },
+          {
+            "label": "Wave energy estimate",
+            "value": "17.5 kW/m estimate",
+            "source": "Estimated from NDBC wave height and dominant period"
           },
           {
             "label": "Latest buoy onshore-wind component",
@@ -3725,9 +3738,9 @@
         ],
         "wave_context": {
           "height_ft": 6.2,
-          "dominant_period_sec": null,
+          "dominant_period_sec": 10.0,
           "direction_deg": 135.0,
-          "power_proxy_kw_m": null
+          "power_proxy_kw_m": 17.5
         },
         "onshore_reference": {
           "shore_normal_from_deg": 120.0,

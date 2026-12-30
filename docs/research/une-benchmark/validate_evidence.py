@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
@@ -26,6 +27,49 @@ def load(path: Path):
 
 def fail(message: str):
     raise AssertionError(message)
+
+
+def expect_failure(fn, label: str):
+    try:
+        fn()
+    except AssertionError:
+        return
+    fail(f"negative fixture unexpectedly passed: {label}")
+
+
+def validate_alerts(alerts):
+    seen = set()
+    for alert in alerts:
+        required = {"event_id", "dedupe_key", "issued", "valid", "late_alert_policy"}
+        if not required.issubset(alert):
+            fail("alert missing lifecycle metadata")
+        if alert["dedupe_key"] in seen:
+            fail(f"duplicate alert dedupe key {alert['dedupe_key']}")
+        seen.add(alert["dedupe_key"])
+        if alert["issued"] >= alert["valid"]:
+            fail("alert issue time must precede valid time")
+
+
+def validate_source_row(row, evidence_ids):
+    missing = REQUIRED_SOURCE - row.keys()
+    if missing:
+        fail(f"source {row.get('id')} missing {sorted(missing)}")
+    if row["evidence_ref"] not in evidence_ids:
+        fail(f"source {row['id']} references missing evidence {row['evidence_ref']}")
+    if not isinstance(row["unknowns"], list) or not row["unknowns"]:
+        fail(f"source {row['id']} must state explicit unknowns")
+    rights = row["rights_classification"]
+    for field in ("access_mode", "reuse_classification", "attribution", "unknowns"):
+        value = row.get(field)
+        if value is None or value == "" or value == []:
+            fail(f"source {row['id']} has empty rights field {field}")
+    status = row["status"].lower()
+    rights_lower = rights.lower()
+    if ("permission" in rights_lower or "restricted" in rights_lower or "unknown" in rights_lower) and status in {"eligible", "integrated", "production-ready"}:
+        fail(f"rights-gated source {row['id']} cannot be eligible")
+    if row.get("displaced_buoy"):
+        if row.get("fit_for_comparison") is True or row.get("qc_disposition") not in {"excluded", "ineligible", "unknown"}:
+            fail(f"displaced buoy {row['id']} lacks an exclusion/ineligible QC disposition")
 
 
 def validate(evidence, inventory, roadmap, non_overlap):
@@ -65,17 +109,7 @@ def validate(evidence, inventory, roadmap, non_overlap):
         if row["id"] in source_ids:
             fail(f"duplicate source id {row['id']}")
         source_ids.add(row["id"])
-        if row["evidence_ref"] not in evidence_ids:
-            fail(f"source {row['id']} references missing evidence {row['evidence_ref']}")
-        if not row["unknowns"] or not isinstance(row["unknowns"], list):
-            fail(f"source {row['id']} must state explicit unknowns")
-        rights = row["rights_classification"].lower()
-        status = row["status"].lower()
-        if "permission" in rights or "restricted" in rights:
-            if status in {"eligible", "integrated", "production-ready"}:
-                fail(f"permission-gated source {row['id']} cannot be eligible")
-        if row.get("displaced_buoy") and row.get("fit_for_comparison") is True:
-            fail(f"displaced buoy {row['id']} cannot be fit for comparison")
+        validate_source_row(row, evidence_ids)
 
     for row in roadmap:
         missing = REQUIRED_ROADMAP - row.keys()
@@ -83,34 +117,55 @@ def validate(evidence, inventory, roadmap, non_overlap):
             fail(f"roadmap {row.get('id')} missing {sorted(missing)}")
         if not row["evidence_ids"] or any(x not in evidence_ids for x in row["evidence_ids"]):
             fail(f"roadmap {row['id']} has unresolved evidence mapping")
+        if not isinstance(row["acceptance"], str) or not row["acceptance"].strip():
+            fail(f"roadmap {row['id']} has empty acceptance criteria")
+        if not isinstance(row.get("acceptance_command"), str) or not row["acceptance_command"].strip():
+            fail(f"roadmap {row['id']} has no executable acceptance command")
+        if not isinstance(row.get("intel_ids"), list) or not row["intel_ids"]:
+            fail(f"roadmap {row['id']} has no INTEL traceability")
         if row["permitted_path"] and "production" in row["permitted_path"].lower() and "future" not in row["branch"].lower():
             fail(f"roadmap {row['id']} has an unsafe current production path")
 
     if not any("INTEL" in row["package"] for row in non_overlap):
         fail("non-overlap matrix lacks INTEL crosswalk")
+    hashes = evidence.get("artifact_sha256")
+    if not isinstance(hashes, dict) or not hashes:
+        fail("artifact_sha256 map is required")
+    for name, expected in hashes.items():
+        path = ROOT / name
+        if not path.is_file():
+            fail(f"artifact hash points to missing file {name}")
+        actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        if actual != expected:
+            fail(f"artifact hash mismatch for {name}")
     return True
 
 
 def alert_fixture_checks():
     """Exercise the safety rules without writing files or contacting a service."""
     with TemporaryDirectory() as tmp:
-        p = Path(tmp)
         good = {
             "id": "alert-1", "event_id": "E1", "dedupe_key": "E1|zone|2026-12-28T00",
             "state": "update", "issued": "2026-12-28T00:00:00Z", "valid": "2026-12-28T01:00:00Z",
             "late_alert_policy": "retain-issued-time-and-mark-late"
         }
-        assert good["issued"] < good["valid"]
-        assert good["dedupe_key"]
+        validate_alerts([good])
         bad_duplicate = [good, dict(good)]
-        assert len({x["dedupe_key"] for x in bad_duplicate}) != len(bad_duplicate)
+        expect_failure(lambda: validate_alerts(bad_duplicate), "duplicate alert")
         missing_late = dict(good)
         del missing_late["late_alert_policy"]
-        assert "late_alert_policy" not in missing_late
-        displaced = {"displaced_buoy": True, "fit_for_comparison": False}
-        assert not displaced["fit_for_comparison"]
-        gated = {"status": "eligible", "rights_classification": "permission-gated"}
-        assert gated["status"] == "eligible" and "permission" in gated["rights_classification"]
+        expect_failure(lambda: validate_alerts([missing_late]), "missing late-alert policy")
+        displaced = {"id":"fixture-displaced", "evidence_ref":"EV-001", "status":"unknown", "rights_classification":"source unknown", "access_mode":"fixture", "reuse_classification":"none", "attribution":"unknown", "unknowns":["deployment"], "displaced_buoy":True, "fit_for_comparison":True, "qc_disposition":"included"}
+        expect_failure(lambda: validate_source_row(displaced, {"EV-001"}), "displaced buoy QC")
+        gated = {"id":"fixture-gated", "evidence_ref":"EV-001", "status":"eligible", "rights_classification":"permission-gated", "access_mode":"public", "reuse_classification":"automation", "attribution":"required", "unknowns":["license"]}
+        expect_failure(lambda: validate_source_row(gated, {"EV-001"}), "permission-gated eligibility")
+        empty_rights = dict(gated, status="blocked", rights_classification="", attribution="")
+        expect_failure(lambda: validate_source_row(empty_rights, {"EV-001"}), "empty rights")
+        bad_roadmap = {"id":"fixture-roadmap", "evidence_ids":["EV-001"], "prerequisites":[], "permitted_path":"docs/research/une-benchmark/**", "acceptance":"", "acceptance_command":"python3 -V", "reviewer_route":"review", "unresolved_decision":"x", "intel_ids":["INTEL-001"]}
+        expect_failure(lambda: validate([{"id":"EV-001","status":"observed","citation":"x","response":{"status":200},"hash_sha256":"x","rights":{}}], [{"id":"SRC-1","status":"blocked","rights_classification":"x","citation":"x","evidence_ref":"EV-001","unknowns":["x"],"access_mode":"x","reuse_classification":"x","attribution":"x"}], [bad_roadmap], [{"package":"INTEL-001"}]), "empty roadmap acceptance")
+        bad_hash = dict(load(EVIDENCE), artifact_sha256=dict(load(EVIDENCE)["artifact_sha256"]))
+        bad_hash["artifact_sha256"]["OWNER-REPORT.md"] = "0" * 64
+        expect_failure(lambda: validate(bad_hash, load(INVENTORY), load(ROADMAP), load(NON_OVERLAP)), "incorrect artifact hash")
         return True
 
 

@@ -18,6 +18,7 @@ NON_OVERLAP = ROOT / "NON-OVERLAP.json"
 REQUIRED_EVIDENCE = {"id", "status", "citation", "response", "hash_sha256", "rights"}
 REQUIRED_SOURCE = {"id", "status", "rights_classification", "citation", "evidence_ref", "unknowns"}
 REQUIRED_ROADMAP = {"id", "evidence_ids", "prerequisites", "permitted_path", "acceptance", "reviewer_route", "unresolved_decision"}
+KNOWN_INTEL = {f"INTEL-{i:03d}" for i in range(1, 33)} | {"INTEL-CODEX-01", "INTEL-WORK-01", "INTEL-JARVIS-01"}
 
 
 def load(path: Path):
@@ -87,6 +88,10 @@ def validate_roadmap_row(row, evidence_ids):
         fail(f"roadmap {row['id']} has no executable acceptance command")
     if not isinstance(row.get("intel_ids"), list) or not row["intel_ids"]:
         fail(f"roadmap {row['id']} has no INTEL traceability")
+    if any(item not in KNOWN_INTEL for item in row["intel_ids"]):
+        fail(f"roadmap {row['id']} has unknown INTEL id")
+    if row.get("branch") == "implementation/une-benchmark" and row.get("permitted_path") != "docs/research/une-benchmark/**":
+        fail(f"roadmap {row['id']} expands the current permitted path")
 
 
 def validate(evidence, inventory, roadmap, non_overlap):
@@ -165,14 +170,19 @@ def alert_fixture_checks():
         missing_late = dict(good)
         del missing_late["late_alert_policy"]
         expect_failure(lambda: validate_alerts([missing_late]), "missing late-alert policy")
-        displaced = {"id":"fixture-displaced", "evidence_ref":"EV-001", "status":"unknown", "rights_classification":"source unknown", "access_mode":"fixture", "reuse_classification":"none", "attribution":"unknown", "unknowns":["deployment"], "displaced_buoy":True, "fit_for_comparison":True, "qc_disposition":"included"}
+        displaced = {"id":"fixture-displaced", "evidence_ref":"EV-001", "status":"unknown", "rights_classification":"source unknown", "citation":"fixture", "access_mode":"fixture", "reuse_classification":"none", "attribution":"unknown", "unknowns":["deployment"], "displaced_buoy":True, "fit_for_comparison":True, "qc_disposition":"included"}
         expect_failure(lambda: validate_source_row(displaced, {"EV-001"}), "displaced buoy QC")
-        gated = {"id":"fixture-gated", "evidence_ref":"EV-001", "status":"eligible", "rights_classification":"permission-gated", "access_mode":"public", "reuse_classification":"automation", "attribution":"required", "unknowns":["license"]}
+        gated = {"id":"fixture-gated", "evidence_ref":"EV-001", "status":"eligible", "rights_classification":"permission-gated", "citation":"fixture", "access_mode":"public", "reuse_classification":"automation", "attribution":"required", "unknowns":["license"]}
         expect_failure(lambda: validate_source_row(gated, {"EV-001"}), "permission-gated eligibility")
         empty_rights = dict(gated, status="blocked", rights_classification="", attribution="")
         expect_failure(lambda: validate_source_row(empty_rights, {"EV-001"}), "empty rights")
         bad_roadmap = {"id":"fixture-roadmap", "evidence_ids":["EV-001"], "prerequisites":[], "permitted_path":"docs/research/une-benchmark/**", "acceptance":"", "acceptance_command":"python3 -V", "reviewer_route":"review", "unresolved_decision":"x", "intel_ids":["INTEL-001"]}
         expect_failure(lambda: validate_roadmap_row(bad_roadmap, {"EV-001"}), "empty roadmap acceptance")
+        expect_failure(lambda: validate_source_row({"id":"fixture-malformed"}, {"EV-001"}), "malformed source record")
+        bad_path = dict(bad_roadmap, acceptance="ok", branch="implementation/une-benchmark", permitted_path=".github/workflows/**")
+        expect_failure(lambda: validate_roadmap_row(bad_path, {"EV-001"}), "out-of-path roadmap")
+        bad_intel = dict(bad_roadmap, acceptance="ok", branch="implementation/une-benchmark", permitted_path="docs/research/une-benchmark/**", intel_ids=["INTEL-999"])
+        expect_failure(lambda: validate_roadmap_row(bad_intel, {"EV-001"}), "unknown INTEL id")
         bad_hash = dict(load(EVIDENCE), artifact_sha256=dict(load(EVIDENCE)["artifact_sha256"]))
         bad_hash["artifact_sha256"]["OWNER-REPORT.md"] = "0" * 64
         expect_failure(lambda: validate(bad_hash, load(INVENTORY), load(ROADMAP), load(NON_OVERLAP)), "incorrect artifact hash")

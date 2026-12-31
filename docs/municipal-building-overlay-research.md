@@ -7,17 +7,24 @@ Baseline: public inundation review branch `inundation-review-public` at commit
 
 ## Selected display source
 
-The map keeps the public Maine ESCB building footprints as the active display
-and automatic fallback. They are rendered with a translucent gold fill and
-dark outline in a dedicated pane above parcels and inundation polygons. This
-makes buildings visible on both the Esri aerial and street basemap while
-keeping parcel boundaries dashed and visually lighter.
+The map now uses the public Microsoft Global ML Building Footprints snapshot as
+the primary display. It is rendered with a translucent gold fill and dark
+outline in a dedicated pane above parcels and inundation polygons. Maine ESCB
+footprints remain available as an off-by-default legacy fallback while the
+candidate is reviewed. This makes buildings visible on both the Esri aerial and
+street basemap while keeping parcel boundaries dashed and visually lighter.
+
+The Microsoft subset was clipped to the review extent
+(`-70.410,43.459,-70.368,43.495`) from the public United States quadkey tile
+`030233033`. It contains 1,351 footprints and is served locally as
+`buildings-microsoft.geojson`, so normal map use does not depend on a large
+remote query or a forthcoming DEM.
 
 The Saco AxisGIS image export is probed once at startup. A blank, blocked, or
-failed export cannot affect the map; the status message explains that ESCB is
-active. If a future public export contains visible pixels, the image is added
-as an optional municipal overlay while ESCB remains available in the layer
-control.
+failed export cannot affect the map; the status message explains that
+Microsoft is active. If a future public export contains visible pixels, the
+image is added as an optional municipal overlay while Microsoft remains the
+primary display and ESCB remains available as the legacy fallback.
 
 ## AxisGIS / ArcGIS inspection
 
@@ -78,10 +85,28 @@ views. Neither ESCB properties nor the tested municipal annotation layers
 provided a reliable publication date, so apparent currency is not independently
 established and should be treated as preliminary.
 
+### Microsoft Global ML comparison
+
+The Microsoft tile was compared with ESCB using building centroids and the
+same review extent. The comparable centroid counts were 1,351 Microsoft
+features and 1,240 ESCB features. Camp Ellis contained 522 Microsoft versus
+498 ESCB centroids; Ferry Beach contained 638 Microsoft versus 573 ESCB
+centroids. The nearest-centroid distance from Microsoft to ESCB had a median
+of about 3.6 m and a 90th percentile of about 15.0 m; 1,325 of 1,351
+Microsoft centroids were within 50 m of an ESCB centroid. The reverse
+comparison had a median of about 3.3 m and a 90th percentile of about 7.5 m.
+
+The served aerial comparison showed the Microsoft polygons tracking the same
+roof/building pattern as ESCB while adding some structures. These are strong
+preliminary results, but they do not replace a high-zoom false-positive review
+of sheds, decks, connected structures, and recent construction. The source is
+ML-derived and its imagery vintage varies by tile.
+
 For a reproducible comparison, the public Overpass endpoint
 <https://overpass.private.coffee/api/interpreter> was queried for
 `way[building]` over the review extent and the returned OpenStreetMap geometry
-was saved as `buildings-osm.geojson`. The snapshot contains 104 building ways,
+was previously saved as `buildings-osm.geojson` during comparison. The snapshot
+contained 104 building ways,
 versus 1,255 ESCB building polygons. By coastal sub-area, the centroid counts
 were:
 
@@ -132,9 +157,13 @@ downloads plus a guarded public AxisGIS image probe.
 - Mobile screenshot: `municipal-building-overlay-mobile.jpg`.
 - Published review screenshot: `municipal-building-overlay-published.jpg`.
 - Local served test: `http://localhost:8765/index.html`.
-- Browser observed the AxisGIS blank-export status and active ESCB fallback.
-- Browser observed separate layer-control toggles for buildings and parcels;
-  building geometry count was 1,255 and parcel geometry count was 1,282.
+- Browser observed the AxisGIS blank-export status and active Microsoft
+  primary layer.
+- Browser observed separate layer-control toggles for Microsoft buildings,
+  legacy ESCB buildings and parcels; the Microsoft layer loaded 1,351
+  footprints and the parcel geometry count remained 1,282.
+- OSM was investigated as a comparison source but has been removed from the
+  application and is no longer bundled or loaded by the map.
 - Browser observed the optional `Buildings (OpenStreetMap; incomplete)` toggle;
   enabling it loaded 104 orange OSM building polygons without displacing the
   1,255 active ESCB footprints. OSM stayed off by default in the served map.

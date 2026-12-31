@@ -32,6 +32,34 @@ jobs:
           for i in range(648,721):
               layer=Path(f'/tmp/review/land-{i}.geojson')
               assert json.loads(layer.read_text())['type']=='FeatureCollection'
+          import urllib.request, urllib.parse
+          sources={
+              'buildings':'https://gis.maine.gov/mapservices/rest/services/escb/escbContributorFeature/FeatureServer/25',
+              'parcels':'https://services1.arcgis.com/quYj7DElPX8Xn4vi/arcgis/rest/services/Parcels_Public/FeatureServer/0'
+          }
+          for name,url in sources.items():
+              params={'where':'1=1','geometry':'-70.406,43.469,-70.369,43.496','geometryType':'esriGeometryEnvelope','inSR':4326,'outSR':4326,'spatialRel':'esriSpatialRelIntersects','outFields':'OBJECTID','returnGeometry':'true'}
+              def query(extra):
+                  return json.loads(urllib.request.urlopen(url+'/query?'+urllib.parse.urlencode(dict(params,**extra)),timeout=90).read())
+              ids=query({'returnIdsOnly':'true','f':'json'})['objectIds']
+              assert ids, name
+              features=[]
+              for i in range(0,len(ids),200):
+                  batch=ids[i:i+200]
+                  g=query({'objectIds':','.join(map(str,batch)),'f':'geojson'})
+                  assert len(g['features'])==len(batch), name
+                  features.extend(g['features'])
+              Path('/tmp/review/'+name+'.geojson').write_text(json.dumps({'type':'FeatureCollection','features':features},separators=(',',':')))
+              print(name,len(features))
+          s=s.replace("L.control.layers({'Aerial':aerial,'Streets':streets}).addTo(map);","""map.createPane('parcelPane');map.getPane('parcelPane').style.zIndex=450;map.getPane('parcelPane').style.pointerEvents='none';
+          map.createPane('buildingPane');map.getPane('buildingPane').style.zIndex=460;map.getPane('buildingPane').style.pointerEvents='none';
+          const buildings=L.geoJSON(null,{pane:'buildingPane',interactive:false,style:{color:'#242424',weight:2,fill:false}});
+          const parcels=L.geoJSON(null,{pane:'parcelPane',interactive:false,style:{color:'#eeeeee',weight:1,fill:false}});
+          L.control.layers({'Aerial':aerial,'Streets':streets},{'Buildings (Maine ESCB)':buildings,'Parcels (Saco GIS)':parcels}).addTo(map);
+          buildings.addTo(map);parcels.addTo(map);
+          for(const [name,layer] of [['buildings',buildings],['parcels',parcels]])fetch(name+'.geojson').then(r=>{if(!r.ok)throw Error(name);return r.json()}).then(g=>layer.addData(g)).catch(()=>{document.getElementById('notice').textContent+=' '+name+' unavailable.'});
+          """)
+          assert 'buildingPane' in s
           p.write_text(s)
           PY
       - name: Publish isolated public review branch
@@ -40,7 +68,8 @@ jobs:
           git switch -C inundation-review-public FETCH_HEAD
           cp /tmp/review/ferry-beach-PRELIMINARY-review.html index.html
           cp /tmp/review/land-*.geojson .
-          git add index.html land-*.geojson
+          cp /tmp/review/buildings.geojson /tmp/review/parcels.geojson .
+          git add index.html land-*.geojson buildings.geojson parcels.geojson
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git diff --cached --quiet || git commit -m "Publish preliminary modeled inundation review only"

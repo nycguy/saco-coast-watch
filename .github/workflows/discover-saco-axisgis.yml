@@ -1,0 +1,29 @@
+name: Discover Saco AxisGIS building layers
+on:
+  push:
+    branches: [implementation/inundation-dem-pipeline]
+    paths: ['.github/workflows/discover-saco-axisgis.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,json
+          root='https://gisserver3.axisgis.com/arcgis/rest/services/SacoME'
+          def get(url):
+              with urllib.request.urlopen(url+'?f=pjson',timeout=30) as r:return json.load(r)
+          directory=get(root)
+          print(json.dumps(directory))
+          for svc in directory.get('services',[]):
+              url='https://gisserver3.axisgis.com/arcgis/rest/services/'+svc['name']+'/'+svc['type']
+              try:
+                  data=get(url)
+                  for layer in data.get('layers',[]):
+                      detail=get(url+'/'+str(layer['id']))
+                      print(json.dumps({'url':url+'/'+str(layer['id']),'name':layer['name'],'geometry':detail.get('geometryType'),'description':detail.get('description'),'capabilities':detail.get('capabilities')}))
+              except Exception as e:print(url,str(e))
+          PY

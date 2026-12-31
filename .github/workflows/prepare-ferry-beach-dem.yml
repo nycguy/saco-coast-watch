@@ -19,9 +19,23 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install rasterio numpy scipy requests mgrs shapely fiona
       - name: Download and validate statewide 1m DEM for Ferry Beach
-        run: python prototypes/inundation-explorer/prepare_statewide_dem.py
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('prototypes/inundation-explorer/prepare_statewide_dem.py')
+          s=p.read_text().replace('BBOX=(-70.405,43.470,-70.370,43.495)','BBOX=(-70.410,43.459,-70.368,43.495)')
+          p.write_text(s)
+          PY
+          python prototypes/inundation-explorer/prepare_statewide_dem.py
       - name: Build downloadable private review map with aerial imagery and elevation presets
-        run: python prototypes/inundation-explorer/build_review_map.py
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('prototypes/inundation-explorer/build_review_map.py')
+          s=p.read_text().replace('Ferry Beach: preliminary','Ferry Beach and Camp Ellis: preliminary').replace('Ferry Beach preliminary','Ferry Beach and Camp Ellis preliminary').replace('setView([43.482,-70.388],15)','fitBounds([[43.459,-70.410],[43.495,-70.368]])')
+          p.write_text(s)
+          PY
+          python prototypes/inundation-explorer/build_review_map.py
       - name: Upload clipped source DEM for review (not public Pages)
         uses: actions/upload-artifact@v7.0.0
         with:

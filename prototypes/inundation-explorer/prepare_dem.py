@@ -52,7 +52,7 @@ def main():
     nearest=[]
     converter = mgrs.MGRS()
     for key in keys:
-        match = re.search(r"19T[A-Z]{2}(\\d{3})(\\d{3})\\.tif$", key, re.I)
+        match = re.search(r"19T[A-Z]{2}(\d{3})(\d{3})\.tif$", key, re.I)
         if not match: continue
         mgrs_ref = match.group(0).removesuffix(".tif")
         try:

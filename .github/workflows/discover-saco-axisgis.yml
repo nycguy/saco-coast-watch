@@ -16,6 +16,21 @@ jobs:
           root='https://gisserver3.axisgis.com/arcgis/rest/services/SacoME'
           def get(url):
               with urllib.request.urlopen(url+'?f=pjson',timeout=30) as r:return json.load(r)
+          import urllib.parse
+          api='https://www.arcgis.com/sharing/rest'
+          def search(q):
+              with urllib.request.urlopen(api+'/search?'+urllib.parse.urlencode({'q':q,'f':'json','num':100}),timeout=45) as r:return json.load(r)
+          seen=set()
+          for q in ['Saco Maine buildings','Saco building footprints','SacoME','Saco Maine type:"Web Map"','Saco Maine type:"Feature Service"']:
+              for item in search(q).get('results',[]):
+                  if item['id'] in seen:continue
+                  seen.add(item['id'])
+                  print(json.dumps({k:item.get(k) for k in ['id','title','owner','url','type','access']}))
+                  if item['type']=='Web Map':
+                      try:
+                          data=get(api+'/content/items/'+item['id']+'/data')
+                          print(json.dumps({'webmap':item['id'],'layers':data.get('operationalLayers',[])}))
+                      except Exception as e:print(str(e))
           directory=get(root)
           print(json.dumps(directory))
           for svc in directory.get('services',[]):

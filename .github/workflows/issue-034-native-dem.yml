@@ -50,6 +50,7 @@ jobs:
           export MAMBA_ROOT_PREFIX="$RUNNER_TEMP/issue-034-mamba"
           "$RUNNER_TEMP/issue-034-bin/micromamba" create -y -p "$RUNNER_TEMP/issue-034-geo" \
             -c conda-forge python=3.12 pdal gdal rasterio numpy scipy pyproj shapely geopandas
+          export PATH="$RUNNER_TEMP/issue-034-geo/bin:$PATH"
           echo "$RUNNER_TEMP/issue-034-geo/bin" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/issue-034-geo/bin/python" -m pip install "laspy[lazrs]"
           pdal --version

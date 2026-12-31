@@ -4287,7 +4287,7 @@
     },
     {
       "id": "ISSUE-034",
-      "status": "s3_25cm_pointcloud_scope_blocked_native_products_not_emitted_release_gates_open",
+      "status": "s5_native_products_generated_developed_area_qa_completed_feature_masks_unavailable_release_gates_open",
       "assignment": "Recover missing Codex inundation completion handoff and verify included-only resource gate",
       "assignment_ref": "issue #34",
       "assignment_path": "https://github.com/nycguy/saco-coast-watch/issues/34",
@@ -4340,6 +4340,46 @@
           "checksums.sha256"
         ],
         "note": "Generated from original NOAA classified point clouds; release and independent scientific review gates remain open."
+      },
+      "s5_developed_area_priority": {
+        "status": "processed_conditional_qualification",
+        "branch": "codex/recovery-034-inundation-compact",
+        "commit": "a5c3abf5a317ac16ef839bca971ef56292e8f041",
+        "workflow_run": 52988002060,
+        "workflow_head": "56c5e08d703a9bd4af9beb0c1b528af4d75bf986",
+        "report": "docs/coordination/ISSUE-034-S5-RESULT.md",
+        "report_commit": "a5c3abf5a317ac16ef839bca971ef56292e8f041",
+        "product_artifact_id": 18341739176,
+        "product_artifact_size_bytes": 3144002175,
+        "product_artifact_sha256": "05f384ba3054b8568c74195a6ae19a675cfdba3d94f6288d42a46e08329a42f0",
+        "product_artifact_url": "https://github.com/nycguy/saco-coast-watch/actions/runs/52988002060/artifacts/18341739176",
+        "diagnostics_artifact_id": 18342901678,
+        "diagnostics_artifact_url": "https://github.com/nycguy/saco-coast-watch/actions/runs/52988002060/artifacts/18342901678",
+        "downloaded_bytes": 3327826188,
+        "acquisition_dem_processing_wall_seconds": 2512.74,
+        "developed_area_qa_processing_seconds": 1010.89,
+        "qa_output": "products/native-dem/developed-area-qa.json",
+        "source_geometry_status": "Overpass unavailable on runner; OSM-dependent building, parking and vegetation masks are not release-qualified; native LiDAR DEM products remain valid.",
+        "exterior_building_rings_m": [
+          "0-0.5",
+          "0.5-1",
+          "1-2",
+          "2-5",
+          "5-10"
+        ],
+        "localized_fine_resolution_screening_m": [
+          0.1,
+          0.125
+        ],
+        "feature_limits": [
+          "building interiors excluded",
+          "no floor/foundation inference",
+          "catch-basin counts only from verified public features",
+          "finer raster sampling is not finer accuracy"
+        ],
+        "production_eligible": false,
+        "independent_review": "required_not_started",
+        "next": "Repeat only with accessible authoritative building/parking/vegetation geometry source to complete developed-area qualification; preserve native artifact and existing fallback until independent review and release gates pass."
       }
     },
     {

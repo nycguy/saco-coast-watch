@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v6.2.0
         with:
           python-version: '3.11'
-      - run: python -m pip install rasterio numpy scipy requests
+      - run: python -m pip install rasterio numpy scipy requests mgrs
       - name: Download and validate South Central Maine DEM tiles
         run: python prototypes/inundation-explorer/prepare_dem.py
       - name: Upload clipped source DEM for review (not public Pages)

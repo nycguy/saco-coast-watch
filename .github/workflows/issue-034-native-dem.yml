@@ -100,7 +100,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: issue-034-acquisition-diagnostics-${{ github.run_id }}
-          path: work/native-dem
+          path: |
+            work/native-dem/lidar/acquisition-diagnostics.json
+            work/native-dem/lidar/acquisition-manifest.json
           if-no-files-found: ignore
           compression-level: 9
           retention-days: 3

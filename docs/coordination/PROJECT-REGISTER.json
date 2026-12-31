@@ -4287,34 +4287,38 @@
     },
     {
       "id": "ISSUE-034",
-      "status": "s5_native_products_generated_developed_area_qa_completed_feature_masks_unavailable_release_gates_open",
+      "status": "s6_developed_area_analysis_and_native_tiled_explorer_published_preliminary_review_release_gates_open",
       "assignment": "Recover missing Codex inundation completion handoff and verify included-only resource gate",
       "assignment_ref": "issue #34",
       "assignment_path": "https://github.com/nycguy/saco-coast-watch/issues/34",
       "branch": "codex/recovery-034-inundation-compact",
       "baseline": "287361a55bb433bb6118e2aa9141fd0d4f562a5f",
-      "local_checkpoint": "cec8b4142df49e49a2fad1435b757788e3aa6007",
-      "implementation_commit": "cb43c97f7dcb36b8d67e032d92eec0421748dfc6",
+      "local_checkpoint": "0feb27a10cdb3cdcc7e049396eaf07dfb21c3f9c",
+      "implementation_commit": "0feb27a10cdb3cdcc7e049396eaf07dfb21c3f9c",
       "pull_request": "https://github.com/nycguy/saco-coast-watch/pull/35",
-      "report": "docs/coordination/ISSUE-034-S3-25CM-RESULT.md",
+      "report": "docs/coordination/ISSUE-034-S6-RESULT.md",
       "production_eligible": false,
-      "independent_review": "required_not_started",
+      "independent_review": "delivery_checks_and_browser_emulation_completed_vertical_validation_and_physical_ios_pending",
       "public_url": null,
-      "cost_status": "included_only; no scope Actions runs; native point-cloud acquisition blocked by enforced NOAA S3 tunnel/network restriction; billing, runner, artifact and Codex-capacity telemetry unavailable",
-      "next": "Acquire intersecting original classified NOAA 10423 tiles or a documented equivalent through an included/free reachable route; then run the fail-closed pipeline and independent review before any native-resolution publication. Do not trigger Actions or deploy.",
+      "cost_status": "included_only; reused existing 3.14 GB artifact; standard public runner; no paid service or incremental charge introduced; account billing telemetry unavailable",
+      "next": "Independent withheld-point or field vertical validation, physical iOS Safari acceptance, address-specific road/building validation and PR review remain open; do not merge or deploy without existing release gates.",
       "s1_report": "docs/coordination/ISSUE-034-S1-RESULT.md",
       "s2_report": "docs/coordination/ISSUE-034-S2-RESULT.md",
-      "tests": "234 Python plus 36 Node passed; 11 focused explorer checks; syntax/compile/JSON/diff checks passed; no browser or physical iOS claim",
+      "tests": "Hosted S6 workflow passed; node syntax, Python compile and diff checks passed; immutable tile/index HTTP and decoded-byte checks passed; shared Chromium rendered controls, native tiles and terrain inspection; legacy unit suite blocked by pre-existing malformed terrain-grid.json; physical iOS Safari not tested",
       "completed": [
         "Added fail-closed native classified LAS/LAZ/COPC processing contract for 25 cm, 50 cm and 1 m products with density, interpolation, unsupported-area and withheld-point validation requirements.",
         "Added explicit pointcloud-terrain-manifest.json showing zero products emitted because NOAA collection 10423 point-cloud acquisition was unreachable.",
-        "Added multiresolution explorer metadata and UI status while preserving the existing OGIS-derived fallback, 97 scenarios and release safeguards."
+        "Added multiresolution explorer metadata and UI status while preserving the existing OGIS-derived fallback, 97 scenarios and release safeguards.",
+        "Reused S5 native 25 cm, 50 cm and 1 m terrain without repeating NOAA acquisition or DEM generation; verified artifact 18341739176 and ZIP SHA-256 05f384ba3054b8568c74195a6ae19a675cfdba3d94f6288d42a46e08329a42f0.",
+        "Published durable terrain-delivery-034 at ee40482 with 1,152 25 cm tiles, 72 1 m tiles, 1,216 Microsoft analytical buildings and 32 USGS NHD permanent-water features.",
+        "Published actual terrain QA, road-surface, Island View Avenue and building-adjacent findings in ISSUE-034-S6-RESULT.md.",
+        "Added all 97 half-inch scenarios, native tile rendering, permanent-water masking, terrain inspection and aerial/building/parcel overlays to the isolated explorer candidate."
       ],
       "blockers": [
-        "NOAA collection 10423 original classified point cloud is not reachable from the managed environment; browser tunnel returned ERR_TUNNEL_CONNECTION_FAILED and the host is excluded by the enforced allowlist.",
-        "No LAS/LAZ/COPC is present in the checkout or recovered artifacts; native density, 25 cm occupancy, interpolation and accuracy metrics cannot be calculated.",
-        "No 25 cm, 50 cm or point-cloud-derived 1 m DEM is emitted; existing raster fallback is not resampled or mislabeled.",
-        "Independent scientific review, served browser/mobile testing, municipal QA and existing S3 release gates remain open."
+        "No withheld ground points were present; vertical RMSE, bias, median absolute error and P95 absolute error are unavailable.",
+        "Road infrastructure interpretation remains terrain-derived; no pavement, catch-basin, driveway or field survey evidence is available, and Island View Street/Camp Ellis lack new 25 cm road geometry.",
+        "Physical iOS Safari, independent field/municipal validation and address-specific number-19 matching remain open.",
+        "The pre-existing legacy terrain-grid.json fixture is malformed binary JSON, so its unit suite is not a passing gate."
       ],
       "report_commit": "3dc27c05d9c4a76d90465b8a5d585e883e22e105",
       "report_blob_sha": "a6d3c39889b6b25fe6ff94089b3c7ae26c84a115",
@@ -4409,7 +4413,7 @@
       "next": "Source metadata/point-cloud/water-mask/road evidence and independent browser/scientific review; no merge or deployment."
     }
   ],
-  "last_reconciliation": "ISSUE-034 25cm scope published at cb43c97f7dcb36b8d67e032d92eec0421748dfc6; durable blocker report at 3dc27c05d9c4a76d90465b8a5d585e883e22e105; no native DEM emitted; no Actions.",
+  "last_reconciliation": "ISSUE-034-S6 published on recovery branch at 0feb27a10cdb3cdcc7e049396eaf07dfb21c3f9c; durable terrain delivery ee40482; isolated browser review verified; production map unchanged and release gates remain open.",
   "coordination_mode": {
     "monitor": "Hourly ChatGPT project watch configured; verify actual scheduled runs rather than presume success.",
     "policy": "Notify owner only for new verified milestone, cleared dependency, concrete decision or actionable assignment. No manual status relay; missing session history is not proof of failure. Fresh sessions recover assignments from register. Coordinator does not automatically launch Work or Codex.",

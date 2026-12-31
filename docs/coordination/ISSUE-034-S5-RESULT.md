@@ -1,6 +1,6 @@
 # ISSUE-034 S5 — Developed-Area Terrain Priority
 
-Status: corrected-source rerun in progress; the building source is Maine ESCB/Microdot, never OSM.
+Status: corrected-source rerun pending; the building source is Microsoft US Building Footprints, never OSM or Maine ESCB.
 
 ## Execution evidence
 
@@ -29,7 +29,7 @@ Building interiors are excluded. No bare-earth value is interpreted as a floor, 
 
 ## Corrected building source
 
-The building-outline source is the existing Maine ESCB/Microdot layer used by the municipal building-overlay work: `https://gis.maine.gov/mapservices/rest/services/escb/escbContributorFeature/FeatureServer/25`. OSM building geometry is prohibited and is not used by the corrected script. Corrected workflow run [52998980638](https://github.com/nycguy/saco-coast-watch/actions/runs/52998980638) is in progress; its result will supersede the conditional source-mask statement below.
+The building-outline source is Microsoft US Building Footprints, Maine release: `https://minedbuildings.z5.web.core.windows.net/legacy/usbuildings-v2/Maine.geojson.zip`. OSM and Maine ESCB building geometry are prohibited and are not used by the corrected script. The active ESCB run is not final; the next manual run will use the Microsoft archive.
 
 The earlier run’s Overpass public-geometry source was unavailable. Consequently:
 

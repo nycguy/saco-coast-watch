@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "assignment": "ISSUE-034-S3-25CM-SCOPE",
+  "status": "blocked_point_cloud_unavailable",
+  "reason": "No classified point-cloud input was supplied",
+  "study_area": {
+    "bbox_wgs84": [
+      -70.41,
+      43.459,
+      -70.368,
+      43.495
+    ],
+    "horizontal_crs_required": "EPSG:6348 or a documented transform to EPSG:26919",
+    "vertical_datum_required": "NAVD88 with documented geoid model"
+  },
+  "requested_resolutions_m": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "source": {
+    "priority": "NOAA NGS Topobathy LiDAR Coastal Maine collection 10423",
+    "requested_lidar_root": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/10423/",
+    "classification_used_for_bare_earth": [
+      2,
+      40
+    ],
+    "point_cloud_files": [],
+    "acquisition_status": "No original classified LAS/LAZ/COPC is present in the checkout; managed network tunnel to NOAA S3 failed."
+  },
+  "dependencies": {
+    "pdal": false,
+    "gdal_translate": true,
+    "gdalwarp": true,
+    "laspy": false,
+    "scipy": true
+  },
+  "products": [
+    {
+      "resolution_m": 0.25,
+      "status": "not_generated",
+      "dem_cog": null,
+      "point_count_cog": null,
+      "nearest_ground_distance_cog": null,
+      "interpolation_distance_cog": null,
+      "unsupported_mask_cog": null,
+      "direct_ground_cell_fraction": null,
+      "interpolated_cell_fraction": null,
+      "unsupported_cell_fraction": null,
+      "validation": null
+    },
+    {
+      "resolution_m": 0.5,
+      "status": "not_generated",
+      "dem_cog": null,
+      "point_count_cog": null,
+      "nearest_ground_distance_cog": null,
+      "interpolation_distance_cog": null,
+      "unsupported_mask_cog": null,
+      "direct_ground_cell_fraction": null,
+      "interpolated_cell_fraction": null,
+      "unsupported_cell_fraction": null,
+      "validation": null
+    },
+    {
+      "resolution_m": 1.0,
+      "status": "not_generated",
+      "dem_cog": null,
+      "point_count_cog": null,
+      "nearest_ground_distance_cog": null,
+      "interpolation_distance_cog": null,
+      "unsupported_mask_cog": null,
+      "direct_ground_cell_fraction": null,
+      "interpolated_cell_fraction": null,
+      "unsupported_cell_fraction": null,
+      "validation": null
+    }
+  ],
+  "required_metrics": [
+    "total and classified ground point density",
+    "point counts per 25 cm cell",
+    "direct-ground and interpolation cell fractions",
+    "spatial density variation by road, dune, developed, beach and vegetated masks",
+    "withheld-ground RMSE, mean bias, median absolute error and 95th percentile absolute error",
+    "edge/tile-seam and unsupported-area checks"
+  ],
+  "scientific_boundary": "No 25 cm, 50 cm or point-cloud-derived 1 m DEM is emitted until classified point data is present. Existing OGIS raster products are not resampled into a falsely point-cloud-derived product."
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "study_area": {
+    "name": "Ferry Beach and Camp Ellis, Saco, Maine",
+    "bbox_wgs84": [-70.410, 43.459, -70.368, 43.495],
+    "subject_property": {
+      "label": "Subject property (owner-supplied identifier required)",
+      "public_identifier": null,
+      "highlight": true
+    }
+  },
+  "elevation_scenarios": {
+    "min_ft_navd88": 11,
+    "max_ft_navd88": 15,
+    "increment_inches": 0.5,
+    "count": 97
+  },
+  "scientific_mode": {
+    "name": "Static elevation screening",
+    "forecast": false,
+    "connectivity_required": false,
+    "permanent_water_excluded": true,
+    "disclaimer": "This screen compares a selected static water surface with terrain. It is not a flood forecast, hydraulic model, road-closure prediction, or property-depth guarantee."
+  },
+  "terrain_source": {
+    "status": "reused_preliminary_artifacts",
+    "authoritative_candidate": "Maine Office of GIS Elevation DEM Statewide ImageServer, derived from USGS 3DEP / Maine LiDAR products",
+    "service_url": "https://gis.maine.gov/image/rest/services/DEM/Maine_Elevation_DEM_Statewide/ImageServer",
+    "horizontal_crs": "EPSG:26919",
+    "vertical_datum": "NAVD88",
+    "vertical_units": "metres",
+    "resolution_m": 1,
+    "acquisition_date": null,
+    "accuracy": null,
+    "reused_artifact_branch": "inundation-review-public",
+    "reused_artifact_commit": "0a0540a2059ffc0d8661dee56d0c089f60605fe8",
+    "metadata_status": "source_service_candidate_only; acquisition_vintage_accuracy_and_rights_unverified",
+    "original_point_cloud": {
+      "status": "not_available_in_checkout",
+      "source": null
+    },
+    "verification_note": "Do not publish modeled results until the source metadata, acquisition vintage, accuracy statement, vertical reference, and original classified point-cloud availability are independently recorded."
+  },
+  "permanent_water_source": {
+    "status": "inherited_unverified_from_reused_artifact",
+    "source": "US Census TIGER/Line AREAWATER 2025, York County FIPS 23031",
+    "method": "Mask mapped permanent-water polygons before screening; do not require ocean connectivity."
+  },
+  "overlay_sources": {
+    "buildings": {
+      "status": "reused_preliminary_artifact",
+      "name": "Maine ESCB building footprints",
+      "url": "https://gis.maine.gov/mapservices/rest/services/escb/escbContributorFeature/FeatureServer/25",
+      "reused_artifact": "inundation-review-public/buildings.geojson"
+    },
+    "parcels": {
+      "status": "reused_preliminary_artifact",
+      "name": "Public Saco parcel service",
+      "url": "https://services1.arcgis.com/quYj7DElPX8Xn4vi/arcgis/rest/services/Parcels_Public/FeatureServer/0",
+      "reused_artifact": "inundation-review-public/parcels.geojson"
+    },
+    "roads": {
+      "status": "not_qualified",
+      "required_analysis": ["road crown", "gutter", "catch basin", "driveway"],
+      "note": "Bare-earth DEM alone cannot establish pavement, curb, drainage, or driveway elevations."
+    }
+  },
+  "client_contract": {
+    "manifest": "terrain-manifest.json",
+    "architecture": "compact terrain grid plus client-side threshold rendering",
+    "legacy_97_geojson_layers": "not required",
+    "cache_key": "manifest revision and terrain tile revision",
+    "pointcloud_scope_manifest": "pointcloud-terrain-manifest.json",
+    "native_resolution_policy": "1 m overview, 50 cm intermediate and 25 cm detail only after classified point-cloud validation"
+  }
+}

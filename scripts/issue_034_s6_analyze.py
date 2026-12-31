@@ -298,8 +298,9 @@ def build_tiles(products: Path, output: Path, resolution_key="0.25", tile_size=5
                     water[:h, :w] = geometry_mask(water_geometries, out_shape=(h, w), transform=src.window_transform(((row0, row0+h), (col0, col0+w))), invert=True).astype("uint8")
                 name = f"r{row0//tile_size:04d}_c{col0//tile_size:04d}.bin.gz"
                 (tile_dir / name).write_bytes(gzip.compress(encoded.tobytes() + water.tobytes(), compresslevel=9, mtime=0))
-                wgs = gpd.GeoSeries([box(bounds.left, bounds.bottom, bounds.right, bounds.top)], crs=UTM).to_crs(WGS84).total_bounds.tolist()
-                tiles.append({"row": row0//tile_size, "col": col0//tile_size, "path": f"terrain-tiles-{suffix}/{name}", "width": w, "height": h, "bbox_utm19n": [bounds.left, bounds.bottom, bounds.right, bounds.top], "bbox_wgs84": [wgs[0], wgs[1], wgs[2], wgs[3]]})
+                left, bottom, right, top = bounds
+                wgs = gpd.GeoSeries([box(left, bottom, right, top)], crs=UTM).to_crs(WGS84).total_bounds.tolist()
+                tiles.append({"row": row0//tile_size, "col": col0//tile_size, "path": f"terrain-tiles-{suffix}/{name}", "width": w, "height": h, "bbox_utm19n": [left, bottom, right, top], "bbox_wgs84": [wgs[0], wgs[1], wgs[2], wgs[3]]})
     tile_index = {"schema_version": 1, "encoding": "gzip-compressed int16 centimetres followed by uint8 permanent-water mask; little-endian; -32768 elevation nodata", "tile_size": tile_size, "source_resolution_m": float(resolution_key), "crs": UTM, "vertical_datum": "NAVD88", "permanent_water_mask": bool(water_geometries), "tiles": tiles}
     (output / f"terrain-tile-index-{suffix}.json").write_text(json.dumps(tile_index, indent=2) + "\n")
     if suffix == "25cm":

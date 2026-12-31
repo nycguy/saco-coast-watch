@@ -44,7 +44,7 @@ The UI displays this state and preserves the existing 97 half-inch scenarios, pe
 ## Verification
 
 - `python3 -m unittest discover -s tests -q`: 234 tests passed.
-- Focused explorer contract: 10 tests passed.
+- Focused explorer contract: 11 tests passed.
 - `node --check prototypes/inundation-explorer/app.js` passed.
 - `python3 -m py_compile prototypes/inundation-explorer/*.py` passed.
 - JSON validation and `git diff --check` passed.

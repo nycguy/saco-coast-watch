@@ -1,6 +1,6 @@
 # ISSUE-034 S5 — Developed-Area Terrain Priority
 
-Status: completed processing; developed-area qualification is conditional where public feature masks were unavailable.
+Status: corrected-source rerun in progress; the building source is Maine ESCB/Microdot, never OSM.
 
 ## Execution evidence
 
@@ -27,7 +27,11 @@ Building interiors are excluded. No bare-earth value is interpreted as a floor, 
 
 ## Qualification boundary
 
-The runner reported the Overpass public-geometry source as unavailable. Consequently:
+## Corrected building source
+
+The building-outline source is the existing Maine ESCB/Microdot layer used by the municipal building-overlay work: `https://gis.maine.gov/mapservices/rest/services/escb/escbContributorFeature/FeatureServer/25`. OSM building geometry is prohibited and is not used by the corrected script. Corrected workflow run [52998980638](https://github.com/nycguy/saco-coast-watch/actions/runs/52998980638) is in progress; its result will supersede the conditional source-mask statement below.
+
+The earlier run’s Overpass public-geometry source was unavailable. Consequently:
 
 - native LiDAR-derived DEMs and point-density/unsupported layers were still generated and uploaded;
 - road fallback geometry may be used where the previously acquired road profile geometry is present;

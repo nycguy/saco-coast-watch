@@ -71,3 +71,14 @@ jobs:
               print('VISIBLE TEXT',page.locator('body').inner_text()[:3000])
               browser.close()
           PY
+      - run: |
+          python - <<'PY'
+          import requests
+          base='https://utility.arcgis.com/usrsvcs/servers/e06a64b153ee4cf28048e6b35159bf1f/rest/services/SacoME/SacoMEAnnotation/MapServer'
+          r=requests.get(base+'/layers',params={'f':'json'},timeout=60).json()
+          for layer in r.get('layers',[]):
+              print(layer.get('id'),layer.get('name'),layer.get('geometryType'),layer.get('capabilities'))
+              if 'building' in layer.get('name','').lower():
+                  q=requests.get(base+'/'+str(layer['id'])+'/query',params={'f':'json','where':'1=1','geometry':'-70.42,43.45,-70.36,43.50','geometryType':'esriGeometryEnvelope','inSR':4326,'returnCountOnly':'true'},timeout=60).json()
+                  print('BUILDING QUERY',q)
+          PY

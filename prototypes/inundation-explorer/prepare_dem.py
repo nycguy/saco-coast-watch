@@ -7,6 +7,7 @@ Review AOI coordinates and source coverage before using the result.
 import json
 import os
 import re
+import mgrs
 from pathlib import Path
 from urllib.parse import urljoin
 import xml.etree.ElementTree as ET
@@ -48,11 +49,17 @@ def main():
     selected=[]
     failures=0
     candidates=[]
+    converter = mgrs.MGRS()
     for key in keys:
         match = re.search(r"19T[A-Z]{2}(\\d{3})(\\d{3})\\.tif$", key, re.I)
         if not match: continue
-        x = int(match.group(1)) * 1000
-        y = (4000 + int(match.group(2))) * 1000
+        mgrs_ref = match.group(0).removesuffix(".tif")
+        try:
+            zone, hemisphere, x, y = converter.MGRSToUTM(mgrs_ref)
+        except Exception as ex:
+            print("Invalid MGRS tile:",mgrs_ref,str(ex)[:120],flush=True)
+            continue
+        if zone != 19 or hemisphere != "N": continue
         if west-pad_m <= x <= east+pad_m and south-pad_m <= y <= north+pad_m:
             candidates.append(key)
     print("Projected AOI UTM19N:",(west,south,east,north),"tile key suffix sample:",[k.rsplit("/",1)[-1] for k in keys[-12:]],flush=True)

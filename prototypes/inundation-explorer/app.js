@@ -14,9 +14,12 @@
     manifest: null,
     sourceEvidence: null,
     roadEvidence: null,
+    grid: null,
+    compactRequested: new URLSearchParams(location.search).get("compact") === "1",
     index: 0,
     map: null,
     layer: null,
+    renderer: null,
     overlays: [],
     requestId: 0,
   };
@@ -67,6 +70,11 @@
       Object.entries(road.infrastructure_evidence).filter(([, value]) => value === "not_verified").map(([key]) => key.replaceAll("_", " ")).join(", ") + " not verified.";
   }
 
+  function gridElevationM(grid, index) {
+    if (Array.isArray(grid.elevations_cm)) return grid.elevations_cm[index] / 100;
+    return grid.elevations_m[index];
+  }
+
   function clearMapLayers() {
     if (!state.map) return;
     clearScenarioLayer();
@@ -91,27 +99,51 @@
 
   function renderGrid() {
     clearScenarioLayer();
-    const grid = state.manifest && state.manifest.grid;
-    if (!grid || !Array.isArray(grid.elevations_m) || !state.map) return;
+    const grid = state.grid;
+    if (!grid || (!Array.isArray(grid.elevations_m) && !Array.isArray(grid.elevations_cm)) || !state.map) return;
     const selectedM = levelFt(state.config, state.index) * 0.3048;
     const cells = [];
     const water = grid.permanent_water_mask || [];
+    const renderer = state.renderer || L.canvas({ padding: 0 });
     for (let row = 0; row < grid.height; row += 1) {
       for (let col = 0; col < grid.width; col += 1) {
         const i = row * grid.width + col;
-        const elevation = grid.elevations_m[i];
+        const elevation = gridElevationM(grid, i);
         if (!Number.isFinite(elevation) || water[i] || elevation <= grid.nodata) continue;
         if (elevation <= selectedM) {
           cells.push(L.rectangle(cellBounds(grid, row, col), {
-            color: "#0879b8", weight: 1, fillColor: "#19a4d9", fillOpacity: 0.42,
-          }).bindPopup("Terrain: " + (elevation / 0.3048).toFixed(2) + " ft NAVD88<br>Screened depth: " +
-            ((selectedM - elevation) / 0.3048).toFixed(2) + " ft<br><small>Static screening only</small>"));
+            color: "#0879b8", weight: 0.5, fillColor: "#19a4d9", fillOpacity: 0.42,
+            renderer,
+          }));
         }
       }
     }
     state.layer = L.layerGroup(cells).addTo(state.map);
-    setNotice(String(cells.length) + " terrain cells are below " + formatLevel(levelFt(state.config, state.index)) +
-      ". Permanent mapped water is excluded; no ocean-connectivity assumption is used.");
+    setNotice(String(cells.length) + " compact terrain cells are below " + formatLevel(levelFt(state.config, state.index)) +
+      ". Permanent mapped water is excluded; no ocean-connectivity assumption is used. " +
+      "This candidate covers only the recovered OGIS overlap; the full-coverage threshold fallback remains available without ?compact=1.");
+  }
+
+  function inspectGridAt(event) {
+    const grid = state.grid;
+    if (!grid || !state.map) return;
+    const west = grid.bbox_wgs84[0];
+    const south = grid.bbox_wgs84[1];
+    const east = grid.bbox_wgs84[2];
+    const north = grid.bbox_wgs84[3];
+    const col = Math.floor((event.latlng.lng - west) / ((east - west) / grid.width));
+    const row = Math.floor((north - event.latlng.lat) / ((north - south) / grid.height));
+    if (row < 0 || col < 0 || row >= grid.height || col >= grid.width) return;
+    const index = row * grid.width + col;
+    const elevation = gridElevationM(grid, index);
+    const water = Boolean((grid.permanent_water_mask || [])[index]);
+    const popup = water
+      ? "Permanent mapped water excluded from screening.<br><small>No ocean-connectivity assumption is used.</small>"
+      : Number.isFinite(elevation) && elevation > (Number.isFinite(grid.nodata_cm) ? grid.nodata_cm / 100 : -Infinity)
+        ? "Ground elevation: " + (elevation / 0.3048).toFixed(2) + " ft NAVD88<br>Potential screened depth: " +
+          Math.max(0, levelFt(state.config, state.index) - elevation / 0.3048).toFixed(2) + " ft<br><small>8 m averaged terrain representation; static screening only.</small>"
+        : "No terrain value is available at this location.";
+    L.popup().setLatLng(event.latlng).setContent(popup).openOn(state.map);
   }
 
   async function fetchGeoJSON(source) {
@@ -127,7 +159,7 @@
   }
 
   async function renderScenarioLayer() {
-    if (!state.map || (state.manifest && state.manifest.grid)) {
+    if (!state.map || state.grid) {
       renderGrid();
       return;
     }
@@ -182,6 +214,21 @@
         setNotice("Building overlay unavailable: " + error.message, true);
       }
     }
+    if (state.compactRequested && overlays.road_profiles_acquired) {
+      try {
+        const roads = L.geoJSON(await fetchGeoJSON(overlays.road_profiles_acquired), {
+          style: { color: "#8a3d00", weight: 3 },
+          onEachFeature: (feature, layer) => layer.bindPopup(
+            (feature.properties && feature.properties.road || "Road") + " terrain profile" +
+            "<br>Range: " + Number(feature.properties.min_ft_navd88).toFixed(2) + "–" + Number(feature.properties.max_ft_navd88).toFixed(2) + " ft NAVD88" +
+            "<br><small>Bare-earth terrain evidence; not pavement or drainage survey.</small>"
+          ),
+        }).addTo(state.map);
+        state.overlays.push(roads);
+      } catch (error) {
+        setNotice("Road profile overlay unavailable: " + error.message, true);
+      }
+    }
   }
 
   function initMap() {
@@ -192,11 +239,16 @@
     }
     const bbox = state.manifest.bbox_wgs84 || state.config.study_area.bbox_wgs84;
     state.map = L.map("map", { zoomControl: true }).fitBounds([[bbox[1], bbox[0]], [bbox[3], bbox[2]]]);
+    state.renderer = L.canvas({ padding: 0 });
     const streets = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19, attribution: "© OpenStreetMap contributors",
     });
+    const aerial = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 19, attribution: "Tiles © Esri",
+    });
     streets.addTo(state.map);
-    L.control.layers({ Streets: streets }).addTo(state.map);
+    L.control.layers({ Streets: streets, Aerial: aerial }).addTo(state.map);
+    state.map.on("click", inspectGridAt);
     addOverlays().catch((error) => setNotice("Overlay data unavailable: " + error.message, true));
     renderScenarioLayer();
   }
@@ -242,10 +294,18 @@
       state.sourceEvidence = await responses[2].json();
       state.roadEvidence = await responses[3].json();
       if (levelCount(state.config) !== 97) throw new Error("Elevation configuration must contain exactly 97 scenarios.");
+      if (state.manifest.grid) state.grid = state.manifest.grid;
+      else if (state.compactRequested && state.manifest.compact_grid && state.manifest.compact_grid.url) {
+        const compactResponse = await fetch(state.manifest.compact_grid.url, { cache: "force-cache" });
+        if (!compactResponse.ok) throw new Error("Compact terrain grid returned HTTP " + compactResponse.status + ".");
+        state.grid = await compactResponse.json();
+      }
       bindControls();
       updateReadout();
       renderEvidence();
-      $("source-status").textContent = state.manifest.status === "validated_fixture" ? "Synthetic fixture" : state.manifest.status;
+      $("source-status").textContent = state.grid
+        ? "Acquired OGIS compact candidate (8 m averaged overlap); full threshold fallback remains available"
+        : state.manifest.status === "validated_fixture" ? "Synthetic fixture" : state.manifest.status;
       $("coverage").textContent = state.config.study_area.name;
       if (state.manifest.status === "unavailable") setNotice(state.manifest.limitations.join(" "), true);
       else if (Array.isArray(state.manifest.limitations)) setNotice(state.manifest.limitations.join(" "), false);

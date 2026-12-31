@@ -48,6 +48,15 @@ def build_manifest():
                 "NAVD88 DEM candidate; not independently source-qualified."
             ),
         },
+        "compact_grid": {
+            "url": "./terrain-grid.json",
+            "status": "acquired_ogis_2025_mosaic_processed_partial_overlap",
+            "resolution_m": 8,
+            "source_resolution_m": 1,
+            "coverage_bbox_wgs84": [-70.4056394, 43.469564, -70.3694543, 43.4954169],
+            "artifact_id": "18297055642",
+            "note": "Optional compact candidate built from an existing acquired OGIS artifact. The default renderer remains the full-coverage threshold fallback until the compact source covers the expanded study area and passes independent review.",
+        },
         "vertical_datum": "NAVD88",
         "units": "feet in scenario layers; source terrain units unverified",
         "bbox_wgs84": [-70.410, 43.459, -70.368, 43.495],
@@ -72,6 +81,11 @@ def build_manifest():
                 "source": "Public Saco parcel service; parcel identity and subject-property authorization remain open.",
             },
             "subject_property_id": None,
+            "road_profiles_acquired": {
+                "url": "./road-profiles-acquired.geojson",
+                "status": "acquired_dem_profiles_partial_overlap",
+                "note": "Optional bare-earth terrain profiles; not pavement or drainage survey evidence.",
+            },
         },
         "terrain_qualification": {
             "source_candidate": "Maine OGIS Elevation DEM Statewide ImageServer / USGS 3DEP-derived Maine LiDAR products",

@@ -20,6 +20,9 @@ class InundationExplorerContract(unittest.TestCase):
         self.manifest = json.loads((EXPLORER / "terrain-manifest.json").read_text())
         self.source = json.loads((EXPLORER / "source-qualification.json").read_text())
         self.roads = json.loads((EXPLORER / "road-evidence.json").read_text())
+        self.grid = json.loads((EXPLORER / "terrain-grid.json").read_text())
+        self.acquisition = json.loads((EXPLORER / "acquisition-manifest.json").read_text())
+        self.comparison = json.loads((EXPLORER / "terrain-comparison.json").read_text())
         self.fixture = json.loads((EXPLORER / "fixtures" / "terrain-manifest.json").read_text())
         self.html = (EXPLORER / "index.html").read_text()
         self.app = (EXPLORER / "app.js").read_text()
@@ -63,6 +66,19 @@ class InundationExplorerContract(unittest.TestCase):
         self.assertEqual(len(self.roads["profiles"]), 5)
         self.assertIn("source-qualification.json", self.app)
         self.assertIn("road-evidence.json", self.app)
+
+    def test_acquired_compact_candidate_and_comparison(self):
+        self.assertEqual(self.grid["status"], "acquired_ogis_2025_mosaic_processed_partial_overlap")
+        self.assertEqual(self.grid["grid_resolution_m"], 8.0)
+        self.assertEqual(self.grid["crs"], "EPSG:26919")
+        self.assertEqual(self.grid["vertical_datum"], "NAVD88")
+        self.assertEqual(self.grid["width"] * self.grid["height"], len(self.grid["elevations_cm"]))
+        self.assertEqual(len(self.grid["permanent_water_mask"]), len(self.grid["elevations_cm"]))
+        self.assertEqual(self.acquisition["acquired_files"][0]["sha256"], "ab5d1163c4bf2c3732e3bd726c229e8c571f8faf97983b7f33d9a7970e8269ca")
+        self.assertAlmostEqual(self.comparison["agreement_fraction"], 0.956558)
+        self.assertIn("?compact=1", self.html)
+        self.assertIn("L.canvas", self.app)
+        self.assertIn("8 m averaged terrain representation", self.app)
 
     def test_mobile_controls_and_error_path_exist(self):
         self.assertIn('viewport-fit=cover', self.html)

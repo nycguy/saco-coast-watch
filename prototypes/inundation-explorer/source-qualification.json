@@ -6,7 +6,8 @@
     "status": "reused_preliminary_threshold_layers",
     "artifact_branch": "inundation-review-public",
     "artifact_commit": "0a0540a2059ffc0d8661dee56d0c089f60605fe8",
-    "artifact_description": "The deployed candidate still renders the previously generated 97 threshold GeoJSON layers. They are retained as a safe fallback because a source-qualified compact terrain grid is not present in this checkout.",
+    "artifact_description": "The default candidate still renders the previously generated 97 threshold GeoJSON layers. They are retained as a safe full-coverage fallback; the acquired compact terrain candidate is opt-in because its recovered OGIS artifact covers only a partial overlap and remains independently unreviewed.",
+    "compact_candidate": "An 8 m averaged compact grid from an acquired Maine OGIS statewide 2025 mosaic artifact is now present at terrain-grid.json. It covers only the recovered artifact overlap and is opt-in with ?compact=1; the full-coverage threshold fallback remains the default.",
     "source_qualification": "The research below identifies and qualifies public source candidates; it does not retroactively change the source of the existing threshold polygons.",
     "public_map_release": "blocked_pending_independent_review_and_browser_qualification"
   },
@@ -105,8 +106,8 @@
   "renderer_evaluation": {
     "compact_grid_code_path": "prototypes/inundation-explorer/app.js::renderGrid",
     "compact_grid_test_fixture": "prototypes/inundation-explorer/fixtures/terrain-manifest.json",
-    "current_mode": "one dynamically fetched threshold layer per selected scenario",
-    "measurable_behavior": "Scenario changes do not download all 97 layers; request cancellation prevents stale responses, and overlay layers persist across threshold changes.",
+    "current_mode": "full-coverage threshold fallback by default; opt-in compact terrain-grid candidate with ?compact=1",
+    "measurable_behavior": "Scenario changes do not download all 97 layers; the compact candidate renders one aligned terrain grid with Leaflet canvas primitives, request cancellation prevents stale responses, and overlay layers persist across threshold changes.",
     "decision": "Retain the fallback threshold adapter until a source-qualified DEM grid is generated and compared. Switching to an unqualified grid would improve file count but would not preserve scientific correctness."
   },
   "release_limitations": [

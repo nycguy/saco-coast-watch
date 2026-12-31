@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "assignment": "ISSUE-034-S3",
+  "status": "ogis_dem_acquired_and_processed_noaa_usgs_blocked_by_network",
+  "study_area_requested_bbox_wgs84": [-70.41, 43.459, -70.368, 43.495],
+  "acquired_files": [
+    {
+      "source": "Maine OGIS statewide DEM ImageServer",
+      "collection": "2025 Maine seamless 1 m 3DEP mosaic",
+      "artifact_id": "18300010265 / 18297055642 family; processed artifact 18297055642",
+      "workflow_run": "52939674998",
+      "workflow_branch": "implementation/inundation-dem-pipeline",
+      "workflow_sha": "ccef3c8366cf2476cc5be080c638dfd48f6b1c52",
+      "artifact_zip_size_bytes": 15885293,
+      "artifact_zip_sha256": "d6207d8f8b6dcc2822cdb540ada04037d68b5bf088c9dad251bc738f91c6dd2b",
+      "path": "artifacts/maine-ogis-2024-18297055642/ferry-beach-statewide-1m-dem-navd88-metres.tif",
+      "size_bytes": 34673953,
+      "sha256": "ab5d1163c4bf2c3732e3bd726c229e8c571f8faf97983b7f33d9a7970e8269ca",
+      "crs": "EPSG:26919",
+      "vertical_datum": "NAVD88",
+      "resolution_m": 1,
+      "dimensions": [2878, 2824],
+      "valid_fraction": 1.0,
+      "coverage_bbox_wgs84": [-70.4055902, 43.4695736, -70.3694298, 43.4954262],
+      "status": "acquired_reused_and_validated"
+    },
+    {
+      "source": "USGS 3D Hydrography Program",
+      "collection": "Public waterbody polygons used for permanent-water raster mask",
+      "path": "artifacts/recovered-gis-005/usgs_3dhp_waterbody.geojson",
+      "size_bytes": 13996430,
+      "sha256": "0c83829131a1ea611efc4959ec5f84ebd827d6aaaece662fffef092416ae3cb9",
+      "status": "acquired_reused_and_rasterized_for_overlap"
+    }
+  ],
+  "attempted_not_acquired": [
+    {
+      "source": "NOAA NGS Topobathy Lidar Coastal Maine collection 10423",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/10423/",
+      "result": "HTTP 403 from the managed network on public S3 listing/object attempts",
+      "files_acquired": 0
+    },
+    {
+      "source": "USGS South Coastal Maine 2020 A20",
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCoastal_2020_A20/TIFF/USGS_1M_19_x38y482_ME_SouthCoastal_2020_A20.tif",
+      "result": "HTTP 403 from the managed network on the documented public S3 object",
+      "files_acquired": 0
+    },
+    {
+      "source": "Maine OGIS 2024 DEM ImageServer",
+      "url": "https://gis.maine.gov/image/rest/services/DEM/Maine_Elevation_DEM_2024/ImageServer",
+      "result": "HTTP 403 from the managed network; existing acquired statewide artifact was used instead",
+      "files_acquired": 0
+    }
+  ],
+  "retention": {
+    "raw_acquisition": "Local raw DEM and source ZIP are retained outside the Git commit under artifacts/.",
+    "published_manifest": "This manifest records sizes, checksums, source lineage and failed alternatives.",
+    "no_private_material": true
+  }
+}

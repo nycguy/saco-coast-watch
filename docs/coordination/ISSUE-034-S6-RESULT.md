@@ -101,7 +101,7 @@ Verification performed:
 - Shared Chromium rendered the explorer, accepted the 14 ft scenario control, showed the 97-scenario list, loaded 72 native 1 m tiles and opened a native terrain elevation/depth inspection popup. This is browser emulation, not physical iOS Safari testing.
 - The pre-existing unit test fixture `prototypes/inundation-explorer/terrain-grid.json` is malformed binary JSON in the recovery branch; the legacy suite cannot be used as a passing gate until that unrelated fixture is repaired. This is recorded rather than hidden.
 
-The isolated review candidate verified in the shared browser is [the Cloud HTTPS preview](https://bcc529a250688191aafe8ba180a94847--8765--preview.chatgpt.site/prototypes/inundation-explorer/). A production GitHub Pages URL is not claimed until PR #35 is reviewed/merged and the Pages deployment is observed. Production safeguards and rollback remain the branch/PR boundary.
+Shared Chromium visually verified the app on the Cloud computer's localhost route. The environment's active HTTPS portal for that same listener is [the isolated review candidate](https://bcc529a250688191aafe8ba180a94847--8765--preview.chatgpt.site/prototypes/inundation-explorer/); its route is recorded by the Cloud environment status. A production GitHub Pages URL is not claimed until PR #35 is reviewed/merged and the Pages deployment is observed. Production safeguards and rollback remain the branch/PR boundary.
 
 ## Remaining limitations and resource use
 

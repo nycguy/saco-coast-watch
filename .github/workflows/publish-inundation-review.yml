@@ -18,8 +18,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run watch 52891559573 --repo "$GITHUB_REPOSITORY" --exit-status --interval 10
-          gh run download 52891559573 --repo "$GITHUB_REPOSITORY" --name ferry-beach-dem-review --dir /tmp/review
+          gh run watch 52895066362 --repo "$GITHUB_REPOSITORY" --exit-status --interval 10
+          gh run download 52895066362 --repo "$GITHUB_REPOSITORY" --name ferry-beach-dem-review --dir /tmp/review
           python3 - <<'PY'
           from pathlib import Path
           p=Path('/tmp/review/ferry-beach-PRELIMINARY-review.html')
@@ -35,12 +35,10 @@ jobs:
           import urllib.request, urllib.parse
           sources={
               'buildings':'https://gis.maine.gov/mapservices/rest/services/escb/escbContributorFeature/FeatureServer/25',
-              'osm_buildings':'https://gis.maine.gov/mapservices/rest/services/dot/MaineDOT_OpenData/MapServer/42',
-              'fema_buildings':'https://services2.arcgis.com/FiaPA4ga0iQKduv3/ArcGIS/rest/services/USA_Structures_View/FeatureServer/0',
               'parcels':'https://services1.arcgis.com/quYj7DElPX8Xn4vi/arcgis/rest/services/Parcels_Public/FeatureServer/0'
           }
           for name,url in sources.items():
-              params={'where':'1=1','geometry':'-70.406,43.469,-70.369,43.496','geometryType':'esriGeometryEnvelope','inSR':4326,'outSR':4326,'spatialRel':'esriSpatialRelIntersects','outFields':'OBJECTID','returnGeometry':'true'}
+              params={'where':'1=1','geometry':'-70.410,43.459,-70.368,43.495','geometryType':'esriGeometryEnvelope','inSR':4326,'outSR':4326,'spatialRel':'esriSpatialRelIntersects','outFields':'OBJECTID','returnGeometry':'true'}
               def query(extra):
                   return json.loads(urllib.request.urlopen(url+'/query?'+urllib.parse.urlencode(dict(params,**extra)),timeout=90).read())
               ids=query({'returnIdsOnly':'true','f':'json'})['objectIds']
@@ -58,13 +56,24 @@ jobs:
           const buildings=L.geoJSON(null,{pane:'buildingPane',interactive:false,style:{color:'#242424',weight:2,fill:false}});
           const parcels=L.geoJSON(null,{pane:'parcelPane',interactive:false,style:{color:'#eeeeee',weight:1,fill:false}});
           L.control.layers({'Aerial':aerial,'Streets':streets},{'Buildings (Maine ESCB)':buildings,'Parcels (Saco GIS)':parcels}).addTo(map);
-          const osm=L.geoJSON(null,{pane:'buildingPane',interactive:false,style:{color:'#ffcc00',weight:2,fill:false}});
-          const fema=L.geoJSON(null,{pane:'buildingPane',interactive:false,style:{color:'#ff55cc',weight:2,fill:false}});
-          L.control.layers(null,{'OSM buildings (yellow)':osm,'FEMA buildings (magenta)':fema}).addTo(map);
-          fema.addTo(map);parcels.addTo(map);
-          for(const [name,layer] of [['buildings',buildings],['parcels',parcels],['osm_buildings',osm],['fema_buildings',fema]])fetch(name+'.geojson').then(r=>{if(!r.ok)throw Error(name);return r.json()}).then(g=>layer.addData(g)).catch(()=>{document.getElementById('notice').textContent+=' '+name+' unavailable.'});
+          buildings.addTo(map);parcels.addTo(map);
+          for(const [name,layer] of [['buildings',buildings],['parcels',parcels]])fetch(name+'.geojson').then(r=>{if(!r.ok)throw Error(name);return r.json()}).then(g=>layer.addData(g)).catch(()=>{document.getElementById('notice').textContent+=' '+name+' unavailable.'});
           """)
           assert 'buildingPane' in s
+          a=s.index("const holder=document.getElementById('buttons');")
+          b=s.index("show(14.5);",a)
+          s=s[:a]+"""const holder=document.getElementById('buttons');
+          holder.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:4px';
+          let tick=696;
+          const picker=document.createElement('select');picker.style.cssText='font:inherit;padding:8px;min-height:44px';
+          for(let i=648;i<=720;i++){const o=document.createElement('option');o.value=i;o.textContent=Math.floor(i/48)+' ft '+((i%48)/4)+' in';picker.appendChild(o)}
+          function choose(i){tick=Math.max(648,Math.min(720,i));picker.value=tick;show(tick/48)}
+          function control(label,delta){const b=document.createElement('button');b.textContent=label;b.style.minHeight='44px';b.onclick=()=>choose(tick+delta);holder.appendChild(b)}
+          control('−1″',-4);control('−¼″',-1);holder.appendChild(picker);control('+¼″',1);control('+1″',4);
+          picker.onchange=()=>choose(Number(picker.value));picker.value=tick;
+          """+s[b:]
+          s=s.replace("level.toFixed(4)+' ft'","Math.floor(level)+' ft '+((Math.round(level*48)%48)/4)+' in (loading)'")
+          s=s.replace("active=L.geoJSON(geo,","document.getElementById('level').textContent=Math.floor(level)+' ft '+((Math.round(level*48)%48)/4)+' in'; active=L.geoJSON(geo,")
           p.write_text(s)
           PY
       - name: Publish isolated public review branch

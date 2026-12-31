@@ -1,0 +1,89 @@
+name: Build hybrid inundation review
+
+on:
+  push:
+    branches: [implementation/municipal-building-overlay]
+    paths:
+      - index.html
+      - land-*.geojson
+      - scripts/build_hybrid_inundation.py
+      - scripts/patch_hybrid_app.py
+      - .github/workflows/build-hybrid-inundation.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hybrid-inundation-review
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Check out the isolated implementation branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install geospatial toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gdal-bin libgdal-dev curl bzip2
+          mkdir -p "$RUNNER_TEMP/hybrid-bin"
+          curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest \
+            | tar -xvj -C "$RUNNER_TEMP/hybrid-bin" --strip-components=1 bin/micromamba
+          export MAMBA_ROOT_PREFIX="$RUNNER_TEMP/hybrid-mamba"
+          "$RUNNER_TEMP/hybrid-bin/micromamba" create -y -p "$RUNNER_TEMP/hybrid-geo" \
+            -c conda-forge python=3.12 gdal rasterio numpy scipy pyproj shapely
+          echo "$RUNNER_TEMP/hybrid-geo/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/hybrid-geo/bin/python" -m pip install "laspy[lazrs]"
+
+      - name: Load the concurrent native DEM processor
+        run: |
+          git fetch --no-tags --depth=1 origin codex/recovery-034-inundation-compact
+          git show FETCH_HEAD:scripts/issue_034_native_dem.py > scripts/issue_034_native_dem.py
+
+      - name: Acquire and build the native 25/50 cm products
+        env:
+          AWS_EC2_METADATA_DISABLED: "true"
+        run: python scripts/issue_034_native_dem.py --work work/native-dem --output products/native-dem
+
+      - name: Build hybrid terrain and regenerate every scenario
+        run: |
+          python scripts/build_hybrid_inundation.py --app-dir . --native-dir products/native-dem --output-dir build/hybrid-inundation
+          cp build/hybrid-inundation/terrain-*.bin build/hybrid-inundation/hybrid-terrain.json .
+          python scripts/patch_hybrid_app.py --index index.html
+          python -m py_compile scripts/build_hybrid_inundation.py scripts/patch_hybrid_app.py
+          test "$(find . -maxdepth 1 -name 'land-*.geojson' | wc -l)" -eq 97
+          test -s terrain-025cm-house.bin
+          test -s terrain-050cm-east.bin
+
+      - name: Save the generated review payload
+        run: |
+          mkdir -p "$RUNNER_TEMP/review"
+          cp index.html land-*.geojson buildings-microsoft.geojson parcels.geojson \
+            terrain-*.bin hybrid-terrain.json "$RUNNER_TEMP/review/"
+
+      - name: Publish to the isolated public review branch
+        run: |
+          git fetch origin inundation-review-public
+          git switch -C inundation-review-public FETCH_HEAD
+          cp "$RUNNER_TEMP/review"/* .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html land-*.geojson buildings-microsoft.geojson parcels.geojson terrain-*.bin hybrid-terrain.json
+          git diff --cached --quiet || git commit -m "Publish hybrid 25cm 50cm inundation review"
+          git push origin HEAD:inundation-review-public
+          git rev-parse HEAD
+
+      - name: Upload build evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: hybrid-inundation-review-${{ github.run_id }}
+          path: |
+            build/hybrid-inundation/hybrid-manifest.json
+            build/hybrid-inundation/hybrid-terrain.json
+          retention-days: 14

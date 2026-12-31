@@ -74,6 +74,13 @@ jobs:
           """+s[b:]
           s=s.replace("level.toFixed(4)+' ft'","Math.floor(level)+' ft '+((Math.round(level*48)%48)/4)+' in (loading)'")
           s=s.replace("active=L.geoJSON(geo,","document.getElementById('level').textContent=Math.floor(level)+' ft '+((Math.round(level*48)%48)/4)+' in'; active=L.geoJSON(geo,")
+          import re
+          match=re.search(r'const data=(.*?); const ponding=',s)
+          assert match
+          layers={str(i):f'land-{i}.geojson' for i in range(528,721,2)}
+          s=s[:match.start(1)]+json.dumps(layers)+s[match.end(1):]
+          assert 'i=528;i<=720;i+=2' in s and 'Math.max(528,' in s
+          assert len(layers)==97
           p.write_text(s)
           PY
       - name: Publish isolated public review branch
@@ -88,3 +95,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git diff --cached --quiet || git commit -m "Publish preliminary modeled inundation review only"
           git push origin HEAD:inundation-review-public
+          git rev-parse HEAD

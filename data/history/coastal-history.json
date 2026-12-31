@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-31T02:30:25Z",
+  "generated_at": "2026-12-31T02:45:19Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "station": "8418150",
   "thresholds_ft_mllw": {
@@ -1209472,7 +1209472,7 @@
       }
     },
     {
-      "snapshot_at": "2026-12-31T02:30:25Z",
+      "snapshot_at": "2026-12-31T02:45:19Z",
       "snapshot_kind": "realtime",
       "provenance": {
         "forecast": "live_noaa_ofs_capture",
@@ -1209499,9 +1209499,9 @@
         "forecast_kind": "total-water guidance",
         "forecast_context_note": "NOAA OFS total-water guidance is not tide-only. Comparing it with the astronomical tide is context, not a validated storm-surge decomposition or local flood-depth estimate.",
         "source_errors": {
-          "observations": "upstream returned HTTP 502",
-          "forecast": "upstream returned HTTP 502",
-          "predictions": "upstream returned HTTP 502"
+          "observations": "upstream returned HTTP 400",
+          "forecast": "upstream returned HTTP 400",
+          "predictions": "upstream returned HTTP 400"
         },
         "latest_observed_ft": null,
         "latest_observed_at": null,
@@ -1209541,7 +1209541,7 @@
       },
       "hazards": {
         "schema_version": 1,
-        "generated_at": "2026-12-31T02:30:25.456630Z",
+        "generated_at": "2026-12-31T02:45:19.852622Z",
         "location": {
           "name": "Saco Bay coastal reference",
           "lat": 43.472,
@@ -1209707,8 +1209707,8 @@
                 },
                 {
                   "name": "NWS surf forecast",
-                  "status": "unavailable",
-                  "message": "The source request failed; this input is unavailable."
+                  "status": "stale",
+                  "message": "The latest reading is older than the freshness window."
                 },
                 {
                   "name": "NWS wind forecast",
@@ -1209732,13 +1209732,8 @@
             "drivers": [
               {
                 "label": "Latest offshore wave observation",
-                "value": "3.0 ft at 9.0 sec dominant period",
+                "value": "3.3 ft",
                 "source": "NDBC 44007"
-              },
-              {
-                "label": "Wave energy estimate",
-                "value": "3.7 kW/m estimate",
-                "source": "Estimated from NDBC wave height and dominant period"
               },
               {
                 "label": "Latest buoy onshore-wind component",
@@ -1209747,10 +1209742,10 @@
               }
             ],
             "wave_context": {
-              "height_ft": 3.0,
-              "dominant_period_sec": 9.0,
-              "direction_deg": 138.0,
-              "power_proxy_kw_m": 3.7
+              "height_ft": 3.3,
+              "dominant_period_sec": null,
+              "direction_deg": 136.0,
+              "power_proxy_kw_m": null
             },
             "onshore_reference": {
               "shore_normal_from_deg": 120.0,
@@ -1209827,12 +1209822,12 @@
           }
         ],
         "surf": {
-          "available": false,
+          "available": true,
           "zone": "Coastal York",
-          "max_surf_height_ft": null,
-          "rip_current_risk": null,
-          "issued_at": null,
-          "product_id": null,
+          "max_surf_height_ft": 5.0,
+          "rip_current_risk": "Moderate",
+          "issued_at": "2026-10-12T18:41:00+00:00",
+          "product_id": "69d552fe-182d-4bbd-922c-6b8509f542be",
           "source": "https://api.weather.gov/products/types/SRF/locations/GYX/latest"
         },
         "winter": {
@@ -1209861,7 +1209856,7 @@
             "message": "NWS returned hourly land forecast periods but no gust values.",
             "source": "NWS hourly land forecast",
             "source_url": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",
-            "checked_at": "2026-12-31T02:30:25.456630Z",
+            "checked_at": "2026-12-31T02:45:19.852622Z",
             "valid_until": "2027-01-03T03:00:00Z"
           }
         },
@@ -1210781,9 +1210776,7 @@
             "precip_type": "Snow"
           }
         ],
-        "errors": {
-          "nws_surf_zone": "upstream returned HTTP 500"
-        },
+        "errors": {},
         "sources": {
           "nws_point": "https://api.weather.gov/points/43.472,-70.385",
           "nws_hourly": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",
@@ -1210797,20 +1210790,20 @@
       "marine": {
         "stations": {
           "44007": {
-            "observed_at": "2026-12-31T02:00:00Z",
-            "speed_mph": 13.4,
+            "observed_at": "2026-12-31T02:10:00Z",
+            "speed_mph": 11.2,
             "gust_mph": 15.7,
-            "direction_deg": 310,
-            "wave_height_ft": 3.0,
+            "direction_deg": 300,
+            "wave_height_ft": 3.3,
             "wave_height_supported": true,
-            "dominant_period_sec": 9.0,
-            "average_period_sec": 5.6,
-            "wave_direction_deg": 138,
-            "pressure_mb": 1012.2,
-            "pressure_tendency_mb": 2.7,
-            "water_temp_f": 45.1,
-            "air_temp_f": 32.2,
-            "wave_observed_at": "2026-12-31T01:50:00Z",
+            "dominant_period_sec": null,
+            "average_period_sec": 5.9,
+            "wave_direction_deg": 136,
+            "pressure_mb": 1012.1,
+            "pressure_tendency_mb": null,
+            "water_temp_f": 45.0,
+            "air_temp_f": 32.0,
+            "wave_observed_at": "2026-12-31T02:10:00Z",
             "source": "https://www.ndbc.noaa.gov/data/realtime2/44007.txt",
             "max_24h_speed_mph": 22.4,
             "max_24h_speed_at": "2026-12-30T22:30:00Z",
@@ -1210820,7 +1210813,7 @@
             "max_24h_wave_at": "2026-12-30T02:50:00Z"
           },
           "WEXM1": {
-            "observed_at": "2026-12-31T01:45:00Z",
+            "observed_at": "2026-12-31T02:00:00Z",
             "speed_mph": 3.4,
             "gust_mph": null,
             "direction_deg": 260,
@@ -1210832,7 +1210825,7 @@
             "pressure_mb": null,
             "pressure_tendency_mb": null,
             "water_temp_f": null,
-            "air_temp_f": 28.9,
+            "air_temp_f": 28.8,
             "wave_observed_at": null,
             "source": "https://www.ndbc.noaa.gov/data/realtime2/WEXM1.txt",
             "max_24h_speed_mph": 6.9,
@@ -1211035,8 +1211028,8 @@
               },
               {
                 "name": "NWS surf forecast",
-                "status": "unavailable",
-                "message": "The source request failed; this input is unavailable."
+                "status": "stale",
+                "message": "The latest reading is older than the freshness window."
               },
               {
                 "name": "NWS wind forecast",
@@ -1211060,13 +1211053,8 @@
           "drivers": [
             {
               "label": "Latest offshore wave observation",
-              "value": "3.0 ft at 9.0 sec dominant period",
+              "value": "3.3 ft",
               "source": "NDBC 44007"
-            },
-            {
-              "label": "Wave energy estimate",
-              "value": "3.7 kW/m estimate",
-              "source": "Estimated from NDBC wave height and dominant period"
             },
             {
               "label": "Latest buoy onshore-wind component",
@@ -1211075,10 +1211063,10 @@
             }
           ],
           "wave_context": {
-            "height_ft": 3.0,
-            "dominant_period_sec": 9.0,
-            "direction_deg": 138.0,
-            "power_proxy_kw_m": 3.7
+            "height_ft": 3.3,
+            "dominant_period_sec": null,
+            "direction_deg": 136.0,
+            "power_proxy_kw_m": null
           },
           "onshore_reference": {
             "shore_normal_from_deg": 120.0,
@@ -1217200,7 +1217188,7 @@
     }
   ],
   "source_health": {
-    "checked_at": "2026-12-31T02:30:25Z",
+    "checked_at": "2026-12-31T02:45:19Z",
     "feeds": [
       {
         "name": "Local news search",

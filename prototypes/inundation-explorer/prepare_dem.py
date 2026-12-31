@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Acquire relevant USGS 2022 South Central Maine 1m DEM tiles from public S3.
+
+This is a bounded acquisition step, NOT a published flood model.
+Review AOI coordinates and source coverage before using the result.
+"""
+import json
+import os
+from pathlib import Path
+from urllib.parse import urljoin
+import xml.etree.ElementTree as ET
+import requests
+import rasterio
+from rasterio.windows import from_bounds, transform as window_transform
+from rasterio.merge import merge
+from rasterio.warp import transform_bounds
+
+BUCKET = "https://prd-tnm.s3.amazonaws.com/"
+PREFIX = "StagedProducts/Elevation/OPR/Projects/ME_SouthCentral_B22/ME_SouthCentral_1_B22/TIFF/"
+# Preliminary Ferry Beach AOI; verify study boundary and shoreline seed separately.
+BBOX = (-70.405, 43.470, -70.370, 43.495)
+OUT = Path("prototypes/inundation-explorer/output")
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    s = requests.Session()
+    keys = []
+    token = None
+    while True:
+        params = {"list-type":"2","prefix":PREFIX,"max-keys":"1000"}
+        if token: params["continuation-token"] = token
+        resp = s.get(BUCKET, params=params, timeout=45)
+        resp.raise_for_status()
+        root = ET.fromstring(resp.content)
+        ns = {"s":"http://s3.amazonaws.com/doc/2006-03-01/"}
+        keys.extend(n.text for n in root.findall(".//s:Contents/s:Key", ns) if n.text and n.text.lower().endswith((".tif",".tiff")))
+        token_el = root.find("s:NextContinuationToken", ns)
+        token = token_el.text if token_el is not None else None
+        if not token: break
+    if not keys: raise RuntimeError("No GeoTIFF tiles returned; inspect USGS source endpoint")
+    print("Candidate tiles:",len(keys))
+    selected=[]
+    for key in keys:
+        # GDAL /vsicurl streams only raster headers and needed blocks.
+        url = urljoin(BUCKET, key)
+        try:
+            with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR"):
+                with rasterio.open("/vsicurl/"+url) as src:
+                    bounds = transform_bounds("EPSG:4326", src.crs, *BBOX)
+                    b=src.bounds
+                    if b.right > bounds[0] and b.left < bounds[2] and b.top > bounds[1] and b.bottom < bounds[3]:
+                        selected.append(url)
+        except Exception as ex:
+            print("Tile header inaccessible:",key,str(ex)[:100])
+    if not selected: raise RuntimeError("No DEM tiles intersect AOI. Check coverage, AWS endpoint, and coordinates.")
+    print("Selected tiles:",len(selected))
+    datasets=[]
+    try:
+        for url in selected: datasets.append(rasterio.open("/vsicurl/"+url))
+        crs=datasets[0].crs
+        if any(ds.crs != crs for ds in datasets): raise RuntimeError("Mixed horizontal CRS")
+        bounds=transform_bounds("EPSG:4326",crs,*BBOX)
+        mosaic,affine=merge(datasets,bounds=bounds)
+        profile=datasets[0].profile.copy()
+        profile.update(driver="GTiff",height=mosaic.shape[1],width=mosaic.shape[2],transform=affine,count=1,compress="deflate")
+        dest=OUT/"ferry-beach-2022-dem-navd88-metres.tif"
+        with rasterio.open(dest,"w",**profile) as dst:dst.write(mosaic)
+        (OUT/"provenance.json").write_text(json.dumps({"source":"USGS ME_SouthCentral_1_B22 TIFF","urls":selected,"bbox_wgs84":BBOX,"vertical_units":"metres","vertical_datum":"NAVD88 GEOID18 (per source metadata)","status":"unreviewed acquisition"},indent=2))
+        print("Saved:",dest)
+    finally:
+        for ds in datasets: ds.close()
+
+if __name__=="__main__": main()

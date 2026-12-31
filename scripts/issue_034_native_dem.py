@@ -105,6 +105,22 @@ def intersects(header: dict, bounds: tuple[float, float, float, float]) -> bool:
     )
 
 
+def tile_key_intersects(key: str, bounds: tuple[float, float, float, float], tile_m: float = 500.0) -> bool:
+    """Use the NOAA 10423 UTM tile name as a cheap spatial index.
+
+    The collection names tiles like ``..._642500e_5002000n.copc.laz``.
+    The filename coordinates are the lower-left origin of 500 m tiles in
+    UTM 19N, so this filter avoids a header request for every Maine tile.
+    Header bounds remain the authoritative selection check below.
+    """
+    match = re.search(r"_(\d+)e_(\d+)n(?:\.|$)", key, re.I)
+    if not match:
+        return False
+    x, y = (float(value) for value in match.groups())
+    return not (x + tile_m < bounds[0] or x > bounds[2]
+                or y + tile_m < bounds[1] or y > bounds[3])
+
+
 def acquire(out: Path) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     listing = s3_json(None)
@@ -119,9 +135,14 @@ def acquire(out: Path) -> dict:
     ymax = max(y for _, y in corners) + BUFFER_M
     bounds = (xmin, ymin, xmax, ymax)
 
+    spatial_keys = [key for key in keys if tile_key_intersects(key, bounds)]
+    if not spatial_keys:
+        raise RuntimeError(
+            f"NOAA 10423 filename spatial index found no tiles for buffered AOI; listed {len(keys)} objects"
+        )
     candidates = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=16) as pool:
-        futures = {pool.submit(read_range, key): key for key in keys}
+        futures = {pool.submit(read_range, key): key for key in spatial_keys}
         for future in concurrent.futures.as_completed(futures):
             key = futures[future]
             try:
@@ -149,7 +170,10 @@ def acquire(out: Path) -> dict:
         }
         (out / "acquisition-diagnostics.json").write_text(json.dumps(diagnostic, indent=2) + "\n")
         print(json.dumps({"acquisition_diagnostics": diagnostic}, indent=2), flush=True)
-        raise RuntimeError(f"No 10423 LAS/LAZ header intersects buffered AOI; listed {len(keys)} objects; diagnostics written")
+        raise RuntimeError(
+            f"No 10423 LAS/LAZ header intersects buffered AOI; listed {len(keys)} objects, "
+            f"filename-prefiltered {len(spatial_keys)}; diagnostics written"
+        )
 
     files = []
     downloaded_bytes = 0

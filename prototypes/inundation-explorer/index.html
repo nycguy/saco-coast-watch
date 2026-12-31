@@ -1,1 +1,64 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ferry Beach Inundation Explorer (prototype)</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>html,body{margin:0;height:100%;font:15px system-ui}header{padding:12px 16px;background:#17324c;color:white}#map{height:calc(100dvh - 235px);min-height:300px}section{padding:12px 16px}button,input{font:inherit;padding:7px;margin:3px}#warning{background:#fff0ce;padding:9px}small{color:#555}</style><meta name="description" content="Ferry Beach static-water inundation explorer prototype; LiDAR flood extents pending validation."></head><body><header><b>Ferry Beach Inundation Explorer</b><div>19 Island View Avenue, Saco, Maine</div></header><section><label>Water level, ft NAVD88 <input id="e" type="number" step="0.0208333333" value="14.5"></label><button id="down">− ¼ in</button><button id="up">+ ¼ in</button><div><button data-e="13.5">13.5</button><button data-e="14">14</button><button data-e="14.5">14.5</button><button data-e="15">15</button></div><div id="warning"><b>Terrain not yet loaded.</b> This is a basemap and control prototype, not a calculated flood extent.</div></section><div id="map"></div><section><small>Static connected inundation requires verified 2022 South Central Maine 1m LiDAR DEM (NAVD88), a known-water seed, and connected-component processing. No flood polygons are displayed without those inputs. Map © OpenStreetMap contributors.</small></section><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>const map=L.map('map').setView([43.48,-70.389],15);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);L.marker([43.48,-70.389]).addTo(map).bindPopup('Ferry Beach study area (approximate center; address not geocoded)');const e=document.querySelector('#e'), warning=document.querySelector('#warning');let floodLayer=null,manifest=null;const fmt=v=>Number(v).toFixed(5);function step(n){e.value=fmt((Math.round(Number(e.value)*48)+n)/48);renderFlood()}document.querySelector('#down').onclick=()=>step(-1);document.querySelector('#up').onclick=()=>step(1);document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{e.value=b.dataset.e;renderFlood()});e.addEventListener('change',renderFlood);async function renderFlood(){if(floodLayer){map.removeLayer(floodLayer);floodLayer=null}if(!manifest)return;const level=Math.round(Number(e.value)*48)/48;const key=level.toFixed(5);const item=manifest.levels&&manifest.levels[key];if(!item){warning.textContent='No validated inundation layer is available for '+level.toFixed(3)+' ft NAVD88.';return}try{const response=await fetch(item.file,{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);const data=await response.json();if(Math.round(Number(e.value)*48)/48!==level)return;floodLayer=L.geoJSON(data,{style:{color:'#0879b8',weight:1,fillColor:'#19a4d9',fillOpacity:0.45}}).addTo(map);warning.textContent='Static connected inundation at '+level.toFixed(3)+' ft NAVD88. Not a forecast. '+(manifest.source||'');}catch(err){warning.textContent='Flood layer unavailable: '+err.message}}(async()=>{try{const r=await fetch('./flood-manifest.json',{cache:'no-store'});if(!r.ok)throw Error('manifest not published');const m=await r.json();if(m.status!=='validated'||!m.levels)throw Error('terrain validation incomplete');manifest=m;renderFlood()}catch(err){warning.textContent='Terrain not yet loaded. Validated LiDAR inundation polygons are not published.'}})();</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="SacoCast static elevation screening explorer for Ferry Beach and Camp Ellis.">
+  <title>SacoCast Inundation Explorer</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+</head>
+<body>
+  <header>
+    <h1>SacoCast Inundation Explorer</h1>
+    <p>Ferry Beach and Camp Ellis · static elevation screening</p>
+  </header>
+  <main>
+    <section class="panel controls" aria-labelledby="controls-heading">
+      <p class="eyebrow">Scenario controls</p>
+      <h2 id="controls-heading">Select a water surface</h2>
+      <div class="scenario-readout">
+        <strong id="level">Loading…</strong>
+        <span id="level-detail">97 half-inch scenarios</span>
+      </div>
+      <label for="scenario">Elevation scenario</label>
+      <input id="scenario" type="range" min="0" step="1" value="0" aria-label="Elevation scenario">
+      <label for="scenario-select">Scenario list</label>
+      <select id="scenario-select" aria-label="Choose elevation scenario"></select>
+      <div class="button-row">
+        <button id="previous" type="button">− ½ inch</button>
+        <button id="next" type="button">+ ½ inch</button>
+      </div>
+      <div class="button-row quick" aria-label="Common elevations">
+        <button type="button" data-level-ft="11">11 ft</button>
+        <button type="button" data-level-ft="12">12 ft</button>
+        <button type="button" data-level-ft="13">13 ft</button>
+        <button type="button" data-level-ft="14">14 ft</button>
+        <button type="button" data-level-ft="15">15 ft</button>
+      </div>
+      <div id="notice" class="notice" role="status" aria-live="polite">Loading terrain manifest…</div>
+      <p class="eyebrow">Coverage</p>
+      <p id="coverage">Ferry Beach and Camp Ellis</p>
+      <p class="eyebrow">Terrain source status</p>
+      <p id="source-status">Not loaded</p>
+      <ul class="meta">
+        <li>Vertical datum: NAVD88</li>
+        <li>Permanent mapped water excluded</li>
+        <li>Road, gutter, catch-basin and driveway elevations are not inferred</li>
+      </ul>
+    </section>
+    <section class="panel map-panel" aria-label="Inundation screening map">
+      <div id="map"></div>
+      <div class="map-help">
+        <div class="legend"><span><i style="background:#19a4d9"></i>terrain below selected surface</span><span><i style="border:2px solid #d36b00"></i>subject parcel</span></div>
+        Static screening only. A selected surface minus terrain is a modeled depth proxy, not an observed or forecast flood depth.
+      </div>
+    </section>
+  </main>
+  <footer>
+    <strong>Not a flood forecast.</strong> Do not use this screen for emergency decisions, evacuation, road closure, insurance, or property-safety determinations. Confirm conditions with NWS Gray, NOAA, and local officials.
+  </footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./app.js"></script>
+</body>
+</html>

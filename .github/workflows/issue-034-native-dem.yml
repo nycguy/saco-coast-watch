@@ -10,6 +10,11 @@ on:
         type: choice
         options:
           - "NOAA 10423"
+      source_ref:
+        description: "Branch or commit to acquire and process"
+        required: true
+        default: "codex/recovery-034-inundation-compact"
+        type: string
       retention_days:
         description: "Minimum artifact retention for this review run"
         required: true
@@ -33,6 +38,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
+          ref: ${{ inputs.source_ref }}
 
       - name: Install geospatial toolchain
         run: |

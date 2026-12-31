@@ -7,12 +7,11 @@ Baseline: public inundation review branch `inundation-review-public` at commit
 
 ## Selected display source
 
-The map now uses the public Microsoft Global ML Building Footprints snapshot as
-the primary display. It is rendered with a translucent gold fill and dark
-outline in a dedicated pane above parcels and inundation polygons. Maine ESCB
-footprints remain available as an off-by-default legacy fallback while the
-candidate is reviewed. This makes buildings visible on both the Esri aerial and
-street basemap while keeping parcel boundaries dashed and visually lighter.
+The map now uses only the public Microsoft Global ML Building Footprints
+snapshot for building display. It is rendered with a translucent gold fill and
+dark outline in a dedicated pane above parcels and inundation polygons. This
+makes buildings visible on both the Esri aerial and street basemap while
+keeping parcel boundaries dashed and visually lighter.
 
 The Microsoft subset was clipped to the review extent
 (`-70.410,43.459,-70.368,43.495`) from the public United States quadkey tile
@@ -20,11 +19,9 @@ The Microsoft subset was clipped to the review extent
 `buildings-microsoft.geojson`, so normal map use does not depend on a large
 remote query or a forthcoming DEM.
 
-The Saco AxisGIS image export is probed once at startup. A blank, blocked, or
-failed export cannot affect the map; the status message explains that
-Microsoft is active. If a future public export contains visible pixels, the
-image is added as an optional municipal overlay while Microsoft remains the
-primary display and ESCB remains available as the legacy fallback.
+The Saco AxisGIS image export was tested during research but is not loaded by
+the application. Microsoft is the sole building display source in this
+preliminary version.
 
 ## AxisGIS / ArcGIS inspection
 
@@ -148,8 +145,9 @@ independently established.
   available. No public building polygon endpoint was verified there.
 
 Vector acquisition is consequently unresolved and does not block this display
-upgrade. The implementation uses only the already-public ESCB and parcel
-downloads plus a guarded public AxisGIS image probe.
+upgrade. The implementation uses the public Microsoft building snapshot and
+parcel download only. ESCB and OSM remain documented as comparison sources but
+are not bundled or loaded by the application.
 
 ## Served-browser evidence
 
@@ -157,16 +155,12 @@ downloads plus a guarded public AxisGIS image probe.
 - Mobile screenshot: `municipal-building-overlay-mobile.jpg`.
 - Published review screenshot: `municipal-building-overlay-published.jpg`.
 - Local served test: `http://localhost:8765/index.html`.
-- Browser observed the AxisGIS blank-export status and active Microsoft
-  primary layer.
-- Browser observed separate layer-control toggles for Microsoft buildings,
-  legacy ESCB buildings and parcels; the Microsoft layer loaded 1,351
-  footprints and the parcel geometry count remained 1,282.
+- Browser observed the Microsoft layer loaded 1,351 footprints and the parcel
+  geometry count remained 1,282.
+- Microsoft was the only building layer exposed by the application; parcels
+  were available in the layer control but off by default.
 - OSM was investigated as a comparison source but has been removed from the
   application and is no longer bundled or loaded by the map.
-- Browser observed the optional `Buildings (OpenStreetMap; incomplete)` toggle;
-  enabling it loaded 104 orange OSM building polygons without displacing the
-  1,255 active ESCB footprints. OSM stayed off by default in the served map.
 - Water elevation controls updated the active inundation geometry without
   removing the building or parcel controls.
 - Headless Chromium at 390 x 844 CSS pixels reported no horizontal overflow;

@@ -18,7 +18,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download 52885673043 --repo "$GITHUB_REPOSITORY" --name ferry-beach-dem-review --dir /tmp/review
+          gh run download 52888657641 --repo "$GITHUB_REPOSITORY" --name ferry-beach-dem-review --dir /tmp/review
           python3 - <<'PY'
           from pathlib import Path
           p=Path('/tmp/review/ferry-beach-PRELIMINARY-review.html')
@@ -30,10 +30,11 @@ jobs:
           PY
       - name: Publish isolated public review branch
         run: |
-          git switch --orphan inundation-review-public
+          git fetch origin inundation-review-public
+          git switch -C inundation-review-public FETCH_HEAD
           cp /tmp/review/ferry-beach-PRELIMINARY-review.html index.html
           git add index.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Publish preliminary modeled inundation review only"
+          git diff --cached --quiet || git commit -m "Publish preliminary modeled inundation review only"
           git push origin HEAD:inundation-review-public

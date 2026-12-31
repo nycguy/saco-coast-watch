@@ -134,7 +134,21 @@ def acquire(out: Path) -> dict:
                 candidates.append({"key": key, "header": header})
     selected = [x for x in candidates if x.get("header")]
     if not selected:
-        raise RuntimeError(f"No 10423 LAS/LAZ header intersects buffered AOI; listed {len(keys)} objects")
+        headers = [x for x in candidates if x.get("header")]
+        diagnostic = {
+            "schema_version": 1, "listed_laz_objects": len(keys),
+            "header_parse_successes": len(headers), "header_parse_failures": len(candidates) - len(headers),
+            "buffered_aoi_utm19n": list(bounds),
+            "sample_headers": headers[:25], "sample_keys": keys[:25],
+            "header_extent_summary": {
+                field: {"min": min((x["header"][field] for x in headers), default=None),
+                        "max": max((x["header"][field] for x in headers), default=None)}
+                for field in ("min_x", "max_x", "min_y", "max_y", "min_z", "max_z")
+            },
+            "next_action": "Inspect actual LAS header CRS/extent and collection tile naming before selecting or downloading tiles.",
+        }
+        (out / "acquisition-diagnostics.json").write_text(json.dumps(diagnostic, indent=2) + "\n")
+        raise RuntimeError(f"No 10423 LAS/LAZ header intersects buffered AOI; listed {len(keys)} objects; diagnostics written")
 
     files = []
     downloaded_bytes = 0

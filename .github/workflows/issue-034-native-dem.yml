@@ -67,6 +67,10 @@ jobs:
           mkdir -p products/native-dem
           python scripts/issue_034_native_dem.py --work work/native-dem --output products/native-dem
 
+      - name: Calculate developed-area terrain QA and finer-resolution screening
+        run: |
+          python scripts/issue_034_developed_qa.py --work work/native-dem --output products/native-dem
+
       - name: Generate compact scientific QA and checksums
         run: |
           python - <<'PY'

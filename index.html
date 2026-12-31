@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ferry Beach and Camp Ellis preliminary inundation review — improved buildings</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<style>html,body{margin:0;height:100%;font:15px system-ui,sans-serif;color:#17212b}header{background:#18354c;color:white;padding:12px}#map{height:calc(100dvh - 190px);min-height:280px}section{padding:10px}button,select{padding:9px;margin:3px;font:inherit}button[aria-pressed=true]{background:#18354c;color:white}.current-label{font-size:14px;color:#46515b}.current-level{display:inline-block;margin-left:8px;padding:4px 10px;border-radius:7px;background:#18354c;color:white;font-size:24px;font-weight:700;letter-spacing:.02em}.elevation-picker{font-size:14px!important;color:#46515b;background:#f3f5f7}#buttons button{min-height:38px;font-size:13px;color:#46515b;background:#f3f5f7;border:1px solid #c7cdd2}.play-control{font-weight:700;color:#18354c!important;background:#e3edf5!important;border-color:#8ea9bb!important}@media(max-width:600px){header{font-size:14px;padding:10px}section{padding:7px}#map{height:calc(100dvh - 204px);min-height:250px}.leaflet-control-layers{max-width:220px;font-size:12px}button,select{min-height:42px}.current-level{font-size:22px}}</style></head><body>
+<style>html,body{margin:0;height:100%;font:15px system-ui,sans-serif;color:#17212b}header{background:#18354c;color:white;padding:12px}#map{height:calc(100dvh - 190px);min-height:280px}section{padding:10px}button,select{padding:9px;margin:3px;font:inherit}button[aria-pressed=true]{background:#18354c;color:white}.current-label{font-size:14px;color:#46515b}.current-level{display:inline-block;margin-left:8px;padding:4px 10px;border-radius:7px;background:#18354c;color:white;font-size:24px;font-weight:700;letter-spacing:.02em}.elevation-picker{font-size:14px!important;color:#46515b;background:#f3f5f7}#buttons button{min-height:38px;font-size:13px;color:#46515b;background:#f3f5f7;border:1px solid #c7cdd2}.depth-tool[aria-pressed=true]{background:#18354c!important;color:white!important;border-color:#18354c!important}.depth-mode{cursor:crosshair}.play-control{font-weight:700;color:#18354c!important;background:#e3edf5!important;border-color:#8ea9bb!important}@media(max-width:600px){header{font-size:14px;padding:10px}section{padding:7px}#map{height:calc(100dvh - 204px);min-height:250px}.leaflet-control-layers{max-width:220px;font-size:12px}button,select{min-height:42px}.current-level{font-size:22px}}</style></head><body>
 <header><strong>Ferry Beach and Camp Ellis: preliminary inundation review</strong><div>Not validated, not a flood forecast, public preliminary review only</div></header>
 <section><div><span class="current-label">Current water elevation</span><span id="level" class="current-level"></span></div><div id="buttons"></div>
 </section>
@@ -30,19 +30,23 @@ const firstTick=608, maxTick=720, stepTick=2;
 let active, isolated, selected=firstTick/48, requestId=0;
 const raw=atob(terrain.data), bytes=new Uint8Array(raw.length);
 for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
-let elevations;
+let elevations, depthProbeEnabled=false, depthTool;
 new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer().then(buffer=>{elevations=new DataView(buffer)}).catch(()=>{sourceStatus.textContent+=' Elevation inspection unavailable on this browser.'});
 proj4.defs('EPSG:26919','+proj=utm +zone=19 +datum=NAD83 +units=m +no_defs');
 map.on('click',e=>{
- if(!elevations)return;
+ if(!elevations){if(depthProbeEnabled)L.popup().setLatLng(e.latlng).setContent('Terrain data is still loading.').openOn(map);return}
  const [x,y]=proj4('EPSG:4326',terrain.crs,[e.latlng.lng,e.latlng.lat]);
  const [l,b,r,t]=terrain.bounds;
  const col=Math.floor((x-l)/(r-l)*terrain.width), row=Math.floor((t-y)/(t-b)*terrain.height);
  if(col<0||row<0||col>=terrain.width||row>=terrain.height)return;
  const cm=elevations.getInt16(2*(row*terrain.width+col),true);
- if(cm===-32768)return;
+ if(cm===-32768){if(depthProbeEnabled)L.popup().setLatLng(e.latlng).setContent('No terrain data is available at this location.').openOn(map);return}
  const ft=cm/100/0.3048;
- L.popup().setLatLng(e.latlng).setContent('DEM elevation: '+ft.toFixed(2)+' ft (datum provisional)<br>Selected surface minus terrain: '+((selected-ft)*12).toFixed(1)+' in (not predicted depth)').openOn(map);
+ const depthFt=selected-ft;
+ const depthText=depthFt>0?'Screening water depth: '+depthFt.toFixed(2)+' ft ('+(depthFt*12).toFixed(1)+' in)':'No screening inundation at this location';
+ const detail=depthFt>0?'':'<br>Terrain is '+Math.abs(depthFt).toFixed(2)+' ft above the selected surface';
+ const content=depthProbeEnabled?'Selected water elevation: '+formatElevation(selected)+' NAVD88<br>DEM elevation: '+ft.toFixed(2)+' ft (datum provisional)<br><strong>'+depthText+'</strong>'+detail+'<br><small>Static terrain comparison, not predicted flood depth.</small>':'DEM elevation: '+ft.toFixed(2)+' ft (datum provisional)<br>Selected surface minus terrain: '+(depthFt*12).toFixed(1)+' in (not predicted depth)';
+ L.popup().setLatLng(e.latlng).setContent(content).openOn(map);
 });
 async function show(level){
  selected=level;
@@ -59,6 +63,7 @@ async function show(level){
 }
 const holder=document.getElementById('buttons');
 holder.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:4px';
+depthTool=document.createElement('button');depthTool.className='depth-tool';depthTool.textContent='Measure depth';depthTool.setAttribute('aria-pressed','false');depthTool.setAttribute('aria-label','Toggle water depth measurement tool');depthTool.onclick=()=>{depthProbeEnabled=!depthProbeEnabled;depthTool.setAttribute('aria-pressed',String(depthProbeEnabled));depthTool.textContent=depthProbeEnabled?'Depth tool on':'Measure depth';map.getContainer().classList.toggle('depth-mode',depthProbeEnabled)};holder.appendChild(depthTool);
 let tick=firstTick;
 const picker=document.createElement('select');picker.className='elevation-picker';
 function formatElevation(level){const quarterInches=Math.round(level*48), feet=Math.floor(quarterInches/48), inches=(quarterInches%48)/4;return feet+'′ '+(Number.isInteger(inches)?inches:Math.floor(inches)+'½')+'″'}

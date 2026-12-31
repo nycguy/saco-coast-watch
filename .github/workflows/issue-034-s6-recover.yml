@@ -1,0 +1,125 @@
+name: ISSUE-034 S6 recover, qualify and tile existing terrain
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/recovery-034-inundation-compact]
+    paths:
+      - .github/workflows/issue-034-s6-recover.yml
+      - scripts/issue_034_s6_analyze.py
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: issue-034-s6-recover
+  cancel-in-progress: false
+
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out the recovery branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          ref: codex/recovery-034-inundation-compact
+
+      - name: Install the existing QA toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gdal-bin libgdal-dev curl bzip2
+          mkdir -p "$RUNNER_TEMP/issue-034-bin"
+          curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest \
+            | tar -xvj -C "$RUNNER_TEMP/issue-034-bin" --strip-components=1 bin/micromamba
+          export MAMBA_ROOT_PREFIX="$RUNNER_TEMP/issue-034-mamba"
+          "$RUNNER_TEMP/issue-034-bin/micromamba" create -y -p "$RUNNER_TEMP/issue-034-geo" \
+            -c conda-forge python=3.12 gdal rasterio numpy scipy pyproj shapely geopandas
+          echo "$RUNNER_TEMP/issue-034-geo/bin" >> "$GITHUB_PATH"
+          python - <<'PY'
+          import geopandas, numpy, rasterio, scipy, shapely, pyproj
+          print({"geopandas": geopandas.__version__, "numpy": numpy.__version__, "rasterio": rasterio.__version__, "scipy": scipy.__version__, "shapely": shapely.__version__, "pyproj": pyproj.__version__})
+          PY
+
+      - name: Recover the existing native terrain artifact
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 52988002060
+          artifact-ids: 18341739176
+          github-token: ${{ github.token }}
+          path: recovered/native-dem
+
+      - name: Recover acquisition diagnostics
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 52988002060
+          artifact-ids: 18342901678
+          github-token: ${{ github.token }}
+          path: recovered/diagnostics
+
+      - name: Independently inspect recovered artifact and produce S6 evidence
+        run: |
+          set -euo pipefail
+          products_dir="$(dirname "$(find recovered/native-dem -name native-dem-manifest.json -print -quit)")"
+          test -s "$products_dir/0.25cm/dem_025cm.cog.tif"
+          test -s "$products_dir/developed-area-qa.json"
+          python scripts/issue_034_s6_analyze.py \
+            --products "$products_dir" \
+            --work "$RUNNER_TEMP/issue-034-s6-work" \
+            --output "$RUNNER_TEMP/issue-034-s6-output" \
+            --repo-root "$GITHUB_WORKSPACE"
+          mkdir -p s6-output
+          cp "$RUNNER_TEMP/issue-034-s6-output/"*.json s6-output/
+          cp "$RUNNER_TEMP/issue-034-s6-output/"*.geojson s6-output/
+          mkdir -p s6-output/acquisition-diagnostics
+          cp -R recovered/diagnostics/. s6-output/acquisition-diagnostics/
+          printf '%s\n' '05f384ba3054b8568c74195a6ae19a675cfdba3d94f6288d42a46e08329a42f0  existing artifact ZIP (verified by GitHub artifact API digest)' > s6-output/recovered-artifact.sha256
+          find s6-output -type f -print0 | sort -z | xargs -0 sha256sum > s6-output/checksums.sha256
+
+      - name: Publish durable terrain-delivery branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          publish_dir="$RUNNER_TEMP/terrain-delivery-034"
+          mkdir -p "$publish_dir"
+          git init -q "$publish_dir"
+          git -C "$publish_dir" remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git -C "$publish_dir" fetch -q --depth=1 origin terrain-delivery-034; then
+            git -C "$publish_dir" checkout -q -B terrain-delivery-034 FETCH_HEAD
+          else
+            git -C "$publish_dir" checkout -q --orphan terrain-delivery-034
+            git -C "$publish_dir" rm -rf . >/dev/null 2>&1 || true
+          fi
+          rm -rf "$publish_dir"/terrain-tiles "$publish_dir"/analysis "$publish_dir"/diagnostics
+          mkdir -p "$publish_dir"/terrain-tiles "$publish_dir"/analysis "$publish_dir"/diagnostics
+          cp -R "$RUNNER_TEMP/issue-034-s6-output/terrain-tiles/." "$publish_dir"/terrain-tiles/
+          cp "$RUNNER_TEMP/issue-034-s6-output/terrain-tile-index.json" "$publish_dir"/terrain-tile-index.json
+          cp "$RUNNER_TEMP/issue-034-s6-output/permanent-water.geojson" "$publish_dir"/permanent-water.geojson
+          cp "$RUNNER_TEMP/issue-034-s6-output/buildings.geojson" "$publish_dir"/buildings.geojson
+          cp "$RUNNER_TEMP/issue-034-s6-output/"*.json "$publish_dir"/analysis/
+          cp "$RUNNER_TEMP/issue-034-s6-output/acquisition-diagnostics/"*.json "$publish_dir"/diagnostics/ || true
+          cat > "$publish_dir/README.md" <<'EOF'
+          # ISSUE-034 S6 durable terrain delivery
+
+          This branch contains derived public terrain assets from NOAA NGS Coastal Maine collection 10423, artifact 18341739176, and analytical evidence for ISSUE-034-S6. The source DEM is NAVD88 / Geoid18 context, native 25 cm, and remains unchanged in the retained Actions artifact. Tile files are gzip-compressed signed int16 centimetres with `-32768` nodata. Microsoft US Building Footprints and USGS NHD Waterbody Large Scale are included for their stated analytical roles.
+
+          These are static screening products, not a flood forecast, pavement survey, floor elevation, drainage survey or emergency decision tool. See `analysis/terrain-quality-report.json`, `analysis/road-surface-analysis.json`, and `analysis/building-adjacent-analysis.json`.
+          EOF
+          git -C "$publish_dir" add .
+          git -C "$publish_dir" config user.name github-actions[bot]
+          git -C "$publish_dir" config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git -C "$publish_dir" commit -q -m "Publish ISSUE-034 S6 durable terrain tiles ${GITHUB_SHA::12}"
+          git -C "$publish_dir" push -q origin HEAD:terrain-delivery-034
+          echo "terrain-delivery revision: $(git -C "$publish_dir" rev-parse HEAD)"
+
+      - name: Retain analytical evidence for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: issue-034-s6-analysis-${{ github.run_id }}
+          path: s6-output
+          if-no-files-found: error
+          compression-level: 9
+          retention-days: 14

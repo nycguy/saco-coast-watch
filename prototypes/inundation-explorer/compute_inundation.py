@@ -37,6 +37,9 @@ def main():
             raise SystemExit("Seed cell is above selected water level or nodata; no polygon fabricated")
         components, _ = label(wet, structure=np.array([[0,1,0],[1,1,1],[0,1,0]], dtype=np.uint8))
         connected = components == components[row, col]
+        seed_elevation_m = float(z.data[row, col])
+        connected_fraction = float(connected.sum() / valid.sum())
+        touches_boundary = bool(connected[0,:].any() or connected[-1,:].any() or connected[:,0].any() or connected[:,-1].any())
         features = []
         for geom, value in shapes(connected.astype("uint8"), mask=connected, transform=ds.transform):
             if value == 1:
@@ -44,11 +47,11 @@ def main():
                 geom = transform_geom(ds.crs, "EPSG:4326", geom)
                 if len(features) >= a.max_features: raise SystemExit("Too many polygon features; check connectivity and extent")
                 features.append({"type":"Feature","geometry":geom,"properties":{"level_ft_navd88":a.level_ft,"model":"static-connected-4-neighbor"}})
-        out = {"type":"FeatureCollection","features":features,"metadata":{"source_dem":str(a.dem),"vertical_datum":"NAVD88","dem_vertical_units":"metres","level_ft_navd88":a.level_ft,"seed_lon":a.seed_lon,"seed_lat":a.seed_lat,"wet_cell_count":int(connected.sum()),"limitations":"Static connectivity only. No wave runup, hydraulic barriers, culverts, or dynamic flow."}}
+        out = {"type":"FeatureCollection","features":features,"metadata":{"source_dem":str(a.dem),"vertical_datum":"NAVD88","dem_vertical_units":"metres","level_ft_navd88":a.level_ft,"seed_lon":a.seed_lon,"seed_lat":a.seed_lat,"wet_cell_count":int(connected.sum()),"valid_cell_count":int(valid.sum()),"connected_fraction":connected_fraction,"seed_elevation_m":seed_elevation_m,"touches_dem_boundary":touches_boundary,"seed_status":"provisional_unverified","limitations":"Static connectivity only. No wave runup, hydraulic barriers, culverts, or dynamic flow."}}
         if not features: raise SystemExit("No connected inundation polygons generated")
         Path(a.output).parent.mkdir(parents=True, exist_ok=True)
         Path(a.output).write_text(json.dumps(out))
-        print(f"Wrote {len(features)} polygon(s), {connected.sum()} connected 1m cells")
+        print(f"Wrote {len(features)} polygon(s), {connected.sum()} connected 1m cells; seed elevation {seed_elevation_m:.3f}m; connected fraction {connected_fraction:.2%}; touches DEM boundary: {touches_boundary}; seed remains unverified")
 
 if __name__ == "__main__":
     main()

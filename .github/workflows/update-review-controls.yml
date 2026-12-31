@@ -1,0 +1,42 @@
+name: Update review elevation controls
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/update-review-controls.yml']
+permissions:
+  contents: write
+concurrency:
+  group: inundation-review-only
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: inundation-review-public
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('index.html')
+          s=p.read_text()
+          a=s.index("const holder=document.getElementById('buttons');")
+          b=s.index("show(14.5);",a)
+          s=s[:a]+"""const holder=document.getElementById('buttons');
+          holder.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:4px';
+          let tick=696;
+          const picker=document.createElement('select');picker.style.cssText='font:inherit;padding:8px;min-height:44px';
+          for(let i=648;i<=720;i++){const o=document.createElement('option');o.value=i;o.textContent=Math.floor(i/48)+' ft '+((i%48)/4)+' in';picker.appendChild(o)}
+          function choose(i){tick=Math.max(648,Math.min(720,i));picker.value=tick;show(tick/48)}
+          function control(label,delta){const b=document.createElement('button');b.textContent=label;b.style.minHeight='44px';b.onclick=()=>choose(tick+delta);holder.appendChild(b)}
+          control('−1″',-4);control('−¼″',-1);holder.appendChild(picker);control('+¼″',1);control('+1″',4);
+          picker.onchange=()=>choose(Number(picker.value));picker.value=tick;
+          """+s[b:]
+          s=s.replace("level.toFixed(4)+' ft'","Math.floor(level)+' ft '+((Math.round(level*48)%48)/4)+' in (loading)'")
+          s=s.replace("active=L.geoJSON(geo,","document.getElementById('level').textContent=Math.floor(level)+' ft '+((Math.round(level*48)%48)/4)+' in'; active=L.geoJSON(geo,")
+          p.write_text(s)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Replace slider with precise mobile elevation controls"
+          git push origin HEAD:inundation-review-public

@@ -48,3 +48,12 @@ This register records published platform limits and the distinction between plat
 
 The independent snapshot uses the existing public GitHub repository and standard GitHub Actions runners. It introduces no paid service, billing-enabled feature, larger runner, KV namespace, Worker binding, or automatic overage. The branch is kept separate from durable history so generated refreshes do not rewrite the historical record. GitHub Actions contents write permission is limited to the repository workflow token and is used only for the validated data publication.
 
+## ISSUE-034 S6 terrain delivery addition
+
+The developed-area terrain recovery reused the existing 3.14 GB Actions artifact and standard public `ubuntu-latest` runners; it did not repeat NOAA LiDAR acquisition or DEM generation. The successful S6 run produced 1,152 native 25 cm tiles, 72 1 m overview tiles, 1,216 analytical building features and 32 permanent-water features. The tiled derivatives are committed to the separate `terrain-delivery-034` branch because the explorer needs durable static delivery after Actions artifact expiration. This is an asset branch, not an account-wide billing or usage measurement.
+
+- Recovery workflow: https://github.com/nycguy/saco-coast-watch/actions/runs/53056001228
+- Durable delivery commit: https://github.com/nycguy/saco-coast-watch/commit/ee40482f42168b622b2942be19bd6595e1c4b058
+- Reused native artifact: https://github.com/nycguy/saco-coast-watch/actions/runs/52988002060/artifacts/18341739176
+- No paid service, larger runner, billing-enabled feature or automatic overage was introduced.
+

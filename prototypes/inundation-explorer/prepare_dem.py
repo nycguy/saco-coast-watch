@@ -39,8 +39,12 @@ def main():
         if not token: break
     if not keys: raise RuntimeError("No GeoTIFF tiles returned; inspect USGS source endpoint")
     print("Candidate tiles:",len(keys), "sample keys:", keys[:12], flush=True)
+    # Prevent thousands of remote header probes from consuming the entire CI budget.
+    # The tile index must be spatially narrowed before a production acquisition.
+    max_probes = int(os.environ.get("DEM_MAX_HEADER_PROBES", "100"))
     selected=[]
-    for key in keys:
+    failures=0
+    for key in keys[:max_probes]:
         # GDAL /vsicurl streams only raster headers and needed blocks.
         url = urljoin(BUCKET, key)
         try:
@@ -51,8 +55,10 @@ def main():
                     if b.right > bounds[0] and b.left < bounds[2] and b.top > bounds[1] and b.bottom < bounds[3]:
                         selected.append(url)
         except Exception as ex:
-            print("Tile header inaccessible:",key,str(ex)[:220],flush=True)
-    if not selected: raise RuntimeError("No DEM tiles intersect AOI. Check coverage, AWS endpoint, and coordinates.")
+            failures += 1
+            if failures <= 10: print("Tile header inaccessible:",key,str(ex)[:220],flush=True)
+    if not selected:
+        raise RuntimeError(f"No intersecting DEM in first {min(len(keys),max_probes)} tile headers; {failures} inaccessible. Acquisition requires spatial tile index or a verified direct download, not a 2,984-file blind scan.")
     print("Selected tiles:",len(selected))
     datasets=[]
     try:

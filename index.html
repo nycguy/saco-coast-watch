@@ -11,7 +11,14 @@ const data={"648":"land-648.geojson","649":"land-649.geojson","650":"land-650.ge
 const map=L.map('map').setView([43.482,-70.388],15);
 const streets=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
 const aerial=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagery © Esri'});
-aerial.addTo(map);L.control.layers({'Aerial':aerial,'Streets':streets}).addTo(map);
+aerial.addTo(map);map.createPane('parcelPane');map.getPane('parcelPane').style.zIndex=450;map.getPane('parcelPane').style.pointerEvents='none';
+map.createPane('buildingPane');map.getPane('buildingPane').style.zIndex=460;map.getPane('buildingPane').style.pointerEvents='none';
+const buildings=L.geoJSON(null,{pane:'buildingPane',interactive:false,style:{color:'#242424',weight:2,fill:false}});
+const parcels=L.geoJSON(null,{pane:'parcelPane',interactive:false,style:{color:'#eeeeee',weight:1,fill:false}});
+L.control.layers({'Aerial':aerial,'Streets':streets},{'Buildings (Maine ESCB)':buildings,'Parcels (Saco GIS)':parcels}).addTo(map);
+buildings.addTo(map);parcels.addTo(map);
+for(const [name,layer] of [['buildings',buildings],['parcels',parcels]])fetch(name+'.geojson').then(r=>{if(!r.ok)throw Error(name);return r.json()}).then(g=>layer.addData(g)).catch(()=>{document.getElementById('notice').textContent+=' '+name+' unavailable.'});
+
 let active, isolated, selected=14.5, requestId=0;
 const raw=atob(terrain.data), bytes=new Uint8Array(raw.length);
 for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);

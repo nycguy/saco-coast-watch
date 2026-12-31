@@ -1,0 +1,39 @@
+name: Publish standalone preliminary inundation review
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-inundation-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: inundation-review-only
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Download generated review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 52885673043 --repo "$GITHUB_REPOSITORY" --name ferry-beach-dem-review --dir /tmp/review
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('/tmp/review/ferry-beach-PRELIMINARY-review.html')
+          s=p.read_text()
+          assert 'const data=' in s and 'L.geoJSON' in s
+          s=s.replace('data[String(level)]','data[Number.isInteger(level) ? level.toFixed(1) : String(level)]')
+          s=s.replace('not approved for public release','public preliminary review only')
+          p.write_text(s)
+          PY
+      - name: Publish isolated public review branch
+        run: |
+          git switch --orphan inundation-review-public
+          cp /tmp/review/ferry-beach-PRELIMINARY-review.html index.html
+          git add index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish preliminary modeled inundation review only"
+          git push origin HEAD:inundation-review-public

@@ -18,8 +18,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run watch 52895066362 --repo "$GITHUB_REPOSITORY" --exit-status --interval 10
-          gh run download 52895066362 --repo "$GITHUB_REPOSITORY" --name ferry-beach-dem-review --dir /tmp/review
+          gh run watch 52939674998 --repo "$GITHUB_REPOSITORY" --exit-status --interval 10
+          gh run download 52939674998 --repo "$GITHUB_REPOSITORY" --name ferry-beach-dem-review --dir /tmp/review
           python3 - <<'PY'
           from pathlib import Path
           p=Path('/tmp/review/ferry-beach-PRELIMINARY-review.html')
@@ -29,7 +29,7 @@ jobs:
           s=s.replace('not approved for public release','public preliminary review only')
           assert 'Static low-land elevation screening' in s
           import json
-          for i in range(648,721):
+          for i in range(528,721,2):
               layer=Path(f'/tmp/review/land-{i}.geojson')
               assert json.loads(layer.read_text())['type']=='FeatureCollection'
           import urllib.request, urllib.parse
@@ -66,10 +66,10 @@ jobs:
           holder.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:4px';
           let tick=696;
           const picker=document.createElement('select');picker.style.cssText='font:inherit;padding:8px;min-height:44px';
-          for(let i=648;i<=720;i++){const o=document.createElement('option');o.value=i;o.textContent=Math.floor(i/48)+' ft '+((i%48)/4)+' in';picker.appendChild(o)}
-          function choose(i){tick=Math.max(648,Math.min(720,i));picker.value=tick;show(tick/48)}
+          for(let i=528;i<=720;i+=2){const o=document.createElement('option');o.value=i;o.textContent=Math.floor(i/48)+' ft '+((i%48)/4)+' in';picker.appendChild(o)}
+          function choose(i){tick=Math.max(528,Math.min(720,i));picker.value=tick;show(tick/48)}
           function control(label,delta){const b=document.createElement('button');b.textContent=label;b.style.minHeight='44px';b.onclick=()=>choose(tick+delta);holder.appendChild(b)}
-          control('−1″',-4);control('−¼″',-1);holder.appendChild(picker);control('+¼″',1);control('+1″',4);
+          control('−1″',-4);control('−½″',-2);holder.appendChild(picker);control('+½″',2);control('+1″',4);
           picker.onchange=()=>choose(Number(picker.value));picker.value=tick;
           """+s[b:]
           s=s.replace("level.toFixed(4)+' ft'","Math.floor(level)+' ft '+((Math.round(level*48)%48)/4)+' in (loading)'")

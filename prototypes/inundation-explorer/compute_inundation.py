@@ -19,6 +19,7 @@ def main():
     p.add_argument("--seed-lat", type=float, required=True)
     p.add_argument("--level-ft", type=float, required=True)
     p.add_argument("--output", required=True)
+    p.add_argument("--max-features", type=int, default=10000)
     a = p.parse_args()
     with rasterio.open(a.dem) as ds:
         if ds.crs is None or ds.nodata is None:
@@ -41,8 +42,10 @@ def main():
             if value == 1:
                 from rasterio.warp import transform_geom
                 geom = transform_geom(ds.crs, "EPSG:4326", geom)
+                if len(features) >= a.max_features: raise SystemExit("Too many polygon features; check connectivity and extent")
                 features.append({"type":"Feature","geometry":geom,"properties":{"level_ft_navd88":a.level_ft,"model":"static-connected-4-neighbor"}})
         out = {"type":"FeatureCollection","features":features,"metadata":{"source_dem":str(a.dem),"vertical_datum":"NAVD88","dem_vertical_units":"metres","level_ft_navd88":a.level_ft,"seed_lon":a.seed_lon,"seed_lat":a.seed_lat,"wet_cell_count":int(connected.sum()),"limitations":"Static connectivity only. No wave runup, hydraulic barriers, culverts, or dynamic flow."}}
+        if not features: raise SystemExit("No connected inundation polygons generated")
         Path(a.output).parent.mkdir(parents=True, exist_ok=True)
         Path(a.output).write_text(json.dumps(out))
         print(f"Wrote {len(features)} polygon(s), {connected.sum()} connected 1m cells")

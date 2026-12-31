@@ -176,7 +176,7 @@ The isolated branch is available at
 <https://github.com/nycguy/saco-coast-watch/tree/implementation/municipal-building-overlay>.
 The verified rendered HTTPS review is served from the immutable implementation
 commit through the free static preview wrapper at
-<https://raw.githack.com/nycguy/saco-coast-watch/affb58e/index.html>.
+<https://raw.githack.com/nycguy/saco-coast-watch/601eafb/index.html>.
 The rolling branch preview may remain cached temporarily.
 The raw branch source remains available at
 <https://raw.githubusercontent.com/nycguy/saco-coast-watch/implementation/municipal-building-overlay/index.html>.

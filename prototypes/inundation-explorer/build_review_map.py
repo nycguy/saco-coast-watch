@@ -14,6 +14,8 @@ DEM=ROOT/"ferry-beach-statewide-1m-dem-navd88-metres.tif"
 SEED=(-70.374,43.480)
 LEVELS=(13.5,14.0,14.5,15.0)
 layers={}
+ponding={}
+terrain={}
 with rasterio.open(DEM) as ds:
     z=ds.read(1,masked=True)
     valid=~np.ma.getmaskarray(z)&np.isfinite(z.data)
@@ -32,27 +34,31 @@ with rasterio.open(DEM) as ds:
             geo=transform_geom(ds.crs,"EPSG:4326",mapping(simple))
             features.append({"type":"Feature","properties":{"level_ft":ft},"geometry":geo})
         layers[str(ft)]={"type":"FeatureCollection","features":features}
+        isolated=wet&~connected
+        ponding[str(ft)]={"type":"FeatureCollection","features":[{"type":"Feature","properties":{"level_ft":ft},"geometry":transform_geom(ds.crs,"EPSG:4326",mapping(shape(g).simplify(0.5,preserve_topology=True)))} for g,v in shapes(isolated.astype("uint8"),mask=isolated,transform=ds.transform) if v==1]}
+        print(ft,"disconnected low cells",int(isolated.sum()),flush=True)
         print(ft,"connected cells",int(connected.sum()),"polygons",len(features),flush=True)
 
 html="""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ferry Beach preliminary inundation review</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>html,body{margin:0;height:100%;font:15px system-ui}header{background:#18354c;color:white;padding:12px}#map{height:calc(100dvh - 205px);min-height:280px}section{padding:10px}button{padding:9px;margin:3px;font:inherit}button[aria-pressed=true]{background:#18354c;color:white}#notice{background:#fff0ce;padding:7px;font-size:13px}</style></head><body>
-<header><strong>Ferry Beach: preliminary inundation review</strong><div>Not validated, not a flood forecast, not approved for public release</div></header>
+<header><strong>Ferry Beach: preliminary inundation review</strong><div>Not validated, not a flood forecast, public preliminary review only</div></header>
 <section><div>Select water elevation (feet NAVD88): <span id="level"></span></div><div id="buttons"></div>
 <div id="notice">Preliminary bare-earth static connectivity only. Provisional water seed; no verification of shoreline, barriers, roads or property exposure. Map layers require internet access.</div></section>
-<div id="map"></div><section style="font-size:12px">Blue indicates connected terrain at or below selected elevation, not observed flooding. The marker indicates a provisional water seed, not a verified address location. Imagery © Esri and contributors.</section>
+<div id="map"></div><section style="font-size:12px">Blue: ocean-seed-connected low terrain. Orange: disconnected low terrain, potential ponding only if water is supplied; not a prediction of water depth or extent. The marker indicates a provisional water seed, not a verified address location. Imagery © Esri and contributors.</section>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
-const data=__DATA__;
+const data=__DATA__; const ponding=__PONDING__;
 const map=L.map('map').setView([43.482,-70.388],15);
 const streets=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
 const aerial=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagery © Esri'});
 aerial.addTo(map);L.control.layers({'Aerial':aerial,'Streets':streets}).addTo(map);
 L.circleMarker([43.480,-70.374],{radius:5,color:'#ff9900',fillOpacity:1}).addTo(map).bindPopup('Provisional water seed. Geographic validity not yet confirmed.');
-let active;
+let active, isolated;
 function show(level){
- if(active)map.removeLayer(active);
- active=L.geoJSON(data[String(level)],{style:{color:'#0056b3',weight:1,fillColor:'#1597ed',fillOpacity:0.36}}).addTo(map);
+ if(active)map.removeLayer(active); if(isolated)map.removeLayer(isolated);
+ active=L.geoJSON(data[Number.isInteger(level)?level.toFixed(1):String(level)],{style:{color:'#0056b3',weight:1,fillColor:'#1597ed',fillOpacity:0.36}}).addTo(map);
+ isolated=L.geoJSON(ponding[Number.isInteger(level)?level.toFixed(1):String(level)],{style:{color:'#a65b00',weight:1,fillColor:'#ff9900',fillOpacity:0.45}}).addTo(map);
  document.getElementById('level').textContent=level;
  document.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.level)===level)));
 }
@@ -61,5 +67,5 @@ Object.keys(data).forEach(k=>{const b=document.createElement('button');b.textCon
 show(14.5);
 </script></body></html>"""
 dest=ROOT/"ferry-beach-PRELIMINARY-review.html"
-dest.write_text(html.replace("__DATA__",json.dumps(layers,separators=(",",":"))))
+dest.write_text(html.replace("__DATA__",json.dumps(layers,separators=(",",":"))).replace("__PONDING__",json.dumps(ponding,separators=(",",":"))))
 print("Review HTML:",dest,"bytes",dest.stat().st_size)

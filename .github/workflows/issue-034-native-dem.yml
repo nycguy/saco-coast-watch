@@ -1,0 +1,83 @@
+name: ISSUE-034 native LiDAR DEM
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Classified source collection"
+        required: true
+        default: "NOAA 10423"
+        type: choice
+        options:
+          - "NOAA 10423"
+      retention_days:
+        description: "Minimum artifact retention for this review run"
+        required: true
+        default: "7"
+        type: choice
+        options: ["3", "7", "14"]
+
+concurrency:
+  group: issue-034-native-dem
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Check out the requested PR branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install geospatial toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gdal-bin libgdal-dev pdal poppler-utils
+          python -m pip install --upgrade pip
+          python -m pip install "laspy[lazrs]" numpy scipy pyproj shapely geopandas rasterio
+          pdal --version
+          gdal_translate --version
+          python - <<'PY'
+          import geopandas, laspy, numpy, rasterio, scipy, shapely, pyproj
+          print({"geopandas": geopandas.__version__, "laspy": laspy.__version__, "numpy": numpy.__version__, "rasterio": rasterio.__version__, "scipy": scipy.__version__, "shapely": shapely.__version__, "pyproj": pyproj.__version__})
+          PY
+
+      - name: Acquire original classified NOAA 10423 point clouds and build DEMs
+        env:
+          AWS_EC2_METADATA_DISABLED: "true"
+        run: |
+          mkdir -p products/native-dem
+          python scripts/issue_034_native_dem.py --work work/native-dem --output products/native-dem
+
+      - name: Generate compact scientific QA and checksums
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib, time
+          root = pathlib.Path("products/native-dem")
+          manifest = json.loads((root / "native-dem-manifest.json").read_text())
+          files = []
+          for path in sorted(root.rglob("*")):
+              if path.is_file() and path.name != "checksums.sha256":
+                  h = hashlib.sha256(path.read_bytes()).hexdigest()
+                  files.append({"path": str(path), "size_bytes": path.stat().st_size, "sha256": h})
+          (root / "checksums.sha256").write_text("".join(f"{item['sha256']}  {item['path']}\n" for item in files))
+          qa = {"schema_version": 1, "assignment": "ISSUE-034-S4", "generated_at_epoch": time.time(),
+                "source_manifest": "native-dem-manifest.json", "artifact_files": files,
+                "coverage": manifest.get("buffered_aoi_utm19n"), "vertical_datum": "NAVD88 / Geoid18 source collection",
+                "quality_boundary": "Cell occupancy and interpolation support are measured from classified points. Vertical accuracy and withheld-point statistics are reported only when withheld ground points are present."}
+          (root / "scientific-qa.json").write_text(json.dumps(qa, indent=2) + "\n")
+          PY
+
+      - name: Upload compressed native DEM products and evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: issue-034-native-dem-${{ github.run_id }}
+          path: products/native-dem
+          if-no-files-found: error
+          compression-level: 9
+          retention-days: ${{ fromJSON(inputs.retention_days) }}

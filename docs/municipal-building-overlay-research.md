@@ -52,6 +52,13 @@ visible building footprints or outlines. The same result occurred below the
 effective scale restriction. Therefore layers 13 and 27 were not selected as
 the building display source.
 
+The CGIS Saco parcel viewer was also inspected. Its public configuration exposes
+the parcel FeatureServer as the only operational GIS layer; the attractive
+building shapes visible when zoomed in are supplied by its OpenStreetMap-backed
+basemap, not by a separate Saco building layer. This is useful for visual
+comparison, but it is not evidence of an authoritative municipal building
+dataset.
+
 ## Representation comparison
 
 The existing public ESCB export contains 1,255 building polygons in the
@@ -70,6 +77,27 @@ distinct. No systematic offset was apparent in the representative coastal
 views. Neither ESCB properties nor the tested municipal annotation layers
 provided a reliable publication date, so apparent currency is not independently
 established and should be treated as preliminary.
+
+For a reproducible comparison, the public Overpass endpoint
+<https://overpass.private.coffee/api/interpreter> was queried for
+`way[building]` over the review extent and the returned OpenStreetMap geometry
+was saved as `buildings-osm.geojson`. The snapshot contains 104 building ways,
+versus 1,255 ESCB building polygons. By coastal sub-area, the centroid counts
+were:
+
+- Camp Ellis: OSM 71 versus ESCB 497 (about 14% as many OSM features).
+- Ferry Beach: OSM 24 versus ESCB 573 (about 4% as many OSM features).
+
+Where OSM features exist, their nearest ESCB building-centroid distance had a
+median of about 8 m across the full extent and about 6 m in Camp Ellis; the
+90th-percentile distances were about 148 m and 143 m respectively. This
+indicates generally useful alignment for mapped structures, but severe
+incompleteness compared with ESCB, especially around Ferry Beach. OSM geometry
+was therefore added only as an optional orange comparison layer, off by
+default; ESCB remains the default display and fallback. The layer carries the
+required OpenStreetMap contributors / ODbL attribution. The public query did
+not provide a reliable authoritative update timestamp, so currency is not
+independently established.
 
 ## Secondary vector research
 
@@ -107,6 +135,9 @@ downloads plus a guarded public AxisGIS image probe.
 - Browser observed the AxisGIS blank-export status and active ESCB fallback.
 - Browser observed separate layer-control toggles for buildings and parcels;
   building geometry count was 1,255 and parcel geometry count was 1,282.
+- Browser observed the optional `Buildings (OpenStreetMap; incomplete)` toggle;
+  enabling it loaded 104 orange OSM building polygons without displacing the
+  1,255 active ESCB footprints. OSM stayed off by default in the served map.
 - Water elevation controls updated the active inundation geometry without
   removing the building or parcel controls.
 - Headless Chromium at 390 x 844 CSS pixels reported no horizontal overflow;

@@ -19,8 +19,8 @@ def deploys_application(event, changed_paths=None):
         return False
     if changed_paths is None:
         return True  # Unknown diff: fail safe by validating/deploying the application.
-    folders = ('js/','css/','eastcast/','ui-prototype/')
-    files = {'index.html','push-sw.js','manifest.webmanifest','alerts-privacy.html','alerts-terms.html'}
+    folders = ('js/','css/','eastcast/','ui-prototype/','prototypes/inundation-explorer/')
+    files = {'index.html','push-sw.js','manifest.webmanifest','alerts-privacy.html','alerts-terms.html','scripts/refresh_due.py'}
     return any(path.startswith(folders) or path in files or ('/' not in path and path.endswith(('.png','.svg','.ico','.html','.webmanifest'))) for path in changed_paths)
 
 

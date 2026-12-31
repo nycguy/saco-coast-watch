@@ -39,18 +39,24 @@ map.on('click',e=>{
 async function show(level){
  selected=level;
  const id=++requestId;
- document.getElementById('level').textContent=level.toFixed(4)+' ft';
+ document.getElementById('level').textContent=Math.floor(level)+' ft '+((Math.round(level*48)%48)/4)+' in (loading)';
  try{
  const response=await fetch(data[String(Math.round(level*48))]);
  if(!response.ok)throw Error('Layer unavailable');
  const geo=await response.json();
  if(id!==requestId)return;
  if(active)map.removeLayer(active);
- active=L.geoJSON(geo,{style:{color:'#0056b3',weight:1,fillColor:'#1597ed',fillOpacity:0.45}}).addTo(map);
+ document.getElementById('level').textContent=Math.floor(level)+' ft '+((Math.round(level*48)%48)/4)+' in'; active=L.geoJSON(geo,{style:{color:'#0056b3',weight:1,fillColor:'#1597ed',fillOpacity:0.45}}).addTo(map);
  }catch(err){if(id===requestId){if(active)map.removeLayer(active);document.getElementById('level').textContent+=' (layer unavailable)';}}
 }
 const holder=document.getElementById('buttons');
-const slider=document.createElement('input');slider.type='range';slider.min=648;slider.max=720;slider.step=1;slider.value=696;slider.style.width='95%';slider.oninput=()=>show(Number(slider.value)/48);holder.appendChild(slider);
-[13.5,14,14.5,15].forEach(k=>{const b=document.createElement('button');b.textContent=k+' ft';b.onclick=()=>{slider.value=Math.round(k*48);show(k)};holder.appendChild(b)});
+holder.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:4px';
+let tick=696;
+const picker=document.createElement('select');picker.style.cssText='font:inherit;padding:8px;min-height:44px';
+for(let i=648;i<=720;i++){const o=document.createElement('option');o.value=i;o.textContent=Math.floor(i/48)+' ft '+((i%48)/4)+' in';picker.appendChild(o)}
+function choose(i){tick=Math.max(648,Math.min(720,i));picker.value=tick;show(tick/48)}
+function control(label,delta){const b=document.createElement('button');b.textContent=label;b.style.minHeight='44px';b.onclick=()=>choose(tick+delta);holder.appendChild(b)}
+control('−1″',-4);control('−¼″',-1);holder.appendChild(picker);control('+¼″',1);control('+1″',4);
+picker.onchange=()=>choose(Number(picker.value));picker.value=tick;
 show(14.5);
 </script></body></html>

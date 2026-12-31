@@ -38,7 +38,7 @@ def main():
         token = token_el.text if token_el is not None else None
         if not token: break
     if not keys: raise RuntimeError("No GeoTIFF tiles returned; inspect USGS source endpoint")
-    print("Candidate tiles:",len(keys))
+    print("Candidate tiles:",len(keys), "sample keys:", keys[:12], flush=True)
     selected=[]
     for key in keys:
         # GDAL /vsicurl streams only raster headers and needed blocks.
@@ -51,7 +51,7 @@ def main():
                     if b.right > bounds[0] and b.left < bounds[2] and b.top > bounds[1] and b.bottom < bounds[3]:
                         selected.append(url)
         except Exception as ex:
-            print("Tile header inaccessible:",key,str(ex)[:100])
+            print("Tile header inaccessible:",key,str(ex)[:220],flush=True)
     if not selected: raise RuntimeError("No DEM tiles intersect AOI. Check coverage, AWS endpoint, and coordinates.")
     print("Selected tiles:",len(selected))
     datasets=[]

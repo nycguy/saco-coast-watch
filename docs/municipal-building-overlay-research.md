@@ -102,6 +102,7 @@ downloads plus a guarded public AxisGIS image probe.
 
 - Desktop screenshot: `municipal-building-overlay-screenshot.jpg`.
 - Mobile screenshot: `municipal-building-overlay-mobile.jpg`.
+- Published review screenshot: `municipal-building-overlay-published.jpg`.
 - Local served test: `http://localhost:8765/index.html`.
 - Browser observed the AxisGIS blank-export status and active ESCB fallback.
 - Browser observed separate layer-control toggles for buildings and parcels;
@@ -110,6 +111,14 @@ downloads plus a guarded public AxisGIS image probe.
   removing the building or parcel controls.
 - Headless Chromium at 390 x 844 CSS pixels reported no horizontal overflow;
   the mobile map remained usable and the elevation selector/status loaded.
+
+The isolated branch is available at
+<https://github.com/nycguy/saco-coast-watch/tree/implementation/municipal-building-overlay>.
+The rendered HTTPS review is served from the branch through the free static
+preview wrapper at
+<https://raw.githack.com/nycguy/saco-coast-watch/implementation/municipal-building-overlay/index.html>.
+The raw branch source remains available at
+<https://raw.githubusercontent.com/nycguy/saco-coast-watch/implementation/municipal-building-overlay/index.html>.
 
 The original public review branch remains unchanged for rollback. This branch
 does not modify the production SacoCast application, DEM development branch,

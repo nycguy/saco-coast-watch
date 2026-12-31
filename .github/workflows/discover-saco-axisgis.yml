@@ -1,0 +1,84 @@
+name: Discover Saco AxisGIS building layers
+on:
+  push:
+    branches: [implementation/inundation-dem-pipeline]
+    paths: ['.github/workflows/discover-saco-axisgis.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,json
+          root='https://gisserver3.axisgis.com/arcgis/rest/services/SacoME'
+          def get(url):
+              with urllib.request.urlopen(url+'?f=pjson',timeout=30) as r:return json.load(r)
+          import urllib.parse
+          api='https://www.arcgis.com/sharing/rest'
+          def search(q):
+              with urllib.request.urlopen(api+'/search?'+urllib.parse.urlencode({'q':q,'f':'json','num':100}),timeout=45) as r:return json.load(r)
+          seen=set()
+          for q in ['Saco Maine buildings','Saco building footprints','SacoME','Saco Maine type:"Web Map"','Saco Maine type:"Feature Service"']:
+              for item in search(q).get('results',[]):
+                  if item['id'] in seen:continue
+                  seen.add(item['id'])
+                  print(json.dumps({k:item.get(k) for k in ['id','title','owner','url','type','access']}))
+                  if item['type']=='Web Map':
+                      try:
+                          data=get(api+'/content/items/'+item['id']+'/data')
+                          def summarize(layers):
+                              for layer in layers:
+                                  print(json.dumps({'webmap':item['id'],'title':layer.get('title'),'url':layer.get('url'),'itemId':layer.get('itemId'),'layerType':layer.get('layerType')}))
+                                  summarize(layer.get('layers',[]))
+                          summarize(data.get('operationalLayers',[]))
+                          summarize(data.get('baseMap',{}).get('baseMapLayers',[]))
+                      except Exception as e:print(str(e))
+          directory=get(root)
+          print(json.dumps(directory))
+          for svc in directory.get('services',[]):
+              url='https://gisserver3.axisgis.com/arcgis/rest/services/'+svc['name']+'/'+svc['type']
+              try:
+                  data=get(url)
+                  for layer in data.get('layers',[]):
+                      detail=get(url+'/'+str(layer['id']))
+                      print(json.dumps({'url':url+'/'+str(layer['id']),'name':layer['name'],'geometry':detail.get('geometryType'),'description':detail.get('description'),'capabilities':detail.get('capabilities')}))
+              except Exception as e:print(url,str(e))
+          PY
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from urllib.parse import urlsplit
+          import json
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              page=browser.new_page()
+              seen=set()
+              def observe(r):
+                  u=urlsplit(r.url)
+                  if 'arcgis' in u.netloc or 'axisgis' in u.netloc:
+                      clean=u.scheme+'://'+u.netloc+u.path
+                      if clean not in seen:
+                          seen.add(clean)
+                          print(r.status,clean,flush=True)
+              page.on('response',observe)
+              page.goto('https://www.axisgis.com/SacoME',wait_until='domcontentloaded',timeout=90000)
+              page.wait_for_timeout(25000)
+              print('TITLE',page.title(),'URL',page.url.split('?')[0])
+              print('VISIBLE TEXT',page.locator('body').inner_text()[:3000])
+              browser.close()
+          PY
+      - run: |
+          python - <<'PY'
+          import requests
+          base='https://utility.arcgis.com/usrsvcs/servers/e06a64b153ee4cf28048e6b35159bf1f/rest/services/SacoME/SacoMEAnnotation/MapServer'
+          r=requests.get(base+'/layers',params={'f':'json'},timeout=60).json()
+          for layer in r.get('layers',[]):
+              print(layer.get('id'),layer.get('name'),layer.get('geometryType'),layer.get('capabilities'))
+              if 'building' in layer.get('name','').lower():
+                  q=requests.get(base+'/'+str(layer['id'])+'/query',params={'f':'json','where':'1=1','geometry':'-70.42,43.45,-70.36,43.50','geometryType':'esriGeometryEnvelope','inSR':4326,'returnCountOnly':'true'},timeout=60).json()
+                  print('BUILDING QUERY',q)
+          PY

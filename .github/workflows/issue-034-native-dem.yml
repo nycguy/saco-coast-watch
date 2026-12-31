@@ -94,3 +94,13 @@ jobs:
           if-no-files-found: error
           compression-level: 9
           retention-days: ${{ fromJSON(inputs.retention_days) }}
+
+      - name: Preserve acquisition diagnostics
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: issue-034-acquisition-diagnostics-${{ github.run_id }}
+          path: work/native-dem
+          if-no-files-found: ignore
+          compression-level: 9
+          retention-days: 3

@@ -4,12 +4,16 @@
   "use strict";
 
   const CONFIG_URL = "./config.json";
+  const SOURCE_EVIDENCE_URL = "./source-qualification.json";
+  const ROAD_EVIDENCE_URL = "./road-evidence.json";
   const MANIFEST_URL = new URLSearchParams(location.search).get("fixture") === "1"
     ? "./fixtures/terrain-manifest.json"
     : "./terrain-manifest.json";
   const state = {
     config: null,
     manifest: null,
+    sourceEvidence: null,
+    roadEvidence: null,
     index: 0,
     map: null,
     layer: null,
@@ -39,6 +43,28 @@
     $("scenario-select").value = String(state.index);
     $("previous").disabled = state.index === 0;
     $("next").disabled = state.index === levelCount(state.config) - 1;
+  }
+
+  function renderEvidence() {
+    const source = state.sourceEvidence;
+    const road = state.roadEvidence;
+    if (source) {
+      const preferred = source.preferred_sources && source.preferred_sources[0];
+      const active = source.application_source;
+      $("source-evidence").textContent = preferred
+        ? "Qualified candidate: " + preferred.name + " (" + preferred.resolution_m + " m, " + preferred.vertical_datum + "). Active map: " + active.status + ". " + active.source_qualification
+        : "Source qualification record loaded; preferred source details are unavailable.";
+    }
+    const body = $("road-table").querySelector("tbody");
+    body.textContent = "";
+    (road && road.profiles || []).forEach((profile) => {
+      const row = document.createElement("tr");
+      const range = profile.min_ft_navd88.toFixed(2) + "–" + profile.max_ft_navd88.toFixed(2) + " ft";
+      row.innerHTML = "<td>" + profile.road + "</td><td>" + range + "<br><small>" + profile.samples + " samples</small></td><td>" + profile.classification + "</td>";
+      body.appendChild(row);
+    });
+    if (road) $("road-evidence-status").textContent = road.method + " Infrastructure status: " +
+      Object.entries(road.infrastructure_evidence).filter(([, value]) => value === "not_verified").map(([key]) => key.replaceAll("_", " ")).join(", ") + " not verified.";
   }
 
   function clearMapLayers() {
@@ -209,13 +235,16 @@
 
   async function start() {
     try {
-      const responses = await Promise.all([fetch(CONFIG_URL), fetch(MANIFEST_URL)]);
-      if (!responses[0].ok || !responses[1].ok) throw new Error("Configuration or terrain manifest could not be loaded.");
+      const responses = await Promise.all([fetch(CONFIG_URL), fetch(MANIFEST_URL), fetch(SOURCE_EVIDENCE_URL), fetch(ROAD_EVIDENCE_URL)]);
+      if (responses.some((response) => !response.ok)) throw new Error("Configuration, terrain manifest or qualification record could not be loaded.");
       state.config = await responses[0].json();
       state.manifest = await responses[1].json();
+      state.sourceEvidence = await responses[2].json();
+      state.roadEvidence = await responses[3].json();
       if (levelCount(state.config) !== 97) throw new Error("Elevation configuration must contain exactly 97 scenarios.");
       bindControls();
       updateReadout();
+      renderEvidence();
       $("source-status").textContent = state.manifest.status === "validated_fixture" ? "Synthetic fixture" : state.manifest.status;
       $("coverage").textContent = state.config.study_area.name;
       if (state.manifest.status === "unavailable") setNotice(state.manifest.limitations.join(" "), true);

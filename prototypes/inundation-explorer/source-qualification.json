@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "qualification_status": "partially_qualified_release_gate_open",
+  "study_area": "Ferry Beach and Camp Ellis, Saco, Maine",
+  "application_source": {
+    "status": "reused_preliminary_threshold_layers",
+    "artifact_branch": "inundation-review-public",
+    "artifact_commit": "0a0540a2059ffc0d8661dee56d0c089f60605fe8",
+    "artifact_description": "The deployed candidate still renders the previously generated 97 threshold GeoJSON layers. They are retained as a safe fallback because a source-qualified compact terrain grid is not present in this checkout.",
+    "source_qualification": "The research below identifies and qualifies public source candidates; it does not retroactively change the source of the existing threshold polygons.",
+    "public_map_release": "blocked_pending_independent_review_and_browser_qualification"
+  },
+  "preferred_sources": [
+    {
+      "name": "USGS 1 Meter South Coastal Maine 2020 A20",
+      "collection_id": "ME_SouthCoastal_2020_A20",
+      "status": "identified_public_dem_source",
+      "acquisition_date": null,
+      "acquisition_date_note": "The recovered National Map product metadata identifies the collection and publication date 2021-12-02, but does not establish the flight date. Publication date is not substituted for acquisition date.",
+      "publication_date": "2021-12-02",
+      "horizontal_crs": "EPSG:26919",
+      "vertical_datum": "NAVD88; Geoid18 context is recorded by the recovered Saco synthesis",
+      "resolution_m": 1,
+      "point_density": null,
+      "classification": "bare-earth DEM product; source point classification not available in the recovered checkout",
+      "reported_vertical_accuracy": null,
+      "original_point_cloud": {
+        "status": "not_verified_in_recovered_checkout",
+        "note": "The National Map product is publicly downloadable; the corresponding classified LAS/LAZ was not recovered locally, so no point-cloud claim is made here."
+      },
+      "download_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/ME_SouthCoastal_2020_A20/TIFF/USGS_1M_19_x38y482_ME_SouthCoastal_2020_A20.tif",
+      "rights": "Public USGS/National Map distribution; verify product-specific terms before redistribution.",
+      "role": "Preferred land-terrain candidate for a future regenerated compact grid, subject to acquisition-date and accuracy confirmation."
+    },
+    {
+      "name": "NOAA NGS Topobathy Lidar: Coastal Maine",
+      "collection_id": "10423",
+      "status": "identified_metadata_and_reported_accuracy",
+      "acquisition_date": "2022-10-06 through 2023-12-16",
+      "horizontal_crs": "EPSG:6348",
+      "vertical_datum": "NAVD88, transformed from ellipsoid heights with Geoid18",
+      "resolution_m": 1,
+      "point_density": null,
+      "classification": "Classes 2 (ground), 40 (submerged topography), and 43 (submerged object) contributed to the final DEM",
+      "reported_vertical_accuracy": "Block-level NVA 0.022–0.071 m (95%); VVA 0.124–0.353 m in the recovered metadata. Block 03_01 NVA 0.045 m and VVA 0.298 m are the conservative sensitivity values used by the prior synthesis.",
+      "original_point_cloud": {
+        "status": "catalogued_available_not_acquired_here",
+        "format": "LAS 1.4, point data record format 6",
+        "download_root": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/10423/"
+      },
+      "metadata_url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/10423/supplemental/NOAA_Maine_2022_R041065_CL_Report_Signature_R.pdf",
+      "rights": "NOAA public data distribution; attribution requested. Check the final report and catalog terms for redistribution.",
+      "role": "Best recovered recent source for coastal/topobathy sensitivity comparison; not yet substituted into the existing map polygons."
+    },
+    {
+      "name": "2014 USACE NAE Topobathy Lidar: Maine",
+      "collection_id": "4911",
+      "status": "identified_legacy_comparison_source",
+      "acquisition_date": "2014-11-10 through 2014-11-15 for Saco River project area",
+      "horizontal_crs": "EPSG:6318",
+      "vertical_datum": "NAVD88 / Geoid12A",
+      "resolution_m": 1,
+      "point_density": null,
+      "classification": "LAS classes 1, 2 (ground), and 29 (bathymetric)",
+      "reported_vertical_accuracy": "9.5 cm topographic, 12.5 cm shallow bathymetric, 20 cm deep bathymetric at 95% confidence",
+      "original_point_cloud": {
+        "status": "catalogued_available_not_acquired_here",
+        "format": "Classified LAS 1.2 via NOAA Digital Coast custom download"
+      },
+      "metadata_url": "https://coast.noaa.gov/dataviewer/#/lidar/search/where:ID=4911/details/4911",
+      "rights": "Public data with USACE/JALBTCX attribution and fitness-for-use limitations.",
+      "role": "Older comparison source; not preferred for current land-condition screening."
+    }
+  ],
+  "service_candidates": [
+    {
+      "name": "Maine OGIS DEM 2024 ImageServer",
+      "service_item_id": "468cd9039cb94a4d86c15e81ef00088a",
+      "url": "https://gis.maine.gov/image/rest/services/DEM/Maine_Elevation_DEM_2024/ImageServer",
+      "resolution_m": 1,
+      "vertical_datum": "NAVD_1988",
+      "horizontal_crs": "EPSG:6348 / 102388 service spatial reference",
+      "acquisition_date": null,
+      "accuracy": null,
+      "status": "service_metadata_recovered; lineage_and_vintage_not_resolved"
+    },
+    {
+      "name": "Maine OGIS statewide DEM ImageServer",
+      "service_item_id": "60eb44de55e7490dbd9ae1f8b2dec928",
+      "url": "https://gis.maine.gov/image/rest/services/DEM/Maine_Elevation_DEM_Statewide/ImageServer",
+      "resolution_m": 1,
+      "vertical_datum": "not stated in recovered service metadata",
+      "horizontal_crs": "EPSG:26919",
+      "acquisition_date": null,
+      "accuracy": null,
+      "status": "candidate_only; do not treat mosaic metadata as the collection date"
+    }
+  ],
+  "research_artifacts": [
+    "https://github.com/nycguy/saco-coast-watch/blob/bb0bf59ee67a88d5993dda7b3fc41fdea09beedf/research/coastal-terrain-and-flood-modeling/metadata/sources/tnm-saco-bay-1m-products.json",
+    "https://github.com/nycguy/saco-coast-watch/blob/bb0bf59ee67a88d5993dda7b3fc41fdea09beedf/research/coastal-terrain-and-flood-modeling/metadata/sources/noaa-ngs-topobathy-2022.xml",
+    "https://github.com/nycguy/saco-coast-watch/blob/b86a0fd89142a7ca03838d08fc97792d49741586/research/gis-005/products/terrain/saco-pilot-01-terrain-1m-metadata.json",
+    "https://github.com/nycguy/saco-coast-watch/blob/b86a0fd89142a7ca03838d08fc97792d49741586/research/gis-005/products/provenance/phase3-acquisition-manifest.json"
+  ],
+  "renderer_evaluation": {
+    "compact_grid_code_path": "prototypes/inundation-explorer/app.js::renderGrid",
+    "compact_grid_test_fixture": "prototypes/inundation-explorer/fixtures/terrain-manifest.json",
+    "current_mode": "one dynamically fetched threshold layer per selected scenario",
+    "measurable_behavior": "Scenario changes do not download all 97 layers; request cancellation prevents stale responses, and overlay layers persist across threshold changes.",
+    "decision": "Retain the fallback threshold adapter until a source-qualified DEM grid is generated and compared. Switching to an unqualified grid would improve file count but would not preserve scientific correctness."
+  },
+  "release_limitations": [
+    "Existing map polygons remain preliminary artifacts from the statewide candidate and are not reclassified as NOAA or USGS source output.",
+    "USGS flight/acquisition date, point density and stated vertical accuracy remain unresolved in the recovered metadata.",
+    "NOAA original point-cloud availability is documented from the public catalog but was not downloaded in this included-only execution.",
+    "Municipal AxisGIS services could not be queried from this environment; existing public building and parcel overlays are retained with preliminary status.",
+    "This is static elevation screening, not hydraulic forecasting, ocean-connectivity modeling, evacuation guidance or a property-depth guarantee."
+  ]
+}

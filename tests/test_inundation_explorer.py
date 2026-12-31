@@ -18,6 +18,8 @@ class InundationExplorerContract(unittest.TestCase):
     def setUp(self):
         self.config = json.loads((EXPLORER / "config.json").read_text())
         self.manifest = json.loads((EXPLORER / "terrain-manifest.json").read_text())
+        self.source = json.loads((EXPLORER / "source-qualification.json").read_text())
+        self.roads = json.loads((EXPLORER / "road-evidence.json").read_text())
         self.fixture = json.loads((EXPLORER / "fixtures" / "terrain-manifest.json").read_text())
         self.html = (EXPLORER / "index.html").read_text()
         self.app = (EXPLORER / "app.js").read_text()
@@ -52,6 +54,15 @@ class InundationExplorerContract(unittest.TestCase):
         self.assertIn("not a flood forecast", mode["disclaimer"])
         self.assertIn("not a flood forecast", self.html.lower())
         self.assertIn("not a flood forecast", self.app.lower())
+
+    def test_source_and_road_qualification_are_visible_and_conservative(self):
+        self.assertEqual(self.source["application_source"]["status"], "reused_preliminary_threshold_layers")
+        self.assertEqual(self.source["preferred_sources"][0]["collection_id"], "ME_SouthCoastal_2020_A20")
+        self.assertEqual(self.source["preferred_sources"][1]["acquisition_date"], "2022-10-06 through 2023-12-16")
+        self.assertIn("not_verified", " ".join(self.roads["infrastructure_evidence"].values()))
+        self.assertEqual(len(self.roads["profiles"]), 5)
+        self.assertIn("source-qualification.json", self.app)
+        self.assertIn("road-evidence.json", self.app)
 
     def test_mobile_controls_and_error_path_exist(self):
         self.assertIn('viewport-fit=cover', self.html)

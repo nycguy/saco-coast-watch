@@ -22,10 +22,10 @@ jobs:
         run: python prototypes/inundation-explorer/prepare_statewide_dem.py
       - name: Compute preliminary connected inundation at 14.5 ft NAVD88
         run: |
-          python prototypes/inundation-explorer/compute_inundation.py \\
-            --dem prototypes/inundation-explorer/output/ferry-beach-statewide-1m-dem-navd88-metres.tif \\
-            --seed-lon -70.374 --seed-lat 43.480 \\
-            --level-ft 14.5 \\
+          python prototypes/inundation-explorer/compute_inundation.py \
+            --dem prototypes/inundation-explorer/output/ferry-beach-statewide-1m-dem-navd88-metres.tif \
+            --seed-lon -70.374 --seed-lat 43.480 \
+            --level-ft 14.5 \
             --output prototypes/inundation-explorer/output/preliminary-14p5.geojson
       - name: Upload clipped source DEM for review (not public Pages)
         uses: actions/upload-artifact@v7.0.0

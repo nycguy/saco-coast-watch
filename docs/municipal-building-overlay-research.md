@@ -32,6 +32,11 @@ Service and item:
 - AxisGIS viewer: <https://www.axisgis.com/SacoME>
 - Public MapServer: <https://utility.arcgis.com/usrsvcs/servers/e06a64b153ee4cf28048e6b35159bf1f/rest/services/SacoME/SacoMEAnnotation/MapServer>
 - ArcGIS Online item: `e06a64b153ee4cf28048e6b35159bf1f`, title `SacoMEAnnotation`, public Map Service, owner `SacoAssessing`.
+- SacoAssessing also publishes the public `AxisGISDataSync` FeatureServer at
+  <https://services6.arcgis.com/PtBDzAwRyp1ROwdv/arcgis/rest/services/AxisGISDataSync/FeatureServer>.
+  Its `BuildingPolys` layer 70 has municipal building polygons, but no address
+  field; its `ParcelPolys` layer 20 has parcel identifiers rather than house
+  numbers. It was not substituted for the requested house-number labels.
 
 Verified service metadata:
 
@@ -57,6 +62,12 @@ group layer, and default export were tested. The returned images contained no
 visible building footprints or outlines. The same result occurred below the
 effective scale restriction. Therefore layers 13 and 27 were not selected as
 the building display source.
+
+The public `StreetNum` exports (sublayers 16 and 30) are enabled in the map as
+the municipal house-number overlay. A served test at the current Ferry
+Beach/Camp Ellis extent returned a valid transparent image but no visible
+numbers; the layer remains non-fatal and will show labels wherever the public
+AxisGIS service publishes them.
 
 The CGIS Saco parcel viewer was also inspected. Its public configuration exposes
 the parcel FeatureServer as the only operational GIS layer; the attractive

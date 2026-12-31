@@ -18,8 +18,8 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install rasterio numpy scipy requests mgrs
-      - name: Download and validate South Central Maine DEM tiles
-        run: python prototypes/inundation-explorer/prepare_dem.py
+      - name: Download and validate statewide 1m DEM for Ferry Beach
+        run: python prototypes/inundation-explorer/prepare_statewide_dem.py
       - name: Upload clipped source DEM for review (not public Pages)
         uses: actions/upload-artifact@v7.0.0
         with:

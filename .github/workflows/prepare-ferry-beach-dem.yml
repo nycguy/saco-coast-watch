@@ -1,0 +1,23 @@
+name: Prepare Ferry Beach LiDAR DEM (manual, nonproduction)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  terrain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install rasterio numpy scipy requests
+      - name: Download and validate South Central Maine DEM tiles
+        run: python prototypes/inundation-explorer/prepare_dem.py
+      - name: Upload clipped source DEM for review (not public Pages)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ferry-beach-dem-review
+          path: prototypes/inundation-explorer/output/
+          retention-days: 7

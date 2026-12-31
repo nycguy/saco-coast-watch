@@ -19,9 +19,11 @@ The Microsoft subset was clipped to the review extent
 `buildings-microsoft.geojson`, so normal map use does not depend on a large
 remote query or a forthcoming DEM.
 
-The Saco AxisGIS image export was tested during research but is not loaded by
-the application. Microsoft is the sole building display source in this
-preliminary version.
+The Saco AxisGIS image export is used for municipal house-number labels only.
+The application requests transparent dynamic exports from the public
+`StreetNum` annotation sublayers 16 and 30 as the map moves or zooms. Microsoft
+remains the sole building-footprint display source. A failed or blank AxisGIS
+image cannot break the map.
 
 ## AxisGIS / ArcGIS inspection
 
@@ -40,7 +42,7 @@ Verified service metadata:
 - Copyright/access information: CAI Technologies. No explicit license text was present in the public item metadata.
 - Layer 13 (`Building`) is an `Annotation SubLayer`, has `geometryType:null`, belongs to the `Tax Map Text - No Ortho` group, and has an effective minimum scale of 1:3109.
 - Layer 27 (`Building`) is an `Annotation SubLayer`, has `geometryType:null`, belongs to the `Tax Map Text - Ortho` group, and has an effective minimum scale of 1:3109.
-- Neither layer exposes feature fields or label configuration as a building-footprint feature layer.
+- Neither layer exposes feature fields or label configuration as a building-footprint feature layer. The related `StreetNum` annotation sublayers 16 and 30 are the supported municipal house-number source.
 
 Transparent public export tests used `format=png32`, `transparent=true`,
 `imageSR=3857`, `bboxSR=3857`, and `f=image`, including:
@@ -145,9 +147,10 @@ independently established.
   available. No public building polygon endpoint was verified there.
 
 Vector acquisition is consequently unresolved and does not block this display
-upgrade. The implementation uses the public Microsoft building snapshot and
-parcel download only. ESCB and OSM remain documented as comparison sources but
-are not bundled or loaded by the application.
+upgrade. The implementation uses the public Microsoft building snapshot, a
+dynamic AxisGIS `StreetNum` image overlay, and the parcel download. ESCB and
+OSM remain documented as comparison sources but are not bundled or loaded by
+the application.
 
 ## Served-browser evidence
 

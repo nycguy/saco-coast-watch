@@ -23,7 +23,7 @@
     "disclaimer": "This screen compares a selected static water surface with terrain. It is not a flood forecast, hydraulic model, road-closure prediction, or property-depth guarantee."
   },
   "terrain_source": {
-    "status": "not_verified_in_this_checkout",
+    "status": "reused_preliminary_artifacts",
     "authoritative_candidate": "Maine Office of GIS Elevation DEM Statewide ImageServer, derived from USGS 3DEP / Maine LiDAR products",
     "service_url": "https://gis.maine.gov/image/rest/services/DEM/Maine_Elevation_DEM_Statewide/ImageServer",
     "horizontal_crs": "EPSG:26919",
@@ -32,6 +32,9 @@
     "resolution_m": 1,
     "acquisition_date": null,
     "accuracy": null,
+    "reused_artifact_branch": "inundation-review-public",
+    "reused_artifact_commit": "0a0540a2059ffc0d8661dee56d0c089f60605fe8",
+    "metadata_status": "source_service_candidate_only; acquisition_vintage_accuracy_and_rights_unverified",
     "original_point_cloud": {
       "status": "not_available_in_checkout",
       "source": null
@@ -39,20 +42,22 @@
     "verification_note": "Do not publish modeled results until the source metadata, acquisition vintage, accuracy statement, vertical reference, and original classified point-cloud availability are independently recorded."
   },
   "permanent_water_source": {
-    "status": "configured_not_fetched",
+    "status": "inherited_unverified_from_reused_artifact",
     "source": "US Census TIGER/Line AREAWATER 2025, York County FIPS 23031",
     "method": "Mask mapped permanent-water polygons before screening; do not require ocean connectivity."
   },
   "overlay_sources": {
     "buildings": {
-      "status": "configured_not_fetched",
+      "status": "reused_preliminary_artifact",
       "name": "Maine ESCB building footprints",
-      "url": "https://gis.maine.gov/mapservices/rest/services/escb/escbContributorFeature/FeatureServer/25"
+      "url": "https://gis.maine.gov/mapservices/rest/services/escb/escbContributorFeature/FeatureServer/25",
+      "reused_artifact": "inundation-review-public/buildings.geojson"
     },
     "parcels": {
-      "status": "configured_not_fetched",
+      "status": "reused_preliminary_artifact",
       "name": "Public Saco parcel service",
-      "url": "https://services1.arcgis.com/quYj7DElPX8Xn4vi/arcgis/rest/services/Parcels_Public/FeatureServer/0"
+      "url": "https://services1.arcgis.com/quYj7DElPX8Xn4vi/arcgis/rest/services/Parcels_Public/FeatureServer/0",
+      "reused_artifact": "inundation-review-public/parcels.geojson"
     },
     "roads": {
       "status": "not_qualified",

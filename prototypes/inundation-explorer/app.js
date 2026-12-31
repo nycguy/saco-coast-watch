@@ -7,7 +7,15 @@
   const MANIFEST_URL = new URLSearchParams(location.search).get("fixture") === "1"
     ? "./fixtures/terrain-manifest.json"
     : "./terrain-manifest.json";
-  const state = { config: null, manifest: null, index: 0, map: null, layer: null, overlays: [] };
+  const state = {
+    config: null,
+    manifest: null,
+    index: 0,
+    map: null,
+    layer: null,
+    overlays: [],
+    requestId: 0,
+  };
   const $ = (id) => document.getElementById(id);
   const levelCount = (cfg) => cfg.elevation_scenarios.count;
   const levelFt = (cfg, index) => cfg.elevation_scenarios.min_ft_navd88 + index * (cfg.elevation_scenarios.increment_inches / 12);
@@ -35,10 +43,14 @@
 
   function clearMapLayers() {
     if (!state.map) return;
-    if (state.layer) state.map.removeLayer(state.layer);
+    clearScenarioLayer();
     state.overlays.forEach((layer) => state.map.removeLayer(layer));
-    state.layer = null;
     state.overlays = [];
+  }
+
+  function clearScenarioLayer() {
+    if (state.map && state.layer) state.map.removeLayer(state.layer);
+    state.layer = null;
   }
 
   function cellBounds(grid, row, col) {
@@ -52,7 +64,7 @@
   }
 
   function renderGrid() {
-    clearMapLayers();
+    clearScenarioLayer();
     const grid = state.manifest && state.manifest.grid;
     if (!grid || !Array.isArray(grid.elevations_m) || !state.map) return;
     const selectedM = levelFt(state.config, state.index) * 0.3048;
@@ -76,22 +88,73 @@
       ". Permanent mapped water is excluded; no ocean-connectivity assumption is used.");
   }
 
-  function addOverlays() {
+  async function fetchGeoJSON(source) {
+    const url = typeof source === "string" ? source : source && source.url;
+    if (!url) throw new Error("GeoJSON source URL is missing.");
+    const response = await fetch(url, { cache: "force-cache" });
+    if (!response.ok) throw new Error("GeoJSON source returned HTTP " + response.status + ".");
+    const data = await response.json();
+    if (!data || data.type !== "FeatureCollection" || !Array.isArray(data.features)) {
+      throw new Error("GeoJSON source is not a FeatureCollection.");
+    }
+    return data;
+  }
+
+  async function renderScenarioLayer() {
+    if (!state.map || (state.manifest && state.manifest.grid)) {
+      renderGrid();
+      return;
+    }
+    clearScenarioLayer();
+    const scenario = (state.manifest.scenario_layers || [])[state.index];
+    if (!scenario) {
+      setNotice("No terrain layer is available for this scenario.", true);
+      return;
+    }
+    const requestId = ++state.requestId;
+    try {
+      const data = await fetchGeoJSON(scenario);
+      if (requestId !== state.requestId) return;
+      state.layer = L.geoJSON(data, {
+        style: { color: "#0879b8", weight: 1, fillColor: "#19a4d9", fillOpacity: 0.42 },
+        onEachFeature: (feature, layer) => layer.bindPopup(
+          "Screened terrain below " + formatLevel(levelFt(state.config, state.index)) +
+          "<br><small>Static screening only; not a predicted flood depth.</small>"
+        ),
+      }).addTo(state.map);
+      const count = data.features.length;
+      setNotice(count + " reused preliminary terrain polygons loaded for " + formatLevel(levelFt(state.config, state.index)) +
+        ". Permanent mapped water is inherited from the prior artifact; no ocean-connectivity assumption is used. " +
+        "Source qualification remains open.");
+    } catch (error) {
+      if (requestId === state.requestId) setNotice("Terrain layer unavailable: " + error.message, true);
+    }
+  }
+
+  async function addOverlays() {
     const overlays = state.manifest.overlays || {};
     if (overlays.parcels) {
-      const parcels = L.geoJSON(overlays.parcels, {
-        style: (feature) => feature && feature.properties && feature.properties.subject
-          ? { color: "#d36b00", weight: 3, fill: false }
-          : { color: "#5c6d78", weight: 1, fill: false },
-        onEachFeature: (feature, layer) => layer.bindPopup("Parcel " +
-          ((feature.properties && feature.properties.parcel_id) || "unidentified") +
-          (feature.properties && feature.properties.subject ? " · subject property" : "")),
-      }).addTo(state.map);
-      state.overlays.push(parcels);
+      try {
+        const parcels = L.geoJSON(await fetchGeoJSON(overlays.parcels), {
+          style: (feature) => feature && feature.properties && feature.properties.subject
+            ? { color: "#d36b00", weight: 3, fill: false }
+            : { color: "#5c6d78", weight: 1, fill: false },
+          onEachFeature: (feature, layer) => layer.bindPopup("Parcel " +
+            ((feature.properties && feature.properties.parcel_id) || "unidentified") +
+            (feature.properties && feature.properties.subject ? " · subject property" : "")),
+        }).addTo(state.map);
+        state.overlays.push(parcels);
+      } catch (error) {
+        setNotice("Parcel overlay unavailable: " + error.message, true);
+      }
     }
     if (overlays.buildings) {
-      const buildings = L.geoJSON(overlays.buildings, { style: { color: "#242424", weight: 2, fill: false } }).addTo(state.map);
-      state.overlays.push(buildings);
+      try {
+        const buildings = L.geoJSON(await fetchGeoJSON(overlays.buildings), { style: { color: "#242424", weight: 2, fill: false } }).addTo(state.map);
+        state.overlays.push(buildings);
+      } catch (error) {
+        setNotice("Building overlay unavailable: " + error.message, true);
+      }
     }
   }
 
@@ -108,8 +171,8 @@
     });
     streets.addTo(state.map);
     L.control.layers({ Streets: streets }).addTo(state.map);
-    addOverlays();
-    renderGrid();
+    addOverlays().catch((error) => setNotice("Overlay data unavailable: " + error.message, true));
+    renderScenarioLayer();
   }
 
   function bindControls() {
@@ -117,30 +180,30 @@
     $("scenario").addEventListener("input", () => {
       state.index = Number($("scenario").value);
       updateReadout();
-      renderGrid();
+      renderScenarioLayer();
     });
     $("scenario-select").innerHTML = Array.from({ length: levelCount(state.config) }, (_, index) =>
       "<option value=\"" + index + "\">" + (index + 1) + ": " + formatLevel(levelFt(state.config, index)) + "</option>").join("");
     $("scenario-select").addEventListener("change", () => {
       state.index = Number($("scenario-select").value);
       updateReadout();
-      renderGrid();
+      renderScenarioLayer();
     });
     $("previous").addEventListener("click", () => {
       if (state.index > 0) state.index -= 1;
       updateReadout();
-      renderGrid();
+      renderScenarioLayer();
     });
     $("next").addEventListener("click", () => {
       if (state.index < levelCount(state.config) - 1) state.index += 1;
       updateReadout();
-      renderGrid();
+      renderScenarioLayer();
     });
     document.querySelectorAll("[data-level-ft]").forEach((button) => button.addEventListener("click", () => {
       const incrementFt = state.config.elevation_scenarios.increment_inches / 12;
       state.index = Math.round((Number(button.dataset.levelFt) - state.config.elevation_scenarios.min_ft_navd88) / incrementFt);
       updateReadout();
-      renderGrid();
+      renderScenarioLayer();
     }));
   }
 
@@ -156,6 +219,7 @@
       $("source-status").textContent = state.manifest.status === "validated_fixture" ? "Synthetic fixture" : state.manifest.status;
       $("coverage").textContent = state.config.study_area.name;
       if (state.manifest.status === "unavailable") setNotice(state.manifest.limitations.join(" "), true);
+      else if (Array.isArray(state.manifest.limitations)) setNotice(state.manifest.limitations.join(" "), false);
       initMap();
     } catch (error) {
       setNotice("Explorer unavailable: " + error.message, true);

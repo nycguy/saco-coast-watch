@@ -34,7 +34,12 @@ class InundationExplorerContract(unittest.TestCase):
         )
 
     def test_compact_manifest_and_fixture_schema(self):
-        self.assertEqual(self.manifest["status"], "unavailable")
+        self.assertEqual(self.manifest["status"], "reused_preliminary_artifacts")
+        self.assertEqual(len(self.manifest["scenario_layers"]), 97)
+        self.assertEqual(self.manifest["scenario_layers"][0]["layer_key"], "528")
+        self.assertEqual(self.manifest["scenario_layers"][-1]["layer_key"], "720")
+        self.assertEqual(self.manifest["overlays"]["buildings"]["feature_count_observed"], 1255)
+        self.assertEqual(self.manifest["overlays"]["parcels"]["feature_count_observed"], 1282)
         self.assertEqual(self.fixture["grid"]["width"] * self.fixture["grid"]["height"], len(self.fixture["grid"]["elevations_m"]))
         self.assertEqual(len(self.fixture["grid"]["permanent_water_mask"]), len(self.fixture["grid"]["elevations_m"]))
         self.assertEqual(self.fixture["overlays"]["subject_property_id"], "fixture-subject")
@@ -56,6 +61,8 @@ class InundationExplorerContract(unittest.TestCase):
         self.assertIn("97", self.html)
         self.assertIn("Explorer unavailable:", self.app)
         self.assertIn("Map library unavailable.", self.app)
+        self.assertIn("Terrain layer unavailable:", self.app)
+        self.assertIn("fetchGeoJSON", self.app)
 
     def test_no_runtime_workflow_dependency(self):
         for path in (EXPLORER / "index.html", EXPLORER / "app.js", EXPLORER / "config.json"):
@@ -105,6 +112,25 @@ class InundationExplorerContract(unittest.TestCase):
             manifest = json.loads(output_path.read_text())
             self.assertEqual(manifest["grid"]["permanent_water_mask"], [False, True, False, False])
             self.assertEqual(manifest["revision"], "test-revision")
+
+    def test_reused_artifact_manifest_has_exact_scenarios(self):
+        script = EXPLORER / "build_reused_artifact_manifest.py"
+        with tempfile.TemporaryDirectory() as directory:
+            output = pathlib.Path(directory) / "terrain-manifest.json"
+            subprocess.run(
+                [sys.executable, str(script), "--output", str(output)],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            manifest = json.loads(output.read_text())
+        layers = manifest["scenario_layers"]
+        self.assertEqual(len(layers), 97)
+        self.assertEqual(layers[0]["water_surface_ft_navd88"], 11)
+        self.assertEqual(layers[-1]["water_surface_ft_navd88"], 15)
+        self.assertEqual(len({layer["url"] for layer in layers}), 97)
+        self.assertTrue(all(layer["url"].startswith("https://raw.githubusercontent.com/") for layer in layers))
+        self.assertFalse(manifest["permanent_water_exclusion"]["ocean_connectivity_required"])
 
 
 if __name__ == "__main__":

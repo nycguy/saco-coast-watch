@@ -70,7 +70,7 @@ def main():
             failures += 1
             if failures <= 10: print("Tile header inaccessible:",key,str(ex)[:220],flush=True)
     if not selected:
-        raise RuntimeError(f"No intersecting DEM in first {min(len(keys),max_probes)} tile headers; {failures} inaccessible. Acquisition requires spatial tile index or a verified direct download, not a 2,984-file blind scan.")
+        raise RuntimeError(f"No intersecting DEM among {len(candidates)} spatially selected tiles; {failures} inaccessible. Check grid naming and AOI.")
     print("Selected tiles:",len(selected))
     datasets=[]
     try:

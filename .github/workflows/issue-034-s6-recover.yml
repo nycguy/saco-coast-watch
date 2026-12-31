@@ -66,7 +66,7 @@ jobs:
           products_dir="$(dirname "$(find recovered/native-dem -name native-dem-manifest.json -print -quit)")"
           echo "products_dir=$products_dir"
           find recovered/native-dem -maxdepth 5 -type f -name 'native-dem-manifest.json' -o -name 'developed-area-qa.json' -o -name 'dem_025cm.cog.tif' | sort
-          test -s "$products_dir/0.25cm/dem_025cm.cog.tif"
+          test -s "$products_dir/025cm/dem_025cm.cog.tif"
           test -s "$products_dir/developed-area-qa.json"
           python -u scripts/issue_034_s6_analyze.py \
             --products "$products_dir" \

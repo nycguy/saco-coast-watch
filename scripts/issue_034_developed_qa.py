@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Developed-area QA for the native ISSUE-034 DEM products.
 
-This is a screening and evidence layer, not a survey.  OSM roads/buildings
-are used only as public geometry masks and are explicitly labelled as such.
+This is a screening and evidence layer, not a survey.  Maine ESCB/Microdot
+building outlines are used for building masks; OSM building geometry is never
+used.  Roads, parking and vegetation remain public screening masks only.
 The LiDAR-derived raster and withheld ground points remain the elevation
 source.  Missing OSM features, catch basins, curbs, floors, foundations and
 entrances are reported as unknown rather than inferred.
@@ -30,6 +31,7 @@ UTM = "EPSG:26919"
 WGS84 = "EPSG:4326"
 AOI = (-70.410, 43.459, -70.368, 43.495)
 OVERPASS = "https://overpass-api.de/api/interpreter"
+MICRODOT_BUILDINGS = "https://gis.maine.gov/mapservices/rest/services/escb/escbContributorFeature/FeatureServer/25"
 
 
 def clean(geometries):
@@ -69,6 +71,40 @@ def osm_features():
             vegetation.append((Polygon(coords), tags))
     return {"roads": roads, "buildings": buildings, "parking": parking,
             "vegetation": vegetation, "drains": drains, "element_count": len(elements)}
+
+
+def microdot_buildings():
+    """Retrieve the Maine ESCB/Microdot building outlines, never OSM buildings."""
+    params = {
+        "where": "1=1", "geometry": f"{AOI[0]},{AOI[1]},{AOI[2]},{AOI[3]}",
+        "geometryType": "esriGeometryEnvelope", "inSR": 4326,
+        "spatialRel": "esriSpatialRelIntersects", "outFields": "OBJECTID",
+        "returnGeometry": "true", "returnIdsOnly": "true", "f": "json",
+    }
+    response = requests.get(MICRODOT_BUILDINGS + "/query", params=params, timeout=90)
+    response.raise_for_status()
+    ids = response.json().get("objectIds", [])
+    if not ids:
+        raise RuntimeError("Microdot/Maine ESCB returned no building features")
+    features = []
+    for start in range(0, len(ids), 200):
+        batch = ids[start:start + 200]
+        batch_params = {"objectIds": ",".join(str(i) for i in batch),
+                        "outFields": "*", "returnGeometry": "true", "f": "geojson"}
+        item = requests.get(MICRODOT_BUILDINGS + "/query", params=batch_params, timeout=90)
+        item.raise_for_status()
+        geojson = item.json()
+        features.extend(geojson.get("features", []))
+    if len(features) != len(ids):
+        raise RuntimeError(f"Microdot/Maine ESCB returned {len(features)} of {len(ids)} building features")
+    buildings = []
+    for feature in features:
+        geom = shape(feature["geometry"])
+        if geom.geom_type == "Polygon":
+            buildings.append((geom, feature.get("properties", {})))
+        elif geom.geom_type == "MultiPolygon":
+            buildings.extend((part, feature.get("properties", {})) for part in geom.geoms)
+    return buildings, len(features)
 
 
 def fallback_roads(repo_root: Path):
@@ -215,10 +251,22 @@ def main():
     x, y, z, withheld = points["x"], points["y"], points["z"], points["withheld"].astype(bool)
     try:
         raw = osm_features()
-        osm_status = {"status": "retrieved", "element_count": raw["element_count"], "source": OVERPASS}
+        osm_status = {"status": "retrieved", "element_count": raw["element_count"], "source": OVERPASS,
+                      "building_geometry_used": False}
     except Exception as exc:
         raw = {"roads": [], "buildings": [], "parking": [], "vegetation": [], "drains": [], "element_count": 0}
-        osm_status = {"status": "unavailable", "error": str(exc), "source": OVERPASS}
+        osm_status = {"status": "unavailable", "error": str(exc), "source": OVERPASS,
+                      "building_geometry_used": False}
+    try:
+        raw["buildings"], microdot_count = microdot_buildings()
+        building_status = {"status": "retrieved", "feature_count": microdot_count,
+                           "source": MICRODOT_BUILDINGS, "source_name": "Maine ESCB / Microdot",
+                           "osm_buildings_used": False}
+    except Exception as exc:
+        raw["buildings"] = []
+        building_status = {"status": "unavailable", "error": str(exc),
+                           "source": MICRODOT_BUILDINGS, "source_name": "Maine ESCB / Microdot",
+                           "osm_buildings_used": False}
     try:
         projected = project_features(raw)
     except Exception as exc:
@@ -253,8 +301,8 @@ def main():
     fine_categories = {k: categories[k] for k in ("paved_roads_osm_buffer", "driveways_and_parking_osm", "building_adjacent_all")}
     output = {"schema_version": 1, "assignment": "ISSUE-034-S5", "status": "developed_area_priority_qa",
               "source": {"native_dem_resolution_m": .25, "vertical_datum": "NAVD88 / Geoid18 source collection",
-                         "feature_geometry": "OSM masks are screening geometry, not authoritative municipal survey data.",
-                         "osm": osm_status},
+        "feature_geometry": "Maine ESCB/Microdot outlines are the building mask; roads, parking and vegetation are screening geometry.",
+                         "osm": osm_status, "microdot_buildings": building_status},
               "priorities": ["roads and transportation surfaces", "buildings and adjacent land", "other developed inland terrain", "beaches/dunes/coastal terrain"],
               "categories": results,
               "fine_resolution_evaluation": {"10cm": fine_resolution_eval(fine_categories, x, y, .10),
@@ -273,3 +321,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

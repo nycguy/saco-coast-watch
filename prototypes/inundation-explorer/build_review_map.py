@@ -25,14 +25,17 @@ with rasterio.open(DEM) as ds:
     z=ds.read(1,masked=True)
     valid=~np.ma.getmaskarray(z)&np.isfinite(z.data)
     # Census TIGER area-water polygons, including coastal water; fail closed on incomplete query.
-    url="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydrography/MapServer/0/query"
-    bounds=ds.bounds
-    params={"where":"1=1","geometry":f"{bounds.left},{bounds.bottom},{bounds.right},{bounds.top}","geometryType":"esriGeometryEnvelope","inSR":26919,"outSR":26919,"spatialRel":"esriSpatialRelIntersects","outFields":"*","returnGeometry":"true","f":"geojson"}
-    response=requests.get(url,params=params,timeout=120)
+    import tempfile
+    import fiona
+    url="https://www2.census.gov/geo/tiger/TIGER2025/AREAWATER/tl_2025_23031_areawater.zip"
+    response=requests.get(url,timeout=120)
     response.raise_for_status()
-    water=response.json()
-    if water.get("type")!="FeatureCollection" or not water.get("features") or water.get("exceededTransferLimit"):raise RuntimeError("Water mask unavailable or incomplete")
-    watermask=rasterize([(f["geometry"],1) for f in water["features"] if f.get("geometry")],out_shape=z.shape,transform=ds.transform,fill=0,dtype="uint8").astype(bool)
+    with tempfile.TemporaryDirectory() as tmp:
+        archive=Path(tmp)/"water.zip"
+        archive.write_bytes(response.content)
+        with fiona.open("zip://"+str(archive)) as source:
+            geoms=[(transform_geom(source.crs,ds.crs,f["geometry"]),1) for f in source if f["geometry"]]
+        watermask=rasterize(geoms,out_shape=z.shape,transform=ds.transform,fill=0,dtype="uint8").astype(bool)
     if not watermask.any():raise RuntimeError("Water mask empty")
     valid &= ~watermask
     print("Permanent water excluded cells",int(watermask.sum()),flush=True)

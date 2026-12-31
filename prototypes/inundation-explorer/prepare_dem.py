@@ -55,6 +55,7 @@ def main():
         y = (4000 + int(match.group(2))) * 1000
         if west-pad_m <= x <= east+pad_m and south-pad_m <= y <= north+pad_m:
             candidates.append(key)
+    print("Projected AOI UTM19N:",(west,south,east,north),"tile key suffix sample:",[k.rsplit("/",1)[-1] for k in keys[-12:]],flush=True)
     print("Spatially filtered candidate tiles:",len(candidates),"sample:",candidates[:8],flush=True)
     if not candidates: raise RuntimeError("No matching 19TCH tiles for AOI; verify filename grid before downloading")
     for key in candidates:

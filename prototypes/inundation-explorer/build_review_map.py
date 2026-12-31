@@ -16,11 +16,12 @@ from shapely.geometry import shape, mapping
 ROOT=Path("prototypes/inundation-explorer/output")
 DEM=ROOT/"ferry-beach-statewide-1m-dem-navd88-metres.tif"
 SEED=(-70.374,43.480)
-LEVELS=(13.5,14.0,14.5,15.0)
+LEVELS=tuple(i/48 for i in range(648,721))
 layers={}
 ponding={}
 terrain={}
 import base64
+import zlib
 with rasterio.open(DEM) as ds:
     z=ds.read(1,masked=True)
     valid=~np.ma.getmaskarray(z)&np.isfinite(z.data)
@@ -43,7 +44,7 @@ with rasterio.open(DEM) as ds:
     row,col=ds.index(x[0],y[0])
     # Quantized centimetre terrain for interactive point inspection; nodata sentinel.
     q=np.where(valid,np.rint(z.data*100),-32768).astype("<i2")
-    terrain={"width":ds.width,"height":ds.height,"bounds":list(ds.bounds),"crs":str(ds.crs),"data":base64.b64encode(q.tobytes()).decode("ascii")}
+    terrain={"width":ds.width,"height":ds.height,"bounds":list(ds.bounds),"crs":str(ds.crs),"data":base64.b64encode(zlib.compress(q.tobytes(),9)).decode("ascii")}
     for ft in LEVELS:
         wet=valid&(z.data<=ft*0.3048)
         features=[]
@@ -51,7 +52,9 @@ with rasterio.open(DEM) as ds:
             if value!=1:continue
             geo=transform_geom(ds.crs,"EPSG:4326",geom)
             features.append({"type":"Feature","properties":{"level_ft":ft},"geometry":geo})
-        layers[str(ft)]={"type":"FeatureCollection","features":features}
+        key=str(round(ft*48))
+        (ROOT/f"land-{key}.geojson").write_text(json.dumps({"type":"FeatureCollection","features":features},separators=(",",":")))
+        layers[key]=f"land-{key}.geojson"
         print(ft,"low land cells",int(wet.sum()),"polygons",len(features),flush=True)
 
 html="""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -68,12 +71,14 @@ const map=L.map('map').setView([43.482,-70.388],15);
 const streets=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
 const aerial=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagery © Esri'});
 aerial.addTo(map);L.control.layers({'Aerial':aerial,'Streets':streets}).addTo(map);
-let active, isolated, selected=14.5;
+let active, isolated, selected=14.5, requestId=0;
 const raw=atob(terrain.data), bytes=new Uint8Array(raw.length);
 for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
-const elevations=new DataView(bytes.buffer);
+let elevations;
+new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer().then(buffer=>{elevations=new DataView(buffer)}).catch(()=>{document.getElementById('notice').textContent+=' Elevation inspection unavailable on this browser.'});
 proj4.defs('EPSG:26919','+proj=utm +zone=19 +datum=NAD83 +units=m +no_defs');
 map.on('click',e=>{
+ if(!elevations)return;
  const [x,y]=proj4('EPSG:4326',terrain.crs,[e.latlng.lng,e.latlng.lat]);
  const [l,b,r,t]=terrain.bounds;
  const col=Math.floor((x-l)/(r-l)*terrain.width), row=Math.floor((t-y)/(t-b)*terrain.height);
@@ -83,15 +88,22 @@ map.on('click',e=>{
  const ft=cm/100/0.3048;
  L.popup().setLatLng(e.latlng).setContent('DEM elevation: '+ft.toFixed(2)+' ft (datum provisional)<br>Selected surface minus terrain: '+((selected-ft)*12).toFixed(1)+' in (not predicted depth)').openOn(map);
 });
-function show(level){
+async function show(level){
  selected=level;
- if(active)map.removeLayer(active); if(isolated)map.removeLayer(isolated);
- active=L.geoJSON(data[Number.isInteger(level)?level.toFixed(1):String(level)],{style:{color:'#0056b3',weight:1,fillColor:'#1597ed',fillOpacity:0.36}}).addTo(map);
- document.getElementById('level').textContent=level;
- document.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.level)===level)));
+ const id=++requestId;
+ document.getElementById('level').textContent=level.toFixed(4)+' ft';
+ try{
+ const response=await fetch(data[String(Math.round(level*48))]);
+ if(!response.ok)throw Error('Layer unavailable');
+ const geo=await response.json();
+ if(id!==requestId)return;
+ if(active)map.removeLayer(active);
+ active=L.geoJSON(geo,{style:{color:'#0056b3',weight:1,fillColor:'#1597ed',fillOpacity:0.45}}).addTo(map);
+ }catch(err){if(id===requestId){if(active)map.removeLayer(active);document.getElementById('level').textContent+=' (layer unavailable)';}}
 }
 const holder=document.getElementById('buttons');
-Object.keys(data).forEach(k=>{const b=document.createElement('button');b.textContent=k+' ft';b.dataset.level=k;b.onclick=()=>show(Number(k));holder.appendChild(b)});
+const slider=document.createElement('input');slider.type='range';slider.min=648;slider.max=720;slider.step=1;slider.value=696;slider.style.width='95%';slider.oninput=()=>show(Number(slider.value)/48);holder.appendChild(slider);
+[13.5,14,14.5,15].forEach(k=>{const b=document.createElement('button');b.textContent=k+' ft';b.onclick=()=>{slider.value=Math.round(k*48);show(k)};holder.appendChild(b)});
 show(14.5);
 </script></body></html>"""
 dest=ROOT/"ferry-beach-PRELIMINARY-review.html"

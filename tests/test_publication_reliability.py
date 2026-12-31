@@ -53,7 +53,9 @@ class ReliabilityTests(unittest.TestCase):
     def test_only_application_payload_changes_trigger_application_deployment(self):
         for path in ['index.html','js/publication.mjs','css/app.css','eastcast/app.mjs','push-sw.js','favicon.svg']:
             self.assertTrue(deploys_application('push',[path]),path)
-        self.assertFalse(deploys_application('push',['scripts/refresh_due.py','.github/workflows/update-wind-and-publish.yml','tests/test_workflow_contract.py']))
+        self.assertTrue(deploys_application('push',['scripts/refresh_due.py']))
+        self.assertTrue(deploys_application('push',['prototypes/inundation-explorer/index.html']))
+        self.assertFalse(deploys_application('push',['.github/workflows/update-wind-and-publish.yml','tests/test_workflow_contract.py']))
         self.assertFalse(deploys_application('repository_dispatch',['index.html']))
         self.assertTrue(deploys_application('workflow_dispatch',[]))
         self.assertTrue(deploys_application('push',None))

@@ -43,9 +43,14 @@ jobs:
       - name: Install geospatial toolchain
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends gdal-bin libgdal-dev pdal poppler-utils
-          python -m pip install --upgrade pip
-          python -m pip install "laspy[lazrs]" numpy scipy pyproj shapely geopandas rasterio
+          sudo apt-get install -y --no-install-recommends gdal-bin libgdal-dev poppler-utils curl bzip2
+          mkdir -p "$RUNNER_TEMP/issue-034-bin"
+          curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest \
+            | tar -xvj -C "$RUNNER_TEMP/issue-034-bin" --strip-components=1 bin/micromamba
+          export MAMBA_ROOT_PREFIX="$RUNNER_TEMP/issue-034-mamba"
+          "$RUNNER_TEMP/issue-034-bin/micromamba" create -y -p "$RUNNER_TEMP/issue-034-geo" \
+            -c conda-forge python=3.12 pdal gdal rasterio numpy scipy pyproj shapely geopandas laspy lazrs
+          echo "$RUNNER_TEMP/issue-034-geo/bin" >> "$GITHUB_PATH"
           pdal --version
           gdal_translate --version
           python - <<'PY'

@@ -141,6 +141,7 @@ def acquire(out: Path) -> dict:
             f"NOAA 10423 filename spatial index found no tiles for buffered AOI; listed {len(keys)} objects"
         )
     candidates = []
+    probe_samples = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=16) as pool:
         futures = {pool.submit(read_range, key): key for key in spatial_keys}
         for future in concurrent.futures.as_completed(futures):
@@ -151,16 +152,20 @@ def acquire(out: Path) -> dict:
             except Exception as exc:  # retain an audit trail for rejected objects
                 candidates.append({"key": key, "header_error": str(exc)})
                 continue
-            if header and intersects(header, bounds):
-                candidates.append({"key": key, "header": header})
-    selected = [x for x in candidates if x.get("header")]
+            if len(probe_samples) < 10:
+                probe_samples.append({"key": key, "bytes": len(raw), "prefix_hex": raw[:16].hex(),
+                                      "has_las_signature": raw[:4] == b"LASF"})
+            if header:
+                candidates.append({"key": key, "header": header, "intersects": intersects(header, bounds)})
+    selected = [x for x in candidates if x.get("header") and x.get("intersects")]
     if not selected:
         headers = [x for x in candidates if x.get("header")]
         diagnostic = {
             "schema_version": 1, "listed_laz_objects": len(keys),
             "header_parse_successes": len(headers), "header_parse_failures": len(candidates) - len(headers),
             "buffered_aoi_utm19n": list(bounds),
-            "sample_headers": headers[:25], "sample_keys": keys[:25],
+            "filename_prefiltered_objects": len(spatial_keys), "probe_samples": probe_samples,
+            "sample_headers": headers[:25], "sample_keys": spatial_keys[:25],
             "header_extent_summary": {
                 field: {"min": min((x["header"][field] for x in headers), default=None),
                         "max": max((x["header"][field] for x in headers), default=None)}

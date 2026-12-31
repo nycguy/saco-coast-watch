@@ -23,6 +23,7 @@ class InundationExplorerContract(unittest.TestCase):
         self.grid = json.loads((EXPLORER / "terrain-grid.json").read_text())
         self.acquisition = json.loads((EXPLORER / "acquisition-manifest.json").read_text())
         self.comparison = json.loads((EXPLORER / "terrain-comparison.json").read_text())
+        self.pointcloud = json.loads((EXPLORER / "pointcloud-terrain-manifest.json").read_text())
         self.fixture = json.loads((EXPLORER / "fixtures" / "terrain-manifest.json").read_text())
         self.html = (EXPLORER / "index.html").read_text()
         self.app = (EXPLORER / "app.js").read_text()
@@ -79,6 +80,8 @@ class InundationExplorerContract(unittest.TestCase):
         self.assertIn("?compact=1", self.html)
         self.assertIn("L.canvas", self.app)
         self.assertIn("8 m averaged terrain representation", self.app)
+        self.assertEqual(self.manifest["multiresolution"]["status"], "point_cloud_blocked_no_native_products_emitted")
+        self.assertIn("Native 25 cm", self.html)
 
     def test_mobile_controls_and_error_path_exist(self):
         self.assertIn('viewport-fit=cover', self.html)
@@ -90,6 +93,16 @@ class InundationExplorerContract(unittest.TestCase):
         self.assertIn("Map library unavailable.", self.app)
         self.assertIn("Terrain layer unavailable:", self.app)
         self.assertIn("fetchGeoJSON", self.app)
+
+    def test_pointcloud_scope_is_fail_closed(self):
+        self.assertEqual(self.pointcloud["status"], "blocked_point_cloud_unavailable")
+        self.assertEqual(self.pointcloud["requested_resolutions_m"], [0.25, 0.5, 1.0])
+        self.assertEqual(len(self.pointcloud["products"]), 3)
+        self.assertTrue(all(product["status"] == "not_generated" for product in self.pointcloud["products"]))
+        self.assertIn("not resampled", self.pointcloud["scientific_boundary"])
+        script = (EXPLORER / "build_pointcloud_dem_products.py").read_text()
+        self.assertIn("classified LAS/LAZ/COPC", script)
+        self.assertIn("GROUND_CLASSES", script)
 
     def test_no_runtime_workflow_dependency(self):
         for path in (EXPLORER / "index.html", EXPLORER / "app.js", EXPLORER / "config.json"):

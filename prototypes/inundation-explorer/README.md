@@ -30,3 +30,17 @@ increments: exactly 97 scenarios.
 Road and drainage analysis is tracked in road-analysis.json. Bare-earth or
 threshold polygons do not establish road crown, gutter, catch-basin or driveway
 elevations.
+
+## Native point-cloud terrain scope
+
+`build_pointcloud_dem_products.py` is the fail-closed processing entry point for
+classified LAS/LAZ/COPC input. It is designed to report point density, 25 cm
+cell occupancy, interpolation distance, unsupported cells, withheld-ground
+validation and 25/50 cm/1 m COG outputs. It will not resample the existing 1 m
+DEM and will not emit products without a real classified point cloud and
+source-specific CRS/geoid review.
+
+`pointcloud-terrain-manifest.json` records the current blocked state. NOAA
+collection 10423 could not be reached from the managed environment, so the
+application continues to expose the existing OGIS-derived fallback and does
+not claim native 25 cm coverage.

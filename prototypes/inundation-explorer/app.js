@@ -306,6 +306,10 @@
       $("source-status").textContent = state.grid
         ? "Acquired OGIS compact candidate (8 m averaged overlap); full threshold fallback remains available"
         : state.manifest.status === "validated_fixture" ? "Synthetic fixture" : state.manifest.status;
+      const multiresolution = state.manifest.multiresolution;
+      if (multiresolution) $("resolution-status").textContent = multiresolution.status === "validated_pointcloud_products"
+        ? "Native terrain delivery: 1 m overview · 50 cm intermediate · 25 cm detail"
+        : "Native 25 cm / 50 cm products are blocked until classified point-cloud acquisition and validation; no raster resampling is presented as measured detail.";
       $("coverage").textContent = state.config.study_area.name;
       if (state.manifest.status === "unavailable") setNotice(state.manifest.limitations.join(" "), true);
       else if (Array.isArray(state.manifest.limitations)) setNotice(state.manifest.limitations.join(" "), false);

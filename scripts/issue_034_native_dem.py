@@ -148,6 +148,7 @@ def acquire(out: Path) -> dict:
             "next_action": "Inspect actual LAS header CRS/extent and collection tile naming before selecting or downloading tiles.",
         }
         (out / "acquisition-diagnostics.json").write_text(json.dumps(diagnostic, indent=2) + "\n")
+        print(json.dumps({"acquisition_diagnostics": diagnostic}, indent=2), flush=True)
         raise RuntimeError(f"No 10423 LAS/LAZ header intersects buffered AOI; listed {len(keys)} objects; diagnostics written")
 
     files = []

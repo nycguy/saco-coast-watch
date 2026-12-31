@@ -69,7 +69,8 @@ def main():
     print("Projected AOI UTM19N:",(west,south,east,north),"tile key suffix sample:",[k.rsplit("/",1)[-1] for k in keys[-12:]],flush=True)
     print("Nearest decoded tiles (distance metres, filename, UTM x/y):",sorted(nearest)[:15],flush=True)
     print("Spatially filtered candidate tiles:",len(candidates),"sample:",candidates[:8],flush=True)
-    if not candidates: raise RuntimeError("No matching 19T MGRS tiles for AOI; verify filename grid before downloading")
+    if not candidates:
+        raise RuntimeError("USGS project tile collection has no matching coverage for Ferry Beach. Do not fabricate DEM; use statewide 1m image service or TNM spatial product query.")
     for key in candidates:
         url = urljoin(BUCKET, key)
         try:

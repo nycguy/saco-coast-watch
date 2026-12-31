@@ -237,18 +237,6 @@ jobs:
 
 
 
-      - name: Install preliminary inundation review map (publicly accessible, not linked from navigation)
-        if: needs.due.outputs.deploy == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          mkdir -p /tmp/inundation-review-artifact dist/inundation-review
-          gh run download 52885673043 --repo "${GITHUB_REPOSITORY}" --name ferry-beach-dem-review --dir /tmp/inundation-review-artifact
-          test -s /tmp/inundation-review-artifact/ferry-beach-PRELIMINARY-review.html
-          cp /tmp/inundation-review-artifact/ferry-beach-PRELIMINARY-review.html dist/inundation-review/index.html
-          grep -q 'Not validated, not a flood forecast' dist/inundation-review/index.html
-          echo 'Preliminary review map staged; private eyewitness reports and photos not included.'
       - name: Browser map smoke test before publishing
         if: github.event_name != 'schedule' && github.event_name != 'repository_dispatch'
         run: |

@@ -29,6 +29,8 @@ jobs:
             --output prototypes/inundation-explorer/output/preliminary-14p5.geojson
       - name: QA provisional seed and connectivity at four elevation presets
         run: python prototypes/inundation-explorer/qa_seed_connectivity.py
+      - name: Detect sudden inundation connectivity transitions
+        run: python prototypes/inundation-explorer/qa_connectivity_thresholds.py
       - name: Upload clipped source DEM for review (not public Pages)
         uses: actions/upload-artifact@v7.0.0
         with:

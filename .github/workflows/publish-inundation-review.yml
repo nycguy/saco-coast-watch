@@ -18,7 +18,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download 52888657641 --repo "$GITHUB_REPOSITORY" --name ferry-beach-dem-review --dir /tmp/review
+          gh run watch 52891559573 --repo "$GITHUB_REPOSITORY" --exit-status --interval 10
+          gh run download 52891559573 --repo "$GITHUB_REPOSITORY" --name ferry-beach-dem-review --dir /tmp/review
           python3 - <<'PY'
           from pathlib import Path
           p=Path('/tmp/review/ferry-beach-PRELIMINARY-review.html')
@@ -26,6 +27,11 @@ jobs:
           assert 'const data=' in s and 'L.geoJSON' in s
           s=s.replace('data[String(level)]','data[Number.isInteger(level) ? level.toFixed(1) : String(level)]')
           s=s.replace('not approved for public release','public preliminary review only')
+          assert 'Static low-land elevation screening' in s
+          import json
+          for i in range(648,721):
+              layer=Path(f'/tmp/review/land-{i}.geojson')
+              assert json.loads(layer.read_text())['type']=='FeatureCollection'
           p.write_text(s)
           PY
       - name: Publish isolated public review branch
@@ -33,7 +39,8 @@ jobs:
           git fetch origin inundation-review-public
           git switch -C inundation-review-public FETCH_HEAD
           cp /tmp/review/ferry-beach-PRELIMINARY-review.html index.html
-          git add index.html
+          cp /tmp/review/land-*.geojson .
+          git add index.html land-*.geojson
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git diff --cached --quiet || git commit -m "Publish preliminary modeled inundation review only"

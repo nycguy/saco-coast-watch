@@ -6,6 +6,7 @@ Review AOI coordinates and source coverage before using the result.
 """
 import json
 import os
+import re
 from pathlib import Path
 from urllib.parse import urljoin
 import xml.etree.ElementTree as ET
@@ -39,13 +40,24 @@ def main():
         if not token: break
     if not keys: raise RuntimeError("No GeoTIFF tiles returned; inspect USGS source endpoint")
     print("Candidate tiles:",len(keys), "sample keys:", keys[:12], flush=True)
-    # Prevent thousands of remote header probes from consuming the entire CI budget.
-    # The tile index must be spatially narrowed before a production acquisition.
-    max_probes = int(os.environ.get("DEM_MAX_HEADER_PROBES", "100"))
+    # OPR filenames encode UTM 19N kilometre tile origins (e.g. 19TCH387815).
+    # Filter by projected AOI before making expensive remote GeoTIFF header requests.
+    from rasterio.warp import transform_bounds
+    west, south, east, north = transform_bounds("EPSG:4326", "EPSG:26919", *BBOX)
+    pad_m = 2500  # conservative padding for 1.5 km tiles
     selected=[]
     failures=0
-    for key in keys[:max_probes]:
-        # GDAL /vsicurl streams only raster headers and needed blocks.
+    candidates=[]
+    for key in keys:
+        match = re.search(r"19TCH(\\d{3})(\\d{3})\\.tif$", key, re.I)
+        if not match: continue
+        x = int(match.group(1)) * 1000
+        y = (4000 + int(match.group(2))) * 1000
+        if west-pad_m <= x <= east+pad_m and south-pad_m <= y <= north+pad_m:
+            candidates.append(key)
+    print("Spatially filtered candidate tiles:",len(candidates),"sample:",candidates[:8],flush=True)
+    if not candidates: raise RuntimeError("No matching 19TCH tiles for AOI; verify filename grid before downloading")
+    for key in candidates:
         url = urljoin(BUCKET, key)
         try:
             with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR"):

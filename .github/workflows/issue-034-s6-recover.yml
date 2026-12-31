@@ -37,6 +37,7 @@ jobs:
           export MAMBA_ROOT_PREFIX="$RUNNER_TEMP/issue-034-mamba"
           "$RUNNER_TEMP/issue-034-bin/micromamba" create -y -p "$RUNNER_TEMP/issue-034-geo" \
             -c conda-forge python=3.12 gdal rasterio numpy scipy pyproj shapely geopandas
+          export PATH="$RUNNER_TEMP/issue-034-geo/bin:$PATH"
           echo "$RUNNER_TEMP/issue-034-geo/bin" >> "$GITHUB_PATH"
           python - <<'PY'
           import geopandas, numpy, rasterio, scipy, shapely, pyproj
@@ -93,10 +94,12 @@ jobs:
             git -C "$publish_dir" checkout -q --orphan terrain-delivery-034
             git -C "$publish_dir" rm -rf . >/dev/null 2>&1 || true
           fi
-          rm -rf "$publish_dir"/terrain-tiles "$publish_dir"/analysis "$publish_dir"/diagnostics
-          mkdir -p "$publish_dir"/terrain-tiles "$publish_dir"/analysis "$publish_dir"/diagnostics
-          cp -R "$RUNNER_TEMP/issue-034-s6-output/terrain-tiles/." "$publish_dir"/terrain-tiles/
-          cp "$RUNNER_TEMP/issue-034-s6-output/terrain-tile-index.json" "$publish_dir"/terrain-tile-index.json
+          rm -rf "$publish_dir"/terrain-tiles-25cm "$publish_dir"/terrain-tiles-1m "$publish_dir"/analysis "$publish_dir"/diagnostics
+          mkdir -p "$publish_dir"/terrain-tiles-25cm "$publish_dir"/terrain-tiles-1m "$publish_dir"/analysis "$publish_dir"/diagnostics
+          cp -R "$RUNNER_TEMP/issue-034-s6-output/terrain-tiles-25cm/." "$publish_dir"/terrain-tiles-25cm/
+          cp -R "$RUNNER_TEMP/issue-034-s6-output/terrain-tiles-1m/." "$publish_dir"/terrain-tiles-1m/
+          cp "$RUNNER_TEMP/issue-034-s6-output/terrain-tile-index-25cm.json" "$publish_dir"/terrain-tile-index-25cm.json
+          cp "$RUNNER_TEMP/issue-034-s6-output/terrain-tile-index-1m.json" "$publish_dir"/terrain-tile-index-1m.json
           cp "$RUNNER_TEMP/issue-034-s6-output/permanent-water.geojson" "$publish_dir"/permanent-water.geojson
           cp "$RUNNER_TEMP/issue-034-s6-output/buildings.geojson" "$publish_dir"/buildings.geojson
           cp "$RUNNER_TEMP/issue-034-s6-output/"*.json "$publish_dir"/analysis/

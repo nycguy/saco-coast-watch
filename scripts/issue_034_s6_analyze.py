@@ -272,11 +272,16 @@ def building_report(products: Path, output: Path, work: Path):
     return report
 
 
-def build_tiles(products: Path, output: Path, tile_size=256):
+def build_tiles(products: Path, output: Path, resolution_key="0.25", tile_size=512, water_geojson=None):
     manifest = load_json(products / "native-dem-manifest.json")
-    dem_path = products / manifest["products"]["0.25"]["dem_cog"]
+    product = manifest["products"][resolution_key]
+    dem_path = products / product["dem_cog"]
     tiles = []
-    tile_dir = output / "terrain-tiles"; tile_dir.mkdir(parents=True, exist_ok=True)
+    suffix = "25cm" if resolution_key == "0.25" else "1m"
+    tile_dir = output / f"terrain-tiles-{suffix}"; tile_dir.mkdir(parents=True, exist_ok=True)
+    water_geometries = []
+    if water_geojson and Path(water_geojson).exists():
+        water_geometries = [shape(f["geometry"]) for f in load_json(water_geojson).get("features", []) if f.get("geometry")]
     with rasterio.open(dem_path) as src:
         width, height = src.width, src.height
         for row0 in range(0, height, tile_size):
@@ -287,13 +292,18 @@ def build_tiles(products: Path, output: Path, tile_size=256):
                 nodata = src.nodata if src.nodata is not None else -9999
                 valid = np.isfinite(arr) & (arr != nodata)
                 encoded[:h, :w][valid] = np.clip(np.rint(arr[valid] * 100), -32767, 32767).astype("int16")
-                name = f"r{row0//tile_size:04d}_c{col0//tile_size:04d}.bin.gz"
-                (tile_dir / name).write_bytes(gzip.compress(encoded.tobytes(), compresslevel=9, mtime=0))
+                water = np.zeros((tile_size, tile_size), dtype="uint8")
                 bounds = src.window_bounds(((row0, row0+h), (col0, col0+w)))
+                if water_geometries:
+                    water[:h, :w] = geometry_mask(water_geometries, out_shape=(h, w), transform=src.window_transform(((row0, row0+h), (col0, col0+w))), invert=True).astype("uint8")
+                name = f"r{row0//tile_size:04d}_c{col0//tile_size:04d}.bin.gz"
+                (tile_dir / name).write_bytes(gzip.compress(encoded.tobytes() + water.tobytes(), compresslevel=9, mtime=0))
                 wgs = gpd.GeoSeries([box(bounds.left, bounds.bottom, bounds.right, bounds.top)], crs=UTM).to_crs(WGS84).total_bounds.tolist()
-                tiles.append({"row": row0//tile_size, "col": col0//tile_size, "path": f"terrain-tiles/{name}", "width": w, "height": h, "bbox_utm19n": [bounds.left, bounds.bottom, bounds.right, bounds.top], "bbox_wgs84": [wgs[0], wgs[1], wgs[2], wgs[3]]})
-    tile_index = {"schema_version": 1, "encoding": "gzip-compressed little-endian signed int16 centimetres NAVD88; -32768 nodata", "tile_size": tile_size, "source_resolution_m": .25, "crs": UTM, "vertical_datum": "NAVD88", "tiles": tiles}
-    (output / "terrain-tile-index.json").write_text(json.dumps(tile_index, indent=2) + "\n")
+                tiles.append({"row": row0//tile_size, "col": col0//tile_size, "path": f"terrain-tiles-{suffix}/{name}", "width": w, "height": h, "bbox_utm19n": [bounds.left, bounds.bottom, bounds.right, bounds.top], "bbox_wgs84": [wgs[0], wgs[1], wgs[2], wgs[3]]})
+    tile_index = {"schema_version": 1, "encoding": "gzip-compressed int16 centimetres followed by uint8 permanent-water mask; little-endian; -32768 elevation nodata", "tile_size": tile_size, "source_resolution_m": float(resolution_key), "crs": UTM, "vertical_datum": "NAVD88", "permanent_water_mask": bool(water_geometries), "tiles": tiles}
+    (output / f"terrain-tile-index-{suffix}.json").write_text(json.dumps(tile_index, indent=2) + "\n")
+    if suffix == "25cm":
+        (output / "terrain-tile-index.json").write_text(json.dumps(tile_index, indent=2) + "\n")
     return tile_index
 
 
@@ -326,11 +336,12 @@ def main():
     ap.add_argument("--repo-root", type=Path, default=Path("."))
     args = ap.parse_args(); args.output.mkdir(parents=True, exist_ok=True); args.work.mkdir(parents=True, exist_ok=True)
     quality = normalize_qa(args.products, args.output)
+    water = fetch_permanent_water(args.products, args.output)
     roads = road_report(args.products, args.output, args.repo_root)
     buildings = building_report(args.products, args.output, args.work)
-    tiles = build_tiles(args.products, args.output)
-    water = fetch_permanent_water(args.products, args.output)
-    summary = {"schema_version": 1, "assignment": "ISSUE-034-S6", "source_artifact": {"run_id": 52988002060, "artifact_id": 18341739176, "sha256": "05f384ba3054b8568c74195a6ae19a675cfdba3d94f6288d42a46e08329a42f0"}, "outputs": {"quality_categories": len(quality["categories"]), "roads": sorted(roads["roads"]), "building_count": buildings["building_count"], "terrain_tiles": len(tiles["tiles"]), "permanent_water_features": water["feature_count"]}, "permanent_water": water}
+    tiles = build_tiles(args.products, args.output, "0.25", water_geojson=args.output / "permanent-water.geojson")
+    overview_tiles = build_tiles(args.products, args.output, "1.0", water_geojson=args.output / "permanent-water.geojson")
+    summary = {"schema_version": 1, "assignment": "ISSUE-034-S6", "source_artifact": {"run_id": 52988002060, "artifact_id": 18341739176, "sha256": "05f384ba3054b8568c74195a6ae19a675cfdba3d94f6288d42a46e08329a42f0"}, "outputs": {"quality_categories": len(quality["categories"]), "roads": sorted(roads["roads"]), "building_count": buildings["building_count"], "terrain_tiles_25cm": len(tiles["tiles"]), "terrain_tiles_1m": len(overview_tiles["tiles"]), "permanent_water_features": water["feature_count"]}, "permanent_water": water}
     (args.output / "s6-summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     (args.output / "analysis-summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))

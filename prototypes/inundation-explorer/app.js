@@ -8,13 +8,14 @@
   const ROAD_EVIDENCE_URL = "./road-evidence.json";
   const MANIFEST_URL = new URLSearchParams(location.search).get("fixture") === "1"
     ? "./fixtures/terrain-manifest.json"
-    : "./terrain-manifest.json";
+    : "./native-terrain-manifest.json";
   const state = {
     config: null,
     manifest: null,
     sourceEvidence: null,
     roadEvidence: null,
     grid: null,
+    native: null,
     compactRequested: new URLSearchParams(location.search).get("compact") === "1",
     index: 0,
     map: null,
@@ -124,7 +125,88 @@
       "This candidate covers only the recovered OGIS overlap; the full-coverage threshold fallback remains available without ?compact=1.");
   }
 
+  function intersects(a, b) {
+    return !(a[2] < b[0] || a[0] > b[2] || a[3] < b[1] || a[1] > b[3]);
+  }
+
+  async function decodeNativeTile(tile) {
+    if (tile.data) return tile;
+    const response = await fetch(state.native.base + tile.path, { cache: "force-cache" });
+    if (!response.ok) throw new Error("native terrain tile returned HTTP " + response.status + ".");
+    if (!("DecompressionStream" in window)) throw new Error("This browser cannot decompress native terrain tiles.");
+    const stream = new Response(new Blob([await response.arrayBuffer()]).stream().pipeThrough(new DecompressionStream("gzip")));
+    const bytes = new Uint8Array(await stream.arrayBuffer());
+    const count = state.native.tileSize * state.native.tileSize;
+    tile.data = { elevations: new Int16Array(bytes.buffer, bytes.byteOffset, count), water: new Uint8Array(bytes.buffer, bytes.byteOffset + count * 2, count) };
+    return tile;
+  }
+
+  function nativeTileImage(tile, selectedM) {
+    const canvas = document.createElement("canvas");
+    canvas.width = state.native.tileSize; canvas.height = state.native.tileSize;
+    const ctx = canvas.getContext("2d");
+    const image = ctx.createImageData(canvas.width, canvas.height);
+    const depthMax = Math.max(0.5, selectedM - 2.5);
+    for (let i = 0; i < tile.data.elevations.length; i += 1) {
+      const elevation = tile.data.elevations[i] / 100;
+      if (tile.data.water[i] || tile.data.elevations[i] === -32768 || elevation > selectedM) continue;
+      image.data[i * 4] = 25; image.data[i * 4 + 1] = 164; image.data[i * 4 + 2] = 217;
+      image.data[i * 4 + 3] = Math.min(190, 55 + Math.round(135 * Math.min(1, (selectedM - elevation) / depthMax)));
+    }
+    ctx.putImageData(image, 0, 0);
+    return canvas.toDataURL("image/png");
+  }
+
+  async function loadNativeIndex() {
+    const resolution = state.map && state.map.getZoom() < 17 ? "1m" : "25cm";
+    if (state.native.index && state.native.resolution === resolution) return state.native.index;
+    const response = await fetch(state.native.manifest[resolution === "1m" ? "tile_index_1m_url" : "tile_index_25cm_url"], { cache: "force-cache" });
+    if (!response.ok) throw new Error("native terrain index returned HTTP " + response.status + ".");
+    state.native.index = await response.json();
+    state.native.resolution = resolution;
+    state.native.tileSize = state.native.index.tile_size;
+    state.native.base = state.native.manifest.delivery_base;
+    state.native.layers.forEach((layer) => { if (state.map.hasLayer(layer)) state.map.removeLayer(layer); });
+    state.native.layers.clear();
+    return state.native.index;
+  }
+
+  async function renderNativeTerrain() {
+    if (!state.map || !state.native) return;
+    const token = ++state.requestId;
+    try {
+      const index = await loadNativeIndex();
+      const bounds = state.map.getBounds();
+      const view = [bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()];
+      const selectedM = levelFt(state.config, state.index) * 0.3048;
+      const visible = index.tiles.filter((tile) => intersects(tile.bbox_wgs84, view));
+      for (const tile of visible) {
+        await decodeNativeTile(tile);
+        if (token !== state.requestId) return;
+        const layer = state.native.layers.get(tile.path) || L.imageOverlay("", [[tile.bbox_wgs84[1], tile.bbox_wgs84[0]], [tile.bbox_wgs84[3], tile.bbox_wgs84[2]]], { opacity: 1, interactive: false });
+        layer.setUrl(nativeTileImage(tile, selectedM));
+        if (!state.map.hasLayer(layer)) layer.addTo(state.map);
+        state.native.layers.set(tile.path, layer);
+      }
+      state.native.layers.forEach((layer, path) => { if (!visible.some((tile) => tile.path === path)) state.map.removeLayer(layer); });
+      setNotice(visible.length + " native " + state.native.resolution + " terrain tiles loaded below " + formatLevel(levelFt(state.config, state.index)) + ". Permanent water is masked; no ocean-connectivity assumption is used. Depth is a static terrain proxy.");
+    } catch (error) {
+      if (token === state.requestId) setNotice("Native terrain unavailable: " + error.message, true);
+    }
+  }
+
   function inspectGridAt(event) {
+    if (state.native && state.native.index) {
+      const tile = state.native.index.tiles.find((candidate) => event.latlng.lng >= candidate.bbox_wgs84[0] && event.latlng.lng <= candidate.bbox_wgs84[2] && event.latlng.lat >= candidate.bbox_wgs84[1] && event.latlng.lat <= candidate.bbox_wgs84[3]);
+      if (!tile || !tile.data) return;
+      const col = Math.max(0, Math.min(state.native.tileSize - 1, Math.floor((event.latlng.lng - tile.bbox_wgs84[0]) / (tile.bbox_wgs84[2] - tile.bbox_wgs84[0]) * state.native.tileSize)));
+      const row = Math.max(0, Math.min(state.native.tileSize - 1, Math.floor((tile.bbox_wgs84[3] - event.latlng.lat) / (tile.bbox_wgs84[3] - tile.bbox_wgs84[1]) * state.native.tileSize)));
+      const i = row * state.native.tileSize + col;
+      if (tile.data.water[i]) { L.popup().setLatLng(event.latlng).setContent("Permanent mapped water excluded from terrain screening.<br><small>USGS NHD waterbody mask; no ocean-connectivity assumption.</small>").openOn(state.map); return; }
+      const elevation = tile.data.elevations[i] / 100;
+      const content = tile.data.elevations[i] === -32768 ? "No supported terrain value is available at this location." : "Ground elevation: " + (elevation / 0.3048).toFixed(2) + " ft NAVD88<br>Potential static depth: " + Math.max(0, levelFt(state.config, state.index) - elevation / 0.3048).toFixed(2) + " ft<br><small>Native " + state.native.resolution + " terrain; not a floor, pavement or flood prediction.</small>";
+      L.popup().setLatLng(event.latlng).setContent(content).openOn(state.map); return;
+    }
     const grid = state.grid;
     if (!grid || !state.map) return;
     const west = grid.bbox_wgs84[0];
@@ -159,6 +241,7 @@
   }
 
   async function renderScenarioLayer() {
+    if (state.native) { renderNativeTerrain(); return; }
     if (!state.map || state.grid) {
       renderGrid();
       return;
@@ -214,6 +297,14 @@
         setNotice("Building overlay unavailable: " + error.message, true);
       }
     }
+    if (overlays.permanent_water) {
+      try {
+        const water = L.geoJSON(await fetchGeoJSON(overlays.permanent_water), { style: { color: "#315b7d", weight: 1, fillColor: "#4d84a8", fillOpacity: 0.35 }, onEachFeature: (feature, layer) => layer.bindPopup("Permanent water excluded from terrain screening.") }).addTo(state.map);
+        state.overlays.push(water);
+      } catch (error) {
+        setNotice("Permanent-water mask unavailable: " + error.message, true);
+      }
+    }
     if (state.compactRequested && overlays.road_profiles_acquired) {
       try {
         const roads = L.geoJSON(await fetchGeoJSON(overlays.road_profiles_acquired), {
@@ -249,6 +340,7 @@
     streets.addTo(state.map);
     L.control.layers({ Streets: streets, Aerial: aerial }).addTo(state.map);
     state.map.on("click", inspectGridAt);
+    state.map.on("moveend", () => { if (state.native) renderNativeTerrain(); });
     addOverlays().catch((error) => setNotice("Overlay data unavailable: " + error.message, true));
     renderScenarioLayer();
   }
@@ -295,6 +387,7 @@
       state.roadEvidence = await responses[3].json();
       if (levelCount(state.config) !== 97) throw new Error("Elevation configuration must contain exactly 97 scenarios.");
       if (state.manifest.grid) state.grid = state.manifest.grid;
+      if (state.manifest.native_terrain) state.native = { manifest: state.manifest.native_terrain, layers: new Map(), index: null };
       else if (state.compactRequested && state.manifest.compact_grid && state.manifest.compact_grid.url) {
         const compactResponse = await fetch(state.manifest.compact_grid.url, { cache: "force-cache" });
         if (!compactResponse.ok) throw new Error("Compact terrain grid returned HTTP " + compactResponse.status + ".");
@@ -303,11 +396,14 @@
       bindControls();
       updateReadout();
       renderEvidence();
-      $("source-status").textContent = state.grid
+      $("source-status").textContent = state.native
+        ? "Native classified-ground terrain: 25 cm detail / 1 m overview"
+        : state.grid
         ? "Acquired OGIS compact candidate (8 m averaged overlap); full threshold fallback remains available"
         : state.manifest.status === "validated_fixture" ? "Synthetic fixture" : state.manifest.status;
       const multiresolution = state.manifest.multiresolution;
-      if (multiresolution) $("resolution-status").textContent = multiresolution.status === "validated_pointcloud_products"
+      if (state.native) $("resolution-status").textContent = "Native terrain delivery: 1 m overview · 25 cm detail · dynamic visible-tile thresholding"
+      else if (multiresolution) $("resolution-status").textContent = multiresolution.status === "validated_pointcloud_products"
         ? "Native terrain delivery: 1 m overview · 50 cm intermediate · 25 cm detail"
         : "Native 25 cm / 50 cm products are blocked until classified point-cloud acquisition and validation; no raster resampling is presented as measured detail.";
       $("coverage").textContent = state.config.study_area.name;

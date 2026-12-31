@@ -49,6 +49,7 @@ def main():
     selected=[]
     failures=0
     candidates=[]
+    nearest=[]
     converter = mgrs.MGRS()
     for key in keys:
         match = re.search(r"19T[A-Z]{2}(\\d{3})(\\d{3})\\.tif$", key, re.I)
@@ -60,9 +61,13 @@ def main():
             print("Invalid MGRS tile:",mgrs_ref,str(ex)[:120],flush=True)
             continue
         if zone != 19 or hemisphere != "N": continue
+        dx = max(west-x, 0, x-east)
+        dy = max(south-y, 0, y-north)
+        nearest.append((round((dx*dx+dy*dy)**0.5),key.rsplit("/",1)[-1],round(x),round(y)))
         if west-pad_m <= x <= east+pad_m and south-pad_m <= y <= north+pad_m:
             candidates.append(key)
     print("Projected AOI UTM19N:",(west,south,east,north),"tile key suffix sample:",[k.rsplit("/",1)[-1] for k in keys[-12:]],flush=True)
+    print("Nearest decoded tiles (distance metres, filename, UTM x/y):",sorted(nearest)[:15],flush=True)
     print("Spatially filtered candidate tiles:",len(candidates),"sample:",candidates[:8],flush=True)
     if not candidates: raise RuntimeError("No matching 19T MGRS tiles for AOI; verify filename grid before downloading")
     for key in candidates:

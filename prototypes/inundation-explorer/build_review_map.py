@@ -16,7 +16,7 @@ from shapely.geometry import shape, mapping
 ROOT=Path("prototypes/inundation-explorer/output")
 DEM=ROOT/"ferry-beach-statewide-1m-dem-navd88-metres.tif"
 SEED=(-70.374,43.480)
-LEVELS=tuple(i/48 for i in range(648,721))
+LEVELS=tuple(i/48 for i in range(528,721))
 layers={}
 ponding={}
 terrain={}
@@ -102,7 +102,7 @@ async function show(level){
  }catch(err){if(id===requestId){if(active)map.removeLayer(active);document.getElementById('level').textContent+=' (layer unavailable)';}}
 }
 const holder=document.getElementById('buttons');
-const slider=document.createElement('input');slider.type='range';slider.min=648;slider.max=720;slider.step=1;slider.value=696;slider.style.width='95%';slider.oninput=()=>show(Number(slider.value)/48);holder.appendChild(slider);
+const slider=document.createElement('input');slider.type='range';slider.min=528;slider.max=720;slider.step=1;slider.value=696;slider.style.width='95%';slider.oninput=()=>show(Number(slider.value)/48);holder.appendChild(slider);
 [13.5,14,14.5,15].forEach(k=>{const b=document.createElement('button');b.textContent=k+' ft';b.onclick=()=>{slider.value=Math.round(k*48);show(k)};holder.appendChild(b)});
 show(14.5);
 </script></body></html>"""

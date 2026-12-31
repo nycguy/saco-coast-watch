@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-31T23:21:01Z",
+  "generated_at": "2026-12-31T23:31:01Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "station": "8418150",
   "thresholds_ft_mllw": {
@@ -365073,7 +365073,7 @@
       }
     },
     {
-      "snapshot_at": "2026-12-31T23:21:01Z",
+      "snapshot_at": "2026-12-31T23:31:01Z",
       "snapshot_kind": "realtime",
       "provenance": {
         "forecast": "live_noaa_ofs_capture",
@@ -365100,66 +365100,30 @@
         "forecast_kind": "total-water guidance",
         "forecast_context_note": "NOAA OFS total-water guidance is not tide-only. Comparing it with the astronomical tide is context, not a validated storm-surge decomposition or local flood-depth estimate.",
         "source_errors": {
-          "observations": null,
-          "forecast": null,
-          "predictions": null
+          "observations": "upstream returned HTTP 504",
+          "forecast": "upstream returned HTTP 504",
+          "predictions": "upstream returned HTTP 504"
         },
-        "latest_observed_ft": 8.64,
-        "latest_observed_at": "2026-12-31T23:12:00Z",
-        "observed_24h_max_ft": 9.76,
-        "observed_24h_max_time": "2026-12-31T09:42:00Z",
-        "residual_current_ft": 0.36,
-        "residual_current_at": "2026-12-31T23:12:00Z",
-        "residual_24h_max_ft": 0.52,
-        "residual_24h_max_time": "2026-12-31T00:00:00Z",
-        "forecast_peak_24h_ft": 9.64,
-        "forecast_peak_24h_time": "2027-01-01T10:24:00Z",
-        "forecast_peak_72h_ft": 9.99,
-        "forecast_peak_72h_time": "2027-01-03T12:18:00Z",
-        "astronomical_tide_at_peak_ft": 9.32,
-        "model_uplift_ft": 0.67,
+        "latest_observed_ft": null,
+        "latest_observed_at": null,
+        "observed_24h_max_ft": null,
+        "observed_24h_max_time": null,
+        "residual_current_ft": null,
+        "residual_current_at": null,
+        "residual_24h_max_ft": null,
+        "residual_24h_max_time": null,
+        "forecast_peak_24h_ft": null,
+        "forecast_peak_24h_time": null,
+        "forecast_peak_72h_ft": null,
+        "forecast_peak_72h_time": null,
+        "astronomical_tide_at_peak_ft": null,
+        "model_uplift_ft": null,
         "threshold_margins_ft": {
-          "minor": 2.01,
-          "moderate": 3.01,
-          "major": 4.01
+          "minor": null,
+          "moderate": null,
+          "major": null
         },
-        "high_tides": [
-          {
-            "time": "2027-01-01T10:45:00Z",
-            "astronomical_ft": 9.48,
-            "modeled_total_ft": 9.64,
-            "modeled_time": "2027-01-01T10:24:00Z",
-            "modeled_uplift_ft": 0.23
-          },
-          {
-            "time": "2027-01-01T23:22:00Z",
-            "astronomical_ft": 8.37,
-            "modeled_total_ft": 9.36,
-            "modeled_time": "2027-01-01T23:00:00Z",
-            "modeled_uplift_ft": 1.06
-          },
-          {
-            "time": "2027-01-02T11:43:00Z",
-            "astronomical_ft": 9.39,
-            "modeled_total_ft": 9.85,
-            "modeled_time": "2027-01-02T11:24:00Z",
-            "modeled_uplift_ft": 0.51
-          },
-          {
-            "time": "2027-01-03T00:24:00Z",
-            "astronomical_ft": 8.16,
-            "modeled_total_ft": 9.02,
-            "modeled_time": "2027-01-03T00:00:00Z",
-            "modeled_uplift_ft": 0.93
-          },
-          {
-            "time": "2027-01-03T12:39:00Z",
-            "astronomical_ft": 9.38,
-            "modeled_total_ft": 9.99,
-            "modeled_time": "2027-01-03T12:18:00Z",
-            "modeled_uplift_ft": 0.67
-          }
-        ]
+        "high_tides": []
       },
       "forecast_conditions": {
         "source": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",
@@ -365172,13 +365136,13 @@
         "next24_summaries": [
           "Partly Cloudy",
           "Mostly Clear",
-          "Clear",
-          "Mostly Sunny"
+          "Mostly Sunny",
+          "Sunny"
         ]
       },
       "hazards": {
         "schema_version": 1,
-        "generated_at": "2026-12-31T23:21:01.266659Z",
+        "generated_at": "2026-12-31T23:31:01.517136Z",
         "location": {
           "name": "Saco Bay coastal reference",
           "lat": 43.472,
@@ -365210,13 +365174,7 @@
           "recent_impacts": [],
           "reasons": [],
           "summary": "No meaningful active or near-term adaptive hazard is detected.",
-          "event_timing": {
-            "peak_at": "2027-01-03T12:18:00Z",
-            "window_start": null,
-            "window_end": null,
-            "hours_until_peak": 60.9,
-            "basis": "NOAA OFS modeled total-water peak"
-          },
+          "event_timing": null,
           "coastal_impact": {
             "method": "SacoCast combines available official forecasts and observations into a local coastal-impact rating. The rating is not an official NOAA/NWS forecast. Source coverage describes available inputs, not forecast confidence.",
             "impact": {
@@ -365225,234 +365183,33 @@
               "level": "green",
               "label": "Routine"
             },
-            "windows": [
-              {
-                "high_tide_at": "2027-01-01T10:45:00Z",
-                "window_start": "2027-01-01T09:15:00Z",
-                "window_end": "2027-01-01T12:15:00Z",
-                "astronomical_ft": 9.48,
-                "modeled_total_ft": 9.64,
-                "modeled_time": "2027-01-01T10:24:00Z",
-                "modeled_uplift_ft": 0.23,
-                "forecast_wind_mph": 0.0,
-                "forecast_wind_direction": "",
-                "onshore_component_mph": null,
-                "surf_context_ft": null,
-                "impact": {
-                  "score": 0,
-                  "rank": 0,
-                  "level": "green",
-                  "label": "Routine"
-                },
-                "drivers": [
-                  {
-                    "label": "NOAA forecast water level",
-                    "value": "9.64 ft MLLW",
-                    "source": "NOAA OFS"
-                  },
-                  {
-                    "label": "Predicted high tide",
-                    "value": "9.48 ft MLLW",
-                    "source": "NOAA CO-OPS tide prediction"
-                  }
-                ]
-              },
-              {
-                "high_tide_at": "2027-01-01T23:22:00Z",
-                "window_start": "2027-01-01T21:52:00Z",
-                "window_end": "2027-01-02T00:52:00Z",
-                "astronomical_ft": 8.37,
-                "modeled_total_ft": 9.36,
-                "modeled_time": "2027-01-01T23:00:00Z",
-                "modeled_uplift_ft": 1.06,
-                "forecast_wind_mph": 0.0,
-                "forecast_wind_direction": "",
-                "onshore_component_mph": null,
-                "surf_context_ft": null,
-                "impact": {
-                  "score": 0,
-                  "rank": 0,
-                  "level": "green",
-                  "label": "Routine"
-                },
-                "drivers": [
-                  {
-                    "label": "NOAA forecast water level",
-                    "value": "9.36 ft MLLW",
-                    "source": "NOAA OFS"
-                  },
-                  {
-                    "label": "Predicted high tide",
-                    "value": "8.37 ft MLLW",
-                    "source": "NOAA CO-OPS tide prediction"
-                  }
-                ]
-              },
-              {
-                "high_tide_at": "2027-01-02T11:43:00Z",
-                "window_start": "2027-01-02T10:13:00Z",
-                "window_end": "2027-01-02T13:13:00Z",
-                "astronomical_ft": 9.39,
-                "modeled_total_ft": 9.85,
-                "modeled_time": "2027-01-02T11:24:00Z",
-                "modeled_uplift_ft": 0.51,
-                "forecast_wind_mph": 5.0,
-                "forecast_wind_direction": "N",
-                "onshore_component_mph": 0.0,
-                "surf_context_ft": null,
-                "impact": {
-                  "score": 0,
-                  "rank": 0,
-                  "level": "green",
-                  "label": "Routine"
-                },
-                "drivers": [
-                  {
-                    "label": "NOAA forecast water level",
-                    "value": "9.85 ft MLLW",
-                    "source": "NOAA OFS"
-                  },
-                  {
-                    "label": "Predicted high tide",
-                    "value": "9.39 ft MLLW",
-                    "source": "NOAA CO-OPS tide prediction"
-                  },
-                  {
-                    "label": "Wind pushing toward shore",
-                    "value": "0 mph",
-                    "source": "Calculated from NWS hourly wind direction and speed"
-                  }
-                ]
-              },
-              {
-                "high_tide_at": "2027-01-03T00:24:00Z",
-                "window_start": "2027-01-02T22:54:00Z",
-                "window_end": "2027-01-03T01:54:00Z",
-                "astronomical_ft": 8.16,
-                "modeled_total_ft": 9.02,
-                "modeled_time": "2027-01-03T00:00:00Z",
-                "modeled_uplift_ft": 0.93,
-                "forecast_wind_mph": 5.0,
-                "forecast_wind_direction": "N",
-                "onshore_component_mph": 0.0,
-                "surf_context_ft": null,
-                "impact": {
-                  "score": 0,
-                  "rank": 0,
-                  "level": "green",
-                  "label": "Routine"
-                },
-                "drivers": [
-                  {
-                    "label": "NOAA forecast water level",
-                    "value": "9.02 ft MLLW",
-                    "source": "NOAA OFS"
-                  },
-                  {
-                    "label": "Predicted high tide",
-                    "value": "8.16 ft MLLW",
-                    "source": "NOAA CO-OPS tide prediction"
-                  },
-                  {
-                    "label": "Wind pushing toward shore",
-                    "value": "0 mph",
-                    "source": "Calculated from NWS hourly wind direction and speed"
-                  }
-                ]
-              },
-              {
-                "high_tide_at": "2027-01-03T12:39:00Z",
-                "window_start": "2027-01-03T11:09:00Z",
-                "window_end": "2027-01-03T14:09:00Z",
-                "astronomical_ft": 9.38,
-                "modeled_total_ft": 9.99,
-                "modeled_time": "2027-01-03T12:18:00Z",
-                "modeled_uplift_ft": 0.67,
-                "forecast_wind_mph": 10.0,
-                "forecast_wind_direction": "N",
-                "onshore_component_mph": 0.0,
-                "surf_context_ft": null,
-                "impact": {
-                  "score": 0,
-                  "rank": 0,
-                  "level": "green",
-                  "label": "Routine"
-                },
-                "drivers": [
-                  {
-                    "label": "NOAA forecast water level",
-                    "value": "9.99 ft MLLW",
-                    "source": "NOAA OFS"
-                  },
-                  {
-                    "label": "Predicted high tide",
-                    "value": "9.38 ft MLLW",
-                    "source": "NOAA CO-OPS tide prediction"
-                  },
-                  {
-                    "label": "Wind pushing toward shore",
-                    "value": "0 mph",
-                    "source": "Calculated from NWS hourly wind direction and speed"
-                  }
-                ]
-              }
-            ],
-            "peak_window": {
-              "high_tide_at": "2027-01-01T10:45:00Z",
-              "window_start": "2027-01-01T09:15:00Z",
-              "window_end": "2027-01-01T12:15:00Z",
-              "astronomical_ft": 9.48,
-              "modeled_total_ft": 9.64,
-              "modeled_time": "2027-01-01T10:24:00Z",
-              "modeled_uplift_ft": 0.23,
-              "forecast_wind_mph": 0.0,
-              "forecast_wind_direction": "",
-              "onshore_component_mph": null,
-              "surf_context_ft": null,
-              "impact": {
-                "score": 0,
-                "rank": 0,
-                "level": "green",
-                "label": "Routine"
-              },
-              "drivers": [
-                {
-                  "label": "NOAA forecast water level",
-                  "value": "9.64 ft MLLW",
-                  "source": "NOAA OFS"
-                },
-                {
-                  "label": "Predicted high tide",
-                  "value": "9.48 ft MLLW",
-                  "source": "NOAA CO-OPS tide prediction"
-                }
-              ]
-            },
-            "hours_until_peak": 11.4,
+            "windows": [],
+            "peak_window": null,
+            "hours_until_peak": null,
             "data_coverage": {
-              "available": 4,
+              "available": 2,
               "assessed": 5,
               "total": 5,
               "available_sources": [
-                "NOAA forecast water level",
-                "NOAA tide predictions",
                 "NWS wind forecast",
                 "NDBC 44007 wave observation"
               ],
               "missing": [
+                "NOAA forecast water level",
+                "NOAA tide predictions",
                 "NWS surf forecast"
               ],
               "unassessed": [],
               "sources": [
                 {
                   "name": "NOAA forecast water level",
-                  "status": "available",
-                  "message": "Current source data is available."
+                  "status": "unavailable",
+                  "message": "The source request failed; this input is unavailable."
                 },
                 {
                   "name": "NOAA tide predictions",
-                  "status": "available",
-                  "message": "Current source data is available."
+                  "status": "unavailable",
+                  "message": "The source request failed; this input is unavailable."
                 },
                 {
                   "name": "NWS surf forecast",
@@ -365473,22 +365230,12 @@
               "observations": [
                 {
                   "name": "NOAA Portland gauge observation",
-                  "status": "available",
-                  "message": "Current source data is available."
+                  "status": "unavailable",
+                  "message": "The source request failed; this input is unavailable."
                 }
               ]
             },
             "drivers": [
-              {
-                "label": "NOAA forecast water level",
-                "value": "9.64 ft MLLW",
-                "source": "NOAA OFS"
-              },
-              {
-                "label": "Predicted high tide",
-                "value": "9.48 ft MLLW",
-                "source": "NOAA CO-OPS tide prediction"
-              },
               {
                 "label": "Latest offshore wave observation",
                 "value": "2.6 ft at 10.0 sec dominant period",
@@ -365554,7 +365301,7 @@
             "message": "NWS returned hourly land forecast periods but no gust values.",
             "source": "NWS hourly land forecast",
             "source_url": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",
-            "checked_at": "2026-12-31T23:21:01.266659Z",
+            "checked_at": "2026-12-31T23:31:01.517136Z",
             "valid_until": "2027-01-04T00:00:00Z"
           }
         },
@@ -365599,7 +365346,7 @@
             "gust_mph": null,
             "wind_direction": "NW",
             "precip_probability_pct": 1,
-            "summary": "Clear",
+            "summary": "Mostly Clear",
             "precip_type": "Dry / Clouds"
           },
           {
@@ -365610,7 +365357,7 @@
             "gust_mph": null,
             "wind_direction": "",
             "precip_probability_pct": 1,
-            "summary": "Partly Cloudy",
+            "summary": "Mostly Clear",
             "precip_type": "Dry / Clouds"
           },
           {
@@ -365643,7 +365390,7 @@
             "gust_mph": null,
             "wind_direction": "",
             "precip_probability_pct": 1,
-            "summary": "Sunny",
+            "summary": "Mostly Sunny",
             "precip_type": "Dry / Clouds"
           },
           {
@@ -365744,7 +365491,7 @@
             "gust_mph": null,
             "wind_direction": "NW",
             "precip_probability_pct": 1,
-            "summary": "Clear",
+            "summary": "Mostly Clear",
             "precip_type": "Dry / Clouds"
           },
           {
@@ -365777,7 +365524,7 @@
             "gust_mph": null,
             "wind_direction": "",
             "precip_probability_pct": 1,
-            "summary": "Partly Cloudy",
+            "summary": "Mostly Clear",
             "precip_type": "Dry / Clouds"
           },
           {
@@ -365799,7 +365546,7 @@
             "gust_mph": null,
             "wind_direction": "",
             "precip_probability_pct": 1,
-            "summary": "Mostly Clear",
+            "summary": "Partly Cloudy",
             "precip_type": "Dry / Clouds"
           },
           {
@@ -365876,7 +365623,7 @@
             "gust_mph": null,
             "wind_direction": "",
             "precip_probability_pct": 1,
-            "summary": "Sunny",
+            "summary": "Mostly Sunny",
             "precip_type": "Dry / Clouds"
           },
           {
@@ -365920,7 +365667,7 @@
             "gust_mph": null,
             "wind_direction": "",
             "precip_probability_pct": 1,
-            "summary": "Mostly Sunny",
+            "summary": "Sunny",
             "precip_type": "Dry / Clouds"
           },
           {
@@ -366488,8 +366235,8 @@
       "marine": {
         "stations": {
           "44007": {
-            "observed_at": "2026-12-31T22:50:00Z",
-            "speed_mph": 17.9,
+            "observed_at": "2026-12-31T23:00:00Z",
+            "speed_mph": 15.7,
             "gust_mph": 20.1,
             "direction_deg": 340,
             "wave_height_ft": 2.6,
@@ -366497,10 +366244,10 @@
             "dominant_period_sec": 10.0,
             "average_period_sec": 4.5,
             "wave_direction_deg": 159,
-            "pressure_mb": 1020.0,
-            "pressure_tendency_mb": null,
-            "water_temp_f": 45.0,
-            "air_temp_f": 36.1,
+            "pressure_mb": 1020.3,
+            "pressure_tendency_mb": 1.7,
+            "water_temp_f": 44.8,
+            "air_temp_f": 36.0,
             "wave_observed_at": "2026-12-31T22:50:00Z",
             "source": "https://www.ndbc.noaa.gov/data/realtime2/44007.txt",
             "max_24h_speed_mph": 17.9,
@@ -366511,10 +366258,10 @@
             "max_24h_wave_at": "2026-12-30T23:50:00Z"
           },
           "WEXM1": {
-            "observed_at": "2026-12-31T22:00:00Z",
+            "observed_at": "2026-12-31T23:00:00Z",
             "speed_mph": 2.2,
             "gust_mph": null,
-            "direction_deg": 290,
+            "direction_deg": 300,
             "wave_height_ft": null,
             "wave_height_supported": true,
             "dominant_period_sec": null,
@@ -366523,7 +366270,7 @@
             "pressure_mb": null,
             "pressure_tendency_mb": null,
             "water_temp_f": null,
-            "air_temp_f": 33.6,
+            "air_temp_f": 30.9,
             "wave_observed_at": null,
             "source": "https://www.ndbc.noaa.gov/data/realtime2/WEXM1.txt",
             "max_24h_speed_mph": 6.9,
@@ -366556,13 +366303,7 @@
         "recent_impacts": [],
         "reasons": [],
         "summary": "No meaningful active or near-term adaptive hazard is detected.",
-        "event_timing": {
-          "peak_at": "2027-01-03T12:18:00Z",
-          "window_start": null,
-          "window_end": null,
-          "hours_until_peak": 60.9,
-          "basis": "NOAA OFS modeled total-water peak"
-        },
+        "event_timing": null,
         "coastal_impact": {
           "method": "SacoCast combines available official forecasts and observations into a local coastal-impact rating. The rating is not an official NOAA/NWS forecast. Source coverage describes available inputs, not forecast confidence.",
           "impact": {
@@ -366571,234 +366312,33 @@
             "level": "green",
             "label": "Routine"
           },
-          "windows": [
-            {
-              "high_tide_at": "2027-01-01T10:45:00Z",
-              "window_start": "2027-01-01T09:15:00Z",
-              "window_end": "2027-01-01T12:15:00Z",
-              "astronomical_ft": 9.48,
-              "modeled_total_ft": 9.64,
-              "modeled_time": "2027-01-01T10:24:00Z",
-              "modeled_uplift_ft": 0.23,
-              "forecast_wind_mph": 0.0,
-              "forecast_wind_direction": "",
-              "onshore_component_mph": null,
-              "surf_context_ft": null,
-              "impact": {
-                "score": 0,
-                "rank": 0,
-                "level": "green",
-                "label": "Routine"
-              },
-              "drivers": [
-                {
-                  "label": "NOAA forecast water level",
-                  "value": "9.64 ft MLLW",
-                  "source": "NOAA OFS"
-                },
-                {
-                  "label": "Predicted high tide",
-                  "value": "9.48 ft MLLW",
-                  "source": "NOAA CO-OPS tide prediction"
-                }
-              ]
-            },
-            {
-              "high_tide_at": "2027-01-01T23:22:00Z",
-              "window_start": "2027-01-01T21:52:00Z",
-              "window_end": "2027-01-02T00:52:00Z",
-              "astronomical_ft": 8.37,
-              "modeled_total_ft": 9.36,
-              "modeled_time": "2027-01-01T23:00:00Z",
-              "modeled_uplift_ft": 1.06,
-              "forecast_wind_mph": 0.0,
-              "forecast_wind_direction": "",
-              "onshore_component_mph": null,
-              "surf_context_ft": null,
-              "impact": {
-                "score": 0,
-                "rank": 0,
-                "level": "green",
-                "label": "Routine"
-              },
-              "drivers": [
-                {
-                  "label": "NOAA forecast water level",
-                  "value": "9.36 ft MLLW",
-                  "source": "NOAA OFS"
-                },
-                {
-                  "label": "Predicted high tide",
-                  "value": "8.37 ft MLLW",
-                  "source": "NOAA CO-OPS tide prediction"
-                }
-              ]
-            },
-            {
-              "high_tide_at": "2027-01-02T11:43:00Z",
-              "window_start": "2027-01-02T10:13:00Z",
-              "window_end": "2027-01-02T13:13:00Z",
-              "astronomical_ft": 9.39,
-              "modeled_total_ft": 9.85,
-              "modeled_time": "2027-01-02T11:24:00Z",
-              "modeled_uplift_ft": 0.51,
-              "forecast_wind_mph": 5.0,
-              "forecast_wind_direction": "N",
-              "onshore_component_mph": 0.0,
-              "surf_context_ft": null,
-              "impact": {
-                "score": 0,
-                "rank": 0,
-                "level": "green",
-                "label": "Routine"
-              },
-              "drivers": [
-                {
-                  "label": "NOAA forecast water level",
-                  "value": "9.85 ft MLLW",
-                  "source": "NOAA OFS"
-                },
-                {
-                  "label": "Predicted high tide",
-                  "value": "9.39 ft MLLW",
-                  "source": "NOAA CO-OPS tide prediction"
-                },
-                {
-                  "label": "Wind pushing toward shore",
-                  "value": "0 mph",
-                  "source": "Calculated from NWS hourly wind direction and speed"
-                }
-              ]
-            },
-            {
-              "high_tide_at": "2027-01-03T00:24:00Z",
-              "window_start": "2027-01-02T22:54:00Z",
-              "window_end": "2027-01-03T01:54:00Z",
-              "astronomical_ft": 8.16,
-              "modeled_total_ft": 9.02,
-              "modeled_time": "2027-01-03T00:00:00Z",
-              "modeled_uplift_ft": 0.93,
-              "forecast_wind_mph": 5.0,
-              "forecast_wind_direction": "N",
-              "onshore_component_mph": 0.0,
-              "surf_context_ft": null,
-              "impact": {
-                "score": 0,
-                "rank": 0,
-                "level": "green",
-                "label": "Routine"
-              },
-              "drivers": [
-                {
-                  "label": "NOAA forecast water level",
-                  "value": "9.02 ft MLLW",
-                  "source": "NOAA OFS"
-                },
-                {
-                  "label": "Predicted high tide",
-                  "value": "8.16 ft MLLW",
-                  "source": "NOAA CO-OPS tide prediction"
-                },
-                {
-                  "label": "Wind pushing toward shore",
-                  "value": "0 mph",
-                  "source": "Calculated from NWS hourly wind direction and speed"
-                }
-              ]
-            },
-            {
-              "high_tide_at": "2027-01-03T12:39:00Z",
-              "window_start": "2027-01-03T11:09:00Z",
-              "window_end": "2027-01-03T14:09:00Z",
-              "astronomical_ft": 9.38,
-              "modeled_total_ft": 9.99,
-              "modeled_time": "2027-01-03T12:18:00Z",
-              "modeled_uplift_ft": 0.67,
-              "forecast_wind_mph": 10.0,
-              "forecast_wind_direction": "N",
-              "onshore_component_mph": 0.0,
-              "surf_context_ft": null,
-              "impact": {
-                "score": 0,
-                "rank": 0,
-                "level": "green",
-                "label": "Routine"
-              },
-              "drivers": [
-                {
-                  "label": "NOAA forecast water level",
-                  "value": "9.99 ft MLLW",
-                  "source": "NOAA OFS"
-                },
-                {
-                  "label": "Predicted high tide",
-                  "value": "9.38 ft MLLW",
-                  "source": "NOAA CO-OPS tide prediction"
-                },
-                {
-                  "label": "Wind pushing toward shore",
-                  "value": "0 mph",
-                  "source": "Calculated from NWS hourly wind direction and speed"
-                }
-              ]
-            }
-          ],
-          "peak_window": {
-            "high_tide_at": "2027-01-01T10:45:00Z",
-            "window_start": "2027-01-01T09:15:00Z",
-            "window_end": "2027-01-01T12:15:00Z",
-            "astronomical_ft": 9.48,
-            "modeled_total_ft": 9.64,
-            "modeled_time": "2027-01-01T10:24:00Z",
-            "modeled_uplift_ft": 0.23,
-            "forecast_wind_mph": 0.0,
-            "forecast_wind_direction": "",
-            "onshore_component_mph": null,
-            "surf_context_ft": null,
-            "impact": {
-              "score": 0,
-              "rank": 0,
-              "level": "green",
-              "label": "Routine"
-            },
-            "drivers": [
-              {
-                "label": "NOAA forecast water level",
-                "value": "9.64 ft MLLW",
-                "source": "NOAA OFS"
-              },
-              {
-                "label": "Predicted high tide",
-                "value": "9.48 ft MLLW",
-                "source": "NOAA CO-OPS tide prediction"
-              }
-            ]
-          },
-          "hours_until_peak": 11.4,
+          "windows": [],
+          "peak_window": null,
+          "hours_until_peak": null,
           "data_coverage": {
-            "available": 4,
+            "available": 2,
             "assessed": 5,
             "total": 5,
             "available_sources": [
-              "NOAA forecast water level",
-              "NOAA tide predictions",
               "NWS wind forecast",
               "NDBC 44007 wave observation"
             ],
             "missing": [
+              "NOAA forecast water level",
+              "NOAA tide predictions",
               "NWS surf forecast"
             ],
             "unassessed": [],
             "sources": [
               {
                 "name": "NOAA forecast water level",
-                "status": "available",
-                "message": "Current source data is available."
+                "status": "unavailable",
+                "message": "The source request failed; this input is unavailable."
               },
               {
                 "name": "NOAA tide predictions",
-                "status": "available",
-                "message": "Current source data is available."
+                "status": "unavailable",
+                "message": "The source request failed; this input is unavailable."
               },
               {
                 "name": "NWS surf forecast",
@@ -366819,22 +366359,12 @@
             "observations": [
               {
                 "name": "NOAA Portland gauge observation",
-                "status": "available",
-                "message": "Current source data is available."
+                "status": "unavailable",
+                "message": "The source request failed; this input is unavailable."
               }
             ]
           },
           "drivers": [
-            {
-              "label": "NOAA forecast water level",
-              "value": "9.64 ft MLLW",
-              "source": "NOAA OFS"
-            },
-            {
-              "label": "Predicted high tide",
-              "value": "9.48 ft MLLW",
-              "source": "NOAA CO-OPS tide prediction"
-            },
             {
               "label": "Latest offshore wave observation",
               "value": "2.6 ft at 10.0 sec dominant period",

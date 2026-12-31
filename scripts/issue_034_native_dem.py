@@ -73,7 +73,8 @@ def las_header(raw: bytes) -> dict | None:
     scale = struct.unpack_from("<ddd", raw, 131)
     offset = struct.unpack_from("<ddd", raw, 155)
     bounds = struct.unpack_from("<dddddd", raw, 179)
-    # LAS stores maxX,minX,maxY,minY,maxZ,minZ.
+    # LAS stores maxX,minX,maxY,minY,maxZ,minZ as already-scaled doubles.
+    # Scale/offset apply to point integer records, not these header bounds.
     return {
         "version": f"{raw[24]}.{raw[25]}",
         "header_size": struct.unpack_from("<H", raw, 94)[0],
@@ -82,12 +83,9 @@ def las_header(raw: bytes) -> dict | None:
         "point_record_length": struct.unpack_from("<H", raw, 105)[0],
         "legacy_point_count": struct.unpack_from("<I", raw, 107)[0],
         "scale": scale, "offset": offset,
-        "max_x": bounds[0] * scale[0] + offset[0],
-        "min_x": bounds[1] * scale[0] + offset[0],
-        "max_y": bounds[2] * scale[1] + offset[1],
-        "min_y": bounds[3] * scale[1] + offset[1],
-        "max_z": bounds[4] * scale[2] + offset[2],
-        "min_z": bounds[5] * scale[2] + offset[2],
+        "max_x": bounds[0], "min_x": bounds[1],
+        "max_y": bounds[2], "min_y": bounds[3],
+        "max_z": bounds[4], "min_z": bounds[5],
     }
 
 

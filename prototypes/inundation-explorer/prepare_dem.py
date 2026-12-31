@@ -44,12 +44,12 @@ def main():
     # Filter by projected AOI before making expensive remote GeoTIFF header requests.
     from rasterio.warp import transform_bounds
     west, south, east, north = transform_bounds("EPSG:4326", "EPSG:26919", *BBOX)
-    pad_m = 2500  # conservative padding for 1.5 km tiles
+    pad_m = 2500  # conservative padding for tile overlap
     selected=[]
     failures=0
     candidates=[]
     for key in keys:
-        match = re.search(r"19TCH(\\d{3})(\\d{3})\\.tif$", key, re.I)
+        match = re.search(r"19T[A-Z]{2}(\\d{3})(\\d{3})\\.tif$", key, re.I)
         if not match: continue
         x = int(match.group(1)) * 1000
         y = (4000 + int(match.group(2))) * 1000
@@ -57,7 +57,7 @@ def main():
             candidates.append(key)
     print("Projected AOI UTM19N:",(west,south,east,north),"tile key suffix sample:",[k.rsplit("/",1)[-1] for k in keys[-12:]],flush=True)
     print("Spatially filtered candidate tiles:",len(candidates),"sample:",candidates[:8],flush=True)
-    if not candidates: raise RuntimeError("No matching 19TCH tiles for AOI; verify filename grid before downloading")
+    if not candidates: raise RuntimeError("No matching 19T MGRS tiles for AOI; verify filename grid before downloading")
     for key in candidates:
         url = urljoin(BUCKET, key)
         try:

@@ -29,7 +29,12 @@ jobs:
                   if item['type']=='Web Map':
                       try:
                           data=get(api+'/content/items/'+item['id']+'/data')
-                          print(json.dumps({'webmap':item['id'],'layers':data.get('operationalLayers',[])}))
+                          def summarize(layers):
+                              for layer in layers:
+                                  print(json.dumps({'webmap':item['id'],'title':layer.get('title'),'url':layer.get('url'),'itemId':layer.get('itemId'),'layerType':layer.get('layerType')}))
+                                  summarize(layer.get('layers',[]))
+                          summarize(data.get('operationalLayers',[]))
+                          summarize(data.get('baseMap',{}).get('baseMapLayers',[]))
                       except Exception as e:print(str(e))
           directory=get(root)
           print(json.dumps(directory))

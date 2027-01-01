@@ -100,6 +100,15 @@ jobs:
           review_dir="$(mktemp -d)"
           git archive FETCH_HEAD | tar -x -C "$review_dir"
           cp "$review_dir/index.html" dist/inundation-explorer/index.html
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("dist/inundation-explorer/index.html")
+          s = p.read_text(encoding="utf-8")
+          needle = "document.getElementById('level').textContent=formatElevation(level)+' NAVD88 (loading)';"
+          replacement = "document.getElementById('level').textContent=formatElevation(level)+' NAVD88';"
+          assert s.count(needle) == 1, s.count(needle)
+          p.write_text(s.replace(needle, replacement), encoding="utf-8")
+          PY
           cp "$review_dir"/land-*.geojson "$review_dir"/buildings-microsoft.geojson "$review_dir"/parcels.geojson dist/inundation-explorer/
           cp data/wind.json dist/data/wind.json
           cp data/coastal-alerts.json dist/data/coastal-alerts.json

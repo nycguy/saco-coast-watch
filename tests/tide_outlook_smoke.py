@@ -137,6 +137,36 @@ def install_noaa_fixture(page):
     page.route("**/data/webcams/webcams.json*",lambda route: route.fulfill(status=200,content_type="application/json",body=json.dumps(preview)))
     page.route("**/data/webcams/ferry-beach.jpg*",lambda route: route.fulfill(status=200,content_type="image/png",body=tiny_png))
 
+def assert_historical_comparison(page):
+    panel=page.locator(".comparison-panel")
+    tiles=panel.locator(".compare-tile")
+    expected=[("January 10, 2024","8:36 AM EST","2024-01-10T08:36:00-05:00","≈13.80 ft MLLW"),
+              ("January 13, 2024","12:06 PM EST","2024-01-13T12:06:00-05:00","14.57 ft MLLW")]
+    def assert_labels():
+        assert "Portland station 8418150" in panel.inner_text()
+        assert tiles.count()==2
+        for index,(date,peak,iso,height) in enumerate(expected):
+            tile=tiles.nth(index)
+            time=tile.locator("time")
+            assert time.is_visible(), tile.inner_text()
+            assert date in tile.inner_text() and height in tile.inner_text()
+            assert time.inner_text()==peak and time.get_attribute("datetime")==iso
+            assert tile.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+            assert time.evaluate("el => {const t=el.getBoundingClientRect(),c=el.closest('.compare-tile').getBoundingClientRect();return t.left>=c.left && t.right<=c.right && t.top>=c.top && t.bottom<=c.bottom}")
+    page.wait_for_function("document.querySelector('#comparePeakValue').textContent.match(/\\d+\\.\\d+ ft MLLW/)",timeout=20000)
+    assert_labels()
+    assert "below the 2024 peak" in panel.locator("#compareJan10").inner_text()
+    assert "below the 2024 peak" in panel.locator("#compareJan13").inner_text()
+    saved_model=page.evaluate("state.model")
+    try:
+        page.evaluate("state.model=[]; renderHistoricalComparison()")
+        assert panel.locator("#comparePeakValue").inner_text()=="Unavailable"
+        assert panel.locator("#compareJan10").inner_text()=="Forecast unavailable"
+        assert panel.locator("#compareJan13").inner_text()=="Forecast unavailable"
+        assert_labels()
+    finally:
+        page.evaluate("model => {state.model=model;renderHistoricalComparison()}",saved_model)
+
 def assert_common(page):
     page.goto(BASE,wait_until="domcontentloaded",timeout=30000)
     page.locator("#coastalToolsDetails > summary").click()
@@ -197,6 +227,7 @@ def assert_common(page):
     assert page.locator("#tideTrend .tide-point.selected").count()==1
     assert page.locator("#tideTrend .ofs-trend-point.selected").count()==1
     assert "NOAA OFS total-water peak" in section.inner_text()
+    assert_historical_comparison(page)
 
     # Short-range water-level outlook restores continuous tide-cycle lines,
     # clips the lower part of each cycle, and does not plot astronomical tide.

@@ -22,6 +22,14 @@ class FrontendArchitectureTests(unittest.TestCase):
    positions.append(match.start())
   self.assertEqual(positions,sorted(positions))
 
+ def test_historical_comparison_labels_observed_portland_peak_times(self):
+  html=INDEX.read_text(encoding="utf-8")
+  section=html.split('<section class="panel comparison-panel"',1)[1].split('</section>',1)[0]
+  self.assertIn('Storm context · Portland station 8418150',section)
+  self.assertIn('January 10, 2024<br><time datetime="2024-01-10T08:36:00-05:00">8:36 AM EST</time></span><strong>≈13.80 ft MLLW</strong>',section)
+  self.assertIn('January 13, 2024<br><time datetime="2024-01-13T12:06:00-05:00">12:06 PM EST</time></span><strong>14.57 ft MLLW</strong>',section)
+  self.assertEqual(section.count('<time datetime='),2)
+
  def test_release_assets_have_one_coherent_cache_version(self):
   html=INDEX.read_text(encoding='utf-8')
   release=re.search(r'data-release="([^"]+)"',html).group(1)

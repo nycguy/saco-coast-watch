@@ -87,7 +87,7 @@ jobs:
           PY
 
       - name: Upload compressed native DEM products and evidence
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: issue-034-native-dem-${{ github.run_id }}
           path: products/native-dem
@@ -97,7 +97,7 @@ jobs:
 
       - name: Preserve acquisition diagnostics
         if: ${{ always() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: issue-034-acquisition-diagnostics-${{ github.run_id }}
           path: work/native-dem

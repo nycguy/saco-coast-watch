@@ -94,8 +94,13 @@ jobs:
           cp -R css dist/css
           cp -R js dist/js
           cp -R ui-prototype dist/ui-prototype
+          rm -rf dist/inundation-explorer
           mkdir -p dist/inundation-explorer
-          cp prototypes/inundation-explorer/index.html dist/inundation-explorer/index.html
+          git fetch --no-tags --depth=1 origin inundation-review-public
+          review_dir="$(mktemp -d)"
+          git archive FETCH_HEAD | tar -x -C "$review_dir"
+          cp "$review_dir/index.html" dist/inundation-explorer/index.html
+          cp "$review_dir"/land-*.geojson "$review_dir"/buildings-microsoft.geojson "$review_dir"/parcels.geojson dist/inundation-explorer/
           cp data/wind.json dist/data/wind.json
           cp data/coastal-alerts.json dist/data/coastal-alerts.json
           cp data/hazards.json dist/data/hazards.json

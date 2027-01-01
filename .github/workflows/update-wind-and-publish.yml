@@ -271,13 +271,13 @@ jobs:
             push-notifications-smoke-*.png
           if-no-files-found: ignore
       - uses: actions/configure-pages@v6.0.0
-        if: needs.due.outputs.deploy == 'true'
+        if: needs.due.outputs.deploy == 'true' || contains(github.event.head_commit.message, '[deploy-inundation-pages]')
       - uses: actions/upload-pages-artifact@v5.0.0
-        if: needs.due.outputs.deploy == 'true'
+        if: needs.due.outputs.deploy == 'true' || contains(github.event.head_commit.message, '[deploy-inundation-pages]')
         with:
           path: dist
       - name: Wait for Pages artifact registration
-        if: needs.due.outputs.deploy == 'true'
+        if: needs.due.outputs.deploy == 'true' || contains(github.event.head_commit.message, '[deploy-inundation-pages]')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -301,11 +301,11 @@ jobs:
           echo "Pages artifact was uploaded but did not become visible before deployment." >&2
           exit 1
       - name: Publish GitHub Pages
-        if: needs.due.outputs.deploy == 'true'
+        if: needs.due.outputs.deploy == 'true' || contains(github.event.head_commit.message, '[deploy-inundation-pages]')
         id: deployment
         uses: actions/deploy-pages@v5.0.1
       - name: Verify live production after Pages deployment
-        if: needs.due.outputs.deploy == 'true'
+        if: needs.due.outputs.deploy == 'true' || contains(github.event.head_commit.message, '[deploy-inundation-pages]')
         env:
           SACOCAST_SMOKE_URL: ${{ steps.deployment.outputs.page_url }}
           SACOCAST_LIVE_SMOKE: '1'
@@ -330,12 +330,12 @@ jobs:
           /tmp/saco-map-venv/bin/python tests/responsive_accessibility_smoke.py
           echo "Live Pages production verification passed."
       - name: Capture deployed UI audit screenshots
-        if: needs.due.outputs.deploy == 'true'
+        if: needs.due.outputs.deploy == 'true' || contains(github.event.head_commit.message, '[deploy-inundation-pages]')
         env:
           SACOCAST_SMOKE_URL: ${{ steps.deployment.outputs.page_url }}
         run: /tmp/saco-map-venv/bin/python tests/capture_ui_audit.py --base-url "$SACOCAST_SMOKE_URL" --output-dir ui-audit --prefix after
       - name: Retain before and after UI audit screenshots
-        if: needs.due.outputs.deploy == 'true'
+        if: needs.due.outputs.deploy == 'true' || contains(github.event.head_commit.message, '[deploy-inundation-pages]')
         uses: actions/upload-artifact@v7.0.2
         with:
           name: sacocast-ui-audit-before-after

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2027-01-02T16:00:22Z",
+  "generated_at": "2027-01-02T16:15:25Z",
   "window_basis": "Fixed rolling windows; never based on a visitor's last app visit.",
   "station": "8418150",
   "thresholds_ft_mllw": {
@@ -1324984,7 +1324984,7 @@
       }
     },
     {
-      "snapshot_at": "2027-01-02T16:00:22Z",
+      "snapshot_at": "2027-01-02T16:15:25Z",
       "snapshot_kind": "realtime",
       "provenance": {
         "forecast": "live_noaa_ofs_capture",
@@ -1325015,12 +1325015,12 @@
           "forecast": null,
           "predictions": null
         },
-        "latest_observed_ft": 3.26,
-        "latest_observed_at": "2027-01-02T15:54:00Z",
+        "latest_observed_ft": 2.89,
+        "latest_observed_at": "2027-01-02T16:06:00Z",
         "observed_24h_max_ft": 9.81,
         "observed_24h_max_time": "2027-01-02T11:42:00Z",
-        "residual_current_ft": 0.38,
-        "residual_current_at": "2027-01-02T15:54:00Z",
+        "residual_current_ft": 0.37,
+        "residual_current_at": "2027-01-02T16:06:00Z",
         "residual_24h_max_ft": 0.6,
         "residual_24h_max_time": "2027-01-02T14:06:00Z",
         "forecast_peak_24h_ft": 10.02,
@@ -1325096,7 +1325096,7 @@
       },
       "hazards": {
         "schema_version": 1,
-        "generated_at": "2027-01-02T16:00:22.783326Z",
+        "generated_at": "2027-01-02T16:15:25.664857Z",
         "location": {
           "name": "Saco Bay coastal reference",
           "lat": 43.472,
@@ -1325151,8 +1325151,53 @@
                   "sent": "2027-01-02T01:12:00-05:00"
                 }
               ],
-              "source": "NWS point alert feed",
-              "applicability": "Saco Bay reference point"
+              "source": "NWS point alert feed; NWS marine alert feed",
+              "applicability": "Saco Bay reference point; NWS marine zone ANZ154",
+              "sources": [
+                "NWS point alert feed",
+                "NWS marine alert feed"
+              ],
+              "source_urls": [
+                "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c0c559fe189ef789fd5b2874ec32c4e491890dd4.001.1"
+              ],
+              "applicabilities": [
+                "Saco Bay reference point",
+                "NWS marine zone ANZ154"
+              ],
+              "parameters": {
+                "AWIPSidentifier": [
+                  "MWWGYX"
+                ],
+                "WMOidentifier": [
+                  "WHUS71 KGYX 021116"
+                ],
+                "NWSheadline": [
+                  "SMALL CRAFT ADVISORY REMAINS IN EFFECT FROM 7 PM THIS EVENING TO 11 PM EST SUNDAY"
+                ],
+                "BLOCKCHANNEL": [
+                  "EAS",
+                  "NWEM",
+                  "CMAS"
+                ],
+                "VTEC": [
+                  "/O.CON.KGYX.SC.Y.0001.270103T0000Z-270104T0400Z/"
+                ],
+                "eventEndingTime": [
+                  "2027-01-03T23:00:00-05:00"
+                ]
+              },
+              "geocode": {
+                "SAME": [
+                  "073150",
+                  "073152",
+                  "073154"
+                ],
+                "UGC": [
+                  "ANZ150",
+                  "ANZ152",
+                  "ANZ154"
+                ]
+              }
             }
           ],
           "recent_impacts": [],
@@ -1325162,7 +1325207,7 @@
             "peak_at": "2027-01-04T13:12:00Z",
             "window_start": null,
             "window_end": null,
-            "hours_until_peak": 45.2,
+            "hours_until_peak": 44.9,
             "basis": "NOAA OFS modeled total-water peak"
           },
           "coastal_impact": {
@@ -1325422,7 +1325467,7 @@
                 }
               ]
             },
-            "hours_until_peak": 8.4,
+            "hours_until_peak": 8.1,
             "data_coverage": {
               "available": 4,
               "assessed": 5,
@@ -1325490,13 +1325535,8 @@
               },
               {
                 "label": "Latest offshore wave observation",
-                "value": "2.6 ft at 11.0 sec dominant period",
+                "value": "3.0 ft",
                 "source": "NDBC 44007"
-              },
-              {
-                "label": "Wave energy estimate",
-                "value": "3.4 kW/m estimate",
-                "source": "Estimated from NDBC wave height and dominant period"
               },
               {
                 "label": "Latest buoy onshore-wind component",
@@ -1325505,10 +1325545,10 @@
               }
             ],
             "wave_context": {
-              "height_ft": 2.6,
-              "dominant_period_sec": 11.0,
-              "direction_deg": 116.0,
-              "power_proxy_kw_m": 3.4
+              "height_ft": 3.0,
+              "dominant_period_sec": null,
+              "direction_deg": 115.0,
+              "power_proxy_kw_m": null
             },
             "onshore_reference": {
               "shore_normal_from_deg": 120.0,
@@ -1325517,7 +1325557,68 @@
           }
         },
         "alerts": [],
-        "marine_alerts": [],
+        "marine_alerts": [
+          {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c0c559fe189ef789fd5b2874ec32c4e491890dd4.001.1",
+            "product_id": "urn:oid:2.49.0.1.840.0.c0c559fe189ef789fd5b2874ec32c4e491890dd4.001.1",
+            "identifier": "urn:oid:2.49.0.1.840.0.c0c559fe189ef789fd5b2874ec32c4e491890dd4.001.1",
+            "event": "Small Craft Advisory",
+            "severity": "Minor",
+            "urgency": "Expected",
+            "certainty": "Likely",
+            "category": "Met",
+            "response": "Avoid",
+            "status": "Actual",
+            "message_type": "Update",
+            "sent": "2027-01-02T06:16:00-05:00",
+            "effective": "2027-01-02T06:16:00-05:00",
+            "headline": "Small Craft Advisory issued January 2 at 6:16AM EST until January 3 at 11:00PM EST by NWS Gray ME",
+            "description": "* WHAT...North winds 10 to 20 kt with gusts up to 30 kt and seas\n2 to 5 ft expected.\n\n* WHERE...Coastal Waters from Stonington, ME to Port Clyde, ME\nout 25 NM, Coastal Waters from Port Clyde, ME to Cape\nElizabeth, ME out 25 NM and Coastal Waters from Cape\nElizabeth, ME to Merrimack River, MA out 25 NM.\n\n* WHEN...From 7 PM this evening to 11 PM EST Sunday.\n\n* IMPACTS...Conditions will be hazardous to small craft.",
+            "instruction": "Inexperienced mariners, especially those operating smaller\nvessels, should avoid navigating in hazardous conditions.",
+            "onset": "2027-01-02T19:00:00-05:00",
+            "ends": "2027-01-03T23:00:00-05:00",
+            "expires": "2027-01-02T20:30:00-05:00",
+            "area": "Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Coastal Waters from Port Clyde, ME to Cape Elizabeth, ME out 25 NM; Coastal Waters from Cape Elizabeth, ME to Merrimack River, MA out 25 NM",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c0c559fe189ef789fd5b2874ec32c4e491890dd4.001.1",
+            "geocode": {
+              "SAME": [
+                "073150",
+                "073152",
+                "073154"
+              ],
+              "UGC": [
+                "ANZ150",
+                "ANZ152",
+                "ANZ154"
+              ]
+            },
+            "geometry": null,
+            "parameters": {
+              "AWIPSidentifier": [
+                "MWWGYX"
+              ],
+              "WMOidentifier": [
+                "WHUS71 KGYX 021116"
+              ],
+              "NWSheadline": [
+                "SMALL CRAFT ADVISORY REMAINS IN EFFECT FROM 7 PM THIS EVENING TO 11 PM EST SUNDAY"
+              ],
+              "BLOCKCHANNEL": [
+                "EAS",
+                "NWEM",
+                "CMAS"
+              ],
+              "VTEC": [
+                "/O.CON.KGYX.SC.Y.0001.270103T0000Z-270104T0400Z/"
+              ],
+              "eventEndingTime": [
+                "2027-01-03T23:00:00-05:00"
+              ]
+            },
+            "source": "NWS marine alert feed",
+            "applicability": "NWS marine zone ANZ154"
+          }
+        ],
         "surf": {
           "available": false,
           "zone": "Coastal York",
@@ -1325553,7 +1325654,7 @@
             "message": "NWS returned hourly land forecast periods but no gust values.",
             "source": "NWS hourly land forecast",
             "source_url": "https://api.weather.gov/gridpoints/GYX/70,49/forecast/hourly",
-            "checked_at": "2027-01-02T16:00:22.783326Z",
+            "checked_at": "2027-01-02T16:15:25.664857Z",
             "valid_until": "2027-01-05T17:00:00Z"
           }
         },
@@ -1326474,7 +1326575,6 @@
           }
         ],
         "errors": {
-          "nws_marine_alerts": "upstream unavailable: The read operation timed out",
           "nws_surf_zone": "upstream returned HTTP 500"
         },
         "sources": {
@@ -1326490,20 +1326590,20 @@
       "marine": {
         "stations": {
           "44007": {
-            "observed_at": "2027-01-02T15:30:00Z",
+            "observed_at": "2027-01-02T15:40:00Z",
             "speed_mph": 11.2,
-            "gust_mph": 15.7,
+            "gust_mph": 13.4,
             "direction_deg": 20,
-            "wave_height_ft": 2.6,
+            "wave_height_ft": 3.0,
             "wave_height_supported": true,
-            "dominant_period_sec": 11.0,
-            "average_period_sec": 4.6,
-            "wave_direction_deg": 116,
-            "pressure_mb": 1021.1,
+            "dominant_period_sec": null,
+            "average_period_sec": 4.8,
+            "wave_direction_deg": 115,
+            "pressure_mb": 1021.0,
             "pressure_tendency_mb": null,
             "water_temp_f": 44.1,
             "air_temp_f": 28.9,
-            "wave_observed_at": "2027-01-02T15:20:00Z",
+            "wave_observed_at": "2027-01-02T15:40:00Z",
             "source": "https://www.ndbc.noaa.gov/data/realtime2/44007.txt",
             "max_24h_speed_mph": 20.1,
             "max_24h_speed_at": "2027-01-02T11:00:00Z",
@@ -1326611,8 +1326711,53 @@
                 "sent": "2027-01-02T01:12:00-05:00"
               }
             ],
-            "source": "NWS point alert feed",
-            "applicability": "Saco Bay reference point"
+            "source": "NWS point alert feed; NWS marine alert feed",
+            "applicability": "Saco Bay reference point; NWS marine zone ANZ154",
+            "sources": [
+              "NWS point alert feed",
+              "NWS marine alert feed"
+            ],
+            "source_urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c0c559fe189ef789fd5b2874ec32c4e491890dd4.001.1"
+            ],
+            "applicabilities": [
+              "Saco Bay reference point",
+              "NWS marine zone ANZ154"
+            ],
+            "parameters": {
+              "AWIPSidentifier": [
+                "MWWGYX"
+              ],
+              "WMOidentifier": [
+                "WHUS71 KGYX 021116"
+              ],
+              "NWSheadline": [
+                "SMALL CRAFT ADVISORY REMAINS IN EFFECT FROM 7 PM THIS EVENING TO 11 PM EST SUNDAY"
+              ],
+              "BLOCKCHANNEL": [
+                "EAS",
+                "NWEM",
+                "CMAS"
+              ],
+              "VTEC": [
+                "/O.CON.KGYX.SC.Y.0001.270103T0000Z-270104T0400Z/"
+              ],
+              "eventEndingTime": [
+                "2027-01-03T23:00:00-05:00"
+              ]
+            },
+            "geocode": {
+              "SAME": [
+                "073150",
+                "073152",
+                "073154"
+              ],
+              "UGC": [
+                "ANZ150",
+                "ANZ152",
+                "ANZ154"
+              ]
+            }
           }
         ],
         "recent_impacts": [],
@@ -1326622,7 +1326767,7 @@
           "peak_at": "2027-01-04T13:12:00Z",
           "window_start": null,
           "window_end": null,
-          "hours_until_peak": 45.2,
+          "hours_until_peak": 44.9,
           "basis": "NOAA OFS modeled total-water peak"
         },
         "coastal_impact": {
@@ -1326882,7 +1327027,7 @@
               }
             ]
           },
-          "hours_until_peak": 8.4,
+          "hours_until_peak": 8.1,
           "data_coverage": {
             "available": 4,
             "assessed": 5,
@@ -1326950,13 +1327095,8 @@
             },
             {
               "label": "Latest offshore wave observation",
-              "value": "2.6 ft at 11.0 sec dominant period",
+              "value": "3.0 ft",
               "source": "NDBC 44007"
-            },
-            {
-              "label": "Wave energy estimate",
-              "value": "3.4 kW/m estimate",
-              "source": "Estimated from NDBC wave height and dominant period"
             },
             {
               "label": "Latest buoy onshore-wind component",
@@ -1326965,10 +1327105,10 @@
             }
           ],
           "wave_context": {
-            "height_ft": 2.6,
-            "dominant_period_sec": 11.0,
-            "direction_deg": 116.0,
-            "power_proxy_kw_m": 3.4
+            "height_ft": 3.0,
+            "dominant_period_sec": null,
+            "direction_deg": 115.0,
+            "power_proxy_kw_m": null
           },
           "onshore_reference": {
             "shore_normal_from_deg": 120.0,
@@ -1333177,13 +1333317,14 @@
     }
   ],
   "source_health": {
-    "checked_at": "2027-01-02T16:00:22Z",
+    "checked_at": "2027-01-02T16:15:25Z",
     "feeds": [
       {
         "name": "Local news search",
-        "status": "available",
+        "status": "unavailable",
         "item_count": 0,
-        "message": "Feed responded; no matching items were found."
+        "message": "The source request failed.",
+        "error_type": "HTTPError"
       },
       {
         "name": "Public community search",
